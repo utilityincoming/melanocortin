@@ -1,13 +1,16 @@
 ---
 // Full site index from src/data/siteindex.ts.
 //   variant="full"    → homepage: section headings + title + blurb per page
-//   variant="compact" → footer: section headings + titles only
+//   variant="compact" → section headings + titles only
 import { SITE_INDEX } from '../data/siteindex';
 
 interface Props {
   variant?: 'full' | 'compact';
+  /** Heading level for section titles (3 under an <h2>, 2 directly under the page <h1>). */
+  level?: 2 | 3;
 }
-const { variant = 'full' } = Astro.props;
+const { variant = 'full', level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
@@ -16,9 +19,9 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
       {SITE_INDEX.map((section) => (
         <section>
-          <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">
+          <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">
             {section.title}
-          </h3>
+          </H>
           <ul class="mt-4 space-y-4">
             {section.pages.map((p) => (
               <li>
@@ -44,9 +47,9 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <div class="grid gap-8 sm:grid-cols-3 lg:grid-cols-4">
       {SITE_INDEX.map((section) => (
         <section>
-          <h3 class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-[var(--text)]">
+          <H class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-[var(--text)]">
             {section.title}
-          </h3>
+          </H>
           <ul class="mt-3 space-y-1.5">
             {section.pages.map((p) => (
               <li>

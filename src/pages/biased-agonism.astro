@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 import References from '../components/References.astro';
 import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
 
@@ -116,6 +117,8 @@ const references = [
       systemic exposure negligible.
     </li>
   </ul>
+
+  <RelatedPages slug="biased-agonism" />
 
   <References items={references} />
 </PageLayout>

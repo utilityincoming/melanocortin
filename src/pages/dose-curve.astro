@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
 import FAQ from '../components/FAQ.astro';
 
@@ -129,6 +130,7 @@ const faqs = [
     </p>
 
     <FAQ items={faqs} />
+    <RelatedPages slug="dose-curve" heading="Related mechanisms & tools" />
   </section>
 </BaseLayout>
 
