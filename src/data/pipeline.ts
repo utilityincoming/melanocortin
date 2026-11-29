@@ -137,7 +137,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Rhythm',
     stage: 2,
     status: 'active',
-    note: 'Once-weekly and engineered to spare MC1R; preliminary Phase 2 data (2026) showed an 11.6% BMI reduction with no generalised hyperpigmentation',
+    note: 'Once-weekly and engineered to spare MC1R; preliminary Phase 2 data (2026) showed an 11.6% BMI reduction with no generalized hyperpigmentation',
     href: '/bivamelagon',
   },
   {
