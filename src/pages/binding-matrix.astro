@@ -162,10 +162,11 @@ const datasetLd = {
 
   <div class="not-prose my-6 overflow-x-auto">
     <table class="matrix-table">
+      <caption class="sr-only">The values, with sources</caption>
       <thead>
         <tr>
-          <th class="lig">Ligand</th>
-          {receptorIds.map((rid) => <th>{rid}</th>)}
+          <th scope="col" class="lig">Ligand</th>
+          {receptorIds.map((rid) => <th scope="col">{rid}</th>)}
         </tr>
       </thead>
       <tbody>
