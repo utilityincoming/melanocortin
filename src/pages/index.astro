@@ -4,6 +4,10 @@ import PomcPathways from '../components/home/PomcPathways.astro';
 import ScaffoldProfiles from '../components/home/ScaffoldProfiles.astro';
 import ClinicalGlyph from '../components/home/ClinicalGlyph.astro';
 import '../components/home/figures.css';
+import '../components/home/previews.css';
+import ToolCardPreviews from '../components/home/ToolCardPreviews';
+import PomcSequenceMap from '../components/home/PomcSequenceMap';
+import PipelinePreviewStrip from '../components/home/PipelinePreviewStrip';
 import SiteIndex from '../components/SiteIndex.astro';
 import { ALL_PAGES } from '../data/siteindex';
 
@@ -44,21 +48,25 @@ const clinicalExamples = [
 
 const tools = [
   {
+    preview: 'explorer' as const,
     href: '/explorer',
     title: 'Receptor–ligand explorer',
     body: 'Map which peptides and drugs act on which of the five receptors — agonist, antagonist, or inverse agonist — and what each interaction does.',
   },
   {
+    preview: 'selectivity' as const,
     href: '/selectivity',
     title: 'Selectivity visualizer',
     body: 'See how cleanly each ligand picks a single receptor — and the fold-gap that decides whether a clean single-target drug is even possible.',
   },
   {
+    preview: 'binding-matrix' as const,
     href: '/binding-matrix',
     title: 'The binding matrix',
     body: 'Every affinity value, receptor by receptor and ligand by ligand — each number traceable to the source it came from.',
   },
   {
+    preview: 'dose-curve' as const,
     href: '/dose-curve',
     title: 'Dose & side-effect model',
     body: 'See why peak plasma concentration — not total dose — drives melanocortin-induced nausea, and how delivery route alters the window.',
@@ -180,6 +188,7 @@ const pillars = [
         ))
       }
     </div>
+    <div class="mt-8"><PipelinePreviewStrip client:visible /></div>
     <p class="mt-8 max-w-2xl leading-relaxed text-[var(--text)]">
       Melanocortin pharmacology is still early, which is when an accurate map
       matters most. The{' '}
@@ -221,27 +230,27 @@ const pillars = [
         ))
       }
     </div>
+    <div class="home-figures mt-8"><PomcSequenceMap client:visible /></div>
   </section>
 
   <!-- Explore interactively -->
-  <section class="mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
+  <section class="home-figures mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Explore the data</p>
     <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight">Explore the receptor data</h2>
     <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      Inspect the underlying pharmacology directly. Four interactive views built
-      from cited binding and pharmacokinetic data.
+      Compare receptor activity, cited binding measurements, and illustrative concentration profiles.
     </p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {
         tools.map((t) => (
-          <a
-            href={t.href}
-            class="plate group flex flex-col p-6 no-underline"
-          >
-            <span class="font-serif text-xl font-semibold tracking-tight">{t.title}</span>
-            <span class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{t.body}</span>
-            <span class="mt-4 text-sm font-medium text-[var(--accent)]">Open the tool →</span>
-          </a>
+          <article class="plate flex min-w-0 flex-col gap-3 p-4 sm:p-6">
+            <h3 class="font-serif text-xl font-semibold tracking-tight">{t.title}</h3>
+            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{t.body}</p>
+            <ToolCardPreviews tool={t.preview} client:visible />
+            <a href={t.href} aria-label={`Open ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
+              Open the tool →
+            </a>
+          </article>
         ))
       }
     </div>
