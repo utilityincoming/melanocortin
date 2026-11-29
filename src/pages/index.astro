@@ -3,9 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SystemOverview from '../components/fig/SystemOverview.astro';
 import SiteIndex from '../components/SiteIndex.astro';
 import { ALL_PAGES } from '../data/siteindex';
-import { pipeline } from '../data/pipeline';
-
-const clinicCount = pipeline.filter((e) => e.status === 'active' && e.stage >= 1).length;
 
 const receptors = [
   { id: 'MC1R', note: 'Skin & hair pigmentation' },
@@ -16,20 +13,6 @@ const receptors = [
 ];
 
 const clinicalExamples = [
-  {
-    stat: 'One gene',
-    label: 'feeds five receptors',
-    body: 'Tissue-specific cleavage of POMC generates the melanocortin peptides, while two endogenous antagonists — AGRP and ASIP — provide receptor-level inhibition.',
-    href: '/system',
-    cta: 'See the system',
-  },
-  {
-    stat: '3 in 24 months',
-    label: 'first-in-class approvals',
-    body: 'Between 2019 and 2020, three targeted melanocortin drugs earned regulatory approval — for erythropoietic protoporphyria, hypoactive sexual desire disorder, and monogenic obesity.',
-    href: '/therapeutics',
-    cta: 'The approvals',
-  },
   {
     status: 'FDA-approved treatment',
     title: 'The skin remembers light',
