@@ -13,7 +13,8 @@
 // absolute "https://melanocortin.com/foo". External origins, mailto:, tel:,
 // fragment-only "#x", and data: URIs are left alone. The site builds with
 // `trailingSlash: 'never'` and `output: 'static'`, so "/foo" must resolve to
-// a file "foo.html" (or "foo/index.html") in the output tree.
+// a file "foo.html" (or "foo/index.html") in the output tree, either directly
+// or through an exact Vercel redirect.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -62,6 +63,20 @@ const assets = new Set(
   walkAll(DIR).map((f) => '/' + relative(DIR, f).replace(/\\/g, '/')),
 );
 
+// The adapter emits redirects in the routing config rather than as HTML.
+const redirectConfig = '.vercel/output/config.json';
+const redirects = new Map();
+if (DIR === '.vercel/output/static' && existsSync(redirectConfig)) {
+  const { routes = [] } = JSON.parse(readFileSync(redirectConfig, 'utf8'));
+  for (const { src, status, headers } of routes) {
+    const exactPath = /^\^(\/[\w/-]+)\$$/.exec(src)?.[1];
+    const target = headers?.Location;
+    if (exactPath && status >= 300 && status < 400 && /^\/[\w/-]+$/.test(target)) {
+      redirects.set(exactPath, target);
+    }
+  }
+}
+
 const HREF = /<a\b[^>]*\shref="([^"]*)"/gi;
 
 function normalise(path) {
@@ -99,7 +114,8 @@ for (const file of files) {
     }
 
     const path = normalise(href);
-    if (served.has(path) || assets.has(path)) continue;
+    const target = redirects.get(path) ?? path;
+    if (served.has(target) || assets.has(target)) continue;
 
     const key = rel + ' -> ' + path;
     if (seen.has(key)) continue;

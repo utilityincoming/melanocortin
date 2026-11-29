@@ -1,0 +1,53 @@
+---
+interface Props { receptor: 'MC1R' | 'MC2R' | 'MC4R' }
+const { receptor } = Astro.props;
+const info = {
+  MC1R: { color: 'mc1', title: 'Afamelanotide activates MC1R in epidermal melanocytes', desc: 'UV rays reach the epidermis. A melanocyte dendrite transfers eumelanin granules toward neighboring keratinocytes.' },
+  MC2R: { color: 'mc2', title: 'Atumelnant blocks adrenal MC2R', desc: 'A blockade symbol interrupts ACTH signaling at the adrenal cortex cell membrane, reducing the signal for androgen synthesis.' },
+  MC4R: { color: 'mc4', title: 'Setmelanotide activates hypothalamic MC4R', desc: 'Setmelanotide activates MC4R on a hypothalamic neuron to engage a downstream satiety signal.' },
+}[receptor];
+---
+
+<svg class={`glyph ${info.color}`} viewBox="0 0 240 135" role="img" aria-labelledby={`glyph-title-${receptor} glyph-desc-${receptor}`}>
+  <title id={`glyph-title-${receptor}`}>{info.title}</title>
+  <desc id={`glyph-desc-${receptor}`}>{info.desc}</desc>
+  {receptor === 'MC1R' && <>
+    <path class="line anatomy" d="M16 37h207m-207 6h207M21 78q20-13 39 0v27q-19 16-39 0zM160 63q24-14 49 0v36q-25 15-49 0z" />
+    <path class="line" d="M47 13l8 15m0-6v6l-6-2m23-13 8 15m0-6v6l-6-2m23-13 8 15m0-6v6l-6-2" />
+    <path class="node" d="M79 101c-6-11 3-19 16-18l19 5c14 1 23-8 36-13l3 4c-13 8-19 19-36 21l-10 2c-8 13-20 12-28-1z" />
+    <circle class="accent" cx="95" cy="97" r="4" />
+    <circle class="accent" cx="138" cy="84" r="2" />
+    <circle class="accent" cx="148" cy="80" r="2" />
+    <circle class="accent" cx="158" cy="76" r="2" />
+    <circle class="accent" cx="169" cy="73" r="2" />
+    <text class="detail" x="164" y="54">Eumelanin</text>
+    <text class="detail" x="116" y="27">UV</text>
+  </>}
+  {receptor === 'MC2R' && <>
+    <text class="tag accent" x="28" y="23">ACTH</text>
+    <path class="line" d="M49 29v18m-8 0h16" />
+    <path class="line anatomy" d="M16 61h20m27 0h160M16 73h20m27 0h160M54 100h54m-4-4 4 4-4 4" />
+    <path class="line" d="M39 56v21q4 8 8 0V58q4-8 8 0v18q4 9 8 0V56" />
+    <text class="detail" x="116" y="104">↓ Androgen synthesis</text>
+    <text class="detail" x="81" y="55">Adrenal cortex membrane</text>
+  </>}
+  {receptor === 'MC4R' && <>
+    <text class="detail" x="18" y="22">Setmelanotide</text>
+    <path class="line" d="M58 28v20m-4-4 4 4 4-4" />
+    <path class="line anatomy" d="M23 78l16-11q11-10 26-5l22 10 40 1q20 0 29-12l9-11m-38 23q20 1 32 12l8 8M23 95l16-8q11 11 26 6l22-10h40" />
+    <ellipse class="node" cx="59" cy="78" rx="11" ry="8" />
+    <path class="line" d="M50 54v10m6-10v8m6-8v8m82-30h53m-4-4 4 4-4 4" />
+    <text class="detail" x="205" y="36">Satiety</text>
+    <text class="detail" x="81" y="102">Hypothalamic neuron</text>
+  </>}
+  <g transform="translate(18 112)">
+    <rect class="node" width="68" height="20" rx="4" />
+    <text class="tag accent" x="8" y="14">{receptor}</text>
+    <path class="line" d={receptor === 'MC2R' ? 'M49 14h10m-5-8v8' : 'M49 10h10m-5-5v10'} />
+  </g>
+</svg>
+<style>
+  .glyph { margin-bottom: 1rem; background: var(--bg); border-radius: 0.4rem; font-size: 11px; padding: 0.3rem; }
+  .anatomy { --receptor: var(--text-muted); }
+  .detail { font-size: 9px; }
+</style>

@@ -1,0 +1,94 @@
+---
+const receptors = ['MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R'];
+const profiles = [
+  { name: 'Afamelanotide', target: 0, mode: 'Agonism', note: 'Afamelanotide acts through MC1R to increase eumelanin production.' },
+  { name: 'Atumelnant', target: 1, mode: 'Blockade', note: 'Atumelnant selectively blocks ACTH signaling at MC2R.' },
+  { name: 'Setmelanotide / Bivamelagon', target: 3, mode: 'Agonism', note: 'Setmelanotide and investigational bivamelagon target MC4R in the appetite pathway.' },
+];
+---
+
+<figure class="profiles plate" data-scaffolds>
+  <div class="profile">
+    <h3>Early broad-acting peptides</h3>
+    <p>α-MSH / Melanotan II</p>
+    <svg viewBox="0 0 330 81" role="img" aria-labelledby="early-profile-title">
+      <title id="early-profile-title">Broad activation across MC1R, MC3R, MC4R, and MC5R</title>
+      {receptors.map((label, i) => (
+        <g class={`mc${i + 1}`} transform={`translate(${6 + i * 66} 0)`}>
+          <rect class={i === 1 ? 'line inactive' : 'accent'} y="14" width="54" height="22" rx="3" />
+          {i !== 1 && <path class="sign" d="M22 25h10m-5-5v10" />}
+          <text class="tag accent" x="27" y="61" text-anchor="middle">{label}</text>
+        </g>
+      ))}
+    </svg>
+    <ul class="liabilities">
+      <li class="mc1">MC1R · Unintended pigmentation</li>
+      <li class="mc4">Central MC4R · Nausea</li>
+    </ul>
+  </div>
+  <div class="profile">
+    <h3>Modern receptor-focused drugs</h3>
+    <div class="presets" role="group" aria-label="Modern scaffold presets">
+      {profiles.map(({ name }, i) => (
+        <button type="button" data-preset={i} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+      ))}
+    </div>
+    {profiles.map(({ name, target, mode }, i) => (
+      <div data-profile={i} hidden={i !== 0}>
+        <svg viewBox="0 0 330 81" role="img" aria-labelledby={`modern-profile-${i}`}>
+          <title id={`modern-profile-${i}`}>{name} · {receptors[target]} {mode.toLowerCase()}</title>
+          {receptors.map((label, j) => (
+            <g class={`mc${j + 1}`} transform={`translate(${6 + j * 66} 0)`}>
+              <rect class={j === target ? 'accent' : 'line inactive'} y="14" width="54" height="22" rx="3" />
+              {j === target && <path class="sign" d={mode === 'Blockade' ? 'M22 29h10m-5-8v8' : 'M22 25h10m-5-5v10'} />}
+              <text class="tag accent" x="27" y="61" text-anchor="middle">{label}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    ))}
+    <p class="profile-note" aria-live="polite">
+      {profiles.map(({ note }, i) => <span data-profile={i} hidden={i !== 0}>{note}</span>)}
+    </p>
+  </div>
+  <figcaption>
+    Qualitative profiles. Filled bars show agonism (+) or blockade (⊥). Modern profiles highlight the clinical target.{' '}
+    <a href="/tools/selectivity">Inspect exact fold-gaps in the Selectivity visualizer →</a>
+  </figcaption>
+</figure>
+<style>
+  .profiles { overflow: hidden; font-family: var(--font-sans); }
+  .profile { padding: 0.95rem 1.1rem; }
+  .profile + .profile, figcaption { border-top: 1px solid var(--border); }
+  h3 { font-size: 0.95rem; font-weight: 700; }
+  p, figcaption { color: var(--text-muted); font-size: 0.8125rem; }
+  svg { max-width: 24rem; margin: 0.25rem auto 0; font-size: 15px; }
+  .inactive { stroke: var(--border) !important; }
+  .sign { stroke: var(--bg-elevated); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .liabilities, .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .liabilities li, button {
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.75rem;
+  }
+  .liabilities li { color: var(--receptor); }
+  .presets { margin-top: 0.5rem; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--accent-strong); }
+  .profile-note { min-block-size: 2.5em; }
+  figcaption { padding: 0.75rem 1.1rem; }
+  a { display: block; margin-top: 0.3rem; color: var(--accent-strong); }
+</style>
+<script>
+  for (const figure of document.querySelectorAll('[data-scaffolds]')) {
+    const presets = figure.querySelectorAll<HTMLButtonElement>('[data-preset]');
+    const profiles = figure.querySelectorAll<HTMLElement>('[data-profile]');
+    for (const preset of presets) {
+      preset.addEventListener('click', () => {
+        for (const button of presets) button.setAttribute('aria-pressed', String(button === preset));
+        for (const profile of profiles) profile.hidden = profile.dataset.profile !== preset.dataset.preset;
+      });
+    }
+  }
+</script>
