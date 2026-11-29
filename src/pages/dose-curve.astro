@@ -166,7 +166,7 @@ const faqs = [
       ? 1 - Math.exp(-0.5 * t)
       : (r.F! * r.ka!) / (r.ka! - r.ke!) * (Math.exp(-r.ke! * t) - Math.exp(-r.ka! * t));
 
-  // Normalise each route so its dose-1 peak hits the target height.
+  // Normalize each route so its dose-1 peak hits the target height.
   for (const r of routes) {
     let m = 0;
     for (let i = 0; i <= STEPS; i++) m = Math.max(m, rawAt(r, (T * i) / STEPS));
