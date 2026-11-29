@@ -43,7 +43,7 @@ const ogSlug =
 const hasCard = ogPages.some((p) => p.slug === ogSlug);
 const ogImage = new URL(`/og/${hasCard ? ogSlug : 'default'}.png`, site);
 
-// ---- Breadcrumb trail (hub-aware, labelled from the page manifest) ------
+// ---- Breadcrumb trail (hub-aware, labeled from the page manifest) ------
 const crumbs = breadcrumbs(Astro.url.pathname, title).map((c) => ({
   name: c.name,
   url: new URL(c.href, site).href,

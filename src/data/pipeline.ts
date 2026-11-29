@@ -8,8 +8,8 @@
 //   /bivamelagon          RM-718
 //   /receptors/mc3r       dual MC3R/MC4R agonists (710GO)
 //   /effects              biased / next-gen MC4R agonists; the discontinued obesity agonist
-//   /afamelanotide        the vitiligo programme (the condition has /vitiligo)
-//   /bremelanotide        the sexual-function programme (the condition has /sexual-function)
+//   /afamelanotide        the vitiligo program (the condition has /vitiligo)
+//   /bremelanotide        the sexual-function program (the condition has /sexual-function)
 //   /therapeutics#...     only when no condition page exists yet
 // When a row earns its own page, point `href` at it in the same change.
 export const stages = ['Preclinical', 'Phase 1', 'Phase 2', 'Phase 3', 'Approved'] as const;
@@ -197,7 +197,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Crinetics',
     stage: 3,
     status: 'active',
-    note: 'The first drug built to block a melanocortin receptor at the adrenal; Phase 2 cut adrenal androgens by up to ~80%; pivotal CALM-CAH Phase 3 and a paediatric Phase 2/3 dosing in 2026',
+    note: 'The first drug built to block a melanocortin receptor at the adrenal; Phase 2 cut adrenal androgens by up to ~80%; pivotal CALM-CAH Phase 3 and a pediatric Phase 2/3 dosing in 2026',
     href: '/atumelnant',
   },
   {

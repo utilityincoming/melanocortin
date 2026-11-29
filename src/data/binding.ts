@@ -13,7 +13,7 @@ export type Param = 'pKi' | 'pKd' | 'pIC50';
 export type BindAction = 'agonist' | 'antagonist';
 
 export interface Cell {
-  p: number; // representative value (midpoint of any range); drives size + colour
+  p: number; // representative value (midpoint of any range); drives size + color
   display: string; // e.g. "8.4" or "7.4–8.0"
   param: Param;
   action: BindAction;
@@ -132,9 +132,9 @@ export const bindingRefs: Record<number, string> = {
   12007532: 'MacNeil DJ, Howard AD, Guan X et al. (2002) The role of melanocortins in body weight regulation. Eur J Pharmacol 440:141–57.',
   10358030: 'Oosterom J, Nijenhuis WA, Schaaper WM et al. (1999) Conformation of the core sequence in melanocortin peptides directs MC3/MC4 selectivity. J Biol Chem 274:16853–60.',
   10493100: 'Adan RA, Szklarczyk AW, Oosterom J et al. (1999) Characterization of melanocortin receptor ligands on cloned brain melanocortin receptors. Eur J Pharmacol 378:249–58.',
-  7774675: 'Schiöth HB, Muceniece R, Wikberg JE, Chhajlani V (1995) Characterisation of melanocortin receptor subtypes by radioligand binding. Eur J Pharmacol 288:311–17.',
+  7774675: 'Schiöth HB, Muceniece R, Wikberg JE, Chhajlani V (1995) Characterization of melanocortin receptor subtypes by radioligand binding. Eur J Pharmacol 288:311–17.',
   8754753: 'Kapas S, Cammas FM, Hinson JP, Clark AJ (1996) Agonist and receptor binding properties of ACTH peptides using the cloned mouse ACTH receptor. Endocrinology 137:3291–4.',
-  8884876: 'Schiöth HB, Muceniece R, Wikberg JE (1996) Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol 79:161–5.',
+  8884876: 'Schiöth HB, Muceniece R, Wikberg JE (1996) Characterization of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol 79:161–5.',
   19646498: 'Kumar KG, Sutton GM, Dong JZ et al. (2009) Analysis of the therapeutic functions of novel melanocortin receptor agonists in MC3R- and MC4R-deficient mice. Peptides 30:1892–900.',
   22335602: 'Conde-Frieboes K, Thøgersen H, Lau JF et al. (2012) Characterization of long-acting, MC4R-selective α-MSH analogues. J Med Chem 55:1969–77.',
   2535874: 'Al-Obeidi F, Hruby VJ, Castrucci AM, Hadley ME (1989) Design of potent linear α-melanotropin 4-10 analogues. J Med Chem 32:174–79.',

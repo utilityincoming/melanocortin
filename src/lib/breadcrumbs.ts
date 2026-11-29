@@ -3,7 +3,7 @@
 //
 // Most content URLs are flat (/setmelanotide, /cachexia), so the trail cannot
 // be read off the path. Instead each page is placed under the hub that governs
-// it, using the grouping in siteindex.ts, and every crumb is labelled with the
+// it, using the grouping in siteindex.ts, and every crumb is labeled with the
 // page's canonical title from related.ts. Only pages that actually exist are
 // emitted as crumbs (no /selectivity/receptor step, which has no page).
 import { PAGES } from '../data/related';

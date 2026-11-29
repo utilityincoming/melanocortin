@@ -8,8 +8,10 @@ interface Props {
   variant?: 'full' | 'compact';
   /** Heading level for section titles (3 under an <h2>, 2 directly under the page <h1>). */
   level?: 2 | 3;
+  /** Full variant only: show this many pages per section, the rest behind a <details> toggle (links stay in the HTML). */
+  preview?: number;
 }
-const { variant = 'full', level = 3 } = Astro.props;
+const { variant = 'full', level = 3, preview } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
@@ -22,8 +24,13 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
           <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">
             {section.title}
           </H>
-          <ul class="mt-4 space-y-4">
-            {section.pages.map((p) => (
+          {(() => {
+            const shown = preview ? section.pages.slice(0, preview) : section.pages;
+            const rest = preview ? section.pages.slice(preview) : [];
+            return (
+              <>
+                <ul class="mt-4 space-y-4">
+            {shown.map((p) => (
               <li>
                 <a
                   href={p.href}
@@ -39,7 +46,35 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
                 </a>
               </li>
             ))}
-          </ul>
+                </ul>
+                {rest.length > 0 && (
+                  <details class="mt-4">
+                    <summary class="cursor-pointer text-sm font-medium text-[var(--accent)]">
+                      Show {rest.length} more in {section.title.toLowerCase()}
+                    </summary>
+                    <ul class="mt-4 space-y-4">
+            {rest.map((p) => (
+              <li>
+                <a
+                  href={p.href}
+                  class="group block no-underline"
+                  aria-current={p.href === path ? 'page' : undefined}
+                >
+                  <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">
+                    {p.title}
+                  </span>
+                  <span class="mt-0.5 block text-sm leading-snug text-[var(--text-muted)]">
+                    {p.blurb}
+                  </span>
+                </a>
+              </li>
+            ))}
+                    </ul>
+                  </details>
+                )}
+              </>
+            );
+          })()}
         </section>
       ))}
     </div>

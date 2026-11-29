@@ -7,7 +7,7 @@ const { receptor } = Astro.props;
 const facts = [
   { label: 'Tissue', value: receptor.tissue },
   { label: 'Key ligands', value: receptor.ligands },
-  ...(receptor.signalling ? [{ label: 'Signalling', value: receptor.signalling }] : []),
+  ...(receptor.signaling ? [{ label: 'Signaling', value: receptor.signaling }] : []),
   ...(receptor.accessory ? [{ label: 'Accessory protein', value: receptor.accessory }] : []),
   ...(receptor.gene ? [{ label: 'Gene', value: receptor.gene }] : []),
   { label: 'Function', value: receptor.function },

@@ -95,7 +95,7 @@ export const NETWORK: Record<string, NetworkLink[]> = {
       site: 'Tan Lines',
       title: 'Why redheads burn: the MC1R pigment switch',
       blurb:
-        'The pigment side of the same MC1R variants that reach into pain and anaesthesia.',
+        'The pigment side of the same MC1R variants that reach into pain and anesthesia.',
     },
   ],
   effects: [
