@@ -282,6 +282,13 @@ const pillars = [
 </BaseLayout>
 
 <style>
+  @media (min-width: 40rem) {
+    .home-intro .pillar-visual {
+      inline-size: min(100%, 28rem);
+      justify-self: center;
+    }
+  }
+
   @media (min-width: 64rem) {
     .home-intro .pillar-visual { grid-column: 2; grid-row: 1 / span 2; }
     .home-lede { align-self: end; }
