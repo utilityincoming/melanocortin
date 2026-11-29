@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SystemOverview from '../components/fig/SystemOverview.astro';
+import PomcPathways from '../components/home/PomcPathways.astro';
+import ScaffoldProfiles from '../components/home/ScaffoldProfiles.astro';
+import ClinicalGlyph from '../components/home/ClinicalGlyph.astro';
+import '../components/home/figures.css';
 import SiteIndex from '../components/SiteIndex.astro';
 import { ALL_PAGES } from '../data/siteindex';
 
@@ -17,6 +20,7 @@ const clinicalExamples = [
     status: 'FDA-approved treatment',
     title: 'The skin remembers light',
     body: 'Pigment is part of how skin adapts to its environment. MC1R gives medicine a way into that response. For adults with erythropoietic protoporphyria, the benefit of afamelanotide can be measured in a human unit: more time in direct sunlight without pain.',
+    receptor: 'MC1R' as const,
     href: '/afamelanotide',
     cta: 'Explore afamelanotide',
   },
@@ -24,6 +28,7 @@ const clinicalExamples = [
     status: 'Investigational',
     title: 'The quiet architecture of hormones',
     body: 'ACTH carries an instruction the adrenal gland reads through MC2R. In classic congenital adrenal hyperplasia, excess ACTH drives excess androgen production. Atumelnant is being studied to see whether blocking MC2R can reduce that burden.',
+    receptor: 'MC2R' as const,
     href: '/atumelnant',
     cta: 'Explore MC2R blockade',
   },
@@ -31,6 +36,7 @@ const clinicalExamples = [
     status: 'FDA-approved treatment',
     title: 'Beyond the body’s usual range',
     body: 'A drug can change the strength, duration, or selectivity of signaling. In certain rare forms of obesity, setmelanotide activates MC4R directly, engaging the satiety pathway downstream of disrupted signaling.',
+    receptor: 'MC4R' as const,
     href: '/setmelanotide',
     cta: 'Explore setmelanotide',
   },
@@ -86,7 +92,7 @@ const pillars = [
   description="Explore how melanocortin receptors shape pigmentation, appetite, and adrenal function, with cited guides to approved therapies and emerging research."
 >
   <!-- Hero -->
-  <section class="pillar-intro home-intro mx-auto max-w-6xl px-6 pt-12 pb-10 lg:pt-20 lg:pb-16">
+  <section class="home-figures pillar-intro home-intro mx-auto max-w-6xl px-6 pt-12 pb-10 lg:pt-20 lg:pb-16">
     <div class="home-lede">
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
         POMC → MC1R–MC5R · Melanocortin Science
@@ -99,7 +105,7 @@ const pillars = [
         connect POMC to skin pigmentation, adrenal cortisol and appetite.
       </p>
     </div>
-    <div class="pillar-visual"><SystemOverview /></div>
+    <div class="pillar-visual"><PomcPathways /></div>
     <div class="home-intro-links flex flex-wrap items-center gap-3">
       <a
         href="/system"
@@ -136,23 +142,26 @@ const pillars = [
   </section>
 
   <!-- Why now: the clinical translation -->
-  <section class="mx-auto max-w-5xl px-6 py-20">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Why now</p>
-    <h2 class="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight">
-      From basic endocrinology to a clinical drug class.
-    </h2>
-    <p class="mt-4 max-w-2xl leading-relaxed text-[var(--text-muted)]">
-      The receptors were cloned long before they could be drugged selectively:
-      early agonists hit several receptors at once, so nausea and pigmentation
-      came with the dose. Medicinal chemistry has since narrowed that spread —
-      receptor-selective peptides, oral small molecules,{' '}
-      <a href="/biased-agonism" class="text-[var(--accent)] underline decoration-dotted">biased agonists and tissue-restricted delivery</a>{' '}
-      — turning the system into approved drugs and a pipeline of selective
-      clinical programs.
-    </p>
+  <section class="home-figures mx-auto grid max-w-5xl items-start gap-8 px-6 py-20 md:grid-cols-2">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Why now</p>
+      <h2 class="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight">
+        From basic endocrinology to a clinical drug class.
+      </h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-[var(--text-muted)]">
+        The receptors were cloned long before they could be drugged selectively:
+        early agonists hit several receptors at once, so nausea and pigmentation
+        came with the dose. Medicinal chemistry has since narrowed that spread —
+        receptor-selective peptides, oral small molecules,{' '}
+        <a href="/biased-agonism" class="text-[var(--accent)] underline decoration-dotted">biased agonists and tissue-restricted delivery</a>{' '}
+        — turning the system into approved drugs and a pipeline of selective
+        clinical programs.
+      </p>
+    </div>
+    <ScaffoldProfiles />
   </section>
   <!-- Clinical examples -->
-  <section class="mx-auto max-w-5xl px-6 py-20">
+  <section class="home-figures mx-auto max-w-5xl px-6 py-20">
     <h2 class="max-w-3xl font-serif text-3xl font-semibold tracking-tight">
       What changes when we change the signal?
     </h2>
@@ -160,6 +169,7 @@ const pillars = [
       {
         clinicalExamples.map((example) => (
           <a href={example.href} class="plate group flex flex-col p-6 no-underline">
+            <ClinicalGlyph receptor={example.receptor} />
             <span class="font-mono text-xs uppercase tracking-wide text-[var(--accent)]">
               {example.status}
             </span>
