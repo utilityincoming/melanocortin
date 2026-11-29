@@ -1,12 +1,13 @@
 // The full site index: every public page, grouped for readers and crawlers.
-// Rendered on the homepage (with blurbs) and in the footer of every page
-// (titles only). Titles and blurbs come from PAGES in related.ts, so there is
+// Rendered on the homepage and on /directory, which the footer of every page
+// links to. Titles and blurbs come from PAGES in related.ts, so there is
 // one place to edit copy; this file only decides grouping and order.
 //
 // Why this exists: Search Console showed most pages "Discovered – currently
 // not indexed" and a dozen "unknown to Google" despite a clean sitemap. The
 // homepage linked to 13 pages and several pages had 1–3 internal inbound links.
-// A sitewide index gives every page a link from every other page.
+// The index keeps every page within two clicks of every other page
+// (footer → /directory → page) without repeating it in every footer.
 
 import { PAGES, type PageMeta } from './related';
 
@@ -97,12 +98,11 @@ export const SITE_INDEX: IndexSection[] = [
       'oral-peptides',
       'mc1r-selectivity',
       'receptor-antibodies',
-      'dose-curve',
     ),
   },
   {
     title: 'Data & tools',
-    pages: pick('binding-matrix', 'selectivity', 'explorer', 'glossary'),
+    pages: pick('binding-matrix', 'selectivity', 'explorer', 'dose-curve', 'glossary'),
   },
   {
     title: 'About',

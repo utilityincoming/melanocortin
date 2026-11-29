@@ -1,38 +1,103 @@
 ---
-import SiteIndex from './SiteIndex.astro';
+// Curated pillar footer. The full ~75-page index lives at /directory (and on
+// the homepage), linked from column 4, so every page stays within two clicks
+// without repeating the whole directory on every page.
+import { ALL_PAGES } from '../data/siteindex';
 
 const year = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const columns: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: 'Core biology',
+    links: [
+      { href: '/system', label: 'The melanocortin system' },
+      { href: '/pomc', label: 'POMC cleavage tree' },
+      { href: '/receptors', label: 'The five receptors (MC1R–MC5R)' },
+      { href: '/receptors/mc1r', label: 'MC1R: pigment & inflammation' },
+      { href: '/receptors/mc4r', label: 'MC4R: appetite & body weight' },
+      { href: '/alpha-msh', label: 'α-MSH, the prototype peptide' },
+    ],
+  },
+  {
+    title: 'Therapeutics & pipeline',
+    links: [
+      { href: '/therapeutics', label: 'Therapeutics & the frontier' },
+      { href: '/pipeline', label: 'The melanocortin pipeline' },
+      { href: '/setmelanotide', label: 'Setmelanotide (Imcivree)' },
+      { href: '/afamelanotide', label: 'Afamelanotide (Scenesse)' },
+      { href: '/bremelanotide', label: 'Bremelanotide (PT-141)' },
+      { href: '/therapeutics#frontier', label: 'Oral & next-generation candidates' },
+    ],
+  },
+  {
+    title: 'Data & tools',
+    links: [
+      { href: '/binding-matrix', label: 'The binding matrix' },
+      { href: '/selectivity', label: 'Selectivity visualizer' },
+      { href: '/explorer', label: 'Receptor–ligand explorer' },
+      { href: '/dose-curve', label: 'Dose, delivery & the peak' },
+      { href: '/conditions', label: 'The conditions map' },
+    ],
+  },
+  {
+    title: 'Reference & governance',
+    links: [
+      { href: '/directory', label: `Complete site index (${ALL_PAGES.length} pages)` },
+      { href: '/glossary', label: 'Glossary' },
+      { href: '/about', label: 'Editorial standards' },
+      { href: '/why-melanocortins', label: 'Why melanocortins' },
+      { href: '/fearfully-and-wonderfully-made', label: 'Fearfully and Wonderfully Made' },
+    ],
+  },
+];
 ---
 
 <footer class="mt-24 border-t border-[var(--border)]">
-  <div class="mx-auto max-w-5xl px-6 py-10 text-sm text-[var(--text-muted)]">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-      <div class="max-w-sm">
+  <div class="mx-auto max-w-5xl px-6 py-12 text-sm text-[var(--text-muted)]">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        columns.map((col) => (
+          <nav aria-label={col.title}>
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-[var(--text)]">
+              {col.title}
+            </h2>
+            <ul class="mt-4 space-y-2">
+              {col.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    class="no-underline hover:text-[var(--accent)]"
+                    aria-current={l.href === path ? 'page' : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 border-t border-[var(--border)] pt-6 text-xs leading-relaxed sm:flex sm:items-start sm:justify-between sm:gap-10">
+      <div class="max-w-md">
         <p class="font-serif text-base text-[var(--text)]">melanocortin.com</p>
-        <p class="mt-2 font-serif text-[0.95rem] leading-relaxed italic">
+        <p class="mt-2 font-serif text-[0.9rem] italic leading-relaxed">
           An open, citation-first reference on the melanocortin system — POMC,
-          the MC1R–MC5R receptors, and the therapeutics that target them.
+          MC1R–MC5R, and the therapeutics that target them.
         </p>
       </div>
-      <nav class="flex flex-col gap-2" aria-label="Footer">
-        <a href="/system" class="no-underline hover:text-[var(--accent)]">The system</a>
-        <a href="/receptors" class="no-underline hover:text-[var(--accent)]">Receptors</a>
-        <a href="/therapeutics" class="no-underline hover:text-[var(--accent)]">Therapeutics</a>
-        <a href="/about" class="no-underline hover:text-[var(--accent)]">Editorial standards</a>
-      </nav>
-    </div>
-    <nav class="mt-10 border-t border-[var(--border)] pt-8 text-sm" aria-label="All pages">
-      <SiteIndex variant="compact" />
-    </nav>
-    <div class="mt-8 border-t border-[var(--border)] pt-6 text-xs leading-relaxed">
-      <p>
-        Educational resource only — not medical advice, diagnosis, or treatment.
-        Always consult a qualified clinician.
-      </p>
-      <p class="mt-2">
-        © {year} melanocortin.com · Content licensed{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" class="quiet">CC BY 4.0</a>
-      </p>
+      <div class="mt-6 max-w-sm sm:mt-0 sm:text-right">
+        <p>
+          Educational resource only — not medical advice, diagnosis, or treatment.
+          Always consult a qualified clinician.
+        </p>
+        <p class="mt-2">
+          © {year} melanocortin.com · Content licensed{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" class="quiet">CC BY 4.0</a>
+        </p>
+      </div>
     </div>
   </div>
 </footer>

@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 import References from '../components/References.astro';
 import PigmentSwitch from '../components/PigmentSwitch.astro';
 
@@ -167,6 +168,8 @@ const references = [
       and the <a href="/about">editorial standards</a>.
     </p>
   </div>
+
+  <RelatedPages slug="why-melanocortins" />
 
   <References items={references} />
 </PageLayout>

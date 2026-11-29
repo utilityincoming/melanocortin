@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
 import { receptors } from '../data/receptors';
 import {
@@ -118,6 +119,7 @@ const data = {
     </p>
 
     <script type="application/json" id="ex-data" set:html={JSON.stringify(data)} />
+    <RelatedPages slug="explorer" heading="Related mechanisms & tools" />
   </section>
 </BaseLayout>
 

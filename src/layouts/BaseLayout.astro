@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
 import { lastmod } from '../lib/pagedates.mjs';
+import { breadcrumbs } from '../lib/breadcrumbs';
 import Analytics from '@vercel/analytics/astro';
 
 interface Props {
@@ -42,32 +43,11 @@ const ogSlug =
 const hasCard = ogPages.some((p) => p.slug === ogSlug);
 const ogImage = new URL(`/og/${hasCard ? ogSlug : 'default'}.png`, site);
 
-// ---- Breadcrumb trail from the path -------------------------------------
-const SEG_LABELS: Record<string, string> = {
-  system: 'The melanocortin system',
-  receptors: 'Receptors',
-  therapeutics: 'Therapeutics',
-  effects: 'Effects',
-  glossary: 'Glossary',
-  conditions: 'Conditions',
-  'rheumatoid-arthritis': 'Rheumatoid arthritis',
-  'congenital-adrenal-hyperplasia': 'Congenital adrenal hyperplasia',
-  'cushings-disease': 'Cushing’s disease',
-  about: 'Editorial standards',
-  melanotan: 'Melanotan',
-  bremelanotide: 'Bremelanotide',
-};
-const labelFor = (seg: string) =>
-  SEG_LABELS[seg] ??
-  (/^mc\dr$/i.test(seg) ? seg.toUpperCase() : seg.charAt(0).toUpperCase() + seg.slice(1));
-
-const segments = Astro.url.pathname.split('/').filter(Boolean);
-const crumbs = [{ name: 'Home', url: site.href }];
-let acc = '';
-for (const seg of segments) {
-  acc += `/${seg}`;
-  crumbs.push({ name: labelFor(seg), url: new URL(acc, site).href });
-}
+// ---- Breadcrumb trail (hub-aware, labelled from the page manifest) ------
+const crumbs = breadcrumbs(Astro.url.pathname, title).map((c) => ({
+  name: c.name,
+  url: new URL(c.href, site).href,
+}));
 
 // ---- JSON-LD graph ------------------------------------------------------
 const orgId = new URL('/#organization', site).href;
