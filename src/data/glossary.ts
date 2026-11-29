@@ -509,7 +509,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Hypoactive sexual desire disorder (HSDD)',
-    def: 'Persistent, distressing low sexual desire not explained by another condition; bremelanotide is approved for the acquired, generalised form in premenopausal women.',
+    def: 'Persistent, distressing low sexual desire not explained by another condition; bremelanotide is approved for the acquired, generalized form in premenopausal women.',
     href: '/bremelanotide',
   },
 
