@@ -20,7 +20,6 @@ const info = {
     <circle class="accent" cx="148" cy="80" r="2" />
     <circle class="accent" cx="158" cy="76" r="2" />
     <circle class="accent" cx="169" cy="73" r="2" />
-    <text class="detail" x="164" y="54">Eumelanin</text>
     <text class="detail" x="116" y="27">UV</text>
   </>}
   {receptor === 'MC2R' && <>
@@ -29,7 +28,6 @@ const info = {
     <path class="line anatomy" d="M16 61h20m27 0h160M16 73h20m27 0h160M54 100h54m-4-4 4 4-4 4" />
     <path class="line" d="M39 56v21q4 8 8 0V58q4-8 8 0v18q4 9 8 0V56" />
     <text class="detail" x="116" y="104">↓ Androgen synthesis</text>
-    <text class="detail" x="81" y="55">Adrenal cortex membrane</text>
   </>}
   {receptor === 'MC4R' && <>
     <text class="detail" x="18" y="22">Setmelanotide</text>
@@ -38,7 +36,6 @@ const info = {
     <ellipse class="node" cx="59" cy="78" rx="11" ry="8" />
     <path class="line" d="M50 54v10m6-10v8m6-8v8m82-30h53m-4-4 4 4-4 4" />
     <text class="detail" x="205" y="36">Satiety</text>
-    <text class="detail" x="81" y="102">Hypothalamic neuron</text>
   </>}
   <g transform="translate(18 112)">
     <rect class="node" width="68" height="20" rx="4" />
@@ -47,7 +44,14 @@ const info = {
   </g>
 </svg>
 <style>
-  .glyph { margin-bottom: 1rem; background: var(--bg); border-radius: 0.4rem; font-size: 11px; padding: 0.3rem; }
+  .glyph {
+    inline-size: min(100%, 10.875rem);
+    margin-bottom: 0.875rem;
+    background: var(--bg);
+    border-radius: 0.4rem;
+    font-size: 13px;
+    padding: 0.25rem;
+  }
   .anatomy { --receptor: var(--text-muted); }
-  .detail { font-size: 9px; }
+  .detail { font-size: 10px; }
 </style>

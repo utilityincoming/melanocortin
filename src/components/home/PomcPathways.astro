@@ -1,14 +1,17 @@
 ---
 import Figure from '../Figure.astro';
 
+const diagramWidth = 420;
+const diagramHeight = 401;
+const nodeHeight = 36;
 const nodes = [
   { label: 'PC1/3', x: 168, y: 72, w: 84, path: 'adrenal skin appetite', note: 'PC1/3 releases ACTH and other fragments from the POMC precursor.' },
   { label: 'ACTH', x: 168, y: 128, w: 84, path: 'adrenal skin appetite', note: 'ACTH activates adrenal MC2R and can also serve as a precursor to α-MSH.' },
   { label: 'PC2', x: 248, y: 218, w: 74, path: 'skin appetite', note: 'PC2 initiates further ACTH processing in tissues that express the enzyme.' },
-  { label: 'α-MSH', x: 248, y: 274, w: 74, path: 'skin appetite', note: 'α-MSH helps regulate pigmentation and inflammation through MC1R and appetite through MC4R.' },
-  { label: 'MC2R', x: 15, y: 338, w: 112, path: 'adrenal', color: 'mc2', note: 'ACTH activates adrenal MC2R to stimulate cortisol production.' },
-  { label: 'MC1R', x: 154, y: 338, w: 112, path: 'skin', color: 'mc1', note: 'MC1R signaling promotes eumelanin production and modulates inflammatory responses.' },
-  { label: 'MC4R', x: 293, y: 338, w: 112, path: 'appetite', color: 'mc4', note: 'Hypothalamic MC4R signaling promotes satiety and helps regulate energy balance.' },
+  { label: 'α-MSH', x: 248, y: 264, w: 74, path: 'skin appetite', note: 'α-MSH helps regulate pigmentation and inflammation through MC1R and appetite through MC4R.' },
+  { label: 'MC2R', x: 15, y: 314, w: 112, path: 'adrenal', color: 'mc2', note: 'ACTH activates adrenal MC2R to stimulate cortisol production.' },
+  { label: 'MC1R', x: 154, y: 314, w: 112, path: 'skin', color: 'mc1', note: 'MC1R signaling promotes eumelanin production and modulates inflammatory responses.' },
+  { label: 'MC4R', x: 293, y: 314, w: 112, path: 'appetite', color: 'mc4', note: 'Hypothalamic MC4R signaling promotes satiety and helps regulate energy balance.' },
 ];
 const resting = 'Explore an enzyme, peptide, or receptor to trace its signaling path.';
 ---
@@ -16,7 +19,7 @@ const resting = 'Explore an enzyme, peptide, or receptor to trace its signaling 
 <Figure source="Harno et al. · Physiological Reviews (2018)">
   <div class="pathways plate" data-pomc>
     <div class="diagram">
-      <svg viewBox="0 0 420 425" role="img" aria-labelledby="home-pomc-title home-pomc-desc">
+      <svg viewBox={`0 0 ${diagramWidth} ${diagramHeight}`} role="img" aria-labelledby="home-pomc-title home-pomc-desc">
         <title id="home-pomc-title">Tissue-specific POMC processing</title>
         <desc id="home-pomc-desc">PC1/3 releases ACTH from POMC. In anterior pituitary corticotrophs, ACTH is secreted and activates adrenal MC2R, stimulating cortisol. In PC2-expressing tissues such as the hypothalamus and skin, further ACTH processing yields alpha-MSH, which signals through MC1R and MC4R. Beta- and gamma-MSH can arise from other POMC fragments, depending on tissue.</desc>
         <g text-anchor="middle">
@@ -27,29 +30,29 @@ const resting = 'Explore an enzyme, peptide, or receptor to trace its signaling 
           <path class="line" stroke-dasharray="2 3" d="M107 30v21m44-21v21m37-21v21m53-21v21m58-21v21" />
           <path class="line" d="M210 49v20m-4-4 4 4 4-4M210 108v17m-4-4 4 4 4-4M210 164v15" />
           <g data-path="adrenal" class="mc2">
-            <path class="line" d="M210 179H71v12M71 223v112m-4-4 4 4 4-4M71 375v10" />
+            <path class="line" d="M210 179H71v12M71 223v88m-4-4 4 4 4-4M71 351v10" />
             <text x="71" y="204" class="tissue">Anterior pituitary</text>
             <text x="71" y="219" class="tissue">corticotrophs</text>
-            <text x="71" y="398">Adrenal</text><text x="71" y="414">cortisol</text>
+            <text x="71" y="374">Adrenal</text><text x="71" y="390">cortisol</text>
           </g>
           <g data-path="skin appetite">
-            <path class="line" d="M210 179h75v12m0 19v5m-4-4 4 4 4-4M285 254v17m-4-4 4 4 4-4M285 310v12" />
+            <path class="line" d="M210 179h75v12m0 19v5m-4-4 4 4 4-4M285 254v7m-4-4 4 4 4-4M285 300v6" />
             <text x="285" y="204" class="tissue">Hypothalamus, skin &amp; periphery</text>
             <rect class="node" x="329" y="216" width="84" height="39" rx="5" stroke-dasharray="2 3" />
             <text x="371" y="232" class="tissue">β- / γ-MSH</text>
             <text x="371" y="246" class="fragment">other fragments</text>
           </g>
           <g data-path="skin" class="mc1">
-            <path class="line" d="M285 322h-75v13m-4-4 4 4 4-4M210 375v10" />
-            <text x="210" y="398">Pigmentation</text><text x="210" y="414">&amp; inflammation</text>
+            <path class="line" d="M285 306h-75v5m-4-4 4 4 4-4M210 351v10" />
+            <text x="210" y="374">Pigmentation</text><text x="210" y="390">&amp; inflammation</text>
           </g>
           <g data-path="appetite" class="mc4">
-            <path class="line" d="M285 322h64v13m-4-4 4 4 4-4M349 375v10" />
-            <text x="349" y="398">Appetite &amp;</text><text x="349" y="414">energy balance</text>
+            <path class="line" d="M285 306h64v5m-4-4 4 4 4-4M349 351v10" />
+            <text x="349" y="374">Appetite &amp;</text><text x="349" y="390">energy balance</text>
           </g>
           {nodes.map(({ label, x, y, w, path, color }) => (
             <g class={color} data-path={path}>
-              <rect class="node" x={x} y={y} width={w} height="36" rx="5" />
+              <rect class="node" x={x} y={y} width={w} height={nodeHeight} rx="5" />
               <text class="tag accent" x={x + w / 2} y={y + 23}>{label}</text>
             </g>
           ))}
@@ -58,7 +61,7 @@ const resting = 'Explore an enzyme, peptide, or receptor to trace its signaling 
       {nodes.map(({ label, x, y, w, path, note }) => (
         <button type="button" aria-label={label} aria-pressed="false"
           data-control={label} data-routes={path} data-note={note}
-          style={`left:${x / 4.2}%;top:${y / 4.25}%;width:${w / 4.2}%;height:${36 / 4.25}%`}></button>
+          style={`left:${x / diagramWidth * 100}%;top:${y / diagramHeight * 100}%;width:${w / diagramWidth * 100}%;height:${nodeHeight / diagramHeight * 100}%`}></button>
       ))}
     </div>
     <p class="readout ui-sans" aria-live="polite" data-resting={resting}>{resting}</p>
@@ -81,7 +84,10 @@ const resting = 'Explore an enzyme, peptide, or receptor to trace its signaling 
     line-height: 1.4;
     margin: 0.5rem 0 0;
     min-block-size: 3.75rem;
-    padding: 0.65rem 0.25rem 0;
+    padding: 0.45rem 0.25rem 0;
+  }
+  @media (min-width: 64rem) {
+    .readout { min-block-size: 2.85rem; }
   }
 </style>
 
