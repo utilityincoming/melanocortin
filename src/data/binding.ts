@@ -1,24 +1,29 @@
 // Quantitative binding/potency matrix for the melanocortin receptors.
 //
-// Every value is a curated affinity (pKi / pKd) or functional potency (pIC50)
-// taken from the IUPHAR/BPS Guide to PHARMACOLOGY (guidetopharmacology.org),
-// which traces each figure to a primary paper (PMID given per cell). Values are
-// human unless a `species` flag says otherwise. Higher p = tighter binding /
-// greater potency (p = −log10 of the molar affinity, so p 9 ≈ 1 nM, p 6 ≈ 1 µM).
-// These are representative literature values, not a meta-analysis; assay system
-// and radioligand differ between sources. Blank cells = no curated value.
+// Checked against the IUPHAR/BPS Guide to PHARMACOLOGY interactions export
+// v2026.3.1 and the primary literature where indicated. p = −log10(molar value).
+// Species means receptor species. Blank cells have no measurement in this matrix.
 import type { Ligand, ReceptorId } from './ligands';
 
 export type Param = 'pKi' | 'pKd' | 'pIC50';
+export type ReceptorSpecies = 'human' | 'mouse' | 'rat' | 'mixed' | 'uncertain';
 export type BindAction = 'agonist' | 'antagonist';
 
 export interface Cell {
-  p: number; // representative value (midpoint of any range); drives size + colour
+  p: number; // representative value (midpoint of any range); drives size + color
   display: string; // e.g. "8.4" or "7.4–8.0"
   param: Param;
   action: BindAction;
-  species?: 'mouse' | 'rat'; // omitted = human
+  species?: ReceptorSpecies; // omitted = human in the cited record
   pmid: number;
+  otherPmids?: number[]; // additional sources listed for the same curated record
+  nM?: number; // molar value transcribed from the primary report
+  lowerLimit?: boolean; // original concentration is reported as greater than this limit
+  panel?: 'kumar-2009' | 'conde-frieboes-2012'; // comparable human Ki assay panels only
+  note?: string;
+  competition?: boolean; // IC50 of radioligand displacement where identified
+  verifiedPrimary?: boolean; // measurement verified in the primary report
+
 }
 
 export interface BindingRow {
@@ -38,8 +43,8 @@ export const bindingRows: BindingRow[] = [
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
     cells: {
       MC1R: { p: 8.4, display: '8.4', param: 'pIC50', action: A, pmid: 12007532 },
-      MC3R: { p: 8.2, display: '8.0–8.4', param: 'pKi', action: A, pmid: 10358030 },
-      MC4R: { p: 7.7, display: '7.4–8.0', param: 'pKi', action: A, pmid: 10493100 },
+      MC3R: { p: 8.2, display: '8.0–8.4', param: 'pKi', action: A, species: 'uncertain', pmid: 10358030, otherPmids: [10493100], note: 'The curated range includes a rat-receptor study; the receptor species for each endpoint could not be resolved.' },
+      MC4R: { p: 7.7, display: '7.4–8.0', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306], note: 'Curated range cites studies using rat and human MC4R.' },
       MC5R: { p: 6.9, display: '6.9', param: 'pKd', action: A, pmid: 12007532 },
     },
   },
@@ -50,64 +55,64 @@ export const bindingRows: BindingRow[] = [
     },
   },
   {
-    id: 'acth', name: 'ACTH', kind: 'endogenous', role: 'the only MC2R ligand', href: '/acth',
+    id: 'acth', name: 'ACTH', kind: 'endogenous', role: 'physiological MC2R agonist', href: '/acth',
     cells: {
       MC1R: { p: 8.6, display: '8.6', param: 'pKi', action: A, pmid: 7774675 },
-      MC2R: { p: 9.8, display: '9.8', param: 'pKd', action: A, species: 'mouse', pmid: 8754753 },
-      MC3R: { p: 7.1, display: '7.1', param: 'pKi', action: A, pmid: 7774675 },
-      MC4R: { p: 6.2, display: '6.2', param: 'pKi', action: A, pmid: 8884876 },
-      MC5R: { p: 5.0, display: '5.0', param: 'pKi', action: A, pmid: 7774675 },
+      MC2R: { p: 9 - Math.log10(0.84), display: '9.08', param: 'pKd', action: A, species: 'mouse', pmid: 8754753, nM: 0.84, verifiedPrimary: true, note: 'Full-length ACTH(1–39), radioligand displacement and Scatchard analysis in HeLa cells expressing mouse MC2R.' },
+      MC3R: { p: 7.06, display: '7.06', param: 'pKi', action: A, pmid: 7774675 },
+      MC4R: { p: 6.16, display: '6.16', param: 'pKi', action: A, pmid: 8884876 },
+      MC5R: { p: 5.0, display: '<5.0', param: 'pKi', action: A, pmid: 7774675, lowerLimit: true },
     },
   },
   {
     id: 'afamelanotide', name: 'Afamelanotide', kind: 'approved', role: 'superpotent, broad', href: '/afamelanotide',
     cells: {
-      MC1R: { p: 10.0, display: '10.0', param: 'pIC50', action: A, pmid: 12007532 },
-      MC3R: { p: 8.9, display: '8.9', param: 'pKi', action: A, pmid: 10493100 },
-      MC4R: { p: 8.65, display: '8.5–8.8', param: 'pKi', action: A, pmid: 10493100 },
+      MC1R: { p: 10.0, display: '10.0', param: 'pIC50', action: A, pmid: 12007532, otherPmids: [3286233] },
+      MC3R: { p: 8.9, display: '8.9', param: 'pKi', action: A, species: 'rat', pmid: 10493100 },
+      MC4R: { p: 8.65, display: '8.5–8.8', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306, 6777774], note: 'Curated range cites studies using rat and human MC4R, plus an earlier ligand characterization.' },
       MC5R: { p: 9.0, display: '9.0', param: 'pIC50', action: A, pmid: 12007532 },
     },
   },
   {
     id: 'melanotan-2', name: 'Melanotan II', kind: 'unapproved', role: 'broad agonist', href: '/melanotan',
     cells: {
-      MC1R: { p: 9.4, display: '9.4', param: 'pIC50', action: A, pmid: 12007532 },
-      MC3R: { p: 8.3, display: '8.3', param: 'pKi', action: A, pmid: 10493100 },
-      MC4R: { p: 8.5, display: '8.2–8.8', param: 'pKi', action: A, pmid: 2535874 },
+      MC1R: { p: 9.4, display: '9.4', param: 'pIC50', action: A, pmid: 12007532, otherPmids: [2535874] },
+      MC3R: { p: 8.3, display: '8.3', param: 'pKi', action: A, species: 'rat', pmid: 10493100 },
+      MC4R: { p: 8.5, display: '8.2–8.8', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306, 2535874], note: 'The curated range spans rat and human MC4R studies; the 1989 paper predates receptor cloning.' },
       MC5R: { p: 9.0, display: '9.0', param: 'pIC50', action: A, pmid: 12007532 },
     },
   },
   {
     id: 'bremelanotide', name: 'Bremelanotide', kind: 'approved', role: 'MC4R-preferring', href: '/bremelanotide',
     cells: {
-      MC1R: { p: 8.2, display: '8.2', param: 'pKi', action: A, pmid: 22335602 },
-      MC3R: { p: 7.3, display: '7.3', param: 'pKi', action: A, pmid: 22335602 },
-      MC4R: { p: 9.6, display: '9.6', param: 'pKi', action: A, pmid: 22335602 },
-      MC5R: { p: 7.8, display: '7.8', param: 'pKi', action: A, pmid: 22335602 },
+      MC1R: { p: 8.19, display: '8.19', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
+      MC3R: { p: 7.28, display: '7.28', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
+      MC4R: { p: 9.60, display: '9.60', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
+      MC5R: { p: 7.77, display: '7.77', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
     },
   },
   {
     id: 'setmelanotide', name: 'Setmelanotide', kind: 'approved', role: 'MC4R drug, broad binder', href: '/setmelanotide',
     cells: {
-      MC1R: { p: 8.4, display: '8.4', param: 'pKi', action: A, pmid: 19646498 },
-      MC3R: { p: 8.0, display: '8.0', param: 'pKi', action: A, pmid: 19646498 },
-      MC4R: { p: 8.7, display: '8.7', param: 'pKi', action: A, pmid: 19646498 },
-      MC5R: { p: 6.4, display: '6.4', param: 'pKi', action: A, pmid: 19646498 },
+      MC1R: { p: 9 - Math.log10(3.9), display: '8.41', param: 'pKi', action: A, pmid: 19646498, nM: 3.9, panel: 'kumar-2009', verifiedPrimary: true },
+      MC3R: { p: 9 - Math.log10(10), display: '8.00', param: 'pKi', action: A, pmid: 19646498, nM: 10, panel: 'kumar-2009', verifiedPrimary: true },
+      MC4R: { p: 9 - Math.log10(2.1), display: '8.68', param: 'pKi', action: A, pmid: 19646498, nM: 2.1, panel: 'kumar-2009', verifiedPrimary: true },
+      MC5R: { p: 9 - Math.log10(430), display: '6.37', param: 'pKi', action: A, pmid: 19646498, nM: 430, panel: 'kumar-2009', verifiedPrimary: true },
     },
   },
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: { p: 7.7, display: '7.7', param: 'pIC50', action: X, pmid: 9819197 },
-      MC4R: { p: 9.3, display: '9.3', param: 'pIC50', action: X, pmid: 9299416 },
-      MC5R: { p: 6.5, display: '6.5', param: 'pIC50', action: X, pmid: 9892020 },
+      MC3R: { p: 7.7, display: '7.7', param: 'pIC50', action: X, pmid: 9819197, competition: true },
+      MC4R: { p: 9.3, display: '9.3', param: 'pIC50', action: X, pmid: 9299416, competition: true },
+      MC5R: { p: 6.5, display: '6.5', param: 'pIC50', action: X, pmid: 9892020, competition: true },
     },
   },
   {
     id: 'asip', name: 'Agouti (ASIP)', kind: 'endogenous', role: 'the pigment brake', href: '/asip',
     cells: {
-      MC1R: { p: 8.6, display: '8.6', param: 'pKd', action: X, species: 'mouse', pmid: 7935841 },
-      MC3R: { p: 6.7, display: '6.7', param: 'pIC50', action: X, species: 'mouse', pmid: 9454589 },
+      MC1R: { p: 8.6, display: '8.6', param: 'pKd', action: X, species: 'mouse', pmid: 7935841, otherPmids: [9454589] },
+      MC3R: { p: 6.7, display: '6.7', param: 'pIC50', action: X, species: 'mouse', pmid: 9454589, competition: true },
       MC4R: { p: 7.3, display: '7.3', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
       MC5R: { p: 4.9, display: '4.9', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
     },
@@ -127,20 +132,57 @@ export function toNanomolar(p: number): string {
   return `${nM.toPrecision(2)} nM`;
 }
 
-// Primary sources, keyed by PMID (each cell points at one).
+const ligandIds: Record<string, number> = {
+  'a-msh': 1320, 'g-msh': 1333, acth: 3633, afamelanotide: 1324, 'melanotan-2': 1323,
+  bremelanotide: 10408, setmelanotide: 9272, agrp: 1335, asip: 1329,
+};
+
+export const bindingExport = 'https://www.guidetopharmacology.org/DATA/interactions.csv';
+export const ligandEvidenceUrl = (id: string) =>
+  `https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=${ligandIds[id]}`;
+
+const panelAssays = {
+  'kumar-2009': 'Radioligand binding in CHO-K1 cells expressing human receptors (Table 1).',
+  'conde-frieboes-2012': 'Radioligand displacement in BHK570 cell membranes expressing human receptors.',
+};
+
+export const assayNote = (cell: Cell) => cell.note ?? (cell.panel ? panelAssays[cell.panel] : undefined);
+export const measurementType = (cell: Cell) => cell.param !== 'pIC50' ? 'Binding affinity' :
+  cell.competition ? 'Binding inhibition' : 'IC₅₀ assay not specified';
+export const receptorSpecies = (cell: Cell) => ({
+  human: 'Human receptor', mouse: 'Mouse receptor', rat: 'Rat receptor',
+  mixed: 'Mixed receptor species', uncertain: 'Receptor species unresolved',
+})[cell.species ?? 'human'];
+export const measurementLabel = (cell: Cell) => ({
+  pKi: 'Kᵢ', pKd: 'Kᴅ', pIC50: 'IC₅₀',
+})[cell.param];
+
+export function concentration(cell: Cell): string {
+  if (cell.nM !== undefined) return `${cell.nM} nM`;
+  if (cell.lowerLimit) return `> ${toNanomolar(cell.p)}`;
+  if (cell.display.includes('–')) {
+    return cell.display.split('–').reverse().map(p => toNanomolar(Number(p))).join(' to ');
+  }
+  return `≈ ${toNanomolar(cell.p)}`;
+}
+
+// References identified by the primary report or listed on the curated record.
 export const bindingRefs: Record<number, string> = {
-  12007532: 'MacNeil DJ, Howard AD, Guan X et al. (2002) The role of melanocortins in body weight regulation. Eur J Pharmacol 440:141–57.',
-  10358030: 'Oosterom J, Nijenhuis WA, Schaaper WM et al. (1999) Conformation of the core sequence in melanocortin peptides directs MC3/MC4 selectivity. J Biol Chem 274:16853–60.',
-  10493100: 'Adan RA, Szklarczyk AW, Oosterom J et al. (1999) Characterization of melanocortin receptor ligands on cloned brain melanocortin receptors. Eur J Pharmacol 378:249–58.',
-  7774675: 'Schiöth HB, Muceniece R, Wikberg JE, Chhajlani V (1995) Characterisation of melanocortin receptor subtypes by radioligand binding. Eur J Pharmacol 288:311–17.',
-  8754753: 'Kapas S, Cammas FM, Hinson JP, Clark AJ (1996) Agonist and receptor binding properties of ACTH peptides using the cloned mouse ACTH receptor. Endocrinology 137:3291–4.',
-  8884876: 'Schiöth HB, Muceniece R, Wikberg JE (1996) Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol 79:161–5.',
-  19646498: 'Kumar KG, Sutton GM, Dong JZ et al. (2009) Analysis of the therapeutic functions of novel melanocortin receptor agonists in MC3R- and MC4R-deficient mice. Peptides 30:1892–900.',
-  22335602: 'Conde-Frieboes K, Thøgersen H, Lau JF et al. (2012) Characterization of long-acting, MC4R-selective α-MSH analogues. J Med Chem 55:1969–77.',
-  2535874: 'Al-Obeidi F, Hruby VJ, Castrucci AM, Hadley ME (1989) Design of potent linear α-melanotropin 4-10 analogues. J Med Chem 32:174–79.',
-  9819197: 'Rosenfeld RD, Zeni L, Welcher AA et al. (1998) Characterization of bacterially expressed human agouti-related protein. Biochemistry 37:16041–52.',
-  9299416: 'Fong TM, Mao C, MacNeil T et al. (1997) ART (agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun 237:629–31.',
-  9892020: 'Yang YK, Thompson DA, Dickinson CJ et al. (1999) Characterization of agouti-related protein binding to melanocortin receptors. Mol Endocrinol 13:148–55.',
-  7935841: 'Lu D, Willard D, Patel IR et al. (1994) Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature 371:799–802.',
-  9454589: 'Kiefer LL, Veal JM, Mountjoy KG, Wilkison WO (1998) Melanocortin receptor binding determinants in the agouti protein. Biochemistry 37:991–7.',
+  12007532: "MacNeil DJ et al. The role of melanocortins in body weight regulation: opportunities for the treatment of obesity. Eur J Pharmacol (2002). Review.",
+  3286233: "Smith AI et al. Proopiomelanocortin processing in the pituitary, central nervous system, and peripheral tissues. Endocr Rev (1988). Review.",
+  11101306: "Yang YK et al. Molecular determinants of ligand binding to the human melanocortin-4 receptor. Biochemistry (2000).",
+  6777774: "Sawyer TK et al. 4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity. Proc Natl Acad Sci U S A (1980).",
+  10358030: "Oosterom J et al. Conformation of the core sequence in melanocortin peptides directs selectivity for the melanocortin MC3 and MC4 receptors. J Biol Chem (1999).",
+  10493100: "Adan RA et al. Characterization of melanocortin receptor ligands on cloned brain melanocortin receptors and on grooming behavior in the rat. Eur J Pharmacol (1999).",
+  7774675: "Schiöth HB et al. Characterisation of melanocortin receptor subtypes by radioligand binding analysis. Eur J Pharmacol (1995).",
+  8754753: "Kapas S et al. Agonist and receptor binding properties of adrenocorticotropin peptides using the cloned mouse adrenocorticotropin receptor expressed in a stably transfected HeLa cell line. Endocrinology (1996).",
+  8884876: "Schiöth HB et al. Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol (1996).",
+  19646498: "Kumar KG et al. Analysis of the therapeutic functions of novel melanocortin receptor agonists in MC3R- and MC4R-deficient C57BL/6J mice. Peptides (2009).",
+  22335602: "Conde-Frieboes K et al. Identification and in vivo and in vitro characterization of long acting and melanocortin 4 receptor (MC4-R) selective α-melanocyte-stimulating hormone (α-MSH) analogues. J Med Chem (2012).",
+  2535874: "Al-Obeidi F et al. Design of potent linear alpha-melanotropin 4-10 analogues modified in positions 5 and 10. J Med Chem (1989).",
+  9819197: "Rosenfeld RD et al. Biochemical, biophysical, and pharmacological characterization of bacterially expressed human agouti-related protein. Biochemistry (1998).",
+  9299416: "Fong TM et al. ART (protein product of agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun (1997).",
+  9892020: "Yang YK et al. Characterization of Agouti-related protein binding to melanocortin receptors. Mol Endocrinol (1999).",
+  7935841: "Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).",
+  9454589: "Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).",
 };

@@ -10,11 +10,11 @@ import ResolutionSwitch from '../components/ResolutionSwitch.astro';
 const faqs = [
   {
     q: 'Is the melanocortin system anti-inflammatory?',
-    a: 'Yes. Alongside its roles in pigment, cortisol, and appetite, the melanocortin system is one of the body’s built-in brakes on inflammation. The peptide α-MSH suppresses inflammatory signalling — most notably the master switch NF-κB — and calms the immune cells that drive and sustain it.',
+    a: 'Yes. Alongside its roles in pigment, cortisol, and appetite, the melanocortin system is one of the body’s built-in brakes on inflammation. The peptide α-MSH suppresses inflammatory signaling — most notably the master switch NF-κB — and calms the immune cells that drive and sustain it.',
   },
   {
     q: 'Which melanocortin receptors control inflammation?',
-    a: 'Mainly MC1R and MC3R, acting on immune cells such as macrophages, monocytes, and neutrophils. MC1R broadly dampens inflammatory signalling; MC3R is especially tied to resolving inflammation once it has started. This is a separate arm from MC2R, the receptor that drives cortisol.',
+    a: 'Mainly MC1R and MC3R, acting on immune cells such as macrophages, monocytes, and neutrophils. MC1R broadly dampens inflammatory signaling; MC3R is especially tied to resolving inflammation once it has started. This is a separate arm from MC2R, the receptor that drives cortisol.',
   },
   {
     q: 'How is this different from taking a steroid?',
@@ -103,7 +103,7 @@ const references = [
   kicker="The fourth axis"
   description="Beyond pigment, cortisol, and appetite, the melanocortin system has a fourth job — calming inflammation. It runs mainly through MC1R and MC3R on immune cells, works without acting as a steroid, and is now the target of a growing pipeline from ulcerative colitis to dry eye."
   seoDescription="The melanocortin system's fourth job is calming inflammation — through MC1R and MC3R on immune cells, without acting as a steroid. Biology and pipeline."
-  thread="The system's gift for repair — the same signal that colours skin and sets hunger also tells inflamed tissue when to stand down and heal."
+  thread="The system's gift for repair — the same signal that colors skin and sets hunger also tells inflamed tissue when to stand down and heal."
   updated="2026"
   about={[
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
@@ -115,8 +115,8 @@ const references = [
     items={[
       'Beyond pigment, cortisol, and appetite, the melanocortin system has a fourth job: dialling down inflammation. α-MSH is one of the body’s own anti-inflammatory signals.',
       'The effect runs mainly through MC1R and MC3R on immune cells such as macrophages and neutrophils — not the MC2R cortisol route — so it can calm inflammation without acting as a steroid.',
-      'Melanocortins don’t only switch inflammation off; MC3R signalling actively drives its resolution, helping macrophages clear dead cells and return tissue to baseline.',
-      'This is old and new at once: ACTH-based therapy has treated inflammatory disease since the 1950s, partly through steroid-independent melanocortin signalling.',
+      'Melanocortins don’t only switch inflammation off; MC3R signaling actively drives its resolution, helping macrophages clear dead cells and return tissue to baseline.',
+      'This is old and new at once: ACTH-based therapy has treated inflammatory disease since the 1950s, partly through steroid-independent melanocortin signaling.',
       'A modern pipeline targets the axis directly — oral MC1R agonists for ulcerative colitis (PL-8177), a melanocortin eye drop for dry eye (PL-9643), biased MC1R/MC3R agonists for arthritis (resomelagon), and MC1R agonism for the fibrosis of systemic sclerosis (dersimelagon).',
     ]}
   />
@@ -149,19 +149,20 @@ const references = [
     The stress axis runs through MC2R on the adrenal gland; the anti-inflammatory arm runs
     mainly through <strong>MC1R</strong> and <strong>MC3R</strong> expressed directly on immune
     cells — macrophages, monocytes, and neutrophils.<Cite n={1} /><Cite n={5} /> MC1R broadly
-    lowers inflammatory signalling, while MC3R was singled out early as a distinct
+    lowers inflammatory signaling, while MC3R was singled out early as a distinct
     anti-inflammatory receptor: synthetic MC3R agonists blunt inflammation in a way that a
     selective MC4R blocker doesn’t touch.<Cite n={3} />
   </p>
 
   <div class="overflow-x-auto">
     <table>
+      <caption class="sr-only">Which receptors do the work</caption>
       <thead>
         <tr>
-          <th>Receptor</th>
-          <th>Where it acts</th>
-          <th>Anti-inflammatory role</th>
-          <th>In the clinic</th>
+          <th scope="col">Receptor</th>
+          <th scope="col">Where it acts</th>
+          <th scope="col">Anti-inflammatory role</th>
+          <th scope="col">In the clinic</th>
         </tr>
       </thead>
       <tbody>
@@ -192,7 +193,7 @@ const references = [
     The most interesting part is not that melanocortins switch inflammation <em>off</em>, but
     that they help switch it <em>over</em>. Ending an inflammatory response is an active
     process — the immune system has to clear the debris and the spent cells, a step called
-    <strong>resolution</strong>. Melanocortin signalling promotes it: in one study a melanocortin
+    <strong>resolution</strong>. Melanocortin signaling promotes it: in one study a melanocortin
     agonist increased macrophage uptake of dying neutrophils (efferocytosis) and calmed tissue,
     and that pro-resolving effect was lost in mice without MC3R but preserved without a working
     MC1R — pinning the resolution job on MC3R specifically.<Cite n={4} /> That places the
@@ -234,7 +235,7 @@ const references = [
     <li>
       <strong><a href="/resomelagon">Resomelagon (AP1189)</a></strong> — an oral{' '}
       <a href="/effects">biased</a> MC1R/MC3R agonist designed to trigger anti-inflammatory
-      signalling while sparing the pigment pathway. It is worth being honest here: its Phase 2b
+      signaling while sparing the pigment pathway. It is worth being honest here: its Phase 2b
       ADVANCE trial in <a href="/rheumatoid-arthritis">rheumatoid arthritis</a> <em>missed</em> its primary endpoint, with the
       clearest activity in a pre-specified subgroup — a reminder that the frontier is real but
       unforgiving.<Cite n={9} />
@@ -250,13 +251,13 @@ const references = [
     Track all of them, dated and sourced, on the <a href="/pipeline">pipeline page</a>.
   </p>
 
-  <h2>The honest bottom line</h2>
+  <h2>Bottom line: where does the evidence stand on melanocortins and inflammation?</h2>
   <p>
     The melanocortin anti-inflammatory axis is one of the best examples of what makes this
     system worth watching: a single family of receptors, reused across organs, that can quiet
     inflammation without the blunt cost of general immunosuppression — and that can, at least in
     principle, be separated from the tanning and appetite effects that come bundled with it. The
-    caution is equally real: most of these programmes are early, one flagship arthritis trial has
+    caution is equally real: most of these programs are early, one flagship arthritis trial has
     already missed, and "promising in a small study" is not "proven." That is the frontier, stated
     plainly. For the underlying biology, start with <a href="/alpha-msh">α-MSH</a> and the{' '}
     <a href="/system">system overview</a>.

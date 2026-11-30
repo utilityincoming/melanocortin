@@ -8,39 +8,39 @@ interface Props {
   variant?: 'full' | 'compact';
   /** Heading level for section titles (3 under an <h2>, 2 directly under the page <h1>). */
   level?: 2 | 3;
+  /** Collapse categories on the homepage while retaining all links in the HTML. */
+  collapsible?: boolean;
 }
-const { variant = 'full', level = 3 } = Astro.props;
+const { variant = 'full', level = 3, collapsible = false } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
+const Category = collapsible ? 'details' : 'section';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 {
   variant === 'full' ? (
-    <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class:list={['mt-10 grid items-start sm:grid-cols-2 lg:grid-cols-3', collapsible ? 'gap-3' : 'gap-10']}>
       {SITE_INDEX.map((section) => (
-        <section>
-          <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">
-            {section.title}
-          </H>
+        <Category class:list={[collapsible && 'rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-4']}>
+          {collapsible ? (
+            <summary class="cursor-pointer text-sm font-semibold text-[var(--text)]">
+              {section.title}{' '}
+              <span class="font-normal text-[var(--text-muted)]">({section.pages.length})</span>
+            </summary>
+          ) : (
+            <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">{section.title}</H>
+          )}
           <ul class="mt-4 space-y-4">
             {section.pages.map((p) => (
               <li>
-                <a
-                  href={p.href}
-                  class="group block no-underline"
-                  aria-current={p.href === path ? 'page' : undefined}
-                >
-                  <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">
-                    {p.title}
-                  </span>
-                  <span class="mt-0.5 block text-sm leading-snug text-[var(--text-muted)]">
-                    {p.blurb}
-                  </span>
+                <a href={p.href} class="group block no-underline" aria-current={p.href === path ? 'page' : undefined}>
+                  <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">{p.title}</span>
+                  <span class="mt-0.5 block text-sm leading-snug text-[var(--text-muted)]">{p.blurb}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </section>
+        </Category>
       ))}
     </div>
   ) : (

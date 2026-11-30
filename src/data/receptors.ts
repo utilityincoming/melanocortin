@@ -7,7 +7,7 @@ export interface Receptor {
   function: string;
   whenItFails: string;
   /** Second-messenger coupling (reference-grade fact for the facts box). */
-  signalling?: string;
+  signaling?: string;
   /** Accessory / chaperone protein dependence (the MRAP story). */
   accessory?: string;
   /** Chromosomal locus of the human gene. */
@@ -23,8 +23,8 @@ export const receptors: Receptor[] = [
     slug: 'mc1r',
     name: 'Melanocortin 1 receptor',
     tissue: 'Melanocytes (skin & hair); immune cells',
-    ligands: 'α-MSH, ACTH (agonists); agouti signalling protein (antagonist)',
-    signalling: 'Gs → cAMP → PKA, driving the pigment regulator MITF toward eumelanin',
+    ligands: 'α-MSH, ACTH (agonists); agouti signaling protein (antagonist)',
+    signaling: 'Gs → cAMP → PKA, driving the pigment regulator MITF toward eumelanin',
     accessory: 'None obligatory',
     gene: '16q24.3',
     function:
@@ -39,7 +39,7 @@ export const receptors: Receptor[] = [
     name: 'Melanocortin 2 receptor',
     tissue: 'Adrenal cortex',
     ligands: 'ACTH only (uniquely selective)',
-    signalling: 'Gs → cAMP → PKA, driving adrenal steroidogenesis',
+    signaling: 'Gs → cAMP → PKA, driving adrenal steroidogenesis',
     accessory: 'MRAP — required to reach the cell surface',
     gene: '18p11.21',
     function:
@@ -54,7 +54,7 @@ export const receptors: Receptor[] = [
     name: 'Melanocortin 3 receptor',
     tissue: 'Hypothalamus; gut, heart, immune cells',
     ligands: 'α-, β-, γ-MSH, ACTH; AgRP (antagonist)',
-    signalling: 'Gs → cAMP',
+    signaling: 'Gs → cAMP',
     accessory: 'MRAP2 (modulatory)',
     gene: '20q13.2',
     function:
@@ -69,7 +69,7 @@ export const receptors: Receptor[] = [
     name: 'Melanocortin 4 receptor',
     tissue: 'Hypothalamus & wider CNS',
     ligands: 'α-MSH (agonist); AgRP (inverse agonist)',
-    signalling: 'Gs → cAMP; also gates the Kir7.1 K⁺ channel independently of G-protein',
+    signaling: 'Gs → cAMP; also gates the Kir7.1 K⁺ channel independently of G-protein',
     accessory: 'MRAP2 (modulatory)',
     gene: '18q21.32',
     function:
@@ -84,7 +84,7 @@ export const receptors: Receptor[] = [
     name: 'Melanocortin 5 receptor',
     tissue: 'Exocrine glands (sebaceous, lacrimal); immune cells',
     ligands: 'α-MSH, ACTH',
-    signalling: 'Gs → cAMP',
+    signaling: 'Gs → cAMP',
     accessory: 'MRAP / MRAP2 can modulate',
     gene: '18p11.21',
     function:

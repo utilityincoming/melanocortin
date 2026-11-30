@@ -23,7 +23,7 @@ export interface Citation {
  * RESEARCH-GRADE, NOT DIAGNOSTIC. Every row describes what the published
  * literature *associates* with a variant at the population level. Nothing here
  * is a personal risk score, and the UI must never present it as one. Genotype
- * questions about an individual belong with a genetic counsellor.
+ * questions about an individual belong with a genetic counselor.
  *
  * Every `frequency` note and external ID (clinvar / dbSNP / OMIM) must be
  * verified against the live source before a variant is published — the seed
@@ -142,7 +142,7 @@ export const variants: Variant[] = [
   //   "R" (red) alleles  — strong loss-of-function; the red-hair/fair-skin core
   //   "r" (weak) alleles — partial loss; milder, dose-dependent effects
   // MC1R is among the most polymorphic genes in the genome, so this is a
-  // representative — not exhaustive — panel of the best-characterised variants.
+  // representative — not exhaustive — panel of the best-characterized variants.
   //
   // Nearly every allele's function traces to one source (Beaumont 2007, the
   // definitive phenotype-correlation panel); the classic three also to their
@@ -159,7 +159,7 @@ export const variants: Variant[] = [
     inheritance: 'risk-allele',
     frequency: 'Common weak "r" allele in European-ancestry populations.',
     phenotype: 'Milder fair-skin / freckling tendency; weaker melanoma-risk signal than the "R" alleles.',
-    mechanism: 'Partially reduced receptor signalling — a weak allele, so effects are modest and dose-dependent.',
+    mechanism: 'Partially reduced receptor signaling — a weak allele, so effects are modest and dose-dependent.',
     evidence: 'strong',
     sources: [MC1R_BEAUMONT],
   },
@@ -174,7 +174,7 @@ export const variants: Variant[] = [
     inheritance: 'risk-allele',
     frequency: 'Rare "R" allele in European-ancestry populations.',
     phenotype: 'Red-hair/fair-skin phenotype; carries the elevated melanoma risk typical of the strong alleles.',
-    mechanism: 'A strong "R" allele: markedly reduced signalling shifts melanocytes toward pheomelanin.',
+    mechanism: 'A strong "R" allele: markedly reduced signaling shifts melanocytes toward pheomelanin.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -189,7 +189,7 @@ export const variants: Variant[] = [
     inheritance: 'risk-allele',
     frequency: 'Common variant across European and Asian populations.',
     phenotype: 'Weak "r" allele; small effect on pigmentation with an uncertain, at most modest, melanoma signal.',
-    mechanism: 'Partial reduction in receptor signalling — one of the mildest common alleles.',
+    mechanism: 'Partial reduction in receptor signaling — one of the mildest common alleles.',
     evidence: 'strong',
     sources: [MC1R_BEAUMONT],
   },
@@ -238,7 +238,7 @@ export const variants: Variant[] = [
     phenotype:
       'Red hair and fair sun-sensitive skin; melanoma-risk associated — one of the high-penetrance alleles, not a weak one.',
     mechanism:
-      'A strong "R" allele: sharply reduced signalling, grouped with the rare high-penetrance D84E and R142H rather than the weak "r" alleles (V60L, V92M, R163Q).',
+      'A strong "R" allele: sharply reduced signaling, grouped with the rare high-penetrance D84E and R142H rather than the weak "r" alleles (V60L, V92M, R163Q).',
     evidence: 'established',
     sources: [MC1R_BEAUMONT],
   },
@@ -253,7 +253,7 @@ export const variants: Variant[] = [
     inheritance: 'risk-allele',
     frequency: 'Common "R" allele in European-ancestry populations.',
     phenotype: 'Red-hair phenotype and increased UV skin sensitivity; melanoma-risk associated.',
-    mechanism: 'One of the three classic strong "R" alleles (with R151C and D294H) that most reduce eumelanin signalling.',
+    mechanism: 'One of the three classic strong "R" alleles (with R151C and D294H) that most reduce eumelanin signaling.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -269,7 +269,7 @@ export const variants: Variant[] = [
     frequency: 'The most common MC1R variant in East Asian populations; less frequent in Europeans.',
     phenotype:
       'Weak "r" allele whose pigmentation and skin-cancer associations are disputed — reported both ways across cohorts and ancestries.',
-    mechanism: 'Only modestly alters signalling; the small effect size makes its phenotypic role hard to pin down.',
+    mechanism: 'Only modestly alters signaling; the small effect size makes its phenotypic role hard to pin down.',
     evidence: 'contested',
     sources: [MC1R_BEAUMONT],
   },
@@ -346,7 +346,7 @@ export const variants: Variant[] = [
     frequency: 'Rare; recurrent among monogenic-obesity cohorts.',
     phenotype: 'Early-onset obesity with hyperphagia; heterozygotes affected.',
     mechanism:
-      'Disrupts the central appetite rheostat — loss of MC4R signalling in the hypothalamus removes a key satiety brake.',
+      'Disrupts the central appetite rheostat — loss of MC4R signaling in the hypothalamus removes a key satiety brake.',
     evidence: 'established',
     sources: [
       {
@@ -370,7 +370,7 @@ export const variants: Variant[] = [
     frequency: 'Low-frequency variant; enriched in leaner individuals.',
     phenotype: 'Associated with LOWER obesity risk and reduced BMI — a resilience allele.',
     mechanism:
-      'Enhances MC4R signalling / surface expression, strengthening the satiety brake rather than weakening it.',
+      'Enhances MC4R signaling / surface expression, strengthening the satiety brake rather than weakening it.',
     evidence: 'strong',
     sources: [MC4R_STUTZMANN],
   },
@@ -438,7 +438,7 @@ export const variants: Variant[] = [
     frequency:
       'Severe congenital form very rare; separately, common PCSK1 variants modestly raise polygenic obesity risk.',
     phenotype:
-      'Severe early-onset obesity with malabsorptive diarrhoea and multiple endocrine defects — the enzyme processes many prohormones, so its loss reaches well beyond appetite.',
+      'Severe early-onset obesity with malabsorptive diarrhea and multiple endocrine defects — the enzyme processes many prohormones, so its loss reaches well beyond appetite.',
     mechanism:
       'PC1/3 is the convertase that cleaves POMC into α-MSH (and processes proinsulin, proglucagon, and more); without it POMC stays uncut and the melanocortin satiety signal is never made. The third gene responsive to setmelanotide.',
     evidence: 'established',

@@ -15,8 +15,7 @@ const { l, hidden = false, as = 'h2' } = Astro.props;
 const Name = as;
 const description = l.rows.map((row) => {
   if (!row.has) return `${row.rid} (${row.tag}): no curated value.`;
-  const species = row.species ? ` (${row.species})` : '';
-  return `${row.rid} (${row.tag}): ${row.display}${species}, approximately ${row.nm}${row.action === 'antagonist' ? ', antagonist' : ''}.`;
+  return `${row.rid} (${row.tag}): ${row.metric} ${row.nm}, ${row.receptorSpecies}.`;
 }).join(' ');
 ---
 
@@ -43,7 +42,7 @@ const description = l.rows.map((row) => {
 
   <div class="sv-readout mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
     <div>
-      <span class="sv-k">Primary target</span>
+      <span class="sv-k">Strongest in matched panel</span>
       <span class="sv-v font-mono">{l.primary ?? '—'}</span>
       {l.primaryTag && <span class="sv-sub">{l.primaryTag}</span>}
     </div>
@@ -73,7 +72,7 @@ const description = l.rows.map((row) => {
         {row.has ? (
           <>
             <text class="detail reading" x="390" y="19">
-              {row.display}{row.species === 'mouse' ? 'ᵐ' : row.species === 'rat' ? 'ʳ' : ''} · ≈{row.nm}
+              {row.metric} {row.nm}
             </text>
             <rect class="track" x="10" y="27" width="380" height="8" rx="4" />
             <rect
@@ -94,6 +93,9 @@ const description = l.rows.map((row) => {
   {l.rows.some((row) => row.has && row.action === 'antagonist') && (
     <p class="chart-key">Outlined bars show antagonists.</p>
   )}
+  <p class="chart-key">Bars encode reported p-values across different assay records.{' '}
+    <a href={`/binding-matrix?ligand=${l.id}#binding-values`}>Assays, species, and sources →</a>
+  </p>
 </article>
 
 <style>

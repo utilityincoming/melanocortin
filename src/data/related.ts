@@ -77,13 +77,13 @@ export const PAGES: Record<string, PageMeta> = {
   },
   'gamma-msh': {
     href: '/gamma-msh',
-    title: 'γ-MSH — the MC3R-selective one',
-    blurb: 'The selective melanocortin whose real job is sodium balance and blood pressure.',
+    title: 'γ-MSH — the MC3R-selective peptide',
+    blurb: 'The MC3R-selective melanocortin whose best-supported role is sodium balance and blood pressure.',
   },
   asip: {
     href: '/asip',
     title: 'Agouti protein (ASIP) — the pigment brake',
-    blurb: 'The natural MC1R blocker that switches skin and coat colour from dark to light.',
+    blurb: 'The natural MC1R blocker that switches skin and coat color from dark to light.',
   },
   receptors: {
     href: '/receptors',
@@ -103,12 +103,12 @@ export const PAGES: Record<string, PageMeta> = {
   'mc1r-pain': {
     href: '/mc1r-pain',
     title: 'Red hair, MC1R & pain',
-    blurb: 'Why the pigment gene reaches into pain, anaesthesia, and the dentist’s chair.',
+    blurb: 'Why MC1R variants are linked to altered pain sensitivity and anesthetic requirements.',
   },
   bivamelagon: {
     href: '/bivamelagon',
     title: 'Bivamelagon — the oral MC4R agonist',
-    blurb: 'The pill chasing what setmelanotide does by injection; positive Phase 2 in hypothalamic obesity.',
+    blurb: 'An investigational oral MC4R agonist pursuing what injected setmelanotide does; positive Phase 2 results in hypothalamic obesity.',
   },
   'receptors/mc1r': {
     href: '/receptors/mc1r',
@@ -118,12 +118,12 @@ export const PAGES: Record<string, PageMeta> = {
   'receptors/mc2r': {
     href: '/receptors/mc2r',
     title: 'MC2R — the ACTH receptor',
-    blurb: 'The adrenal odd-one-out that answers only to ACTH and drives cortisol.',
+    blurb: 'The adrenal receptor that responds only to ACTH and drives cortisol synthesis.',
   },
   'receptors/mc3r': {
     href: '/receptors/mc3r',
     title: 'MC3R — energy partitioning',
-    blurb: 'The quieter appetite receptor and its role in how the body divides energy.',
+    blurb: 'The second hypothalamic appetite receptor, which shapes how the body partitions energy.',
   },
   'receptors/mc5r': {
     href: '/receptors/mc5r',
@@ -133,17 +133,17 @@ export const PAGES: Record<string, PageMeta> = {
   'receptors/mc4r': {
     href: '/receptors/mc4r',
     title: 'MC4R — the appetite rheostat',
-    blurb: 'The brain’s master switch for hunger and body weight.',
+    blurb: 'The hypothalamic receptor that sets appetite and long-term body weight.',
   },
   therapeutics: {
     href: '/therapeutics',
     title: 'Therapeutics & the frontier',
-    blurb: 'Every approved melanocortin drug and the pipeline pushing behind them.',
+    blurb: 'Every approved melanocortin drug and the investigational programs behind them.',
   },
   'melanocortin-agonists': {
     href: '/melanocortin-agonists',
     title: 'Melanocortin agonists',
-    blurb: 'The drugs and peptides that switch the system on — endogenous α-MSH, the three approved drugs, and the MC4R-agonist pipeline.',
+    blurb: 'The drugs and peptides that switch the system on — endogenous α-MSH, three modern FDA-approved agonists, and the MC4R-agonist pipeline.',
   },
   'melanocortin-antagonists': {
     href: '/melanocortin-antagonists',
@@ -172,13 +172,13 @@ export const PAGES: Record<string, PageMeta> = {
   },
   'mc1r-selectivity': {
     href: '/mc1r-selectivity',
-    title: 'Why there’s no clean tanning drug',
-    blurb: 'Potent melanocortin drugs that build pigment exist — but none that hit MC1R alone. Why a selective MC1R agonist is so hard to make.',
+    title: 'Why selective MC1R tanning drugs remain elusive',
+    blurb: 'Potent melanocortin agonists that build pigment exist, but none act on MC1R alone. Why a selective MC1R agonist is so hard to make.',
   },
   effects: {
     href: '/effects',
-    title: 'Why they make you queasy & tan',
-    blurb: 'The nausea and skin-darkening that come built into the mechanism, not by accident.',
+    title: 'Melanocortin agonists: nausea and pigmentation',
+    blurb: 'Nausea and skin darkening follow from the mechanism of broad-spectrum agonists: they are on-target effects, not incidental ones.',
   },
   'oral-peptides': {
     href: '/oral-peptides',
@@ -193,7 +193,7 @@ export const PAGES: Record<string, PageMeta> = {
   'topical-tanning': {
     href: '/topical-tanning',
     title: 'Topical tanning',
-    blurb: 'A tan in a cream — the surface stain that fake tan really is, versus the lab agents that switch on real melanin.',
+    blurb: 'Sunless tanning compared: the surface stain of cosmetic self-tanners versus the experimental agents that stimulate melanin synthesis.',
   },
   bremelanotide: {
     href: '/bremelanotide',
@@ -213,27 +213,27 @@ export const PAGES: Record<string, PageMeta> = {
   dersimelagon: {
     href: '/dersimelagon',
     title: 'Dersimelagon (MT-7117)',
-    blurb: 'The investigational oral MC1R agonist — the pill chasing afamelanotide’s target.',
+    blurb: 'An investigational oral MC1R agonist for EPP and XLP that targets the same receptor as afamelanotide.',
   },
   'pl-8177': {
     href: '/pl-8177',
-    title: 'PL-8177 — melanocortin for the gut',
-    blurb: 'Palatin’s oral MC1R agonist for ulcerative colitis, acting locally on the colon.',
+    title: 'PL-8177 — a gut-restricted MC1R agonist',
+    blurb: 'Palatin’s investigational oral MC1R agonist for ulcerative colitis, designed to act locally in the colon.',
   },
   resomelagon: {
     href: '/resomelagon',
     title: 'Resomelagon (AP1189)',
-    blurb: 'SynAct’s oral biased MC1R/MC3R agonist — built to resolve inflammation without the pigment or cortisol baggage; lead indication rheumatoid arthritis.',
+    blurb: 'SynAct’s investigational oral biased MC1R/MC3R agonist, designed to resolve inflammation without pigmentation or cortisol effects; lead indication rheumatoid arthritis.',
   },
   'pl-9643': {
     href: '/pl-9643',
     title: 'PL-9643 — a melanocortin eye drop',
-    blurb: 'Palatin’s dry-eye candidate; met its co-primary symptom endpoint in Phase 3.',
+    blurb: 'Palatin’s investigational dry-eye eye drop; met its co-primary symptom endpoint in Phase 3.',
   },
   tcmcb07: {
     href: '/tcmcb07',
-    title: 'TCMCB07 — setmelanotide in reverse',
-    blurb: 'An MC4R antagonist for cachexia — the appetite switch run backwards.',
+    title: 'TCMCB07 — an MC4R antagonist for cachexia',
+    blurb: 'An investigational MC4R antagonist for cachexia: it blocks the satiety signal that setmelanotide amplifies.',
   },
   shu9119: {
     href: '/shu9119',
@@ -243,7 +243,7 @@ export const PAGES: Record<string, PageMeta> = {
   atumelnant: {
     href: '/atumelnant',
     title: 'Atumelnant (CRN04894)',
-    blurb: 'The oral MC2R antagonist in Phase 3 for classic CAH — the first drug built to block the adrenal’s ACTH receptor.',
+    blurb: 'An investigational oral MC2R antagonist in Phase 3 for classic CAH — the first drug designed to block the adrenal ACTH receptor.',
   },
   sarcoidosis: {
     href: '/sarcoidosis',
@@ -253,7 +253,7 @@ export const PAGES: Record<string, PageMeta> = {
   'multiple-sclerosis-relapse': {
     href: '/multiple-sclerosis-relapse',
     title: 'Multiple sclerosis relapses',
-    blurb: 'Why a long-acting ACTH gel is still labelled for acute MS exacerbations, and what a 35-person trial can actually say.',
+    blurb: 'Why a long-acting ACTH gel is still labeled for acute MS exacerbations, and what a 35-person trial can actually say.',
   },
   'familial-glucocorticoid-deficiency': {
     href: '/familial-glucocorticoid-deficiency',
@@ -268,7 +268,7 @@ export const PAGES: Record<string, PageMeta> = {
   'infantile-spasms': {
     href: '/infantile-spasms',
     title: 'Infantile spasms',
-    blurb: 'The severe epilepsy of infancy for which an ACTH gel is labelled as monotherapy — the strongest of the old Acthar indications.',
+    blurb: 'The severe epilepsy of infancy for which an ACTH gel is labeled as monotherapy — the strongest of the old Acthar indications.',
   },
   'mc3r-physiology': {
     href: '/mc3r-physiology',
@@ -288,12 +288,12 @@ export const PAGES: Record<string, PageMeta> = {
   'pt-141-vs-melanotan': {
     href: '/pt-141-vs-melanotan',
     title: 'PT-141 vs Melanotan',
-    blurb: 'Same molecular family, opposite jobs — the confusion cleared up.',
+    blurb: 'Same molecular family, different targets and status: the approved drug bremelanotide versus the unregulated melanotan tanning peptides.',
   },
   'hypothalamic-obesity': {
     href: '/hypothalamic-obesity',
     title: 'Hypothalamic obesity',
-    blurb: 'When a brain injury physically severs the appetite brake.',
+    blurb: 'Obesity after hypothalamic injury, when damage to the leptin–POMC–MC4R circuit removes the appetite brake.',
   },
   epp: {
     href: '/epp',
@@ -313,7 +313,7 @@ export const PAGES: Record<string, PageMeta> = {
   'bardet-biedl': {
     href: '/bardet-biedl',
     title: 'Bardet–Biedl syndrome',
-    blurb: 'A ciliopathy whose obesity is a melanocortin disease by a back door — the appetite receptor stranded short of the cilium it works on.',
+    blurb: 'A ciliopathy whose obesity runs through the melanocortin pathway: MC4R fails to reach the primary cilium where it signals.',
   },
   'congenital-adrenal-hyperplasia': {
     href: '/congenital-adrenal-hyperplasia',
@@ -323,12 +323,12 @@ export const PAGES: Record<string, PageMeta> = {
   'cushings-disease': {
     href: '/cushings-disease',
     title: 'Cushing’s disease',
-    blurb: 'A pituitary tumour that keeps sending ACTH — too much melanocortin signal at the adrenal, and sometimes in the skin.',
+    blurb: 'A pituitary tumor that keeps sending ACTH — too much melanocortin signal at the adrenal, and sometimes in the skin.',
   },
   'rheumatoid-arthritis': {
     href: '/rheumatoid-arthritis',
     title: 'Rheumatoid arthritis',
-    blurb: 'Inflammation that never gets the signal to stop — and the oral MC1R/MC3R agonist built to send it.',
+    blurb: 'Inflammation that fails to resolve — and the investigational oral MC1R/MC3R agonist designed to restore the resolution signal.',
   },
   'addisons-disease': {
     href: '/addisons-disease',
@@ -343,12 +343,12 @@ export const PAGES: Record<string, PageMeta> = {
   cachexia: {
     href: '/cachexia',
     title: 'Cachexia',
-    blurb: 'The wasting of serious illness — the appetite rheostat jammed the wrong way, and the reason MC4R antagonists exist.',
+    blurb: 'The wasting of serious illness, in which MC4R signaling suppresses appetite — and the rationale for MC4R antagonists.',
   },
   'glp1-appetite': {
     href: '/glp1-appetite',
     title: 'GLP-1 drugs & appetite',
-    blurb: 'Where Ozempic and Wegovy plug into the melanocortin circuit.',
+    blurb: 'Where GLP-1 receptor agonists such as Ozempic and Wegovy intersect the melanocortin appetite circuit.',
   },
   pipeline: {
     href: '/pipeline',
@@ -373,7 +373,7 @@ export const PAGES: Record<string, PageMeta> = {
   selectivity: {
     href: '/selectivity',
     title: 'The selectivity visualizer',
-    blurb: 'Pick any ligand to see its binding fingerprint across MC1R–MC5R and its selectivity window — the fold-gap that decides whether a clean drug is possible.',
+    blurb: 'Pick any ligand to see its binding fingerprint across MC1R–MC5R and its selectivity window — the fold-gap that decides whether a selective drug is possible.',
   },
   structures: {
     href: '/structures',
@@ -382,8 +382,8 @@ export const PAGES: Record<string, PageMeta> = {
   },
   'receptor-antibodies': {
     href: '/receptor-antibodies',
-    title: 'The trouble with MC-receptor antibodies',
-    blurb: 'Why melanocortin-receptor antibodies so often fail to be specific — and the evidence ladder that tells a trustworthy reagent from a decorative one.',
+    title: 'Specificity of melanocortin receptor antibodies',
+    blurb: 'Why melanocortin-receptor antibodies so often fail to be specific — and the controls used to validate receptor-specific reagents.',
   },
 };
 

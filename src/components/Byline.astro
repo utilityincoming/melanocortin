@@ -1,16 +1,71 @@
 ---
+import { editorialAuthor } from '../lib/editorial';
+
 interface Props {
+  title: string;
   author?: string;
-  updated: string;
+  updated?: string;
   reviewed?: boolean;
 }
-const { author = 'melanocortin.com editorial', updated, reviewed = false } = Astro.props;
+const { title, author = editorialAuthor, updated, reviewed = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://melanocortin.com');
+const year = updated?.match(/\b\d{4}\b/)?.[0] ?? '2026';
+const key = canonical.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+const escapeBib = (value: string) => value.replace(/[\\{}&%$#_]/g, character =>
+  character === '\\' ? '\\textbackslash{}' : `\\${character}`);
+const bibAuthor = author === editorialAuthor ? `{${escapeBib(author)}}` : escapeBib(author);
+const citation = `${title.replace(/\.$/, '')}. melanocortin.com, ${year}. ${canonical.href}`;
+const bibtex = [
+  `@misc{melanocortin-${key}-${year},`,
+  `  author = {${bibAuthor}},`,
+  `  title = {{${escapeBib(title)}}},`,
+  `  year = {${year}},`,
+  `  howpublished = {melanocortin.com},`,
+  `  url = {${canonical.href}}`,
+  '}',
+].join('\n');
 ---
 
 <div class="ui-sans mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs tracking-wide text-[var(--text-muted)]">
   <span>
     By <span class="font-serif text-sm tracking-normal text-[var(--text)] italic">{author}</span>
   </span>
+  {updated && <>
+    <span class="text-[var(--accent)]" aria-hidden="true">·</span>
+    <span>{reviewed ? 'Last reviewed' : 'Last updated'} {updated}</span>
+  </>}
   <span class="text-[var(--accent)]" aria-hidden="true">·</span>
-  <span>{reviewed ? 'Last reviewed' : 'Last updated'} {updated}</span>
+  <details data-page-citation class="basis-auto">
+    <summary class="cursor-pointer text-[var(--accent-strong)]">Cite this page</summary>
+    <div class="mt-2 flex flex-wrap gap-2">
+      <button hidden type="button" class="quiet cursor-pointer" data-citation-target="plain">Copy citation</button>
+      <button hidden type="button" class="quiet cursor-pointer" data-citation-target="bibtex">Copy BibTeX</button>
+    </div>
+    <textarea readonly data-citation-format="plain" aria-label="Page citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{citation}</textarea>
+    <textarea readonly data-citation-format="bibtex" aria-label="BibTeX citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{bibtex}</textarea>
+    <p role="status" class="mt-1"></p>
+  </details>
 </div>
+
+<script>
+  for (const group of document.querySelectorAll('[data-page-citation]')) {
+    const status = group.querySelector('[role="status"]')!;
+    for (const field of group.querySelectorAll<HTMLTextAreaElement>('textarea')) field.hidden = true;
+    for (const button of group.querySelectorAll<HTMLButtonElement>('[data-citation-target]')) {
+      button.hidden = false;
+      const field = group.querySelector<HTMLTextAreaElement>(`[data-citation-format="${button.dataset.citationTarget}"]`)!;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(field.value);
+          field.hidden = true;
+          status.textContent = button.dataset.citationTarget === 'bibtex' ? 'BibTeX copied.' : 'Citation copied.';
+        } catch {
+          field.hidden = false;
+          field.focus();
+          field.select();
+          status.textContent = 'Citation selected. Use your device’s copy command.';
+        }
+      });
+    }
+  }
+</script>

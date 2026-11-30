@@ -155,7 +155,7 @@ const faqs = [
   },
   {
     q: 'Can the melanocortin system be treated by blocking it, not just activating it?',
-    a: 'Yes. Because the pathway has a natural brake (AgRP opposing α-MSH), it can be treated in reverse. In cachexia, the wasting of cancer and chronic kidney disease, an overactive central melanocortin tone collapses appetite, so an MC4R antagonist such as TCMCB07 lifts appetite and preserves lean mass. The same receptor is agonised for obesity and antagonised for wasting.',
+    a: 'Yes. Because the pathway has a natural brake (AgRP opposing α-MSH), it can be treated in reverse. In cachexia, the wasting of cancer and chronic kidney disease, an overactive central melanocortin tone collapses appetite, so an MC4R antagonist such as TCMCB07 lifts appetite and preserves lean mass. The same receptor is agonized for obesity and antagonized for wasting.',
   },
   {
     q: 'Is there an oral melanocortin drug?',
@@ -183,11 +183,12 @@ const faqs = [
 
   <div class="not-prose mt-6 overflow-hidden rounded-lg border border-[var(--border)]">
     <table class="w-full text-left text-sm">
+        <caption class="sr-only">Approved melanocortin drugs: agent, receptor target, and approved indication</caption>
       <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
         <tr>
-          <th class="px-2 py-3 sm:px-4 font-medium">Agent</th>
-          <th class="px-2 py-3 sm:px-4 font-medium">Target</th>
-          <th class="px-2 py-3 font-medium sm:px-4">Approved for</th>
+          <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Agent</th>
+          <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Target</th>
+          <th scope="col" class="px-2 py-3 font-medium sm:px-4">Approved for</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[var(--border)]">
@@ -211,7 +212,7 @@ const faqs = [
 
   <KeyTakeaways
     items={[
-      'Four melanocortin agents are FDA-approved, each hitting a different receptor: setmelanotide (MC4R, obesity), afamelanotide (MC1R, photoprotection), bremelanotide (central MCRs, sexual desire), and repository corticotropin/Acthar (MC2R-led, inflammation).',
+      'Four FDA-approved melanocortin therapies have distinct clinical uses: setmelanotide (MC4R, obesity), afamelanotide (MC1R, photoprotection), bremelanotide (central MCRs, sexual desire), and repository corticotropin (ACTH activity, inflammatory and seizure indications).',
       'One system can be used two opposite ways — agonists to switch a pathway on, antagonists to switch it off.',
       'A broad pipeline of oral agonists, antagonists, and biased (signaling-selective) ligands is in trials.',
       'The same receptor family is reached by every route — injection, implant, or oral — chosen to fit the target tissue.',
@@ -243,7 +244,7 @@ const faqs = [
   <h2 id="setmelanotide" class="scroll-mt-24">Setmelanotide (Imcivree) — MC4R</h2>
   <p>
     Setmelanotide is an <a href="/receptors/mc4r">MC4R</a> agonist that restores
-    signalling in the appetite circuit when the receptor's upstream inputs are
+    signaling in the appetite circuit when the receptor's upstream inputs are
     missing. Its clearest benefit is therefore in obesity caused by deficiencies
     <em>above</em> the receptor — in POMC, the processing enzyme PCSK1, or the
     leptin receptor (LEPR) — rather than in obesity from MC4R mutations
@@ -297,7 +298,7 @@ const faqs = [
     thought to act on MC4R-bearing circuits in the brain to influence <a href="/sexual-function">sexual
     desire</a> — a mechanism entirely different from blood-flow agents used for erectile
     dysfunction.<Cite n={5} /> The FDA approved it in June 2019 for acquired,
-    generalised hypoactive sexual desire disorder (HSDD) in premenopausal women,
+    generalized hypoactive sexual desire disorder (HSDD) in premenopausal women,
     the first on-demand treatment for that condition.<Cite n={6} />
   </p>
   <p>
@@ -315,7 +316,7 @@ const faqs = [
 
   <h2 id="corticotropin" class="scroll-mt-24">Repository corticotropin (Acthar Gel) — the original</h2>
   <p>
-    The oldest melanocortin medicine is also the one least often recognised as one.
+    The oldest melanocortin medicine is also the one least often recognized as one.
     Repository corticotropin injection — a purified porcine ACTH preparation in a
     slow-release gelatin, marketed as Acthar Gel — has been used since the 1950s,
     long before the receptors were cloned. ACTH is itself a melanocortin peptide,
@@ -356,8 +357,8 @@ const faqs = [
     this in models of cancer- and kidney-disease-associated cachexia and has moved
     into clinical testing.<Cite n={14} /> The full off-switch ledger — natural brakes,
     research tools, cachexia antagonists and the MC2R blocker <a href="/atumelnant">atumelnant</a> — is on the{' '}
-    <a href="/melanocortin-antagonists">antagonists hub</a>. The same receptor, agonised for obesity and
-    antagonised for wasting, captures how versatile the target is.
+    <a href="/melanocortin-antagonists">antagonists hub</a>. The same receptor, agonized for obesity and
+    antagonized for wasting, captures how versatile the target is.
   </p>
 
   <h2 id="frontier" class="scroll-mt-24">The frontier</h2>
@@ -369,7 +370,7 @@ const faqs = [
     <li>
       <strong>Oral MC1R agonists.</strong> <a href="/dersimelagon">Dersimelagon
       (MT-7117)</a>, a small-molecule oral MC1R agonist, raised symptom-free light
-      exposure in a phase 2 trial in EPP/XLP, and its phase 3 programme (INSPIRE)
+      exposure in a phase 2 trial in EPP/XLP, and its phase 3 program (INSPIRE)
       reported a positive primary endpoint in 2026 — potentially an oral alternative
       to the afamelanotide implant. It is also being studied in diffuse cutaneous{' '}
       <a href="/systemic-sclerosis">systemic sclerosis</a>.<Cite n={7} /><Cite n={13} /><Cite n={8} />
@@ -389,7 +390,7 @@ const faqs = [
     <li>
       <strong>Next-generation and dual agonists.</strong> Work continues on
       selective and biased <a href="/receptors/mc4r">MC4R</a> agonists aimed at
-      appetite efficacy while minimising the blood-pressure liabilities of
+      appetite efficacy while minimizing the blood-pressure liabilities of
       non-selective activation, and on dual <a href="/receptors/mc3r">MC3R</a>/MC4R
       approaches to body weight.<Cite n={5} /> The same appetite circuit is where
       the GLP-1 weight drugs act — see{' '}
@@ -402,7 +403,7 @@ const faqs = [
     A striking feature of the field is how many <em>forms</em> these agents now take
     — and the route is not a detail. A controlled-release implant or an oral pill
     spreads exposure and softens the concentration peak that drives nausea, whereas
-    a bolus injection maximises it. Approved and investigational melanocortin agents
+    a bolus injection maximizes it. Approved and investigational melanocortin agents
     already span a daily injection (setmelanotide), a bimonthly implant
     (afamelanotide), an on-demand autoinjector (bremelanotide), an intramuscular gel
     (corticotropin), oral tablets (dersimelagon, PL-8177), and an eye drop

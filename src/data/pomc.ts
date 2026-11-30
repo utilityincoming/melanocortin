@@ -36,7 +36,7 @@ export interface PomcNode {
   aka?: string;
   /** The convertase that cuts this peptide out of its parent. */
   enzyme: Enzyme;
-  /** Functional family, used for the colour key. */
+  /** Functional family, used for the color key. */
   nodeClass: PomcClass;
   /** One line shown under the node in the tree. */
   tagline: string;
@@ -76,7 +76,7 @@ export const POMC_TREE: PomcNode = {
       nodeClass: 'intermediate',
       tagline: 'the N-terminal fragment',
       detail:
-        'The N-terminal piece of POMC, released by PC1/3. It is itself a processing intermediate: it holds γ-MSH inside it, which only appears once PC2 makes a further cut. The fragment has signalling roles of its own in adrenal growth, but its best-known cargo is γ-MSH.',
+        'The N-terminal piece of POMC, released by PC1/3. It is itself a processing intermediate: it holds γ-MSH inside it, which only appears once PC2 makes a further cut. The fragment has signaling roles of its own in adrenal growth, but its best-known cargo is γ-MSH.',
       children: [
         {
           id: 'g-msh',
@@ -110,7 +110,7 @@ export const POMC_TREE: PomcNode = {
       nodeClass: 'melanocortin',
       tagline: 'the stress-axis hormone',
       detail:
-        'The 39-residue hormone released by PC1/3, and the dominant POMC product of the anterior pituitary. ACTH is the final messenger of the stress axis: it is the only melanocortin that meaningfully activates MC2R on the adrenal cortex to drive cortisol. Because its first 13 residues are α-MSH, ACTH also carries pigment-signalling activity — the reason very high ACTH (as in Addison’s disease) darkens the skin.',
+        'The 39-residue hormone released by PC1/3, and the dominant POMC product of the anterior pituitary. ACTH is the final messenger of the stress axis: it is the only melanocortin that meaningfully activates MC2R on the adrenal cortex to drive cortisol. Because its first 13 residues are α-MSH, ACTH also carries pigment-signaling activity — the reason very high ACTH (as in Addison’s disease) darkens the skin.',
       receptors: 'The only natural MC2R agonist; also activates MC1R/MC3R/MC4R/MC5R',
       href: '/acth',
       children: [
@@ -122,7 +122,7 @@ export const POMC_TREE: PomcNode = {
           nodeClass: 'melanocortin',
           tagline: 'the broad-spectrum signal',
           detail:
-            'The classic pigment-and-appetite melanocortin, cut from the front of ACTH by PC2 and then finished — trimmed, amidated at the C-terminus, and acetylated at the N-terminus — which stabilises it and sharpens its activity. It carries the His-Phe-Arg-Trp core that every melanocortin drug copies, and is a potent agonist at four of the five receptors. It is made in the brain and skin, not the anterior pituitary.',
+            'The classic pigment-and-appetite melanocortin, cut from the front of ACTH by PC2 and then finished — trimmed, amidated at the C-terminus, and acetylated at the N-terminus — which stabilizes it and sharpens its activity. It carries the His-Phe-Arg-Trp core that every melanocortin drug copies, and is a potent agonist at four of the five receptors. It is made in the brain and skin, not the anterior pituitary.',
           receptors: 'Broad agonist: MC1R, MC3R, MC4R, MC5R (not MC2R)',
           href: '/alpha-msh',
         },
@@ -180,7 +180,7 @@ export const POMC_TREE: PomcNode = {
           nodeClass: 'opioid',
           tagline: 'the endogenous opioid',
           detail:
-            'Not a melanocortin at all, but an opioid peptide — released from the C-terminal end of β-lipotropin by PC2. β-endorphin acts on the μ-opioid receptor in pain and reward circuits, a reminder of how much functional range one gene packs: the same precursor that sets skin colour and appetite also releases a natural painkiller.',
+            'Not a melanocortin at all, but an opioid peptide — released from the C-terminal end of β-lipotropin by PC2. β-endorphin acts on the μ-opioid receptor in pain and reward circuits, a reminder of how much functional range one gene packs: the same precursor that sets skin color and appetite also releases a natural painkiller.',
           href: '/glossary#beta-endorphin',
         },
       ],

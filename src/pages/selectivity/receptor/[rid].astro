@@ -18,30 +18,17 @@ interface Props {
 const { view, meta } = Astro.props as Props;
 const { rid, tag, binders, selectiveFor } = view;
 
-const tightest = binders[0];
-const topSel = selectiveFor[0];
-const n = binders.length;
-const lig = n === 1 ? 'ligand' : 'ligands';
-const bindv = n === 1 ? 'binds' : 'bind';
+const title = `${rid} selectivity — melanocortin assay records`;
+const description = `Cited assay measurements at ${rid} (${tag}), with endpoint, species, and any matched-panel affinity comparisons.`;
+const lead = `The matrix contains ${binders.length} records at ${rid}. Each entry retains its assay metric and receptor species.`;
 
-// Unique, data-derived lead.
-const lead =
-  selectiveFor.length > 0
-    ? `${n} catalogued melanocortin ${lig} ${bindv} ${rid} with a curated affinity. The tightest is ${tightest.name} (≈${tightest.nm}). The most ${rid}-selective is ${topSel.name}${topSel.window ? `, which prefers ${rid} by ${topSel.windowDisplay}` : ` (${rid} is its only curated target)`} — because the five receptors share one binding core, a ligand that truly prefers ${rid} is the exception, not the rule.`
-    : `${n} catalogued melanocortin ${lig} ${bindv} ${rid}, but none prefer it: every one grips another receptor more tightly. That is much of why ${rid} (${tag}) remains the least-drugged of the five — there is no ligand selective for it to build on.`;
-
-const title = `${rid} selectivity — which melanocortins bind and prefer it`;
-const description =
-  selectiveFor.length > 0
-    ? `Which melanocortin ligands bind ${rid} (${tag}), ranked by affinity, and which truly prefer it — led by ${topSel.name}. From cited binding data.`
-    : `Which melanocortin ligands bind ${rid} (${tag}), ranked by affinity — and why none is selective for it. From cited binding data across MC1R–MC5R.`;
 ---
 
 <BaseLayout
   title={title}
   description={description}
   pageType="article"
-  dateModified="2026"
+  headline={`${rid}: ligand selectivity`}
   about={[
     { name: meta.name, type: 'MedicalEntity' },
     { name: 'Binding selectivity', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Binding_selectivity'] },
@@ -56,25 +43,24 @@ const description =
     </h1>
     <p class="mt-1 font-mono text-sm text-[var(--text-muted)]">{meta.name} · {tag}</p>
     <p class="page-lede">{lead}</p>
-    <Byline updated="2026" />
+    <Byline title={`${rid}: ligand selectivity`} updated="2026" />
 
     <!-- Most selective for this receptor -->
     <div class="not-prose mt-9">
       <h2 class="font-serif text-xl font-semibold tracking-tight">
-        Most {rid}-selective
+        Matched panels favoring {rid}
       </h2>
       {
         selectiveFor.length > 0 ? (
           <>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-              Ligands whose tightest target of the five receptors is {rid} —
-              ranked by selectivity window (how cleanly they prefer it).
+              Ligands with their strongest affinity at {rid} within a matched human Kᵢ panel.
             </p>
             <ul class="rl-list mt-4">
               {selectiveFor.map((b) => (
                 <li class="rl-chip">
                   <a href={`/selectivity/${b.id}`} class="rl-cname">{b.name}</a>
-                  <span class="rl-cwin font-mono">{b.window ? b.windowDisplay : `${rid}-only`}</span>
+                  <span class="rl-cwin font-mono">{b.windowDisplay}</span>
                   <span class="rl-ckind">{b.verdictLabel}{b.action === 'antagonist' ? ' · blocker' : ''}</span>
                 </li>
               ))}
@@ -82,10 +68,7 @@ const description =
           </>
         ) : (
           <p class="mt-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm leading-relaxed text-[var(--text-muted)]">
-            <strong class="text-[var(--text)]">No catalogued ligand is {rid}-selective.</strong>{' '}
-            Every ligand that binds {rid} binds another receptor more tightly, so
-            {rid} is always a secondary target — the central reason it has no
-            dedicated drug.
+            The matrix has no matched affinity panel with {rid} as the strongest measured receptor.
           </p>
         )
       }
@@ -94,12 +77,10 @@ const description =
     <!-- All binders, ranked by affinity -->
     <div class="not-prose mt-10">
       <h2 class="font-serif text-xl font-semibold tracking-tight">
-        Everything that binds {rid}
+        Curated measurements at {rid}
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Ranked by binding strength. Filled bars are agonists; blue bars are
-        blockers. Select a ligand for its full fingerprint across all five
-        receptors.
+        Bar lengths represent reported p-values. Select a ligand to see its records across the five receptors.
       </p>
       <ul class="rl-bars mt-4">
         {
@@ -110,9 +91,9 @@ const description =
                 <div class="rl-bar" style={`width:${b.width}%`} />
                 <span class="rl-val">
                   <span class="pv font-mono">{b.display}{b.species === 'mouse' ? 'ᵐ' : ''}</span>
-                  <span class="nm">{b.action === 'antagonist' ? 'blocks · ' : ''}≈{b.nm}</span>
+                  <span class="nm">{b.metric} {b.nm} · {b.receptorSpecies}</span>
                 </span>
-                {b.isPrimary && <span class="rl-flag">selective for {rid}</span>}
+                {b.isPrimary && <span class="rl-flag">strongest in panel</span>}
               </div>
             </li>
           ))
@@ -122,8 +103,7 @@ const description =
 
     <div class="prose-body mt-10">
       <p class="leading-relaxed">
-        Binding is not the whole story: these bars show how tightly each ligand
-        holds {rid}, not what the receptor then does once bound. For the receptor's
+        Assay endpoints and species can differ between records. For the receptor’s
         own biology — where it sits, what it controls, and what breaks when it
         fails — see <a href={`/receptors/${meta.slug}`}>the {rid} page</a>. To put
         any one ligand next to the others, use the{' '}

@@ -17,7 +17,7 @@ export const terms: Term[] = [
   },
   {
     term: 'α-MSH',
-    def: 'Alpha-melanocyte-stimulating hormone. The 13-amino-acid prototypical melanocortin, cut from within ACTH; the natural agonist of MC1R, MC3R, MC4R and MC5R, driving pigment, satiety and anti-inflammatory signalling.',
+    def: 'Alpha-melanocyte-stimulating hormone. The 13-amino-acid prototypical melanocortin, cut from within ACTH; the natural agonist of MC1R, MC3R, MC4R and MC5R, driving pigment, satiety and anti-inflammatory signaling.',
     href: '/alpha-msh',
   },
   {
@@ -41,8 +41,8 @@ export const terms: Term[] = [
     href: '/beta-msh',
   },
   {
-    term: 'Agouti signalling protein (ASIP)',
-    def: 'A 131-amino-acid secreted protein made in the hair follicle and skin; the endogenous antagonist and inverse agonist of MC1R, and the mechanism behind banded ("agouti") coat colour. Expressed everywhere, it also blocks MC4R and causes obesity.',
+    term: 'Agouti signaling protein (ASIP)',
+    def: 'A 131-amino-acid secreted protein made in the hair follicle and skin; the endogenous antagonist and inverse agonist of MC1R, and the mechanism behind banded ("agouti") coat color. Expressed everywhere, it also blocks MC4R and causes obesity.',
     href: '/asip',
   },
   {
@@ -52,7 +52,7 @@ export const terms: Term[] = [
   },
   {
     term: 'β-defensin',
-    def: 'A family of small antimicrobial proteins, one of which (CBD103 in dogs, HBD3 in humans) binds MC1R with high affinity and blocks it; the cause of dominant black coat colour in dogs and a second natural brake on MC1R besides ASIP.',
+    def: 'A family of small antimicrobial proteins, one of which (CBD103 in dogs, HBD3 in humans) binds MC1R with high affinity and blocks it; the cause of dominant black coat color in dogs and a second natural brake on MC1R besides ASIP.',
     href: '/asip',
   },
   {
@@ -94,7 +94,7 @@ export const terms: Term[] = [
   // ── Receptors and accessory proteins ─────────────────────────────────
   {
     term: 'MC1R',
-    def: 'Melanocortin 1 receptor. On melanocytes and immune cells; the switch between protective eumelanin and reddish pheomelanin, and a major route for melanocortin anti-inflammatory signalling. Its variants underlie red hair and much skin-cancer risk.',
+    def: 'Melanocortin 1 receptor. On melanocytes and immune cells; the switch between protective eumelanin and reddish pheomelanin, and a major route for melanocortin anti-inflammatory signaling. Its variants underlie red hair and much skin-cancer risk.',
     href: '/receptors/mc1r',
   },
   {
@@ -124,7 +124,7 @@ export const terms: Term[] = [
   },
   {
     term: 'MRAP2',
-    def: 'The paralogue of MRAP. Rather than enabling MC2R, it modulates MC4R and MC3R signalling and oligomerisation; its variants are linked to obesity, not adrenal disease. Easy to confuse with MRAP1 — the two have opposite jobs.',
+    def: 'The paralogue of MRAP. Rather than enabling MC2R, it modulates MC4R and MC3R signaling and oligomerisation; its variants are linked to obesity, not adrenal disease. Easy to confuse with MRAP1 — the two have opposite jobs.',
     href: '/structures',
   },
   {
@@ -152,7 +152,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Kir7.1',
-    def: 'An inwardly rectifying potassium channel that MC4R gates directly, without a G protein: α-MSH closes it and depolarises the neuron, AgRP opens it. A second, G-protein-independent arm of MC4R signalling.',
+    def: 'An inwardly rectifying potassium channel that MC4R gates directly, without a G protein: α-MSH closes it and depolarises the neuron, AgRP opens it. A second, G-protein-independent arm of MC4R signaling.',
     href: '/receptors/mc4r',
   },
   {
@@ -167,7 +167,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Constitutive activity',
-    def: 'Signalling by a receptor with nothing bound. Melanocortin receptors have some; an inverse agonist such as AgRP or ASIP lowers it, which is why those ligands do more than block α-MSH.',
+    def: 'Signaling by a receptor with nothing bound. Melanocortin receptors have some; an inverse agonist such as AgRP or ASIP lowers it, which is why those ligands do more than block α-MSH.',
     href: '/structures',
   },
   {
@@ -209,7 +209,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Biased agonism',
-    def: 'An agonist that activates one signalling arm of a receptor (for example cAMP) more than another (for example β-arrestin or Kir7.1). Pursued at MC4R to separate weight loss from blood-pressure effects.',
+    def: 'An agonist that activates one signaling arm of a receptor (for example cAMP) more than another (for example β-arrestin or Kir7.1). Pursued at MC4R to separate weight loss from blood-pressure effects.',
     href: '/effects',
   },
   {
@@ -229,12 +229,12 @@ export const terms: Term[] = [
   },
   {
     term: 'SHU9119',
-    def: 'A cyclic synthetic peptide that is an antagonist at MC3R and MC4R and an agonist at MC1R and MC5R. The classic laboratory tool for blocking central melanocortin signalling, and the mirror image of setmelanotide in the MC4R pocket.',
+    def: 'A cyclic synthetic peptide that is an antagonist at MC3R and MC4R and an agonist at MC1R and MC5R. The classic laboratory tool for blocking central melanocortin signaling, and the mirror image of setmelanotide in the MC4R pocket.',
     href: '/shu9119',
   },
   {
     term: 'Melanotan II',
-    def: 'An unapproved, grey-market cyclic α-MSH analogue sold for tanning; a non-selective agonist that darkens skin via MC1R and causes nausea, flushing and spontaneous erections via MC4R. The parent compound of bremelanotide.',
+    def: 'An unapproved, gray-market cyclic α-MSH analogue sold for tanning; a non-selective agonist that darkens skin via MC1R and causes nausea, flushing and spontaneous erections via MC4R. The parent compound of bremelanotide.',
     href: '/melanotan',
   },
   {
@@ -251,12 +251,12 @@ export const terms: Term[] = [
   },
   {
     term: 'Eumelanin',
-    def: 'The brown-black pigment that absorbs UV and protects DNA; favoured when MC1R signalling is strong.',
+    def: 'The brown-black pigment that absorbs UV and protects DNA; favored when MC1R signaling is strong.',
     href: '/receptors/mc1r',
   },
   {
     term: 'Pheomelanin',
-    def: 'The reddish-yellow pigment that is a poor UV shield and can generate free radicals; favoured when MC1R signalling is weak or blocked by ASIP.',
+    def: 'The reddish-yellow pigment that is a poor UV shield and can generate free radicals; favored when MC1R signaling is weak or blocked by ASIP.',
     href: '/receptors/mc1r',
   },
   {
@@ -266,7 +266,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Melanocyte',
-    def: 'The pigment-producing cell at the base of the epidermis and in hair follicles on which MC1R sits and in which melanin is synthesised.',
+    def: 'The pigment-producing cell at the base of the epidermis and in hair follicles on which MC1R sits and in which melanin is synthesized.',
     href: '/receptors/mc1r',
   },
   {
@@ -276,7 +276,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Lethal yellow',
-    def: 'A dominant mouse agouti allele in which a rearrangement expresses agouti protein in every tissue. The mice are uniformly yellow, obese, diabetic and tumour-prone — the finding that first tied melanocortin antagonism to body weight.',
+    def: 'A dominant mouse agouti allele in which a rearrangement expresses agouti protein in every tissue. The mice are uniformly yellow, obese, diabetic and tumor-prone — the finding that first tied melanocortin antagonism to body weight.',
     href: '/asip',
   },
   {
@@ -333,12 +333,12 @@ export const terms: Term[] = [
   },
   {
     term: 'Craniopharyngioma',
-    def: 'A benign tumour near the pituitary and hypothalamus, usually in childhood; its removal is the commonest cause of acquired hypothalamic obesity.',
+    def: 'A benign tumor near the pituitary and hypothalamus, usually in childhood; its removal is the commonest cause of acquired hypothalamic obesity.',
     href: '/hypothalamic-obesity',
   },
   {
     term: 'Bardet–Biedl syndrome (BBS)',
-    def: 'A genetic ciliopathy featuring obesity, retinal degeneration, extra digits and kidney disease. Its obesity runs through impaired leptin–melanocortin signalling, and it is an approved indication for setmelanotide.',
+    def: 'A genetic ciliopathy featuring obesity, retinal degeneration, extra digits and kidney disease. Its obesity runs through impaired leptin–melanocortin signaling, and it is an approved indication for setmelanotide.',
     href: '/setmelanotide',
   },
   {
@@ -400,7 +400,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Cushing’s syndrome',
-    def: 'Chronic cortisol excess. The ACTH-dependent forms, from pituitary or ectopic tumours, are a second target for MC2R antagonists.',
+    def: 'Chronic cortisol excess. The ACTH-dependent forms, from pituitary or ectopic tumors, are a second target for MC2R antagonists.',
     href: '/cushings-disease',
   },
   {
@@ -474,7 +474,7 @@ export const terms: Term[] = [
   },
   {
     term: 'PT-141',
-    def: 'The development code of bremelanotide, still widely used on the grey market, where it is sold alongside its parent compound melanotan II.',
+    def: 'The development code of bremelanotide, still widely used on the gray market, where it is sold alongside its parent compound melanotan II.',
     href: '/pt-141-vs-melanotan',
   },
   {
@@ -509,7 +509,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Hypoactive sexual desire disorder (HSDD)',
-    def: 'Persistent, distressing low sexual desire not explained by another condition; bremelanotide is approved for the acquired, generalised form in premenopausal women.',
+    def: 'Persistent, distressing low sexual desire not explained by another condition; bremelanotide is approved for the acquired, generalized form in premenopausal women.',
     href: '/bremelanotide',
   },
 

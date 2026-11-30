@@ -2,8 +2,8 @@
 // treat (or plainly explains), sorted by how strong the evidence is today.
 //
 // This is the data behind /conditions. It is deliberately a hand-kept list and
-// not derived from pipeline.ts: the pipeline is organised by drug, this is
-// organised by disease, and the tier is an editorial call about the *condition*
+// not derived from pipeline.ts: the pipeline is organized by drug, this is
+// organized by disease, and the tier is an editorial call about the *condition*
 // (an approval for one disease does not lift a sister indication with it).
 // When a pipeline entry moves stage, move its condition here in the same PR.
 //
@@ -24,7 +24,7 @@ export const TIERS: TierMeta[] = [
     id: 'approved',
     title: 'Approved',
     blurb:
-      'A melanocortin drug is licensed for the condition. The mechanism has survived randomised trials and a regulator.',
+      'A melanocortin drug is licensed for the condition. The mechanism has survived randomized trials and a regulator.',
   },
   {
     id: 'late',
@@ -121,7 +121,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'approved',
     receptor: 'MC2R and others',
     approach: 'The same ACTH gel, for exacerbations rather than the disease itself',
-    status: 'Labelled for adults. A 35-person trial in steroid non-responders favoured it on one scale.',
+    status: 'Labeled for adults. A 35-person trial in steroid non-responders favored it on one scale.',
     href: '/multiple-sclerosis-relapse',
     dedicated: true,
   },
@@ -130,7 +130,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'approved',
     receptor: 'MC2R and others',
     approach: 'Repository corticotropin in infants under two',
-    status: 'Labelled as monotherapy under age two. Randomised trials; the 2012 guideline that preferred ACTH is now retired.',
+    status: 'Labeled as monotherapy under age two. Randomized trials; the 2012 guideline that preferred ACTH is now retired.',
     href: '/infantile-spasms',
     dedicated: true,
   },
@@ -140,7 +140,7 @@ export const CONDITIONS: Condition[] = [
     name: 'X-linked protoporphyria (XLP)',
     tier: 'late',
     receptor: 'MC1R',
-    approach: 'Dersimelagon, studied alongside EPP in the same programme',
+    approach: 'Dersimelagon, studied alongside EPP in the same program',
     status: 'Phase 3 met its primary endpoint; FDA decision expected early 2027. The US afamelanotide label names EPP.',
     href: '/x-linked-protoporphyria',
     dedicated: true,
@@ -197,7 +197,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'mid',
     receptor: 'MC1R',
     approach: 'PL-8177, an oral agonist released in the colon',
-    status: 'A positive but very small Phase 2; the programme is seeking a partner.',
+    status: 'A positive but very small Phase 2; the program is seeking a partner.',
     href: '/ulcerative-colitis',
     dedicated: true,
   },
@@ -224,7 +224,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'mid',
     receptor: 'MC1R / MC3R',
     approach: 'Resomelagon, following an old ACTH clue in the kidney',
-    status: 'Phase 2a — the earliest programme on this list.',
+    status: 'Phase 2a — the earliest program on this list.',
     href: '/membranous-nephropathy',
     dedicated: true,
   },
@@ -262,7 +262,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'mechanism',
     receptor: 'MC1R',
     approach: 'None — loss-of-function alleles shift pigment from eumelanin to pheomelanin',
-    status: 'Genetics of complexion and melanoma risk; no drug programme.',
+    status: 'Genetics of complexion and melanoma risk; no drug program.',
     href: '/red-hair-mc1r',
     dedicated: true,
   },
@@ -276,11 +276,11 @@ export const CONDITIONS: Condition[] = [
     dedicated: true,
   },
   {
-    name: 'Red hair, pain & anaesthesia',
+    name: 'Red hair, pain & anesthesia',
     tier: 'mechanism',
     receptor: 'MC1R',
     approach: 'None — a pigment gene with a second job in the nervous system',
-    status: 'Genetics and physiology; no drug programme.',
+    status: 'Genetics and physiology; no drug program.',
     href: '/mc1r-pain',
     dedicated: true,
   },
@@ -293,7 +293,7 @@ export interface Dropped {
   href: string;
 }
 
-// The programmes that were tried and stopped. Kept on the hub on purpose: a
+// The programs that were tried and stopped. Kept on the hub on purpose: a
 // field that only lists its wins is a brochure.
 export const DROPPED: Dropped[] = [
   {

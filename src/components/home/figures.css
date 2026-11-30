@@ -1,0 +1,45 @@
+.home-figures, .mc-art {
+  --mc1: #964732;
+  --mc2: #806015;
+  --mc3: #536731;
+  --mc4: #126c70;
+  --mc5: #535986;
+}
+@media (prefers-color-scheme: dark) {
+  .home-figures, .mc-art {
+    --mc1: #ef9f8c;
+    --mc2: #e4c371;
+    --mc3: #b9ca89;
+    --mc4: #83d5d6;
+    --mc5: #afb9ef;
+  }
+}
+.home-figures .mc1 { --receptor: var(--mc1); }
+.home-figures .mc2 { --receptor: var(--mc2); }
+.home-figures .mc3 { --receptor: var(--mc3); }
+.home-figures .mc4 { --receptor: var(--mc4); }
+.home-figures .mc5 { --receptor: var(--mc5); }
+.home-figures svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+.home-figures svg text { fill: var(--text); }
+.home-figures svg .tag { font-family: var(--font-mono); font-weight: 700; }
+.home-figures svg .line, .home-figures svg .node {
+  stroke: var(--receptor, var(--text-muted));
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.home-figures svg .node {
+  fill: color-mix(in srgb, var(--receptor, var(--text-muted)) 9%, var(--bg-elevated));
+}
+.home-figures svg .accent { fill: var(--receptor, var(--text)); }
+.home-figures button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
