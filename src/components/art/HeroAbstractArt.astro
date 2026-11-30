@@ -1,11 +1,7 @@
 ---
-// "One signal, five resonances": an abstract hero piece. A striated
-// precursor wave (POMC) passes a cleavage prism (PC1/3 · PC2) and refracts
-// into five receptor ribbons, each ending in a seven-helix ring (the
-// top-down view of a 7-transmembrane receptor), tinted with the receptor's
-// mineral accent. Geometry is computed at build time; motion and hover are
-// pure CSS, so the hero ships no JavaScript. Each ribbon links to its
-// receptor page and shows a quiet caption on hover or focus.
+import { figureSources } from '../home/figureSources';
+
+// The wave and receptor contour fields are generated at build time.
 const W = 600, H = 440;
 const ORIGIN = { x: 252, y: 220 };
 const RING_X = 498;
@@ -13,7 +9,7 @@ const receptors = [
   { id: 'MC1R', n: 1, y: 66,  note: 'Pigmentation & inflammation resolution' },
   { id: 'MC2R', n: 2, y: 143, note: 'Adrenal cortisol · the ACTH receptor' },
   { id: 'MC3R', n: 3, y: 220, note: 'Energy partitioning & inflammation' },
-  { id: 'MC4R', n: 4, y: 297, note: 'Hypothalamic satiety rheostat' },
+  { id: 'MC4R', n: 4, y: 297, note: 'Hypothalamic appetite regulation' },
   { id: 'MC5R', n: 5, y: 374, note: 'Exocrine glands & sebum' },
 ];
 
@@ -24,7 +20,7 @@ function ribbon(y1: number, phase: number, amp: number, cycles: number) {
   const p0 = ORIGIN, p3 = { x: RING_X - 40, y: y1 };
   const p1 = { x: p0.x + 90, y: p0.y }, p2 = { x: p3.x - 90, y: y1 };
   const pts: string[] = [];
-  const N = 90;
+  const N = 56;
   for (let i = 0; i <= N; i++) {
     const t = i / N, u = 1 - t;
     const x = u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x;
@@ -56,71 +52,106 @@ const helices = Array.from({ length: 7 }, (_, k) => {
   return { dx: 17 * Math.cos(a), dy: 17 * Math.sin(a) };
 });
 
+// Each receptor keeps the same seven-helix geometry inside its own contour field.
+function contour(radius: number, phase: number) {
+  const points = Array.from({ length: 72 }, (_, i) => {
+    const angle = 2 * Math.PI * i / 72;
+    const wave = radius + 2.2 * Math.cos(3 * angle + phase) + 1.2 * Math.sin(5 * angle);
+    return `${f(wave * Math.cos(angle))} ${f(wave * Math.sin(angle))}`;
+  });
+  return `M${points.join(' L')}Z`;
+}
+
 const grid = { xs: [] as number[], ys: [] as number[] };
 for (let x = 40; x < W; x += 40) grid.xs.push(x);
 for (let y = 40; y < H; y += 40) grid.ys.push(y);
 ---
 
 <figure class="mc-art hero-art not-prose">
-  <svg class="schematic" viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="hero-art-title hero-art-desc">
-    <title id="hero-art-title">One signal, five resonances</title>
-    <desc id="hero-art-desc">
-      An abstract composition: a single precursor wave, POMC, passes a cleavage
-      prism marked PC1/3 and PC2 and refracts into five ribbons, one for each
-      melanocortin receptor, MC1R to MC5R. Each ribbon links to its receptor page.
-    </desc>
-    <defs>
-      <radialGradient id="hero-glow" cx="0.42" cy="0.5" r="0.6">
-        <stop offset="0" class="glow-a" />
-        <stop offset="1" class="glow-b" />
-      </radialGradient>
-    </defs>
+  <div class="hero-canvas">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hero-art-title hero-art-desc">
+      <title id="hero-art-title">One signal, five resonances</title>
+      <desc id="hero-art-desc">
+        An abstract composition: a single precursor wave, POMC, passes a cleavage
+        prism marked PC1/3 and PC2 and refracts into five contour fields representing
+        the receptor family, MC1R through MC5R. The anatomical atlas below shows the
+        tissue-specific peptide pathways.
+      </desc>
+      <defs>
+        <radialGradient id="hero-glow" cx="0.42" cy="0.5" r="0.6">
+          <stop offset="0" class="glow-a" />
+          <stop offset="1" class="glow-b" />
+        </radialGradient>
+      </defs>
 
-    <rect width={W} height={H} fill="url(#hero-glow)" />
-    <g class="grid" aria-hidden="true">
-      {grid.xs.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
-      {grid.ys.map((y) => <line x1="0" y1={y} x2={W} y2={y} />)}
-    </g>
+      <rect width={W} height={H} fill="url(#hero-glow)" />
+      <g class="grid" aria-hidden="true">
+        {grid.xs.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
+        {grid.ys.map((y) => <line x1="0" y1={y} x2={W} y2={y} />)}
+      </g>
 
-    <g class="precursor" aria-hidden="true">
-      {striations.map((d, i) => <path d={d} style={`--i:${i}`} />)}
-      <text class="mono-cap" x="24" y={ORIGIN.y - 30}>POMC</text>
-    </g>
+      <g class="precursor" aria-hidden="true">
+        {striations.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+        <text class="mono-cap" x="24" y={ORIGIN.y - 30}>POMC</text>
+      </g>
 
-    <g class="prism" aria-hidden="true">
-      <line x1={ORIGIN.x - 10} y1={ORIGIN.y - 54} x2={ORIGIN.x - 10} y2={ORIGIN.y + 54} />
-      <line x1={ORIGIN.x} y1={ORIGIN.y - 40} x2={ORIGIN.x} y2={ORIGIN.y + 40} />
-      <line x1={ORIGIN.x + 10} y1={ORIGIN.y - 26} x2={ORIGIN.x + 10} y2={ORIGIN.y + 26} />
-      <text class="mono-cap" x={ORIGIN.x - 10} y={ORIGIN.y - 62} text-anchor="middle">PC1/3 · PC2</text>
-    </g>
+      <g class="prism" aria-hidden="true">
+        <line x1={ORIGIN.x - 10} y1={ORIGIN.y - 54} x2={ORIGIN.x - 10} y2={ORIGIN.y + 54} />
+        <line x1={ORIGIN.x} y1={ORIGIN.y - 40} x2={ORIGIN.x} y2={ORIGIN.y + 40} />
+        <line x1={ORIGIN.x + 10} y1={ORIGIN.y - 26} x2={ORIGIN.x + 10} y2={ORIGIN.y + 26} />
+        <text class="mono-cap" x={ORIGIN.x - 10} y={ORIGIN.y - 62} text-anchor="middle">PC1/3 · PC2</text>
+      </g>
 
-    {receptors.map((r, i) => (
-      <a href={`/receptors/${r.id.toLowerCase()}`} class={`band mc${r.n}`} aria-label={`${r.id}: ${r.note}`}>
-        <g class="ribbon" style={`--d:${i * -1.3}s`}>
-          {[0, 1.1, 2.2].map((ph, k) => (
-            <path d={ribbon(r.y, ph + i * 0.7, 9 - k * 2, 3.5 + i * 0.25)} class={`strand s${k}`} />
-          ))}
+      {receptors.map((r, i) => (
+        <g class={`band mc${r.n}`}>
+          <g class="ribbon" style={`--d:${i * -1.3}s`}>
+            {[0, 1.1, 2.2].map((ph, k) => (
+              <path d={ribbon(r.y, ph + i * 0.7, 9 - k * 2, 3.5 + i * 0.25)} class={`strand s${k}`} />
+            ))}
+          </g>
+          <g class="ring" transform={`translate(${RING_X} ${r.y})`}>
+            <path d={contour(35, i * 0.9)} class="halo" />
+            {[25, 30, 35].map(radius => <path d={contour(radius, i * 0.9)} class="contour" />)}
+            {helices.map((h) => <circle cx={f(h.dx)} cy={f(h.dy)} r="6" class="helix" />)}
+          </g>
+          <text class="mono-cap rid" x={RING_X + 44} y={r.y + 4}>{r.id}</text>
         </g>
-        <g class="ring" transform={`translate(${RING_X} ${r.y})`}>
-          <circle r="34" class="halo" />
-          <circle r="27" class="contour" />
-          {helices.map((h) => <circle cx={f(h.dx)} cy={f(h.dy)} r="6" class="helix" />)}
-        </g>
-        <text class="mono-cap rid" x={RING_X + 44} y={r.y + 4}>{r.id}</text>
-        <rect class="hit" x={ORIGIN.x + 20} y={r.y - 36} width={W - ORIGIN.x - 20} height="72" />
-      </a>
+      ))}
+    </svg>
+    {receptors.map(r => (
+      <a
+        href={`/receptors/${r.id.toLowerCase()}`}
+        class={`resonance-link link-${r.n}`}
+        aria-label={`${r.id}: ${r.note}`}
+        style={`--row-top:${(r.y - 35) / H * 100}%`}
+      ></a>
     ))}
-  </svg>
+  </div>
   <p class="whisper-line" aria-hidden="true">
-    <span class="w0">POMC → MC1R–MC5R · one precursor, five receptors</span>
+    <span class="w0">POMC · Five receptor fields</span>
     {receptors.map((r) => <span class={`w${r.n}`}>{r.id} · {r.note}</span>)}
   </p>
-  <figcaption class="hero-art-source">Abstract composition · after Harno et al., Physiological Reviews (2018)</figcaption>
+  <figcaption class="hero-art-source">
+    Conceptual illustration · after{' '}<a href={figureSources.harno.url}>{figureSources.harno.label}</a>
+    {' '}· <a href="#fig-pomc-cleavage">See the cleavage atlas</a>
+  </figcaption>
 </figure>
 
 <style>
   .hero-art { margin: 0; }
-  .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hero-canvas { position: relative; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .resonance-link {
+    position: absolute;
+    inset-inline: 61% 1%;
+    top: var(--row-top);
+    height: 15.9%;
+    border-radius: 0.375rem;
+  }
+  .resonance-link:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: -2px;
+  }
   .glow-a { stop-color: var(--color-pigment-100); stop-opacity: 0.55; }
   .glow-b { stop-color: var(--bg); stop-opacity: 0; }
   @media (prefers-color-scheme: dark) { .glow-a { stop-color: var(--color-pigment-800); stop-opacity: 0.45; } }
@@ -132,56 +163,57 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
   }
   .prism line { stroke: var(--text); stroke-width: 1; opacity: 0.35; }
   .mono-cap {
-    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em;
     fill: var(--text-muted);
   }
   .rid { fill: var(--text); font-weight: 600; letter-spacing: 0.08em; }
 
-  .band { --c: var(--mc1); color: var(--c); text-decoration: none; outline: none; }
+  .band { --c: var(--mc1); }
   .band.mc2 { --c: var(--mc2); } .band.mc3 { --c: var(--mc3); }
   .band.mc4 { --c: var(--mc4); } .band.mc5 { --c: var(--mc5); }
   .strand { fill: none; stroke: var(--c); stroke-width: 1.25; stroke-linecap: round; }
   .strand.s0 { opacity: 0.85; } .strand.s1 { opacity: 0.5; } .strand.s2 { opacity: 0.28; stroke-dasharray: 2 5; }
   .halo { fill: var(--c); opacity: 0.07; }
-  .contour { fill: none; stroke: var(--c); stroke-width: 0.75; opacity: 0.45; }
+  .contour { fill: none; stroke: var(--c); stroke-width: 0.75; opacity: 0.38; }
   .helix { fill: color-mix(in oklab, var(--c) 18%, transparent); stroke: var(--c); stroke-width: 1.25; }
-  .hit { fill: transparent; }
   .whisper-line {
-    margin: -1.6rem 4% 0; min-height: 1rem;
-    font-family: var(--font-mono); font-size: clamp(0.5rem, 1.9vw, 0.66rem); letter-spacing: 0.08em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin: 0 4%; min-height: 1.25rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em;
+    text-align: center;
     color: var(--text-muted);
   }
   .whisper-line span { display: none; }
   .whisper-line .w0 { display: inline; }
-  .hero-art:has(.band:hover, .band:focus-visible) .w0 { display: none; }
-  .hero-art:has(.mc1:hover, .mc1:focus-visible) .w1 { display: inline; color: var(--mc1); }
-  .hero-art:has(.mc2:hover, .mc2:focus-visible) .w2 { display: inline; color: var(--mc2); }
-  .hero-art:has(.mc3:hover, .mc3:focus-visible) .w3 { display: inline; color: var(--mc3); }
-  .hero-art:has(.mc4:hover, .mc4:focus-visible) .w4 { display: inline; color: var(--mc4); }
-  .hero-art:has(.mc5:hover, .mc5:focus-visible) .w5 { display: inline; color: var(--mc5); }
-  .band, .ribbon, .ring { transition: opacity 240ms ease; }
+  .hero-art:has(.resonance-link:is(:hover, :focus-visible)) .w0 { display: none; }
+  .hero-art:has(.link-1:is(:hover, :focus-visible)) .w1 { display: inline; color: var(--mc1); }
+  .hero-art:has(.link-2:is(:hover, :focus-visible)) .w2 { display: inline; color: var(--mc2); }
+  .hero-art:has(.link-3:is(:hover, :focus-visible)) .w3 { display: inline; color: var(--mc3); }
+  .hero-art:has(.link-4:is(:hover, :focus-visible)) .w4 { display: inline; color: var(--mc4); }
+  .hero-art:has(.link-5:is(:hover, :focus-visible)) .w5 { display: inline; color: var(--mc5); }
 
-  /* Focus and hover: light the chosen resonance, quiet the others. */
-  svg:has(.band:hover, .band:focus-visible) .band:not(:hover):not(:focus-visible) .ribbon,
-  svg:has(.band:hover, .band:focus-visible) .band:not(:hover):not(:focus-visible) .ring { opacity: 0.28; }
-  .band:hover .halo, .band:focus-visible .halo { opacity: 0.16; }
-  .band:focus-visible .contour { stroke-width: 1.5; opacity: 0.9; }
+  .hero-canvas:has(.resonance-link:is(:hover, :focus-visible)) .band { opacity: 0.45; }
+  .hero-canvas:has(.link-1:is(:hover, :focus-visible)) .mc1,
+  .hero-canvas:has(.link-2:is(:hover, :focus-visible)) .mc2,
+  .hero-canvas:has(.link-3:is(:hover, :focus-visible)) .mc3,
+  .hero-canvas:has(.link-4:is(:hover, :focus-visible)) .mc4,
+  .hero-canvas:has(.link-5:is(:hover, :focus-visible)) .mc5 { opacity: 1; }
 
-  /* Slow breathing: ribbons drift a hair and the third strand's dashes flow. */
   @media (prefers-reduced-motion: no-preference) {
-    .ribbon { animation: breathe 9s ease-in-out infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: left center; }
-    .strand.s2 { animation: flow 14s linear infinite; }
+    .band { transition: opacity 240ms ease; }
+    .ribbon {
+      animation: breathe 9s ease-in-out infinite;
+      animation-delay: var(--d);
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
     .precursor path { animation: shimmer 7s ease-in-out infinite; animation-delay: calc(var(--i) * -0.9s); }
-    .helix { animation: helix 11s ease-in-out infinite; }
   }
-  @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.94); } }
-  @keyframes flow { to { stroke-dashoffset: -140; } }
-  @keyframes shimmer { 0%, 100% { opacity: calc(0.85 - var(--i) * 0.13); } 50% { opacity: calc(0.55 - var(--i) * 0.08); } }
-  @keyframes helix { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: 0.45; } }
+  @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.96); } }
+  @keyframes shimmer { 0%, 100% { opacity: calc(0.85 - var(--i) * 0.13); } 50% { opacity: calc(0.65 - var(--i) * 0.1); } }
 
   .hero-art-source {
     margin-top: 0.6rem; text-align: center;
-    font-size: 0.72rem; color: var(--text-muted);
+    font-size: 0.75rem; line-height: 1.5; color: var(--text-muted);
   }
+  .hero-art-source a { text-decoration: underline; text-underline-offset: 0.16em; }
 </style>
