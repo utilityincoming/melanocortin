@@ -1,4 +1,4 @@
-.home-figures {
+.home-figures, .mc-art {
   --mc1: #964732;
   --mc2: #806015;
   --mc3: #536731;
@@ -6,7 +6,7 @@
   --mc5: #535986;
 }
 @media (prefers-color-scheme: dark) {
-  .home-figures {
+  .home-figures, .mc-art {
     --mc1: #ef9f8c;
     --mc2: #e4c371;
     --mc3: #b9ca89;
