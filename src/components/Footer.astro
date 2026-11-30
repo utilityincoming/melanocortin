@@ -4,7 +4,6 @@
 // without repeating the whole directory on every page.
 import { ALL_PAGES } from '../data/siteindex';
 
-const year = new Date().getFullYear();
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const columns: { title: string; links: { href: string; label: string }[] }[] = [
@@ -90,12 +89,13 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
       </div>
       <div class="mt-6 max-w-sm sm:mt-0 sm:text-right">
         <p>
-          Educational resource only — not medical advice, diagnosis, or treatment.
-          Always consult a qualified clinician.
+          <strong class="font-medium">Educational resource only — not medical advice, diagnosis, or treatment.</strong>{' '}
+          Always consult a qualified clinician before making health or treatment decisions.
         </p>
         <p class="mt-2">
-          © {year} melanocortin.com · Content licensed{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/" class="quiet">CC BY 4.0</a>
+          © 2026 melanocortin.com · Text and figures licensed under{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="quiet">CC BY 4.0</a>{' '}
+          with attribution.
         </p>
       </div>
     </div>
