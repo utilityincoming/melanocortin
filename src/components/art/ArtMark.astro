@@ -1,0 +1,125 @@
+---
+// Small abstract marks that share the hero's geometry: 1.25px hairlines,
+// translucent mineral washes, seven-helix rings and sine contours.
+//   kind="clinical-mc1r" | "clinical-mc2r" | "clinical-mc4r"  → 240×64 header motif
+//   kind="tool-explorer" | "tool-selectivity" | "tool-binding-matrix" | "tool-dose-curve" → 48×48 glyph
+// All marks are decorative (aria-hidden); the card text carries the meaning.
+interface Props { kind: string }
+const { kind } = Astro.props;
+const f = (v: number) => v.toFixed(1);
+const sine = (x0: number, x1: number, y: number, amp: (t: number) => number, cyc: number) => {
+  const pts: string[] = [];
+  for (let x = x0; x <= x1; x += 2) {
+    const t = (x - x0) / (x1 - x0);
+    pts.push(`${f(x)} ${f(y + amp(t) * Math.sin(2 * Math.PI * cyc * t))}`);
+  }
+  return 'M' + pts.join(' L');
+};
+const hex = (cx: number, cy: number, r: number) =>
+  'M' + Array.from({ length: 6 }, (_, k) => {
+    const a = (Math.PI / 3) * k + Math.PI / 6;
+    return `${f(cx + r * Math.cos(a))} ${f(cy + r * Math.sin(a))}`;
+  }).join(' L') + 'Z';
+const ring7 = (cx: number, cy: number, R: number) =>
+  Array.from({ length: 7 }, (_, k) => {
+    const a = (k / 7) * 2 * Math.PI - Math.PI / 2;
+    return { cx: cx + R * Math.cos(a), cy: cy + R * Math.sin(a) };
+  });
+const lattice: { d: string; o: number }[] = [];
+for (let row = 0; row < 3; row++)
+  for (let col = 0; col < 5; col++) {
+    const cx = 150 + col * 17.3 + (row % 2) * 8.66, cy = 14 + row * 15;
+    lattice.push({ d: hex(cx, cy, 9), o: 0.12 + 0.16 * ((col + row) % 3) });
+  }
+const gauss = (() => {
+  const pts: string[] = [];
+  for (let x = 4; x <= 44; x += 1) pts.push(`${x} ${f(40 - 30 * Math.exp(-((x - 22) ** 2) / 50))}`);
+  return 'M' + pts.join(' L');
+})();
+---
+
+{kind.startsWith('clinical-') ? (
+  <svg class:list={['mc-art', 'art-mark', 'art-wide', kind]} viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+    {kind === 'clinical-mc1r' && (
+      <g class="c-mc1">
+        {[14, 24, 34, 44, 54, 64].map((r, i) => (
+          <path d={`M0 ${r} A ${r} ${r} 0 0 0 ${r} 0`} class="line" style={`opacity:${0.85 - i * 0.12}`} transform="translate(0 0)" />
+        ))}
+        {[0, 1, 2, 3].map((i) => <path d={`M${70 + i * 18} ${10 + i * 6} L${138 - i * 2} ${28 + i * 5}`} class="line fine" />)}
+        {lattice.map((h) => <path d={h.d} class="cell" style={`fill-opacity:${h.o}`} />)}
+      </g>
+    )}
+    {kind === 'clinical-mc2r' && (
+      <g class="c-mc2">
+        {[8, 14, 20, 26].map((r, i) => <circle cx="34" cy="32" r={r} class="line" style={`opacity:${0.9 - i * 0.18}`} />)}
+        <path d={sine(60, 128, 32, (t) => 18 * (1 - 0.35 * t), 3)} class="line" />
+        <rect x="132" y="12" width="8" height="40" rx="1.5" class="gate" />
+        <path d={sine(146, 236, 32, () => 3.5, 3)} class="line" />
+        <line x1="146" y1="32" x2="236" y2="32" class="line fine dashed" />
+      </g>
+    )}
+    {kind === 'clinical-mc4r' && (
+      <g class="c-mc4">
+        {[10, 18, 26].map((r) => <ellipse cx="40" cy="34" rx={r * 1.35} ry={r} class="line fine" />)}
+        {[10, 18, 26].map((r) => <ellipse cx="200" cy="30" rx={r * 1.35} ry={r} class="line fine" />)}
+        {ring7(200, 30, 7).map((h) => <circle cx={f(h.cx)} cy={f(h.cy)} r="2.6" class="helix" />)}
+        <path d="M58 30 C 100 -2, 140 -2, 182 26" class="line bridge" />
+        <circle cx="58" cy="30" r="2.5" class="dot" /><circle cx="182" cy="26" r="2.5" class="dot" />
+      </g>
+    )}
+  </svg>
+) : (
+  <svg class:list={['mc-art', 'art-mark', 'art-glyph', kind]} viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+    {kind === 'tool-explorer' && (
+      <g>
+        <circle cx="24" cy="24" r="17" class="line fine" />
+        <circle cx="24" cy="24" r="9" class="line fine" />
+        {ring7(24, 24, 17).slice(0, 5).map((_, k) => {
+          const a = (k / 5) * 2 * Math.PI - Math.PI / 2;
+          return <circle cx={f(24 + 17 * Math.cos(a))} cy={f(24 + 17 * Math.sin(a))} r="2.6" class={k === 3 ? 'dot' : 'node'} />;
+        })}
+        <line x1="24" y1="7" x2={f(24 + 17 * Math.cos(1.2 * Math.PI - Math.PI / 2 + 0.0))} y2={f(24 + 17 * Math.sin(1.2 * Math.PI - Math.PI / 2))} class="line" />
+      </g>
+    )}
+    {kind === 'tool-selectivity' && (
+      <g>
+        <line x1="4" y1="42" x2="44" y2="42" class="line fine" />
+        {[[9, 30], [15, 22], [21, 34], [33, 12], [39, 26]].map(([x, h], i) => (
+          <line x1={x} y1="42" x2={x} y2={42 - h} class={i === 3 || i === 2 ? 'line' : 'line fine'} />
+        ))}
+        <path d="M21 6 V9 M33 6 V9 M21 7.5 H33" class="line" />
+      </g>
+    )}
+    {kind === 'tool-binding-matrix' && (
+      <g>
+        {Array.from({ length: 25 }, (_, k) => {
+          const r = Math.floor(k / 5), c = k % 5;
+          const o = [0.9, 0.18, 0.45, 0.7, 0.3][(r * 2 + c * 3) % 5];
+          return <rect x={5 + c * 8} y={5 + r * 8} width="6.5" height="6.5" rx="1" class="cell" style={`fill-opacity:${o}`} />;
+        })}
+      </g>
+    )}
+    {kind === 'tool-dose-curve' && (
+      <g>
+        <line x1="4" y1="40" x2="44" y2="40" class="line fine" />
+        <line x1="4" y1="20" x2="44" y2="20" class="line fine dashed" />
+        <path d={gauss} class="line" />
+      </g>
+    )}
+  </svg>
+)}
+
+<style>
+  .art-mark { display: block; overflow: visible; color: var(--accent); }
+  .art-wide { width: 100%; height: auto; max-height: 4.5rem; }
+  .art-glyph { flex: none; width: 48px !important; height: 48px !important; }
+  .c-mc1 { color: var(--mc1); } .c-mc2 { color: var(--mc2); } .c-mc4 { color: var(--mc4); }
+  .line { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
+  .fine { stroke-width: 0.75; opacity: 0.55; }
+  .dashed { stroke-dasharray: 2 3; }
+  .cell { fill: currentColor; stroke: currentColor; stroke-width: 0.75; stroke-opacity: 0.5; }
+  .gate { fill: color-mix(in oklab, currentColor 14%, transparent); stroke: currentColor; stroke-width: 1.25; }
+  .helix, .node { fill: color-mix(in oklab, currentColor 18%, transparent); stroke: currentColor; stroke-width: 1; }
+  .dot { fill: currentColor; }
+  .bridge { stroke-width: 1.5; }
+</style>
