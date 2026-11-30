@@ -69,7 +69,7 @@ const gauss = (() => {
     )}
   </svg>
 ) : (
-  <svg class:list={['mc-art', 'art-mark', 'art-glyph', kind]} viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+  <svg class:list={['mc-art', 'art-mark', 'art-glyph', kind]} viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
     {kind === 'tool-explorer' && (
       <g>
         <circle cx="24" cy="24" r="17" class="line fine" />
@@ -112,7 +112,7 @@ const gauss = (() => {
 <style>
   .art-mark { display: block; overflow: visible; color: var(--accent); }
   .art-wide { width: 100%; height: auto; max-height: 4.5rem; }
-  .art-glyph { flex: none; width: 48px !important; height: 48px !important; }
+  .art-mark.art-glyph { flex: none; inline-size: 2.75rem; block-size: 2.75rem; }
   .c-mc1 { color: var(--mc1); } .c-mc2 { color: var(--mc2); } .c-mc4 { color: var(--mc4); }
   .line { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
   .fine { stroke-width: 0.75; opacity: 0.55; }
