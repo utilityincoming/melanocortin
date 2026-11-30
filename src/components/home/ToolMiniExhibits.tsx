@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { bindingRefs, bindingRows } from '../../data/binding';
+import { assayNote, bindingRefs, bindingRows, concentration, measurementLabel, measurementType, receptorSpecies } from '../../data/binding';
 import { ACTION_LABEL, ligands, receptorIds, type Action } from '../../data/ligands';
 import { buildLigands, widthPct } from '../../data/selectivity';
 
@@ -53,12 +53,13 @@ function Explorer() {
   </>;
 }
 
-const comparisonIds = ['melanotan-2', 'setmelanotide', 'atumelnant'];
+const comparisonIds = ['melanotan-2', 'setmelanotide', 'bremelanotide', 'atumelnant'];
 const gaps = buildLigands().filter(({ id }) => comparisonIds.includes(id));
 function Selectivity() {
-  const [selected, setSelected] = useState(comparisonIds[0]);
+  const [selected, setSelected] = useState('setmelanotide');
   const titleId = useId();
-  const gap = gaps.find(({ id }) => id === selected);
+  const ligand = gaps.find(({ id }) => id === selected);
+  const gap = ligand?.window ? ligand : undefined;
   const x = (fold: number) => 19 + 281 * Math.log10(fold) / 2;
   const affinities = gap && [gap.primary, gap.secondRid].map(id => {
     const row = gap.rows.find(row => row.rid === id);
@@ -71,10 +72,10 @@ function Selectivity() {
       </button>)}
     </div>
     <svg viewBox="0 0 320 83" role="img" aria-labelledby={titleId}>
-      <title id={titleId}>{gap ? `${gap.name}, ${gap.windowDisplay} affinity gap` : 'Atumelnant: quantitative fold-gap unavailable in the site matrix'}</title>
+      <title id={titleId}>{gap ? `${gap.name}, ${gap.windowDisplay} affinity gap` : `${ligand?.name ?? 'Atumelnant'}: no matched affinity comparison in this matrix`}</title>
       <rect className="selectivity-band" x="19" y="17" width={x(3) - 19} height="27" rx="3" />
       <path className="preview-axis" d="M19 44h281" />
-      {gap && <g className={gap.id === 'melanotan-2' ? 'mc1' : 'mc4'}>
+      {gap && <g className="mc4">
         <path className="preview-stroke" d={`M19 29H${x(gap.window)}`} />
         <circle className="preview-node" cx={x(gap.window)} cy="29" r="5" />
       </g>}
@@ -85,8 +86,12 @@ function Selectivity() {
       <text x="94" y="32">Low affinity separation</text>
     </svg>
     <p className="preview-note" aria-live="polite">
-      {gap ? <><strong>{gap.windowDisplay}</strong> · {affinities} · {gap.id === 'melanotan-2' ? 'IC₅₀' : 'Kᵢ'}</> :
-        'MC2R-selective antagonist. The site matrix has no comparable off-target measurements for a fold-gap.'}
+      {gap ? <><strong>{gap.windowDisplay}</strong> · {affinities} ·{' '}
+          <a href={`https://pubmed.ncbi.nlm.nih.gov/${gap.id === 'setmelanotide' ? 19646498 : 22335602}/`}>Human Kᵢ panel</a></> :
+        selected === 'melanotan-2'
+          ? 'Melanotan II has mixed assay records. No matched affinity fold-gap is shown.'
+          : <>Atumelnant: human MC2R Kᵦ 0.34 nM (functional antagonism).{' '}
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38628803/">Discovery study</a>.</>}
     </p>
     <p className="preview-note">Broad receptor engagement can contribute to tanning and nausea. The shaded band marks a small assay gap (&lt;3×). Clinical effects also depend on exposure and signaling.</p>
   </>;
@@ -96,9 +101,7 @@ const matrixRows = bindingRows.filter(({ id }) => ['a-msh', 'acth', 'bremelanoti
 const matrixCells = matrixRows.flatMap(row => receptorIds.map((id, column) => {
   const cell = row.cells[id];
   const value = cell
-    ? `${cell.param.slice(1)} ${cell.display.split('–').reverse().map(p =>
-      Number((10 ** (9 - Number(p))).toPrecision(3)).toLocaleString('en-US', { maximumFractionDigits: 4 })
-    ).join('–')} nM${cell.species ? ` (${cell.species})` : ''}`
+    ? `${measurementLabel(cell)} ${concentration(cell)} · ${receptorSpecies(cell)} · ${measurementType(cell)}`
     : 'No curated value';
   return { label: `${row.name} · ${id} · ${value}`, cell, column };
 }));
@@ -108,7 +111,7 @@ function Matrix() {
   const [lastCell, setLastCell] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
   const active = focus ?? lastCell ?? pinned;
-  const pmid = active === null ? undefined : matrixCells[active].cell?.pmid;
+  const cell = active === null ? undefined : matrixCells[active].cell;
   return <>
     <svg viewBox="0 0 320 124" role="group" aria-label="Binding matrix, four ligands across five receptors">
       {receptorIds.map((id, i) => <text key={id} className="tag" x={129 + i * 41} y="13" textAnchor="middle">{id}</text>)}
@@ -134,8 +137,11 @@ function Matrix() {
     <p className="preview-note" aria-live="polite">
       {active === null ? 'Select a cell for its nM value. Darker cells indicate higher p-values in the cited assays.' : matrixCells[active].label}
     </p>
-    {pmid && <p className="preview-note">
-      <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`} title={bindingRefs[pmid]}>Assay source · PMID {pmid}</a>
+    {cell && <p className="preview-note">
+      {assayNote(cell)}{' '}
+      <a href={`https://pubmed.ncbi.nlm.nih.gov/${cell.pmid}/`} title={bindingRefs[cell.pmid]}>
+        {cell.verifiedPrimary ? 'Primary measurement' : 'Curated reference'} · PMID {cell.pmid}
+      </a>
     </p>}
   </>;
 }

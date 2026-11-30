@@ -1,6 +1,6 @@
 ---
 // The melanocortin binding matrix — every cataloged ligand against all five
-// receptors, sized by binding strength (p = −log10 affinity; bigger = tighter).
+// receptors, sized by reported p-value.
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
 // blank = no curated value. Data + citations live in src/data/binding.ts.
 import { bindingRows } from '../../data/binding';
@@ -22,10 +22,10 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
 <svg class="figure-diagram bind-fig" viewBox="0 0 720 600" role="img" aria-labelledby="bind-t bind-d" xmlns="http://www.w3.org/2000/svg">
   <title id="bind-t">The melanocortin receptor binding matrix</title>
   <desc id="bind-d"
-    >Binding strength of each melanocortin ligand at receptors MC1R through MC5R.
-    Each disc is sized by affinity (bigger = tighter binding); filled discs are
+    >Reported assay measurements for melanocortin ligands at MC1R through MC5R.
+    Disc size encodes the reported p-value. Filled discs indicate
     agonists that activate the receptor, rings are antagonists that block it, and
-    blank cells have no curated value. MC2R responds almost only to ACTH.</desc
+    blank cells have no curated value. See the table for species and assay endpoints.</desc
   >
 
   <!-- zebra rows -->
@@ -82,7 +82,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     <circle class="ago" cx="24" cy="8" r="6" style="opacity:0.4" />
     <circle class="ago" cx="52" cy="8" r="10" style="opacity:0.6" />
     <circle class="ago" cx="86" cy="8" r="15" style="opacity:0.8" />
-    <text x="108" y="12" class="leg">= binding strength (bigger = tighter)</text>
+    <text x="108" y="12" class="leg">= reported p-value</text>
     <circle class="ago" cx="356" cy="8" r="8" style="opacity:0.7" />
     <text x="370" y="12" class="leg">agonist</text>
     <g>
