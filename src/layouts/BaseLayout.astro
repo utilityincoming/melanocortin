@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
 import { lastmod } from '../lib/pagedates.mjs';
+import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
 import Analytics from '@vercel/analytics/astro';
 
@@ -12,8 +13,9 @@ interface Props {
   description?: string;
   /** 'article' for content pages → emits MedicalWebPage + author/date. */
   pageType?: 'website' | 'article';
-  /** Year-only by site policy (we don't disclose update dates beyond year). */
-  dateModified?: string;
+  author?: string;
+  /** Visible article heading when the search title is shorter. */
+  headline?: string;
   /** Entities the page is about, for answer-engine grounding (schema.org `about` + `sameAs`). */
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
   /** Missing pages should not be indexed. */
@@ -24,7 +26,8 @@ const {
   title = 'Melanocortin — the POMC peptides and their receptors, explained',
   description = 'An open, citation-first reference on the melanocortin system: POMC-derived peptides, the MC1R–MC5R receptors, and the therapeutics that target them.',
   pageType = 'website',
-  dateModified = '2026',
+  author = editorialAuthor,
+  headline = title,
   about = [],
   noindex = false,
 } = Astro.props;
@@ -35,13 +38,13 @@ const canonical = new URL(Astro.url.pathname, site);
 // Precise last-modified from git history (machine-only; byline stays year-only).
 const preciseModified = lastmod(Astro.url.pathname);
 
-// Per-page social card, falling back to the default for anything not in the manifest.
-const ogSlug =
-  Astro.url.pathname === '/'
-    ? 'home'
-    : Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-');
-const hasCard = ogPages.some((p) => p.slug === ogSlug);
-const ogImage = new URL(`/og/${hasCard ? ogSlug : 'default'}.png`, site);
+// Social cards are keyed by the canonical route, including generated pages.
+const ogSlug = canonical.pathname === '/'
+  ? 'home'
+  : canonical.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+const ogCard = ogPages.find(page => page.slug === ogSlug);
+const ogImage = new URL(`/og/${ogCard?.slug ?? 'default'}.png`, site);
+const ogImageAlt = (ogCard?.title ?? title).replace(/\s+/g, ' ');
 
 // ---- Breadcrumb trail (hub-aware, labeled from the page manifest) ------
 const crumbs = breadcrumbs(Astro.url.pathname, title).map((c) => ({
@@ -53,6 +56,22 @@ const crumbs = breadcrumbs(Astro.url.pathname, title).map((c) => ({
 const orgId = new URL('/#organization', site).href;
 const siteId = new URL('/#website', site).href;
 
+const webpageId = `${canonical.href}#webpage`;
+const articleId = `${canonical.href}#article`;
+const breadcrumbId = `${canonical.href}#breadcrumb`;
+const isArticle = pageType === 'article';
+const authorEntity = author === editorialAuthor
+  ? { '@type': 'Organization', name: author, url: new URL('/about', site).href }
+  : { '@type': 'Person', name: author };
+// Drug inherits Product. Describe the medical substance without implying an offer.
+const medicalTopics = about.length
+  ? about.map(entity => ({
+      '@type': entity.type === 'Drug' ? 'Substance' : entity.type ?? 'MedicalEntity',
+      name: entity.name,
+      ...(entity.sameAs?.length ? { sameAs: entity.sameAs } : {}),
+    }))
+  : [{ '@type': 'MedicalEntity', name: 'Melanocortin system' }];
+
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Organization',
@@ -60,8 +79,6 @@ const graph: Record<string, unknown>[] = [
     name: 'melanocortin.com',
     url: site.href,
     logo: new URL('/favicon.svg', site).href,
-    description:
-      'An open, citation-first reference on the melanocortin system.',
   },
   {
     '@type': 'WebSite',
@@ -69,60 +86,63 @@ const graph: Record<string, unknown>[] = [
     url: site.href,
     name: 'melanocortin.com',
     publisher: { '@id': orgId },
-    inLanguage: 'en',
+    inLanguage: 'en-US',
   },
   {
-    '@type': pageType === 'article' ? 'MedicalWebPage' : 'WebPage',
-    '@id': `${canonical.href}#webpage`,
+    '@type': isArticle ? 'MedicalWebPage' : 'WebPage',
+    '@id': webpageId,
     url: canonical.href,
     name: title,
     description,
     isPartOf: { '@id': siteId },
-    inLanguage: 'en',
-    breadcrumb: { '@id': `${canonical.href}#breadcrumb` },
-    primaryImageOfPage: ogImage.href,
-    ...(pageType === 'article'
-      ? {
-          datePublished: dateModified,
-          dateModified: preciseModified,
-          author: { '@id': orgId },
-          publisher: { '@id': orgId },
-          // schema.org `Drug` inherits from `Product`, so Google's Product
-          // rich-result validator flags every Drug entity as a critical error
-          // ("offers, review, or aggregateRating should be specified"). This is a
-          // reference site with nothing for sale, so emit the medical parent
-          // type `Substance` instead. Pages keep writing `type: 'Drug'`.
-          about: about.length
-            ? about.map((e) => ({
-                '@type': (e.type ?? 'MedicalEntity') === 'Drug' ? 'Substance' : e.type ?? 'MedicalEntity',
-                name: e.name,
-                ...(e.sameAs?.length ? { sameAs: e.sameAs } : {}),
-              }))
-            : { '@type': 'MedicalEntity', name: 'Melanocortin system' },
-          // Voice/answer-engine hint: the lede + key-takeaways carry the extractable answer.
-          speakable: {
-            '@type': 'SpeakableSpecification',
-            cssSelector: ['.page-lede', '.key-takeaways'],
-          },
-        }
-      : {}),
-  },
-  {
-    '@type': 'BreadcrumbList',
-    '@id': `${canonical.href}#breadcrumb`,
-    itemListElement: crumbs.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: c.name,
-      item: c.url,
-    })),
+    inLanguage: 'en-US',
+    ...(crumbs.length > 1 ? { breadcrumb: { '@id': breadcrumbId } } : {}),
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.href },
+    ...(isArticle ? {
+      mainEntity: { '@id': articleId },
+      author: authorEntity,
+      dateModified: preciseModified,
+      about: medicalTopics,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.page-lede', '.key-takeaways'],
+      },
+    } : {}),
   },
 ];
+if (isArticle) {
+  graph.push({
+    '@type': 'Article',
+    '@id': articleId,
+    headline,
+    description,
+    url: canonical.href,
+    mainEntityOfPage: { '@id': webpageId },
+    inLanguage: 'en-US',
+    image: ogImage.href,
+    dateModified: preciseModified,
+    author: authorEntity,
+    publisher: { '@id': orgId },
+    about: medicalTopics,
+  });
+}
+if (crumbs.length > 1) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: crumbs.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -143,17 +163,19 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="melanocortin.com" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="melanocortin.com — the melanocortin system, explained" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
   </head>
   <body class="flex min-h-screen flex-col">
     <a href="#main-content" class="skip-link">Skip to content</a>

@@ -28,7 +28,7 @@ const data = {
   title="Receptor–ligand explorer"
   description="An interactive map of which melanocortin peptides and drugs hit which of the five receptors (MC1R–MC5R) — as agonist, antagonist or inverse agonist."
   pageType="article"
-  dateModified="2026"
+  headline="Receptor–ligand explorer"
 >
   <section class="mx-auto max-w-5xl px-6 py-16">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
@@ -39,7 +39,7 @@ const data = {
       Which melanocortin acts on which receptor — and what happens when it does.
       Select any ligand or receptor to trace the interactions across the system.
     </p>
-    <Byline updated="2026" />
+    <Byline title="Receptor–ligand explorer" updated="2026" />
 
     <!-- Legend -->
     <ul class="ex-legend not-prose mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
@@ -52,7 +52,7 @@ const data = {
 
     <!-- Matrix -->
     <div class="mt-5 overflow-x-auto">
-      <table class="ex-matrix w-full border-collapse text-sm">
+      <table id="fig-receptor-ligand-matrix" class="ex-matrix w-full border-collapse text-sm">
         <caption class="sr-only">Melanocortin ligands and their action at each receptor, MC1R–MC5R</caption>
         <thead>
           <tr>
@@ -216,6 +216,8 @@ const data = {
 </style>
 
 <script>
+  import { setToolQuery } from '../lib/tool-url';
+
   type Action = 'agonist' | 'partial' | 'antagonist' | 'inverse' | null;
   interface Ligand {
     id: string; name: string; kind: string; note: string; href?: string;
@@ -233,6 +235,7 @@ const data = {
   if (el) {
     const data: Data = JSON.parse(el.textContent || '{}');
     const detail = document.getElementById('ex-detail')!;
+    const initialDetail = detail.innerHTML;
     const esc = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -291,11 +294,31 @@ const data = {
         `</div>`;
     }
 
-    document.querySelectorAll<HTMLElement>('[data-ligand]').forEach((b) =>
-      b.addEventListener('click', () => selectLigand(b.dataset.ligand!))
+    function restoreView() {
+      const params = new URLSearchParams(window.location.search);
+      const ligand = params.get('ligand');
+      const receptor = params.get('receptor')?.toUpperCase();
+      if (ligand && data.ligands.some(entry => entry.id === ligand)) selectLigand(ligand);
+      else if (receptor && data.receptors.some(entry => entry.id === receptor)) selectReceptor(receptor);
+      else {
+        clearSel();
+        detail.innerHTML = initialDetail;
+      }
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-ligand]').forEach(button =>
+      button.addEventListener('click', () => {
+        setToolQuery({ ligand: button.dataset.ligand!, receptor: null });
+        restoreView();
+      })
     );
-    document.querySelectorAll<HTMLElement>('[data-receptor].ex-head').forEach((b) =>
-      b.addEventListener('click', () => selectReceptor(b.dataset.receptor!))
+    document.querySelectorAll<HTMLElement>('[data-receptor].ex-head').forEach(button =>
+      button.addEventListener('click', () => {
+        setToolQuery({ receptor: button.dataset.receptor!, ligand: null });
+        restoreView();
+      })
     );
+    window.addEventListener('popstate', restoreView);
+    restoreView();
   }
 </script>

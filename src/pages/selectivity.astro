@@ -35,7 +35,7 @@ const faqs = [
   title="Selectivity visualizer: how cleanly each ligand picks"
   description="An interactive fingerprint of melanocortin receptor selectivity: pick a peptide or drug to see how tightly it binds MC1R–MC5R and its selectivity window."
   pageType="article"
-  dateModified="2026"
+  headline="The selectivity visualizer"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
     { name: 'Binding selectivity', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Binding_selectivity'] },
@@ -52,7 +52,7 @@ const faqs = [
       <strong class="font-semibold">selectivity window</strong>, the fold-gap
       between the two highest curated values.
     </p>
-    <Byline updated="2026" />
+    <Byline title="The selectivity visualizer" updated="2026" />
 
     <!-- Ligand selector -->
     <div class="not-prose mt-8 border-t border-[var(--border)] pt-5">
@@ -78,7 +78,7 @@ const faqs = [
       {
         ligands.map((l) => (
           <div class="sv-slot" data-slot={l.id} hidden={l.id !== defaultId}>
-            <SelectivityFingerprint l={l} />
+            <div id={`fig-selectivity-${l.id}`}><SelectivityFingerprint l={l} /></div>
             <p class="mt-2 text-sm">
               <a
                 href={`/selectivity/${l.id}`}
@@ -102,7 +102,7 @@ const faqs = [
     <div class="not-prose mt-10">
       <h2 class="font-serif text-xl font-semibold tracking-tight">The selectivity spectrum</h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Every catalogued ligand, ranked by how cleanly it prefers one receptor —
+        Every cataloged ligand, ranked by how cleanly it prefers one receptor —
         from the few genuinely selective molecules down to the broad binders that
         grip three or four receptors at once. Select any to see its fingerprint.
       </p>
@@ -271,6 +271,8 @@ const faqs = [
 </style>
 
 <script>
+  import { setToolQuery } from '../lib/tool-url';
+
   const picks = Array.from(document.querySelectorAll<HTMLElement>('[data-pick]'));
   const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-slot]'));
   const ids = new Set(slots.map((p) => p.dataset.slot!));
@@ -284,22 +286,19 @@ const faqs = [
     );
   }
 
-  function show(id: string, pushUrl = true) {
+  function show(id: string) {
     if (!ids.has(id)) return;
     slots.forEach((p) => {
       p.hidden = p.dataset.slot !== id;
     });
     pressed(id);
-    if (pushUrl) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('ligand', id);
-      history.replaceState(null, '', url);
-    }
   }
 
   picks.forEach((b) =>
     b.addEventListener('click', () => {
       const id = b.dataset.pick!;
+      if (!ids.has(id)) return;
+      setToolQuery({ ligand: id });
       show(id);
       if (b.classList.contains('sv-srow')) {
         document.querySelector(`[data-slot="${id}"]`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
@@ -307,8 +306,17 @@ const faqs = [
     })
   );
 
-  // Open on the deep-linked ligand if present (?ligand=… or #…), else the default.
-  const params = new URLSearchParams(window.location.search);
-  const want = params.get('ligand') || window.location.hash.replace('#', '');
-  show(want && ids.has(want) ? want : defaultId, false);
+  function restoreView() {
+    const params = new URLSearchParams(window.location.search);
+    const fragment = window.location.hash.slice(1);
+    const want = params.get('ligand') || fragment.replace(/^fig-selectivity-/, '');
+    show(want && ids.has(want) ? want : defaultId);
+  }
+  window.addEventListener('popstate', restoreView);
+  window.addEventListener('hashchange', restoreView);
+  restoreView();
+  const anchoredFigure = document.getElementById(window.location.hash.slice(1));
+  if (anchoredFigure?.id.startsWith('fig-selectivity-') && anchoredFigure.getClientRects().length) {
+    anchoredFigure.scrollIntoView();
+  }
 </script>

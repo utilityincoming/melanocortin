@@ -23,7 +23,7 @@ export interface Citation {
  * RESEARCH-GRADE, NOT DIAGNOSTIC. Every row describes what the published
  * literature *associates* with a variant at the population level. Nothing here
  * is a personal risk score, and the UI must never present it as one. Genotype
- * questions about an individual belong with a genetic counsellor.
+ * questions about an individual belong with a genetic counselor.
  *
  * Every `frequency` note and external ID (clinvar / dbSNP / OMIM) must be
  * verified against the live source before a variant is published — the seed

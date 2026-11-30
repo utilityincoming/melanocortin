@@ -57,7 +57,7 @@ const related = [
   title={title}
   description={description}
   pageType="article"
-  dateModified="2026"
+  headline={`${l.name}: receptor selectivity`}
   about={[
     { name: l.name, type: 'MedicalEntity' },
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
@@ -72,7 +72,7 @@ const related = [
       {l.name}: receptor selectivity
     </h1>
     <p class="page-lede">{lead}</p>
-    <Byline updated="2026" />
+    <Byline title={`${l.name}: receptor selectivity`} updated="2026" />
 
     <div class="not-prose mt-8">
       <SelectivityFingerprint l={l} as="div" />

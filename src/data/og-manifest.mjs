@@ -13,7 +13,7 @@ export const ogPages = [
   { slug: 'receptors-mc4r', eyebrow: 'RECEPTOR · MC4R', title: 'MC4R — the appetite rheostat' },
   { slug: 'receptors-mc5r', eyebrow: 'RECEPTOR · MC5R', title: 'MC5R — the exocrine receptor' },
   { slug: 'therapeutics', eyebrow: 'PHARMACOLOGY', title: 'Therapeutics & the frontier' },
-  { slug: 'effects', eyebrow: 'PHARMACOLOGY', title: 'Why these peptides make you queasy & tan' },
+  { slug: 'effects', eyebrow: 'PHARMACOLOGY', title: 'Melanocortin agonists:\nnausea and pigmentation' },
   { slug: 'melanotan', eyebrow: 'EXPLAINER', title: 'Melanotan & Melanotan II' },
   { slug: 'bremelanotide', eyebrow: 'EXPLAINER', title: 'Bremelanotide (PT-141)' },
   { slug: 'setmelanotide', eyebrow: 'EXPLAINER', title: 'Setmelanotide (Imcivree)' },
@@ -72,7 +72,7 @@ export const ogPages = [
   { slug: 'genetics', eyebrow: 'GENETICS PILLAR', title: 'Genetics of the system' },
   { slug: 'oral-peptides', eyebrow: 'EXPLAINER · ROUTE', title: "Why oral peptides don't work" },
   { slug: 'mc1r-selectivity', eyebrow: 'THE SELECTIVITY PROBLEM', title: 'One key, five locks' },
-  { slug: 'receptor-antibodies', eyebrow: 'THE REAGENT PROBLEM', title: 'The trouble with MC-receptor antibodies' },
+  { slug: 'receptor-antibodies', eyebrow: 'RECEPTOR DETECTION', title: 'Specificity of melanocortin\nreceptor antibodies' },
 
   // Newer axis, mechanism & drug pages.
   { slug: 'inflammation', eyebrow: 'THE FOURTH AXIS', title: 'Melanocortin control of inflammation' },
@@ -106,4 +106,14 @@ export const ogPages = [
   { slug: 'why-melanocortins', eyebrow: 'WHY THIS SITE EXISTS', title: 'Why melanocortins' },
   { slug: 'glp1-and-melanocortin', eyebrow: 'METABOLIC CIRCUITRY', title: 'From GLP-1 to Melanocortin' },
   { slug: 'biased-agonism', eyebrow: 'DRUG DESIGN', title: 'Biased Agonism & Tissue Delivery' },
+  { slug: 'red-hair-mc1r', eyebrow: 'PIGMENT GENETICS', title: 'Red hair and MC1R variants' },
+  { slug: 'mc3r-physiology', eyebrow: 'ENERGY BALANCE', title: 'MC3R and nutritional state' },
+  { slug: 'sarcoidosis', eyebrow: 'INFLAMMATION', title: 'Sarcoidosis and\nrepository corticotropin' },
+  { slug: 'multiple-sclerosis-relapse', eyebrow: 'ACUTE RELAPSE', title: 'Corticotropin for multiple\nsclerosis relapse' },
+  { slug: 'atumelnant', eyebrow: 'ADRENAL MC2R BLOCKADE', title: 'Atumelnant and\nACTH signaling' },
+  { slug: 'familial-glucocorticoid-deficiency', eyebrow: 'ACTH RESISTANCE', title: 'Familial glucocorticoid\ndeficiency' },
+  { slug: 'infantile-spasms', eyebrow: 'CLINICAL EVIDENCE', title: 'ACTH and\ninfantile spasms' },
+  { slug: 'x-linked-protoporphyria', eyebrow: 'PORPHYRIN BIOLOGY', title: 'X-linked protoporphyria' },
+  { slug: 'directory', eyebrow: 'SITE INDEX', title: 'Melanocortin reference\ndirectory' },
+  { slug: '404', eyebrow: 'MELANOCORTIN SCIENCE', title: 'Page not found' },
 ];

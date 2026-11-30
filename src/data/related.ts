@@ -143,7 +143,7 @@ export const PAGES: Record<string, PageMeta> = {
   'melanocortin-agonists': {
     href: '/melanocortin-agonists',
     title: 'Melanocortin agonists',
-    blurb: 'The drugs and peptides that switch the system on — endogenous α-MSH, the three approved drugs, and the MC4R-agonist pipeline.',
+    blurb: 'The drugs and peptides that switch the system on — endogenous α-MSH, three modern FDA-approved agonists, and the MC4R-agonist pipeline.',
   },
   'melanocortin-antagonists': {
     href: '/melanocortin-antagonists',
@@ -177,7 +177,7 @@ export const PAGES: Record<string, PageMeta> = {
   },
   effects: {
     href: '/effects',
-    title: 'Why nausea and pigmentation occur with melanocortin drugs',
+    title: 'Melanocortin agonists: nausea and pigmentation',
     blurb: 'Nausea and skin darkening follow from the mechanism of broad-spectrum agonists: they are on-target effects, not incidental ones.',
   },
   'oral-peptides': {
@@ -382,8 +382,8 @@ export const PAGES: Record<string, PageMeta> = {
   },
   'receptor-antibodies': {
     href: '/receptor-antibodies',
-    title: 'Why melanocortin receptor antibodies often fail specificity checks',
-    blurb: 'Why melanocortin-receptor antibodies so often fail to be specific — and the evidence ladder that tells a trustworthy reagent from a decorative one.',
+    title: 'Specificity of melanocortin receptor antibodies',
+    blurb: 'Why melanocortin-receptor antibodies so often fail to be specific — and the controls used to validate receptor-specific reagents.',
   },
 };
 
