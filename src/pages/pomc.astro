@@ -99,7 +99,7 @@ const references = [
   title="The POMC cleavage tree — one gene, every melanocortin"
   description="An interactive POMC cleavage tree: how one precursor is cut into ACTH, α-, β- and γ-MSH and β-endorphin — and why each tissue makes a different set."
   pageType="article"
-  dateModified="2026"
+  headline="The POMC cleavage tree"
   about={[
     { name: 'Pro-opiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
@@ -116,7 +116,7 @@ const references = [
         tissue. PC1/3 releases ACTH and β-lipotropin. Where PC2 is present, further
         processing yields products including α-MSH and β-endorphin.
       </p>
-      <Byline updated="2026" />
+      <Byline title="The POMC cleavage tree" updated="2026" />
     </div>
     <div class="pillar-visual">
       <PomcOverview />
@@ -161,7 +161,7 @@ const references = [
     </ul>
 
     <!-- The tree -->
-    <div class="not-prose mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-7">
+    <div id="fig-pomc-cleavage" class="not-prose mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-7">
       <div id="pomc-root" class="pomc-tree-wrap">
         <PomcTree nodes={[POMC_TREE]} />
       </div>

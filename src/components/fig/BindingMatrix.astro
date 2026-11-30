@@ -1,5 +1,5 @@
 ---
-// The melanocortin binding matrix — every catalogued ligand against all five
+// The melanocortin binding matrix — every cataloged ligand against all five
 // receptors, sized by binding strength (p = −log10 affinity; bigger = tighter).
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
 // blank = no curated value. Data + citations live in src/data/binding.ts.
@@ -29,7 +29,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   >
 
   <!-- zebra rows -->
-  {bindingRows.map((r, i) => i % 2 === 1 && (
+  {bindingRows.map((_, i) => i % 2 === 1 && (
     <rect class="zebra" x={colX} y={cy(i) - rowH / 2} width={gridRight - colX} height={rowH} />
   ))}
 

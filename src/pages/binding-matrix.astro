@@ -75,8 +75,8 @@ const datasetLd = {
   title="The binding matrix: how tightly each ligand holds each receptor"
   seoTitle="The binding matrix: how tightly each ligand binds"
   kicker="The numbers"
-  description="A cited quantitative map of melanocortin pharmacology — the binding affinity and potency of every catalogued ligand at MC1R through MC5R, drawn from the IUPHAR/BPS Guide to Pharmacology. The selectivity story, in one figure."
-  seoDescription="A cited map of melanocortin pharmacology: binding affinity and potency for every catalogued ligand at MC1R–MC5R, from the IUPHAR/BPS Guide to Pharmacology."
+  description="A cited quantitative map of melanocortin pharmacology — the binding affinity and potency of every cataloged ligand at MC1R through MC5R, drawn from the IUPHAR/BPS Guide to Pharmacology. The selectivity story, in one figure."
+  seoDescription="A cited map of melanocortin pharmacology: binding affinity and potency for every cataloged ligand at MC1R–MC5R, from the IUPHAR/BPS Guide to Pharmacology."
   thread="The whole system rendered as numbers — every signal and every brake, measured against the five switches it speaks to."
   updated="2026"
   about={[
@@ -115,7 +115,7 @@ const datasetLd = {
     <a href="/explorer">receptor–ligand explorer</a>.
   </p>
 
-  <BindingMatrix />
+  <div id="fig-binding-affinity"><BindingMatrix /></div>
 
   <h2>Reading the matrix</h2>
   <p>
@@ -160,26 +160,44 @@ const datasetLd = {
     unless marked <strong>ᵐ</strong> (mouse).
   </p>
 
+  <div id="binding-filters" class="not-prose mt-4 flex flex-wrap gap-4 text-sm" hidden>
+    <div class="flex items-center gap-2">
+      <label for="binding-ligand">Ligand</label>
+      <select id="binding-ligand" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
+        <option value="">All ligands</option>
+        {bindingRows.map(row => <option value={row.id}>{row.name}</option>)}
+      </select>
+    </div>
+    <div class="flex items-center gap-2">
+      <label for="binding-receptor">Receptor</label>
+      <select id="binding-receptor" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
+        <option value="">All receptors</option>
+        {receptorIds.map(id => <option value={id}>{id}</option>)}
+      </select>
+    </div>
+    <span class="sr-only" role="status" id="binding-filter-status"></span>
+  </div>
+
   <div class="not-prose my-6 overflow-x-auto">
-    <table class="matrix-table">
+    <table id="binding-values" class="matrix-table">
       <caption class="sr-only">The values, with sources</caption>
       <thead>
         <tr>
           <th scope="col" class="lig">Ligand</th>
-          {receptorIds.map((rid) => <th scope="col">{rid}</th>)}
+          {receptorIds.map((rid) => <th scope="col" data-binding-receptor={rid}>{rid}</th>)}
         </tr>
       </thead>
       <tbody>
         {bindingRows.map((row) => (
-          <tr>
-            <td class="lig">
+          <tr data-binding-ligand={row.id}>
+            <th scope="row" class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
-            </td>
+            </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
-              if (!c) return <td><span class="na">—</span></td>;
+              if (!c) return <td data-binding-receptor={rid}><span class="na">—</span></td>;
               return (
-                <td>
+                <td data-binding-receptor={rid}>
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
                     {c.display}{c.species === 'mouse' ? 'ᵐ' : ''}
                   </span>
@@ -206,7 +224,7 @@ const datasetLd = {
       mix binding affinities (pKi, pKd) with functional potencies (pIC50), and they come from
       different labs, assay systems and radioligands across three decades — so treat them as
       order-of-magnitude comparisons, not decimal-precise constants. Most are human; a few
-      (marked ᵐ) are mouse, where human data were not curated. Two catalogued ligands are
+      (marked ᵐ) are mouse, where human data were not curated. Two cataloged ligands are
       absent because no clean quantitative values are tabulated for them: <strong>β-MSH</strong>
       (a broad agonist) and <strong>dersimelagon</strong> (a small molecule whose affinities are
       not publicly reported). Not medical advice. See the <a href="/about">editorial standards</a>.
@@ -253,6 +271,7 @@ const datasetLd = {
     min-width: 40rem;
     font-size: 0.8rem;
   }
+  .matrix-table[data-filtered-receptor] { min-width: 0; }
   .matrix-table th,
   .matrix-table td {
     border: 1px solid var(--border);
@@ -265,17 +284,16 @@ const datasetLd = {
     color: var(--accent-strong);
     font-weight: 600;
   }
-  .matrix-table td.lig,
   .matrix-table th.lig {
     text-align: left;
     white-space: nowrap;
   }
-  .matrix-table td.lig a {
+  .matrix-table tbody th.lig a {
     color: var(--text);
     font-weight: 600;
     text-decoration: none;
   }
-  .matrix-table td.lig a:hover {
+  .matrix-table tbody th.lig a:hover {
     color: var(--accent);
   }
   .matrix-table .pv {
@@ -300,3 +318,37 @@ const datasetLd = {
     opacity: 0.45;
   }
 </style>
+
+<script>
+  import { setToolQuery } from '../lib/tool-url';
+
+  const filters = document.querySelector<HTMLElement>('#binding-filters')!;
+  const table = document.querySelector<HTMLTableElement>('#binding-values')!;
+  const ligand = document.querySelector<HTMLSelectElement>('#binding-ligand')!;
+  const receptor = document.querySelector<HTMLSelectElement>('#binding-receptor')!;
+  const status = document.querySelector('#binding-filter-status')!;
+  const validValue = (select: HTMLSelectElement, value: string | null) =>
+    Array.from(select.options).some(option => option.value === value) ? value ?? '' : '';
+
+  function restoreFilters() {
+    const params = new URLSearchParams(window.location.search);
+    ligand.value = validValue(ligand, params.get('ligand'));
+    receptor.value = validValue(receptor, params.get('receptor')?.toUpperCase() ?? null);
+    table.toggleAttribute('data-filtered-receptor', Boolean(receptor.value));
+    for (const row of table.querySelectorAll<HTMLElement>('[data-binding-ligand]')) {
+      row.hidden = Boolean(ligand.value && row.dataset.bindingLigand !== ligand.value);
+    }
+    for (const cell of table.querySelectorAll<HTMLElement>('[data-binding-receptor]')) {
+      cell.hidden = Boolean(receptor.value && cell.dataset.bindingReceptor !== receptor.value);
+    }
+    status.textContent = `Showing ${ligand.selectedOptions[0].text} across ${receptor.selectedOptions[0].text}.`;
+  }
+
+  filters.addEventListener('change', () => {
+    setToolQuery({ ligand: ligand.value || null, receptor: receptor.value || null });
+    restoreFilters();
+  });
+  window.addEventListener('popstate', restoreFilters);
+  restoreFilters();
+  filters.hidden = false;
+</script>

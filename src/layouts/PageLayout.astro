@@ -38,7 +38,8 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
   title={seoTitle ?? title}
   description={seoDescription ?? description}
   pageType="article"
-  dateModified={updated ?? '2026'}
+  headline={title}
+  author={author}
   about={about}
 >
   <article class:list={["mx-auto px-6 py-16", hasOpeningFigure ? "max-w-6xl" : "max-w-3xl"]}>
@@ -75,7 +76,7 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
             </p>
           )
         }
-        {updated && <Byline author={author} updated={updated} reviewed={reviewed} />}
+        <Byline title={title} author={author} updated={updated} reviewed={reviewed} />
         {
           status && (
             <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-muted)]">

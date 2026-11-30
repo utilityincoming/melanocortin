@@ -266,7 +266,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Melanocyte',
-    def: 'The pigment-producing cell at the base of the epidermis and in hair follicles on which MC1R sits and in which melanin is synthesised.',
+    def: 'The pigment-producing cell at the base of the epidermis and in hair follicles on which MC1R sits and in which melanin is synthesized.',
     href: '/receptors/mc1r',
   },
   {

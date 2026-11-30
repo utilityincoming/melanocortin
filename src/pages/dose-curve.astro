@@ -38,7 +38,7 @@ const faqs = [
   title="Dose, delivery & the side-effect peak: a model"
   description="An interactive model of why melanocortin injections cause more nausea than pills or implants: it's the concentration peak, not the dose."
   pageType="article"
-  dateModified="2026"
+  headline="Dose, delivery & the side-effect peak"
 >
   <section class="mx-auto max-w-3xl px-6 py-16">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
@@ -51,7 +51,7 @@ const faqs = [
       whether the curve crosses into the side-effect zone. Companion to{' '}
       <a href="/effects" class="text-[var(--accent)] quiet">why melanocortin agonists make you queasy and tan</a>.
     </p>
-    <Byline updated="2026" />
+    <Byline title="Dose, delivery & the side-effect peak" updated="2026" />
 
     <!-- Control -->
     <div class="not-prose mt-8 flex items-center gap-4">
@@ -62,7 +62,7 @@ const faqs = [
 
     <!-- Chart -->
     <div class="not-prose mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-      <svg viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a side-effect threshold.">
+      <svg id="fig-dose-curves" viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a side-effect threshold.">
         <!-- side-effect zone -->
         <rect x={P.x0} y={P.y0} width={P.x1 - P.x0} height={yThresh - P.y0} fill="var(--accent)" opacity="0.06" />
         <text x={P.x1 - 6} y={P.y0 + 16} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--color-pigment-700)">side-effect zone</text>
@@ -150,6 +150,8 @@ const faqs = [
 </style>
 
 <script>
+  import { setToolQuery } from '../lib/tool-url';
+
   const T = 12, STEPS = 120, THRESH = 55;
   const P = { x0: 48, x1: 704, y0: 16, y1: 324 };
   const X = (t: number) => P.x0 + (t / T) * (P.x1 - P.x0);
@@ -214,9 +216,21 @@ const faqs = [
     }
   }
 
-  const slider = document.getElementById('dose') as HTMLInputElement | null;
+  const slider = document.querySelector<HTMLInputElement>('#dose');
   if (slider) {
-    slider.addEventListener('input', () => update(parseFloat(slider.value)));
-    update(parseFloat(slider.value));
+    const restoreDose = () => {
+      const raw = new URLSearchParams(window.location.search).get('dose');
+      const requested = raw ? Number(raw) : 1;
+      const inRange = Number.isFinite(requested) && requested >= Number(slider.min) && requested <= Number(slider.max);
+      slider.value = String(inRange ? requested : 1);
+      update(slider.valueAsNumber);
+    };
+
+    slider.addEventListener('input', () => {
+      update(slider.valueAsNumber);
+      setToolQuery({ dose: slider.valueAsNumber.toFixed(2) }, true);
+    });
+    window.addEventListener('popstate', restoreDose);
+    restoreDose();
   }
 </script>
