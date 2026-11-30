@@ -2,11 +2,9 @@
 // per-ligand pages at /selectivity/<id>. Everything here is computed from the
 // cited binding data (src/data/binding.ts) — no new numbers are introduced.
 //
-// The "selectivity window" is the fold-gap between a ligand's tightest and
-// second-tightest curated receptor: window = 10^(p_top − p_second). A big
-// window means a relatively clean, single-target molecule; a window near 1–2×
-// means it grips several receptors almost equally.
-import { bindingRows, toNanomolar } from './binding';
+// A fold-gap compares the two strongest measurements within a documented
+// matched human Ki panel. Individual curated records remain visible.
+import { bindingRows, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies } from './binding';
 import { receptorIds, receptorTag, KIND_LABEL } from './ligands';
 import type { ReceptorId } from './ligands';
 
@@ -16,9 +14,10 @@ export const P_MAX = 10.5;
 export const widthPct = (p: number) =>
   Math.max(4, Math.round(((p - P_MIN) / (P_MAX - P_MIN)) * 100));
 
-export type Verdict = 'single' | 'broad' | 'modest' | 'selective' | 'high';
+export type Verdict = 'unmatched' | 'single' | 'broad' | 'modest' | 'selective' | 'high';
 export const VERDICT_LABEL: Record<Verdict, string> = {
   single: 'One measured receptor',
+  unmatched: 'No matched panel',
   broad: 'Broadly non-selective',
   modest: 'Modest preference',
   selective: 'Selective',
@@ -35,7 +34,9 @@ export interface RowView {
   display: string;
   nm: string;
   action: 'agonist' | 'antagonist' | null;
-  species: 'mouse' | 'rat' | null;
+  species: ReceptorSpecies | null;
+  metric: string;
+  receptorSpecies: string;
   width: number;
   primary: boolean;
 }
@@ -64,7 +65,11 @@ export function buildLigands(): LigandView[] {
       .map((rid) => ({ rid, cell: row.cells[rid] }))
       .filter((x) => x.cell) as { rid: ReceptorId; cell: NonNullable<(typeof row.cells)[ReceptorId]> }[];
 
-    const sorted = [...curated].sort((a, b) => b.cell.p - a.cell.p);
+    const panel = curated[0]?.cell.panel;
+    const matched = panel && curated.every(({ cell }) =>
+      cell.panel === panel && cell.param === 'pKi' && !cell.lowerLimit &&
+      (cell.species ?? 'human') === 'human');
+    const sorted = matched ? [...curated].sort((a, b) => b.cell.p - a.cell.p) : [];
     const primary = sorted[0]?.rid;
     const action = curated.every((c) => c.cell.action === 'agonist')
       ? 'agonist'
@@ -73,7 +78,7 @@ export function buildLigands(): LigandView[] {
         : 'mixed';
 
     let window = 0;
-    let verdict: Verdict = 'single';
+    let verdict: Verdict = curated.length === 1 ? 'single' : 'unmatched';
     if (sorted.length >= 2) {
       window = Math.pow(10, sorted[0].cell.p - sorted[1].cell.p);
       verdict = window < 3 ? 'broad' : window < 10 ? 'modest' : window < 50 ? 'selective' : 'high';
@@ -87,7 +92,9 @@ export function buildLigands(): LigandView[] {
         has: !!c,
         p: c?.p ?? 0,
         display: c?.display ?? '',
-        nm: c ? toNanomolar(c.p) : '',
+        nm: c ? concentration(c) : '',
+        metric: c ? measurementLabel(c) : '',
+        receptorSpecies: c ? receptorSpecies(c) : '',
         action: c?.action ?? null,
         species: c?.species ?? null,
         width: c ? widthPct(c.p) : 0,
@@ -138,7 +145,9 @@ export interface ReceptorLigand {
   nm: string;
   width: number;
   action: 'agonist' | 'antagonist' | null;
-  species: 'mouse' | 'rat' | null;
+  species: ReceptorSpecies | null;
+  metric: string;
+  receptorSpecies: string;
   /** Is this receptor the ligand's tightest (primary) target? */
   isPrimary: boolean;
   /** The ligand's overall selectivity window + verdict (context for ranking). */
@@ -151,7 +160,7 @@ export interface ReceptorLigand {
 export interface ReceptorSelectivityView {
   rid: ReceptorId;
   tag: string;
-  /** Every ligand with a curated value here, tightest first. */
+  /** Every ligand with a curated value here, in matrix order. */
   binders: ReceptorLigand[];
   /** Ligands whose tightest target is THIS receptor — i.e. selective for it. */
   selectiveFor: ReceptorLigand[];
@@ -175,6 +184,8 @@ export function buildReceptors(): ReceptorSelectivityView[] {
         width: row.width,
         action: row.action,
         species: row.species,
+        metric: row.metric,
+        receptorSpecies: row.receptorSpecies,
         isPrimary: l.primary === rid,
         window: l.window,
         windowDisplay: l.windowDisplay,
@@ -182,12 +193,10 @@ export function buildReceptors(): ReceptorSelectivityView[] {
         verdictLabel: l.verdictLabel,
       });
     }
-    binders.sort((a, b) => b.p - a.p);
-    // Selective-for: tightest target is this receptor. A single-value ligand
-    // (window 0 but genuinely selective, e.g. γ-MSH at MC3R) ranks at the top.
+    // Different endpoints and receptor species are not ranked as equivalent.
     const selectiveFor = binders
       .filter((b) => b.isPrimary)
-      .sort((a, b) => (b.window || Infinity) - (a.window || Infinity));
+      .sort((a, b) => b.window - a.window);
     return { rid, tag: receptorTag[rid], binders, selectiveFor };
   });
 }
