@@ -28,7 +28,7 @@ export default function PipelinePreviewStrip() {
   const [focus, setFocus] = useState<string | null>(null);
   const visible = programs.filter(program => filter === 'All' || program.targets.some(target => target === filter));
   const active = visible.find(program => program.name === (hover ?? focus ?? pinned));
-  return <figure className="plate interactive-figure pipeline-preview">
+  return <div className="plate interactive-figure pipeline-preview">
     <h3>Where the programs stand</h3>
     <div className="preview-controls" role="group" aria-label="Filter by receptor">
       {filters.map(id => <button key={id} type="button" aria-pressed={filter === id} onClick={() => {
@@ -69,8 +69,8 @@ export default function PipelinePreviewStrip() {
       {active ? <><strong>{active.name}</strong> · {active.indication}</> :
         `${visible.length} programs shown. Select a program for its lead indication.`}
     </p>
-    <figcaption className="preview-note">
+    <p className="preview-note">
       Furthest stage reached for selected programs.{' '}<a href="/pipeline">View the full pipeline and sources →</a>
-    </figcaption>
-  </figure>;
+    </p>
+  </div>;
 }

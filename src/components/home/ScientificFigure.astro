@@ -1,0 +1,51 @@
+---
+interface Source { label: string; url: string }
+interface Props {
+  id: string;
+  number: number;
+  title: string;
+  caption: string;
+  sources: Source[];
+}
+const { id, number, title, caption, sources } = Astro.props;
+const permalink = new URL(`/#${id}`, Astro.site).href;
+const citation = `Melanocortin Science. ${title}. Figure ${number}. ${permalink} Sources: ${sources.map(({ label, url }) => `${label} (${new URL(url, Astro.site).href})`).join('; ')}.`;
+---
+
+<figure id={id} class="scientific-figure" aria-labelledby={`${id}-caption`}>
+  <slot />
+  <figcaption id={`${id}-caption`}>
+    <p><strong>Figure {number}.</strong>{' '}{caption}</p>
+    <p class="figure-sources">
+      Sources{' '}{sources.map(({ label, url }, i) => <>{i > 0 && ' · '}<a href={url}>{label}</a></>)}
+    </p>
+    <div class="figure-actions">
+      <button hidden type="button" data-copy-citation={citation} aria-label={`Copy Figure ${number} citation`}>Copy figure citation</button>
+      <a href={`#${id}`} aria-label={`Permalink to Figure ${number}`}>Figure link</a>
+      <span role="status" class="sr-only"></span>
+    </div>
+    <textarea hidden readonly aria-label={`Figure ${number} citation text`}>{citation}</textarea>
+  </figcaption>
+</figure>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]')) {
+    button.hidden = false;
+    const figure = button.closest('figcaption')!;
+    const status = figure.querySelector('[role="status"]')!;
+    const text = figure.querySelector('textarea')!;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyCitation ?? '');
+        text.hidden = true;
+        button.textContent = 'Citation copied';
+        status.textContent = 'Figure citation copied to clipboard.';
+      } catch {
+        text.hidden = false;
+        text.focus();
+        text.select();
+        status.textContent = 'Citation selected. Use your device’s copy command.';
+      }
+    });
+  }
+</script>
