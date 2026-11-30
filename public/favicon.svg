@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    .highlight { stop-color: #efbb7b; }
+    .midtone { stop-color: #c47632; }
+    .shadow { stop-color: #8c471e; }
+    @media (prefers-color-scheme: dark) {
+      .highlight { stop-color: #f7ca91; }
+      .midtone { stop-color: #db8c46; }
+      .shadow { stop-color: #ad5f2c; }
+    }
+  </style>
   <defs>
-    <radialGradient id="sphere" cx="38%" cy="32%" r="78%">
-      <stop offset="0%" stop-color="#f2c07f"/>
-      <stop offset="42%" stop-color="#d38235"/>
-      <stop offset="78%" stop-color="#9a5220"/>
-      <stop offset="100%" stop-color="#4a2612"/>
-    </radialGradient>
-    <radialGradient id="glare" cx="35%" cy="28%" r="30%">
-      <stop offset="0%" stop-color="#fff4e2" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#fff4e2" stop-opacity="0"/>
+    <radialGradient id="amber" cx=".34" cy=".29" r=".76">
+      <stop class="highlight" offset="0"/>
+      <stop class="midtone" offset=".59"/>
+      <stop class="shadow" offset="1"/>
     </radialGradient>
   </defs>
-  <rect width="32" height="32" rx="7" fill="#100f0d"/>
-  <circle cx="16" cy="16" r="10" fill="url(#sphere)"/>
-  <circle cx="16" cy="16" r="10" fill="none" stroke="#f2c07f" stroke-opacity="0.25" stroke-width="0.75"/>
-  <ellipse cx="12.5" cy="12" rx="4.5" ry="3.5" fill="url(#glare)"/>
+  <circle cx="8" cy="8" r="7" fill="url(#amber)"/>
 </svg>
