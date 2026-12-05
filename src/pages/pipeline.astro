@@ -220,7 +220,7 @@ const references = [
     <div class="not-prose mt-3 flex flex-col gap-3">
       {
         sorted.map((e) => (
-          <div class={`rounded-lg border border-[var(--border)] p-4 ${e.status === 'discontinued' ? 'opacity-70' : ''}`}>
+          <div class={`rounded-lg border border-[var(--border)] p-4 ${e.status === 'discontinued' ? 'border-dashed' : ''}`}>
             <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span class="font-medium">
                 {e.href ? (
