@@ -123,7 +123,7 @@ const tags = [
       receptorSlug && (
         <a
           href={`/receptors/${receptorSlug}`}
-          class="font-medium text-[var(--accent)] no-underline hover:underline"
+          class="inline-block min-h-6 leading-6 font-medium text-[var(--accent)] no-underline hover:underline"
         >
           → {v.gene} receptor page
         </a>
@@ -136,7 +136,7 @@ const tags = [
             href={s.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-[var(--text-muted)] quiet"
+            class="inline-block min-h-6 leading-6 text-[var(--text-muted)] quiet"
           >
             {s.authors} {s.year} ↗
           </a>

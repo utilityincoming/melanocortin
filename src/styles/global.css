@@ -35,6 +35,28 @@
     format('woff2');
 }
 
+/* Metric-matched fallback shown until Source Serif 4 loads. Times New Roman
+ * (or its metric twin Liberation Serif) scaled to Source Serif's width and
+ * line metrics, so the swap does not reflow text and shift the layout. */
+@font-face {
+  font-family: 'Source Serif 4 Fallback';
+  font-weight: 400;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  size-adjust: 120.18%;
+  ascent-override: 86.21%;
+  descent-override: 27.88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Serif 4 Fallback';
+  font-weight: 600;
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
+  size-adjust: 114.23%;
+  ascent-override: 90.69%;
+  descent-override: 29.33%;
+  line-gap-override: 0%;
+}
+
 /* ------------------------------------------------------------------ *
  * melanocortin.com — "pigment & parchment"
  * A warm, editorial identity built from the subject itself: melanin.
@@ -70,7 +92,7 @@
   --color-ink-950: #120f0a;
 
   /* Typography — Source Serif 4 for display and article text */
-  --font-serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+  --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback', 'Iowan Old Style', 'Palatino Linotype', Palatino,
     Georgia, 'Times New Roman', serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
