@@ -244,6 +244,15 @@ const datasetLd = {
   .matrix-table .antax {
     color: var(--accent-strong);
   }
+  /* Keep ligand links at least 24px tall so they are easy to tap. */
+  .matrix-table .lig a {
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+  }
+  .matrix-table .lig a.nm {
+    display: block;
+  }
   .matrix-table .nm {
     display: block;
     font-size: 0.68rem;

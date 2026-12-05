@@ -83,6 +83,7 @@ const data = {
                   receptorIds.map((rid) => (
                     <td data-receptor={rid}>
                       <span
+                        role="img"
                         class={`dot ${l.actions[rid] ?? 'none'}`}
                         title={`${l.name} → ${rid}: ${l.actions[rid] ? ACTION_LABEL[l.actions[rid]!] : 'no notable activity'}`}
                         aria-label={`${l.name} ${rid} ${l.actions[rid] ?? 'none'}`}
