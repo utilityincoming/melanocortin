@@ -152,22 +152,13 @@ const { caption = true } = Astro.props;
 
 <style>
   .pigment-on-demand {
-    --pheo: var(--color-pigment-200);
-    --eumel: var(--color-pigment-900);
-    --sun: var(--color-pigment-300);
-    --uv: #7b6cd6;
-    --pain: #c0392b;
+    --pheo: light-dark(var(--color-pigment-200), var(--color-pigment-300));
+    --eumel: light-dark(var(--color-pigment-900), var(--color-pigment-700));
+    --sun: light-dark(var(--color-pigment-300), var(--color-pigment-200));
+    --uv: light-dark(#7b6cd6, #9b8cf0);
+    --pain: light-dark(#c0392b, #e05a4a);
     max-width: 46rem;
     margin-inline: auto;
-  }
-  @media (prefers-color-scheme: dark) {
-    .pigment-on-demand {
-      --pheo: var(--color-pigment-300);
-      --eumel: var(--color-pigment-700);
-      --sun: var(--color-pigment-200);
-      --uv: #9b8cf0;
-      --pain: #e05a4a;
-    }
   }
 
   .pigment-on-demand svg {
@@ -237,7 +228,7 @@ const { caption = true } = Astro.props;
     fill: var(--pain);
   }
   .pain-t {
-    fill: #fff;
+    fill: var(--on-solid);
     font-size: 12px;
     font-weight: 800;
   }

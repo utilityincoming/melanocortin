@@ -105,18 +105,11 @@ const { caption = true } = Astro.props;
 
 <style>
   .opioid-tone {
-    --opioid: #6d5ed6;
-    --mel-strong: var(--color-pigment-900);
-    --mel-weak: #d1495b;
+    --opioid: light-dark(#6d5ed6, #9182ee);
+    --mel-strong: light-dark(var(--color-pigment-900), var(--color-pigment-700));
+    --mel-weak: light-dark(#d1495b, #e8697c);
     max-width: 46rem;
     margin-inline: auto;
-  }
-  @media (prefers-color-scheme: dark) {
-    .opioid-tone {
-      --opioid: #9182ee;
-      --mel-strong: var(--color-pigment-700);
-      --mel-weak: #e8697c;
-    }
   }
 
   .opioid-tone svg {

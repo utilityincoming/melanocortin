@@ -190,7 +190,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
               caption={t.caption} sources={t.sources}>
               <ToolMiniExhibits tool={t.preview} client:visible />
             </ScientificFigure>
-            <a href={t.href} aria-label={`Open ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
+            <a href={t.href} aria-label={`Open the tool → ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
               Open the tool →
             </a>
           </article>

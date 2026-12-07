@@ -43,7 +43,7 @@ async function checkTissueControls(page) {
   const jump = page.getByRole('link', { name: 'Choose a tissue', exact: true });
   await jump.focus();
   await page.keyboard.press('Enter');
-  assert.equal(new URL(page.url()).hash, '#tissue-controls');
+  await page.waitForURL('**/#tissue-controls');
   await page.keyboard.press('Tab');
 
   const first = page.getByRole('group', { name: 'Choose a tissue' }).getByRole('button').first();
@@ -95,7 +95,7 @@ try {
           const link = page.getByRole('link', { name: 'See the full appetite circuit' });
           await link.focus();
           await page.keyboard.press('Enter');
-          assert.equal(new URL(page.url()).hash, '#appetite-circuit');
+          await page.waitForURL('**/#appetite-circuit');
         }
         if (route === '/selectivity') {
           const picker = page.getByRole('group', { name: 'Choose a ligand' });

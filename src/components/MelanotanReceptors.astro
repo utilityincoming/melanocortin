@@ -90,14 +90,9 @@ const { caption = true } = Astro.props;
 <style>
   .mt-recep {
     --want: var(--accent);
-    --cost: #b4532a;
+    --cost: light-dark(#b4532a, #e07a52);
     max-width: 46rem;
     margin-inline: auto;
-  }
-  @media (prefers-color-scheme: dark) {
-    .mt-recep {
-      --cost: #e07a52;
-    }
   }
 
   .mt-recep svg {

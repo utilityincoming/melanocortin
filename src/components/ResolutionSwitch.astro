@@ -129,16 +129,10 @@ const { caption = true } = Astro.props;
 
 <style>
   .resolution-switch {
-    --flare: #d1495b;
-    --calm: #2f9e8f;
+    --flare: light-dark(#d1495b, #e8697c);
+    --calm: light-dark(#2f9e8f, #46c2b0);
     max-width: 46rem;
     margin-inline: auto;
-  }
-  @media (prefers-color-scheme: dark) {
-    .resolution-switch {
-      --flare: #e8697c;
-      --calm: #46c2b0;
-    }
   }
 
   .resolution-switch svg {

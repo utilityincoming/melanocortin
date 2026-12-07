@@ -8,360 +8,238 @@ The setmelanotide page gives −19.8% placebo-adjusted BMI separation at 52 week
 
 ## Candidate differences
 
-### ACTION · reported date
-
-- **1997** · [/gamma-msh#ref-4](https://melanocortin.com/gamma-msh#ref-4)
-- **2013** · [/inflammation#ref-6](https://melanocortin.com/inflammation#ref-6)
-- **2020** · [/melanotan#ref-25](https://melanocortin.com/melanotan#ref-25)
-- **2019** · [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10)
-- **2026** · [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10)
-
 ### afamelanotide · receptors mentioned in target context
 
-- **MC1R** · [/afamelanotide](https://melanocortin.com/afamelanotide)
-- **MC1R** · [/mc1r-selectivity#common-questions](https://melanocortin.com/mc1r-selectivity#common-questions)
-- **MC1R, MC4R** · [/mc1r-selectivity#common-questions](https://melanocortin.com/mc1r-selectivity#common-questions)
-- **MC1R, MC4R** · [/melanotan#ref-7](https://melanocortin.com/melanotan#ref-7), [/melanotan#ref-6](https://melanocortin.com/melanotan#ref-6)
-- **MC1R** · [/pipeline](https://melanocortin.com/pipeline)
-- **MC1R** · [/receptors/mc1r](https://melanocortin.com/receptors/mc1r)
-- **MC1R** · [/vitiligo](https://melanocortin.com/vitiligo)
-- **MC1R** · [/why-melanocortins#ref-4](https://melanocortin.com/why-melanocortins#ref-4), [/why-melanocortins#ref-5](https://melanocortin.com/why-melanocortins#ref-5)
+- **MC1R** · [/afamelanotide](https://melanocortin.com/afamelanotide) — Afamelanotide (brand name Scenesse) is a synthetic, longer-lasting analogue of α-MSH and a selective MC1R agonist — a durable copy of the body’s natural pigment signal.
+- **MC1R** · [/mc1r-selectivity#common-questions](https://melanocortin.com/mc1r-selectivity#common-questions) — Two reasons stack up. First, the five melanocortin receptors are so alike that a molecule shaped to switch on the pigment receptor MC1R easily touches the others, so selectivity has to be painstakingly engineered. Second, there is no approved medical reason to build one: the sing…
+- **MC1R, MC4R** · [/mc1r-selectivity#common-questions](https://melanocortin.com/mc1r-selectivity#common-questions) — No. Both Melanotan I (afamelanotide) and Melanotan II are broad melanocortin agonists that activate several receptors, not MC1R alone. That breadth is exactly why Melanotan II’s documented effects include nausea, facial flushing and spontaneous erections alongside the tan — the e…
+- **MC1R, MC4R** · [/melanotan#ref-7](https://melanocortin.com/melanotan#ref-7), [/melanotan#ref-6](https://melanocortin.com/melanotan#ref-6) — It is worth correcting a common shorthand here, because it bears on the risks. Melanotan-I is often called the "MC1R-selective" one and MT-II the "non-selective" one. That is not quite true: both are broad, superpotent agonists, and recent structural work describes Melanotan-I's …
+- **MC1R** · [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10) — Afamelanotide's vitiligo readout, expected at the end of 2026 — a second indication that would move an MC1R agonist from a rare disease into a common one.
+- **MC1R** · [/receptors/mc1r#ref-4](https://melanocortin.com/receptors/mc1r#ref-4) — MC1R is not confined to the skin. It is also expressed on immune cells, where melanocortin signaling is broadly anti-inflammatory — one reason the receptor is of interest well outside dermatology. Therapeutically, the α-MSH analogue afamelanotide is an MC1R agonist used to raise …
+- **MC1R** · [/vitiligo#ref-1](https://melanocortin.com/vitiligo#ref-1), [/vitiligo#ref-3](https://melanocortin.com/vitiligo#ref-3) — This is why the melanocortin approach to vitiligo is not a drug but a pairing. Repigmenting a patch takes two distinct things, in order. First the skin has to be given back its pigment cells: melanocyte precursors, which survive in a reservoir in the hair follicles, must be mobil…
+- **MC1R** · [/why-melanocortins#ref-4](https://melanocortin.com/why-melanocortins#ref-4), [/why-melanocortins#ref-5](https://melanocortin.com/why-melanocortins#ref-5) — Here is what turns wonder into more than a feeling: the switch can be spoken to. Afamelanotide is a sturdier copy of the body's own α-MSH — an MC1R agonist that drives protective eumelanin directly, without waiting for the sunlight that, for some people, only causes harm. In 2019…
 
 ### atumelnant · receptors mentioned in target context
 
-- **MC1R, MC2R** · [/acth#ref-3](https://melanocortin.com/acth#ref-3)
-- **MC2R** · [/atumelnant](https://melanocortin.com/atumelnant)
-- **MC2R, MC4R** · [/atumelnant#section-where-does-atumelnant-fit-among-melanocortin-antagonists](https://melanocortin.com/atumelnant#section-where-does-atumelnant-fit-among-melanocortin-antagonists)
-- **MC2R** · [/congenital-adrenal-hyperplasia#ref-7](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-7), [/congenital-adrenal-hyperplasia#ref-8](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-8)
-- **MC2R** · [/cushings-disease#ref-5](https://melanocortin.com/cushings-disease#ref-5)
-- **MC2R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs)
-- **MC2R** · [/familial-glucocorticoid-deficiency#section-what-medicine-does-and-does-not-do](https://melanocortin.com/familial-glucocorticoid-deficiency#section-what-medicine-does-and-does-not-do)
-- **MC2R** · [/glossary#congenital-adrenal-hyperplasia-cah](https://melanocortin.com/glossary#congenital-adrenal-hyperplasia-cah)
-- **MC2R** · [/#site-index](https://melanocortin.com/#site-index)
-- **MC2R** · [/melanocortin-antagonists#ref-6](https://melanocortin.com/melanocortin-antagonists#ref-6)
-- **MC2R** · [/pipeline](https://melanocortin.com/pipeline)
-- **MC2R** · [/receptors/mc2r#ref-14](https://melanocortin.com/receptors/mc2r#ref-14)
+- **MC1R, MC2R** · [/acth#ref-3](https://melanocortin.com/acth#ref-3) — ACTH's family resemblance becomes visible when its levels run high. Because it is a melanocortin, excess ACTH spills over onto MC1R, the skin's pigment receptor, and darkens the skin. The classic example is Addison's disease, where failing adrenals remove cortisol's brake on the …
+- **MC2R** · [/atumelnant#ref-5](https://melanocortin.com/atumelnant#ref-5) — Most melanocortin drugs are agonists. They copy α-MSH or ACTH and turn a receptor on. Atumelnant is the exception that has gone furthest in the clinic: an oral small molecule built toblock MC2R, the one receptor that answers to ACTH and almost nothing else. If the rest of this si…
+- **MC2R, MC4R** · [/atumelnant#section-where-does-atumelnant-fit-among-melanocortin-antagonists](https://melanocortin.com/atumelnant#section-where-does-atumelnant-fit-among-melanocortin-antagonists) — Atumelnant is the adrenal entry on the antagonists hub, next to the MC4R blockers aimed at cachexia. The biology it depends on is on MC2R and ACTH. Status across the family is on the pipeline.
+- **MC2R** · [/congenital-adrenal-hyperplasia#ref-7](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-7), [/congenital-adrenal-hyperplasia#ref-8](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-8) — Downstream, at the adrenal. Atumelnant is an investigational oral antagonist of MC2R itself. In an open-label Phase 2 study in adults it produced rapid, sustained falls in androstenedione and 17-hydroxyprogesterone, and a randomized, placebo-controlled Phase 3 trial is under way.…
+- **MC2R** · [/cushings-disease#ref-5](https://melanocortin.com/cushings-disease#ref-5) — That gap is what an MC2R antagonist is meant to fill. Block ACTH at the adrenal and, in principle, it no longer matters whether the ACTH comes from the pituitary or from an ectopic tumor. The idea has reached people only in small, short, open-label cohorts run with the US Nationa…
+- **MC2R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs) — Melanocortin antagonistsThe natural brakes and clinical blockers — AgRP, ASIP, SHU9119, cachexia antagonists, and the MC2R blocker atumelnant.
+- **MC2R** · [/familial-glucocorticoid-deficiency#section-what-medicine-does-and-does-not-do](https://melanocortin.com/familial-glucocorticoid-deficiency#section-what-medicine-does-and-does-not-do) — Atumelnant is an MC2R antagonist in trials for too much ACTH signaling. It is the wrong direction for a child whose receptor already does not work. Naming it is the point of keeping the agonist and antagonist pages honest: blocking this receptor is a therapy only when the recepto…
+- **MC2R** · [/glossary#congenital-adrenal-hyperplasia-cah](https://melanocortin.com/glossary#congenital-adrenal-hyperplasia-cah) — Congenital adrenal hyperplasia (CAH)An inherited block in cortisol synthesis that sends ACTH soaring and drives adrenal androgen overproduction. The lead indication for atumelnant, an MC2R antagonist that cuts the adrenal response at its receptor.
+- **MC2R** · [/#site-index](https://melanocortin.com/#site-index) — Melanocortin antagonistsThe natural brakes and clinical blockers — AgRP, ASIP, SHU9119, cachexia antagonists, and the MC2R blocker atumelnant.
+- **MC2R** · [/melanocortin-antagonists#ref-6](https://melanocortin.com/melanocortin-antagonists#ref-6) — Atumelnant (CRN04894) is the clearest clinical example of blocking a melanocortin receptor as a therapeutic strategy. It is an oral MC2R antagonist aimed at congenital adrenal hyperplasia and ACTH-dependent Cushing’s — conditions driven by too much ACTH signaling at the adrenal. …
+- **MC2R** · [/pipeline#ref-5](https://melanocortin.com/pipeline#ref-5), [/pipeline#ref-6](https://melanocortin.com/pipeline#ref-6) — MC2R joined the pipeline. For thirty years the adrenal ACTH receptor was a diagnostic target and nothing more. Atumelnant, an oral MC2R antagonist, cut the androgen precursor androstenedione by up to roughly 80% in adults with congenital adrenal hyperplasia in a 12-week Phase 2 s…
+- **MC2R** · [/receptors/mc2r#ref-14](https://melanocortin.com/receptors/mc2r#ref-14) — The newest chapter is the attempt to turn MC2R off. Several conditions are driven by too much ACTH signaling at the adrenal: congenital adrenal hyperplasia, where a cortisol-synthesis block sends ACTH soaring and the excess drives adrenal androgen overproduction; and ACTH-depende…
 
 ### bremelanotide · receptors mentioned in target context
 
-- **MC4R** · [/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator](https://melanocortin.com/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator)
-- **MC3R, MC4R** · [/bremelanotide#ref-1](https://melanocortin.com/bremelanotide#ref-1)
-- **MC1R** · [/bremelanotide#ref-3](https://melanocortin.com/bremelanotide#ref-3)
-- **MC1R, MC4R** · [/effects#ref-3](https://melanocortin.com/effects#ref-3), [/effects#ref-1](https://melanocortin.com/effects#ref-1)
-- **MC1R, MC4R** · [/glossary#melanotan-ii](https://melanocortin.com/glossary#melanotan-ii)
-- **MC4R** · [/melanocortin-agonists#ref-5](https://melanocortin.com/melanocortin-agonists#ref-5)
-- **MC4R** · [/melanotan](https://melanocortin.com/melanotan)
-- **MC4R** · [/pipeline#ref-8](https://melanocortin.com/pipeline#ref-8)
-- **MC1R** · [/pt-141-vs-melanotan#ref-3](https://melanocortin.com/pt-141-vs-melanotan#ref-3), [/pt-141-vs-melanotan#ref-1](https://melanocortin.com/pt-141-vs-melanotan#ref-1)
-- **MC1R, MC4R** · [/pt-141-vs-melanotan#common-questions](https://melanocortin.com/pt-141-vs-melanotan#common-questions)
-- **MC4R** · [/sexual-function](https://melanocortin.com/sexual-function)
-- **MC1R, MC4R** · [/therapeutics#ref-5](https://melanocortin.com/therapeutics#ref-5), [/therapeutics#ref-6](https://melanocortin.com/therapeutics#ref-6)
-- **MC4R** · [/therapeutics#ref-5](https://melanocortin.com/therapeutics#ref-5)
+- **MC4R** · [/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator](https://melanocortin.com/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator) — Bremelanotide (PT-141) is another α-MSH-derived agonist whose central MC4R activity underlies its use for sexual desire.
+- **MC3R, MC4R** · [/bremelanotide#ref-1](https://melanocortin.com/bremelanotide#ref-1) — This is what makes it genuinely different from the familiar erection pills. Sildenafil (Viagra) and the other PDE5 inhibitors work peripherally — they improve blood flow to the genitals in response to arousal that isalready present. Bremelanotide works upstream, in the brain: as …
+- **MC1R** · [/bremelanotide#ref-3](https://melanocortin.com/bremelanotide#ref-3) — Beyond nausea, bremelanotide shows the rest of the family resemblance, because it is a non-selective agonist hitting more than its intended receptor. Each dose causes a transient rise in blood pressure with a fall in heart rate — peaking two to four hours out — which is why Vylee…
+- **MC1R, MC4R** · [/effects#ref-3](https://melanocortin.com/effects#ref-3), [/effects#ref-1](https://melanocortin.com/effects#ref-1) — The same peptides that act on MC4R also hit MC1R on your melanocytes — and most of these agents are not selective. Activating MC1R raises cAMP, drives the pigment regulator MITF, and pushes melanocytes to make brown-black eumelanin. So a compound aimed at appetite or libido quiet…
+- **MC1R, MC4R** · [/glossary#melanotan-ii](https://melanocortin.com/glossary#melanotan-ii) — Melanotan IIAn unapproved, gray-market cyclic α-MSH analogue sold for tanning; a non-selective agonist that darkens skin via MC1R and causes nausea, flushing and spontaneous erections via MC4R. The parent compound of bremelanotide.
+- **MC4R** · [/melanocortin-agonists#ref-5](https://melanocortin.com/melanocortin-agonists#ref-5) — Bremelanotide (Vyleesi) — also an MC4R agonist, but developed for a different arm of MC4R biology: low sexual desire in premenopausal women, approved in 2019.
+- **MC4R** · [/melanotan#ref-3](https://melanocortin.com/melanotan#ref-3) — Here is the catch the marketing skips: MT-II is non-selective, so it doesn't only hit the pigment receptor. One dose reaches all four receptors at once. Activating MC4R in the brain is why users report nausea (commonly half of them or more), facial flushing, loss of appetite, dro…
+- **MC4R** · [/pipeline#ref-8](https://melanocortin.com/pipeline#ref-8) — Palatin Technologies. Palatin announces MC4R agonist bremelanotide co-administered with GLP-1/GIP tirzepatide meets primary endpoint in Phase 2 obesity study. Company announcement of the BMT-801 topline results. 2025. link ↗
+- **MC1R** · [/pt-141-vs-melanotan#ref-3](https://melanocortin.com/pt-141-vs-melanotan#ref-3), [/pt-141-vs-melanotan#ref-1](https://melanocortin.com/pt-141-vs-melanotan#ref-1) — Both descend from α-MSH, the natural melanocortin peptide. Melanotan II came first, designed as a non-selective agonist to drive MC1R and produce a sunless tan.In its early use, one side effect kept showing up: spontaneous sexual arousal. Rather than discard it, chemists re-worke…
+- **MC1R, MC4R** · [/pt-141-vs-melanotan#common-questions](https://melanocortin.com/pt-141-vs-melanotan#common-questions) — No. They come from the same molecular family and are sold in the same gray market, which is why they get confused — but they are built for opposite jobs. Melanotan II is a tanning peptide (its main target is the pigment receptor MC1R); PT-141 (bremelanotide) was re-engineered fro…
+- **MC4R** · [/sexual-function](https://melanocortin.com/sexual-function) — Bremelanotide (Vyleesi), a largely MC4R-mediated agonist, is FDA-approved for hypoactive sexual desire disorder in premenopausal women — the first on-demand treatment for it.
+- **MC1R, MC4R** · [/therapeutics#ref-5](https://melanocortin.com/therapeutics#ref-5), [/therapeutics#ref-6](https://melanocortin.com/therapeutics#ref-6) — Bremelanotide is a non-selective melanocortin agonist; at therapeutic doses its relevant activity is at MC1R and MC4R, and it is thought to act on MC4R-bearing circuits in the brain to influence sexual desire — a mechanism entirely different from blood-flow agents used for erecti…
+- **MC4R** · [/therapeutics#ref-5](https://melanocortin.com/therapeutics#ref-5) — It is a subcutaneous autoinjection taken as needed before anticipated activity. Its side-effect profile is a textbook illustration of melanocortin pharmacology: nausea is common, focal skin hyperpigmentation can occur, and each dose causes a transient rise in blood pressure with …
 
 ### CALM-CAH · reported date
 
-- **December 2025** · [/atumelnant#ref-3](https://melanocortin.com/atumelnant#ref-3), [/atumelnant#ref-4](https://melanocortin.com/atumelnant#ref-4), [/atumelnant#ref-5](https://melanocortin.com/atumelnant#ref-5)
-- **2026** · [/atumelnant#ref-3](https://melanocortin.com/atumelnant#ref-3)
-- **2025** · [/congenital-adrenal-hyperplasia#ref-8](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-8)
-- **2026** · [/pipeline](https://melanocortin.com/pipeline)
-- **2025** · [/pipeline#ref-6](https://melanocortin.com/pipeline#ref-6)
+- **December 2025** · [/atumelnant#ref-3](https://melanocortin.com/atumelnant#ref-3), [/atumelnant#ref-4](https://melanocortin.com/atumelnant#ref-4), [/atumelnant#ref-5](https://melanocortin.com/atumelnant#ref-5) — CALM-CAH (NCT07144163) is a randomized, double-blind, placebo-controlled trial in adults with classic CAH. Participants are assigned 2:1 to atumelnant 80 mg or placebo once daily for 32 weeks, with an option to go to 120 mg, while glucocorticoid doses are tapered toward a physiol…
+- **2026** · [/atumelnant#ref-3](https://melanocortin.com/atumelnant#ref-3) — Auchus RJ, et al. (abstract). Study design of a phase 3, randomized, double-blind, placebo-controlled trial (CALM-CAH) to evaluate atumelnant in adult patients with congenital adrenal hyperplasia. Eur J Endocrinol. 195(Suppl 1):lvag096.646. 2026. link ↗
+- **2025** · [/congenital-adrenal-hyperplasia#ref-8](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-8) — Crinetics Pharmaceuticals. Crinetics announces first patient dosed in pivotal adult trial of atumelnant in congenital adrenal hyperplasia (CAH). Company announcement of the CALM-CAH Phase 3 trial — an interested-party source. 2025. link ↗
+- **2026** · [/pipeline#stage-atumelnant-crn04894](https://melanocortin.com/pipeline#stage-atumelnant-crn04894) — Congenital adrenal hyperplasia · ACTH-dependent Cushing’s · Crinetics · The first drug built to block a melanocortin receptor at the adrenal; Phase 2 cut adrenal androgens by up to ~80%; pivotal CALM-CAH Phase 3 and a pediatric Phase 2/3 dosing in 2026
+- **2025** · [/pipeline#ref-6](https://melanocortin.com/pipeline#ref-6) — Crinetics Pharmaceuticals. Crinetics announces first patient dosed in pivotal adult trial of atumelnant in congenital adrenal hyperplasia (CAH). Company announcement of the CALM-CAH Phase 3 trial. 2025. link ↗
 
 ### CUV105 · reported date
 
-- **2025** · [/conditions#ref-6](https://melanocortin.com/conditions#ref-6)
-- **2026** · [/pipeline](https://melanocortin.com/pipeline)
-- **2025** · [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10)
+- **2025** · [/conditions#ref-6](https://melanocortin.com/conditions#ref-6) — Dermatology Times. Clinuvel completes enrollment in Phase III afamelanotide vitiligo trial. News report on the CUV105 trial. 2025. link ↗
+- **2026** · [/pipeline#stage-afamelanotide-vitiligo](https://melanocortin.com/pipeline#stage-afamelanotide-vitiligo) — Vitiligo (with NB-UVB phototherapy) · Clinuvel · Phase 3 CUV105 fully enrolled (200+ patients); topline expected late 2026 — a second indication for an already-approved MC1R agonist
+- **2025** · [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10) — Dermatology Times. Clinuvel completes enrollment in Phase III afamelanotide vitiligo trial. News report on the CUV105 trial. 2025. link ↗
 
 ### dersimelagon · approval-context year
 
-- **2019** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2020** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2022** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2026** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2012** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2026** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1)
-- **2018** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1)
-- **2020** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1)
-
-### dersimelagon · receptors mentioned in target context
-
-- **MC1R, MC4R** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **MC1R** · [/dersimelagon](https://melanocortin.com/dersimelagon)
-- **MC1R** · [/epp#ref-4](https://melanocortin.com/epp#ref-4)
-- **MC1R** · [/glossary#systemic-sclerosis](https://melanocortin.com/glossary#systemic-sclerosis)
-- **MC1R** · [/inflammation#ref-8](https://melanocortin.com/inflammation#ref-8)
-- **MC1R** · [/oral-peptides#section-the-melanocortin-tell](https://melanocortin.com/oral-peptides#section-the-melanocortin-tell)
-- **MC1R** · [/pipeline](https://melanocortin.com/pipeline)
-- **MC1R** · [/systemic-sclerosis](https://melanocortin.com/systemic-sclerosis)
-- **MC1R** · [/therapeutics#ref-7](https://melanocortin.com/therapeutics#ref-7)
+- **2019** · [/conditions#approved](https://melanocortin.com/conditions#approved) — Erythropoietic protoporphyria (EPP)MC1RAfamelanotide implant builds protective pigment without sunlightApproved 2019. An oral MC1R agonist, dersimelagon, is under FDA review.
+- **2026** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1) — In January 2026, Tanabe Pharma America reported that INSPIREmet its primary endpoint with a favorable safety profile — the key clinical milestone on dersimelagon's path toward becoming an oral option alongside the approved implant. Full trial data had not yet been published at th…
+- **2018** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1) — In January 2026, Tanabe Pharma America reported that INSPIREmet its primary endpoint with a favorable safety profile — the key clinical milestone on dersimelagon's path toward becoming an oral option alongside the approved implant. Full trial data had not yet been published at th…
+- **2020** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3), [/dersimelagon#ref-1](https://melanocortin.com/dersimelagon#ref-1) — In January 2026, Tanabe Pharma America reported that INSPIREmet its primary endpoint with a favorable safety profile — the key clinical milestone on dersimelagon's path toward becoming an oral option alongside the approved implant. Full trial data had not yet been published at th…
 
 ### EXPAND · reported date
 
-- **2023** · [/inflammation#ref-9](https://melanocortin.com/inflammation#ref-9)
-- **2026** · [/resomelagon](https://melanocortin.com/resomelagon)
-- **2024** · [/resomelagon#ref-4](https://melanocortin.com/resomelagon#ref-4)
-- **2024** · [/rheumatoid-arthritis#ref-3](https://melanocortin.com/rheumatoid-arthritis#ref-3)
+- **2023** · [/inflammation#ref-9](https://melanocortin.com/inflammation#ref-9) — SynAct Pharma (ACR Convergence). Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial. Conference abstract — Phase 2b RA (missed primary endpoint; subgroup signal). 2023. link ↗
+- **2026** · [/resomelagon](https://melanocortin.com/resomelagon) — The lead indication is rheumatoid arthritis. The combination EXPAND study read 82% ACR20 vs 52% on placebo, but the larger Phase 2b ADVANCE trial (2026) missed its primary endpoint against an unusually high placebo response.
+- **2024** · [/resomelagon#ref-4](https://melanocortin.com/resomelagon#ref-4) — SynAct Pharma (ACR Convergence). Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial. Conference abstract — 82% ACR20 (resomelagon + MTX, n=28) vs 52% (placebo + MTX, n=27). 202…
+- **2024** · [/rheumatoid-arthritis#ref-3](https://melanocortin.com/rheumatoid-arthritis#ref-3) — SynAct Pharma (ACR Convergence). Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial. Conference abstract — 82% ACR20 (resomelagon + MTX, n=28) vs 52% (placebo + MTX, n=27). 202…
 
 ### INSPIRE · reported date
 
-- **January 2026** · [/dersimelagon](https://melanocortin.com/dersimelagon)
-- **2026** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3)
-- **2026** · [/pipeline](https://melanocortin.com/pipeline)
-- **2027** · [/pipeline](https://melanocortin.com/pipeline)
-- **2026** · [/systemic-sclerosis#ref-4](https://melanocortin.com/systemic-sclerosis#ref-4), [/systemic-sclerosis#ref-2](https://melanocortin.com/systemic-sclerosis#ref-2), [/systemic-sclerosis#ref-3](https://melanocortin.com/systemic-sclerosis#ref-3)
-- **2026** · [/therapeutics#ref-7](https://melanocortin.com/therapeutics#ref-7), [/therapeutics#ref-13](https://melanocortin.com/therapeutics#ref-13), [/therapeutics#ref-8](https://melanocortin.com/therapeutics#ref-8)
-- **2026** · [/x-linked-protoporphyria#ref-4](https://melanocortin.com/x-linked-protoporphyria#ref-4)
+- **January 2026** · [/dersimelagon](https://melanocortin.com/dersimelagon) — Its global Phase 3 INSPIRE trial (165 patients, once-daily 200 mg) in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP) met its primary endpoint in January 2026.
+- **2026** · [/dersimelagon#ref-3](https://melanocortin.com/dersimelagon#ref-3) — Tanabe Pharma America. Positive topline results for dersimelagon in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP). Phase 3 INSPIRE trial press release. 2026. link ↗
+- **2026** · [/pipeline#ref-4](https://melanocortin.com/pipeline#ref-4) — An oral MC1R agonist reached the regulator. Dersimelagon, the first small-molecule MC1R agonist, met its primary endpoint in the Phase 3 INSPIRE trial in erythropoietic protoporphyria; its new drug application was accepted with priority review in 2026, with a decision expected in…
+- **2027** · [/pipeline#ref-4](https://melanocortin.com/pipeline#ref-4) — An oral MC1R agonist reached the regulator. Dersimelagon, the first small-molecule MC1R agonist, met its primary endpoint in the Phase 3 INSPIRE trial in erythropoietic protoporphyria; its new drug application was accepted with priority review in 2026, with a decision expected in…
+- **2026** · [/systemic-sclerosis#ref-4](https://melanocortin.com/systemic-sclerosis#ref-4), [/systemic-sclerosis#ref-2](https://melanocortin.com/systemic-sclerosis#ref-2), [/systemic-sclerosis#ref-3](https://melanocortin.com/systemic-sclerosis#ref-3) — Dersimelagon’s lead program is in erythropoietic protoporphyria, where its Phase 3 INSPIRE trial met its primary sunlight-tolerance endpoint in 2026.Its second life is immunology: a Phase 2 proof-of-concept study enrolled 73 patients with diffuse cutaneous systemic sclerosis to t…
+- **2026** · [/therapeutics#ref-7](https://melanocortin.com/therapeutics#ref-7), [/therapeutics#ref-13](https://melanocortin.com/therapeutics#ref-13), [/therapeutics#ref-8](https://melanocortin.com/therapeutics#ref-8) — Oral MC1R agonists. Dersimelagon (MT-7117), a small-molecule oral MC1R agonist, raised symptom-free light exposure in a phase 2 trial in EPP/XLP, and its phase 3 program (INSPIRE) reported a positive primary endpoint in 2026 — potentially an oral alternative to the afamelanotide …
+- **2026** · [/x-linked-protoporphyria#ref-4](https://melanocortin.com/x-linked-protoporphyria#ref-4) — Tanabe Pharma America. Positive topline results for dersimelagon in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP). Sponsor announcement of the INSPIRE Phase 3 primary endpoint — an interested-party source. 2026. link ↗
 
 ### INSPIRE · sample size
 
-- **165** · [/dersimelagon](https://melanocortin.com/dersimelagon)
-- **73** · [/dersimelagon#section-a-second-life-in-fibrosis](https://melanocortin.com/dersimelagon#section-a-second-life-in-fibrosis)
-- **73** · [/systemic-sclerosis#ref-4](https://melanocortin.com/systemic-sclerosis#ref-4), [/systemic-sclerosis#ref-2](https://melanocortin.com/systemic-sclerosis#ref-2), [/systemic-sclerosis#ref-3](https://melanocortin.com/systemic-sclerosis#ref-3)
-
-### MC4R · duration (week)
-
-- **14** · [/bivamelagon](https://melanocortin.com/bivamelagon)
-- **13** · [/pipeline#ref-7](https://melanocortin.com/pipeline#ref-7)
-
-### MC4R · percentage
-
-- **9.3** · [/bivamelagon](https://melanocortin.com/bivamelagon)
-- **16.6** · [/bivamelagon](https://melanocortin.com/bivamelagon)
-- **1** · [/bivamelagon#ref-1](https://melanocortin.com/bivamelagon#ref-1), [/bivamelagon#ref-2](https://melanocortin.com/bivamelagon#ref-2), [/bivamelagon#ref-10](https://melanocortin.com/bivamelagon#ref-10)
-- **40** · [/effects#ref-2](https://melanocortin.com/effects#ref-2), [/effects#ref-1](https://melanocortin.com/effects#ref-1)
-- **13** · [/effects#ref-2](https://melanocortin.com/effects#ref-2), [/effects#ref-1](https://melanocortin.com/effects#ref-1)
-- **8** · [/effects#ref-2](https://melanocortin.com/effects#ref-2), [/effects#ref-1](https://melanocortin.com/effects#ref-1)
-- **16.6** · [/glossary#bivamelagon](https://melanocortin.com/glossary#bivamelagon)
-- **20** · [/hypothalamic-obesity](https://melanocortin.com/hypothalamic-obesity)
-- **15.8** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **2.6** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **11.7** · [/pipeline#ref-7](https://melanocortin.com/pipeline#ref-7)
-- **80** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2)
-- **45** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2)
-- **10** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2)
-- **80** · [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6)
-- **45** · [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6)
-- **10** · [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6)
-
-### MC4R · reported date
-
-- **2023** · [/alpha-msh#ref-3](https://melanocortin.com/alpha-msh#ref-3)
-- **1997** · [/asip#ref-3](https://melanocortin.com/asip#ref-3), [/asip#ref-4](https://melanocortin.com/asip#ref-4)
-- **2022** · [/asip#common-questions](https://melanocortin.com/asip#common-questions)
-- **2022** · [/bardet-biedl](https://melanocortin.com/bardet-biedl)
-- **2003** · [/beta-msh#ref-1](https://melanocortin.com/beta-msh#ref-1)
-- **2006** · [/beta-msh#ref-4](https://melanocortin.com/beta-msh#ref-4), [/beta-msh#ref-5](https://melanocortin.com/beta-msh#ref-5)
-- **2019** · [/biased-agonism#ref-1](https://melanocortin.com/biased-agonism#ref-1)
-- **2015** · [/biased-agonism#ref-2](https://melanocortin.com/biased-agonism#ref-2)
-- **1989** · [/binding-matrix#ref-1](https://melanocortin.com/binding-matrix#ref-1), [/binding-matrix#ref-10](https://melanocortin.com/binding-matrix#ref-10), [/binding-matrix#ref-3](https://melanocortin.com/binding-matrix#ref-3), [/binding-matrix#ref-4](https://melanocortin.com/binding-matrix#ref-4)
-- **2009** · [/binding-matrix#ref-12](https://melanocortin.com/binding-matrix#ref-12)
-- **2024** · [/bivamelagon#ref-1](https://melanocortin.com/bivamelagon#ref-1), [/bivamelagon#ref-2](https://melanocortin.com/bivamelagon#ref-2), [/bivamelagon#ref-10](https://melanocortin.com/bivamelagon#ref-10)
-- **November 2026** · [/bivamelagon#ref-1](https://melanocortin.com/bivamelagon#ref-1), [/bivamelagon#ref-2](https://melanocortin.com/bivamelagon#ref-2), [/bivamelagon#ref-10](https://melanocortin.com/bivamelagon#ref-10)
-- **2026** · [/bivamelagon#ref-7](https://melanocortin.com/bivamelagon#ref-7), [/bivamelagon#ref-5](https://melanocortin.com/bivamelagon#ref-5), [/bivamelagon#ref-9](https://melanocortin.com/bivamelagon#ref-9)
-- **2027** · [/bivamelagon#ref-7](https://melanocortin.com/bivamelagon#ref-7), [/bivamelagon#ref-5](https://melanocortin.com/bivamelagon#ref-5), [/bivamelagon#ref-9](https://melanocortin.com/bivamelagon#ref-9)
-- **2025** · [/bivamelagon#ref-1](https://melanocortin.com/bivamelagon#ref-1)
-- **2001** · [/cachexia#ref-1](https://melanocortin.com/cachexia#ref-1)
-- **2019** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2020** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2022** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2026** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2012** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2009** · [/conditions#dropped](https://melanocortin.com/conditions#dropped)
-- **2025** · [/conditions#dropped](https://melanocortin.com/conditions#dropped)
-- **1993** · [/familial-glucocorticoid-deficiency#ref-1](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-1), [/familial-glucocorticoid-deficiency#ref-2](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-2), [/familial-glucocorticoid-deficiency#ref-4](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-4)
-- **2005** · [/familial-glucocorticoid-deficiency#ref-1](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-1), [/familial-glucocorticoid-deficiency#ref-2](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-2), [/familial-glucocorticoid-deficiency#ref-4](https://melanocortin.com/familial-glucocorticoid-deficiency#ref-4)
-- **1993** · [/gamma-msh#ref-2](https://melanocortin.com/gamma-msh#ref-2), [/gamma-msh#ref-11](https://melanocortin.com/gamma-msh#ref-11)
-- **2007** · [/genetics#section-appetite-body-weight-axis](https://melanocortin.com/genetics#section-appetite-body-weight-axis)
-- **2003** · [/genetics#section-appetite-body-weight-axis](https://melanocortin.com/genetics#section-appetite-body-weight-axis)
-- **2026** · [/glossary#bivamelagon](https://melanocortin.com/glossary#bivamelagon)
-- **2020** · [/glossary#cryo-em](https://melanocortin.com/glossary#cryo-em)
-- **2023** · [/glossary#cryo-em](https://melanocortin.com/glossary#cryo-em)
-- **2020** · [/glp1-and-melanocortin#ref-3](https://melanocortin.com/glp1-and-melanocortin#ref-3)
-- **2026** · [/hypothalamic-obesity](https://melanocortin.com/hypothalamic-obesity)
-- **2021** · [/mc1r-pain#ref-6](https://melanocortin.com/mc1r-pain#ref-6)
-- **2020** · [/mc1r-selectivity#ref-10](https://melanocortin.com/mc1r-selectivity#ref-10), [/mc1r-selectivity#ref-12](https://melanocortin.com/mc1r-selectivity#ref-12)
-- **2026** · [/mc1r-selectivity#ref-13](https://melanocortin.com/mc1r-selectivity#ref-13)
-- **2020** · [/melanocortin-agonists#ref-4](https://melanocortin.com/melanocortin-agonists#ref-4)
-- **2019** · [/melanocortin-agonists#ref-5](https://melanocortin.com/melanocortin-agonists#ref-5)
-- **2025** · [/melanocortin-agonists#ref-7](https://melanocortin.com/melanocortin-agonists#ref-7)
-- **2023** · [/melanocortin-antagonists#ref-5](https://melanocortin.com/melanocortin-antagonists#ref-5)
-- **2026** · [/melanotan#common-questions](https://melanocortin.com/melanotan#common-questions)
-- **2023** · [/pf-07258669#ref-1](https://melanocortin.com/pf-07258669#ref-1)
-- **2025** · [/pf-07258669#ref-3](https://melanocortin.com/pf-07258669#ref-3)
-- **2025** · [/pipeline](https://melanocortin.com/pipeline)
-- **2026** · [/pipeline](https://melanocortin.com/pipeline)
-- **2009** · [/pipeline](https://melanocortin.com/pipeline)
-- **2019** · [/pipeline#common-questions](https://melanocortin.com/pipeline#common-questions)
-- **2020** · [/pomc-deficiency](https://melanocortin.com/pomc-deficiency)
-- **1992** · [/receptors/mc2r#ref-4](https://melanocortin.com/receptors/mc2r#ref-4), [/receptors/mc2r#ref-2](https://melanocortin.com/receptors/mc2r#ref-2), [/receptors/mc2r#ref-5](https://melanocortin.com/receptors/mc2r#ref-5)
-- **2023** · [/receptors/mc2r#ref-11](https://melanocortin.com/receptors/mc2r#ref-11)
-- **2021** · [/receptors/mc3r#ref-2](https://melanocortin.com/receptors/mc3r#ref-2)
-- **2020** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2022** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2026** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2018** · [/receptors/mc4r#ref-3](https://melanocortin.com/receptors/mc4r#ref-3)
-- **2015** · [/receptors/mc4r#ref-7](https://melanocortin.com/receptors/mc4r#ref-7)
-- **1993** · [/receptors/mc5r#ref-4](https://melanocortin.com/receptors/mc5r#ref-4), [/receptors/mc5r#ref-5](https://melanocortin.com/receptors/mc5r#ref-5)
-- **2020** · [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6)
-- **2003** · [/sexual-function#ref-1](https://melanocortin.com/sexual-function#ref-1)
-- **2020** · [/shu9119](https://melanocortin.com/shu9119)
-- **1997** · [/shu9119#section-shu9119-at-a-glance](https://melanocortin.com/shu9119#section-shu9119-at-a-glance)
-- **2020** · [/structures#ref-1](https://melanocortin.com/structures#ref-1)
-- **2023** · [/structures#ref-1](https://melanocortin.com/structures#ref-1)
-- **2025** · [/structures#ref-7](https://melanocortin.com/structures#ref-7), [/structures#ref-6](https://melanocortin.com/structures#ref-6), [/structures#ref-9](https://melanocortin.com/structures#ref-9), [/structures#ref-8](https://melanocortin.com/structures#ref-8)
-- **2026** · [/structures#ref-11](https://melanocortin.com/structures#ref-11), [/structures#ref-12](https://melanocortin.com/structures#ref-12)
-- **2021** · [/structures#common-questions](https://melanocortin.com/structures#common-questions)
-- **2015** · [/structures#ref-11](https://melanocortin.com/structures#ref-11)
-- **June 2019** · [/therapeutics#ref-5](https://melanocortin.com/therapeutics#ref-5), [/therapeutics#ref-6](https://melanocortin.com/therapeutics#ref-6)
+- **165** · [/dersimelagon](https://melanocortin.com/dersimelagon) — Its global Phase 3 INSPIRE trial (165 patients, once-daily 200 mg) in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP) met its primary endpoint in January 2026.
+- **73** · [/dersimelagon#figure-one-oral-mc1r-agonist-two-unrelated-diseases-in-erythropoiet](https://melanocortin.com/dersimelagon#figure-one-oral-mc1r-agonist-two-unrelated-diseases-in-erythropoiet) — One receptor, two diseasesDersimelagon activates MC1R. In erythropoietic protoporphyria that builds protective eumelanin for photoprotection (Phase 3 INSPIRE met its endpoint). On immune, endothelial and fibroblast cells the same receptor calms inflammation and fibrosis in diffus…
+- **73** · [/systemic-sclerosis#ref-4](https://melanocortin.com/systemic-sclerosis#ref-4), [/systemic-sclerosis#ref-2](https://melanocortin.com/systemic-sclerosis#ref-2), [/systemic-sclerosis#ref-3](https://melanocortin.com/systemic-sclerosis#ref-3) — Dersimelagon’s lead program is in erythropoietic protoporphyria, where its Phase 3 INSPIRE trial met its primary sunlight-tolerance endpoint in 2026.Its second life is immunology: a Phase 2 proof-of-concept study enrolled 73 patients with diffuse cutaneous systemic sclerosis to t…
 
 ### MELODY-1 · percentage
 
-- **5.6** · [/pl-9643](https://melanocortin.com/pl-9643)
-- **6.3** · [/pl-9643](https://melanocortin.com/pl-9643)
-- **33** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11), [/therapeutics#ref-12](https://melanocortin.com/therapeutics#ref-12)
-- **0** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11), [/therapeutics#ref-12](https://melanocortin.com/therapeutics#ref-12)
+- **5.6** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2), [/pl-9643#ref-3](https://melanocortin.com/pl-9643#ref-3), [/pl-9643#ref-5](https://melanocortin.com/pl-9643#ref-5) — PL-9643's pivotal trial, MELODY-1, enrolled 575 patients with moderate-to-severe dry eye at US sites, with a four-week run-in followed by twelve weeks of treatment. It met its co-primary symptom endpoint of ocular pain (P<0.025) along with several secondary symptom endpoints, wit…
+- **6.3** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2), [/pl-9643#ref-3](https://melanocortin.com/pl-9643#ref-3), [/pl-9643#ref-5](https://melanocortin.com/pl-9643#ref-5) — PL-9643's pivotal trial, MELODY-1, enrolled 575 patients with moderate-to-severe dry eye at US sites, with a four-week run-in followed by twelve weeks of treatment. It met its co-primary symptom endpoint of ocular pain (P<0.025) along with several secondary symptom endpoints, wit…
+- **33** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11), [/therapeutics#ref-12](https://melanocortin.com/therapeutics#ref-12) — Melanocortin agonists for inflammation. Palatin's PL-8177, an oral MC1R agonist, showed clinical remission in a small phase 2 ulcerative colitis study (33% vs 0% on placebo), though the trial was too small to prove significance. Its ophthalmic agonist PL-9643 met its co-primary s…
+- **0** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11), [/therapeutics#ref-12](https://melanocortin.com/therapeutics#ref-12) — Melanocortin agonists for inflammation. Palatin's PL-8177, an oral MC1R agonist, showed clinical remission in a small phase 2 ulcerative colitis study (33% vs 0% on placebo), though the trial was too small to prove significance. Its ophthalmic agonist PL-9643 met its co-primary s…
 
 ### MELODY-1 · reported date
 
-- **2026** · [/dry-eye-disease#ref-4](https://melanocortin.com/dry-eye-disease#ref-4), [/dry-eye-disease#ref-5](https://melanocortin.com/dry-eye-disease#ref-5), [/dry-eye-disease#ref-6](https://melanocortin.com/dry-eye-disease#ref-6)
-- **2024** · [/dry-eye-disease#ref-4](https://melanocortin.com/dry-eye-disease#ref-4)
-- **2025** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2), [/pl-9643#ref-3](https://melanocortin.com/pl-9643#ref-3), [/pl-9643#ref-5](https://melanocortin.com/pl-9643#ref-5)
-- **2024** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2)
+- **2026** · [/dry-eye-disease#ref-4](https://melanocortin.com/dry-eye-disease#ref-4), [/dry-eye-disease#ref-5](https://melanocortin.com/dry-eye-disease#ref-5), [/dry-eye-disease#ref-6](https://melanocortin.com/dry-eye-disease#ref-6) — The pivotal MELODY-1 trial enrolled 575 patients with moderate-to-severe dry eye. It met its co-primary symptom endpoint of ocular pain — with improvement emerging by week 2 and a favorable safety profile — but missed its co-primary sign endpoint of conjunctival staining. Two fur…
+- **2024** · [/dry-eye-disease#ref-4](https://melanocortin.com/dry-eye-disease#ref-4) — Palatin Technologies. Palatin announces results of PL9643 MELODY-1 pivotal Phase 3 clinical trial in patients with dry eye disease (DED). Company announcement — co-primary endpoints, secondary endpoints and safety. 2024. link ↗
+- **2025** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2), [/pl-9643#ref-3](https://melanocortin.com/pl-9643#ref-3), [/pl-9643#ref-5](https://melanocortin.com/pl-9643#ref-5) — PL-9643's pivotal trial, MELODY-1, enrolled 575 patients with moderate-to-severe dry eye at US sites, with a four-week run-in followed by twelve weeks of treatment. It met its co-primary symptom endpoint of ocular pain (P<0.025) along with several secondary symptom endpoints, wit…
+- **2024** · [/pl-9643#ref-2](https://melanocortin.com/pl-9643#ref-2) — Palatin Technologies. Palatin announces results of PL9643 MELODY-1 pivotal Phase 3 clinical trial in patients with dry eye disease (DED). Company announcement — co-primary endpoints, secondary endpoints and safety. 2024. link ↗
 
 ### mifomelatide · receptors mentioned in target context
 
-- **MC3R, MC4R** · [/pipeline](https://melanocortin.com/pipeline)
-- **MC4R** · [/shu9119#ref-2](https://melanocortin.com/shu9119#ref-2)
-- **MC4R** · [/tcmcb07](https://melanocortin.com/tcmcb07)
-
-### PF-07258669 · reported date
-
-- **2025** · [/conditions#dropped](https://melanocortin.com/conditions#dropped)
-- **2023** · [/melanocortin-antagonists#ref-5](https://melanocortin.com/melanocortin-antagonists#ref-5)
-- **2023** · [/pf-07258669#ref-1](https://melanocortin.com/pf-07258669#ref-1)
-- **2025** · [/pf-07258669#ref-2](https://melanocortin.com/pf-07258669#ref-2)
-- **2026** · [/pipeline#ref-8](https://melanocortin.com/pipeline#ref-8), [/pipeline#ref-9](https://melanocortin.com/pipeline#ref-9), [/pipeline#ref-11](https://melanocortin.com/pipeline#ref-11)
+- **MC3R, MC4R** · [/pipeline#ref-7](https://melanocortin.com/pipeline#ref-7) — MC3R — newly in play. No selective MC3R agent is in the clinic, but dual MC3R/MC4R agonism is preclinical with primate data, and MC3R antagonism is half of what mifomelatide does.
+- **MC4R** · [/shu9119#ref-2](https://melanocortin.com/shu9119#ref-2) — It is worth being blunt about what SHU9119 is: a research reagent. Blocking MC4R chronically does not treat anything - it causes the problem, driving overeating, weight gain, and metabolic disturbance in animals, a deliberate model of obesity rather than a cure for it. That is th…
+- **MC4R** · [/tcmcb07#ref-1](https://melanocortin.com/tcmcb07#ref-1) — Almost every melanocortin drug on this site switches a receptor on. TCMCB07 — now named mifomelatide — is the important exception: it switches oneoff. It is an MC4R antagonist, and that single reversal turns it into a treatment for the opposite of obesity — the devastating wastin…
 
 ### pl-8177 · receptors mentioned in target context
 
-- **MC1R** · [/biased-agonism#section-3-pharmacokinetic-tissue-restricted-delivery](https://melanocortin.com/biased-agonism#section-3-pharmacokinetic-tissue-restricted-delivery)
-- **MC1R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs)
-- **MC1R** · [/glossary#ulcerative-colitis](https://melanocortin.com/glossary#ulcerative-colitis)
-- **MC1R, MC5R** · [/glossary#uveitis](https://melanocortin.com/glossary#uveitis)
-- **MC1R** · [/#site-index](https://melanocortin.com/#site-index)
-- **MC1R** · [/inflammation#ref-7](https://melanocortin.com/inflammation#ref-7)
-- **MC1R** · [/pl-8177](https://melanocortin.com/pl-8177)
-- **MC1R, MC3R, MC4R, MC5R** · [/pl-8177#ref-8](https://melanocortin.com/pl-8177#ref-8), [/pl-8177#ref-2](https://melanocortin.com/pl-8177#ref-2)
-- **MC1R, MC2R, MC4R** · [/pl-8177#ref-2](https://melanocortin.com/pl-8177#ref-2)
-- **MC1R** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11)
-- **MC1R** · [/ulcerative-colitis](https://melanocortin.com/ulcerative-colitis)
+- **MC1R** · [/biased-agonism#section-3-pharmacokinetic-tissue-restricted-delivery](https://melanocortin.com/biased-agonism#section-3-pharmacokinetic-tissue-restricted-delivery) — Gut-restricted oral delivery: Investigational MC1R agonists such as PL-8177 are formulated for colonic release with minimal systemic absorption, targeting ulcerative colitis locally without systemic pigmentation.
+- **MC1R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs) — PL-8177 — a gut-restricted MC1R agonistPalatin’s investigational oral MC1R agonist for ulcerative colitis, designed to act locally in the colon.
+- **MC1R** · [/glossary#ulcerative-colitis](https://melanocortin.com/glossary#ulcerative-colitis) — Ulcerative colitisAn inflammatory disease of the colon lining. The lead indication for PL-8177, an oral MC1R agonist that acts on the colon without being absorbed.
+- **MC1R, MC5R** · [/glossary#uveitis](https://melanocortin.com/glossary#uveitis) — UveitisInflammation inside the eye. α-MSH helps maintain the eye’s immune privilege, melanocortin agonists suppress autoimmune uveitis in mice via MC1R and MC5R, and PL-8177 holds an orphan designation for the non-infectious form.
+- **MC1R** · [/#site-index](https://melanocortin.com/#site-index) — PL-8177 — a gut-restricted MC1R agonistPalatin’s investigational oral MC1R agonist for ulcerative colitis, designed to act locally in the colon.
+- **MC1R** · [/inflammation#ref-7](https://melanocortin.com/inflammation#ref-7) — PL-8177 — Palatin’s oral MC1R agonist, engineered to act on the colon lining without being absorbed. Its Phase 2 in ulcerative colitis reported clinical remission in a third of treated patients versus none on placebo, in a small study.
+- **MC1R, MC3R, MC4R, MC5R** · [/pl-8177#ref-8](https://melanocortin.com/pl-8177#ref-8), [/pl-8177#ref-2](https://melanocortin.com/pl-8177#ref-2) — PL-8177 is a good reminder that the melanocortin system does more than pigment and appetite. Its third great role is calming inflammation — the natural signal α-MSH is a potent anti-inflammatory molecule — and PL-8177 is an attempt to turn that biology into a drug for inflammator…
+- **MC1R, MC2R, MC4R** · [/pl-8177#ref-2](https://melanocortin.com/pl-8177#ref-2) — The receptor choice is deliberate. MC1R is the melanocortin receptor through which α-MSH does much of its anti-inflammatory work on immune cells, and a selective agonist can engage it without touching the appetite receptor MC4R or the adrenal MC2R. In the laboratory PL-8177 activ…
+- **MC1R** · [/pl-8177#ref-1](https://melanocortin.com/pl-8177#ref-1) — The clever part is the delivery. Peptides are usually poor oral drugs because the gut digests them before they can reach the bloodstream — but PL-8177 turns that problem into a non-issue by not trying to reach the bloodstream at all. It is enclosed in a polymer formulation that c…
+- **MC1R** · [/therapeutics#ref-11](https://melanocortin.com/therapeutics#ref-11) — Palatin Technologies. Positive topline phase 2 results: oral MC1R agonist PL-8177 in ulcerative colitis. Press release. 2025. link ↗
+- **MC1R** · [/ulcerative-colitis#ref-1](https://melanocortin.com/ulcerative-colitis#ref-1) — PL-8177 is Palatin’s investigational oral cyclic heptapeptide — a potent, selective MC1R agonist enclosed in a polymer coat that releases it in the colon. In rats and dogs the drug concentrates in the colon; in a human microdose study radiolabeled PL-8177 appeared in faeces and n…
 
 ### RECONNECT · reported date
 
-- **June 2019** · [/bremelanotide#ref-4](https://melanocortin.com/bremelanotide#ref-4), [/bremelanotide#ref-5](https://melanocortin.com/bremelanotide#ref-5), [/bremelanotide#ref-3](https://melanocortin.com/bremelanotide#ref-3)
-- **2019** · [/bremelanotide#ref-4](https://melanocortin.com/bremelanotide#ref-4)
-- **2019** · [/sexual-function#ref-2](https://melanocortin.com/sexual-function#ref-2), [/sexual-function#ref-4](https://melanocortin.com/sexual-function#ref-4), [/sexual-function#ref-3](https://melanocortin.com/sexual-function#ref-3)
+- **June 2019** · [/bremelanotide#ref-4](https://melanocortin.com/bremelanotide#ref-4), [/bremelanotide#ref-5](https://melanocortin.com/bremelanotide#ref-5), [/bremelanotide#ref-3](https://melanocortin.com/bremelanotide#ref-3) — As Vyleesi, bremelanotide was approved by the FDA in June 2019 for acquired, generalized hypoactive sexual desire disorder (HSDD) inpremenopausal women — the first on-demand treatment for that condition — on the strength of the two phase 3 RECONNECT trials.It is a fixed 1.75 mg s…
+- **2019** · [/bremelanotide#ref-4](https://melanocortin.com/bremelanotide#ref-4) — Kingsberg SA, et al. Bremelanotide for the treatment of hypoactive sexual desire disorder: two randomized phase 3 trials (RECONNECT). Obstet Gynecol. 134(5):899–908. 2019. link ↗
+- **2019** · [/sexual-function#ref-2](https://melanocortin.com/sexual-function#ref-2), [/sexual-function#ref-4](https://melanocortin.com/sexual-function#ref-4), [/sexual-function#ref-3](https://melanocortin.com/sexual-function#ref-3) — The central effect is not just a mechanistic story; it has been tested in both sexes. In men, an intranasal melanocortin agonist produced erections in healthy volunteers and in patients with mild-to-moderate erectile dysfunction, acting through the brain rather than the bloodstre…
 
 ### resomelagon · receptors mentioned in target context
 
-- **MC1R, MC3R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs)
-- **MC1R, MC3R** · [/#site-index](https://melanocortin.com/#site-index)
-- **MC1R, MC3R** · [/inflammation#ref-9](https://melanocortin.com/inflammation#ref-9)
-- **MC1R, MC2R, MC3R** · [/membranous-nephropathy](https://melanocortin.com/membranous-nephropathy)
-- **MC1R, MC3R** · [/membranous-nephropathy#section-bottom-line-where-does-the-evidence-stand-on-melanocortins-in-membranous-nephropathy](https://melanocortin.com/membranous-nephropathy#section-bottom-line-where-does-the-evidence-stand-on-melanocortins-in-membranous-nephropathy)
-- **MC1R, MC3R** · [/pipeline](https://melanocortin.com/pipeline)
-- **MC1R, MC3R** · [/resomelagon](https://melanocortin.com/resomelagon)
-- **MC1R, MC2R, MC3R** · [/resomelagon#ref-2](https://melanocortin.com/resomelagon#ref-2), [/resomelagon#ref-1](https://melanocortin.com/resomelagon#ref-1)
-- **MC1R** · [/rheumatoid-arthritis#ref-2](https://melanocortin.com/rheumatoid-arthritis#ref-2)
-- **MC1R, MC3R** · [/rheumatoid-arthritis#common-questions](https://melanocortin.com/rheumatoid-arthritis#common-questions)
-
-### RM-718 · reported date
-
-- **2024** · [/bivamelagon#ref-6](https://melanocortin.com/bivamelagon#ref-6)
-- **2026** · [/pipeline#ref-8](https://melanocortin.com/pipeline#ref-8), [/pipeline#ref-9](https://melanocortin.com/pipeline#ref-9), [/pipeline#ref-11](https://melanocortin.com/pipeline#ref-11)
-- **2026** · [/receptors/mc4r#common-questions](https://melanocortin.com/receptors/mc4r#common-questions)
+- **MC1R, MC3R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs) — Resomelagon (AP1189)SynAct’s investigational oral biased MC1R/MC3R agonist, designed to resolve inflammation without pigmentation or cortisol effects; lead indication rheumatoid arthritis.
+- **MC1R, MC3R** · [/#site-index](https://melanocortin.com/#site-index) — Resomelagon (AP1189)SynAct’s investigational oral biased MC1R/MC3R agonist, designed to resolve inflammation without pigmentation or cortisol effects; lead indication rheumatoid arthritis.
+- **MC1R, MC3R** · [/inflammation#ref-9](https://melanocortin.com/inflammation#ref-9) — Resomelagon (AP1189) — an oral biased MC1R/MC3R agonist designed to trigger anti-inflammatory signaling while sparing the pigment pathway. It is worth being honest here: its Phase 2b ADVANCE trial in rheumatoid arthritis missed its primary endpoint, with the clearest activity in …
+- **MC1R, MC2R, MC3R** · [/membranous-nephropathy#ref-2](https://melanocortin.com/membranous-nephropathy#ref-2), [/membranous-nephropathy#ref-1](https://melanocortin.com/membranous-nephropathy#ref-1) — Resomelagon (AP1189) is SynAct’s oral, once-daily biased agonist selective for MC1R and MC3R on immune cells. In the defining laboratory work it drives the ERK1/2 arm tied to pro-resolution macrophage behavior while leaving the cAMP arm — and therefore melanogenesis — largely unt…
+- **MC1R, MC3R** · [/membranous-nephropathy#section-bottom-line-where-does-the-evidence-stand-on-melanocortins-in-membranous-nephropathy](https://melanocortin.com/membranous-nephropathy#section-bottom-line-where-does-the-evidence-stand-on-melanocortins-in-membranous-nephropathy) — Membranous nephropathy earns a page because it links three things the site already tracks: corticotropin’s odd durability in glomerular disease, MC1R/MC3R resolution biology, and a live biased-agonist program. For the molecule see resomelagon; for neighbouring organ bets see ulce…
+- **MC1R, MC3R** · [/pipeline#stage-resomelagon-ap1189](https://melanocortin.com/pipeline#stage-resomelagon-ap1189) — Resomelagon (AP1189)Biased MC1R/MC3R agonistPhase 2
+- **MC1R, MC2R, MC3R** · [/resomelagon#ref-2](https://melanocortin.com/resomelagon#ref-2), [/resomelagon#ref-1](https://melanocortin.com/resomelagon#ref-1) — In resomelagon’s case the split is the entire point. In the defining laboratory work, AP1189 switched on MC1R and MC3R but did not drive the classic cAMP second-messenger pathway — and instead drove ERK1/2 phosphorylation, the arm tied to pro-resolving behavior in immune cells. T…
+- **MC1R, MC3R** · [/resomelagon#ref-2](https://melanocortin.com/resomelagon#ref-2) — Resomelagon aims at MC1R and MC3R, the two melanocortin receptors most involved in calming inflammation. What makes it unusual is that it is a biased agonist. A receptor is not a simple on/off switch; it can route its signal down more than one pathway, and a biased drug is one th…
+- **MC1R** · [/rheumatoid-arthritis#ref-2](https://melanocortin.com/rheumatoid-arthritis#ref-2) — There is an obvious catch. MC1R is also the pigment switch, and nobody wants an arthritis pill that tans. The answer is one of the more elegant ideas in current pharmacology. A receptor does not have a single output; it can signal down more than one route inside the cell. Resomel…
+- **MC1R, MC3R** · [/rheumatoid-arthritis#common-questions](https://melanocortin.com/rheumatoid-arthritis#common-questions) — Not an approved one. Resomelagon (AP1189), an investigational oral agonist of MC1R and MC3R, is the melanocortin drug furthest along in rheumatoid arthritis. Its larger Phase 2b trial missed its primary endpoint in 2026, so its future depends on further trials.
 
 ### setmelanotide · approval-context year
 
-- **2022** · [/bardet-biedl](https://melanocortin.com/bardet-biedl)
-- **2024** · [/conditions#ref-1](https://melanocortin.com/conditions#ref-1)
-- **2026** · [/conditions#ref-2](https://melanocortin.com/conditions#ref-2)
-- **2026** · [/glossary#hypothalamic-obesity](https://melanocortin.com/glossary#hypothalamic-obesity)
-- **2026** · [/hypothalamic-obesity](https://melanocortin.com/hypothalamic-obesity)
-- **2020** · [/melanocortin-agonists#ref-4](https://melanocortin.com/melanocortin-agonists#ref-4)
-- **2026** · [/melanocortin-agonists#section-mc4r-agonist-drugs](https://melanocortin.com/melanocortin-agonists#section-mc4r-agonist-drugs)
-- **2026** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **2020** · [/pomc-deficiency](https://melanocortin.com/pomc-deficiency)
-- **2020** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2022** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2026** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **2020** · [/setmelanotide#ref-1](https://melanocortin.com/setmelanotide#ref-1), [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6), [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2)
-- **2022** · [/setmelanotide#ref-1](https://melanocortin.com/setmelanotide#ref-1), [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6), [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2)
-- **2026** · [/setmelanotide#ref-3](https://melanocortin.com/setmelanotide#ref-3)
-- **2020** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2)
-- **2022** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2)
-- **2026** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2)
+- **2022** · [/bardet-biedl](https://melanocortin.com/bardet-biedl) — Setmelanotide (Imcivree) was FDA-approved for BBS in 2022 after a Phase 3 trial; it re-drives MC4R downstream of the ciliary defect, treating the weight and hunger but not the other features.
+- **2024** · [/conditions#ref-1](https://melanocortin.com/conditions#ref-1) — StatPearls. Setmelanotide. NCBI Bookshelf (NBK589641) — indications and approval history. 2024. link ↗
+- **2026** · [/conditions#ref-2](https://melanocortin.com/conditions#ref-2) — Rhythm Pharmaceuticals. FDA approval of IMCIVREE (setmelanotide) for acquired hypothalamic obesity. Press release. 2026. link ↗
+- **2026** · [/glossary#hypothalamic-obesity](https://melanocortin.com/glossary#hypothalamic-obesity) — Hypothalamic obesityRapid, treatment-resistant weight gain after damage to the hypothalamus, most often from a craniopharyngioma or its surgery. Setmelanotide was approved for the acquired form in 2026 — the first MC4R agonist for a non-genetic obesity.
+- **2026** · [/hypothalamic-obesity#ref-4](https://melanocortin.com/hypothalamic-obesity#ref-4) — In 2026 that logic became the first approved treatment for the condition. In the pivotal TRANSCEND trial, setmelanotide produced roughly a 20% placebo-adjusted reduction in BMI over 52 weeks, with most treated patients losing meaningful weight and reporting reduced hunger — after…
+- **2020** · [/melanocortin-agonists#ref-4](https://melanocortin.com/melanocortin-agonists#ref-4) — Setmelanotide (Imcivree) — an MC4R agonist approved in 2020 for obesity caused by specific genetic breaks in the appetite circuit, and since extended to acquired hypothalamic obesity.
+- **2026** · [/melanocortin-agonists#section-mc4r-agonist-drugs](https://melanocortin.com/melanocortin-agonists#section-mc4r-agonist-drugs) — Setmelanotide (Imcivree)Subcutaneous injectionApproved (2020; hypothalamic obesity 2026)Rare genetic & hypothalamic obesity
+- **2026** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3) — Healio Endocrinology. FDA approves setmelanotide for acquired hypothalamic obesity. News report on the March 2026 label expansion and the Phase 3 TRANSCEND results. 2026. link ↗
+- **2020** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2) — This shared endpoint is exactly why a single drug works for both conditions. Setmelanotide is an MC4R agonist: it acts below the break, re-supplying the appetite signal that the missing α-MSH — whether absent because POMC is gone or because the leptin signal never arrived — shoul…
+- **2020** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2) — Which drugs actually switch MC4R on? One is approved for obesity, one for sexual dysfunction, and a small field of next-generation agonists is in trials. Setmelanotide (Imcivree) is the reference MC4R agonist drug — approved in 2020 for POMC, PCSK1, and LEPR-deficiency obesity, e…
+- **2022** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2) — Which drugs actually switch MC4R on? One is approved for obesity, one for sexual dysfunction, and a small field of next-generation agonists is in trials. Setmelanotide (Imcivree) is the reference MC4R agonist drug — approved in 2020 for POMC, PCSK1, and LEPR-deficiency obesity, e…
+- **2026** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2) — Which drugs actually switch MC4R on? One is approved for obesity, one for sexual dysfunction, and a small field of next-generation agonists is in trials. Setmelanotide (Imcivree) is the reference MC4R agonist drug — approved in 2020 for POMC, PCSK1, and LEPR-deficiency obesity, e…
+- **2020** · [/setmelanotide#ref-1](https://melanocortin.com/setmelanotide#ref-1), [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6), [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2) — Setmelanotide's approval history reads as a widening circle around that one circuit. The FDA first cleared it in November 2020 for obesity due to POMC, PCSK1, or LEPR deficiency confirmed by genetic testing — the first therapy ever approved for those rare diseases. In the pivotal…
+- **2022** · [/setmelanotide#ref-1](https://melanocortin.com/setmelanotide#ref-1), [/setmelanotide#ref-6](https://melanocortin.com/setmelanotide#ref-6), [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2) — Setmelanotide's approval history reads as a widening circle around that one circuit. The FDA first cleared it in November 2020 for obesity due to POMC, PCSK1, or LEPR deficiency confirmed by genetic testing — the first therapy ever approved for those rare diseases. In the pivotal…
+- **2026** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **2020** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2) — The approval history tracks the science outward from the rarest cases: the FDA cleared it in November 2020 for POMC, PCSK1, and LEPR deficiency, in 2022 for Bardet–Biedl syndrome, and in 2026 for acquired hypothalamic obesity. A characteristic and revealing side effect is skin da…
+- **2022** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2) — The approval history tracks the science outward from the rarest cases: the FDA cleared it in November 2020 for POMC, PCSK1, and LEPR deficiency, in 2022 for Bardet–Biedl syndrome, and in 2026 for acquired hypothalamic obesity. A characteristic and revealing side effect is skin da…
+- **2026** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2) — The approval history tracks the science outward from the rarest cases: the FDA cleared it in November 2020 for POMC, PCSK1, and LEPR deficiency, in 2022 for Bardet–Biedl syndrome, and in 2026 for acquired hypothalamic obesity. A characteristic and revealing side effect is skin da…
 
 ### setmelanotide · receptors mentioned in target context
 
-- **MC4R** · [/agrp#section-bottom-line-where-does-the-evidence-stand-on-agrp](https://melanocortin.com/agrp#section-bottom-line-where-does-the-evidence-stand-on-agrp)
-- **MC4R** · [/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator](https://melanocortin.com/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator)
-- **MC4R** · [/bardet-biedl#ref-1](https://melanocortin.com/bardet-biedl#ref-1), [/bardet-biedl#ref-3](https://melanocortin.com/bardet-biedl#ref-3)
-- **MC4R** · [/beta-msh#common-questions](https://melanocortin.com/beta-msh#common-questions)
-- **MC4R** · [/bivamelagon](https://melanocortin.com/bivamelagon)
-- **MC4R** · [/cachexia](https://melanocortin.com/cachexia)
-- **MC4R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs)
-- **MC4R** · [/genetics#section-appetite-body-weight-axis](https://melanocortin.com/genetics#section-appetite-body-weight-axis)
-- **MC1R** · [/glossary#hyperpigmentation](https://melanocortin.com/glossary#hyperpigmentation)
-- **MC4R** · [/glossary#hypothalamic-obesity](https://melanocortin.com/glossary#hypothalamic-obesity)
-- **MC1R, MC3R, MC4R, MC5R** · [/glossary#shu9119](https://melanocortin.com/glossary#shu9119)
-- **MC4R** · [/glp1-and-melanocortin#ref-3](https://melanocortin.com/glp1-and-melanocortin#ref-3)
-- **MC4R** · [/glp1-appetite](https://melanocortin.com/glp1-appetite)
-- **MC4R** · [/hypothalamic-obesity](https://melanocortin.com/hypothalamic-obesity)
-- **MC4R** · [/#section-what-changes-when-we-change-the-signal](https://melanocortin.com/#section-what-changes-when-we-change-the-signal)
-- **MC1R, MC4R** · [/mc1r-selectivity](https://melanocortin.com/mc1r-selectivity)
-- **MC4R** · [/mc1r-selectivity#ref-7](https://melanocortin.com/mc1r-selectivity#ref-7)
-- **MC4R** · [/melanocortin-agonists#ref-4](https://melanocortin.com/melanocortin-agonists#ref-4)
-- **MC1R, MC4R** · [/melanocortin-agonists#common-questions](https://melanocortin.com/melanocortin-agonists#common-questions)
-- **MC4R** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **MC1R, MC2R, MC4R** · [/pomc-deficiency#section-one-missing-precursor-three-failures](https://melanocortin.com/pomc-deficiency#section-one-missing-precursor-three-failures)
-- **MC4R** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2)
-- **MC4R** · [/receptors/mc4r](https://melanocortin.com/receptors/mc4r)
-- **MC1R, MC4R** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2)
-- **MC4R** · [/selectivity#common-questions](https://melanocortin.com/selectivity#common-questions)
-- **MC4R** · [/setmelanotide](https://melanocortin.com/setmelanotide)
-- **MC1R, MC4R** · [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2)
-- **MC4R** · [/structures#ref-5](https://melanocortin.com/structures#ref-5)
-- **MC4R** · [/tcmcb07#ref-1](https://melanocortin.com/tcmcb07#ref-1)
-- **MC4R** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1)
-- **MC1R** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2)
+- **MC4R** · [/agrp#section-bottom-line-where-does-the-evidence-stand-on-agrp](https://melanocortin.com/agrp#section-bottom-line-where-does-the-evidence-stand-on-agrp) — AgRP completes the picture of melanocortin appetite control. You cannot understand why setmelanotide works, or why MC4R is called the appetite rheostat, without the peptide on the other side of the balance. α-MSH says full; AgRP says hungry; body weight settles wherever their tug…
+- **MC4R** · [/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator](https://melanocortin.com/alpha-msh#section-why-every-melanocortin-drug-is-an-msh-impersonator) — Setmelanotide is an α-MSH-like agonist tuned toward MC4R, re-supplying the satiety signal in diseases where the natural one is missing.
+- **MC4R** · [/bardet-biedl#ref-1](https://melanocortin.com/bardet-biedl#ref-1), [/bardet-biedl#ref-3](https://melanocortin.com/bardet-biedl#ref-3) — Because the problem ends at an under-driven MC4R, a drug that drives MC4R directly can help — regardless of why the receptor is quiet. Setmelanotide, the MC4R agonist, re-supplies the appetite signal downstream of the ciliary defect. In a Phase 3 randomized, placebo-controlled tr…
+- **MC4R** · [/beta-msh#common-questions](https://melanocortin.com/beta-msh#common-questions) — No. No β-MSH-based medicine exists. Its relevance to drugs is indirect: it is a natural ligand of MC4R in humans, so it is part of the signal that MC4R agonists such as setmelanotide replace, and part of the reason rodent models of melanocortin appetite drugs need a translation s…
+- **MC4R** · [/bivamelagon](https://melanocortin.com/bivamelagon) — An investigational oral MC4R agonist — the pill chasing what setmelanotide does by injection. Its Phase 2 top dose cut BMI 9.3% at 14 weeks, and 16.6% at one year in patients who stayed on 600 mg.
+- **MC4R** · [/cachexia](https://melanocortin.com/cachexia) — It is the exact mirror of melanocortin obesity: there MC4R is under-driven and the fix is an agonist (setmelanotide); here MC4R is over-driven and the aim is an antagonist.
+- **MC4R** · [/directory#section-the-drugs](https://melanocortin.com/directory#section-the-drugs) — TCMCB07 — an MC4R antagonist for cachexiaAn investigational MC4R antagonist for cachexia: it blocks the satiety signal that setmelanotide amplifies.
+- **MC4R** · [/genetics#section-appetite-body-weight-axis](https://melanocortin.com/genetics#section-appetite-body-weight-axis) — The leptin–melanocortin circuit that sets energy balance. Loss-of-function variants here are the most common monogenic causes of severe early-onset obesity — and several respond to the MC4R-pathway agonist setmelanotide. Resilience alleles that strengthen the satiety brake live o…
+- **MC1R** · [/glossary#hyperpigmentation](https://melanocortin.com/glossary#hyperpigmentation) — HyperpigmentationDarkening of skin, hair or moles from MC1R activation. The signature side effect of every non-selective melanocortin agonist, from setmelanotide to melanotan II, and the design problem receptor-sparing agonists aim to solve.
+- **MC4R** · [/glossary#hypothalamic-obesity](https://melanocortin.com/glossary#hypothalamic-obesity) — Hypothalamic obesityRapid, treatment-resistant weight gain after damage to the hypothalamus, most often from a craniopharyngioma or its surgery. Setmelanotide was approved for the acquired form in 2026 — the first MC4R agonist for a non-genetic obesity.
+- **MC1R, MC3R, MC4R, MC5R** · [/glossary#shu9119](https://melanocortin.com/glossary#shu9119) — SHU9119A cyclic synthetic peptide that is an antagonist at MC3R and MC4R and an agonist at MC1R and MC5R. The classic laboratory tool for blocking central melanocortin signaling, and the mirror image of setmelanotide in the MC4R pocket.
+- **MC4R** · [/glp1-and-melanocortin#ref-3](https://melanocortin.com/glp1-and-melanocortin#ref-3) — Clément K, van den Akker E, Argente J, et al. Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials. Lancet Diabetes Endocrinol. 8(12):960–970. 2020. link ↗
+- **MC4R** · [/glp1-appetite#ref-1](https://melanocortin.com/glp1-appetite#ref-1), [/glp1-appetite#ref-4](https://melanocortin.com/glp1-appetite#ref-4) — Step back and a pattern appears: leptin, the melanocortin peptides, setmelanotide, and now GLP-1 drugs all converge on or around the same hypothalamic appetite circuit. That convergence is why MC4R agonists such as setmelanotide remain the right tool for specific genetic defects …
+- **MC4R** · [/hypothalamic-obesity#ref-1](https://melanocortin.com/hypothalamic-obesity#ref-1) — The logic that makes setmelanotide work here is almost elegant. The injury sits upstream of MC4R — it wipes out the neurons that would normally deliver α-MSH — but the receptor itself, on the surviving downstream neurons, is usually intact. A synthetic MC4R agonist bypasses the d…
+- **MC4R** · [/#section-what-changes-when-we-change-the-signal](https://melanocortin.com/#section-what-changes-when-we-change-the-signal) — A drug can change the strength, duration, or selectivity of signaling. In certain rare forms of obesity, setmelanotide activates MC4R directly, engaging the satiety pathway downstream of disrupted signaling.
+- **MC1R, MC4R** · [/mc1r-selectivity](https://melanocortin.com/mc1r-selectivity) — Potency and selectivity are separate problems. The chemical changes that make an α-MSH copy stronger make it stronger at every receptor, not only at MC1R — even setmelanotide, aimed at MC4R, grips the pigment receptor almost as tightly.
+- **MC4R** · [/mc1r-selectivity#ref-7](https://melanocortin.com/mc1r-selectivity#ref-7) — Clément K, van den Akker E, Argente J, et al. Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials. Lancet Diabetes Endocrinol. PMID 33137293. 2020. link ↗
+- **MC4R** · [/melanocortin-agonists#ref-4](https://melanocortin.com/melanocortin-agonists#ref-4) — Setmelanotide (Imcivree) — an MC4R agonist approved in 2020 for obesity caused by specific genetic breaks in the appetite circuit, and since extended to acquired hypothalamic obesity.
+- **MC1R, MC4R** · [/melanocortin-agonists#common-questions](https://melanocortin.com/melanocortin-agonists#common-questions) — Usually not. The natural signal α-MSH activates four of the five receptors, and most synthetic agonists are similarly broad — which is why a drug aimed at weight or desire can still darken the skin. Genuine receptor selectivity has to be engineered, and even setmelanotide grips t…
+- **MC4R** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3) — Setmelanotide left rare genetics. In March the FDA extended setmelanotide to acquired hypothalamic obesity — weight gain after damage to the hypothalamus, typically from a craniopharyngioma or its surgery — on the strength of the Phase 3 TRANSCEND trial, in which treated patients…
+- **MC4R** · [/pomc-deficiency#ref-1](https://melanocortin.com/pomc-deficiency#ref-1), [/pomc-deficiency#ref-2](https://melanocortin.com/pomc-deficiency#ref-2) — This shared endpoint is exactly why a single drug works for both conditions. Setmelanotide is an MC4R agonist: it acts below the break, re-supplying the appetite signal that the missing α-MSH — whether absent because POMC is gone or because the leptin signal never arrived — shoul…
+- **MC1R, MC2R, MC4R** · [/pomc-deficiency#figure-why-one-gene-causes-three-problems-with-pomc-absent-every-pe](https://melanocortin.com/pomc-deficiency#figure-why-one-gene-causes-three-problems-with-pomc-absent-every-pe) — Reduced ACTH signaling at MC2R causes adrenal insufficiency. Reduced α-MSH signaling at MC1R affects pigmentation, and at MC4R it contributes to severe early-onset obesity and hunger. Setmelanotide targets the MC4R pathway.POMC deficiencyReduced ACTH → MC2R signalingAdrenal insuf…
+- **MC1R, MC4R** · [/receptors/mc4r#ref-4](https://melanocortin.com/receptors/mc4r#ref-4), [/receptors/mc4r#ref-2](https://melanocortin.com/receptors/mc4r#ref-2) — Which drugs actually switch MC4R on? One is approved for obesity, one for sexual dysfunction, and a small field of next-generation agonists is in trials. Setmelanotide (Imcivree) is the reference MC4R agonist drug — approved in 2020 for POMC, PCSK1, and LEPR-deficiency obesity, e…
+- **MC4R** · [/receptors/mc4r#ref-5](https://melanocortin.com/receptors/mc4r#ref-5), [/receptors/mc4r#ref-6](https://melanocortin.com/receptors/mc4r#ref-6) — The first high-resolution MC4R structures revealed a calcium ion (Ca²⁺) bound in the ligand pocket itself, held jointly by the receptor and the peptide. Far from incidental, this cofactor dramatically strengthens agonist binding: extracellular calcium raises the affinity of α-MSH…
+- **MC4R** · [/selectivity#common-questions](https://melanocortin.com/selectivity#common-questions) — Binding affinity measures receptor binding. Functional assays measure signaling or blockade. Setmelanotide can bind several melanocortin receptors while serving as an MC4R-targeted medicine.
+- **MC4R** · [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2) — The body's core appetite thermostat runs in a line: the fat hormone leptin tells the hypothalamus how much energy is stored, that signal drives POMC neurons to release α-MSH, and α-MSH activates MC4R to produce the sensation of fullness and to raise energy expenditure. Break any …
+- **MC1R, MC4R** · [/setmelanotide#ref-2](https://melanocortin.com/setmelanotide#ref-2) — Setmelanotide is a clean illustration of why melanocortin agonists share a family resemblance. Its most characteristic effect is skin darkening: despite being used as an MC4R drug, by binding affinity it grips MC1R almost as tightly as MC4R itself (see the binding matrix), and th…
+- **MC4R** · [/structures#ref-5](https://melanocortin.com/structures#ref-5) — A receptor is not a simple on/off lamp with one wire. MC4R can talk through Gs and cyclic AMP, through a different G protein called Gq/11, and – strangest of all – straight to an ion channel. A biased agonist is one that leans on some of these routes more than others, because the…
+- **MC4R** · [/tcmcb07#ref-1](https://melanocortin.com/tcmcb07#ref-1) — The cleanest way to understand TCMCB07 is to hold it next to setmelanotide. Both act on MC4R, the brain's appetite rheostat — but in opposite directions, for opposite problems. Setmelanotide is anagonist: it turns MC4R on to signal fullness and treat obesity. TCMCB07 is anantagon…
+- **MC1R** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1), [/therapeutics#ref-2](https://melanocortin.com/therapeutics#ref-2) — The approval history tracks the science outward from the rarest cases: the FDA cleared it in November 2020 for POMC, PCSK1, and LEPR deficiency, in 2022 for Bardet–Biedl syndrome, and in 2026 for acquired hypothalamic obesity. A characteristic and revealing side effect is skin da…
+- **MC4R** · [/therapeutics#ref-1](https://melanocortin.com/therapeutics#ref-1) — Setmelanotide is an MC4R agonist that restores signaling in the appetite circuit when the receptor's upstream inputs are missing. Its clearest benefit is therefore in obesity caused by deficienciesabove the receptor — in POMC, the processing enzyme PCSK1, or the leptin receptor (…
+
+### SIGNAL · percentage
+
+- **9.3** · [/bivamelagon](https://melanocortin.com/bivamelagon) — In a placebo-controlled Phase 2 trial in acquired hypothalamic obesity (SIGNAL), the 600 mg dose cut BMI by 9.3% at 14 weeks versus a 2.2% rise on placebo. Patients who stayed on 600 mg were down 16.6% at one year.
+- **2.2** · [/bivamelagon](https://melanocortin.com/bivamelagon) — In a placebo-controlled Phase 2 trial in acquired hypothalamic obesity (SIGNAL), the 600 mg dose cut BMI by 9.3% at 14 weeks versus a 2.2% rise on placebo. Patients who stayed on 600 mg were down 16.6% at one year.
+- **16.6** · [/bivamelagon](https://melanocortin.com/bivamelagon) — In a placebo-controlled Phase 2 trial in acquired hypothalamic obesity (SIGNAL), the 600 mg dose cut BMI by 9.3% at 14 weeks versus a 2.2% rise on placebo. Patients who stayed on 600 mg were down 16.6% at one year.
+- **9.3** · [/pipeline#stage-bivamelagon-lb54640](https://melanocortin.com/pipeline#stage-bivamelagon-lb54640) — Acquired hypothalamic & genetic obesity · Rhythm · Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026
+- **16.6** · [/pipeline#stage-bivamelagon-lb54640](https://melanocortin.com/pipeline#stage-bivamelagon-lb54640) — Acquired hypothalamic & genetic obesity · Rhythm · Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026
+
+### SIGNAL · reported date
+
+- **2025** · [/bivamelagon#ref-1](https://melanocortin.com/bivamelagon#ref-1) — Rhythm Pharmaceuticals. Oral MC4R agonist bivamelagon achieved statistically significant, clinically meaningful BMI reductions in a placebo-controlled Phase 2 trial in acquired hypothalamic obesity. Press release — SIGNAL Phase 2 topline. 2025. link ↗
+- **2026** · [/bivamelagon#ref-8](https://melanocortin.com/bivamelagon#ref-8) — Rhythm Pharmaceuticals. One-year Phase 2 extension: oral bivamelagon in acquired hypothalamic obesity, presented at ENDO 2026. Press release — week-52 BMI and hunger, open-label extension of SIGNAL. 2026. link ↗
+- **2025** · [/melanocortin-agonists#ref-7](https://melanocortin.com/melanocortin-agonists#ref-7) — Rhythm Pharmaceuticals. Oral MC4R agonist bivamelagon achieved statistically significant, clinically meaningful BMI reductions in a placebo-controlled Phase 2 trial in acquired hypothalamic obesity. Press release — SIGNAL Phase 2 topline. 2025. link ↗
+- **2025** · [/pipeline#stage-bivamelagon-lb54640](https://melanocortin.com/pipeline#stage-bivamelagon-lb54640) — Acquired hypothalamic & genetic obesity · Rhythm · Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026
+- **2026** · [/pipeline#stage-bivamelagon-lb54640](https://melanocortin.com/pipeline#stage-bivamelagon-lb54640) — Acquired hypothalamic & genetic obesity · Rhythm · Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026
 
 ### TRANSCEND · percentage
 
-- **20** · [/hypothalamic-obesity#ref-4](https://melanocortin.com/hypothalamic-obesity#ref-4)
-- **18.4** · [/pipeline](https://melanocortin.com/pipeline)
-- **15.8** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **2.6** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **20** · [/setmelanotide](https://melanocortin.com/setmelanotide)
-- **80** · [/setmelanotide](https://melanocortin.com/setmelanotide)
-- **5** · [/setmelanotide](https://melanocortin.com/setmelanotide)
-- **16.5** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
-- **3.3** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
-- **−19.8** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
-- **−16.5** · [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
-- **+3.3** · [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
+- **20** · [/hypothalamic-obesity#ref-4](https://melanocortin.com/hypothalamic-obesity#ref-4) — In 2026 that logic became the first approved treatment for the condition. In the pivotal TRANSCEND trial, setmelanotide produced roughly a 20% placebo-adjusted reduction in BMI over 52 weeks, with most treated patients losing meaningful weight and reporting reduced hunger — after…
+- **15.8** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3) — Setmelanotide left rare genetics. In March the FDA extended setmelanotide to acquired hypothalamic obesity — weight gain after damage to the hypothalamus, typically from a craniopharyngioma or its surgery — on the strength of the Phase 3 TRANSCEND trial, in which treated patients…
+- **2.6** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3) — Setmelanotide left rare genetics. In March the FDA extended setmelanotide to acquired hypothalamic obesity — weight gain after damage to the hypothalamus, typically from a craniopharyngioma or its surgery — on the strength of the Phase 3 TRANSCEND trial, in which treated patients…
+- **18.4** · [/pipeline#stage-setmelanotide](https://melanocortin.com/pipeline#stage-setmelanotide) — Rare genetic & hypothalamic obesity · Rhythm · Label expanded to acquired hypothalamic obesity in 2026 on Phase 3 TRANSCEND — an 18.4% placebo-adjusted BMI reduction at 52 weeks
+- **16.5** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **3.3** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **−19.8** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **80** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **5** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
+- **20** · [/setmelanotide](https://melanocortin.com/setmelanotide) — In its pivotal TRANSCEND trial for hypothalamic obesity, it cut BMI by about 20% versus placebo over 52 weeks, with roughly 80% of patients losing at least 5% of BMI.
+- **−16.5** · [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — TRANSCEND investigators. Setmelanotide for the treatment of acquired hypothalamic obesity. N Engl J Med — the Phase 3 TRANSCEND trial: −16.5% BMI on setmelanotide vs +3.3% on placebo at 52 weeks (N=120). PMID 42418774. 2026. link ↗
+- **+3.3** · [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — TRANSCEND investigators. Setmelanotide for the treatment of acquired hypothalamic obesity. N Engl J Med — the Phase 3 TRANSCEND trial: −16.5% BMI on setmelanotide vs +3.3% on placebo at 52 weeks (N=120). PMID 42418774. 2026. link ↗
 
 ### TRANSCEND · reported date
 
-- **2019** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2020** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2022** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2026** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2012** · [/conditions#approved](https://melanocortin.com/conditions#approved)
-- **2026** · [/hypothalamic-obesity#ref-4](https://melanocortin.com/hypothalamic-obesity#ref-4)
-- **2026** · [/pipeline](https://melanocortin.com/pipeline)
-- **March 2026** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3)
-- **2026** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7)
+- **2026** · [/conditions#approved](https://melanocortin.com/conditions#approved) — Acquired hypothalamic obesityMC4RSetmelanotide activates the MC4R that survives hypothalamic injuryApproved 2026 on the Phase 3 TRANSCEND trial.
+- **2026** · [/hypothalamic-obesity#ref-4](https://melanocortin.com/hypothalamic-obesity#ref-4) — In 2026 that logic became the first approved treatment for the condition. In the pivotal TRANSCEND trial, setmelanotide produced roughly a 20% placebo-adjusted reduction in BMI over 52 weeks, with most treated patients losing meaningful weight and reporting reduced hunger — after…
+- **2026** · [/pipeline#stage-setmelanotide](https://melanocortin.com/pipeline#stage-setmelanotide) — Rare genetic & hypothalamic obesity · Rhythm · Label expanded to acquired hypothalamic obesity in 2026 on Phase 3 TRANSCEND — an 18.4% placebo-adjusted BMI reduction at 52 weeks
+- **March 2026** · [/pipeline#ref-3](https://melanocortin.com/pipeline#ref-3) — Healio Endocrinology. FDA approves setmelanotide for acquired hypothalamic obesity. News report on the March 2026 label expansion and the Phase 3 TRANSCEND results. 2026. link ↗
+- **2026** · [/setmelanotide#ref-4](https://melanocortin.com/setmelanotide#ref-4), [/setmelanotide#ref-7](https://melanocortin.com/setmelanotide#ref-7) — The hypothalamic-obesity approval rests on TRANSCEND, the largest and longest placebo-controlled trial ever run in the condition: 120 patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide or placebo for 52 weeks. Over that year BMI fell 16.5% on setmelan…
 
 ## Scope and triage
 

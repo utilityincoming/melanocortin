@@ -62,7 +62,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
         return (
           <g>
             {c.action === 'agonist' ? (
-              <circle cx={cxj} cy={cyi} r={rr} class="ago" style={`opacity:${op(c.p).toFixed(2)}`} />
+              <circle cx={cxj} cy={cyi} r={rr} class="ago" style={`fill-opacity:${op(c.p).toFixed(2)}`} />
             ) : (
               <g class="anta">
                 <circle cx={cxj} cy={cyi} r={rr} class="anta-ring" />
@@ -90,11 +90,11 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   }))}
   <!-- legend -->
   <g transform={`translate(0 ${bottom + 22})`}>
-    <circle class="ago" cx="24" cy="8" r="6" style="opacity:0.4" />
-    <circle class="ago" cx="52" cy="8" r="10" style="opacity:0.6" />
-    <circle class="ago" cx="86" cy="8" r="15" style="opacity:0.8" />
+    <circle class="ago" cx="24" cy="8" r="6" style="fill-opacity:0.4" />
+    <circle class="ago" cx="52" cy="8" r="10" style="fill-opacity:0.6" />
+    <circle class="ago" cx="86" cy="8" r="15" style="fill-opacity:0.8" />
     <text x="108" y="12" class="leg">= −log molar (5–10)</text>
-    <circle class="ago" cx="356" cy="8" r="8" style="opacity:0.7" />
+    <circle class="ago" cx="356" cy="8" r="8" style="fill-opacity:0.7" />
     <text x="370" y="12" class="leg">agonist</text>
     <g>
       <circle class="anta-ring" cx="446" cy="8" r="8" />
@@ -118,7 +118,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     function show() {
       panel.hidden = false;
       panel.querySelector('[role=status]')!.textContent = hit.dataset.label!;
-      link.href = hit.getAttribute('href')!;
+      link.href = '/binding-matrix' + hit.getAttribute('href')!;
       study.hidden = !hit.dataset.pmid;
       if (hit.dataset.pmid) study.href = 'https://pubmed.ncbi.nlm.nih.gov/' + hit.dataset.pmid + '/';
     }

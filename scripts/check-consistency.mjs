@@ -5,7 +5,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const baselineFile = 'scripts/consistency-baseline.json';
 const blocks = [];
-const trials = new Set(['TRANSCEND','INSPIRE','MELODY-1','MELODY-2','MELODY-3','CUV105','CALM-CAH','BALANCE-CAH','RECONNECT','STEADFAST','ACTION','GEMINI','ADVANCE']);
+const trials = new Set(['SIGNAL','TRANSCEND','INSPIRE','MELODY-1','MELODY-2','MELODY-3','CUV105','CALM-CAH','BALANCE-CAH','RECONNECT','STEADFAST','ACTION','GEMINI','ADVANCE']);
 const drugs = new Set();
 function prose(node) {
   if (node.nodeName === '#text') return node.value;
@@ -17,21 +17,24 @@ function inElement(el, predicate) {
   for (let p = el; p; p = p.parentNode) if (predicate(p)) return true;
   return false;
 }
-for await (const {path,nodes} of pages()) {
+for await (const {path,nodes} of pages(process.env.CONSISTENCY_DIST)) {
   let section = '';
   for (const el of nodes) {
     if (!inElement(el,p => p.tagName === 'main')) continue;
     if (el.tagName === 'h2') section = attr(el,'id') || section;
     if (path === '/pipeline' && attr(el,'data-clinical-link') === 'entry') drugs.add(prose(el).split(/ \(/)[0].toLowerCase());
-    if (!['p','li','tr','summary','div'].includes(el.tagName) || inElement(el,p => ['nav','footer','astro-island'].includes(p.tagName))) continue;
+    const isCard = node => node.tagName === 'a' && (attr(node,'class') ?? '').split(' ').includes('plate');
+    if (!(isCard(el) || ['p','li','tr','summary','div'].includes(el.tagName)) || inElement(el,p => ['nav','footer','astro-island'].includes(p.tagName))) continue;
     const children = descendants(el);
-    if (children.some(c => ['p','li','tr','div','section','h1','h2'].includes(c.tagName))) continue;
+    if (children.some(c => isCard(c) || ['p','li','tr','div','section','h1','h2'].includes(c.tagName))) continue;
     const text = prose(el).replace(/\s+/g,' ').trim();
     if (!text) continue;
     for (const m of text.matchAll(/\b([A-Z][A-Z0-9-]{2,})\s+(?:trial|study|program)\b|\b(?:trial|study)\s+(?:called\s+)?([A-Z][A-Z0-9-]{2,})\b/g))
       if (!['FDA','III','NDA','BMI','CAH','EPP','GCP','POMC','ACTH'].includes(m[1] ?? m[2])) trials.add(m[1] ?? m[2]);
     const anchors = [...new Set(children.map(c => attr(c,'href')).filter(h => /^#ref-\d+$/.test(h ?? '')))];
-    const id = attr(el,'id') || section;
+    let ancestor = el;
+    while (ancestor && !attr(ancestor,'id') && ancestor.tagName !== 'main') ancestor = ancestor.parentNode;
+    const id = ancestor?.tagName !== 'main' && attr(ancestor ?? {},'id') || section;
     blocks.push({path, text, anchors, id});
   }
 }
@@ -43,7 +46,9 @@ function record(entity, field, value, b) {
 }
 const rxEscape = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const matcher = names => new RegExp('\\b(?:' + [...names].sort((a,b)=>b.length-a.length).map(rxEscape).join('|') + ')\\b','gi');
-const drugRE = matcher(drugs), trialRE = matcher(trials);
+for (const name of trials) if (/^MC[1-5]R$/.test(name) || drugs.has(name.toLowerCase())) trials.delete(name);
+const drugRE = matcher(drugs);
+const trialRE = new RegExp(matcher(trials).source,'g');
 const units = /([+−-]?\d+(?:\.\d+)?)\s*(%|percent\b|weeks?\b|months?\b|years?\b|days?\b|patients?\b|participants?\b|subjects?\b)|\b[Nn]\s*=\s*(\d+)|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:\d{1,2},?\s+)?(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b/g;
 for (const b of blocks) {
   const names = new Set(b.text.match(trialRE)?.map(x=>x.toUpperCase()));
@@ -74,13 +79,14 @@ for(const [key, rows] of [...groups].sort(([a],[b])=>a.localeCompare(b))) {
   report.push('### '+key,'');
   for(const [path, records] of byPage) {
     const seen=new Set();
-    for(const r of records) {
+    // Prefer the actual cited passage if the same value also appears in a summary.
+    for(const r of records.sort((a,b)=>b.anchors.length-a.anchors.length)) {
       const hash=createHash('sha256').update(JSON.stringify([key,path,r.value])).digest('hex').slice(0,20);
       signatures.add(hash);
       if(seen.has(r.value)) continue;
       seen.add(r.value);
       const anchors=r.anchors.length?r.anchors:[r.id?'#'+r.id:''];
-      report.push('- **'+r.value+'** · '+anchors.map(a=>'['+path+a+'](https://melanocortin.com'+path+a+')').join(', '));
+      report.push('- **'+r.value+'** · '+anchors.map(a=>'['+path+a+'](https://melanocortin.com'+path+a+')').join(', ') + ' — ' + r.text.slice(0,280).replaceAll('|','\\|') + (r.text.length > 280 ? '…' : ''));
     }
   }
   report.push('');

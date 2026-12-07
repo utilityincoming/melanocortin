@@ -6,8 +6,11 @@ for await (const { path, nodes } of pages()) {
   for (const el of nodes) {
     const id = attr(el, 'id');
     if (id) ids.set(id,(ids.get(id) ?? 0) + 1);
-    if (el.nodeName === '#text' && !['script','style'].includes(el.parentNode?.tagName))
-      assert.doesNotMatch(el.value, /\(#ref-\d+\)|\bp[- ]?values?\b/i, path + ' terminology or raw citation');
+    if (el.nodeName === '#text' && !['script','style'].includes(el.parentNode?.tagName)) {
+      assert.doesNotMatch(el.value, /\(#ref-\d+\)|\bpvalues?\b/i, path + ' terminology or raw citation');
+      if (!/statistic|significan|hypothesis|confidence interval|p-value\s*[<=>]/i.test(el.value))
+        assert.doesNotMatch(el.value, /\bp[- ]values?\b/i, path + ' ambiguous assay terminology');
+    }
   }
   for (const el of nodes) {
     const href = attr(el, 'href') ?? '';

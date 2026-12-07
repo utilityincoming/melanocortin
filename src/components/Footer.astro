@@ -100,4 +100,20 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
       </div>
     </div>
   </div>
+  <label hidden class="theme-picker mx-auto block max-w-5xl px-6 pb-6 text-sm">Appearance
+    <select class="rounded border bg-[var(--surface)] px-2 py-1">
+      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+    </select>
+  </label>
 </footer>
+<script>
+  const picker = document.querySelector<HTMLLabelElement>('.theme-picker')!;
+  const select = picker.querySelector('select')!;
+  select.value = document.documentElement.dataset.theme || 'system';
+  picker.hidden = false;
+  select.addEventListener('change', () => {
+    if (select.value === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = select.value;
+    try { localStorage.setItem('reading-theme', select.value); } catch {}
+  });
+</script>

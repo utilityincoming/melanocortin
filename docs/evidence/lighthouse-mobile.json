@@ -1,0 +1,114 @@
+[
+  {
+    "route": "/",
+    "version": "13.7.0",
+    "performance": 0.96,
+    "LCP": {
+      "value": 2141.13,
+      "score": 0.95,
+      "unit": "millisecond"
+    },
+    "CLS": {
+      "value": 0,
+      "score": 1,
+      "unit": "unitless"
+    },
+    "INP": {
+      "value": 35.984,
+      "score": 1,
+      "unit": "millisecond"
+    },
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  {
+    "route": "/glp1-and-melanocortin/",
+    "version": "13.7.0",
+    "performance": 0.98,
+    "LCP": {
+      "value": 1859.295,
+      "score": 0.98,
+      "unit": "millisecond"
+    },
+    "CLS": {
+      "value": 0,
+      "score": 1,
+      "unit": "unitless"
+    },
+    "INP": {
+      "value": 30.164,
+      "score": 1,
+      "unit": "millisecond"
+    },
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  {
+    "route": "/binding-matrix/",
+    "version": "13.7.0",
+    "performance": 0.98,
+    "LCP": {
+      "value": 1940.025,
+      "score": 0.97,
+      "unit": "millisecond"
+    },
+    "CLS": {
+      "value": 0,
+      "score": 1,
+      "unit": "unitless"
+    },
+    "INP": {
+      "value": 36.7,
+      "score": 1,
+      "unit": "millisecond"
+    },
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  {
+    "route": "/pipeline/",
+    "version": "13.7.0",
+    "performance": 0.98,
+    "LCP": {
+      "value": 1907.266,
+      "score": 0.98,
+      "unit": "millisecond"
+    },
+    "CLS": {
+      "value": 0,
+      "score": 1,
+      "unit": "unitless"
+    },
+    "INP": {
+      "value": 31.521,
+      "score": 1,
+      "unit": "millisecond"
+    },
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  }
+]

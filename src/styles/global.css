@@ -101,30 +101,15 @@
 }
 
 :root {
-  --bg: var(--color-ink-50);
-  --bg-elevated: #fffdf8;
-  --text: var(--color-ink-900);
-  --text-muted: var(--color-ink-500);
-  --border: var(--color-ink-200);
-  --accent: var(--color-pigment-600);
-  --accent-strong: var(--color-pigment-700);
-  --accent-soft: var(--color-pigment-100);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--color-ink-950);
-    --bg-elevated: var(--color-ink-900);
-    --text: var(--color-ink-100);
-    --text-muted: var(--color-ink-400);
-    --border: var(--color-ink-800);
-    --accent: var(--color-pigment-300);
-    --accent-strong: var(--color-pigment-200);
-    /* Warm pigment in the dark ground — hero wash, hovers, takeaway panels. */
-    --accent-soft: color-mix(in oklab, var(--color-pigment-800) 46%, var(--color-ink-950));
-    color-scheme: dark;
-  }
+  --bg: light-dark(var(--color-ink-50), var(--color-ink-950));
+  --bg-elevated: light-dark(#fffdf8, var(--color-ink-900));
+  --text: light-dark(var(--color-ink-900), var(--color-ink-100));
+  --text-muted: light-dark(var(--color-ink-500), var(--color-ink-400));
+  --border: light-dark(var(--color-ink-200), var(--color-ink-800));
+  --accent: light-dark(var(--color-pigment-600), var(--color-pigment-300));
+  --accent-strong: light-dark(var(--color-pigment-700), var(--color-pigment-200));
+  --accent-soft: light-dark(var(--color-pigment-100), color-mix(in oklab, var(--color-pigment-800) 46%, var(--color-ink-950)));
+  color-scheme: light dark;
 }
 
 html {
@@ -162,15 +147,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-soft);
-  color: var(--color-ink-900);
-}
-
-@media (prefers-color-scheme: dark) {
-  ::selection {
-    background-color: var(--color-pigment-700);
-    color: var(--color-ink-50);
-  }
+  background-color: light-dark(var(--accent-soft), var(--color-pigment-700));
+  color: light-dark(var(--color-ink-900), var(--color-ink-50));
 }
 
 /* In @layer base so Tailwind text-color utilities on links still win. */
@@ -195,7 +173,7 @@ body {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #fff;
+  color: var(--bg);
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
 }
@@ -326,9 +304,9 @@ p sup a {
 :root {
   --surface: var(--bg-elevated);
   --provenance: var(--accent-strong);
-  --warning: #803c15;
-  --success: #286146;
-  --ui-line: #817867;
+  --warning: light-dark(#803c15, #ffbc88);
+  --success: light-dark(#286146, #96d6ac);
+  --ui-line: light-dark(#817867, #a29989);
   --tier-late: var(--accent);
   --tier-mid: var(--text-muted);
   --tier-mechanism: var(--ui-line);
@@ -337,13 +315,6 @@ p sup a {
   --type-heading: 1.5625rem;
   --type-title: 2.4414rem;
   --measure: 74ch;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --warning: #ffbc88;
-    --success: #96d6ac;
-    --ui-line: #a29989;
-  }
 }
 body { font-family: var(--font-sans); font-size: var(--type-body); }
 .article-links > :is(p, ul, ol, dl) { max-inline-size: var(--measure); }
@@ -423,7 +394,7 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   article, main > section, footer { max-width: none !important; padding: 0 !important; margin-block: 1rem !important; }
   h1, h2, h3, figcaption { break-after: avoid; }
   figure, tr { break-inside: avoid; }
-  figure, svg { filter: grayscale(1); }
+  svg { filter: grayscale(1); }
   details::details-content { display: block; content-visibility: visible; }
   a { color: black; }
   li[id^="ref-"] a[href^="http"]::after, li[id^="src-"] a[href^="http"]::after {
@@ -458,3 +429,8 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 }
 
 [id^="stage-"]:target, .aff-row:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+:root { --on-solid: white; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print { :root[data-theme] { color-scheme: light; } .theme-picker { display: none; } }

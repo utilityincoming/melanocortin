@@ -34,7 +34,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
           )}
           <ul class="mt-4 space-y-4">
             {section.pages.map((p) => (
-              <li>
+              <li data-terms={p.href === "/binding-matrix" || p.href.startsWith("/selectivity") ? "pKi pKd pIC50 inhibition dissociation affinity assay" : undefined}>
                 <a href={p.href} class="group block no-underline" aria-current={p.href === path ? 'page' : undefined}>
                   <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">{p.title}</span>
                   <span class="mt-0.5 block text-sm leading-snug text-[var(--text-muted)]">{p.blurb}</span>
@@ -99,7 +99,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
         let visible = 0;
         for (const item of items) {
           const title = normalize(item.querySelector('a span')?.textContent ?? '');
-          const body = normalize([group.dataset.indexGroup, item.textContent, item.querySelector('a')?.pathname].join(' '));
+          const body = normalize([group.dataset.indexGroup, item.dataset.terms, item.textContent, item.querySelector('a')?.pathname].join(' '));
           item.hidden = !terms.every(term => matches(term, title, body));
           if (!item.hidden) visible++;
         }

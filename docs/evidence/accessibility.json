@@ -1,0 +1,42 @@
+[
+  {
+    "route": "/",
+    "colorScheme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/",
+    "colorScheme": "light",
+    "violations": []
+  },
+  {
+    "route": "/glp1-and-melanocortin/",
+    "colorScheme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/glp1-and-melanocortin/",
+    "colorScheme": "light",
+    "violations": []
+  },
+  {
+    "route": "/binding-matrix/",
+    "colorScheme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/binding-matrix/",
+    "colorScheme": "light",
+    "violations": []
+  },
+  {
+    "route": "/pipeline/",
+    "colorScheme": "dark",
+    "violations": []
+  },
+  {
+    "route": "/pipeline/",
+    "colorScheme": "light",
+    "violations": []
+  }
+]

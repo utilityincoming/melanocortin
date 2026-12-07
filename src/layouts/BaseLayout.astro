@@ -155,6 +155,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 <html lang="en-US">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('reading-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin />

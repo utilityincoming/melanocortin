@@ -21,7 +21,9 @@
     "indexnow": "node scripts/indexnow.mjs",
     "check:figures": "node scripts/check-figures.mjs",
     "check:ui": "node scripts/check-reference-ui.mjs",
-    "consistency:report": "node scripts/check-consistency.mjs --report"
+    "consistency:report": "node scripts/check-consistency.mjs --report",
+    "check:performance": "node scripts/verify-mobile-performance.mjs",
+    "check:design": "node scripts/verify-reference-design.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.4",
@@ -41,7 +43,10 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.7.0",
     "playwright-core": "^1.65.1",
+    "puppeteer-core": "^26.0.0",
     "sharp": "^0.35.2",
     "typescript": "^6.0.3"
   },

@@ -1,18 +1,9 @@
 .home-figures, .mc-art {
-  --mc1: #964732;
-  --mc2: #806015;
-  --mc3: #536731;
-  --mc4: #126c70;
-  --mc5: #535986;
-}
-@media (prefers-color-scheme: dark) {
-  .home-figures, .mc-art {
-    --mc1: #ef9f8c;
-    --mc2: #e4c371;
-    --mc3: #b9ca89;
-    --mc4: #83d5d6;
-    --mc5: #afb9ef;
-  }
+  --mc1: light-dark(#964732, #ef9f8c);
+  --mc2: light-dark(#806015, #e4c371);
+  --mc3: light-dark(#536731, #b9ca89);
+  --mc4: light-dark(#126c70, #83d5d6);
+  --mc5: light-dark(#535986, #afb9ef);
 }
 .home-figures .mc1 { --receptor: var(--mc1); }
 .home-figures .mc2 { --receptor: var(--mc2); }

@@ -20,8 +20,8 @@ const citation = `Melanocortin Science. ${title}. Figure ${number}. ${permalink}
       Sources{' '}{sources.map(({ label, url }, i) => <>{i > 0 && ' · '}<a href={url}>{label}</a></>)}
     </p>
     <div class="figure-actions">
-      <button hidden type="button" data-copy-citation={citation} aria-label={`Copy Figure ${number} citation`}>Copy figure citation</button>
-      <a href={`#${id}`} aria-label={`Permalink to Figure ${number}`}>Figure link</a>
+      <button hidden type="button" data-copy-citation={citation} aria-label={`Copy figure citation for Figure ${number}`}>Copy figure citation</button>
+      <a href={`#${id}`} aria-label={`Figure link for Figure ${number}`}>Figure link</a>
       <span role="status" class="sr-only"></span>
     </div>
     <textarea hidden readonly aria-label={`Figure ${number} citation text`}>{citation}</textarea>

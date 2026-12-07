@@ -205,10 +205,7 @@ const cited = bindingRows.flatMap(row => {
   }
 
   /* Blocker hue (shared with the binding matrix). */
-  :global(:root) { --block: #4f6d8c; }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) { --block: #8fabc7; }
-  }
+  :global(:root) { --block: light-dark(#4f6d8c, #8fabc7); }
   .rl-row { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); }
   .rl-track { display: grid; gap: .25rem; }
   .rl-val { flex-wrap: wrap; white-space: normal; }

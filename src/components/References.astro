@@ -23,7 +23,7 @@ const { items, heading = "References" } = Astro.props;
           {'citation' in r ? <><span id={`src-${i + 1}`}>{r.citation}</span> PMID {r.pmid}{' '}</> :
             <><span class="text-[var(--text)]">{r.authors}</span>{' '}
               {r.title.length > 140
-                ? <details class="reference-title"><summary aria-label="Show full reference title">{r.title}</summary></details>
+                ? <details class="reference-title"><summary>{r.title}</summary></details>
                 : r.title}{' '}
               <span class="italic">{r.source}</span> {r.year}.{' '}</>}
           <a

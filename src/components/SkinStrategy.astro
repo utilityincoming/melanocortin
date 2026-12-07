@@ -86,18 +86,11 @@ const { caption = true } = Astro.props;
 
 <style>
   .skin-strategy {
-    --pheo: var(--color-pigment-200);
-    --eumel: var(--color-pigment-900);
-    --uv: #7b6cd6;
+    --pheo: light-dark(var(--color-pigment-200), var(--color-pigment-300));
+    --eumel: light-dark(var(--color-pigment-900), var(--color-pigment-800));
+    --uv: light-dark(#7b6cd6, #9b8cf0);
     max-width: 44rem;
     margin-inline: auto;
-  }
-  @media (prefers-color-scheme: dark) {
-    .skin-strategy {
-      --pheo: var(--color-pigment-300);
-      --eumel: var(--color-pigment-800);
-      --uv: #9b8cf0;
-    }
   }
 
   .skin-strategy svg {

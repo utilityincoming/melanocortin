@@ -47,7 +47,7 @@ export default function PipelinePreviewStrip() {
         return <li className="pipeline-lane" key={program.name}
           onPointerEnter={() => setHover(program.name)} onPointerLeave={() => setHover(null)}>
           <button type="button" className="pipeline-program" aria-pressed={pinned === program.name}
-            aria-label={`${program.name}, ${program.modality}, ${stages[program.stage]}. Lead indication: ${program.indication}`}
+            aria-description={`${stages[program.stage]}. Lead indication: ${program.indication}`}
             onFocus={() => setFocus(program.name)} onBlur={() => setFocus(null)}
             onClick={() => setPinned(pinned === program.name ? null : program.name)}>
             <strong>{program.name}</strong><span>{program.modality}</span>

@@ -68,13 +68,10 @@
 
 <style>
   .oral-fig {
-    --eumel: var(--color-pigment-900);
+    --eumel: light-dark(var(--color-pigment-900), var(--color-pigment-700));
     --on-dark: #fdf5ea;
     overflow: visible;
     padding: 0.6rem 0.5rem;
-  }
-  @media (prefers-color-scheme: dark) {
-    .oral-fig { --eumel: var(--color-pigment-700); }
   }
 
   .card { fill: none; stroke: var(--border); stroke-width: 1; }
