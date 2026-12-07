@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+import ReadingNav from '../components/ReadingNav.astro';
+import { prepareReading } from '../lib/reading';
+import { SITE_INDEX } from '../data/siteindex';
+import { buildLigands, buildReceptors } from '../data/selectivity';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
@@ -140,6 +144,15 @@ if (crumbs.length > 1) {
     })),
   });
 }
+const reading = prepareReading(await Astro.slots.render('default'));
+const path = canonical.pathname.replace(/\/$/, '') || '/';
+const dynamicThreads = [
+  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({href: '/selectivity/' + l.id, title: l.name})) },
+  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid})) }
+];
+const section = [...SITE_INDEX, ...dynamicThreads].find(s => s.pages.some(p => p.href === path));
+const position = section?.pages.findIndex(p => p.href === path) ?? -1;
+const neighbors = [section?.pages[position - 1], section?.pages[position + 1]];
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
@@ -185,7 +198,10 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <a href="#main-content" class="skip-link">Skip to content</a>
     <Nav />
     <main id="main-content" tabindex="-1" class="flex-1">
-      <slot />
+      {crumbs.length > 1 && !reading.hasCrumbs && <nav class="crumb-trail" aria-label="Breadcrumb">{crumbs.map((c,i) => <>{i > 0 && ' › '}{i + 1 === crumbs.length ? <span aria-current="page">{c.name}</span> : <a href={new URL(c.url).pathname}>{c.name}</a>}</>)}</nav>}
+      {isArticle && reading.headings.length > 1 && <ReadingNav headings={reading.headings} />}
+      <Fragment set:html={reading.html} />
+      {isArticle && section && <nav class="thread-path" aria-label="Continues in this thread"><h2>Continues in this thread</h2><p>{section.title}</p><div>{neighbors.map((p,i) => p && <a rel={i ? 'next' : 'prev'} href={p.href}><small>{i ? 'Next' : 'Previous'}</small>{p.title}</a>)}</div></nav>}
     </main>
     <Footer />
     <Analytics />

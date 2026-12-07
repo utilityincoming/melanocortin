@@ -13,7 +13,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 ---
 
-<header class="relative border-b border-[var(--border)]">
+<header class="site-nav border-b border-[var(--border)]">
   <nav
     class="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4"
     aria-label="Primary"
@@ -44,13 +44,14 @@ const isActive = (href: string) => path.startsWith(href);
       }
     </ul>
 
+    <a class="search-link" href="/directory#page-search">Search</a>
     <!-- Mobile menu (no-JS <details> disclosure) -->
     <details class="group sm:hidden">
       <summary
         class="flex cursor-pointer list-none items-center rounded-md p-1 text-[var(--text)] [&::-webkit-details-marker]:hidden"
         aria-label="Menu"
       >
-        <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        Menu <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
         </svg>
         <svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

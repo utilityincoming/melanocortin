@@ -2,6 +2,7 @@
 // Full site index from src/data/siteindex.ts.
 //   variant="full"    → homepage: section headings + title + blurb per page
 //   variant="compact" → section headings + titles only
+import { buildLigands, buildReceptors } from '../data/selectivity';
 import { SITE_INDEX } from '../data/siteindex';
 
 interface Props {
@@ -12,20 +13,25 @@ interface Props {
   collapsible?: boolean;
 }
 const { variant = 'full', level = 3, collapsible = false } = Astro.props;
+const groups = [...SITE_INDEX,
+  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
+  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Ligand selectivity' })) }
+];
 const H = level === 2 ? 'h2' : 'h3';
 const Category = collapsible ? 'details' : 'section';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
+{variant === 'full' && <div id="page-search"><label hidden data-index-search>Search pages <input type="search" placeholder="Title, topic or receptor" /></label><p role="status"></p></div>}
 {
   variant === 'full' ? (
     <div class:list={['mt-10 grid items-start sm:grid-cols-2 lg:grid-cols-3', collapsible ? 'gap-3' : 'gap-10']}>
-      {SITE_INDEX.map((section) => (
-        <Category class:list={[collapsible && 'rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-4']}>
+      {groups.map((section) => (
+        <Category data-index-group={section.title} class:list={[collapsible && 'rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-4']}>
           {collapsible ? (
             <summary class="cursor-pointer text-sm font-semibold text-[var(--text)]">
               {section.title}{' '}
-              <span class="font-normal text-[var(--text-muted)]">({section.pages.length})</span>
+              <span class="font-normal text-[var(--text-muted)]">(<span data-count>{section.pages.length}</span>)</span>
             </summary>
           ) : (
             <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">{section.title}</H>
@@ -68,3 +74,49 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
     </div>
   )
 }
+
+<script>
+  const label = document.querySelector<HTMLElement>('[data-index-search]');
+  if (label) {
+    label.hidden = false;
+    const input = label.querySelector('input')!;
+    const status = label.parentElement!.querySelector('[role=status]')!;
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-index-group]'), group => ({
+      group, items: Array.from(group.querySelectorAll('li')),
+      wasOpen: group instanceof HTMLDetailsElement && group.open
+    }));
+    const normalize = (value: string) => value.normalize('NFKD').toLowerCase();
+    // Permit omitted letters in titles (e.g. "mlncrtn"), plus ordinary topic matches.
+    function matches(term: string, title: string, body: string) {
+      if (body.includes(term)) return true;
+      let next = 0;
+      for (const ch of title) if (ch === term[next]) next++;
+      return term.length >= 3 && next === term.length;
+    }
+    let filtering = false;
+    input.addEventListener('input', () => {
+      const terms = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const entry of groups) {
+        const { group, items } = entry;
+        let visible = 0;
+        for (const item of items) {
+          const title = normalize(item.querySelector('a span')?.textContent ?? '');
+          const body = normalize([group.dataset.indexGroup, item.textContent, item.querySelector('a')?.pathname].join(' '));
+          item.hidden = !terms.every(term => matches(term, title, body));
+          if (!item.hidden) visible++;
+        }
+        if (group instanceof HTMLDetailsElement) {
+          if (!filtering) entry.wasOpen = group.open;
+          group.open = terms.length ? visible > 0 : entry.wasOpen;
+        }
+        group.hidden = visible === 0;
+        const count = group.querySelector('[data-count]');
+        if (count) count.textContent = String(visible);
+        total += visible;
+      }
+      filtering = terms.length > 0;
+      status.textContent = filtering ? total + (total === 1 ? ' matching page' : ' matching pages') : '';
+    });
+  }
+</script>
