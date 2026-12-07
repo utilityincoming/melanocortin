@@ -140,9 +140,10 @@ const references = [
     links to the page that carries its own citations.
   </p>
 
+  <nav class="tier-legend" aria-label="Evidence tiers">{TIERS.map(t => <a class="tier-badge" data-tier={t.id} href={'#' + t.id}>{t.title}</a>)}</nav>
   {
     TIERS.map((t) => (
-      <section>
+      <section data-tier={t.id}>
         <h2 id={t.id} class="scroll-mt-24">{t.title}</h2>
         <p>{t.blurb}</p>
         <div class="not-prose mt-5 flex flex-col gap-3">

@@ -11,14 +11,7 @@ import { pipelineChangelog } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
-// Warm pigment ramp: light → deep as an agent advances toward approval.
-const stageColor = [
-  'var(--color-pigment-200)',
-  'var(--color-pigment-300)',
-  'var(--color-pigment-400)',
-  'var(--color-pigment-500)',
-  'var(--color-pigment-700)',
-];
+const stageColor = ['var(--ui-line)', 'var(--ui-line)', 'var(--tier-mid)', 'var(--tier-late)', 'var(--success)'];
 
 const sorted = [...pipeline].sort((a, b) => {
   const rank = (e: (typeof pipeline)[number]) =>
@@ -35,10 +28,10 @@ const counts = {
   Discontinued: pipeline.filter((e) => e.status === 'discontinued').length,
 };
 const barColor: Record<string, string> = {
-  Approved: 'var(--color-pigment-700)',
-  'Phase 3': 'var(--color-pigment-500)',
-  'Phase 2': 'var(--color-pigment-400)',
-  'Early stage': 'var(--color-pigment-300)',
+  Approved: 'var(--success)',
+  'Phase 3': 'var(--tier-late)',
+  'Phase 2': 'var(--tier-mid)',
+  'Early stage': 'var(--ui-line)',
   Discontinued: 'var(--color-ink-400)',
 };
 const total = Object.values(counts).reduce((a, b) => a + b, 0);

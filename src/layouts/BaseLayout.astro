@@ -144,7 +144,7 @@ if (crumbs.length > 1) {
     })),
   });
 }
-const reading = prepareReading(await Astro.slots.render('default'));
+const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4));
 const path = canonical.pathname.replace(/\/$/, '') || '/';
 const dynamicThreads = [
   { title: 'Ligand selectivity', pages: buildLigands().map(l => ({href: '/selectivity/' + l.id, title: l.name})) },

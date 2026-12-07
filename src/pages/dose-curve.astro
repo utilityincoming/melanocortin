@@ -1,4 +1,5 @@
 ---
+import { modelRoutes, pathFor, results } from '../lib/dose-model';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
@@ -14,10 +15,11 @@ const yTicks = [0, 25, 50, 75, 100];
 
 const routes = [
   { key: 'bolus', label: 'Subcutaneous bolus', swatch: 'var(--accent)' },
-  { key: 'oral', label: 'Oral tablet', swatch: 'var(--color-pigment-300)' },
-  { key: 'implant', label: 'Controlled-release implant', swatch: 'var(--color-ink-400)' },
+  { key: 'oral', label: 'Oral tablet', swatch: 'var(--tier-mid)' },
+  { key: 'implant', label: 'Controlled-release implant', swatch: 'var(--success)' },
 ];
 
+const initial = Object.fromEntries(modelRoutes.map(r => [r.key, { ...results(r, 1), path: pathFor(r, 1) }]));
 const faqs = [
   {
     q: 'Why do injections cause more nausea than pills or implants?',
@@ -56,16 +58,17 @@ const faqs = [
     <!-- Control -->
     <div class="not-prose mt-8 flex items-center gap-4">
       <label for="dose" class="text-sm font-medium">Dose</label>
-      <input id="dose" type="range" min="0.5" max="2" step="0.05" value="1" class="dose-range flex-1" />
-      <span id="dose-val" class="w-12 text-right font-mono text-sm text-[var(--accent)]">×1.00</span>
+      <input disabled id="dose" type="range" min="0.5" max="2" step="0.05" value="1" class="dose-range flex-1" />
+      <span aria-live="polite" id="dose-val" class="w-12 text-right font-mono text-sm text-[var(--accent)]">×1.00</span>
     </div>
 
     <!-- Chart -->
     <div class="not-prose mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+      <p class="chart-unit">Relative plasma concentration (%)</p>
       <svg id="fig-dose-curves" viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a side-effect threshold.">
         <!-- side-effect zone -->
         <rect x={P.x0} y={P.y0} width={P.x1 - P.x0} height={yThresh - P.y0} fill="var(--accent)" opacity="0.06" />
-        <text x={P.x1 - 6} y={P.y0 + 16} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--color-pigment-700)">side-effect zone</text>
+        <text x={P.x1 - 6} y={P.y0 + 16} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--warning)">side-effect zone</text>
         <!-- gridlines + y labels -->
         {
           yTicks.map((c) => (
@@ -85,20 +88,20 @@ const faqs = [
         }
         <text x={(P.x0 + P.x1) / 2} y="356" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">hours after a dose</text>
         <!-- curves (drawn by script) -->
-        <path id="curve-implant" fill="none" stroke="var(--color-ink-400)" stroke-width="2.5" />
-        <path id="curve-oral" fill="none" stroke="var(--color-pigment-300)" stroke-width="2.5" />
-        <path id="curve-bolus" fill="none" stroke="var(--accent)" stroke-width="3" />
+        <path id="curve-implant" d={initial.implant.path} fill="none" stroke="var(--success)" stroke-width="2.5" />
+        <path id="curve-oral" d={initial.oral.path} fill="none" stroke="var(--tier-mid)" stroke-width="2.5" />
+        <path id="curve-bolus" d={initial.bolus.path} fill="none" stroke="var(--accent)" stroke-width="3" />
       </svg>
     </div>
 
     <!-- Legend + readout -->
-    <div class="not-prose mt-5 overflow-hidden rounded-lg border border-[var(--border)]">
+    <div class="not-prose mt-5 overflow-x-auto rounded-lg border border-[var(--border)]">
       <table class="w-full text-left text-sm">
         <caption class="sr-only">Modeled peak concentration, time in the side-effect zone, and acute load by delivery route</caption>
         <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
           <tr>
             <th scope="col" class="px-4 py-2 font-medium">Delivery route</th>
-            <th scope="col" class="px-4 py-2 font-medium">Peak</th>
+            <th scope="col" class="px-4 py-2 font-medium">Peak (%)</th>
             <th scope="col" class="px-4 py-2 font-medium">Time in zone</th>
             <th scope="col" class="px-4 py-2 font-medium">Acute load</th>
           </tr>
@@ -111,9 +114,9 @@ const faqs = [
                   <span class="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={`background:${r.swatch}`} />
                   {r.label}
                 </td>
-                <td class="px-4 py-3 font-mono" id={`peak-${r.key}`}>—</td>
-                <td class="px-4 py-3 font-mono" id={`above-${r.key}`}>—</td>
-                <td class="px-4 py-3"><span class="load-badge" id={`load-${r.key}`}>—</span></td>
+                <td class="px-4 py-3 font-mono" id={`peak-${r.key}`}>{initial[r.key].peak}</td>
+                <td class="px-4 py-3 font-mono" id={`above-${r.key}`}>{initial[r.key].above}</td>
+                <td class="px-4 py-3"><span class:list={["load-badge", initial[r.key].cls]} id={`load-${r.key}`}>{initial[r.key].label}</span></td>
               </tr>
             ))
           }
@@ -152,64 +155,21 @@ const faqs = [
 <script>
   import { setToolQuery } from '../lib/tool-url';
 
-  const T = 12, STEPS = 120, THRESH = 55;
-  const P = { x0: 48, x1: 704, y0: 16, y1: 324 };
-  const X = (t: number) => P.x0 + (t / T) * (P.x1 - P.x0);
-  const Y = (c: number) => P.y0 + (1 - Math.min(c, 100) / 100) * (P.y1 - P.y0);
-
-  interface Route { key: string; ka?: number; ke?: number; F?: number; implant?: boolean; target: number; scale?: number; }
-  const routes: Route[] = [
-    { key: 'bolus', ka: 2.5, ke: 0.35, F: 1, target: 78 },
-    { key: 'oral', ka: 0.8, ke: 0.35, F: 0.65, target: 44 },
-    { key: 'implant', implant: true, target: 22 },
-  ];
-
-  const rawAt = (r: Route, t: number) =>
-    r.implant
-      ? 1 - Math.exp(-0.5 * t)
-      : (r.F! * r.ka!) / (r.ka! - r.ke!) * (Math.exp(-r.ke! * t) - Math.exp(-r.ka! * t));
-
-  // Normalize each route so its dose-1 peak hits the target height.
-  for (const r of routes) {
-    let m = 0;
-    for (let i = 0; i <= STEPS; i++) m = Math.max(m, rawAt(r, (T * i) / STEPS));
-    r.scale = r.target / m;
-  }
-  const concAt = (r: Route, t: number, dose: number) => rawAt(r, t) * r.scale! * dose;
-
-  function pathFor(r: Route, dose: number) {
-    let d = '';
-    for (let i = 0; i <= STEPS; i++) {
-      const t = (T * i) / STEPS;
-      d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(concAt(r, t, dose)).toFixed(1) + ' ';
-    }
-    return d;
-  }
-
-  function loadFor(peak: number): [string, string] {
-    if (peak < THRESH) return ['Low', 'load-low'];
-    if (peak < THRESH * 1.35) return ['Moderate', 'load-mod'];
-    return ['High', 'load-high'];
-  }
+  import { modelRoutes, pathFor, results } from '../lib/dose-model';
 
   function update(dose: number) {
     const dv = document.getElementById('dose-val');
     if (dv) dv.textContent = '×' + dose.toFixed(2);
-    for (const r of routes) {
+    for (const r of modelRoutes) {
       document.getElementById('curve-' + r.key)?.setAttribute('d', pathFor(r, dose));
-      let peak = 0, above = 0;
-      for (let i = 0; i <= STEPS; i++) {
-        const c = concAt(r, (T * i) / STEPS, dose);
-        peak = Math.max(peak, c);
-        if (c >= THRESH) above += T / STEPS;
-      }
+      const reading = results(r, dose);
       const peakEl = document.getElementById('peak-' + r.key);
       const aboveEl = document.getElementById('above-' + r.key);
       const loadEl = document.getElementById('load-' + r.key);
-      if (peakEl) peakEl.textContent = Math.round(peak) + '%';
-      if (aboveEl) aboveEl.textContent = above > 0 ? above.toFixed(1) + ' h' : '—';
+      if (peakEl) peakEl.textContent = reading.peak;
+      if (aboveEl) aboveEl.textContent = reading.above;
       if (loadEl) {
-        const [lab, cls] = loadFor(peak);
+        const {label: lab, cls} = reading;
         loadEl.textContent = lab;
         loadEl.className = 'load-badge ' + cls;
       }
@@ -218,6 +178,7 @@ const faqs = [
 
   const slider = document.querySelector<HTMLInputElement>('#dose');
   if (slider) {
+    slider.disabled = false;
     const restoreDose = () => {
       const raw = new URLSearchParams(window.location.search).get('dose');
       const requested = raw ? Number(raw) : 1;

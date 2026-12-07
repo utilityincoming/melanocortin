@@ -3,7 +3,7 @@
 // receptors, sized by reported p-value.
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
 // blank = no curated value. Data + citations live in src/data/binding.ts.
-import { bindingRows } from '../../data/binding';
+import { bindingRows, assayNote, receptorSpecies, concentration } from '../../data/binding';
 import { receptorIds, receptorTag } from '../../data/ligands';
 
 const colX = 162;
@@ -19,7 +19,7 @@ const gridRight = colX + receptorIds.length * colW; // 702
 const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
 ---
 
-<svg class="figure-diagram bind-fig" viewBox="0 0 720 600" role="img" aria-labelledby="bind-t bind-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram bind-fig" viewBox="0 0 720 600" role="group" aria-labelledby="bind-t bind-d" xmlns="http://www.w3.org/2000/svg">
   <title id="bind-t">The melanocortin receptor binding matrix</title>
   <desc id="bind-d"
     >Reported assay measurements for melanocortin ligands at MC1R through MC5R.
@@ -77,12 +77,22 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     </g>
   ))}
 
+  {bindingRows.map((row, i) => receptorIds.map((rid, j) => {
+    const c = row.cells[rid];
+    const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : 'No curated measurement';
+    const label = row.name + ' · ' + rid + ' · ' + value;
+    return <a href={'#cell-' + row.id + '-' + rid} class="matrix-hit" aria-label={label}
+      data-row={i} data-col={j} data-label={label} data-pmid={c?.pmid}>
+      <title>{label}</title>
+      <rect x={colX + j * colW} y={row0 + i * rowH} width={colW} height={rowH} />
+    </a>;
+  }))}
   <!-- legend -->
   <g transform={`translate(0 ${bottom + 22})`}>
     <circle class="ago" cx="24" cy="8" r="6" style="opacity:0.4" />
     <circle class="ago" cx="52" cy="8" r="10" style="opacity:0.6" />
     <circle class="ago" cx="86" cy="8" r="15" style="opacity:0.8" />
-    <text x="108" y="12" class="leg">= reported p-value</text>
+    <text x="108" y="12" class="leg">= assay p (5–10)</text>
     <circle class="ago" cx="356" cy="8" r="8" style="opacity:0.7" />
     <text x="370" y="12" class="leg">agonist</text>
     <g>
@@ -93,12 +103,50 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     <text x="16" y="40" class="leg-s">Values are pKi / pKd / pIC50 (−log₁₀ M) curated by IUPHAR/BPS GtoPdb; human unless ᵐ (mouse); blank = no curated value.</text>
   </g>
 </svg>
+<p class="matrix-hint">Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>
+<div class="matrix-reading" hidden>
+  <span role="status"></span> <a data-study hidden>Source record</a> <a data-cell>Cell link</a>
+</div>
+<script>
+  const hits = Array.from(document.querySelectorAll<SVGAElement>('.matrix-hit'));
+  const panel = document.querySelector<HTMLElement>('.matrix-reading')!;
+  const study = panel.querySelector<HTMLAnchorElement>('[data-study]')!;
+  const link = panel.querySelector<HTMLAnchorElement>('[data-cell]')!;
+  for (const hit of hits) {
+    function show() {
+      panel.hidden = false;
+      panel.querySelector('[role=status]')!.textContent = hit.dataset.label!;
+      link.href = hit.getAttribute('href')!;
+      study.hidden = !hit.dataset.pmid;
+      if (hit.dataset.pmid) study.href = 'https://pubmed.ncbi.nlm.nih.gov/' + hit.dataset.pmid + '/';
+    }
+    hit.addEventListener('focus', show);
+    hit.addEventListener('pointerenter', show);
+    hit.addEventListener('keydown', event => {
+      let row = Number(hit.dataset.row), col = Number(hit.dataset.col);
+      switch (event.key) {
+        case 'ArrowRight': col++; break;
+        case 'ArrowLeft': col--; break;
+        case 'ArrowDown': row++; break;
+        case 'ArrowUp': row--; break;
+        default: return;
+      }
+      event.preventDefault();
+      hits.find(cell => Number(cell.dataset.row) === row && Number(cell.dataset.col) === col)?.focus();
+    });
+  }
+</script>
 
 <style>
   .bind-fig {
     overflow: visible;
     padding: 0.6rem 0.5rem;
   }
+  .matrix-hit rect { fill: transparent; cursor: pointer; }
+  .matrix-hit:is(:hover,:focus-visible) rect { fill: var(--accent); fill-opacity: .12; stroke: var(--accent); stroke-width: 2; }
+  .matrix-hint, .matrix-reading { font-size: .875rem; }
+  .matrix-reading { padding: .75rem; border-left: 3px solid var(--accent); }
+  .matrix-reading a { margin-inline-start: .5rem; }
   .zebra { fill: var(--accent-soft); opacity: 0.28; }
   .sep { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
   .col-h { font-size: 13px; font-weight: 700; fill: var(--accent-strong); }

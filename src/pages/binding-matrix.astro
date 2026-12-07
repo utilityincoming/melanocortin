@@ -146,9 +146,9 @@ const datasetLd = {
             </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
-              if (!c) return <td data-binding-receptor={rid}><span class="na">—</span></td>;
+              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na">—</span></td>;
               return (
-                <td data-binding-receptor={rid}>
+                <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}>
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
                     {c.param} {c.display}
                   </span>
@@ -158,6 +158,7 @@ const datasetLd = {
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
                   <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
+                  <a class="nm" href={`/binding-matrix#cell-${row.id}-${rid}`}>Cell link</a>
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
                 </td>
               );
@@ -298,7 +299,16 @@ const datasetLd = {
     setToolQuery({ ligand: ligand.value || null, receptor: receptor.value || null });
     restoreFilters();
   });
+  function revealRecord() {
+    const cell = document.getElementById(location.hash.slice(1));
+    if (!cell?.matches('#binding-values td') || !(cell.hidden || cell.closest('tr')?.hidden)) return;
+    setToolQuery({ ligand: null, receptor: null }, true);
+    restoreFilters();
+    cell.focus();
+  }
+  window.addEventListener('hashchange', revealRecord);
   window.addEventListener('popstate', restoreFilters);
   restoreFilters();
+  revealRecord();
   filters.hidden = false;
 </script>
