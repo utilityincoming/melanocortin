@@ -1,4 +1,5 @@
 ---
+import AssayGloss from '../components/AssayGloss.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
@@ -22,7 +23,7 @@ const refNum = (pmid: number) => pmidOrder.indexOf(pmid) + 1;
 const faqs = [
   {
     q: 'What does the binding matrix show?',
-    a: 'The matrix gives assay measurements for nine ligands across MC1R–MC5R. Each record identifies its metric, receptor species, and references. A p-value is the negative base-10 logarithm of the molar value.',
+    a: 'The matrix gives assay measurements for nine ligands across MC1R–MC5R. Each record identifies its metric, receptor species, and references. Each measurement identifies its −log molar value.',
   },
   {
     q: 'Why does MC2R look almost empty?',
@@ -62,7 +63,7 @@ const datasetLd = {
       '@type': 'PropertyValue',
       name: 'Binding affinity / functional potency',
       description:
-        'pKi, pKd, or pIC50: the negative base-10 logarithm of the molar affinity. Compare p-values within the same endpoint and assay conditions.',
+        'pKi, pKd, or pIC50: the negative base-10 logarithm of the molar affinity. Compare −log molar values within the same endpoint and assay conditions.',
     },
   ],
   keywords: [
@@ -93,9 +94,10 @@ const datasetLd = {
     'The selectivity visualizer shows fold-gaps only within comparable human Ki assay panels.',
   ]} />
 
+  <AssayGloss />
   <p>
-    Disc size represents the reported p-value. The table identifies the metric and species
-    behind each disc. A p of 9 corresponds to 1 nM and a p of 6 to 1 µM.
+    Disc size represents the reported −log molar value. The table identifies the metric and species
+    behind each disc. A −log molar value of 9 corresponds to 1 nM and a value of 6 to 1 µM.
     Use the{' '}<a href="/selectivity">selectivity visualizer</a>{' '}
     for matched binding comparisons and the{' '}<a href="/explorer">receptor–ligand explorer</a>{' '}
     for reported functional activity.
@@ -169,7 +171,7 @@ const datasetLd = {
     </table>
   </div>
   <p class="text-sm text-[var(--text-muted)]">
-    The approximation symbol marks a concentration converted from a p-value. Ranges and
+    The approximation symbol marks a concentration converted from a −log molar value. Ranges and
     inequalities reflect the underlying records. Empty cells indicate missing data.
   </p>
 

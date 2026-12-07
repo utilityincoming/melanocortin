@@ -1,4 +1,5 @@
 ---
+import AssayGloss from '../../components/AssayGloss.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Byline from '../../components/Byline.astro';
 import SelectivityFingerprint from '../../components/SelectivityFingerprint.astro';
@@ -51,13 +52,14 @@ const related = [
     </h1>
     <p class="page-lede">{lead}</p>
     <Byline title={`${l.name}: receptor selectivity`} updated="2026" />
+    <AssayGloss />
 
     <div class="not-prose mt-8">
       <SelectivityFingerprint l={l} as="div" />
     </div>
 
     <p class="not-prose mt-3 text-xs text-[var(--text-muted)]">
-      Bars show reported p-values on the same display scale. Each value retains its own assay endpoint and receptor species.
+      Bars show reported −log molar values on the same display scale. Each value retains its own assay endpoint and receptor species.
     </p>
 
     <div class="not-prose mt-7">

@@ -135,7 +135,7 @@ function Matrix() {
       ))}
     </svg>
     <p className="preview-note" aria-live="polite">
-      {active === null ? 'Select a cell for its nM value. Darker cells indicate higher p-values in the cited assays.' : matrixCells[active].label}
+      {active === null ? 'Select a cell for its nM value. Darker cells indicate higher −log molar values in the cited assays.' : matrixCells[active].label}
     </p>
     {cell && <p className="preview-note">
       {assayNote(cell)}{' '}

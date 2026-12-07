@@ -1,4 +1,5 @@
 ---
+import AssayGloss from '../../../components/AssayGloss.astro';
 import { bindingRows } from '../../../data/binding';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Byline from '../../../components/Byline.astro';
@@ -50,6 +51,7 @@ const cited = bindingRows.flatMap(row => {
     <p class="mt-1 font-mono text-sm text-[var(--text-muted)]">{meta.name} · {tag}</p>
     <p class="page-lede">{lead}</p>
     <Byline title={`${rid}: ligand selectivity`} updated="2026" />
+    <AssayGloss />
 
     <!-- Most selective for this receptor -->
     <div class="not-prose mt-9">
@@ -86,7 +88,7 @@ const cited = bindingRows.flatMap(row => {
         Curated measurements at {rid}
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Bar lengths represent reported p-values. Select a ligand to see its records across the five receptors.
+        Bar lengths represent reported −log molar values. Select a ligand to see its records across the five receptors.
       </p>
       <ul class="rl-bars mt-4">
         {

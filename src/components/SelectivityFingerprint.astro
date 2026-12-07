@@ -96,7 +96,7 @@ const description = l.rows.map((row) => {
   {l.rows.some((row) => row.has && row.action === 'antagonist') && (
     <p class="chart-key">Outlined bars show antagonists.</p>
   )}
-  <p class="chart-key">Bars encode reported p-values across different assay records.{' '}
+  <p class="chart-key">Bars encode reported −log molar values across different assay records.{' '}
     <a href={`/binding-matrix?ligand=${l.id}#binding-values`}>Assays, species, and sources →</a>
   </p>
 </article>

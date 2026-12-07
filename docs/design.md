@@ -59,3 +59,7 @@ The baseline production build passed its whitespace, internal-link and related-g
 On a cold Chromium mobile profile (360px, 4× CPU slowdown, 120ms latency, 1.6Mbps download), LCP was 0.94–1.12s and CLS was zero on AgRP selectivity, GLP-1 and melanocortin, the binding matrix, the dose model, conditions and the system overview. Every rendered figure element had an ID, and all generated contents and provenance fragments resolved.
 
 To reproduce the browser checks, serve the production build on port 4321, point `CHROMIUM_PATH` at Chromium, and run `npm run check:figures` and `npm run check:ui`. Both accept `FIGURE_CHECK_URL` to use another server.
+
+## Assay terminology
+
+Reserve “p-value” for a statistical test. For an assay, use the reported metric (pKi, pKd or pIC50), or “−log molar value” when several endpoints share an axis. Define the measures on first use. Preserve the original endpoint, assay context, numerical precision and concentration units.

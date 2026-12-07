@@ -119,7 +119,7 @@ export const bindingRows: BindingRow[] = [
   },
 ];
 
-// Approximate molar affinity from a p-value: nM = 10^(9 − p).
+// Approximate molar affinity from a −log molar value: nM = 10^(9 − p).
 // Two significant figures, but plain decimals rather than exponential notation
 // for the 100–1000 range (so e.g. 316 nM reads "316 nM", not "3.2e+2 nM").
 export function toNanomolar(p: number): string {
