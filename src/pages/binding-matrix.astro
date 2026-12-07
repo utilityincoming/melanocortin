@@ -1,4 +1,5 @@
 ---
+import { missingRecord } from '../lib/record-labels';
 import AssayGloss from '../components/AssayGloss.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import References from '../components/References.astro';
@@ -150,7 +151,7 @@ const datasetLd = {
             </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
-              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na">—</span></td>;
+              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na">{missingRecord}</span></td>;
               return (
                 <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}>
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
@@ -174,7 +175,7 @@ const datasetLd = {
   </div>
   <p class="text-sm text-[var(--text-muted)]">
     The approximation symbol marks a concentration converted from a −log molar value. Ranges and
-    inequalities reflect the underlying records. Empty cells indicate missing data.
+    inequalities reflect the underlying records. Empty cells have no cataloged measurement.
   </p>
 
   <FAQ items={faqs} />

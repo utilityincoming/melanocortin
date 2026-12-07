@@ -1,4 +1,5 @@
 ---
+import { missingRecord } from '../lib/record-labels';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
@@ -47,7 +48,7 @@ const data = {
       <li><span class="dot partial"></span> Partial / weaker</li>
       <li><span class="dot antagonist"></span> Antagonist</li>
       <li><span class="dot inverse"></span> Inverse agonist</li>
-      <li><span class="dot none"></span> No notable activity</li>
+      <li><span class="dot none"></span> {missingRecord} · No notable activity listed</li>
     </ul>
 
     <!-- Matrix -->
@@ -81,13 +82,15 @@ const data = {
                 </th>
                 {
                   receptorIds.map((rid) => (
-                    <td data-receptor={rid}>
+                    <td data-receptor={rid} id={`pair-${l.id}-${rid}`}>
+                      <a class="record-dot" href={`#pair-${l.id}-${rid}`} aria-label={`${l.name} · ${rid} · ${l.actions[rid] ? ACTION_LABEL[l.actions[rid]!] : missingRecord}`}>
                       <span
                         role="img"
                         class={`dot ${l.actions[rid] ?? 'none'}`}
-                        title={`${l.name} → ${rid}: ${l.actions[rid] ? ACTION_LABEL[l.actions[rid]!] : 'no notable activity'}`}
+                        title={`${l.name} → ${rid}: ${l.actions[rid] ? ACTION_LABEL[l.actions[rid]!] : missingRecord}`}
                         aria-label={`${l.name} ${rid} ${l.actions[rid] ?? 'none'}`}
-                      />
+                      /></a>
+                      <span class="pair-reading">{l.name} · {rid} · {l.actions[rid] ? ACTION_LABEL[l.actions[rid]!] : missingRecord}</span>
                     </td>
                   ))
                 }
@@ -126,6 +129,10 @@ const data = {
 </BaseLayout>
 
 <style>
+  .record-dot { display: inline-grid; min-width: 28px; min-height: 28px; place-items: center; }
+  .pair-reading { display: none; }
+  td:target { outline: 2px solid var(--accent); outline-offset: -2px; }
+  td:target .pair-reading { display: block; font-size: .8rem; }
   .dot {
     display: inline-block;
     width: 16px;

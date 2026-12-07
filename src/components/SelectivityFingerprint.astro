@@ -1,4 +1,5 @@
 ---
+import { missingRecord } from '../lib/record-labels';
 // The selectivity fingerprint for a single ligand: the readout (primary target,
 // window, verdict) and the MC1R–MC5R affinity bars. Shared by the /selectivity
 // hub (one per ligand) and the per-ligand pages at /selectivity/<id>.
@@ -17,7 +18,7 @@ const Name = as;
 const record = bindingRows.find(row => row.id === l.id);
 const sourceCount = new Set(Object.values(record?.cells ?? {}).flatMap(cell => [cell.pmid, ...cell.otherPmids ?? []])).size;
 const description = l.rows.map((row) => {
-  if (!row.has) return `${row.rid} (${row.tag}): no curated value.`;
+  if (!row.has) return `${row.rid} (${row.tag}): ${missingRecord}.`;
   return `${row.rid} (${row.tag}): ${row.metric} ${row.nm}, ${row.receptorSpecies}.`;
 }).join(' ');
 ---
@@ -88,7 +89,7 @@ const description = l.rows.map((row) => {
             />
           </>
         ) : (
-          <text class="detail reading" x="390" y="19">No curated value</text>
+          <text class="detail reading" x="390" y="19">{missingRecord}</text>
         )}
       </g>
     ))}

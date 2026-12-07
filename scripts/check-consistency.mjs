@@ -10,7 +10,7 @@ const drugs = new Set();
 function prose(node) {
   if (node.nodeName === '#text') return node.value;
   if (['sup','script','style','nav','button','textarea'].includes(node.tagName) ||
-      /(?:source-badge|claim-source|ref-back|page-source-count)/.test(attr(node,'class') ?? '')) return '';
+      /(?:source-badge|claim-source|ref-back|page-source-count|pair-reading)/.test(attr(node,'class') ?? '')) return '';
   return (node.childNodes ?? []).map(prose).join('');
 }
 function inElement(el, predicate) {

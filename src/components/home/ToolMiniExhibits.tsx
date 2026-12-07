@@ -1,3 +1,4 @@
+import { missingRecord } from '../../lib/record-labels';
 import { useId, useState } from 'react';
 import { assayNote, bindingRefs, bindingRows, concentration, measurementLabel, measurementType, receptorSpecies } from '../../data/binding';
 import { ACTION_LABEL, ligands, receptorIds, type Action } from '../../data/ligands';
@@ -31,7 +32,7 @@ function Explorer() {
       {receptorIds.map((id, i) => {
         const state = ligand.actions[id];
         return <g key={id} className={colors[i]} transform={`translate(${32 + i * 64} 0)`}
-          role="button" tabIndex={0} aria-pressed={dial === i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : 'inactive'}`}
+          role="button" tabIndex={0} aria-pressed={dial === i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : missingRecord}`}
           onClick={() => setDial(i)} onKeyDown={event => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
@@ -47,8 +48,8 @@ function Explorer() {
       })}
     </svg>
     <p className="preview-note" aria-live="polite">
-      {ligand.name} · <strong>{receptorIds[dial]}</strong> · {action ? ACTION_LABEL[action] : 'Inactive'}
-      <br />+ Agonist · ± Partial · ⊥ Antagonist · · Inactive
+      {ligand.name} · <strong>{receptorIds[dial]}</strong> · {action ? ACTION_LABEL[action] : missingRecord}
+      <br />+ Agonist · ± Partial · ⊥ Antagonist · · {missingRecord}
     </p>
   </>;
 }
@@ -102,7 +103,7 @@ const matrixCells = matrixRows.flatMap(row => receptorIds.map((id, column) => {
   const cell = row.cells[id];
   const value = cell
     ? `${measurementLabel(cell)} ${concentration(cell)} · ${receptorSpecies(cell)} · ${measurementType(cell)}`
-    : 'No curated value';
+    : missingRecord;
   return { label: `${row.name} · ${id} · ${value}`, cell, column };
 }));
 

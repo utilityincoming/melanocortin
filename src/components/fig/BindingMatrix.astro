@@ -1,8 +1,9 @@
 ---
+import { missingRecord } from '../../lib/record-labels';
 // The melanocortin binding matrix — every cataloged ligand against all five
 // receptors, sized by reported −log molar value.
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
-// blank = no curated value. Data + citations live in src/data/binding.ts.
+// blank = not cataloged. Data + citations live in src/data/binding.ts.
 import { bindingRows, assayNote, receptorSpecies, concentration } from '../../data/binding';
 import { receptorIds, receptorTag } from '../../data/ligands';
 
@@ -25,7 +26,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     >Reported assay measurements for melanocortin ligands at MC1R through MC5R.
     Disc size encodes the reported −log molar value. Filled discs indicate
     agonists that activate the receptor, rings are antagonists that block it, and
-    blank cells have no curated value. See the table for species and assay endpoints.</desc
+    blank cells have no cataloged measurement. See the table for species and assay endpoints.</desc
   >
 
   <!-- zebra rows -->
@@ -79,7 +80,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
 
   {bindingRows.map((row, i) => receptorIds.map((rid, j) => {
     const c = row.cells[rid];
-    const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : 'No curated measurement';
+    const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : missingRecord;
     const label = row.name + ' · ' + rid + ' · ' + value;
     return <a href={'#cell-' + row.id + '-' + rid} class="matrix-hit" aria-label={label}
       data-row={i} data-col={j} data-label={label} data-pmid={c?.pmid}>
@@ -100,7 +101,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
       <line class="anta-bar" x1="440" y1="8" x2="452" y2="8" />
     </g>
     <text x="460" y="12" class="leg">antagonist</text>
-    <text x="16" y="40" class="leg-s">Values are pKi / pKd / pIC50 (−log₁₀ M) curated by IUPHAR/BPS GtoPdb; human unless ᵐ (mouse); blank = no curated value.</text>
+    <text x="16" y="40" class="leg-s">Values are pKi / pKd / pIC50 (−log₁₀ M) curated by IUPHAR/BPS GtoPdb; human unless ᵐ (mouse); blank = not cataloged.</text>
   </g>
 </svg>
 <p class="matrix-hint">Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>

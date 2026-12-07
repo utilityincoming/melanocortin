@@ -70,12 +70,13 @@ const related = [
       <ul class="aff-list mt-4">
         {
           boundRows.map((r) => (
-            <li class={`aff-row ${r.primary ? 'is-primary' : ''}`}>
+            <li id={`pair-${l.id}-${r.rid}`} class={`aff-row ${r.primary ? 'is-primary' : ''}`}>
               <span class="aff-rid font-mono">{r.rid}</span>
               <span class="aff-tag">{r.tag}</span>
               <span class="aff-nm font-mono">
                 {r.metric} {r.nm} · {r.receptorSpecies}
               </span>
+              <a class="quiet text-xs" href={`#pair-${l.id}-${r.rid}`}>Record link</a>
               {r.primary && <span class="aff-flag">strongest in panel</span>}
             </li>
           ))
