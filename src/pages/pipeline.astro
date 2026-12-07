@@ -177,7 +177,8 @@ const references = [
     <a href="#pipeline-changelog" class="quiet mt-3 inline-block text-sm">View the pipeline changelog ↓</a>
 
     <!-- Distribution bar -->
-    <div class="not-prose mt-8">
+    <div id="fig-program-distribution" class="not-prose mt-8">
+      <p class="chart-unit">Programs by stage or status (count)</p>
       <div class="flex h-4 overflow-hidden rounded-full">
         {
           segments.map(([label, n]) => (
@@ -210,7 +211,7 @@ const references = [
     </div>
 
     <!-- Agent ladders -->
-    <div class="not-prose mt-3 flex flex-col gap-3">
+    <div id="fig-development-stages" class="not-prose mt-3 flex flex-col gap-3">
       {
         sorted.map((e) => (
           <div class={`rounded-lg border border-[var(--border)] p-4 ${e.status === 'discontinued' ? 'border-dashed' : ''}`}>
@@ -225,7 +226,7 @@ const references = [
               </span>
               {
                 e.status === 'approved' ? (
-                  <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-strong)]">
+                  <span class="tier-badge" data-tier="approved">
                     Approved {e.since}
                   </span>
                 ) : e.status === 'discontinued' ? (
@@ -233,7 +234,7 @@ const references = [
                     Discontinued
                   </span>
                 ) : (
-                  <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-strong)]">
+                  <span class="tier-badge" data-tier={e.stage === 3 ? "late" : e.stage === 2 ? "mid" : "early"}>
                     {stages[e.stage]}
                   </span>
                 )

@@ -112,7 +112,8 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   const panel = document.querySelector<HTMLElement>('.matrix-reading')!;
   const study = panel.querySelector<HTMLAnchorElement>('[data-study]')!;
   const link = panel.querySelector<HTMLAnchorElement>('[data-cell]')!;
-  for (const hit of hits) {
+  for (const [index, hit] of hits.entries()) {
+    hit.setAttribute('tabindex', index === 0 ? '0' : '-1');
     function show() {
       panel.hidden = false;
       panel.querySelector('[role=status]')!.textContent = hit.dataset.label!;
@@ -120,7 +121,10 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
       study.hidden = !hit.dataset.pmid;
       if (hit.dataset.pmid) study.href = 'https://pubmed.ncbi.nlm.nih.gov/' + hit.dataset.pmid + '/';
     }
-    hit.addEventListener('focus', show);
+    hit.addEventListener('focus', () => {
+      for (const cell of hits) cell.setAttribute('tabindex', cell === hit ? '0' : '-1');
+      show();
+    });
     hit.addEventListener('pointerenter', show);
     hit.addEventListener('keydown', event => {
       let row = Number(hit.dataset.row), col = Number(hit.dataset.col);

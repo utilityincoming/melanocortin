@@ -1,4 +1,5 @@
 ---
+import { bindingRows } from '../../../data/binding';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Byline from '../../../components/Byline.astro';
 import { buildReceptors, type ReceptorSelectivityView } from '../../../data/selectivity';
@@ -21,6 +22,11 @@ const { rid, tag, binders, selectiveFor } = view;
 const title = `${rid} selectivity — melanocortin assay records`;
 const description = `Cited assay measurements at ${rid} (${tag}), with endpoint, species, and any matched-panel affinity comparisons.`;
 const lead = `The matrix contains ${binders.length} records at ${rid}. Each entry retains its assay metric and receptor species.`;
+
+const cited = bindingRows.flatMap(row => {
+  const cell = row.cells[rid];
+  return cell ? [cell.pmid, ...cell.otherPmids ?? []] : [];
+});
 
 ---
 
@@ -75,7 +81,7 @@ const lead = `The matrix contains ${binders.length} records at ${rid}. Each entr
     </div>
 
     <!-- All binders, ranked by affinity -->
-    <div class="not-prose mt-10">
+    <div data-source-count={new Set(cited).size} data-source-href={`/binding-matrix?receptor=${rid}#binding-values`} id="fig-receptor-measurements" class="not-prose mt-10">
       <h2 class="font-serif text-xl font-semibold tracking-tight">
         Curated measurements at {rid}
       </h2>
@@ -200,5 +206,12 @@ const lead = `The matrix contains ${binders.length} records at ${rid}. Each entr
   :global(:root) { --block: #4f6d8c; }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) { --block: #8fabc7; }
+  }
+  .rl-row { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); }
+  .rl-track { display: grid; gap: .25rem; }
+  .rl-val { flex-wrap: wrap; white-space: normal; }
+  @media (max-width: 32rem) {
+    .rl-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .rl-name { white-space: normal; }
   }
 </style>

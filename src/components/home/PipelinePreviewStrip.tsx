@@ -43,7 +43,7 @@ export default function PipelinePreviewStrip() {
     </div>
     <ul aria-label="Selected clinical programs">
       {visible.map(program => {
-        const color = program.targets.length === 1 ? `mc${program.targets[0].charAt(2)}` : '';
+        const stage = program.status === 'approved' ? 'approved' : program.stage === 3 ? 'late' : program.stage === 2 ? 'mid' : 'early';
         return <li className="pipeline-lane" key={program.name}
           onPointerEnter={() => setHover(program.name)} onPointerLeave={() => setHover(null)}>
           <button type="button" className="pipeline-program" aria-pressed={pinned === program.name}
@@ -52,7 +52,7 @@ export default function PipelinePreviewStrip() {
             onClick={() => setPinned(pinned === program.name ? null : program.name)}>
             <strong>{program.name}</strong><span>{program.modality}</span>
           </button>
-          <svg className={color} aria-hidden="true">
+          <svg data-tier={stage} aria-hidden="true">
             <line className="preview-axis" x1={stageX(1)} x2={stageX(4)} y1="11" y2="11" />
             {stages.slice(1).map(stage => {
               const i = stages.indexOf(stage);

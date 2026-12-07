@@ -2,6 +2,7 @@
 // The selectivity fingerprint for a single ligand: the readout (primary target,
 // window, verdict) and the MC1R–MC5R affinity bars. Shared by the /selectivity
 // hub (one per ligand) and the per-ligand pages at /selectivity/<id>.
+import { bindingRows } from '../data/binding';
 import type { LigandView } from '../data/selectivity';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 }
 const { l, hidden = false, as = 'h2' } = Astro.props;
 const Name = as;
+const record = bindingRows.find(row => row.id === l.id);
+const sourceCount = new Set(Object.values(record?.cells ?? {}).flatMap(cell => [cell.pmid, ...cell.otherPmids ?? []])).size;
 const description = l.rows.map((row) => {
   if (!row.has) return `${row.rid} (${row.tag}): no curated value.`;
   return `${row.rid} (${row.tag}): ${row.metric} ${row.nm}, ${row.receptorSpecies}.`;
@@ -63,7 +66,7 @@ const description = l.rows.map((row) => {
     </span>
   </div>
 
-  <svg class="schematic affinity-chart" viewBox="0 0 400 260" role="img" aria-label={`${l.name} across MC1R–MC5R`}>
+  <svg data-source-count={sourceCount} data-source-href={`/binding-matrix?ligand=${l.id}#binding-values`} id={`fig-fingerprint-${l.id}`} class="schematic affinity-chart" viewBox="0 0 400 260" role="img" aria-label={`${l.name} across MC1R–MC5R`}>
     <desc>{description}</desc>
     {l.rows.map((row, index) => (
       <g transform={`translate(0 ${12 + index * 49})`}>

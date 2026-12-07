@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+
+const base = process.env.FIGURE_CHECK_URL ?? 'http://localhost:4321';
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+try {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
+  const open = route => page.goto(new URL(route, base).href);
+  await open('/directory#page-search');
+  const search = page.getByRole('searchbox');
+  await search.fill('mlncrtn');
+  assert.ok(await page.locator('[data-index-group]:visible a:visible').count());
+  await search.fill('zzzzxxxxx');
+  assert.equal(await page.locator('[data-index-group]:visible').count(), 0);
+  await search.fill('agrp');
+  assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
+  await open('/binding-matrix');
+  const first = page.locator('.matrix-hit').first();
+  await first.focus();
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await page.locator(':focus').getAttribute('data-row'), '1');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator(':focus').getAttribute('data-col'), '1');
+  const destination = await page.locator(':focus').getAttribute('href');
+  await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash, destination);
+  await open('/dose-curve');
+  const initialPeak = await page.locator('#peak-bolus').innerText();
+  await page.locator('#dose').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.notEqual(await page.locator('#peak-bolus').innerText(), initialPeak);
+  await open('/glp1-and-melanocortin');
+  await page.locator('.reading-nav summary').click();
+  const jump = page.locator('.reading-nav a').nth(1);
+  const target = await jump.getAttribute('href');
+  await jump.click();
+  assert.equal(new URL(page.url()).hash, target);
+  await page.waitForFunction(hash => document.querySelector('.reading-nav [aria-current]')?.hash === hash, target);
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('.site-nav').isVisible(), false);
+  assert.ok(await page.locator('li[id^="ref-"]').first().isVisible());
+  assert.ok(await page.locator('footer').getByText(/Educational resource only/).isVisible());
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/dose-curve', base).href);
+  assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
+  assert.ok((await plain.locator('#curve-bolus').getAttribute('d')).includes('L'));
+  assert.ok(await plain.locator('#dose').isDisabled());
+  await plain.goto(new URL('/binding-matrix', base).href);
+  assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
+  assert.ok(await plain.locator('#binding-values tbody tr').count() > 1);
+  console.log('Search, matrix keys, dose readout, article navigation, print and static fallbacks passed.');
+} finally {
+  await browser.close();
+}

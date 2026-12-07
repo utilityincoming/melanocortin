@@ -19,7 +19,8 @@
     "astro": "astro",
     "pagedates": "node scripts/pagedates.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "check:figures": "node scripts/check-figures.mjs"
+    "check:figures": "node scripts/check-figures.mjs",
+    "check:ui": "node scripts/check-reference-ui.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.4",

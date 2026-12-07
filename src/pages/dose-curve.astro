@@ -65,7 +65,7 @@ const faqs = [
     <!-- Chart -->
     <div class="not-prose mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
       <p class="chart-unit">Relative plasma concentration (%)</p>
-      <svg id="fig-dose-curves" viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a side-effect threshold.">
+      <svg data-source-href="#dose-model-note" id="fig-dose-curves" viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a side-effect threshold.">
         <!-- side-effect zone -->
         <rect x={P.x0} y={P.y0} width={P.x1 - P.x0} height={yThresh - P.y0} fill="var(--accent)" opacity="0.06" />
         <text x={P.x1 - 6} y={P.y0 + 16} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--warning)">side-effect zone</text>
@@ -95,7 +95,7 @@ const faqs = [
     </div>
 
     <!-- Legend + readout -->
-    <div class="not-prose mt-5 overflow-x-auto rounded-lg border border-[var(--border)]">
+    <div tabindex="0" role="region" aria-label="Dose model results" class="not-prose mt-5 overflow-x-auto rounded-lg border border-[var(--border)]">
       <table class="w-full text-left text-sm">
         <caption class="sr-only">Modeled peak concentration, time in the side-effect zone, and acute load by delivery route</caption>
         <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
@@ -124,7 +124,7 @@ const faqs = [
       </table>
     </div>
 
-    <p class="mt-6 text-sm leading-relaxed text-[var(--text-muted)]">
+    <p id="dose-model-note" class="mt-6 text-sm leading-relaxed text-[var(--text-muted)]">
       This is an <strong class="text-[var(--text)]">illustrative model</strong>, not
       patient data: concentrations are relative and the threshold is a teaching
       device, not a clinical cutoff. The point is the <em>shape</em> — a fast bolus

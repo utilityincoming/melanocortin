@@ -76,6 +76,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
   if (label) {
     label.hidden = false;
     const input = label.querySelector('input')!;
+    if (location.hash === '#page-search') input.focus({ preventScroll: true });
     const status = label.parentElement!.querySelector('[role=status]')!;
     const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-index-group]'), group => ({
       group, items: Array.from(group.querySelectorAll('li')),

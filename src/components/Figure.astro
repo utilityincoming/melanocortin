@@ -6,8 +6,9 @@
 interface Props {
   caption?: string;
   source?: string;
+  sourceCount?: number;
 }
-const { caption, source } = Astro.props;
+const { caption, source, sourceCount } = Astro.props;
 ---
 
 <figure class="cited-figure not-prose">
@@ -15,7 +16,7 @@ const { caption, source } = Astro.props;
   {(caption || source) && (
     <figcaption>
       {caption && <span class="fig-cap">{caption}</span>}
-      {source && <span class="fig-source">{source}</span>}
+      {source && <span class="fig-source" data-source-count={sourceCount}>{source}</span>}
     </figcaption>
   )}
 </figure>

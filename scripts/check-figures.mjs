@@ -60,7 +60,7 @@ async function checkTissueControls(page) {
 }
 
 try {
-  for (const width of [320, 1280]) {
+  for (const width of [320, 360, 768, 1280]) {
     for (const colorScheme of ['light', 'dark']) {
       const page = await browser.newPage({
         viewport: { width, height: 850 },
@@ -73,7 +73,11 @@ try {
         assert.ok(response?.ok(), `Could not load ${context}`);
         await page.evaluate(() => document.fonts.ready);
         const figures = await page.locator('svg.schematic:visible').all();
-        assert.ok(figures.length, `No schematic on ${context}`);
+        if (route === '/') {
+          assert.equal(await page.locator('.hero-art svg[role="img"]:visible').count(), 1, context);
+        } else {
+          assert.ok(figures.length, `No schematic on ${context}`);
+        }
         for (const svg of figures) {
           assert.deepEqual(await checkLabels(svg), [], context);
         }

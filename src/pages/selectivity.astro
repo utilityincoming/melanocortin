@@ -245,6 +245,10 @@ const faqs = [
   }
   .sv-rlink:hover { border-color: var(--accent); background: var(--accent-soft); }
   .sv-rlink-tag { font-size: 0.72rem; color: var(--text-muted); }
+  @media (max-width: 32rem) {
+    .sv-srow { grid-template-columns: 1fr auto; }
+    .sv-sfold, .sv-starget { justify-self: start; }
+  }
 </style>
 
 <script>
