@@ -322,3 +322,36 @@ p sup a {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   }
 }
+
+:root {
+  --surface: var(--bg-elevated);
+  --provenance: var(--accent-strong);
+  --warning: #803c15;
+  --success: #286146;
+  --ui-line: #817867;
+  --tier-late: var(--accent);
+  --tier-mid: var(--text-muted);
+  --tier-mechanism: var(--ui-line);
+  --type-body: 1rem;
+  --type-subhead: 1.25rem;
+  --type-heading: 1.5625rem;
+  --type-title: 2.4414rem;
+  --measure: 74ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --warning: #ffbc88;
+    --success: #96d6ac;
+    --ui-line: #a29989;
+  }
+}
+body { font-family: var(--font-sans); font-size: var(--type-body); }
+.article-links > :is(p, ul, ol, dl) { max-inline-size: var(--measure); }
+.article-links h2 { font-size: var(--type-heading); }
+.article-links h3 { font-size: var(--type-subhead); }
+article > header h1 { font-size: clamp(2rem, 4vw, var(--type-title)); }
+dfn, dt { font-weight: 600; }
+sup a { font-variant-numeric: lining-nums tabular-nums; }
+input, select, textarea, button[class*="border"], a[class*="rounded"][class*="border"] { border-color: var(--ui-line); }
+.key-takeaways { background: var(--surface); }
+.fig-source, .figure-sources { color: var(--provenance); font-variant-numeric: tabular-nums; }
