@@ -1,3 +1,4 @@
+import { buildLigands, buildReceptors } from './selectivity';
 // The full site index: every public page, grouped for readers and crawlers.
 // Rendered on the homepage and on /directory, which the footer of every page
 // links to. Titles and blurbs come from PAGES in related.ts, so there is
@@ -112,3 +113,8 @@ export const SITE_INDEX: IndexSection[] = [
 
 /** Every indexed page, flat, in section order. */
 export const ALL_PAGES: PageMeta[] = SITE_INDEX.flatMap((s) => s.pages);
+
+export const siteGroups = () => [...SITE_INDEX,
+  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
+  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Ligand selectivity' })) }
+];

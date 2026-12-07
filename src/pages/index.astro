@@ -14,7 +14,7 @@ import ToolMiniExhibits from '../components/home/ToolMiniExhibits';
 import PomcSequenceMap from '../components/home/PomcSequenceMap';
 import PipelinePreviewStrip from '../components/home/PipelinePreviewStrip';
 import SiteIndex from '../components/SiteIndex.astro';
-import { ALL_PAGES } from '../data/siteindex';
+import { siteGroups } from '../data/siteindex';
 
 const receptors = [
   { id: 'MC1R', note: 'Skin & hair pigmentation' },
@@ -109,6 +109,7 @@ const pillars = [
     body: 'Review approved drugs and investigational candidates, from injectable peptides to oral and gut-restricted small molecules.',
   },
 ];
+const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 ---
 
 <BaseLayout
@@ -162,6 +163,35 @@ const pillars = [
             </span>
             <span class="text-xs leading-snug text-[var(--text-muted)]">{r.note}</span>
           </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Explore interactively -->
+  <section class="home-figures mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Explore the data</p>
+    <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight">Explore the receptor data</h2>
+    <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
+      Compare receptor activity, cited binding measurements, and illustrative concentration profiles.
+    </p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        tools.map((t, index) => (
+          <article class="plate flex min-w-0 flex-col gap-3 p-4 sm:p-6">
+            <div class="flex items-center gap-4">
+              <ArtMark kind={`tool-${t.preview}`} />
+              <h3 class="font-serif text-xl font-semibold tracking-tight">{t.title}</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{t.body}</p>
+            <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
+              caption={t.caption} sources={t.sources}>
+              <ToolMiniExhibits tool={t.preview} client:visible />
+            </ScientificFigure>
+            <a href={t.href} aria-label={`Open ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
+              Open the tool →
+            </a>
+          </article>
         ))
       }
     </div>
@@ -291,35 +321,6 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Explore interactively -->
-  <section class="home-figures mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Explore the data</p>
-    <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight">Explore the receptor data</h2>
-    <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      Compare receptor activity, cited binding measurements, and illustrative concentration profiles.
-    </p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2">
-      {
-        tools.map((t, index) => (
-          <article class="plate flex min-w-0 flex-col gap-3 p-4 sm:p-6">
-            <div class="flex items-center gap-4">
-              <ArtMark kind={`tool-${t.preview}`} />
-              <h3 class="font-serif text-xl font-semibold tracking-tight">{t.title}</h3>
-            </div>
-            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{t.body}</p>
-            <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
-              caption={t.caption} sources={t.sources}>
-              <ToolMiniExhibits tool={t.preview} client:visible />
-            </ScientificFigure>
-            <a href={t.href} aria-label={`Open ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
-              Open the tool →
-            </a>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
   <!-- Every page: the full index -->
   <section class="mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20" aria-labelledby="site-index">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">The whole map</p>
@@ -327,13 +328,13 @@ const pillars = [
       Browse the reference
     </h2>
     <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      {ALL_PAGES.length} pages, each one cited: the system, the five receptors,
+      {indexCount} pages, each one cited: the system, the five receptors,
       the peptides that ride them, the drugs built on them, and the data that
       underpins every claim.
     </p>
     <SiteIndex variant="full" collapsible />
     <p class="mt-10 text-sm">
-      <a href="/directory" class="font-medium text-[var(--accent)]">Browse the complete site index ({ALL_PAGES.length} pages, one list) →</a>
+      <a href="/directory" class="font-medium text-[var(--accent)]">Browse the complete site index ({indexCount} pages, one list) →</a>
     </p>
   </section>
 

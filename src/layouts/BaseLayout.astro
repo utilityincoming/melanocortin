@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import ReadingNav from '../components/ReadingNav.astro';
 import { prepareReading } from '../lib/reading';
-import { SITE_INDEX } from '../data/siteindex';
-import { buildLigands, buildReceptors } from '../data/selectivity';
+import { siteGroups } from '../data/siteindex';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
@@ -146,11 +145,7 @@ if (crumbs.length > 1) {
 }
 const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4));
 const path = canonical.pathname.replace(/\/$/, '') || '/';
-const dynamicThreads = [
-  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({href: '/selectivity/' + l.id, title: l.name})) },
-  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid})) }
-];
-const section = [...SITE_INDEX, ...dynamicThreads].find(s => s.pages.some(p => p.href === path));
+const section = siteGroups().find(s => s.pages.some(p => p.href === path));
 const position = section?.pages.findIndex(p => p.href === path) ?? -1;
 const neighbors = [section?.pages[position - 1], section?.pages[position + 1]];
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };

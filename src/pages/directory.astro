@@ -4,12 +4,13 @@
 // page stays at most two clicks from anywhere. Grouping lives in siteindex.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteIndex from '../components/SiteIndex.astro';
-import { ALL_PAGES } from '../data/siteindex';
+import { siteGroups } from '../data/siteindex';
+const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 ---
 
 <BaseLayout
   title="Site index: every page on melanocortin.com"
-  description={`All ${ALL_PAGES.length} pages of the melanocortin reference in one place: the system, the five receptors, the peptides, the drugs and pipeline, conditions, and the data tools.`}
+  description={`All ${indexCount} pages of the melanocortin reference in one place: the system, the five receptors, the peptides, the drugs and pipeline, conditions, and the data tools.`}
 >
   <section class="mx-auto max-w-5xl px-6 py-16" aria-labelledby="directory-title">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">The whole map</p>
@@ -17,7 +18,7 @@ import { ALL_PAGES } from '../data/siteindex';
       Site index
     </h1>
     <p class="page-lede">
-      Every page on melanocortin.com ({ALL_PAGES.length} in all), grouped by
+      Every page on melanocortin.com ({indexCount} in all), grouped by
       where it sits in the system: the biology, the five receptors, the
       peptides, the drugs, the conditions they treat, and the data behind them.
     </p>

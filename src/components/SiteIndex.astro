@@ -2,8 +2,7 @@
 // Full site index from src/data/siteindex.ts.
 //   variant="full"    → homepage: section headings + title + blurb per page
 //   variant="compact" → section headings + titles only
-import { buildLigands, buildReceptors } from '../data/selectivity';
-import { SITE_INDEX } from '../data/siteindex';
+import { siteGroups } from '../data/siteindex';
 
 interface Props {
   variant?: 'full' | 'compact';
@@ -13,10 +12,7 @@ interface Props {
   collapsible?: boolean;
 }
 const { variant = 'full', level = 3, collapsible = false } = Astro.props;
-const groups = [...SITE_INDEX,
-  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
-  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Ligand selectivity' })) }
-];
+const groups = siteGroups();
 const H = level === 2 ? 'h2' : 'h3';
 const Category = collapsible ? 'details' : 'section';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -51,7 +47,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
     </div>
   ) : (
     <div class="grid gap-8 sm:grid-cols-3 lg:grid-cols-4">
-      {SITE_INDEX.map((section) => (
+      {groups.map((section) => (
         <section>
           <H class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-[var(--text)]">
             {section.title}
