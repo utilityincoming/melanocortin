@@ -7,7 +7,7 @@ const { n } = Astro.props;
 
 <sup class="font-serif text-[0.72em] font-semibold"
   ><a
-    id={`cite-${n}`}
+    data-citation={n}
     href={`#ref-${n}`}
     class="text-[var(--accent)] no-underline hover:text-[var(--accent-strong)]"
     aria-label={`Reference ${n}`}>[{n}]</a

@@ -76,9 +76,22 @@ export function prepareReading(html: string, author: string, year: string) {
         .replace(/^-|-$/g, '');
       return { label, id: anchor(el, 'section-' + slug) };
     });
+  const firstCitation = new Map<string, string>();
+  for (const el of nodes.filter(el => attr(el, 'data-citation'))) {
+    const n = attr(el, 'data-citation')!;
+    const id = anchor(el, 'cite-' + n);
+    if (!firstCitation.has(n)) firstCitation.set(n, id);
+  }
   const pageRefs = nodes.filter((el) =>
-    /^(ref|src)-\d+$/.test(attr(el, 'id') ?? ''),
+    el.tagName === 'li' && /^ref-\d+$/.test(attr(el, 'id') ?? ''),
   );
+  for (const entry of pageRefs) {
+    const n = attr(entry, 'id')!.slice(4);
+    const cite = firstCitation.get(n);
+    edits.push({ at: entry.sourceCodeLocation!.endTag!.startOffset,
+      text: cite ? ` <a class="ref-back" href="#${cite}" aria-label="Back to citation ${n}">↩ Citation</a>`
+        : ' <a class="ref-back" href="#main-content">↩ Article</a>' });
+  }
   const byline = nodes.find(
     (el) => attr(el, 'data-page-citation') !== undefined,
   );

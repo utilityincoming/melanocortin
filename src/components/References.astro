@@ -7,20 +7,25 @@ export interface Reference {
   url: string;
 }
 interface Props {
-  items: Reference[];
+  items: (Reference | { citation: string; pmid: number; url: string })[];
+  heading?: string;
 }
-const { items } = Astro.props;
+const { items, heading = "References" } = Astro.props;
 ---
 
 <section class="mt-14 border-t border-[var(--border)] pt-8">
-  <h2 class="font-serif text-2xl font-semibold tracking-tight">References</h2>
-  <ol class="mt-5 flex flex-col gap-3 text-sm">
+  <h2 class="font-serif text-2xl font-semibold tracking-tight">{heading}</h2>
+  <slot />
+  <ol class="reference-list mt-5 text-sm">
     {
       items.map((r, i) => (
         <li id={`ref-${i + 1}`} class="scroll-mt-24 leading-relaxed text-[var(--text-muted)]">
-          <span class="mr-1.5 font-mono text-[var(--accent)]">{i + 1}.</span>
-          <span class="text-[var(--text)]">{r.authors}</span> {r.title}{' '}
-          <span class="italic">{r.source}</span> {r.year}.{' '}
+          {'citation' in r ? <><span id={`src-${i + 1}`}>{r.citation}</span> PMID {r.pmid}{' '}</> :
+            <><span class="text-[var(--text)]">{r.authors}</span>{' '}
+              {r.title.length > 140
+                ? <details class="reference-title"><summary aria-label="Show full reference title">{r.title}</summary></details>
+                : r.title}{' '}
+              <span class="italic">{r.source}</span> {r.year}.{' '}</>}
           <a
             href={r.url}
             class="break-words text-[var(--accent)] quiet"

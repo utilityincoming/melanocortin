@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { attr, pages } from './rendered-html.mjs';
+let count = 0;
+for await (const { path, nodes } of pages()) {
+  const ids = new Map();
+  for (const el of nodes) {
+    const id = attr(el, 'id');
+    if (id) ids.set(id,(ids.get(id) ?? 0) + 1);
+    if (el.nodeName === '#text' && !['script','style'].includes(el.parentNode?.tagName))
+      assert.doesNotMatch(el.value, /\(#ref-\d+\)|\bp[- ]?values?\b/i, path + ' terminology or raw citation');
+  }
+  for (const el of nodes) {
+    const href = attr(el, 'href') ?? '';
+    if (/^#(?:ref|cite|src)-\d/.test(href)) {
+      assert.equal(ids.get(href.slice(1)), 1, path + href);
+      count++;
+    }
+  }
+}
+console.log('Verified ' + count + ' citation, reference and return fragments.');

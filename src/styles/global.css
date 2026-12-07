@@ -445,3 +445,14 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 [data-tier="early"] { --tier: var(--ui-line); }
 .pipeline-lane svg[data-tier] { --receptor: var(--tier); }
 .preview-controls button, a.plate, .sv-srow, .sv-rlink { border-color: var(--ui-line); }
+
+.reference-list { padding-inline-start: 2rem; list-style: decimal outside; }
+.reference-list > li { margin-block: .75rem; padding-inline-start: .25rem; }
+.reference-list li::marker { color: var(--accent); font: .9em var(--font-mono); }
+.reference-title summary { cursor: pointer; }
+.reference-title:not([open]) summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ref-back { font-size: .8125rem; }
+@media print {
+  .reference-title:not([open]) summary { white-space: normal; }
+  .ref-back { display: none; }
+}

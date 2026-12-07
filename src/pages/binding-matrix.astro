@@ -1,6 +1,8 @@
 ---
 import AssayGloss from '../components/AssayGloss.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import References from '../components/References.astro';
+import Cite from '../components/Cite.astro';
 import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -155,7 +157,7 @@ const datasetLd = {
                     {c.param} {c.display}
                   </span>
                   {[c.pmid, ...c.otherPmids ?? []].map(pmid => (
-                    <a class="rf" href={`#src-${refNum(pmid)}`} aria-label={`Source ${refNum(pmid)}`}><sup>{refNum(pmid)}</sup></a>
+                    <Cite n={refNum(pmid)} />
                   ))}
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
@@ -177,31 +179,16 @@ const datasetLd = {
 
   <FAQ items={faqs} />
 
-  <section class="mt-14 border-t border-[var(--border)] pt-8">
-    <h2 class="font-serif text-2xl font-semibold tracking-tight">Sources</h2>
+  <References heading="Sources" items={pmidOrder.map(pmid => ({
+    citation: bindingRefs[pmid], pmid, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
+  }))}>
     <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
       Database records were checked against the{' '}
       <a class="quiet" href={bindingExport}>IUPHAR/BPS Guide to PHARMACOLOGY interactions export</a>{' '}
       (version 2026.3.1). The citations below include experimental reports and references
       attached to curated records, including reviews.
     </p>
-    <ol class="mt-5 flex flex-col gap-3 text-sm">
-      {pmidOrder.map((pmid, i) => (
-        <li id={`src-${i + 1}`} class="scroll-mt-24 leading-relaxed text-[var(--text-muted)]">
-          <span class="mr-1.5 font-mono text-[var(--accent)]">{i + 1}.</span>
-          <span class="text-[var(--text)]">{bindingRefs[pmid]}</span>{' '}
-          <a
-            href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}
-            class="break-words quiet"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            PMID {pmid} ↗
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
+  </References>
 
   <script type="application/ld+json" set:html={JSON.stringify(datasetLd)} />
 
