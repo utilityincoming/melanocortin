@@ -23,8 +23,9 @@ if (!DIR) {
 const args = process.argv.slice(2);
 const wantAxe = args.includes('--axe');
 const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
-// Representative pages: an article with FAQ, a receptor page, the interactive tree.
-const AXE_PAGES = ['/alpha-msh', '/receptors/mc1r', '/pomc', '/404'];
+// axe covers every built page by default; --pages /a,/b narrows it.
+const onlyPages = args.includes('--pages') ? args[args.indexOf('--pages') + 1].split(',') : null;
+const CONCURRENCY = 4;
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);
@@ -171,6 +172,17 @@ for (const p of content) {
       if (!new RegExp(`class="[^"]*\\b${sel.slice(1)}\\b`).test(p.html)) flag(p.route, 'jsonld', `speakable selector ${sel} matches nothing`);
     }
   }
+  for (const set of nodesOf(p, 'DefinedTermSet')) {
+    if (!set.hasDefinedTerm?.length) flag(p.route, 'jsonld', 'DefinedTermSet without terms');
+    const ids = new Set();
+    for (const t of set.hasDefinedTerm ?? []) {
+      const anchor = new URL(t.url).hash.slice(1);
+      if (!t.name || !t.description) flag(p.route, 'jsonld', `DefinedTerm "${t.name}" incomplete`);
+      if (ids.has(anchor)) flag(p.route, 'jsonld', `duplicate DefinedTerm anchor #${anchor}`);
+      ids.add(anchor);
+      if (!p.html.includes(`id="${anchor}"`)) flag(p.route, 'jsonld', `DefinedTerm anchor #${anchor} not on page`);
+    }
+  }
   for (const a of nodesOf(p, 'Article')) {
     for (const k of ['headline', 'image', 'author', 'dateModified']) if (!a[k]) flag(p.route, 'rich-article', `Article.${k} missing`);
     if (a.dateModified && Number.isNaN(Date.parse(a.dateModified))) flag(p.route, 'rich-article', 'bad dateModified');
@@ -216,12 +228,20 @@ if (wantAxe) {
   }).listen(0);
   const port = server.address().port;
   const { chromium } = await import('playwright-core').catch(() => import('playwright'));
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || (existsSync('/opt/pw-browsers/chromium') ? undefined : undefined) }).catch(() => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }));
+  // CHROME_PATH (CI sets it to the runner's preinstalled Chrome), else
+  // Playwright's own browser, else the sandbox's preinstalled Chromium.
+  const browser = await chromium
+    .launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})
+    .catch(() => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }));
+  const axePages = onlyPages ?? pages.map((p) => p.route).sort();
   const axeSrc = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
   for (const theme of ['light', 'dark']) {
     const ctx = await browser.newContext({ colorScheme: theme });
-    for (const route of AXE_PAGES) {
+    const queue = [...axePages];
+    const worker = async () => {
+     for (let route; (route = queue.shift()); ) {
       const page = await ctx.newPage();
+      try {
       await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'load' });
       // Drive the interactive components into their open/selected states so
       // axe (and these assertions) see the states readers actually reach.
@@ -257,8 +277,14 @@ if (wantAxe) {
       const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
       axe[`${route} (${theme})`] = r;
       for (const v of r) flag(route, 'axe', `[${theme}] ${v.id} (${v.impact}) ×${v.nodes} e.g. ${v.sample}`);
-      await page.close();
-    }
+      } catch (e) {
+        flag(route, 'axe', `[${theme}] run failed: ${String(e).split('\n')[0]}`);
+      } finally {
+        await page.close();
+      }
+     }
+    };
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
     await ctx.close();
   }
   await browser.close();
@@ -271,6 +297,7 @@ for (const p of problems) byCheck[p.check] = (byCheck[p.check] ?? 0) + 1;
 const summary = {
   output: DIR,
   routes: pages.length,
+  axePages: wantAxe ? Object.keys(axe).length : 0,
   indexable: content.length,
   sitemapFiles,
   sitemapUrls: sitemapUrls.size,

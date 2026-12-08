@@ -31,3 +31,8 @@ jobs:
         run: npx astro check
       - name: Build + link guards
         run: npm run build
+      - name: Accessibility (axe-core + keyboard checks, every page, light and dark)
+        # Uses the runner's preinstalled Chrome; no browser download.
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run check:a11y
