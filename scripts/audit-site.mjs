@@ -165,6 +165,12 @@ for (const p of content) {
   if (p.route !== '/' && !ts.includes('BreadcrumbList')) flag(p.route, 'jsonld', 'no BreadcrumbList');
   if (p.hasFaq !== ts.includes('FAQPage')) flag(p.route, 'jsonld', p.hasFaq ? 'FAQ on page but no FAQPage' : 'FAQPage without visible FAQ');
   if (ts.filter((t) => t === 'FAQPage').length > 1) flag(p.route, 'jsonld', 'more than one FAQPage');
+  // speakable.cssSelector must match something on the page (schema.org validator error otherwise).
+  for (const n of p.ld.flatMap((b) => (b['@graph'] ?? [b]))) {
+    for (const sel of n.speakable?.cssSelector ?? []) {
+      if (!new RegExp(`class="[^"]*\\b${sel.slice(1)}\\b`).test(p.html)) flag(p.route, 'jsonld', `speakable selector ${sel} matches nothing`);
+    }
+  }
   for (const a of nodesOf(p, 'Article')) {
     for (const k of ['headline', 'image', 'author', 'dateModified']) if (!a[k]) flag(p.route, 'rich-article', `Article.${k} missing`);
     if (a.dateModified && Number.isNaN(Date.parse(a.dateModified))) flag(p.route, 'rich-article', 'bad dateModified');
@@ -229,7 +235,9 @@ if (wantAxe) {
         flag(route, 'a11y-behaviour', 'FAQ is not built from <button> toggles');
       }
       if (route === '/pomc') {
-        const statusText = () => page.locator('#pomc-status').textContent();
+        const hasStatus = (await page.locator('#pomc-status').count()) > 0;
+        if (!hasStatus) flag(route, 'a11y-behaviour', 'no #pomc-status live region');
+        const statusText = async () => (hasStatus ? page.locator('#pomc-status').textContent() : '');
         await page.locator('.pomc-node').first().focus();
         await page.keyboard.press('ArrowRight');
         await page.keyboard.press('ArrowDown');
