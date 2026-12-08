@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGES } from '../data/related';
 
 const ways = [
   {
@@ -13,6 +14,12 @@ const ways = [
     kicker: 'Five switches',
     title: 'The receptors',
     body: 'MC1R through MC5R — where each one acts, and what breaks when it fails.',
+  },
+  {
+    href: '/genetics',
+    kicker: 'Variants',
+    title: 'The genetics',
+    body: PAGES.genetics.blurb,
   },
   {
     href: '/therapeutics',
@@ -35,11 +42,18 @@ const ways = [
         No page at this address
       </h1>
       <p class="page-lede">
-        The reference covers the system, the five receptors, and the drugs built
-        on them. These three are the way in.
+        The reference covers the system, the five receptors, their genetics, and
+        the drugs built on them. Search for the page, or start from one of these.
       </p>
     </header>
-    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+    <form action="/directory#page-search" method="get" role="search" class="notfound-search mt-8">
+      <label for="notfound-q" class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--text-muted)]">Search pages</label>
+      <div class="mt-2 flex gap-2">
+        <input id="notfound-q" name="q" type="search" placeholder="Title, topic or receptor" autocomplete="off" />
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
       {
         ways.map((w) => (
           <a href={w.href} class="plate group flex flex-col p-5 no-underline">
@@ -56,3 +70,29 @@ const ways = [
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .notfound-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ui-line);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .notfound-search button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-strong);
+    border-radius: 0.375rem;
+    background: var(--accent-strong);
+    color: var(--bg);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .notfound-search input:focus-visible,
+  .notfound-search button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
