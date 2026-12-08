@@ -11,7 +11,7 @@ _Started 2026-12-08 from a Search Console Insights snapshot (last 3 months): **1
 | --- | ---: | --- | --- |
 | `/inflammation` | 5 | Top page, with almost half of all clicks. It has an FAQ and links to 4 of the 7 inflammatory-condition pages. | ✅ 2026-12-08: linked `/dry-eye-disease` and `/systemic-sclerosis` where the text already names them; no wording changed. The page doesn't mention sarcoidosis or membranous nephropathy, so linking them would need new copy. Still to do: check which queries drive it in the GSC Performance report. |
 | `/alpha-msh` | 1 | Shows with its OG thumbnail. | None; keep as a reference for a healthy page. |
-| `/biased-agonism` | 1 | The **only top page without an FAQ** block, so it has no FAQPage markup. | **copy:** an FAQ (3–5 cited Q&As), if the editors want one |
+| `/biased-agonism` | 1 | Was the **only top page without an FAQ** block. | ✅ 2026-12-08: 4-question FAQ drafted only from claims already cited on the page; in editorial review. |
 | `/mc1r-selectivity` | 1 | In Insights it shows the **favicon instead of the OG thumbnail**. Its `<title>` is "Potent, but not precise", with no "MC1R" or "selectivity" in it. The markup and OG image (91 KB, 1200×630) match pages that do get a thumbnail. | Use URL Inspection to check whether Google has fetched `og/mc1r-selectivity.png`. **copy:** add a `seoTitle` such as "MC1R selectivity: why potent agonists aren't precise" (the visible h1 is unchanged). |
 | `/melanocortin-antagonists` | 1 | Also shows the **favicon instead of the thumbnail**; the markup matches healthy pages. | Same URL Inspection check. If both pages are simply not fetched yet, this resolves on recrawl. |
 

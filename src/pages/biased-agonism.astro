@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
+import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
 
@@ -26,6 +27,26 @@ const references = [
     source: 'Diabetes Obes Metab. 24(6):1084–1093.',
     year: '2022',
     url: 'https://pubmed.ncbi.nlm.nih.gov/35137517/',
+  },
+];
+
+// Every answer restates a claim made and cited in the body above; no new claims.
+const faqs = [
+  {
+    q: 'What is biased agonism?',
+    a: 'Different ligands acting at the same receptor can stabilize distinct receptor conformations that preferentially recruit one intracellular pathway over another — for example Gαs/cAMP signaling versus β-arrestin recruitment or Kir7.1 channel coupling. Because those pathways drive different physiological outputs, one receptor can produce different effects depending on the drug.',
+  },
+  {
+    q: 'Why did early melanocortin drugs cause side effects?',
+    a: 'MC1R through MC5R share a conserved binding pocket, so early peptide agonists activated several receptors at once. The intended metabolic or anti-inflammatory effects came paired with nausea, flushing, and skin darkening; when the fold-gap between MC4R and MC1R is narrow, therapeutic doses spill over onto melanocytes and cause pigmentation.',
+  },
+  {
+    q: 'Why does signaling bias at MC4R matter?',
+    a: 'Human gain-of-function <a href="/receptors/mc4r">MC4R</a> variants that protect against obesity are biased toward β-arrestin recruitment rather than cAMP alone, and they give strong metabolic protection without a proportional rise in blood pressure. Designing agonists with intentional signaling bias is a major focus of next-generation MC4R programs.',
+  },
+  {
+    q: 'How can drug delivery reduce melanocortin side effects?',
+    a: 'By controlling where and how fast the drug arrives. Flattening the peak plasma concentration (Cmax) widens the tolerability window, because rapid peaks drive acute nausea. Gut-restricted oral agonists such as <a href="/pl-8177">PL-8177</a> target ulcerative colitis with minimal systemic absorption, and eye drops such as <a href="/pl-9643">PL-9643</a> treat dry eye disease while keeping systemic exposure negligible.',
   },
 ];
 ---
@@ -118,6 +139,8 @@ const references = [
       systemic exposure negligible.
     </li>
   </ul>
+
+  <FAQ items={faqs} />
 
   <RelatedPages slug="biased-agonism" />
 
