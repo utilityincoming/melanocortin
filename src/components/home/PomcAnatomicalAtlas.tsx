@@ -22,11 +22,12 @@ function Anatomy({ index }: { index: number }) {
     <path className="ink-line" d="M-36-18c9-10 21-2 28-8m8-8c-4 12 6 18 15 17m4-16c7 4 13 9 14 17m-67 13c6-9 19-8 24-3m-13 21c1-10 9-12 14-12l8-13" />
     <ellipse className="ink-pigment" cx="-10" cy="17" rx="10" ry="6" />
   </>;
-  if (index === 1) return <>
+  // Raised 8 units so the gland's lower outline clears the "Adrenal cortex" label.
+  if (index === 1) return <g transform="translate(0 -8)">
     <path className="ink-wash" d="M-58 8c6-12 25-16 38-7 10-19 31-24 48-16 15 7 27 15 30 27-23 15-32-3-51 2-22 6-43 12-65-6Z" />
     <path className="ink-line" d="M-28 10C-9 9 9-13 26-8 36-5 41 2 48 5M-8 19c21-12 26-9 39-5m-60 5c-16 16 8 28 32 15 15-9 36-8 47-11" />
     <path className="ink-pigment" d="M-53 7C-29 5-21 7-8-6 12-26 36-17 52 3 28-9 22-12 6-2-15 13-35 18-53 7Z" />
-  </>;
+  </g>;
   if (index === 2) return <>
     <path className="ink-wash" d="M-64-28q16-12 32 0 16-12 32 0 16-12 32 0 16-12 32 0v38q-17 12-32 0-16 12-32 0-16 12-32 0-16 12-32 0Z" />
     <path className="ink-line" d="M-64-16h128m-96-12V8M0-28v39m32-39v39M-65 23q32-8 63-4t66 0" />

@@ -49,7 +49,7 @@ function Explorer() {
     </svg>
     <p className="preview-note" aria-live="polite">
       {ligand.name} · <strong>{receptorIds[dial]}</strong> · {action ? ACTION_LABEL[action] : missingRecord}
-      <br />+ Agonist · ± Partial · ⊥ Antagonist · · {missingRecord}
+      <br /><span className="dial-legend">+ Agonist</span> <span className="dial-legend">± Partial</span> <span className="dial-legend">⊥ Antagonist</span> <span className="dial-legend">· {missingRecord}</span>
     </p>
   </>;
 }
