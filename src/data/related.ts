@@ -208,7 +208,7 @@ export const PAGES: Record<string, PageMeta> = {
   afamelanotide: {
     href: '/afamelanotide',
     title: 'Afamelanotide (Scenesse)',
-    blurb: 'The first approved EPP drug — an α-MSH copy that builds protective pigment via MC1R.',
+    blurb: 'The first FDA-approved EPP drug — an α-MSH copy that builds protective pigment via MC1R.',
   },
   dersimelagon: {
     href: '/dersimelagon',
