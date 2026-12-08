@@ -162,16 +162,20 @@ const references = [
 
     <!-- The tree -->
     <div id="fig-pomc-cleavage" class="not-prose mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-7">
-      <div id="pomc-root" class="pomc-tree-wrap">
+      <p id="pomc-keys" class="sr-only">Arrow keys move between peptides: up and down through the list, right to a product, left to its precursor.</p>
+      <div id="pomc-root" class="pomc-tree-wrap" role="group" aria-label="POMC cleavage tree" aria-describedby="pomc-keys">
         <PomcTree nodes={[POMC_TREE]} />
       </div>
     </div>
+
+    <!-- Short announcement of the current tissue and selection; the detail
+         panel itself stays non-live so it is not re-read in full. -->
+    <p id="pomc-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
     <!-- Detail panel -->
     <div
       id="pomc-detail"
       class="not-prose mt-6 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6"
-      aria-live="polite"
     >
       <p class="text-sm text-[var(--text-muted)]">
         Select any peptide in the tree to see what it is, which enzyme cuts it
@@ -260,6 +264,10 @@ const references = [
   .tissue-btn:hover {
     border-color: var(--accent);
   }
+  .tissue-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   .tissue-btn[aria-pressed='true'] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -347,6 +355,8 @@ const references = [
     const tree = document.querySelector('.pomc-tree') as HTMLElement | null;
     const detail = document.getElementById('pomc-detail')!;
     const note = document.getElementById('tissue-note')!;
+    const status = document.getElementById('pomc-status')!;
+    const nodeButtons = Array.from(tree?.querySelectorAll<HTMLButtonElement>('.pomc-node[data-node]') ?? []);
     const esc = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -385,12 +395,43 @@ const references = [
         link;
     }
 
+    const madeIn = (id: string) => !data.nodes[id]?.needsPC2 || hasPC2(currentTissue);
+    const tissueName = () => currentTissue.label.toLowerCase();
+
     function selectNode(id: string) {
       selectedId = id;
       tree?.querySelector('.pomc-node[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
       tree?.querySelector(`.pomc-node[data-node="${id}"]`)?.setAttribute('aria-pressed', 'true');
       renderDetail(id);
+      const n = data.nodes[id];
+      if (n) status.textContent = `${n.name} selected — ${madeIn(id) ? 'made' : 'not made'} in ${tissueName()}.`;
     }
+
+    // Roving tabindex: the tree is one Tab stop; arrows move within it.
+    function focusNode(target: HTMLButtonElement | null | undefined) {
+      if (!target) return;
+      for (const b of nodeButtons) b.tabIndex = b === target ? 0 : -1;
+      target.focus();
+    }
+    nodeButtons.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
+    tree?.addEventListener('keydown', (event) => {
+      const current = (event.target as HTMLElement).closest<HTMLButtonElement>('.pomc-node');
+      if (!current) return;
+      const i = nodeButtons.indexOf(current);
+      const item = current.parentElement!;
+      const moves: Record<string, () => HTMLButtonElement | null | undefined> = {
+        ArrowDown: () => nodeButtons[i + 1],
+        ArrowUp: () => nodeButtons[i - 1],
+        Home: () => nodeButtons[0],
+        End: () => nodeButtons[nodeButtons.length - 1],
+        ArrowRight: () => item.querySelector<HTMLButtonElement>(':scope > ul > li > .pomc-node'),
+        ArrowLeft: () => item.parentElement?.closest('li')?.querySelector<HTMLButtonElement>(':scope > .pomc-node'),
+      };
+      const move = moves[event.key];
+      if (!move) return;
+      event.preventDefault();
+      focusNode(move());
+    });
 
     function applyTissue(t: Tissue) {
       currentTissue = t;
@@ -402,13 +443,28 @@ const references = [
       if (selectedId) renderDetail(selectedId);
     }
 
-    tree?.querySelectorAll<HTMLElement>('.pomc-node[data-node]').forEach((b) =>
-      b.addEventListener('click', () => selectNode(b.dataset.node!))
+    function announceTissue() {
+      const missing = Object.values(data.nodes).filter((n) => n.needsPC2 && !hasPC2(currentTissue)).length;
+      const reach = missing ? `${missing} peptides are not made here.` : 'Every peptide in the tree can be made here.';
+      const sel = selectedId && data.nodes[selectedId]
+        ? ` ${data.nodes[selectedId].name} is ${madeIn(selectedId) ? 'made' : 'not made'} here.`
+        : '';
+      status.textContent = `${currentTissue.label} selected (${currentTissue.short}). ${reach}${sel}`;
+    }
+
+    nodeButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        focusNode(b);
+        selectNode(b.dataset.node!);
+      })
     );
     document.querySelectorAll<HTMLElement>('.tissue-btn').forEach((b) =>
       b.addEventListener('click', () => {
         const t = data.tissues.find((x) => x.id === b.dataset.tissue);
-        if (t) applyTissue(t);
+        if (t) {
+          applyTissue(t);
+          announceTissue();
+        }
       })
     );
 
