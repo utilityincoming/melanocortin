@@ -62,7 +62,7 @@ const data = {
             {
               receptorsLite.map((r) => (
                 <th scope="col">
-                  <button type="button" class="ex-head" data-receptor={r.id}>
+                  <button type="button" class="ex-head" data-receptor={r.id} aria-pressed="false">
                     <span class="font-mono font-semibold">{r.id}</span>
                     <span class="ex-tag">{r.tag}</span>
                   </button>
@@ -76,7 +76,7 @@ const data = {
             ligands.map((l) => (
               <tr data-row={l.id}>
                 <th scope="row" class="ex-rowhead">
-                  <button type="button" class="ex-lig" data-ligand={l.id}>
+                  <button type="button" class="ex-lig" data-ligand={l.id} aria-pressed="false">
                     <span>{l.name}</span>
                     <span class={`ex-kind ex-kind-${l.kind}`}>{KIND_LABEL[l.kind]}</span>
                   </button>
@@ -102,11 +102,14 @@ const data = {
       </table>
     </div>
 
+    <!-- Short announcement of the selection; the detail panel itself stays
+         non-live so it is not re-read in full on every click. -->
+    <p id="ex-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
     <!-- Detail panel -->
     <div
       id="ex-detail"
       class="not-prose mt-6 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6"
-      aria-live="polite"
     >
       <p class="text-sm text-[var(--text-muted)]">
         Select a <strong class="text-[var(--text)]">ligand</strong> (row) or a
@@ -252,7 +255,10 @@ const data = {
     function clearSel() {
       document.querySelectorAll('.row-sel').forEach((n) => n.classList.remove('row-sel'));
       document.querySelectorAll('.col-sel').forEach((n) => n.classList.remove('col-sel'));
+      document.querySelectorAll('.ex-head, .ex-lig').forEach((n) => n.setAttribute('aria-pressed', 'false'));
     }
+    const status = document.getElementById('ex-status')!;
+    let announcement = '';
 
     function row(label: string, body: string) {
       return `<div class="mt-1"><span class="font-mono text-xs uppercase tracking-wide" style="color:var(--accent)">${label}</span> ${body}</div>`;
@@ -263,6 +269,9 @@ const data = {
       if (!l) return;
       clearSel();
       document.querySelector(`tr[data-row="${id}"]`)?.classList.add('row-sel');
+      document.querySelector(`.ex-lig[data-ligand="${id}"]`)?.setAttribute('aria-pressed', 'true');
+      const hits = data.receptors.filter((r) => l.actions[r.id]).map((r) => r.id);
+      announcement = `${l.name} selected. ${hits.length ? `Acts on ${hits.join(', ')}.` : 'No notable activity at the five receptors.'}`;
       const acts = data.receptors
         .filter((r) => l.actions[r.id])
         .map((r) => {
@@ -286,6 +295,9 @@ const data = {
       if (!r) return;
       clearSel();
       document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.classList.add('col-sel');
+      document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.setAttribute('aria-pressed', 'true');
+      const ligandCount = data.ligands.filter((l) => l.actions[rid]).length;
+      announcement = `${r.id} selected. ${ligandCount} ligands act on it.`;
       document.querySelectorAll(`td[data-receptor="${rid}"]`).forEach((n) => n.classList.add('col-sel'));
       const group = (label: string, test: (a: Action) => boolean) => {
         const names = data.ligands
@@ -320,12 +332,14 @@ const data = {
       button.addEventListener('click', () => {
         setToolQuery({ ligand: button.dataset.ligand!, receptor: null });
         restoreView();
+        status.textContent = announcement;
       })
     );
     document.querySelectorAll<HTMLElement>('[data-receptor].ex-head').forEach(button =>
       button.addEventListener('click', () => {
         setToolQuery({ receptor: button.dataset.receptor!, ligand: null });
         restoreView();
+        status.textContent = announcement;
       })
     );
     window.addEventListener('popstate', restoreView);
