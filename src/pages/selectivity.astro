@@ -7,6 +7,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import SelectivityFingerprint from '../components/SelectivityFingerprint.astro';
 import { buildLigands, bySelectivity } from '../data/selectivity';
 import { receptorIds, receptorTag } from '../data/ligands';
+import { serializeJsonLd } from '../lib/editorial';
 
 const ligands = buildLigands();
 const spectrum = bySelectivity(ligands);
@@ -30,6 +31,27 @@ const faqs = [
     a: 'The binding matrix records data from the IUPHAR/BPS Guide to PHARMACOLOGY and selected primary measurements. It records receptor species, assay metric, and citations for each value.',
   },
 ];
+
+// The visualizer is a derived view of the binding matrix; describe it as a
+// Dataset that names its source so the two read as one citable data asset.
+const nMatched = ligands.filter((l) => l.window > 0).length;
+const datasetLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': 'https://melanocortin.com/selectivity#dataset',
+  name: 'Melanocortin receptor selectivity windows (MC1R–MC5R)',
+  description: `Per-ligand binding profiles across MC1R–MC5R for ${ligands.length} ligands, with the affinity fold-gap between the two strongest receptors computed for the ${nMatched} ligands that have a matched human pKi panel.`,
+  url: 'https://melanocortin.com/selectivity',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  creator: { '@type': 'Organization', name: 'melanocortin.com', url: 'https://melanocortin.com' },
+  isBasedOn: { '@id': 'https://melanocortin.com/binding-matrix#dataset', url: 'https://melanocortin.com/binding-matrix' },
+  variableMeasured: [
+    { '@type': 'PropertyValue', name: 'Binding affinity', description: 'pKi, pKd, or pIC50 per receptor, as recorded in the binding matrix.' },
+    { '@type': 'PropertyValue', name: 'Selectivity window', description: 'Fold-difference in Ki between the two strongest receptors in a matched panel.' },
+  ],
+  keywords: ['melanocortin', 'receptor selectivity', 'MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R', 'pKi'],
+};
 ---
 
 <BaseLayout
@@ -169,6 +191,7 @@ const faqs = [
 
     <script type="application/json" id="sv-default" set:html={JSON.stringify({ defaultId })} />
   </section>
+  <script type="application/ld+json" set:html={serializeJsonLd(datasetLd)} />
 </BaseLayout>
 
 <style>
