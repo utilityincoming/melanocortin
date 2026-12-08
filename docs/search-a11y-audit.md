@@ -74,3 +74,35 @@ axe-core (WCAG 2.0/2.1 A + AA + best-practice) on `/alpha-msh`, `/receptors/mc1r
 * `GET /nonexistent` → **HTTP 404** with the branded `404.html` (Vercel route `^/.*$ → /404.html, status 404`), confirmed on the live site. The page is themed but has **3 links and no search box**. *Plan:* add a search box that feeds the existing `/directory` filter, and a fourth section link (Genetics) so it mirrors the four primary nav sections.
 * `GET /sitemap.xml` → 404 (see §2).
 * Trailing-slash URLs 308 to the slash-free form.
+
+---
+
+# Phase 2 — what shipped and how to verify it
+
+| Change | File(s) | Verify |
+| --- | --- | --- |
+| `/sitemap.xml` urlset generated in `astro:build:done` from Astro's route list, same filter and `<lastmod>` as `sitemap-0.xml` | `astro.config.mjs` | `npm run build && grep -c '<loc>' .vercel/output/static/sitemap.xml` → 91. Adding a page needs no edit; checked with a temporary `src/pages/zz-probe.astro`, which appeared with a lastmod |
+| `robots.txt` generated; `Allow: /`; `Sitemap: https://melanocortin.com/sitemap.xml`. There are no admin or preview routes to block. | `src/pages/robots.txt.ts` (replaces `public/robots.txt`) | `cat .vercel/output/static/robots.txt` |
+| 301 redirects `/mc1r`…`/mc5r` → `/receptors/mcNr` | `astro.config.mjs` | `.vercel/output/config.json` routes; after deploy, `curl -I https://melanocortin.com/mc1r` |
+| 404: search box (→ `/directory?q=` filter) and a fourth section link (Genetics, blurb from `related.ts`). The lede changed from "three" to name genetics; that is the only copy change. | `src/pages/404.astro`, `src/components/SiteIndex.astro` | Unknown paths still fall through to `/404.html` with status 404 (Vercel route). Search "agouti" → `/directory?q=agouti` → "3 matching pages" |
+| Link integrity in CI: the existing `check-internal-links.mjs` and the new `audit-site.mjs` run on every `npm run build` (postbuild → CI) | `package.json`, `scripts/audit-site.mjs` | The probe page's link to `/receptors/mc9r` failed the build |
+| `Dataset` on `/selectivity`, `isBasedOn` the binding-matrix Dataset | `src/pages/selectivity.astro` | validator.schema.org: 0 errors |
+| Speakable selectors limited to elements present on the page (fixes a schema.org error on 24 pages) | `src/layouts/BaseLayout.astro` | `npm run check:site` (checks speakable selectors) |
+| FAQ: `<button aria-expanded aria-controls>`; answers `hidden="until-found"`; no-JS and print show all answers | `src/components/FAQ.astro` | `npm run check:a11y` (opens an FAQ with Enter and asserts the state) |
+| POMC tree: one Tab stop with ↑↓ Home End ← →; a `role=status` line announces selection and tissue changes | `src/pages/pomc.astro` | `npm run check:a11y` (keyboard walk + announcements) |
+
+## Self-check: Phase 1 scans re-run
+
+The original build (`8d044ff`) and the final build were scanned with the same `scripts/audit-site.mjs --axe`.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Broken internal links | 0 | 0 |
+| `/sitemap.xml` | 404 | 91 URLs, each with lastmod |
+| Pages with a schema.org error from speakable selectors (local check) | 24 | 0 |
+| validator.schema.org errors on `/alpha-msh`, `/receptors/mc1r`, `/selectivity` | 0 / 0 / 1 | 0 / 0 / 0 (also `/pomc`: 0) |
+| Dataset nodes | 1 | 2 |
+| axe-core violations (4 pages × light/dark, with FAQ open and tree driven) | 0 | 0 |
+| Keyboard / ARIA behavior failures (FAQ buttons, tree arrows, live announcements) | 14 | 0 |
+
+**Not verified here:** Google's Rich Results Test has no API or offline mode. The local check covers its required Article, BreadcrumbList and FAQPage properties, and validator.schema.org covers the vocabulary. Run the Rich Results Test by hand on the three sample URLs after deploy.
