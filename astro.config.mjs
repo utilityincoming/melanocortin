@@ -9,12 +9,14 @@ import { lastmod } from './src/lib/pagedates.mjs';
 import { writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
+/** @param {string} page */
 const inSitemap = (page) => !page.includes('/404');
 
 // /sitemap.xml — the conventional address crawlers and tools probe first.
 // Built from the same route manifest Astro hands every integration, with the
 // same filter and <lastmod> source as @astrojs/sitemap (which keeps emitting
 // sitemap-index.xml for IndexNow), so adding a page needs no sitemap edit.
+/** @returns {import('astro').AstroIntegration} */
 function flatSitemap() {
   return {
     name: 'flat-sitemap',
