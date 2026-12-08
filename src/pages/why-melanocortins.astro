@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
+import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 import PigmentSwitch from '../components/PigmentSwitch.astro';
 
@@ -45,13 +46,29 @@ const references = [
     url: 'https://www.drugs.com/history/scenesse.html',
   },
 ];
+
+// Every answer restates a claim made and cited in the body above; no new claims.
+const faqs = [
+  {
+    q: 'What are melanocortins?',
+    a: 'Melanocortins are short peptides cut from a single gene, pro-opiomelanocortin (POMC). The body uses them to set skin color, release cortisol under stress, signal fullness after a meal, and help inflamed tissue heal. Five receptors read the signal, and two natural brakes oppose it.',
+  },
+  {
+    q: 'Why do some people burn instead of tan?',
+    a: 'Tanning depends on MC1R, a switch on pigment cells. Activated by α-MSH, it makes eumelanin, a brown-black pigment that absorbs ultraviolet light. Common “red-hair” variants of MC1R do not reach the cell surface properly, so less signal gets through: the result is fair skin, freckles, red or gold hair, and skin that burns where others tan.',
+  },
+  {
+    q: 'Can the pigment switch be treated with a drug?',
+    a: 'Yes. Afamelanotide is a sturdier copy of α-MSH that activates MC1R and drives protective eumelanin directly. In 2019 it became the first FDA-approved treatment for erythropoietic protoporphyria, a disorder in which sunlight causes severe pain.',
+  },
+];
 ---
 
 <PageLayout
   title="Why melanocortins"
   kicker="Why this exists"
-  description="One ancient gene keeps the whole body in balance — its color, its hunger, its answer to stress, the way it heals. This page is the reason melanocortin.com exists: to map that system with equal parts wonder and rigour."
-  seoDescription="One ancient gene keeps the body in balance — its color, hunger, stress response and healing. Why melanocortin.com exists: to map it with wonder and rigour."
+  description="One ancient gene keeps the whole body in balance — its color, its hunger, its answer to stress, the way it heals. This page is the reason melanocortin.com exists: to map that system with equal parts wonder and rigor."
+  seoDescription="One ancient gene keeps the body in balance — its color, hunger, stress response and healing. Why melanocortin.com exists: to map it with wonder and rigor."
   updated="2026"
   about={[
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
@@ -148,7 +165,7 @@ const references = [
   <p>
     So we hold two truths on every page. We revere the biology — a system this
     old, this economical, this quietly central to being alive earns awe. And we
-    cite the claims — because awe without rigour is just marketing, and the reader
+    cite the claims — because awe without rigor is just marketing, and the reader
     deserves better than to be sold to. Where the science is settled, we say so
     plainly. Where it is unsettled, we call it the frontier, not a sure thing. The
     wonder is real, and it is earned page by page — set out at length in the essay{' '}
@@ -168,6 +185,8 @@ const references = [
       and the <a href="/about">editorial standards</a>.
     </p>
   </div>
+
+  <FAQ items={faqs} />
 
   <RelatedPages slug="why-melanocortins" />
 
