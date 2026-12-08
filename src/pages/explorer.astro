@@ -1,6 +1,7 @@
 ---
 import { missingRecord } from '../lib/record-labels';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WebAppLd from '../components/WebAppLd.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
 import { receptors } from '../data/receptors';
@@ -126,6 +127,7 @@ const data = {
     <script type="application/json" id="ex-data" set:html={JSON.stringify(data)} />
     <RelatedPages slug="explorer" heading="Related mechanisms & tools" />
   </section>
+  <WebAppLd name="Receptor–ligand explorer" description="Interactive map of which melanocortin peptides and drugs act on which of the five receptors (MC1R–MC5R), as agonist, antagonist or inverse agonist." />
 </BaseLayout>
 
 <style>

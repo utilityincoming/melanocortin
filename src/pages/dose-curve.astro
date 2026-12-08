@@ -1,6 +1,7 @@
 ---
 import { modelRoutes, pathFor, results } from '../lib/dose-model';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WebAppLd from '../components/WebAppLd.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
 import FAQ from '../components/FAQ.astro';
@@ -136,6 +137,7 @@ const faqs = [
     <FAQ items={faqs} />
     <RelatedPages slug="dose-curve" heading="Related mechanisms & tools" />
   </section>
+  <WebAppLd name="Dose, delivery and side-effect peak model" description="Interactive model of how injection, oral and implant delivery shape the concentration peak that drives melanocortin side effects." />
 </BaseLayout>
 
 <style>

@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { terms } from '../data/glossary';
+import { serializeJsonLd } from '../lib/editorial';
 
 const slugify = (s: string) =>
   s
@@ -30,6 +31,25 @@ const letters = [...groups.keys()].sort((a, b) =>
   a === 'α–ω' ? -1 : b === 'α–ω' ? 1 : a.localeCompare(b)
 );
 const count = terms.length;
+
+// Each term as a schema.org DefinedTerm, addressable at its on-page anchor.
+const glossaryUrl = 'https://melanocortin.com/glossary';
+const termSetLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': `${glossaryUrl}#terms`,
+  name: 'Melanocortin glossary',
+  url: glossaryUrl,
+  inLanguage: 'en-US',
+  hasDefinedTerm: sorted.map((t) => ({
+    '@type': 'DefinedTerm',
+    '@id': `${glossaryUrl}#${slugify(sortKey(t.term))}`,
+    name: t.term,
+    description: t.def,
+    url: `${glossaryUrl}#${slugify(sortKey(t.term))}`,
+    inDefinedTermSet: { '@id': `${glossaryUrl}#terms` },
+  })),
+};
 ---
 
 <PageLayout
@@ -140,4 +160,5 @@ const count = terms.length;
     definition that could be sharper?{' '}
     <a href="/about#corrections" class="text-[var(--accent)] quiet">Corrections are welcome.</a>
   </p>
+  <script type="application/ld+json" set:html={serializeJsonLd(termSetLd)} />
 </PageLayout>

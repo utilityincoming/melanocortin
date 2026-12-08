@@ -1,0 +1,31 @@
+---
+// Describes an interactive tool page as a WebApplication, alongside the
+// page's MedicalWebPage/Article graph from BaseLayout. Deliberately no
+// `offers` or ratings: these are free educational models, not products.
+import { serializeJsonLd } from '../lib/editorial';
+
+interface Props {
+  name: string;
+  description: string;
+}
+const { name, description } = Astro.props;
+const site = Astro.site ?? new URL('https://melanocortin.com');
+const url = new URL(Astro.url.pathname, site).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  '@id': `${url}#app`,
+  name,
+  description,
+  url,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript.',
+  isAccessibleForFree: true,
+  inLanguage: 'en-US',
+  creator: { '@id': new URL('/#organization', site).href },
+  mainEntityOfPage: { '@id': `${url}#webpage` },
+};
+---
+
+<script type="application/ld+json" set:html={serializeJsonLd(ld)} />
