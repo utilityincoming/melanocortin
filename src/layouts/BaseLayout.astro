@@ -144,6 +144,15 @@ if (crumbs.length > 1) {
   });
 }
 const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4));
+// Declare only speakable regions this page actually renders; a selector that
+// matches nothing is a schema.org validation error.
+const pageNode = graph[2] as { speakable?: { cssSelector: string[] } };
+if (pageNode.speakable) {
+  const present = pageNode.speakable.cssSelector.filter((sel) =>
+    new RegExp(`class="[^"]*\\b${sel.slice(1)}\\b`).test(reading.html));
+  if (present.length) pageNode.speakable.cssSelector = present;
+  else delete pageNode.speakable;
+}
 const path = canonical.pathname.replace(/\/$/, '') || '/';
 const section = siteGroups().find(s => s.pages.some(p => p.href === path));
 const position = section?.pages.findIndex(p => p.href === path) ?? -1;

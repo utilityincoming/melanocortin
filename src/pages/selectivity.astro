@@ -45,7 +45,7 @@ const datasetLd = {
   license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
   creator: { '@type': 'Organization', name: 'melanocortin.com', url: 'https://melanocortin.com' },
-  isBasedOn: { '@id': 'https://melanocortin.com/binding-matrix#dataset', url: 'https://melanocortin.com/binding-matrix' },
+  isBasedOn: { '@type': 'Dataset', '@id': 'https://melanocortin.com/binding-matrix#dataset', url: 'https://melanocortin.com/binding-matrix' },
   variableMeasured: [
     { '@type': 'PropertyValue', name: 'Binding affinity', description: 'pKi, pKd, or pIC50 per receptor, as recorded in the binding matrix.' },
     { '@type': 'PropertyValue', name: 'Selectivity window', description: 'Fold-difference in Ki between the two strongest receptors in a matched panel.' },
