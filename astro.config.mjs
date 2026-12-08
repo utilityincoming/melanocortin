@@ -6,13 +6,52 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { lastmod } from './src/lib/pagedates.mjs';
+import { writeFileSync } from 'node:fs';
+
+const SITE = 'https://melanocortin.com';
+/** @param {string} page */
+const inSitemap = (page) => !page.includes('/404');
+
+// /sitemap.xml — the conventional address crawlers and tools probe first.
+// Built from the same route manifest Astro hands every integration, with the
+// same filter and <lastmod> source as @astrojs/sitemap (which keeps emitting
+// sitemap-index.xml for IndexNow), so adding a page needs no sitemap edit.
+/** @returns {import('astro').AstroIntegration} */
+function flatSitemap() {
+  return {
+    name: 'flat-sitemap',
+    hooks: {
+      'astro:build:done': ({ dir, pages }) => {
+        const urls = pages
+          .map(({ pathname }) => new URL('/' + pathname.replace(/\/$/, ''), SITE).href)
+          .filter(inSitemap)
+          .sort();
+        const body = urls
+          .map((loc) => `<url><loc>${loc}</loc><lastmod>${lastmod(new URL(loc).pathname)}</lastmod></url>`)
+          .join('');
+        writeFileSync(
+          new URL('sitemap.xml', dir),
+          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>\n`,
+        );
+      },
+    },
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://melanocortin.com',
+  site: SITE,
   // Canonical URLs are slash-free; keep routing + sitemap consistent with them.
   trailingSlash: 'never',
-  redirects: { '/tools/selectivity': '/selectivity' },
+  redirects: {
+    '/tools/selectivity': '/selectivity',
+    // Bare receptor slugs are a common guess; send them to the real pages.
+    '/mc1r': '/receptors/mc1r',
+    '/mc2r': '/receptors/mc2r',
+    '/mc3r': '/receptors/mc3r',
+    '/mc4r': '/receptors/mc4r',
+    '/mc5r': '/receptors/mc5r',
+  },
   // Fully static content site: prerender every route to edge-cached HTML.
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is handled by the <Analytics/>
@@ -23,7 +62,7 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: inSitemap,
       // Emit a real <lastmod> per URL from each page's last git commit date.
       // Reader-facing bylines stay year-only by editorial policy; this is a
       // machine-only freshness signal for crawlers.
@@ -36,6 +75,7 @@ export default defineConfig({
         return item;
       },
     }),
+    flatSitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],

@@ -1,0 +1,289 @@
+// Site audit over the BUILT output: routes, link integrity, SEO/sharing meta,
+// JSON-LD structure, heading hierarchy, and (with --axe) axe-core on sample
+// pages. Prints a summary and writes JSON to reports/ (git-ignored).
+//
+//   npm run build && node scripts/audit-site.mjs [--axe] [--json out.json]
+//
+// Exit code is non-zero when any hard check fails, so it can gate CI.
+// Rich-result checks mirror Google's documented required properties for
+// Article, BreadcrumbList and FAQPage; they are a local stand-in for the
+// Rich Results Test, which has no offline/API mode.
+
+import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join, relative, extname, dirname } from 'node:path';
+import { parse } from 'parse5';
+
+const SITE = 'https://melanocortin.com';
+const DIR = ['.vercel/output/static', 'dist'].find((d) => existsSync(d));
+if (!DIR) {
+  console.error('✗ No built output. Run `npm run build` first.');
+  process.exit(2);
+}
+const args = process.argv.slice(2);
+const wantAxe = args.includes('--axe');
+const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
+// Representative pages: an article with FAQ, a receptor page, the interactive tree.
+const AXE_PAGES = ['/alpha-msh', '/receptors/mc1r', '/pomc', '/404'];
+
+const walk = (d) => readdirSync(d).flatMap((n) => {
+  const p = join(d, n);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+const routeOf = (file) => {
+  const r = relative(DIR, file).replace(/\\/g, '/').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+  return '/' + r;
+};
+
+// ---- tiny parse5 helpers -------------------------------------------------
+function* nodes(n) {
+  yield n;
+  for (const c of n.childNodes ?? []) yield* nodes(c);
+  if (n.content) yield* nodes(n.content);
+}
+const attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
+const text = (n) => [...nodes(n)].filter((x) => x.nodeName === '#text').map((x) => x.value).join('');
+
+// ---- load pages ----------------------------------------------------------
+const htmlFiles = walk(DIR).filter((f) => f.endsWith('.html'));
+const assets = new Set(walk(DIR).map((f) => '/' + relative(DIR, f).replace(/\\/g, '/')));
+const pages = htmlFiles.map((file) => {
+  const html = readFileSync(file, 'utf8');
+  const doc = parse(html);
+  const all = [...nodes(doc)];
+  const metas = all.filter((n) => n.nodeName === 'meta');
+  const meta = (k) => metas.find((m) => attr(m, 'name') === k || attr(m, 'property') === k);
+  const ld = all
+    .filter((n) => n.nodeName === 'script' && attr(n, 'type') === 'application/ld+json')
+    .map((n) => {
+      try { return JSON.parse(text(n)); } catch (e) { return { __error: String(e) }; }
+    });
+  return {
+    route: routeOf(file),
+    html,
+    title: text(all.find((n) => n.nodeName === 'title') ?? { childNodes: [] }).trim(),
+    description: attr(meta('description') ?? {}, 'content'),
+    canonical: attr(all.find((n) => n.nodeName === 'link' && attr(n, 'rel') === 'canonical') ?? {}, 'href'),
+    noindex: /noindex/.test(attr(meta('robots') ?? {}, 'content') ?? ''),
+    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
+    tw: Object.fromEntries(['twitter:card', 'twitter:title', 'twitter:image'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
+    ld,
+    hrefs: all.filter((n) => n.nodeName === 'a' && attr(n, 'href') != null).map((n) => attr(n, 'href')),
+    headings: all.filter((n) => /^h[1-6]$/.test(n.nodeName)).map((n) => ({ level: +n.nodeName[1], text: text(n).trim().slice(0, 60) })),
+    bodyText: text(doc).replace(/\s+/g, ' '),
+    hasFaq: all.some((n) => attr(n, 'id') === 'common-questions'),
+  };
+});
+const routes = new Set(pages.map((p) => p.route));
+
+// Vercel routing config: redirects and the 404 fallback.
+const redirects = new Map();
+let notFound = null;
+const cfgPath = join(dirname(DIR), 'config.json');
+if (existsSync(cfgPath)) {
+  for (const r of JSON.parse(readFileSync(cfgPath, 'utf8')).routes ?? []) {
+    const exact = /^\^(\/[\w/.-]+)\$$/.exec(r.src ?? '')?.[1];
+    if (exact && r.status >= 300 && r.status < 400) redirects.set(exact, r.headers?.Location);
+    if (r.src === '^/.*$' && r.status === 404) notFound = r.dest;
+  }
+}
+
+// ---- checks --------------------------------------------------------------
+const problems = [];
+const flag = (route, check, msg) => problems.push({ route, check, msg });
+
+// Links
+const linkStats = { internal: 0, broken: 0, viaRedirect: 0 };
+const inbound = new Map([...routes].map((r) => [r, 0]));
+for (const p of pages) {
+  for (let href of p.hrefs) {
+    href = href.trim();
+    if (/\$\{|\{\{/.test(href)) continue;
+    if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+    if (!href.startsWith('/') || href.startsWith('//')) continue;
+    let path = href.split('#')[0].split('?')[0];
+    if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+    path ||= '/';
+    linkStats.internal++;
+    if (redirects.has(path)) { linkStats.viaRedirect++; flag(p.route, 'link-redirect', `${href} → ${redirects.get(path)}`); path = redirects.get(path); }
+    if (routes.has(path)) { if (path !== p.route) inbound.set(path, inbound.get(path) + 1); continue; }
+    if (assets.has(path)) continue;
+    linkStats.broken++;
+    flag(p.route, 'link-broken', href);
+  }
+}
+const content = pages.filter((p) => !p.noindex);
+const orphans = content.filter((p) => p.route !== '/' && inbound.get(p.route) === 0).map((p) => p.route);
+for (const o of orphans) flag(o, 'orphan', 'no internal inbound links');
+
+// Sitemap / robots
+const sitemapFiles = [...assets].filter((a) => /^\/sitemap[^/]*\.xml$/.test(a));
+const sitemapUrls = new Set();
+for (const f of sitemapFiles) {
+  for (const m of readFileSync(join(DIR, f), 'utf8').matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
+    sitemapUrls.add(new URL(m[1]).pathname);
+    if (!m[2]) flag(new URL(m[1]).pathname, 'sitemap-lastmod', 'missing <lastmod>');
+  }
+}
+if (!assets.has('/sitemap.xml')) flag('/sitemap.xml', 'sitemap', '/sitemap.xml not emitted');
+for (const p of content) if (!sitemapUrls.has(p.route)) flag(p.route, 'sitemap', 'indexable page missing from sitemap');
+for (const u of sitemapUrls) if (!routes.has(u)) flag(u, 'sitemap', 'sitemap URL has no page');
+const robots = assets.has('/robots.txt') ? readFileSync(join(DIR, 'robots.txt'), 'utf8') : '';
+if (!robots) flag('/robots.txt', 'robots', 'missing');
+else if (!/^Sitemap:\s*https:\/\/melanocortin\.com\/sitemap(-index)?\.xml\s*$/m.test(robots)) flag('/robots.txt', 'robots', 'no Sitemap: line for the site sitemap');
+
+// 404
+if (!routes.has('/404')) flag('/404', '404', 'no 404 page');
+if (notFound !== '/404.html') flag('/404', '404', `fallback route is ${notFound ?? 'missing'} (expected /404.html with status 404)`);
+
+// Meta
+const descSeen = new Map();
+for (const p of content) {
+  if (!p.title) flag(p.route, 'title', 'missing');
+  if (!p.description) flag(p.route, 'description', 'missing');
+  else descSeen.set(p.description, [...(descSeen.get(p.description) ?? []), p.route]);
+  if (p.canonical !== SITE + (p.route === '/' ? '/' : p.route)) flag(p.route, 'canonical', `got ${p.canonical}`);
+  for (const [k, v] of Object.entries({ ...p.og, ...p.tw })) if (!v) flag(p.route, 'social', `${k} missing`);
+  const img = p.og['og:image'];
+  if (img && !assets.has(new URL(img).pathname)) flag(p.route, 'social', `og:image ${img} not emitted`);
+}
+for (const [, rs] of descSeen) if (rs.length > 1) for (const r of rs) flag(r, 'description', `duplicate with ${rs.filter((x) => x !== r).join(', ')}`);
+const titleSeen = new Map();
+for (const p of content) titleSeen.set(p.title, [...(titleSeen.get(p.title) ?? []), p.route]);
+for (const [, rs] of titleSeen) if (rs.length > 1) for (const r of rs) flag(r, 'title', `duplicate with ${rs.filter((x) => x !== r).join(', ')}`);
+
+// Structured data
+const types = (p) => p.ld.flatMap((b) => (b['@graph'] ?? [b])).map((x) => x['@type']).flat();
+const nodesOf = (p, t) => p.ld.flatMap((b) => (b['@graph'] ?? [b])).filter((x) => [x['@type']].flat().includes(t));
+const typeCounts = {};
+for (const p of content) {
+  for (const b of p.ld) if (b.__error) flag(p.route, 'jsonld', `unparseable: ${b.__error}`);
+  const ts = types(p);
+  for (const t of ts) typeCounts[t] = (typeCounts[t] ?? 0) + 1;
+  const isArticle = ts.includes('MedicalWebPage');
+  if (isArticle && !ts.includes('Article')) flag(p.route, 'jsonld', 'MedicalWebPage without Article');
+  if (p.route !== '/' && !ts.includes('BreadcrumbList')) flag(p.route, 'jsonld', 'no BreadcrumbList');
+  if (p.hasFaq !== ts.includes('FAQPage')) flag(p.route, 'jsonld', p.hasFaq ? 'FAQ on page but no FAQPage' : 'FAQPage without visible FAQ');
+  if (ts.filter((t) => t === 'FAQPage').length > 1) flag(p.route, 'jsonld', 'more than one FAQPage');
+  // speakable.cssSelector must match something on the page (schema.org validator error otherwise).
+  for (const n of p.ld.flatMap((b) => (b['@graph'] ?? [b]))) {
+    for (const sel of n.speakable?.cssSelector ?? []) {
+      if (!new RegExp(`class="[^"]*\\b${sel.slice(1)}\\b`).test(p.html)) flag(p.route, 'jsonld', `speakable selector ${sel} matches nothing`);
+    }
+  }
+  for (const a of nodesOf(p, 'Article')) {
+    for (const k of ['headline', 'image', 'author', 'dateModified']) if (!a[k]) flag(p.route, 'rich-article', `Article.${k} missing`);
+    if (a.dateModified && Number.isNaN(Date.parse(a.dateModified))) flag(p.route, 'rich-article', 'bad dateModified');
+  }
+  for (const b of nodesOf(p, 'BreadcrumbList')) {
+    b.itemListElement?.forEach((it, i) => {
+      if (it.position !== i + 1 || !it.name) flag(p.route, 'rich-breadcrumb', `item ${i + 1} malformed`);
+      if (i < b.itemListElement.length - 1 && !it.item) flag(p.route, 'rich-breadcrumb', `item ${i + 1} missing item URL`);
+      if (it.item && !routes.has(new URL(it.item).pathname)) flag(p.route, 'rich-breadcrumb', `item ${it.item} does not resolve`);
+    });
+  }
+  for (const f of nodesOf(p, 'FAQPage')) {
+    if (!f.mainEntity?.length) flag(p.route, 'rich-faq', 'no questions');
+    for (const q of f.mainEntity ?? []) {
+      if (q['@type'] !== 'Question' || !q.name || !q.acceptedAnswer?.text) flag(p.route, 'rich-faq', `malformed question "${q.name}"`);
+      if (!p.bodyText.includes(q.name.replace(/\s+/g, ' '))) flag(p.route, 'rich-faq', `question not visible: "${q.name.slice(0, 40)}"`);
+    }
+  }
+}
+
+// Headings: exactly one h1, no skipped levels going down.
+for (const p of content) {
+  const h1 = p.headings.filter((h) => h.level === 1).length;
+  if (h1 !== 1) flag(p.route, 'headings', `${h1} <h1> elements`);
+  let prev = 0;
+  for (const h of p.headings) {
+    if (prev && h.level > prev + 1) flag(p.route, 'headings', `h${prev} → h${h.level} at "${h.text}"`);
+    prev = h.level;
+  }
+}
+
+// ---- axe -----------------------------------------------------------------
+const axe = {};
+if (wantAxe) {
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain' };
+  const server = createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const cands = [p, p + '.html', join(p, 'index.html')];
+    const hit = cands.map((c) => join(DIR, c)).find((f) => existsSync(f) && statSync(f).isFile());
+    if (!hit) { res.writeHead(404, { 'content-type': 'text/html' }); return res.end(readFileSync(join(DIR, '404.html'))); }
+    res.writeHead(200, { 'content-type': mime[extname(hit)] ?? 'application/octet-stream' });
+    res.end(readFileSync(hit));
+  }).listen(0);
+  const port = server.address().port;
+  const { chromium } = await import('playwright-core').catch(() => import('playwright'));
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || (existsSync('/opt/pw-browsers/chromium') ? undefined : undefined) }).catch(() => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }));
+  const axeSrc = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+  for (const theme of ['light', 'dark']) {
+    const ctx = await browser.newContext({ colorScheme: theme });
+    for (const route of AXE_PAGES) {
+      const page = await ctx.newPage();
+      await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'load' });
+      // Drive the interactive components into their open/selected states so
+      // axe (and these assertions) see the states readers actually reach.
+      const faq = page.locator('.faq-toggle').first();
+      if (await faq.count()) {
+        await faq.focus();
+        await page.keyboard.press('Enter');
+        const ok = await faq.evaluate((b) => b.getAttribute('aria-expanded') === 'true' && !document.getElementById(b.getAttribute('aria-controls')).hidden);
+        if (!ok) flag(route, 'a11y-behaviour', 'FAQ button did not expand its panel from the keyboard');
+      } else if (await page.locator('#common-questions').count()) {
+        flag(route, 'a11y-behaviour', 'FAQ is not built from <button> toggles');
+      }
+      if (route === '/pomc') {
+        const hasStatus = (await page.locator('#pomc-status').count()) > 0;
+        if (!hasStatus) flag(route, 'a11y-behaviour', 'no #pomc-status live region');
+        const statusText = async () => (hasStatus ? page.locator('#pomc-status').textContent() : '');
+        await page.locator('.pomc-node').first().focus();
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowDown');
+        const focused = await page.evaluate(() => document.activeElement?.dataset.node);
+        const tabStops = await page.locator('.pomc-node[tabindex="0"]').count();
+        if (!focused || tabStops !== 1) flag(route, 'a11y-behaviour', `tree arrows: focused=${focused} tabStops=${tabStops}`);
+        await page.keyboard.press('Enter');
+        if (!/selected/.test((await statusText()) ?? '')) flag(route, 'a11y-behaviour', 'selection not announced');
+        await page.locator('.tissue-btn').first().click();
+        const t = (await statusText()) ?? '';
+        if (!/selected \(/.test(t)) flag(route, 'a11y-behaviour', `tissue change not announced: "${t}"`);
+        await page.keyboard.press('Tab'); // keyboard focus, so :focus-visible applies
+        const outline = await page.evaluate(() => document.activeElement?.classList.contains('tissue-btn') ? getComputedStyle(document.activeElement).outlineStyle : 'not-a-tissue-button');
+        if (outline === 'none') flag(route, 'a11y-behaviour', 'tissue button has no visible focus');
+      }
+      await page.addScriptTag({ content: axeSrc });
+      const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
+      axe[`${route} (${theme})`] = r;
+      for (const v of r) flag(route, 'axe', `[${theme}] ${v.id} (${v.impact}) ×${v.nodes} e.g. ${v.sample}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  server.close();
+}
+
+// ---- report --------------------------------------------------------------
+const byCheck = {};
+for (const p of problems) byCheck[p.check] = (byCheck[p.check] ?? 0) + 1;
+const summary = {
+  output: DIR,
+  routes: pages.length,
+  indexable: content.length,
+  sitemapFiles,
+  sitemapUrls: sitemapUrls.size,
+  links: linkStats,
+  orphans,
+  jsonLdTypes: typeCounts,
+  problemsByCheck: byCheck,
+};
+console.log(JSON.stringify(summary, null, 2));
+const hard = problems.filter((p) => !['link-redirect'].includes(p.check));
+for (const p of hard) console.log(`  ${p.check.padEnd(16)} ${p.route}  ${p.msg}`);
+if (jsonOut) {
+  mkdirSync(dirname(jsonOut), { recursive: true });
+  writeFileSync(jsonOut, JSON.stringify({ summary, routes: [...routes].sort(), problems, axe }, null, 2));
+}
+process.exit(hard.length ? 1 : 0);
