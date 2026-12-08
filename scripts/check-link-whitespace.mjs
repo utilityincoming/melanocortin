@@ -27,6 +27,9 @@ const CHECKS = [
   { label: 'bold/italic/code glued before a link', re: /<\/(?:em|strong|code|b|i)><a / },
   // A <Cite /> that ends a source line loses the following space ("them.[6]The").
   { label: 'text glued after a citation', re: /<\/sup>[A-Za-z(]/ },
+  // Same JSX line-break loss for emphasis that starts or ends a source line.
+  { label: 'word glued before bold/italic', re: /[A-Za-z,;:]<(?:strong|em|b|i|code|abbr|dfn)>/ },
+  { label: 'word glued after bold/italic', re: /<\/(?:strong|em|b|i|code|abbr|dfn)>[A-Za-z(]/ },
 ];
 // Widen match for a readable report once a line is known to offend.
 const REPORT = [
@@ -34,6 +37,8 @@ const REPORT = [
   /<\/a>[A-Za-z0-9(]/g,
   /<\/(?:em|strong|code|b|i)><a [^>]*>[^<]*<\/a>/g,
   /\[\d+\]<\/a>\s*<\/sup>[A-Za-z(][^<]{0,30}/g,
+  /[A-Za-z,;:]<(?:strong|em|b|i|code|abbr|dfn)>[^<]{0,30}/g,
+  /[^<>\s]{0,20}<\/(?:strong|em|b|i|code|abbr|dfn)>[A-Za-z(][^<\s]{0,20}/g,
 ];
 
 function walk(dir) {
@@ -60,7 +65,7 @@ for (const file of walk(DIR)) {
 }
 
 if (hits) {
-  console.error(`\n✗ ${hits} glued inline link(s) or citation(s) found. Add {' '} around the link or after the <Cite /> in the source ` +
+  console.error(`\n✗ ${hits} glued inline link(s), citation(s) or emphasis found. Add {' '} at the source line break next to the element ` +
     `(see the hero <h1> or scripts/check-link-whitespace.mjs header).`);
   process.exit(1);
 }
