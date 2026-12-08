@@ -25,12 +25,15 @@ const CHECKS = [
   { label: 'word/punctuation glued before a link', re: /[A-Za-z0-9,.:;)]<a / },
   { label: 'word glued after a link', re: /<\/a>[A-Za-z0-9(]/ },
   { label: 'bold/italic/code glued before a link', re: /<\/(?:em|strong|code|b|i)><a / },
+  // A <Cite /> that ends a source line loses the following space ("them.[6]The").
+  { label: 'text glued after a citation', re: /<\/sup>[A-Za-z(]/ },
 ];
 // Widen match for a readable report once a line is known to offend.
 const REPORT = [
   /[A-Za-z0-9,.:;)]<a [^>]*>[^<]*<\/a>/g,
   /<\/a>[A-Za-z0-9(]/g,
   /<\/(?:em|strong|code|b|i)><a [^>]*>[^<]*<\/a>/g,
+  /\[\d+\]<\/a>\s*<\/sup>[A-Za-z(][^<]{0,30}/g,
 ];
 
 function walk(dir) {
@@ -57,7 +60,7 @@ for (const file of walk(DIR)) {
 }
 
 if (hits) {
-  console.error(`\n✗ ${hits} glued inline link(s) found. Add {' '} around the link in the source ` +
+  console.error(`\n✗ ${hits} glued inline link(s) or citation(s) found. Add {' '} around the link or after the <Cite /> in the source ` +
     `(see the hero <h1> or scripts/check-link-whitespace.mjs header).`);
   process.exit(1);
 }
