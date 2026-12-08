@@ -273,6 +273,36 @@ if (wantAxe) {
         const outline = await page.evaluate(() => document.activeElement?.classList.contains('tissue-btn') ? getComputedStyle(document.activeElement).outlineStyle : 'not-a-tissue-button');
         if (outline === 'none') flag(route, 'a11y-behaviour', 'tissue button has no visible focus');
       }
+      // Keyboard checks for the other interactive tools: pressing a control
+      // must update its pressed state and a short status announcement.
+      const pressAndRead = async (selector, statusSel) => {
+        const control = page.locator(selector).first();
+        await control.focus();
+        await page.keyboard.press('Enter');
+        return {
+          pressed: await control.getAttribute('aria-pressed'),
+          status: ((await page.locator(statusSel).textContent().catch(() => '')) ?? '').trim(),
+        };
+      };
+      if (route === '/explorer') {
+        if (await page.locator('#ex-detail[aria-live]').count()) flag(route, 'a11y-behaviour', 'whole detail panel is live');
+        for (const sel of ['.ex-lig', '.ex-head[data-receptor="MC4R"]']) {
+          const r = await pressAndRead(sel, '#ex-status');
+          if (r.pressed !== 'true' || !/selected/.test(r.status)) flag(route, 'a11y-behaviour', `${sel}: pressed=${r.pressed} status="${r.status}"`);
+        }
+      }
+      if (route === '/selectivity') {
+        const r = await pressAndRead('.sv-pick[data-pick="a-msh"]', '#sv-status');
+        if (r.pressed !== 'true' || !/selected/.test(r.status)) flag(route, 'a11y-behaviour', `ligand pick: pressed=${r.pressed} status="${r.status}"`);
+      }
+      if (route === '/dose-curve') {
+        const slider = page.locator('#dose');
+        const before = await page.locator('#dose-val').textContent();
+        await slider.focus();
+        await page.keyboard.press('ArrowRight');
+        const after = await page.locator('#dose-val').textContent();
+        if ((await slider.isDisabled()) || before === after) flag(route, 'a11y-behaviour', `dose slider: value text "${before}" → "${after}"`);
+      }
       await page.addScriptTag({ content: axeSrc });
       const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
       axe[`${route} (${theme})`] = r;
