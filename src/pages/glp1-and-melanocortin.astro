@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
+import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 
 const references = [
@@ -32,6 +33,26 @@ const references = [
     source: 'Nat Neurosci. 19(2):206–219.',
     year: '2016',
     url: 'https://pubmed.ncbi.nlm.nih.gov/26814590/',
+  },
+];
+
+// Every answer restates a claim made and cited in the body above; no new claims.
+const faqs = [
+  {
+    q: 'Do GLP-1 drugs act on melanocortin receptors?',
+    a: 'Not directly. GLP-1 receptor agonists such as liraglutide and semaglutide act on the GLP-1 receptor. In the arcuate nucleus of the hypothalamus they stimulate appetite-suppressing POMC/CART neurons and, through GABAergic interneurons, inhibit hunger-driving AgRP/NPY neurons — so they work upstream of, or in parallel to, the melanocortin receptor MC4R.',
+  },
+  {
+    q: 'How does MC4R control appetite?',
+    a: 'POMC neurons cut pro-opiomelanocortin into α-MSH, which activates MC4R on neurons in the paraventricular nucleus to promote satiety. AgRP neurons oppose this: AgRP is an antagonist and inverse agonist at MC4R that blocks α-MSH signaling.',
+  },
+  {
+    q: 'How is an MC4R agonist different from a GLP-1 drug?',
+    a: 'A direct MC4R agonist such as setmelanotide skips the upstream leptin–POMC step and activates MC4R itself. That matters when the upstream signal is broken altogether, as in monogenic obesity caused by POMC, PCSK1 or LEPR deficiency.',
+  },
+  {
+    q: 'What does leptin resistance have to do with MC4R?',
+    a: 'In common obesity, circulating leptin is high but hypothalamic leptin signaling is blunted. Because leptin acts upstream of POMC, that resistance leaves POMC/MC4R tone under-activated.',
   },
 ];
 ---
@@ -171,6 +192,8 @@ const references = [
     therapies with direct melanocortin modulation offers additive weight loss
     in polygenic or hypothalamic obesity.
   </p>
+
+  <FAQ items={faqs} />
 
   <RelatedPages slug="glp1-and-melanocortin" />
 
