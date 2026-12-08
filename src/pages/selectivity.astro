@@ -96,6 +96,8 @@ const datasetLd = {
       </div>
     </div>
 
+    <p id="sv-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
     <!-- Fingerprint panels (one per ligand; only the active one is shown) -->
     <div class="not-prose mt-6">
       {
@@ -131,7 +133,7 @@ const datasetLd = {
         {
           spectrum.map((l) => (
             <li>
-              <button type="button" class="sv-srow" data-pick={l.id}>
+              <button type="button" class="sv-srow" data-pick={l.id} aria-pressed={l.id === defaultId ? 'true' : 'false'}>
                 <span class="sv-sname">{l.name}</span>
                 <span class={`sv-schip v-${l.verdict}`}>{l.verdictLabel}</span>
                 <span class="sv-sfold font-mono">{l.window ? l.windowDisplay : '—'}</span>
@@ -287,9 +289,23 @@ const datasetLd = {
   const defaultId: string = defEl ? (JSON.parse(defEl.textContent || '{}').defaultId ?? '') : '';
 
   function pressed(id: string) {
-    document.querySelectorAll<HTMLElement>('.sv-pick[data-pick]').forEach((b) =>
+    document.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) =>
       b.setAttribute('aria-pressed', b.dataset.pick === id ? 'true' : 'false')
     );
+  }
+
+  // Short summary from the spectrum row: name, verdict, fold window, target.
+  const status = document.getElementById('sv-status')!;
+  function announce(id: string) {
+    const row = document.querySelector<HTMLElement>(`.sv-srow[data-pick="${id}"]`);
+    const part = (cls: string) => row?.querySelector(cls)?.textContent?.trim() ?? '';
+    const fold = part('.sv-sfold');
+    const target = part('.sv-starget');
+    status.textContent = [
+      `${part('.sv-sname')} selected: ${part('.sv-schip')}`,
+      fold && fold !== '—' ? `${fold} window` : '',
+      target ? `strongest at ${target}` : '',
+    ].filter(Boolean).join(', ') + '.';
   }
 
   function show(id: string) {
@@ -306,6 +322,7 @@ const datasetLd = {
       if (!ids.has(id)) return;
       setToolQuery({ ligand: id });
       show(id);
+      announce(id);
       if (b.classList.contains('sv-srow')) {
         document.querySelector(`[data-slot="${id}"]`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
       }

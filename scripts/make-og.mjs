@@ -93,6 +93,6 @@ const only = process.argv.slice(2);
 const todo = only.length ? jobs.filter((j) => only.includes(j.name)) : jobs;
 
 for (const j of todo) {
-  await sharp(Buffer.from(j.svg)).png().toFile(`public/og/${j.name}.png`);
+  await sharp(Buffer.from(j.svg)).png({ palette: true, colours: 256, effort: 10, compressionLevel: 9, dither: 1 }).toFile(`public/og/${j.name}.png`);
 }
 console.log(`OG cards written: ${todo.length} → public/og/`);
