@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs",
+    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node scripts/audit-site.mjs",
     "check:ws": "node scripts/check-link-whitespace.mjs",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:graph": "node scripts/check-related-graph.mjs",
@@ -23,7 +23,9 @@
     "check:ui": "node scripts/check-reference-ui.mjs",
     "consistency:report": "node scripts/check-consistency.mjs --report",
     "check:performance": "node scripts/verify-mobile-performance.mjs",
-    "check:design": "node scripts/verify-reference-design.mjs"
+    "check:design": "node scripts/verify-reference-design.mjs",
+    "check:site": "node scripts/audit-site.mjs",
+    "check:a11y": "node scripts/audit-site.mjs --axe"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.4",

@@ -217,6 +217,34 @@ if (wantAxe) {
     for (const route of AXE_PAGES) {
       const page = await ctx.newPage();
       await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'load' });
+      // Drive the interactive components into their open/selected states so
+      // axe (and these assertions) see the states readers actually reach.
+      const faq = page.locator('.faq-toggle').first();
+      if (await faq.count()) {
+        await faq.focus();
+        await page.keyboard.press('Enter');
+        const ok = await faq.evaluate((b) => b.getAttribute('aria-expanded') === 'true' && !document.getElementById(b.getAttribute('aria-controls')).hidden);
+        if (!ok) flag(route, 'a11y-behaviour', 'FAQ button did not expand its panel from the keyboard');
+      } else if (await page.locator('#common-questions').count()) {
+        flag(route, 'a11y-behaviour', 'FAQ is not built from <button> toggles');
+      }
+      if (route === '/pomc') {
+        const statusText = () => page.locator('#pomc-status').textContent();
+        await page.locator('.pomc-node').first().focus();
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowDown');
+        const focused = await page.evaluate(() => document.activeElement?.dataset.node);
+        const tabStops = await page.locator('.pomc-node[tabindex="0"]').count();
+        if (!focused || tabStops !== 1) flag(route, 'a11y-behaviour', `tree arrows: focused=${focused} tabStops=${tabStops}`);
+        await page.keyboard.press('Enter');
+        if (!/selected/.test((await statusText()) ?? '')) flag(route, 'a11y-behaviour', 'selection not announced');
+        await page.locator('.tissue-btn').first().click();
+        const t = (await statusText()) ?? '';
+        if (!/selected \(/.test(t)) flag(route, 'a11y-behaviour', `tissue change not announced: "${t}"`);
+        await page.keyboard.press('Tab'); // keyboard focus, so :focus-visible applies
+        const outline = await page.evaluate(() => document.activeElement?.classList.contains('tissue-btn') ? getComputedStyle(document.activeElement).outlineStyle : 'not-a-tissue-button');
+        if (outline === 'none') flag(route, 'a11y-behaviour', 'tissue button has no visible focus');
+      }
       await page.addScriptTag({ content: axeSrc });
       const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
       axe[`${route} (${theme})`] = r;
