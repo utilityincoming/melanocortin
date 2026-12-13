@@ -12,7 +12,7 @@
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, relative, extname, dirname } from 'node:path';
-import { parse } from 'parse5';
+import { parse, parseFragment } from 'parse5';
 
 const SITE = 'https://melanocortin.com';
 const DIR = ['.vercel/output/static', 'dist'].find((d) => existsSync(d));
@@ -44,6 +44,7 @@ function* nodes(n) {
 }
 const attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
 const text = (n) => [...nodes(n)].filter((x) => x.nodeName === '#text').map((x) => x.value).join('');
+const normalized = (s) => s.replace(/\s+/g, ' ').trim();
 
 // ---- load pages ----------------------------------------------------------
 const htmlFiles = walk(DIR).filter((f) => f.endsWith('.html'));
@@ -66,16 +67,25 @@ const pages = htmlFiles.map((file) => {
     description: attr(meta('description') ?? {}, 'content'),
     canonical: attr(all.find((n) => n.nodeName === 'link' && attr(n, 'rel') === 'canonical') ?? {}, 'href'),
     noindex: /noindex/.test(attr(meta('robots') ?? {}, 'content') ?? ''),
-    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
+    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     tw: Object.fromEntries(['twitter:card', 'twitter:title', 'twitter:image'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     ld,
+    ids: new Set(all.map((n) => attr(n, 'id')).filter(Boolean)),
     hrefs: all.filter((n) => n.nodeName === 'a' && attr(n, 'href') != null).map((n) => attr(n, 'href')),
     headings: all.filter((n) => /^h[1-6]$/.test(n.nodeName)).map((n) => ({ level: +n.nodeName[1], text: text(n).trim().slice(0, 60) })),
-    bodyText: text(doc).replace(/\s+/g, ' '),
-    hasFaq: all.some((n) => attr(n, 'id') === 'common-questions'),
+    hasFaq: all.some((n) => attr(n, 'id') === 'common-questions' ||
+      (/^h[1-6]$/.test(n.nodeName) && normalized(text(n)) === 'Common questions')),
+    // Compare the disclosure controls and their panels directly. Document text
+    // also contains the JSON-LD script, so it can match a missing question.
+    faq: all.filter((n) => attr(n, 'class')?.split(/\s+/).includes('faq-toggle')).map((button) => {
+      const label = button.childNodes.find((n) => n.nodeName === 'span');
+      const panel = all.find((n) => attr(n, 'data-faq-panel') != null && attr(n, 'id') === attr(button, 'aria-controls'));
+      return { question: label && normalized(text(label)), answer: panel && normalized(text(panel)) };
+    }),
   };
 });
 const routes = new Set(pages.map((p) => p.route));
+const idsByRoute = new Map(pages.map((p) => [p.route, p.ids]));
 
 // Vercel routing config: redirects and the 404 fallback.
 const redirects = new Map();
@@ -101,13 +111,23 @@ for (const p of pages) {
     href = href.trim();
     if (/\$\{|\{\{/.test(href)) continue;
     if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+    if (href.startsWith('#') || href.startsWith('?')) href = p.route + href;
     if (!href.startsWith('/') || href.startsWith('//')) continue;
     let path = href.split('#')[0].split('?')[0];
     if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
     path ||= '/';
     linkStats.internal++;
     if (redirects.has(path)) { linkStats.viaRedirect++; flag(p.route, 'link-redirect', `${href} → ${redirects.get(path)}`); path = redirects.get(path); }
-    if (routes.has(path)) { if (path !== p.route) inbound.set(path, inbound.get(path) + 1); continue; }
+    if (routes.has(path)) {
+      if (path !== p.route) inbound.set(path, inbound.get(path) + 1);
+      // A valid route can still point to a renamed figure, record or section.
+      const hash = new URL(href, SITE).hash.slice(1).split(':~:')[0];
+      if (hash && !idsByRoute.get(path).has(decodeURIComponent(hash))) {
+        linkStats.broken++;
+        flag(p.route, 'link-fragment', href);
+      }
+      continue;
+    }
     if (assets.has(path)) continue;
     linkStats.broken++;
     flag(p.route, 'link-broken', href);
@@ -119,19 +139,42 @@ for (const o of orphans) flag(o, 'orphan', 'no internal inbound links');
 
 // Sitemap / robots
 const sitemapFiles = [...assets].filter((a) => /^\/sitemap[^/]*\.xml$/.test(a));
-const sitemapUrls = new Set();
-for (const f of sitemapFiles) {
-  for (const m of readFileSync(join(DIR, f), 'utf8').matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
-    sitemapUrls.add(new URL(m[1]).pathname);
-    if (!m[2]) flag(new URL(m[1]).pathname, 'sitemap-lastmod', 'missing <lastmod>');
+// Check the two entry points independently. Combining them can hide a
+// missing URL in the flat sitemap advertised by robots.txt.
+const canonicals = new Set(content.map(p => p.canonical));
+function checkSitemap(name, files) {
+  const urls = new Set();
+  for (const file of files) {
+    if (!assets.has(file)) {
+      flag(name, 'sitemap', `missing ${file}`);
+      continue;
+    }
+    const xml = readFileSync(join(DIR, file), 'utf8');
+    for (const [, loc, date] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
+      if (urls.has(loc)) flag(file, 'sitemap', `duplicate URL ${loc}`);
+      if (!canonicals.has(loc)) flag(file, 'sitemap', `noncanonical URL ${loc}`);
+      if (!date || Number.isNaN(Date.parse(date))) flag(file, 'sitemap-lastmod', `invalid or missing date for ${loc}`);
+      urls.add(loc);
+    }
   }
+  for (const url of canonicals) if (!urls.has(url)) flag(name, 'sitemap', `missing ${url}`);
+  return urls;
 }
-if (!assets.has('/sitemap.xml')) flag('/sitemap.xml', 'sitemap', '/sitemap.xml not emitted');
-for (const p of content) if (!sitemapUrls.has(p.route)) flag(p.route, 'sitemap', 'indexable page missing from sitemap');
-for (const u of sitemapUrls) if (!routes.has(u)) flag(u, 'sitemap', 'sitemap URL has no page');
+const sitemapUrls = checkSitemap('/sitemap.xml', ['/sitemap.xml']);
+const index = '/sitemap-index.xml';
+const indexXml = assets.has(index) ? readFileSync(join(DIR, index), 'utf8') : '';
+const parts = [];
+for (const [, loc] of indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = loc.slice(SITE.length);
+  if (loc.startsWith(SITE) && /^\/sitemap-\d+\.xml$/.test(path)) parts.push(path);
+  else flag(index, 'sitemap', `unexpected sitemap URL ${loc}`);
+}
+if (!parts.length) flag(index, 'sitemap', 'missing or empty index');
+else checkSitemap(index, parts);
 const robots = assets.has('/robots.txt') ? readFileSync(join(DIR, 'robots.txt'), 'utf8') : '';
-if (!robots) flag('/robots.txt', 'robots', 'missing');
-else if (!/^Sitemap:\s*https:\/\/melanocortin\.com\/sitemap(-index)?\.xml\s*$/m.test(robots)) flag('/robots.txt', 'robots', 'no Sitemap: line for the site sitemap');
+if (!/^Sitemap:\s*https:\/\/melanocortin\.com\/sitemap\.xml\s*$/m.test(robots)) {
+  flag('/robots.txt', 'robots', 'missing reference to the flat sitemap');
+}
 
 // 404
 if (!routes.has('/404')) flag('/404', '404', 'no 404 page');
@@ -145,6 +188,9 @@ for (const p of content) {
   else descSeen.set(p.description, [...(descSeen.get(p.description) ?? []), p.route]);
   if (p.canonical !== SITE + (p.route === '/' ? '/' : p.route)) flag(p.route, 'canonical', `got ${p.canonical}`);
   for (const [k, v] of Object.entries({ ...p.og, ...p.tw })) if (!v) flag(p.route, 'social', `${k} missing`);
+  for (const [key, value] of Object.entries({ title: p.title, description: p.description, url: p.canonical })) {
+    if (p.og[`og:${key}`] !== value) flag(p.route, 'social', `og:${key} differs from page metadata`);
+  }
   const img = p.og['og:image'];
   if (img && !assets.has(new URL(img).pathname)) flag(p.route, 'social', `og:image ${img} not emitted`);
 }
@@ -195,10 +241,17 @@ for (const p of content) {
     });
   }
   for (const f of nodesOf(p, 'FAQPage')) {
-    if (!f.mainEntity?.length) flag(p.route, 'rich-faq', 'no questions');
-    for (const q of f.mainEntity ?? []) {
-      if (q['@type'] !== 'Question' || !q.name || !q.acceptedAnswer?.text) flag(p.route, 'rich-faq', `malformed question "${q.name}"`);
-      if (!p.bodyText.includes(q.name.replace(/\s+/g, ' '))) flag(p.route, 'rich-faq', `question not visible: "${q.name.slice(0, 40)}"`);
+    if (!Array.isArray(f.mainEntity) || !f.mainEntity.length || f.mainEntity.length !== p.faq.length) {
+      flag(p.route, 'rich-faq', 'missing questions or count differs from visible FAQ');
+      continue;
+    }
+    for (const [i, q] of f.mainEntity.entries()) {
+      const a = q?.acceptedAnswer;
+      if (q?.['@type'] !== 'Question' || a?.['@type'] !== 'Answer' || !p.faq[i].question || !p.faq[i].answer ||
+          typeof q.name !== 'string' || normalized(q.name) !== p.faq[i].question ||
+          typeof a.text !== 'string' || normalized(text(parseFragment(a.text))) !== p.faq[i].answer) {
+        flag(p.route, 'rich-faq', `item ${i + 1} malformed or differs from visible FAQ`);
+      }
     }
   }
 }
