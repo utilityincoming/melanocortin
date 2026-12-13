@@ -1,7 +1,9 @@
 // Melanocortin therapeutics pipeline — a dated snapshot.
-// Pipeline information dates quickly; verified against current sources and
-// reviewed at the year shown on the page. `stage` is the furthest reached.
-//
+// Advance the snapshot year only after an editorial review of the programs.
+// Keep event dates in the changelog separate from this year and build dates.
+import type { pipelineChangelog } from './pipeline-changelog';
+export const snapshotYear = '2026';
+
 // Coverage convention: an `href` that is not the agent's own page is a backlog
 // candidate. Shared on purpose, until each has a distinct citeable story:
 //   /glp1-appetite        bremelanotide + tirzepatide, PL-7737
@@ -14,30 +16,50 @@
 // When a row earns its own page, point `href` at it in the same change.
 export const stages = ['Preclinical', 'Phase 1', 'Phase 2', 'Phase 3', 'Approved'] as const;
 
-export type Status = 'approved' | 'active' | 'discontinued';
-
-export interface PipelineEntry {
+export type PipelineEntry = {
   name: string;
   target: string;
   indication: string;
   sponsor: string;
-  stage: number; // index into `stages` (furthest reached)
-  status: Status;
-  since?: string; // approval year, year-only by site policy
+  // Link by event ID, since separate programs can share a drug profile.
+  milestone?: (typeof pipelineChangelog)[number]['id'];
   note?: string;
   href?: string;
-}
+} & (
+  | { status: 'approved'; stage: 4; since: `${number}` }
+  | { status: 'active' | 'discontinued'; stage: 0 | 2 | 3; since?: never }
+  | { status: 'active' | 'discontinued'; stage: 1; combinedPhase?: 'Phase 1/2'; since?: never }
+);
+export type Status = PipelineEntry['status'];
+
+// Group a combined Phase 1/2 study with early programs in the chart. Keep
+// the sponsor's exact phase in the badge, comparison tables and FAQs.
+export const stageLabel = (entry: PipelineEntry) =>
+  entry.stage === 1 && entry.combinedPhase ? entry.combinedPhase : stages[entry.stage];
+
+export const rm718 = {
+  name: 'RM-718',
+  target: 'MC4R agonist (MC1R-sparing)',
+  indication: 'Acquired hypothalamic obesity',
+  sponsor: 'Rhythm',
+  stage: 1,
+  combinedPhase: 'Phase 1/2',
+  status: 'active',
+  milestone: 'rm-718-part-c-update',
+  href: '/bivamelagon#rm-718',
+} satisfies PipelineEntry;
 
 export const pipeline: PipelineEntry[] = [
   {
     name: 'Setmelanotide',
+    milestone: 'setmelanotide-hypothalamic-obesity-approval',
     target: 'MC4R agonist',
     indication: 'Rare genetic & hypothalamic obesity',
     sponsor: 'Rhythm',
     stage: 4,
     status: 'approved',
     since: '2020',
-    note: 'Label expanded to acquired hypothalamic obesity in 2026 on Phase 3 TRANSCEND — an 18.4% placebo-adjusted BMI reduction at 52 weeks',
+    note: 'Label expanded to acquired hypothalamic obesity in 2026. The sponsor’s TRANSCEND report (N=142) gives a difference of 18.4 percentage points in mean BMI change at 52 weeks',
     href: '/setmelanotide',
   },
   {
@@ -122,6 +144,7 @@ export const pipeline: PipelineEntry[] = [
   },
   {
     name: 'Bivamelagon (LB54640)',
+    milestone: 'bivamelagon-phase-2-results',
     target: 'Oral MC4R agonist',
     indication: 'Acquired hypothalamic & genetic obesity',
     sponsor: 'Rhythm',
@@ -130,16 +153,7 @@ export const pipeline: PipelineEntry[] = [
     note: 'Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026',
     href: '/bivamelagon',
   },
-  {
-    name: 'RM-718',
-    target: 'MC4R agonist (MC1R-sparing)',
-    indication: 'Acquired hypothalamic obesity',
-    sponsor: 'Rhythm',
-    stage: 2,
-    status: 'active',
-    note: 'Once-weekly and engineered to spare MC1R; preliminary Phase 2 data (2026) showed an 11.6% BMI reduction with no generalized hyperpigmentation',
-    href: '/bivamelagon',
-  },
+  rm718,
   {
     name: 'Mifomelatide (TCMCB07)',
     target: 'MC3R/MC4R antagonist',
@@ -192,6 +206,7 @@ export const pipeline: PipelineEntry[] = [
   },
   {
     name: 'Atumelnant (CRN04894)',
+    milestone: 'atumelnant-calm-cah-phase-3-start',
     target: 'Oral MC2R antagonist',
     indication: 'Congenital adrenal hyperplasia · ACTH-dependent Cushing’s',
     sponsor: 'Crinetics',

@@ -49,14 +49,14 @@ const matcher = names => new RegExp('\\b(?:' + [...names].sort((a,b)=>b.length-a
 for (const name of trials) if (/^MC[1-5]R$/.test(name) || drugs.has(name.toLowerCase())) trials.delete(name);
 const drugRE = matcher(drugs);
 const trialRE = new RegExp(matcher(trials).source,'g');
-const units = /([+−-]?\d+(?:\.\d+)?)\s*(%|percent\b|weeks?\b|months?\b|years?\b|days?\b|patients?\b|participants?\b|subjects?\b)|\b[Nn]\s*=\s*(\d+)|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:\d{1,2},?\s+)?(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b/g;
+const units = /([+−-]?\d+(?:\.\d+)?)\s*(%|percent\b|percentage points?\b|weeks?\b|months?\b|years?\b|days?\b|patients?\b|participants?\b|subjects?\b)|\b[Nn]\s*=\s*(\d+)|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:\d{1,2},?\s+)?(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b/g;
 for (const b of blocks) {
   const names = new Set(b.text.match(trialRE)?.map(x=>x.toUpperCase()));
   for(const id of b.text.match(/\bNCT\d{8}\b/g) ?? []) names.add(id);
   for(const name of names) for (const m of b.text.matchAll(units)) {
     const unit=m[2]?.toLowerCase();
     const field=m[3] || /patient|participant|subject/.test(unit ?? '') ? 'sample size' :
-      !unit ? 'reported date' : /%|percent/.test(unit) ? 'percentage' : 'duration ('+unit.replace(/s$/,'')+')';
+      !unit ? 'reported date' : unit.startsWith('percentage point') ? 'percentage points' : /%|percent/.test(unit) ? 'percentage' : 'duration ('+unit.replace(/s$/,'')+')';
     record(name,field,m[3] ?? m[1] ?? m[0],b);
   }
   const mentions=[...new Set((b.text.match(drugRE) ?? []).map(x=>x.toLowerCase()))];
@@ -69,7 +69,7 @@ for (const b of blocks) {
     if(receptors.length) record(mentions[0],'receptors mentioned in target context',receptors.join(', '),b);
   }
 }
-const report=['# Cross-page consistency review','','Generated from prerendered article text and reference entries. Rows are candidates for editorial comparison. Different arms, indications, endpoints, jurisdictions, approximation and follow-up times can legitimately differ. A section link locates an uncited passage. A reference link locates the attached source.','','## TRANSCEND','','The setmelanotide page gives −19.8% placebo-adjusted BMI separation at 52 weeks. The pipeline entry gives 18.4% at 52 weeks. Review the analysis populations, treatment arms and cited sources before deciding whether either passage needs a change. The figures below retain their published signs.','','## Candidate differences',''];
+const report=['# Cross-page consistency review','','Generated from prerendered article text and reference entries. Rows are candidates for editorial comparison. Different arms, indications, endpoints, jurisdictions, approximation and follow-up times can legitimately differ. A section link locates an uncited passage. A reference link locates the attached source.','','## TRANSCEND','','The [published analysis](https://melanocortin.com/setmelanotide#ref-7) reports 120 participants and a difference of 19.8 percentage points in mean BMI change at 52 weeks. The [sponsor’s approval announcement](https://melanocortin.com/pipeline#ref-3) reports 142 participants and a difference of 18.4 percentage points. Retain the participant count and source with each estimate.','','## Candidate differences',''];
 const signatures=new Set();
 for(const [key, rows] of [...groups].sort(([a],[b])=>a.localeCompare(b))) {
   if(new Set(rows.map(r=>r.path)).size<2 || new Set(rows.map(r=>r.value)).size<2) continue;

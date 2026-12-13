@@ -1,4 +1,6 @@
 ---
+import { rm718, stageLabel } from '../../data/pipeline';
+import { rhythmQ1, setmelanotideApproval } from '../../data/pipeline-changelog';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ReceptorFacts from '../../components/ReceptorFacts.astro';
 import Cite from '../../components/Cite.astro';
@@ -27,7 +29,7 @@ const faqs = [
   },
   {
     q: 'What MC4R agonist drugs exist?',
-    a: 'Setmelanotide (Imcivree) is the approved MC4R agonist drug, used for POMC/PCSK1/LEPR-deficiency obesity, Bardet–Biedl syndrome, and acquired hypothalamic obesity. Bremelanotide (Vyleesi) also acts through MC4R, for sexual dysfunction. In trials: the oral small molecule bivamelagon (Phase 2; Phase 3 expected by year-end 2026), the MC1R-sparing peptide RM-718 (Phase 1), and PL-7737 (early, leptin-receptor-deficiency obesity).',
+    a: `Setmelanotide (Imcivree) is the approved MC4R agonist drug, used for POMC/PCSK1/LEPR-deficiency obesity, Bardet–Biedl syndrome, and acquired hypothalamic obesity. Bremelanotide (Vyleesi) also acts through MC4R, for sexual dysfunction. Investigational agents include bivamelagon, RM-718 and PL-7737. In May 2026, Rhythm described Part C of the RM-718 study in acquired hypothalamic obesity as ${stageLabel(rm718)}.`,
   },
 ];
 
@@ -93,14 +95,17 @@ const references = [
     year: '2019',
     url: 'https://pubmed.ncbi.nlm.nih.gov/31700171/',
   },
+  rhythmQ1,
+  setmelanotideApproval,
 ];
 ---
 
 <PageLayout
   title="MC4R — the appetite rheostat"
+  seoTitle="MC4R, appetite regulation and genetic obesity"
   kicker="Receptor · Melanocortin 4 receptor"
   description="MC4R (melanocortin 4 receptor) is the brain receptor that regulates appetite and body weight: α-MSH activates it to promote satiety, while AgRP reduces its signaling. Its loss is the commonest single-gene cause of severe obesity, and it is the target of setmelanotide."
-  seoDescription="MC4R is the brain's controller of appetite and body weight. Its loss is the commonest single-gene cause of severe obesity — the target of setmelanotide."
+  seoDescription="How α-MSH and AgRP influence melanocortin 4 receptor signaling, why MC4R variants can cause early-onset obesity and where setmelanotide acts."
   thread="Here the system turns inward — the same protective logic used not to shield the body from the world, but to keep it in balance with its own hunger."
   updated="2026"
   about={[
@@ -185,10 +190,10 @@ const references = [
   </p>
   <p>
     It was first approved by the FDA in November 2020 for obesity due to POMC,
-    PCSK1, or LEPR deficiency, extended in 2022 to <a href="/bardet-biedl">Bardet–Biedl syndrome</a>, and in
-    2026 to acquired hypothalamic obesity.<Cite n={4} /> Dosing and eligibility are
-    clinical decisions; this page describes mechanism, not treatment. See the{' '}
-    <a href="/therapeutics">therapeutics section</a> for the full profile.
+    PCSK1, or LEPR deficiency and extended in 2022 to <a href="/bardet-biedl">Bardet–Biedl syndrome</a>.<Cite n={4} />{' '}
+    In 2026, the FDA added <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>.<Cite n={10} />{' '}
+    This page is for education only. See the{' '}
+    <a href="/setmelanotide">setmelanotide profile</a> for the trial evidence.
   </p>
 
   <h2>Which drugs target MC4R?</h2>
@@ -197,10 +202,10 @@ const references = [
     dysfunction</a>, and a small field of next-generation agonists is in trials. Setmelanotide
     (Imcivree) is the reference MC4R agonist drug — approved in 2020 for POMC, PCSK1, and
     LEPR-deficiency obesity, extended to Bardet–Biedl syndrome in 2022 and to acquired
-    hypothalamic obesity in 2026.<Cite n={4} /> The rest of the list is where the frontier
+    hypothalamic obesity in 2026.<Cite n={4} /><Cite n={10} /> The rest of the list is where the frontier
     is heading: oral small molecules and MC1R-sparing peptides.<Cite n={2} />
   </p>
-  <div class="not-prose my-8 overflow-x-auto">
+  <div tabindex="0" role="region" aria-label="MC4R agonists" class="not-prose my-8 overflow-x-auto">
     <table class="w-full border-collapse text-sm">
       <caption class="sr-only">Which drugs target MC4R?</caption>
       <thead>
@@ -231,10 +236,10 @@ const references = [
           <td class="py-2 text-[var(--text)]">Acquired hypothalamic obesity</td>
         </tr>
         <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">RM-718</td>
+          <td class="py-2 pr-4 font-medium text-[var(--text)]"><a href="/pipeline#stage-rm-718">RM-718</a></td>
           <td class="py-2 pr-4 text-[var(--text)]">Subcutaneous (weekly)</td>
-          <td class="py-2 pr-4 text-[var(--text)]">Phase 1</td>
-          <td class="py-2 text-[var(--text)]">Next-gen, MC1R-sparing</td>
+          <td class="py-2 pr-4 text-[var(--text)]">{stageLabel(rm718)}, Part C (May 2026)<Cite n={references.indexOf(rhythmQ1) + 1} /></td>
+          <td class="py-2 text-[var(--text)]"><a href="/hypothalamic-obesity">{rm718.indication}</a></td>
         </tr>
         <tr>
           <td class="py-2 pr-4 font-medium text-[var(--text)]">PL-7737</td>

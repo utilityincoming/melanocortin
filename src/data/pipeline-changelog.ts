@@ -1,4 +1,33 @@
 // Dates mark the documented event, not the date the site added the entry.
+// Keep IDs stable for inbound links. Use the indication from the source record.
+interface Milestone {
+  id: string;
+  date: `${number}-${number}-${number}`;
+  drug: string;
+  href: `/${string}`;
+  indication: string;
+  milestone: string;
+  summary: string;
+  source: string;
+  sourceUrl: `https://${string}`;
+}
+
+export const rhythmQ1 = {
+  authors: 'Rhythm Pharmaceuticals.',
+  title: 'Rhythm Pharmaceuticals reports first quarter 2026 financial results and business update.',
+  source: 'Sponsor update, May 5. See “Upcoming Milestones” for RM-718 Part C.',
+  year: '2026',
+  url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-reports-first-quarter-2026-financial',
+} as const;
+
+export const setmelanotideApproval = {
+  authors: 'US FDA.',
+  title: 'Setmelanotide for acquired hypothalamic obesity.',
+  source: 'Supplement approval letter, NDA 213793/S-009.',
+  year: '2026',
+  url: 'https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf',
+} as const;
+
 export const pipelineChangelog = [
   {
     id: 'bivamelagon-phase-2-results',
@@ -12,6 +41,17 @@ export const pipelineChangelog = [
     sourceUrl: 'https://clinicaltrials.gov/study/NCT06046443?tab=results',
   },
   {
+    id: 'rm-718-part-c-update',
+    date: '2026-05-05',
+    drug: 'RM-718',
+    href: '/bivamelagon#rm-718',
+    indication: 'Acquired hypothalamic obesity',
+    milestone: 'Sponsor update on Part C',
+    summary: 'Rhythm described Part C as Phase 1/2 and listed results as an upcoming milestone.',
+    source: 'Rhythm Pharmaceuticals · First quarter update',
+    sourceUrl: rhythmQ1.url,
+  },
+  {
     id: 'setmelanotide-hypothalamic-obesity-approval',
     date: '2026-03-19',
     drug: 'Setmelanotide',
@@ -20,7 +60,7 @@ export const pipelineChangelog = [
     milestone: 'FDA label expansion',
     summary: 'The FDA added an indication for reducing excess body weight and maintaining weight reduction long term in adults and children aged 4 years and older with acquired hypothalamic obesity.',
     source: 'FDA approval letter · NDA 213793/S-009',
-    sourceUrl: 'https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf',
+    sourceUrl: setmelanotideApproval.url,
   },
   {
     id: 'atumelnant-calm-cah-phase-3-start',
@@ -33,4 +73,4 @@ export const pipelineChangelog = [
     source: 'ClinicalTrials.gov study record · NCT07144163',
     sourceUrl: 'https://clinicaltrials.gov/study/NCT07144163',
   },
-] as const;
+] as const satisfies readonly Milestone[];

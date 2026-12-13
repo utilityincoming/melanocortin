@@ -6,10 +6,18 @@ import FAQ from '../components/FAQ.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
-import { pipeline, stages } from '../data/pipeline';
-import { pipelineChangelog } from '../data/pipeline-changelog';
+import { pipeline, rm718, snapshotYear, stageLabel, stages } from '../data/pipeline';
+import { pipelineChangelog, rhythmQ1 } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const milestones = [...pipelineChangelog].sort((a, b) => b.date.localeCompare(a.date));
+for (const entry of milestones) {
+  const date = new Date(entry.date);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date ||
+      date.getUTCFullYear() > Number(snapshotYear)) {
+    throw new Error(`Invalid event date for the ${snapshotYear} pipeline: ${entry.id}`);
+  }
+}
 
 const stageColor = ['var(--ui-line)', 'var(--ui-line)', 'var(--tier-mid)', 'var(--tier-late)', 'var(--success)'];
 
@@ -45,7 +53,7 @@ const faqs = [
   },
   {
     q: 'What melanocortin drugs are in clinical trials?',
-    a: 'In Phase 3: the oral MC1R agonist dersimelagon (under FDA priority review for protoporphyria), the oral MC2R antagonist atumelnant (congenital adrenal hyperplasia), afamelanotide in vitiligo, and the ophthalmic PL-9643 (dry eye). In Phase 2: the oral MC4R agonist bivamelagon and the weekly RM-718 (hypothalamic obesity), bremelanotide combined with tirzepatide (obesity), PL-8177 (ulcerative colitis), mifomelatide (cancer cachexia), and dersimelagon in systemic sclerosis.',
+    a: `Phase 3 programs include the oral MC1R agonist dersimelagon (under FDA priority review for protoporphyria), the oral MC2R antagonist atumelnant (congenital adrenal hyperplasia), afamelanotide in vitiligo, and the ophthalmic PL-9643 (dry eye). Phase 2 programs include the oral MC4R agonist bivamelagon (hypothalamic obesity), bremelanotide combined with tirzepatide (obesity), PL-8177 (ulcerative colitis), mifomelatide (cancer cachexia), and dersimelagon in systemic sclerosis. Rhythm’s May 2026 update describes Part C of the RM-718 study in acquired hypothalamic obesity as ${stageLabel(rm718)}.`,
   },
   {
     q: 'Why are melanocortin drugs being combined with GLP-1 drugs?',
@@ -82,11 +90,11 @@ const references = [
     url: 'https://pubmed.ncbi.nlm.nih.gov/19092146/',
   },
   {
-    authors: 'Healio Endocrinology.',
-    title: 'FDA approves setmelanotide for acquired hypothalamic obesity.',
-    source: 'News report on the March 2026 label expansion and the Phase 3 TRANSCEND results.',
+    authors: 'Rhythm Pharmaceuticals.',
+    title: 'FDA approval of setmelanotide for acquired hypothalamic obesity.',
+    source: 'Sponsor announcement of March 2026 label expansion and TRANSCEND results (N=142).',
     year: '2026',
-    url: 'https://www.healio.com/news/endocrinology/20260320/fda-expands-approval-for-setmelanotide-to-patients-with-hypothalamic-obesity',
+    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
   },
   {
     authors: 'Dermatology Times.',
@@ -125,13 +133,7 @@ const references = [
     year: '2025',
     url: 'https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/',
   },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title: 'Rhythm Pharmaceuticals reports first quarter 2026 financial results and business update.',
-    source: 'Company update on the bivamelagon Phase 3 plan and the RM-718 program.',
-    year: '2026',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-reports-first-quarter-2026-financial',
-  },
+  rhythmQ1,
   {
     authors: 'Dermatology Times.',
     title: 'Clinuvel completes enrollment in Phase III afamelanotide vitiligo trial.',
@@ -158,8 +160,8 @@ const references = [
 ---
 
 <BaseLayout
-  title="Melanocortin therapeutics pipeline — a 2026 snapshot"
-  description="A dated snapshot of the melanocortin pipeline: four approved drugs plus Phase 2–3 agonists and antagonists — what moved this year, what failed, what's next."
+  title={`Melanocortin drug pipeline | ${snapshotYear} snapshot`}
+  description="Track approved, investigational and discontinued melanocortin drugs by receptor and indication, with dated milestones and links to trial and regulatory records."
   pageType="article"
   headline="The melanocortin pipeline"
 >
@@ -170,16 +172,16 @@ const references = [
     </h1>
     <p class="page-lede">
       Follow melanocortin drug candidates by receptor, indication, and furthest
-      development stage. This 2026 snapshot includes approved agents for context
+      development stage. This {snapshotYear} snapshot includes approved agents for context
       and discontinued programs that shaped the field.
     </p>
-    <Byline title="The melanocortin pipeline" updated="2026" />
+    <Byline title="The melanocortin pipeline" updated={snapshotYear} />
     <ClinicalGuideLink guide="therapeutics" />
     <a href="#pipeline-changelog" class="quiet mt-3 inline-block text-sm">View the pipeline changelog ↓</a>
 
     <!-- Distribution bar -->
     <div id="fig-program-distribution" class="not-prose mt-8">
-      <p class="chart-unit">Programs by stage or status (count)</p>
+      <p class="chart-unit">Programs by stage or status (count). Early stage includes preclinical, Phase 1 and combined Phase 1/2 studies.</p>
       <div class="flex h-4 overflow-hidden rounded-full">
         {
           segments.map(([label, n]) => (
@@ -236,7 +238,7 @@ const references = [
                   </span>
                 ) : (
                   <span class="tier-badge" data-tier={e.stage === 3 ? "late" : e.stage === 2 ? "mid" : "early"}>
-                    {stages[e.stage]}
+                    {stageLabel(e)}
                   </span>
                 )
               }
@@ -245,7 +247,10 @@ const references = [
               {e.indication} · <span class="italic">{e.sponsor}</span>
               {e.note && <span> · {e.note}</span>}
             </p>
-            <a class="quiet text-xs" aria-label={`Stage link for ${e.name}: ${stages[e.stage]}`} href={'#' + stageId(e.name)}>Stage link</a>
+            <div class="mt-1 flex flex-wrap gap-x-4 text-xs leading-6">
+              <a class="quiet" aria-label={`Stage link for ${e.name}: ${stageLabel(e)}`} href={'#' + stageId(e.name)}>Stage link</a>
+              {e.milestone && <a class="quiet" href={'#' + e.milestone} aria-label={`Dated milestone for ${e.name}`}>Dated milestone</a>}
+            </div>
             <div class="mt-3 flex gap-1" aria-hidden="true">
               {
                 stages.map((_, i) => (
@@ -266,10 +271,10 @@ const references = [
     </div>
 
     <p class="mt-8 text-sm leading-relaxed text-[var(--text-muted)]">
-      Pipeline snapshot, <strong class="text-[var(--text)]">2026</strong>. Phases
-      reflect the furthest stage reached and date quickly; this page is verified
-      against current sources at review. It is informational, not medical or
-      investment advice. Approved agents are detailed in the{' '}
+      Pipeline snapshot, <strong class="text-[var(--text)]">{snapshotYear}</strong>. Phases
+      show the furthest stage reached. Enrollment and regulatory status may have
+      changed since review. This page is for education only and provides no medical
+      or investment advice. Approved agents are detailed in the{' '}
       <a href="/therapeutics" class="quiet">therapeutics section</a>.
     </p>
 
@@ -277,10 +282,11 @@ const references = [
       class="mt-12 scroll-mt-8 border-t border-[var(--border)] pt-8">
       <h2 id="pipeline-changelog-title" class="font-serif text-2xl font-semibold tracking-tight">Pipeline changelog</h2>
       <p class="mt-2 text-sm text-[var(--text-muted)]">
-        Selected trial and regulatory milestones, dated by the source record and scoped to the indication shown.
+        Each date refers to the event in the linked source for the indication shown.
+        The changelog covers selected milestones. Other programs may have changed since review.
       </p>
       <ol class="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-        {pipelineChangelog.map(entry => (
+        {milestones.map(entry => (
           <li id={entry.id} class="scroll-mt-8 py-4 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
             <time datetime={entry.date} class="font-mono text-xs text-[var(--text-muted)]">
               {formatMilestoneDate.format(new Date(entry.date))}
@@ -291,7 +297,7 @@ const references = [
               <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{entry.summary}</p>
               <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 <a href={entry.sourceUrl} class="quiet">{entry.source}</a>
-                <a href={entry.href} class="quiet">{entry.drug} profile →</a>
+                <a href={entry.href} class="quiet">{entry.drug} {entry.href.includes('#') ? 'background' : 'profile'} →</a>
               </p>
             </div>
           </li>
@@ -322,19 +328,18 @@ const references = [
           <strong>Setmelanotide left rare genetics.</strong> In March the FDA
           extended <a href="/setmelanotide">setmelanotide</a> to acquired
           hypothalamic obesity — weight gain after damage to the hypothalamus,
-          typically from a craniopharyngioma or its surgery — on the strength of
-          the Phase 3 TRANSCEND trial, in which treated patients lost 15.8% of
-          BMI over a year against a 2.6% gain on placebo.<Cite n={3} /> It is the
-          first approved therapy for the condition and the first time an MC4R
-          agonist has been approved for an obesity that is not caused by a gene
-          variant. The whole story is on the{' '}
-          <a href="/hypothalamic-obesity">hypothalamic obesity</a> page.
+          typically from a craniopharyngioma or its surgery. In its approval announcement,
+          the sponsor reported Phase 3 TRANSCEND results for 142 participants. At 52 weeks,
+          mean BMI fell 15.8% with setmelanotide and rose 2.6% with placebo.<Cite n={3} />{' '}
+          The <a href="/setmelanotide#section-what-the-pivotal-trial-showed">published analysis</a>{' '}
+          reports results for 120 participants. Setmelanotide was the first therapy
+          approved for <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>.<Cite n={3} />
         </li>
         <li>
           <strong>An oral MC1R agonist reached the regulator.</strong>{' '}
           <a href="/dersimelagon">Dersimelagon</a>, the first small-molecule MC1R
-          agonist, met its primary endpoint in the Phase 3 INSPIRE trial in
-          erythropoietic protoporphyria; its new drug application was accepted
+          agonist, met its primary endpoint in the Phase 3 INSPIRE trial in{' '}
+          <a href="/epp">erythropoietic protoporphyria</a>; its new drug application was accepted
           with priority review in 2026, with a decision expected in early 2027,
           and the program changed hands from Tanabe to LEO Pharma.<Cite n={4} />{' '}
           If approved it would be the first oral alternative to the afamelanotide
@@ -392,10 +397,10 @@ const references = [
         lane in 2019, and it is now in a fully enrolled Phase 3 in <a href="/vitiligo">vitiligo</a>,
         combined with narrow-band UVB phototherapy, with results expected at the
         end of 2026.<Cite n={10} /> Dersimelagon brings the first oral MC1R
-        agonist, and is also in Phase 2 for diffuse cutaneous systemic sclerosis,
+        agonist, and is also in Phase 2 for diffuse cutaneous <a href="/systemic-sclerosis">systemic sclerosis</a>,
         where the receptor's anti-inflammatory rather than pigmentary action is
         the point. Palatin's gut-restricted <a href="/pl-8177">PL-8177</a>{' '}
-        showed clinical remission in a third of ulcerative colitis patients in a
+        showed clinical remission in a third of <a href="/ulcerative-colitis">ulcerative colitis</a> patients in a
         small Phase 2 before the company paused it to seek a partner. The
         unsolved problem across the lane is the one this site maps on the{' '}
         <a href="/mc1r-selectivity">MC1R selectivity</a> page: no agonist yet
@@ -470,9 +475,9 @@ const references = [
           receptor.<Cite n={6} />
         </li>
         <li>
-          <strong>Bivamelagon's Phase 3 start</strong> and RM-718's maturing
-          Phase 2 data — whether an oral or weekly MC4R agonist can match
-          setmelanotide without the skin-darkening.<Cite n={9} />
+          <strong>Bivamelagon and RM-718.</strong> Rhythm’s May 2026 update listed
+          a planned Phase 3 trial of bivamelagon and anticipated results from
+          Part C of the {stageLabel(rm718)} study of RM-718 in acquired hypothalamic obesity.<Cite n={9} />
         </li>
         <li>
           <strong>Whether any MC4R agonist advances into general obesity</strong>{' '}
