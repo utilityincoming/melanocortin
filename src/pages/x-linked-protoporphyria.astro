@@ -8,20 +8,20 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
   {
-    q: 'What is X-linked protoporphyria?',
-    a: 'X-linked protoporphyria (XLP) is a rare inherited porphyria that looks like erythropoietic protoporphyria: burning pain within minutes of visible light. The enzyme defect is the opposite of EPP. EPP cannot finish heme. XLP’s erythroid ALAS2 is overactive, so protoporphyrin IX is made faster than it can be cleared.',
+    q: 'Can light cause severe pain even if the skin looks unchanged?',
+    a: 'Yes. In X-linked protoporphyria (XLP), visible light can trigger tingling, stinging or burning. Even when the pain is severe, there may be little or no visible change in the skin.',
   },
   {
-    q: 'How common is it among people who look like they have EPP?',
-    a: 'On the order of 2 to 10 percent of people with the EPP phenotype turn out to have XLP when the gene is sequenced. A laboratory clue is zinc-chelated protoporphyrin making up a large share of the red-cell protoporphyrin, often cited around 15 to 50 percent, instead of almost all of it being metal-free.',
+    q: 'How is XLP different from erythropoietic protoporphyria (EPP)?',
+    a: 'Both conditions cause a light-sensitive molecule called protoporphyrin IX to build up. In XLP, the body makes too much of it. In EPP, the body is less able to convert it into heme. The pain can feel very similar.',
   },
   {
-    q: 'Does the approved melanocortin drug cover XLP?',
-    a: 'The US label for afamelanotide names erythropoietic protoporphyria, not XLP. The pigment strategy does not care which gene overproduced the porphyrin: MC1R still builds eumelanin that absorbs light. The oral MC1R agonist dersimelagon was studied in EPP and XLP together, and that Phase 3 trial met its primary endpoint. It is not approved.',
+    q: 'Can girls and women have symptoms of XLP?',
+    a: 'Yes. Girls and women with an ALAS2 variant that causes XLP can have symptoms as severe as those of boys and men. Symptoms can vary even within the same family.',
   },
   {
-    q: 'Is XLP a melanocortin disease?',
-    a: 'No. The disease is a heme-pathway disease. Melanocortin drugs are a photoprotective workaround. They do not slow ALAS2 or clear protoporphyrin, and they do not treat the liver injury that accumulated protoporphyrin can cause in a minority of people.',
+    q: 'Does the US afamelanotide label include XLP?',
+    a: 'The 2019 US label specifies adults with a history of phototoxic reactions from EPP. It does not list XLP. The dersimelagon trial was a separate study that included people with EPP or XLP.',
   },
 ];
 
@@ -39,7 +39,7 @@ const references = [
     title: 'How I treat erythropoietic protoporphyria and X-linked protoporphyria.',
     source: 'Blood. 141(24):2921–2931.',
     year: '2023',
-    url: 'https://ashpublications.org/blood/article/141/24/2921/494865/How-I-treat-erythropoietic-protoporphyria-and-X',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10646811/',
   },
   {
     authors: 'US Food and Drug Administration.',
@@ -61,12 +61,12 @@ const references = [
 ---
 
 <PageLayout
-  title="X-linked protoporphyria: the same light pain, from too much heme precursor"
-  seoTitle="X-linked protoporphyria (XLP) and melanocortins"
+  title="X-linked protoporphyria (XLP) and pain from light"
+  seoTitle="X-linked protoporphyria (XLP) and light sensitivity"
   kicker="The condition"
-  description="X-linked protoporphyria causes the same burning pain in visible light as erythropoietic protoporphyria, but the enzyme error runs the other way: ALAS2 is overactive, so protoporphyrin IX is overproduced. It is a minority of the EPP phenotype. Afamelanotide’s US label names EPP. The oral MC1R agonist dersimelagon was tested in both, and that Phase 3 trial met its primary endpoint."
-  seoDescription="XLP is protoporphyrin pain from an overactive ALAS2, not a weak ferrochelatase. The US afamelanotide label names EPP; dersimelagon’s Phase 3 included both."
-  thread="Two genes, one phototoxic molecule. The melanocortin drug does not care which gene made the protoporphyrin. It only adds pigment in front of the light."
+  description="Light can cause intense burning pain even when the skin looks unchanged. In XLP, the explanation lies in how developing red blood cells make heme."
+  seoDescription="Why light can cause severe pain without visible skin changes in X-linked protoporphyria, how XLP differs from EPP and what clinical trials can tell us."
+  thread="Why can two inherited conditions cause such similar pain?"
   updated="2026"
   about={[
     { name: 'X-linked protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/X-linked_protoporphyria'] },
@@ -75,85 +75,90 @@ const references = [
 >
   <KeyTakeaways
     items={[
-      'X-linked protoporphyria (XLP) is clinically the same light disease as erythropoietic protoporphyria: burning pain within minutes of visible violet-blue light.',
-      'The biochemistry is the opposite error. EPP cannot insert iron into protoporphyrin IX. XLP’s ALAS2 is a gain-of-function, so the pathway makes protoporphyrin faster than a normal ferrochelatase can finish it.',
-      'About 2 to 10 percent of people with the EPP phenotype have XLP. A high fraction of zinc-protoporphyrin in red cells is a clue before the gene test.',
-      'The US afamelanotide label names EPP, not XLP. Dersimelagon’s Phase 3 trial enrolled both and met its primary endpoint in 2026; the drug is not approved.',
-      'Neither drug fixes ALAS2 or clears protoporphyrin. Both are a pigment workaround. Liver injury from the same molecule remains a separate problem.',
+      'In XLP, visible light can trigger severe pain with few outward signs.',
+      'An overactive enzyme called ALAS2 leads to a buildup of protoporphyrin IX, a molecule that absorbs light.',
+      'XLP and erythropoietic protoporphyria (EPP) can feel alike. The INSPIRE trial included both groups, but the sponsor did not report a separate result for XLP.',
     ]}
   />
 
   <p>
-    People with <strong>X-linked protoporphyria</strong> describe the same illness as people
-    with <a href="/epp">erythropoietic protoporphyria</a>: pain in the skin within minutes of
-    daylight, including light through window glass, often with nothing a bystander can see.
-    For years the two were not separated. They still share the photosensitizer, protoporphyrin
-    IX. They do not share the broken step.
+    For someone with <strong>X-linked protoporphyria (XLP)</strong>, tingling or
+    stinging in sunlight can be an early warning that intense burning pain may
+    follow. A child or adult can be in severe pain even when someone looking at
+    their skin sees no change.<Cite n={2} />
+  </p>
+  <p>
+    What makes light painful? A molecule called <strong>protoporphyrin IX (PPIX)</strong>{' '}
+    builds up in the body. When PPIX in the skin absorbs visible light, it can
+    trigger a painful reaction called <em>phototoxicity</em>.<Cite n={2} />
   </p>
 
-  <h2>Too much of the first enzyme, not too little of the last</h2>
+  <h2 id="section-too-much-of-the-first-enzyme-not-too-little-of-the-last">How do XLP and EPP differ?</h2>
   <p>
-    Heme in red-cell precursors starts with ALAS2, the erythroid form of
-    5-aminolevulinate synthase, and ends when ferrochelatase drops an iron into
-    protoporphyrin IX. EPP is a failure of that last insertion, usually from a bad
-    ferrochelatase allele opposite a common low-expression allele. XLP, described in 2008,
-    is a gain of function at the start: small deletions that remove the C-terminus of
-    ALAS2, so the enzyme runs too fast. Protoporphyrin is produced beyond what a normal
-    ferrochelatase can clear. There is no anemia and no iron overload of the kind other
-    ALAS2 diseases cause.<Cite n={1} />
+    Developing red blood cells use PPIX to make heme, the part of hemoglobin
+    that binds oxygen. PPIX can accumulate for two different reasons.
   </p>
+  <ul>
+    <li>
+      <strong>In XLP, more PPIX is made.</strong> A change in the <em>ALAS2</em>{' '}
+      gene increases the activity of the enzyme that starts heme production.
+      The cells make PPIX faster than they can convert it into heme.<Cite n={1} />
+    </li>
+    <li>
+      <strong>In <a href="/epp">erythropoietic protoporphyria (EPP)</a>, less PPIX is converted.</strong>{' '}
+      The enzyme ferrochelatase has reduced activity. This slows the final step,
+      when iron is added to PPIX to form heme.<Cite n={2} />
+    </li>
+  </ul>
   <p>
-    The inheritance is X-linked. Hemizygous males and heterozygous females can both be
-    affected; a woman’s disease can be as severe as a male relative’s, or she can be nearly
-    silent. “Erythropoietic protoporphyria, X-linked dominant” is a name that flattens that
-    range, which is why the condition is called XLP.<Cite n={1} />
-  </p>
-  <p>
-    Among people who look as if they have EPP, sequencing finds XLP in about 2 to 10
-    percent.<Cite n={2} /> A practical clue sits in the red cell before the gene result.
-    In EPP almost all of the protoporphyrin is metal-free. In XLP a large share is
-    zinc-chelated, on the order of 15 to 50 percent of the total.<Cite n={2} /> Same pain,
-    different fraction, and a reason not to stop at a clinical label of “EPP.”
+    Symptoms alone can make it hard to distinguish XLP from EPP. One clue comes from red blood
+    cells. In XLP, a larger share of the protoporphyrin is bound to zinc. Genetic
+    testing can confirm the distinction.<Cite n={2} />
   </p>
 
-  <h2>Why a melanocortin drug is even relevant</h2>
+  <h2>What does X-linked mean for families?</h2>
   <p>
-    Nothing about ALAS2 is a melanocortin receptor. The drug rationale is downstream of the
-    light, not downstream of the gene. Protoporphyrin absorbs hardest around 400–410 nm and
-    hands that energy to oxygen. <a href="/receptors/mc1r">MC1R</a> agonism builds eumelanin,
-    which sits in the skin and intercepts light before it reaches the vessel. That is the
-    whole of the <a href="/afamelanotide">afamelanotide</a> idea, and it does not require the
-    porphyrin to have come from a weak ferrochelatase.
-  </p>
-  <p>
-    The regulatory wording is narrower than the mechanism. The US label for afamelanotide
-    is to increase pain-free light exposure in adults with phototoxic reactions from
-    erythropoietic protoporphyria.<Cite n={3} /> It names EPP. It does not name XLP. The
-    oral small-molecule MC1R agonist <a href="/dersimelagon">dersimelagon</a> was studied in
-    a Phase 3 trial that enrolled both, and the sponsor reported in 2026 that the trial met
-    its primary endpoint — time in sunlight before the first warning symptom.<Cite n={4} />{' '}
-    That result is a company announcement until the paper is out, and the drug is not
-    approved. Full trial numbers and the regulatory path are on the dersimelagon page.
+    The <em>ALAS2</em> gene is on the X chromosome. Both males and females can
+    have XLP.<Cite n={1} /> In people with two X chromosomes, the proportion of
+    cells in which the X chromosome carrying the variant is active can vary.
+    This helps explain why some girls and women have few symptoms while others
+    experience pain as severe as that of affected male relatives.<Cite n={2} />
   </p>
 
-  <h2>What pigment does not fix</h2>
+  <h2 id="section-why-a-melanocortin-drug-is-even-relevant">Why study skin pigment in XLP?</h2>
   <p>
-    A tan does not slow ALAS2 and does not remove protoporphyrin from blood or liver. A
-    minority of people with protoporphyria develop liver injury because the liver is where
-    the excess porphyrin is excreted and where it can precipitate. That risk belongs to the
-    molecule, so it belongs to XLP as well as to EPP, and it is outside what an MC1R agonist
-    is for.<Cite n={2} /> Avoiding the triggering wavelengths, and the specialist care of the
-    porphyria itself, are not replaced by a melanocortin.
+    Eumelanin is a skin pigment that absorbs some of the light that would
+    otherwise reach PPIX.<Cite n={2} /> Activating the{' '}
+    <a href="/receptors/mc1r">MC1R receptor</a> can increase eumelanin production
+    without exposure to sunlight.<Cite n={3} />
   </p>
 
-  <h2>Bottom line: where does the evidence stand on treating XLP?</h2>
+  <h2 id="section-what-pigment-does-not-fix">How is liver health related to XLP?</h2>
   <p>
-    XLP is the gain-of-function twin of EPP: too much precursor rather than too little
-    finishing enzyme, the same phototoxic product, and the same reason a pigment drug can
-    help without being a cure. For the shared illness, see <a href="/epp">EPP</a>; for the
-    two drugs, <a href="/afamelanotide">afamelanotide</a> and{' '}
-    <a href="/dersimelagon">dersimelagon</a>; for the receptor,{' '}
-    <a href="/receptors/mc1r">MC1R</a>.
+    The liver removes excess PPIX through bile. In a small proportion of people
+    with protoporphyria, PPIX can accumulate in the liver and cause injury.<Cite n={2} />{' '}
+    The time it takes for symptoms to start in sunlight tells us little about
+    what is happening in the liver.
+  </p>
+
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-treating-xlp">What does the evidence show for XLP?</h2>
+  <p>
+    <strong>Afamelanotide.</strong> The 2019 US label for{' '}
+    <a href="/afamelanotide">afamelanotide</a> specifies increased pain-free light
+    exposure in adults with a history of phototoxic reactions from EPP. The label
+    does not list XLP.<Cite n={3} />
+  </p>
+  <p>
+    <strong>Dersimelagon.</strong> The Phase 3 INSPIRE trial of{' '}
+    <a href="/dersimelagon">dersimelagon</a> included people with EPP or XLP.
+    Researchers compared the start of the study with week 16. They measured
+    how long, on average, people spent in sunlight each day before the first
+    warning symptom, such as tingling or stinging.<Cite n={4} />
+  </p>
+  <p>
+    In 2026, the sponsor reported that the trial met its primary endpoint. The
+    announcement gives a result for the combined group. It does not say how
+    much that interval changed for people with XLP alone.<Cite n={4} />
   </p>
 
   <div class="aside-note not-prose">
