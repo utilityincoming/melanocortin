@@ -88,10 +88,11 @@ const data = {
                 {
                   receptorIds.map((rid) => {
                     const action = l.actions[rid];
-                    const label = `${l.name} · ${rid} · ${action ? ACTION_LABEL[action] : missingRecord}`;
+                    const actionLabel = action ? ACTION_LABEL[action] : missingRecord;
+                    const label = `${l.name} · ${rid} · ${actionLabel}`;
                     return (
                       <td data-receptor={rid} id={`pair-${l.id}-${rid}`}>
-                        <a class="record-dot" href={`#pair-${l.id}-${rid}`} aria-label={label} title={label}>
+                        <a class="record-dot" data-action={actionLabel} href={`#pair-${l.id}-${rid}`} aria-label={label} title={label}>
                           <span aria-hidden="true" class={`dot ${action ?? 'none'}`} />
                         </a>
                       </td>
@@ -147,6 +148,11 @@ const data = {
   .record-dot { display: inline-grid; min-width: 28px; min-height: 28px; place-items: center; }
   td:target { outline: 2px solid var(--accent); outline-offset: -2px; }
   td:target .record-dot::after { content: attr(aria-label); font-size: .8rem; }
+  @media print {
+    .ex-legend, .record-dot .dot, .ex-tag { display: none; }
+    .ex-matrix .ex-lig { white-space: normal; }
+    .ex-matrix td .record-dot::after { content: attr(data-action); font-size: 8pt; }
+  }
   .dot {
     display: inline-block;
     width: 16px;
@@ -346,11 +352,19 @@ const data = {
     const pairs = matrix.querySelectorAll<HTMLAnchorElement>('.record-dot');
     let active = matrix.querySelector<HTMLAnchorElement>('td:target .record-dot') ?? pairs[0];
     for (const pair of pairs) pair.tabIndex = pair === active ? 0 : -1;
-    matrix.addEventListener('focusin', event => {
-      if (!(event.target instanceof HTMLAnchorElement)) return;
+    function setActive(pair: HTMLAnchorElement) {
       active.tabIndex = -1;
-      active = event.target;
+      active = pair;
       active.tabIndex = 0;
+    }
+    matrix.addEventListener('focusin', event => {
+      if (event.target instanceof HTMLAnchorElement) setActive(event.target);
+    });
+    window.addEventListener('hashchange', () => {
+      const pair = matrix.querySelector<HTMLAnchorElement>('td:target .record-dot');
+      if (!pair) return;
+      if (document.activeElement === active) pair.focus({ preventScroll: true });
+      else setActive(pair);
     });
     matrix.addEventListener('keydown', event => {
       if (event.target !== active || event.altKey || event.ctrlKey || event.metaKey) return;

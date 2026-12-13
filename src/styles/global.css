@@ -390,7 +390,8 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   body { font-size: 10pt; color: black; background: white; }
   .site-nav, .reading-nav, .skip-link, .thread-path, [aria-label="Breadcrumb"],
   footer nav, .figure-actions, [data-page-citation], #page-search, .search-link,
-  .source-badge a:last-child, button, input, select { display: none !important; }
+  .source-badge a:last-child, button:not(.ex-head, .ex-lig, .sv-srow, .faq-toggle),
+  .ex-interactive, .sv-interactive, #binding-filters, input, select { display: none !important; }
   article, main > section, footer { max-width: none !important; padding: 0 !important; margin-block: 1rem !important; }
   h1, h2, h3, figcaption { break-after: avoid; }
   figure, tr { break-inside: avoid; }
