@@ -182,8 +182,8 @@ export const PAGES: Record<string, PageMeta> = {
   },
   'oral-peptides': {
     href: '/oral-peptides',
-    title: 'Why oral peptides mostly don’t work',
-    blurb: 'Route, bioavailability, and why every approved melanocortin peptide is injected.',
+    title: 'Oral delivery of peptides and proteins',
+    blurb: 'How lipid carriers, absorption enhancers and swallowed devices address different barriers in the gut.',
   },
   melanotan: {
     href: '/melanotan',
@@ -453,7 +453,7 @@ export const RELATED: Record<string, string[]> = {
   bivamelagon: ['setmelanotide', 'receptors/mc4r', 'hypothalamic-obesity', 'oral-peptides', 'melanocortin-agonists'],
   'glp1-appetite': ['setmelanotide', 'hypothalamic-obesity', 'receptors/mc4r', 'therapeutics', 'glp1-and-melanocortin'],
   effects: ['dose-curve', 'vitiligo', 'addisons-disease', 'mc1r-pain', 'alpha-msh', 'receptors/mc1r'],
-  'oral-peptides': ['dose-curve', 'effects', 'bivamelagon', 'bremelanotide', 'dersimelagon', 'ulcerative-colitis'],
+  'oral-peptides': ['pl-8177', 'afamelanotide', 'bivamelagon', 'bremelanotide', 'dersimelagon', 'ulcerative-colitis'],
   pipeline: ['atumelnant', 'therapeutics', 'setmelanotide', 'dersimelagon', 'resomelagon', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
   therapeutics: ['infantile-spasms', 'sarcoidosis', 'multiple-sclerosis-relapse', 'setmelanotide', 'afamelanotide', 'bremelanotide', 'pipeline', 'melanocortin-antagonists', 'conditions', 'biased-agonism', 'glp1-and-melanocortin'],
   'glp1-and-melanocortin': ['system', 'pomc', 'receptors/mc4r', 'setmelanotide', 'glp1-appetite', 'hypothalamic-obesity', 'bivamelagon'],
