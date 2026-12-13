@@ -7,6 +7,7 @@ import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import AppetiteSentence from '../components/fig/AppetiteSentence.astro';
 import KeyForOneLock from '../components/fig/KeyForOneLock.astro';
+import { setmelanotideApproval } from '../data/pipeline-changelog';
 
 const faqs = [
   {
@@ -23,7 +24,7 @@ const faqs = [
   },
   {
     q: 'How well does setmelanotide work?',
-    a: 'In TRANSCEND, the hypothalamic-obesity trial, participants on setmelanotide had roughly a 20% placebo-adjusted reduction in BMI over 52 weeks, and about 80% achieved a BMI reduction of 5% or more, alongside meaningful improvements in hunger. Effect sizes in the rare-genetic-obesity programs were also large.',
+    a: 'In the published TRANSCEND analysis of 120 participants with acquired hypothalamic obesity, mean BMI fell 16.5% with setmelanotide and rose 3.3% with placebo at 52 weeks. The sponsor’s approval announcement reported results for 142 participants.',
   },
   {
     q: 'What are the side effects of setmelanotide?',
@@ -59,8 +60,8 @@ const references = [
     authors: 'Rhythm Pharmaceuticals.',
     title:
       'Pivotal Phase 3 TRANSCEND trial meets primary endpoint with −19.8% placebo-adjusted BMI reduction (N=120).',
-    source: 'Press release.',
-    year: '2026',
+    source: 'Sponsor announcement of the trial results.',
+    year: '2025',
     url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-pivotal-phase-3-transcend-trial',
   },
   {
@@ -88,15 +89,16 @@ const references = [
     year: '2026',
     url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2512275',
   },
+  setmelanotideApproval,
 ];
 ---
 
 <PageLayout
   title="Setmelanotide (Imcivree): the MC4R drug that treats a broken appetite circuit"
-  seoTitle="Setmelanotide (Imcivree): the MC4R obesity drug"
+  seoTitle="Setmelanotide (Imcivree) and MC4R signaling"
   kicker="First-in-class"
   description="Setmelanotide (Imcivree) is an FDA-approved MC4R agonist that restores signaling in the melanocortin appetite pathway when the pathway is broken upstream of the receptor. It is approved for obesity caused by POMC, PCSK1, or leptin-receptor deficiency, for Bardet–Biedl syndrome, and for acquired hypothalamic obesity — not as a general weight-loss drug."
-  seoDescription="Setmelanotide (Imcivree) is an FDA-approved MC4R agonist for obesity from POMC, PCSK1 or LEPR deficiency, Bardet–Biedl syndrome, and hypothalamic obesity."
+  seoDescription="How setmelanotide activates MC4R, with trial evidence and FDA indications for certain genetic forms of obesity and acquired hypothalamic obesity."
   thread="The system's broken sentence, restored — an agonist that re-supplies the word for 'enough' where the body has lost it."
   updated="2026"
   about={[
@@ -109,7 +111,7 @@ const references = [
     items={[
       'Setmelanotide (brand name Imcivree) is a first-in-class MC4R agonist that treats obesity caused by specific breaks in the brain’s melanocortin appetite pathway — not common obesity.',
       'It holds three FDA approvals: rare genetic obesity from POMC, PCSK1 or LEPR deficiency (2020), Bardet–Biedl syndrome (2022), and acquired hypothalamic obesity (2026).',
-      'In its pivotal TRANSCEND trial for hypothalamic obesity, it cut BMI by about 20% versus placebo over 52 weeks, with roughly 80% of patients losing at least 5% of BMI.',
+      'In the published TRANSCEND analysis of 120 participants, the difference in mean BMI change at 52 weeks was 19.8 percentage points, with mean BMI falling 16.5% on setmelanotide and rising 3.3% on placebo.',
       'Unlike broad-acting GLP-1 drugs such as Ozempic and Wegovy, setmelanotide is a targeted repair of one circuit — powerful in its diseases, largely inactive in ordinary obesity.',
       'Its signature side effect is skin darkening from partial MC1R activation; the label also warns of depression and suicidal ideation.',
     ]}
@@ -167,7 +169,7 @@ const references = [
   <p>
     The most consequential expansion came in <strong>March 2026</strong>, when the FDA
     approved it for <a href="/hypothalamic-obesity">acquired hypothalamic
-    obesity</a> — weight gain driven not by an inherited gene fault but by physical
+    obesity</a><Cite n={8} /> — weight gain driven not by an inherited gene fault but by physical
     injury to the hypothalamus, most often from a brain tumor like craniopharyngioma
     or its treatment.<Cite n={3} /> It is the first and only approved therapy for that
     condition, and it moves setmelanotide from ultra-rare genetics toward a larger
@@ -176,15 +178,18 @@ const references = [
 
   <h2>What the pivotal trial showed</h2>
   <p>
-    The hypothalamic-obesity approval rests on <strong>TRANSCEND</strong>, the
-    largest and longest placebo-controlled trial ever run in the condition: 120
-    patients aged 4 and up, randomized 2:1 to once-daily subcutaneous setmelanotide
-    or placebo for 52 weeks.<Cite n={4} /> Over that year <strong>BMI fell 16.5% on
-    setmelanotide while it rose 3.3% on placebo</strong> — a roughly 20-point,
-    placebo-adjusted separation (−19.8%) — with about 80% of treated patients achieving a
-    BMI reduction of 5% or more, alongside clinically meaningful improvements in hunger and
-    no new safety signals.<Cite n={7} /> The full results were published in the{' '}
+    The published analysis of <strong>TRANSCEND</strong> included 120 participants
+    aged 4 years and older, randomized 2:1 to setmelanotide or placebo.<Cite n={7} />{' '}
+    At 52 weeks, <strong>mean BMI fell 16.5% with setmelanotide and rose 3.3% with
+    placebo</strong>, a difference of 19.8 percentage points.<Cite n={4} /><Cite n={7} />{' '}
+    The sponsor reported that about 80% of treated patients achieved a BMI reduction
+    of 5% or more.<Cite n={5} /> The full results were published in the{' '}
     <em>New England Journal of Medicine</em> in 2026.<Cite n={7} />
+  </p>
+  <p>
+    The <a href="/pipeline#stage-setmelanotide">pipeline</a> uses the sponsor’s March 2026
+    approval announcement, which reported TRANSCEND results for 142 participants. In that report
+    the difference in mean BMI change at 52 weeks was 18.4 percentage points.<Cite n={3} />
   </p>
 
   <h2>Why it is not "the next Ozempic"</h2>

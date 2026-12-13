@@ -3,7 +3,7 @@ import { missingRecord } from '../lib/record-labels';
 // The selectivity fingerprint for a single ligand: the readout (primary target,
 // window, verdict) and the MC1R–MC5R affinity bars. Shared by the /selectivity
 // hub (one per ligand) and the per-ligand pages at /selectivity/<id>.
-import { bindingRows } from '../data/binding';
+import { bindingRows, speciesKey, speciesMarker } from '../data/binding';
 import type { LigandView } from '../data/selectivity';
 
 interface Props {
@@ -76,7 +76,7 @@ const description = l.rows.map((row) => {
         {row.has ? (
           <>
             <text class="detail reading" x="390" y="19">
-              {row.metric} {row.nm}
+              {row.metric} {row.nm}{speciesMarker[row.species ?? 'human']}
             </text>
             <rect class="track" x="10" y="27" width="380" height="8" rx="4" />
             <rect
@@ -97,7 +97,7 @@ const description = l.rows.map((row) => {
   {l.rows.some((row) => row.has && row.action === 'antagonist') && (
     <p class="chart-key">Outlined bars show antagonists.</p>
   )}
-  <p class="chart-key">Bars encode reported −log molar values across different assay records.{' '}
+  <p class="chart-key">Bars encode reported −log molar values across different assay records. {speciesKey}{' '}
     <a href={`/binding-matrix?ligand=${l.id}#binding-values`}>Assays, species, and sources →</a>
   </p>
 </article>

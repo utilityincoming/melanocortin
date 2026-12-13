@@ -55,8 +55,8 @@ const datasetLd = {
 ---
 
 <BaseLayout
-  title="Selectivity visualizer: how cleanly each ligand picks"
-  description="An interactive fingerprint of melanocortin receptor selectivity: pick a peptide or drug to see how tightly it binds MC1R–MC5R and its selectivity window."
+  title="Melanocortin receptor selectivity visualizer"
+  description="Explore ligand profiles across MC1R–MC5R. Compare the two strongest binding affinities where matched human Ki measurements allow a fold comparison."
   pageType="article"
   headline="The selectivity visualizer"
   about={[
@@ -74,18 +74,26 @@ const datasetLd = {
       The <strong class="font-semibold">selectivity window</strong> is the ratio between
       the strongest two human Kᵢ measurements in a matched panel.
     </p>
-    <Byline title="The selectivity visualizer" updated="2026" />
+    <Byline title="The selectivity visualizer" updated="2026" visualization />
     <AssayGloss />
 
     <!-- Ligand selector -->
     <div class="not-prose mt-8 border-t border-[var(--border)] pt-5">
       <p class="text-sm font-medium">Choose a ligand</p>
+      <noscript>
+        <ul class="mt-2 flex flex-wrap gap-3">
+          {ligands.map(l => <li><a class="quiet" href={`#fig-selectivity-${l.id}`}>{l.name}</a></li>)}
+        </ul>
+      </noscript>
       <div id="sv-picker" class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Choose a ligand">
         {
           ligands.map((l) => (
             <button
               type="button"
               class="sv-pick"
+              data-view-param="ligand"
+              value={l.id}
+              aria-controls={`fig-selectivity-${l.id}`}
               data-pick={l.id}
               aria-pressed={l.id === defaultId ? 'true' : 'false'}
             >
@@ -102,8 +110,8 @@ const datasetLd = {
     <div class="not-prose mt-6">
       {
         ligands.map((l) => (
-          <div class="sv-slot" data-slot={l.id} hidden={l.id !== defaultId}>
-            <div id={`fig-selectivity-${l.id}`}><SelectivityFingerprint l={l} /></div>
+          <div class="sv-slot" data-slot={l.id} data-active={l.id === defaultId || undefined}>
+            <div id={`fig-selectivity-${l.id}`} tabindex="-1"><SelectivityFingerprint l={l} /></div>
             <p class="mt-2 text-sm">
               <a
                 href={`/selectivity/${l.id}`}
@@ -118,22 +126,22 @@ const datasetLd = {
     </div>
 
     <p class="not-prose mt-3 text-xs text-[var(--text-muted)]">
-      Bar lengths use a fixed −log molar scale across receptors.
-      <span class="font-mono">ᵐ</span> marks a mouse value and <span class="font-mono">ʳ</span> a rat value. This view has its own
-      link — copy the address bar to share the selected ligand.
+      Bar lengths use a fixed −log molar scale across receptors.{' '}
+      <span class="sv-interactive">Use “Cite this visualization” to copy a link to the selected ligand.</span>
     </p>
 
     <!-- Selectivity spectrum -->
     <div class="not-prose mt-10">
       <h2 class="font-serif text-xl font-semibold tracking-tight">The selectivity spectrum</h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Available matched-panel comparisons appear first. Select any ligand to explore its assay records.
+        Available matched-panel comparisons appear first.{' '}
+        <span class="sv-interactive">Select any ligand to explore its assay records.</span>
       </p>
       <ul class="sv-spectrum mt-4 flex flex-col gap-1.5">
         {
           spectrum.map((l) => (
             <li>
-              <button type="button" class="sv-srow" data-pick={l.id} aria-pressed={l.id === defaultId ? 'true' : 'false'}>
+              <button disabled type="button" class="sv-srow" data-pick={l.id} aria-pressed={l.id === defaultId ? 'true' : 'false'}>
                 <span class="sv-sname">{l.name}</span>
                 <span class={`sv-schip v-${l.verdict}`}>{l.verdictLabel}</span>
                 <span class="sv-sfold font-mono">{l.window ? l.windowDisplay : '—'}</span>
@@ -190,13 +198,20 @@ const datasetLd = {
     </section>
 
     <RelatedPages slug="selectivity" />
-
-    <script type="application/json" id="sv-default" set:html={JSON.stringify({ defaultId })} />
   </section>
   <script type="application/ld+json" set:html={serializeJsonLd(datasetLd)} />
 </BaseLayout>
 
 <style>
+  /* Every profile is already rendered, so fragment links work without JS. */
+  @media (scripting: enabled) {
+    .sv-slot:not([data-active]) { display: none; }
+  }
+  @media (scripting: none) {
+    #sv-picker, .sv-interactive { display: none; }
+    .sv-srow:disabled { cursor: default; }
+    .sv-slot + .sv-slot { margin-top: 2rem; }
+  }
   .sv-pick {
     padding: 0.4rem 0.85rem;
     border: 1px solid var(--border);
@@ -281,15 +296,14 @@ const datasetLd = {
 <script>
   import { setToolQuery } from '../lib/tool-url';
 
-  const picks = Array.from(document.querySelectorAll<HTMLElement>('[data-pick]'));
+  const picks = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pick]'));
   const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-slot]'));
   const ids = new Set(slots.map((p) => p.dataset.slot!));
 
-  const defEl = document.getElementById('sv-default');
-  const defaultId: string = defEl ? (JSON.parse(defEl.textContent || '{}').defaultId ?? '') : '';
+  const defaultId = slots.find(slot => slot.hasAttribute('data-active'))!.dataset.slot!;
 
   function pressed(id: string) {
-    document.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) =>
+    picks.forEach((b) =>
       b.setAttribute('aria-pressed', b.dataset.pick === id ? 'true' : 'false')
     );
   }
@@ -311,12 +325,13 @@ const datasetLd = {
   function show(id: string) {
     if (!ids.has(id)) return;
     slots.forEach((p) => {
-      p.hidden = p.dataset.slot !== id;
+      p.toggleAttribute('data-active', p.dataset.slot === id);
     });
     pressed(id);
   }
 
-  picks.forEach((b) =>
+  for (const b of picks) {
+    b.disabled = false;
     b.addEventListener('click', () => {
       const id = b.dataset.pick!;
       if (!ids.has(id)) return;
@@ -324,10 +339,12 @@ const datasetLd = {
       show(id);
       announce(id);
       if (b.classList.contains('sv-srow')) {
-        document.querySelector(`[data-slot="${id}"]`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+        const figure = document.getElementById(`fig-selectivity-${id}`)!;
+        figure.focus({ preventScroll: true });
+        figure.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
       }
-    })
-  );
+    });
+  }
 
   function restoreView() {
     const params = new URLSearchParams(window.location.search);

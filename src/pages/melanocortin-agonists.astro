@@ -1,4 +1,6 @@
 ---
+import { rm718, stageLabel } from '../data/pipeline';
+import { rhythmQ1, setmelanotideApproval } from '../data/pipeline-changelog';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
@@ -82,6 +84,8 @@ const references = [
     year: '2025',
     url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-oral-mc4r-agonist-bivamelagon',
   },
+  rhythmQ1,
+  setmelanotideApproval,
 ];
 ---
 
@@ -162,8 +166,9 @@ const references = [
     <li>
       <strong><a href="/setmelanotide">Setmelanotide</a> (Imcivree)</strong> — an{' '}
       <a href="/receptors/mc4r">MC4R</a> agonist approved in 2020 for obesity caused by
-      specific genetic breaks in the appetite circuit, and since extended to acquired
-      hypothalamic obesity.<Cite n={4} />
+      specific genetic breaks in the appetite circuit.<Cite n={4} /> The FDA extended
+      the indication to <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>{' '}
+      in 2026.<Cite n={9} />
     </li>
     <li>
       <strong><a href="/bremelanotide">Bremelanotide</a> (Vyleesi)</strong> — also an
@@ -217,10 +222,10 @@ const references = [
           <td class="py-2 text-[var(--text)]">Acquired hypothalamic obesity</td>
         </tr>
         <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">RM-718</td>
+          <td class="py-2 pr-4 font-medium text-[var(--text)]"><a href="/pipeline#stage-rm-718">RM-718</a></td>
           <td class="py-2 pr-4 text-[var(--text)]">Subcutaneous (weekly)</td>
-          <td class="py-2 pr-4 text-[var(--text)]">Phase 1</td>
-          <td class="py-2 text-[var(--text)]">Next-gen, MC1R-sparing</td>
+          <td class="py-2 pr-4 text-[var(--text)]">{stageLabel(rm718)}, Part C (May 2026)<Cite n={references.indexOf(rhythmQ1) + 1} /></td>
+          <td class="py-2 text-[var(--text)]"><a href="/hypothalamic-obesity">{rm718.indication}</a></td>
         </tr>
         <tr>
           <td class="py-2 pr-4 font-medium text-[var(--text)]">PL-7737</td>
