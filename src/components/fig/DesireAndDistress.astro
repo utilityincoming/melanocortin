@@ -1,0 +1,70 @@
+<svg
+  class="figure-diagram dnp-fig"
+  viewBox="0 0 640 316"
+  role="img"
+  aria-labelledby="dnp-t dnp-d"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="dnp-t">Two patient-reported outcomes in RECONNECT</title>
+  <desc id="dnp-d">
+    Participants reported the frequency and intensity of sexual interest and
+    how often low interest bothered them. Higher desire scores indicate more
+    interest. Lower distress scores indicate less frequent distress.
+  </desc>
+
+  <rect class="col accent" x="20" y="44" width="286" height="236" rx="14" />
+  <text x="40" y="76" class="col-h accent-t">Sexual desire</text>
+  <text x="40" y="96" class="col-sub">FSFI · desire domain</text>
+
+  <rect class="node accent" x="40" y="116" width="246" height="56" rx="10" />
+  <text x="56" y="140" class="node-t accent-t">Frequency and intensity</text>
+  <text x="56" y="158" class="node-s">How often? How strong?</text>
+
+  <path class="flow accent-flow" d="M163 172 V200" marker-end="url(#dnp-arr-a)" />
+
+  <rect class="node" x="40" y="202" width="246" height="56" rx="10" />
+  <text x="56" y="226" class="node-t">Higher score</text>
+  <text x="56" y="244" class="node-s">More sexual interest</text>
+
+  <rect class="col" x="334" y="44" width="286" height="236" rx="14" />
+  <text x="354" y="76" class="col-h">Distress about low desire</text>
+  <text x="354" y="96" class="col-sub">FSDS-DAO · question 13</text>
+
+  <rect class="node" x="354" y="116" width="246" height="56" rx="10" />
+  <text x="370" y="140" class="node-t">Frequency of distress</text>
+  <text x="370" y="158" class="node-s">How often did low desire bother you?</text>
+
+  <path class="flow" d="M477 172 V200" marker-end="url(#dnp-arr)" />
+
+  <rect class="node" x="354" y="202" width="246" height="56" rx="10" />
+  <text x="370" y="226" class="node-t">Lower score</text>
+  <text x="370" y="244" class="node-s">Less frequent distress</text>
+
+  <defs>
+    <marker id="dnp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--text-muted)" />
+    </marker>
+    <marker id="dnp-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--accent)" />
+    </marker>
+  </defs>
+</svg>
+
+<style>
+  .dnp-fig {
+    overflow: visible;
+    padding: 0.6rem 0.5rem;
+  }
+  .col { fill: none; stroke: var(--border); stroke-width: 1; }
+  .col.accent { fill: var(--accent-soft); stroke: var(--accent); }
+  .col-h { font-size: 13px; font-weight: 700; fill: var(--text); }
+  .col-h.accent-t { fill: var(--accent-strong); }
+  .col-sub { font-size: 10.5px; font-family: ui-monospace, monospace; fill: var(--text-muted); }
+  .node { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+  .node.accent { stroke: var(--accent); stroke-width: 1.5; }
+  .node-t { font-size: 12.5px; font-weight: 600; fill: var(--text); }
+  .node-t.accent-t { fill: var(--accent-strong); }
+  .node-s { font-size: 10.5px; fill: var(--text-muted); }
+  .flow { fill: none; stroke: var(--text-muted); stroke-width: 1.75; }
+  .flow.accent-flow { stroke: var(--accent); }
+</style>
