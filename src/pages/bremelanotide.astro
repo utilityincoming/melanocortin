@@ -8,24 +8,24 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
   {
-    q: 'Is PT-141 FDA approved?',
-    a: 'Yes — as bremelanotide (Vyleesi), but only for acquired, generalized hypoactive sexual desire disorder in premenopausal women, given as a subcutaneous injection. The "PT-141" sold online as a research peptide or compounded nasal spray is not approved.',
+    q: 'Are PT-141, bremelanotide and Vyleesi the same thing?',
+    a: 'PT-141 was the development code for bremelanotide. Vyleesi is the brand name of the FDA-approved formulation. Bremelanotide is a synthetic cyclic peptide modeled on the hormone α-MSH.',
   },
   {
-    q: 'Does PT-141 work for men?',
-    a: 'Early trials in men with erectile dysfunction — including some who had not responded to Viagra — did show an effect, but the intranasal program was halted over blood-pressure increases and FDA approval for men was never pursued. Any use in men is off-label.',
+    q: 'Does low libido always mean HSDD?',
+    a: 'No. There is no target frequency for sexual desire. The FDA indication refers to low desire that causes marked distress or interpersonal difficulty and meets specific criteria. A change in desire alone does not establish a diagnosis.',
   },
   {
-    q: 'How is PT-141 different from Viagra?',
-    a: 'Viagra and other PDE5 inhibitors work peripherally, improving blood flow in response to arousal that is already present. Bremelanotide works in the brain, activating melanocortin (MC4R) circuits that drive sexual desire itself, so it can act without direct physical stimulation.',
+    q: 'How long does the effect on desire last?',
+    a: 'The prescribing information says the duration of benefit is unknown. The average terminal half-life in blood is about 2.7 hours. That describes how the peptide leaves the bloodstream and cannot predict how long someone will notice a change in desire.',
   },
   {
-    q: 'What is the difference between PT-141 and Vyleesi?',
-    a: 'They are the same molecule. Vyleesi is the FDA-approved, regulated form — a fixed 1.75 mg autoinjector — whereas "PT-141" usually refers to the unapproved gray-market version, of unknown purity and dose.',
+    q: 'Does nausea usually pass within minutes?',
+    a: 'In the RECONNECT trials, the median time until nausea began was 30 minutes. Once it began, the median duration was 2.4 hours. Individual experiences varied.',
   },
   {
-    q: 'What are the side effects of bremelanotide?',
-    a: 'Nausea is the big one — about 40% of women in the approval trials versus ~1% on placebo, and it drove 8% to stop treatment. It was worst after the first dose (about 21% of patients) and eased with later ones, and the women who got sick had higher blood levels of the drug. Each dose also causes a transient rise in blood pressure with a fall in heart rate, so it is contraindicated in uncontrolled hypertension or known cardiovascular disease; repeated dosing can darken skin and gums.',
+    q: 'Is bremelanotide approved for men?',
+    a: 'No. Early research in men measured erectile responses. The FDA indication for Vyleesi is acquired, generalized hypoactive sexual desire disorder in premenopausal women.',
   },
 ];
 
@@ -40,7 +40,7 @@ const references = [
   {
     authors: 'Diamond LE, et al.',
     title:
-      'Double-blind, placebo-controlled evaluation of intranasal PT-141, a melanocortin receptor agonist, in healthy males and patients with mild-to-moderate erectile dysfunction.',
+      'Double-blind, placebo-controlled evaluation of the safety, pharmacokinetic properties and pharmacodynamic effects of intranasal PT-141, a melanocortin receptor agonist, in healthy males and patients with mild-to-moderate erectile dysfunction.',
     source: 'Int J Impot Res. 16(1):51–9.',
     year: '2004',
     url: 'https://pubmed.ncbi.nlm.nih.gov/14963471/',
@@ -48,8 +48,8 @@ const references = [
   {
     authors: 'US FDA / DailyMed.',
     title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'Label, NDA 210557.',
-    year: '2019',
+    source: 'NDA 210557. February revision, sections 1, 2, 4–6, 12 and 14.',
+    year: '2021',
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9',
   },
   {
@@ -61,10 +61,10 @@ const references = [
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/',
   },
   {
-    authors: 'Palatin Technologies / AMAG.',
+    authors: 'US FDA.',
     title:
       'FDA approves new treatment for hypoactive sexual desire disorder in premenopausal women.',
-    source: 'Press release.',
+    source: 'FDA announcement, June 21, 2019.',
     year: '2019',
     url: 'https://www.prnewswire.com/news-releases/fda-approves-new-treatment-for-hypoactive-sexual-desire-disorder-in-premenopausal-women-300872998.html',
   },
@@ -72,175 +72,154 @@ const references = [
     authors: 'Clayton AH, Kingsberg SA, Portman D, et al.',
     title: 'Safety profile of bremelanotide across the clinical development program.',
     source:
-      'J Womens Health — pooled adverse-event rates and the link between plasma concentration and nausea.',
+      'J Womens Health. 31(2):171–182.',
     year: '2022',
     url: 'https://journals.sagepub.com/doi/full/10.1089/jwh.2021.0191',
+  },
+  {
+    authors: 'Cone RD.',
+    title: 'Studies on the physiological functions of the melanocortin system.',
+    source: 'Endocr Rev. 27(7):736–749.',
+    year: '2006',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
   },
 ];
 ---
 
 <PageLayout
-  title="Bremelanotide (PT-141): from a tanning peptide's side effect to an approved desire drug"
-  seoTitle="Bremelanotide (PT-141, Vyleesi) and HSDD"
-  kicker="The happy accident"
-  description="Bremelanotide (Vyleesi, PT-141) is an FDA-approved melanocortin agonist that acts on central melanocortin receptors to treat acquired, generalized hypoactive sexual desire disorder in premenopausal women. It began as an offshoot of the tanning peptide Melanotan II, and its dose-driven peak explains its main side effects."
-  seoDescription="Review the evidence and FDA indication for bremelanotide in premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD)."
-  thread="One signal, followed past appetite into desire — the same melanocortin family, surfacing where no one thought to look."
+  title="Bremelanotide (PT-141) and sexual desire"
+  seoTitle="Bremelanotide (PT-141, Vyleesi) and low sexual desire"
+  kicker="Peptide pharmacology"
+  description="Bremelanotide is a synthetic peptide modeled on the hormone α-MSH. Researchers studied how it affects sexual desire and the distress some people feel when desire changes."
+  seoDescription="What bremelanotide trials found about sexual desire and distress in HSDD, how long nausea lasted and why peptide half-life cannot predict benefit."
+  thread="How do researchers measure a change as personal as sexual desire?"
   updated="2026"
   about={[
     { name: 'Bremelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Bremelanotide'] },
-    { name: 'Melanotan II', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Melanotan_II'] },
+    { name: 'Hypoactive sexual desire disorder', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Hypoactive_sexual_desire_disorder'] },
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
   <KeyTakeaways
     items={[
-      'Bremelanotide (PT-141, brand name Vyleesi) is an FDA-approved melanocortin agonist for hypoactive sexual desire disorder in premenopausal women — the first on-demand treatment for the condition.',
-      'It works in the brain, activating MC4R circuits that drive sexual desire, rather than improving blood flow like Viagra and other PDE5 inhibitors.',
-      'It descends from the tanning peptide Melanotan II — chemists turned its arousal side effect into a drug.',
-      'The approved product is a 1.75 mg subcutaneous autoinjector; the “PT-141” sold online as vials or nasal sprays is unapproved and of unknown purity.',
-      'Its tolerability is a lesson in dose: the fixed 1.75 mg autoinjector is one dose for everyone, and in trials it caused nausea in 40% of women (8% quit over it) — with the sickest women showing the highest blood levels of the drug, the concentration peak driving the effect. It also transiently raises blood pressure, so it is contraindicated in cardiovascular disease.',
+      'PT-141 is the development code for bremelanotide, the peptide in Vyleesi.',
+      'In two trials, women receiving bremelanotide reported a greater increase in desire and a greater decrease in distress, on average, than women receiving placebo.',
+      'The duration of benefit is unknown. Nausea was common and typically lasted hours.',
     ]}
   />
 
   <p>
-    Bremelanotide — better known by its development code <strong>PT-141</strong> —
-    is the most unexpected branch of the <a href="/melanotan">melanotan</a> family
-    tree. It is the one melanocortin that treats not pigment, appetite, or
-    inflammation, but sexual desire, and it got there entirely by accident.
+    A change in sexual desire can be deeply upsetting to one person and cause
+    little concern for another. The studies of bremelanotide asked two separate
+    questions. How much desire did participants feel? How much did low desire
+    bother them?<Cite n={4} />
   </p>
 
-  <h2>From a tanning side effect to a drug</h2>
+  <h2 id="section-what-is-approved-and-what-is-sold-as-pt-141">Who was Vyleesi approved for?</h2>
   <p>
-    In the early trials of <a href="/melanotan">Melanotan II</a> — the peptide
-    being pushed as a sunless tan — researchers kept noticing a striking,
-    consistent side effect: spontaneous sexual arousal. Rather than discard it,
-    chemists chased it: they re-worked the MT-II scaffold to strip out most of the
-    pigment activity while keeping the pro-sexual effect, and the result was
-    PT-141.<Cite n={1} /> So where afamelanotide is the tanning side of the melanotan
-    story made into a medicine, bremelanotide is the <em>other</em> side effect
-    made into one.
+    In June 2019, the FDA approved Vyleesi for premenopausal women with
+    acquired, generalized <strong>hypoactive sexual desire disorder (HSDD)</strong>.<Cite n={5} />{' '}
+    The indication describes low desire that causes marked distress or
+    interpersonal difficulty.<Cite n={3} />
+  </p>
+  <ul>
+    <li><strong>Acquired</strong> means the change developed after a period without difficulty with desire.</li>
+    <li><strong>Generalized</strong> means the difficulty occurs across partners, situations and types of stimulation.</li>
+  </ul>
+  <p>
+    The indication excludes low desire explained by another medical or psychiatric
+    condition, relationship problems, medication or other substances. It does
+    not cover sexual performance enhancement.<Cite n={3} />
   </p>
 
-  <h2>Desire in the brain, not blood flow downstream</h2>
+  <h2 id="section-from-a-tanning-side-effect-to-a-drug">What kind of peptide is PT-141?</h2>
   <p>
-    This is what makes it genuinely different from the familiar erection pills.
-    Sildenafil (Viagra) and the other PDE5 inhibitors work peripherally — they
-    improve blood flow to the genitals in response to arousal that is{' '}
-    <em>already</em> present. Bremelanotide works upstream, in the brain: as a
-    melanocortin agonist it activates <a href="/receptors/mc4r">MC4R</a> (and{' '}
-    <a href="/receptors/mc3r">MC3R</a>) in hypothalamic and limbic circuits that
-    govern sexual <em>motivation</em> itself.<Cite n={1} /> It engages desire and
-    central arousal rather than the plumbing — which is why it can act without
-    direct physical stimulation, and why it is positioned for low desire rather
-    than mechanical dysfunction. The circuit-level version of that story is on
-    the <a href="/sexual-function">melanocortins and sexual function</a> page.
+    Bremelanotide is a synthetic analogue of the hormone <a href="/alpha-msh">α-MSH</a>.<Cite n={1} />{' '}
+    It is a <strong>cyclic peptide</strong> made of seven amino acids. It activates several melanocortin receptors,
+    including <a href="/receptors/mc1r">MC1R</a> and <a href="/receptors/mc4r">MC4R</a>.<Cite n={3} />
   </p>
 
-  <h2>The nasal spray that wasn't</h2>
+  <h2 id="section-desire-in-the-brain-not-blood-flow-downstream">What happens after receptor activation?</h2>
   <p>
-    PT-141 was first developed as an intranasal spray for erectile dysfunction.
-    The early data were real: intranasal PT-141 produced statistically significant
-    erectile responses in men with ED, including some who had not responded to
-    sildenafil.<Cite n={1} /><Cite n={2} /> But the same melanocortin pharmacology that
-    drives the effect also raises blood pressure, and that signal — together with
-    nausea — ended the intranasal erectile-dysfunction program.<Cite n={2} /> The
-    compound was reformulated as a subcutaneous injection and redirected, and it
-    ultimately reached approval not for men with ED but for women with low desire.
+    MC4R can start a signaling cascade inside a cell. One pathway involves a
+    protein called Gs and a messenger called cyclic AMP.<Cite n={7} /> MC4R is
+    present on neurons in the brain, but the precise mechanism by which
+    bremelanotide improves HSDD remains unknown.<Cite n={3} />
   </p>
   <p>
-    That history matters for two reasons. It is why the approved product is an
-    injection rather than the "nasal spray" still sold informally, and it is why
-    cardiovascular caution runs through everything about this molecule.
+    The <a href="/binding-matrix#cell-bremelanotide-MC4R">binding matrix</a> shows
+    a high affinity for MC4R in one laboratory assay (pKi 9.60, or a Ki of about 0.25 nM). Affinity describes how
+    tightly a molecule binds. Potency describes how much is needed to produce a
+    specified response in an assay. Neither predicts how strongly or for how
+    long someone will feel a change in desire.
   </p>
 
-  <h2>What is approved, and what is sold as PT-141?</h2>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-bremelanotide">What changed in the RECONNECT trials?</h2>
   <p>
-    As <strong>Vyleesi</strong>, bremelanotide was approved by the FDA in June 2019
-    for acquired, generalized hypoactive sexual desire disorder (HSDD) in{' '}
-    <em>premenopausal women</em> — the first on-demand treatment for that
-    condition — on the strength of the two phase 3 RECONNECT trials.<Cite n={4} /><Cite n={5} />{' '}
-    It is a fixed 1.75 mg subcutaneous autoinjection taken as needed before
-    anticipated activity.<Cite n={3} />
+    Two randomized trials compared bremelanotide with placebo over 24 weeks.
+    The researchers combined the results to estimate the average difference
+    in how much scores changed from the start of the studies.<Cite n={4} />
   </p>
+  <ul>
+    <li>
+      <strong>Desire.</strong> Scores increased by 0.35 points more with
+      bremelanotide than with placebo on a scale from 1.2 to 6.<Cite n={3} /><Cite n={4} />
+    </li>
+    <li>
+      <strong>Distress.</strong> Scores for how much low desire bothered
+      participants fell by 0.33 points more with bremelanotide on a scale
+      from 0 to 4.<Cite n={3} /><Cite n={4} />
+    </li>
+    <li>
+      <strong>Satisfying sexual events.</strong> The change in the number of
+      these events did not differ significantly between groups.<Cite n={4} />
+    </li>
+  </ul>
   <p>
-    Everything else is off-label or gray-market. PT-141 is sold online as a
-    "research peptide" — in vials and as compounded nasal sprays — and used by both
-    men and women for libido, none of which is FDA-approved. As with{' '}
-    <a href="/melanotan">melanotan</a>, the unapproved supply carries the familiar
-    problems: unverified purity and dose, and self-administration of a drug with a
-    real blood-pressure signal. Because the two are so easily mixed up, there's a
-    side-by-side breakdown of <a href="/pt-141-vs-melanotan">PT-141 vs Melanotan</a>.
+    These are group averages. They cannot tell an individual whether a change
+    will feel meaningful to them. The <a href="/sexual-function">sexual function
+    guide</a> explains why desire, distress and sexual activity are measured separately.
   </p>
 
-  <h2>The 1.75 mg problem — one dose for everyone</h2>
+  <h2 id="section-the-1-75-mg-problem-one-dose-for-everyone">How long do the effects last?</h2>
   <p>
-    Vyleesi is the clearest case study on this site of why{' '}
-    <a href="/dose-curve">dose and delivery</a> — not the molecule alone — decide
-    whether a super-potent peptide is tolerable. The approved product is a single,
-    fixed <strong>1.75 mg</strong> subcutaneous dose, identical for every patient,
-    delivered as a sharp bolus by an autoinjector.<Cite n={3} /> There is no titration
-    and no room to adjust: one size for everyone.
+    <strong>Desire.</strong> The prescribing information says the duration of
+    benefit is unknown. The average terminal half-life is about 2.7 hours.
+    This is the time it takes for the concentration in blood to fall by half
+    during the final phase of elimination.<Cite n={3} />
   </p>
   <p>
-    For a lifestyle drug taken before sex, the side-effect burden that fixed dose
-    produced is striking. In the phase 3 RECONNECT trials, <strong>nausea affected 40%
-    of women</strong> versus about 1% on placebo; 13% needed an anti-nausea medication,
-    and <strong>8% quit the trials over nausea alone</strong>.<Cite n={6} /> Flushing
-    (about 20%) and headache (about 11%) followed.<Cite n={6} /> The timing is the tell:
-    nausea was worst after the <em>first</em> dose — reported by 21% of patients — then
-    fell to around 3% with later doses, with onset within an hour and lasting about two.
-    That is the profile of an acute reaction to a concentration spike, not a slow-building
-    one.<Cite n={3} />
+    <strong>Nausea.</strong> In RECONNECT, 40% of participants receiving
+    bremelanotide reported nausea, compared with 1.3% receiving placebo.
+    The median time to onset was <strong>30 minutes</strong>. Once nausea began,
+    the median duration was <strong>2.4 hours</strong>.<Cite n={4} /> Around 8%
+    of those receiving bremelanotide stopped treatment because of nausea.<Cite n={3} />
   </p>
   <p>
-    And the trial's own pharmacokinetics close the loop: the women who experienced nausea
-    and vomiting had <strong>substantially higher blood levels of the drug</strong> than
-    the women who did not.<Cite n={6} /> That is the{' '}
-    <a href="/dose-curve">peak-concentration model</a> made explicit — the side effects
-    track how high the drug spikes, exactly as the dose curve predicts, and a fixed high
-    bolus is built to hit that spike in everyone. The pharmacology points to gentler,
-    individualized dosing as the obvious lever on tolerability — something a one-size
-    1.75 mg product cannot offer. That gap is part of why so much informal "PT-141" use
-    ignores the label dose entirely; but departing from it with gray-market material of
-    unknown purity and strength trades a tolerability problem for a safety one. On why the
-    route itself is not negotiable for a peptide, see{' '}
-    <a href="/oral-peptides">why oral peptides mostly don't work</a>.
+    <strong>Blood pressure and heart rate.</strong> Blood pressure increases
+    peaked at 2 to 4 hours, with a corresponding decrease in heart rate.
+    Both usually returned to baseline within 12 hours.<Cite n={3} />
   </p>
 
   <h2>What side effects does bremelanotide cause?</h2>
   <p>
-    Beyond nausea, bremelanotide shows the rest of the family resemblance, because it is
-    a non-selective agonist hitting more than its intended receptor. Each dose causes a
-    transient rise in blood pressure with a fall in heart rate — peaking two to four hours
-    out — which is why Vyleesi is contraindicated in uncontrolled hypertension or known
-    cardiovascular disease.<Cite n={3} /> With repeated dosing, focal skin and gum
-    hyperpigmentation can appear — the <a href="/receptors/mc1r">MC1R</a> pigment effect
-    resurfacing, the same one PT-141 was engineered to minimize but never fully
-    lost.<Cite n={3} /> For why these effects are inseparable from the mechanism, see{' '}
-    <a href="/effects">why melanocortin agonists make you queasy and tan</a>.
+    Other reported effects include flushing, headache and injection-site
+    reactions.<Cite n={6} /> Darker patches on the skin or gums may persist.
+    The FDA label lists uncontrolled high blood pressure or known cardiovascular
+    disease as contraindications.<Cite n={3} />
   </p>
 
-  <h2>Bottom line: where does the evidence stand on bremelanotide?</h2>
+  <h2 id="section-the-nasal-spray-that-wasn-t">What did early research in men measure?</h2>
   <p>
-    Bremelanotide is a real, approved, genuinely novel drug — the only one that
-    treats desire through the brain's melanocortin circuitry rather than blood
-    flow. But its approval is narrow (premenopausal women with HSDD), its
-    tolerability is modest (nausea, a blood-pressure rise), and the broad "PT-141
-    for everyone" sold online is unapproved, of unknown quality, and revives a
-    delivery route its own makers abandoned over safety. The science is real; the
-    gray market around it is not the same thing as the medicine.
+    An early study of intranasal PT-141 measured erectile responses in men.
+    The men with erectile dysfunction in that study had responded to sildenafil.<Cite n={2} />{' '}
+    An erectile response alone cannot establish a change in desire. The FDA
+    indication for Vyleesi does not include men or postmenopausal women.<Cite n={3} />
   </p>
 
   <div class="aside-note not-prose">
-    <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
-    <p class="mt-2 text-[var(--text)]">
-      This page explains what bremelanotide / PT-141 is and how it works. It does
-      not provide dosing, sourcing, or usage instructions, and it is not medical
-      advice or an endorsement of unapproved use. Sexual-health and cardiovascular
-      decisions belong with a clinician. See the{' '}
-      <a href="/about">editorial standards</a>.
-    </p>
+    <p>This article explains the research. It cannot diagnose HSDD or provide
+      individual medical advice. See the <a href="/about">editorial standards</a>.</p>
   </div>
 
   <FAQ items={faqs} />

@@ -198,7 +198,7 @@ export const PAGES: Record<string, PageMeta> = {
   bremelanotide: {
     href: '/bremelanotide',
     title: 'Bremelanotide (PT-141)',
-    blurb: 'The approved desire drug that began as a tanning peptide’s side effect.',
+    blurb: 'What the trials measured about desire, distress and side effects.',
   },
   setmelanotide: {
     href: '/setmelanotide',
@@ -288,7 +288,7 @@ export const PAGES: Record<string, PageMeta> = {
   'pt-141-vs-melanotan': {
     href: '/pt-141-vs-melanotan',
     title: 'PT-141 vs Melanotan',
-    blurb: 'Same molecular family, different targets and status: the approved drug bremelanotide versus the unregulated melanotan tanning peptides.',
+    blurb: 'How bremelanotide and Melanotan II are related, and which FDA indication applies to Vyleesi.',
   },
   'hypothalamic-obesity': {
     href: '/hypothalamic-obesity',
@@ -303,7 +303,7 @@ export const PAGES: Record<string, PageMeta> = {
   'sexual-function': {
     href: '/sexual-function',
     title: 'Melanocortins & sexual function',
-    blurb: 'Why the appetite receptor also reaches desire — the central MC4R pathway, and the tanning-peptide accident that became a drug.',
+    blurb: 'How researchers distinguish sexual interest, distress and physical responses.',
   },
   'pomc-deficiency': {
     href: '/pomc-deficiency',

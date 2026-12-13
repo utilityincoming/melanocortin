@@ -45,14 +45,14 @@ export const NETWORK: Record<string, NetworkLink[]> = {
       site: 'Tan Lines',
       title: 'The second drug hiding inside Melanotan II',
       blurb:
-        'The Arizona self-experiment that turned a tanning peptide into an approved libido drug.',
+        'How researchers first noticed a link between melanocortin signaling and sexual function.',
     },
     {
       href: 'https://peptidehormone.com/hormones/pt-141',
       site: 'peptidehormone.com',
       title: 'Bremelanotide (PT-141): the monograph',
       blurb:
-        'The research-grade reference entry, with the pharmacology and dosing detail.',
+        'A companion reference on the structure and pharmacology of bremelanotide.',
     },
   ],
   bremelanotide: [
@@ -61,14 +61,14 @@ export const NETWORK: Record<string, NetworkLink[]> = {
       site: 'peptidehormone.com',
       title: 'Bremelanotide (PT-141): the monograph',
       blurb:
-        'The research-grade reference entry, with the pharmacology and dosing detail.',
+        'A companion reference on the structure and pharmacology of bremelanotide.',
     },
     {
       href: 'https://melanotanii.com/articles/the-accident-inside-melanotan',
       site: 'Tan Lines',
       title: 'The second drug hiding inside Melanotan II',
       blurb:
-        'How an eight-hour side effect in a tanning-peptide trial became an approved drug.',
+        'The history of the observations that led researchers from Melanotan II to PT-141.',
     },
   ],
   'receptors/mc1r': [
