@@ -72,11 +72,16 @@ try {
   const destination = await page.locator(':focus').getAttribute('href');
   await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash, destination);
-  await open('/dose-curve');
+  await open('/dose-curve?utm_source=test&dose=invalid');
   const initialPeak = await page.locator('#peak-bolus').innerText();
   await page.locator('#dose').focus();
   await page.keyboard.press('ArrowRight');
-  assert.notEqual(await page.locator('#peak-bolus').innerText(), initialPeak);
+  const adjustedPeak = await page.locator('#peak-bolus').innerText();
+  assert.notEqual(adjustedPeak, initialPeak);
+  await checkShare('/dose-curve', '?dose=1.05');
+  await open('/dose-curve?dose=1.05');
+  assert.equal(await page.locator('#peak-bolus').innerText(), adjustedPeak);
+  assert.match(await page.locator('#dose').getAttribute('aria-valuetext'), /1\.05 times/);
   await open('/glp1-and-melanocortin');
   await page.locator('.reading-nav summary').click();
   const jump = page.locator('.reading-nav a').nth(1);

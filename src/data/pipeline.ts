@@ -4,16 +4,8 @@
 import type { pipelineChangelog } from './pipeline-changelog';
 export const snapshotYear = '2026';
 
-// Coverage convention: an `href` that is not the agent's own page is a backlog
-// candidate. Shared on purpose, until each has a distinct citeable story:
-//   /glp1-appetite        bremelanotide + tirzepatide, PL-7737
-//   /bivamelagon          RM-718
-//   /receptors/mc3r       dual MC3R/MC4R agonists (710GO)
-//   /effects              biased / next-gen MC4R agonists; the discontinued obesity agonist
-//   /afamelanotide        the vitiligo program (the condition has /vitiligo)
-//   /bremelanotide        the sexual-function program (the condition has /sexual-function)
-//   /therapeutics#...     only when no condition page exists yet
-// When a row earns its own page, point `href` at it in the same change.
+// Link each program to its specific discussion. For shared drug profiles,
+// prefer the relevant indication or a cited passage in the pipeline.
 export const stages = ['Preclinical', 'Phase 1', 'Phase 2', 'Phase 3', 'Approved'] as const;
 
 export type PipelineEntry = {
@@ -110,7 +102,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 2,
     status: 'active',
     note: 'Phase 2 (BMT-801) met its primary endpoint in 2025; low-dose MC4R activation added to a GLP-1 also curbed weight regain',
-    href: '/glp1-appetite',
+    href: '/pipeline#section-where-each-receptor-stands',
   },
   {
     name: 'PL-9643',
@@ -129,7 +121,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin',
     stage: 2,
     status: 'active',
-    note: 'Positive Phase 2 topline (2025); Palatin capped enrollment to out-license and refocus on its obesity program',
+    note: 'Enrollment stopped at 12 participants. The Phase 2 study was too small to establish efficacy.',
     href: '/pl-8177',
   },
   {
@@ -140,7 +132,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 1,
     status: 'active',
     note: 'Oral MC4R agonist entering the clinic (2026) as an obesity monotherapy and GLP-1 add-on',
-    href: '/glp1-appetite',
+    href: '/bivamelagon#section-where-it-is-headed',
   },
   {
     name: 'Bivamelagon (LB54640)',
@@ -150,7 +142,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Rhythm',
     stage: 2,
     status: 'active',
-    note: 'Oral small-molecule alternative to setmelanotide; Phase 2 SIGNAL cut BMI 9.3% at 14 weeks (2025) and 16.6% at one year on continued 600 mg; pivotal Phase 3 in acquired hypothalamic obesity expected by year-end 2026',
+    note: 'SIGNAL compared bivamelagon with placebo for 14 weeks. The one-year results came from an open-label extension.',
     href: '/bivamelagon',
   },
   rm718,
@@ -161,7 +153,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Kalohexis (ex-Endevica)',
     stage: 2,
     status: 'active',
-    note: 'Appetite-restoring — the mirror of MC4R agonism; Phase 2 PARADOX trial in advanced colorectal-cancer cachexia',
+    note: 'Investigational MC4R antagonist studied for appetite loss in cancer cachexia.',
     href: '/tcmcb07',
   },
   {
@@ -171,7 +163,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'SynAct Pharma',
     stage: 2,
     status: 'active',
-    note: 'Oral pro-resolution agonist; Phase 2b ADVANCE (2026) missed its primary DAS28-CRP endpoint on a high placebo response but showed a 40 mg ACR20 gap, subgroup significance and clean safety; SynAct is pursuing a Phase 3 discussion',
+    note: 'The Phase 2b ADVANCE trial missed its primary DAS28-CRP endpoint. The sponsor also reported subgroup findings.',
     href: '/resomelagon',
   },
   {
@@ -192,7 +184,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 0,
     status: 'active',
     note: 'Oral dual agonist cut body weight 11.7% in obese primates at 13 weeks, mostly as fat mass (Nat Commun 2026); IND-stage',
-    href: '/receptors/mc3r',
+    href: '/pipeline#dual-mc3r-mc4r',
   },
   {
     name: 'Biased / next-gen MC4R agonists',
@@ -202,7 +194,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 0,
     status: 'active',
     note: 'Aiming for efficacy without the blood-pressure liability',
-    href: '/effects',
+    href: '/biased-agonism#section-2-biased-agonism-pathway-selectivity',
   },
   {
     name: 'Atumelnant (CRN04894)',
@@ -212,7 +204,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Crinetics',
     stage: 3,
     status: 'active',
-    note: 'The first drug built to block a melanocortin receptor at the adrenal; Phase 2 cut adrenal androgens by up to ~80%; pivotal CALM-CAH Phase 3 and a pediatric Phase 2/3 dosing in 2026',
+    note: 'The sponsor reported lower androstenedione levels in an open-label Phase 2 study. CALM-CAH is a placebo-controlled Phase 3 trial in adults.',
     href: '/atumelnant',
   },
   {
@@ -222,8 +214,8 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Clinuvel',
     stage: 3,
     status: 'active',
-    note: 'Phase 3 CUV105 fully enrolled (200+ patients); topline expected late 2026 — a second indication for an already-approved MC1R agonist',
-    href: '/afamelanotide',
+    note: 'Enrollment was completed for Phase 3 CUV105. Afamelanotide remains investigational for vitiligo.',
+    href: '/vitiligo',
   },
   {
     name: 'PF-07258669',
@@ -242,8 +234,8 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Lilly',
     stage: 1,
     status: 'discontinued',
-    note: 'The cautionary tale: raised blood pressure and heart rate in a 2009 trial of obese volunteers, which set back MC4R agonism for general obesity for a decade',
-    href: '/effects',
+    note: 'A 2009 study reported increases in blood pressure and heart rate with LY2112688.',
+    href: '/pipeline#section-what-has-failed-and-what-it-taught',
   },
   {
     name: 'Bremelanotide (intranasal)',
