@@ -452,7 +452,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Gut-restricted',
-    def: 'A drug formulated to act within the gut and not enter the bloodstream. PL-8177’s polymer coating releases it in the colon; in a human microdose study it appeared in faeces but not plasma or urine.',
+    def: 'Designed to act in the gut with limited exposure elsewhere. In a human study, researchers detected PL-8177 in stool but could not detect it in plasma or urine.',
     href: '/oral-peptides',
   },
 
@@ -531,7 +531,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Oral peptide',
-    def: 'A peptide drug taken by mouth. Usually digested before absorption, so most melanocortin peptides are injected; exceptions act locally in the gut (PL-8177) or are not peptides at all (dersimelagon, bivamelagon).',
+    def: 'A peptide medicine taken by mouth. Some formulations promote absorption into the blood. Others, such as investigational PL-8177, aim to deliver the peptide locally in the gut.',
     href: '/oral-peptides',
   },
   {

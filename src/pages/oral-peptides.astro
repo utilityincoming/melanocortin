@@ -8,65 +8,88 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
   {
-    q: 'Do oral peptides work?',
-    a: 'Most do not, in the sense that matters: very little of the dose reaches your bloodstream. Peptides are short proteins, and the digestive system is built to take proteins apart. Stomach acid and gut enzymes destroy most of a swallowed peptide before it can be absorbed, so oral bioavailability is typically under 1–2% unless the drug is specially engineered and formulated to survive.',
+    q: 'Can a peptide work if very little reaches the blood?',
+    a: 'It depends on where the peptide needs to act. A peptide intended to act in the colon may need very little systemic absorption. Researchers still need to establish whether it reaches the target and improves outcomes for patients.',
   },
   {
-    q: 'Are sublingual peptides better than swallowing them?',
-    a: 'Usually only a little, and rarely enough to matter. Placing a peptide under the tongue does avoid stomach acid, but peptides are large, water-loving, charged molecules that cross the mouth’s lining poorly. Sublingual and buccal absorption of peptides is low and highly variable, which is why most “sublingual peptide” products promise far more than the pharmacology delivers.',
+    q: 'Why is an antibody difficult to deliver by mouth?',
+    a: 'An antibody needs to retain the shape that lets it recognize its target. Digestive enzymes can cut the protein into fragments, and even an intact antibody has difficulty crossing the gut lining.',
   },
   {
-    q: 'Why are melanocortin drugs injected?',
-    a: 'Because they are peptides. Setmelanotide and bremelanotide are subcutaneous injections and afamelanotide is an implant — all injection-based — precisely because a swallowed peptide would be digested before it worked. The one oral melanocortin drug, dersimelagon, is oral because it is a small molecule, not a peptide.',
+    q: 'Could the technology used for oral semaglutide deliver an antibody?',
+    a: 'The semaglutide studies establish absorption for a particular peptide formulation. An antibody would need its own studies measuring how much intact, functional protein reaches the intended site.',
   },
   {
-    q: 'Is injection really the best route for peptides?',
-    a: 'For getting a reliable, predictable dose into the body, subcutaneous injection is the honest default for peptides. It bypasses the gut and the liver’s first-pass metabolism entirely, giving high and consistent systemic exposure. That predictability matters most for super-potent peptides with a narrow margin between effect and side effect — where an unreliable dose is not a convenience but a liability.',
+    q: 'Can a capsule deliver a protein directly into tissue?',
+    a: 'Some experimental capsules deliver a protein directly into the gut wall. Researchers have studied this approach with the antibody adalimumab in pigs. That experiment leaves safety and effectiveness in people open.',
   },
 ];
 
 const references = [
   {
-    authors: 'Pharmaceutics (MDPI).',
+    authors: 'Baral KC, Choi KY.',
     title:
       'Barriers and strategies for oral peptide and protein therapeutics delivery: update on clinical advances.',
-    source: 'Review of the gastrointestinal barriers to oral peptide absorption.',
+    source: 'Pharmaceutics. 17(4):397.',
     year: '2025',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12030352/',
   },
   {
-    authors: 'Frontiers in Drug Delivery.',
+    authors: 'Khalid NU, Rivera-Delgado E, von Erlach T.',
     title:
       'Navigating the complexity of oral peptide delivery: challenges and strategies to enhance oral bioavailability.',
-    source: 'Review of why oral peptide bioavailability is so low and how it is tackled.',
+    source: 'Front Drug Deliv. 6:1809842.',
     year: '2026',
     url: 'https://www.frontiersin.org/journals/drug-delivery/articles/10.3389/fddev.2026.1809842/full',
   },
   {
-    authors: 'Open-access review (PMC).',
+    authors: 'Mehrdadi S.',
     title:
-      'Lipid-based nanoparticles as oral drug delivery systems: overcoming poor gastrointestinal absorption of peptide and protein therapeutics.',
-    source: 'On proteolytic degradation and first-pass metabolism of oral peptides.',
+      'Lipid-based nanoparticles as oral drug delivery systems: overcoming poor gastrointestinal absorption and enhancing bioavailability of peptide and protein therapeutics.',
+    source: 'Adv Pharm Bull. 14.',
     year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10997935/',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10997935/',
   },
   {
-    authors: 'Journal of Controlled Release (ScienceDirect).',
+    authors: 'Langguth P, Bohner V, Heizmann J, et al.',
     title: 'The challenge of proteolytic enzymes in intestinal peptide delivery.',
-    source: 'On the enzymatic breakdown of peptides in the gut.',
+    source: 'J Control Release. 46(1–2):39–57.',
     year: '1997',
-    url: 'https://www.sciencedirect.com/science/article/abs/pii/S0168365996015866',
+    url: 'https://doi.org/10.1016/S0168-3659(96)01586-6',
+  },
+  {
+    authors: 'Dodd J, Jordan R, Makhlina M, et al.',
+    title:
+      'A novel oral formulation of the melanocortin-1 receptor agonist PL8177 resolves inflammation in preclinical studies of inflammatory bowel disease and is gut restricted in rats, dogs, and humans.',
+    source: 'Front Immunol. 14:1083333.',
+    year: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36891301/',
+  },
+  {
+    authors: 'US FDA.',
+    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
+    source: 'FDA label (NDA 210797) — mechanism and indication.',
+    year: '2019',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
+  },
+  {
+    authors: 'Ogasawara A, Ogawa K, Ide R, et al.',
+    title:
+      'Results from a first-in-human study of dersimelagon, an investigational oral selective MC1R agonist.',
+    source: 'Eur J Clin Pharmacol. 79(6):801–13.',
+    year: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37060458/',
   },
 ];
 ---
 
 <PageLayout
-  title="Why oral and sublingual peptides mostly don't work: route, bioavailability, and the case for injection"
-  seoTitle="Why oral & sublingual peptides mostly don't work"
-  kicker="The route problem"
-  description="Peptides are short proteins, and the gut is built to dismantle proteins. That single fact explains why swallowed and under-the-tongue peptides mostly fail, why every approved melanocortin peptide is injected, and why route — not just dose — decides whether one of these drugs does anything at all."
-  seoDescription="The gut is built to dismantle proteins — which is why oral and sublingual peptides mostly fail, and why every approved melanocortin peptide is injected."
-  thread="The system is easy to copy and hard to carry — its signals are peptides, and the body guards its own language well."
+  title="How can peptides and proteins be delivered by mouth?"
+  seoTitle="Oral delivery of peptides and protein medicines"
+  kicker="Drug delivery technology"
+  description="A swallowed capsule can protect a protein during digestion, help a peptide cross the gut lining or keep it close to a target in the colon. How do researchers tell whether delivery worked?"
+  seoDescription="Explore oral protein delivery through three examples — semaglutide absorption, an experimental antibody capsule in pigs and colon-targeted PL-8177."
+  thread="Where a molecule needs to act determines what researchers need to measure."
   updated="2026"
   about={[
     { name: 'Peptide therapeutics', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Peptide_therapeutics'] },
@@ -75,110 +98,92 @@ const references = [
 >
   <KeyTakeaways
     items={[
-      'Peptides are short proteins, and the digestive system exists to take proteins apart — so a swallowed peptide is mostly destroyed before it can be absorbed.',
-      'Oral bioavailability for peptides is typically under 1–2%: stomach acid, gut enzymes, poor membrane permeability, and first-pass liver metabolism each take a cut.',
-      'Sublingual and “buccal” peptides avoid stomach acid but still cross the mouth’s lining poorly — absorption is low and highly variable, and most such products oversell.',
-      'Subcutaneous injection bypasses the gut and the liver entirely, giving high and predictable systemic exposure — the honest default for delivering a peptide.',
-      'This is why every approved melanocortin peptide is injected or implanted, and why the one oral melanocortin drug (dersimelagon) is oral: it is a small molecule, not a peptide.',
+      'A protein can survive digestion and still have difficulty crossing the gut lining.',
+      'Researchers are studying ways to protect proteins inside tiny lipid particles. Another approach uses a swallowed device to deliver proteins directly into the stomach wall.',
+      'For a peptide designed to act in the colon, low blood levels can fit the delivery goal. Clinical benefit is a separate question.',
     ]}
   />
 
   <p>
-    One question sits underneath almost every practical decision about these drugs, and
-    the internet answers it badly: <strong>does the route you take a peptide by actually
-    matter?</strong> It matters enormously — often more than the dose on the label — and
-    the reason comes down to a single, unglamorous fact of biology. A peptide is a short
-    protein, and your digestive system is a machine built specifically to take proteins
-    apart.<Cite n={1} />
+    Imagine two studies of a swallowed medicine. In one, researchers look for an antibody
+    in the blood. In the other, they hope a peptide stays in the gut. The same finding
+    — very little in the blood — would mean something different in each study.
+    <strong>Where does the molecule need to go?</strong><Cite n={1} /><Cite n={5} />
   </p>
 
-  <h2>Why swallowing a peptide mostly wastes it</h2>
+  <h2 id="section-why-swallowing-a-peptide-mostly-wastes-it">What has to survive the journey?</h2>
   <p>
-    When you swallow a peptide, it runs a gauntlet designed to destroy exactly that kind
-    of molecule. First the stomach's acid (around pH 1–2) begins breaking it down. Then a
-    battery of digestive enzymes — pepsin, trypsin, chymotrypsin and others — cleave its
-    peptide bonds, the same way they dismantle the protein in a meal.<Cite n={4} /> Whatever
-    survives still has to cross the intestinal wall, and peptides are poorly suited to
-    that: they are relatively large, water-loving, and often electrically charged, all of
-    which make them cross cell membranes badly.<Cite n={1} /> Finally, anything absorbed
-    passes first through the liver, which removes another share before the drug ever
-    reaches general circulation.
+    An antibody recognizes its target through a particular three-dimensional shape.
+    Stomach acid can disrupt the folding of a protein, and digestive enzymes can cut
+    its amino acid chains into fragments.<Cite n={3} /><Cite n={4} /> Even an intact
+    protein faces another barrier. The cells lining the gut let few large molecules
+    pass into the blood.<Cite n={1} />
   </p>
   <p>
-    Add those losses together and the result is stark. For most peptides, oral
-    bioavailability — the fraction of the dose that actually reaches the bloodstream
-    intact — is under 1–2%.<Cite n={2} /> Turning a peptide into a genuinely effective oral
-    drug takes heavy molecular engineering and specialized formulation to protect it and
-    push it across the gut wall; it is a hard pharmaceutical problem, not something a
-    capsule or a powder achieves on its own.<Cite n={1} />
+    For a medicine that needs to circulate, researchers measure <strong>oral
+    bioavailability</strong>, the fraction that reaches the general circulation
+    unchanged after swallowing. A test showing that a protein survived stomach acid
+    answers only the first part of that question.<Cite n={2} />
   </p>
 
-  <h2>Sublingual and nasal — better, but oversold</h2>
+  <h2 id="section-sublingual-and-nasal-better-but-oversold">How can a formulation help?</h2>
   <p>
-    The obvious workaround is to skip the stomach. Placing a peptide under the tongue
-    (sublingual) or against the cheek (buccal) does avoid gastric acid — but it runs into
-    the second barrier anyway. Peptides cross the lining of the mouth poorly for the same
-    physical reasons they cross the gut wall poorly: size, water-solubility, and charge.
-    Absorption by these routes is low and highly variable, which is why the large market
-    in "sublingual peptides" promises much more than the pharmacology supports.<Cite n={3} />
+    <strong>Protect the protein.</strong> Researchers have studied tiny particles made
+    of lipids that surround insulin and shield it from digestive enzymes. The challenge
+    is to release insulin in a form that still works and get enough of it across the
+    gut lining.<Cite n={3} />
   </p>
   <p>
-    Nasal delivery is a more genuine case — for some small peptides it works meaningfully,
-    and a few neuropeptides even reach the brain more directly through the nose. But it,
-    too, is variable and depends heavily on the exact molecule and formulation. That
-    variability is precisely the problem with the gray-market{' '}
-    <a href="/melanotan">melanotan</a> and "<a href="/bremelanotide">PT-141</a>" nasal
-    sprays: an inconsistent, poorly-characterized dose of a potent melanocortin is the
-    opposite of what these drugs need.
+    <strong>Help the peptide cross.</strong> One oral formulation of semaglutide pairs
+    the peptide with an absorption enhancer called SNAC (salcaprozate sodium).
+    SNAC helps semaglutide cross the stomach lining. Human studies show that even
+    with this help, only a small fraction reaches the circulation.<Cite n={2} />{' '}
+    Evidence for that combination cannot predict absorption of a different protein
+    or of a formulation placed under the tongue.
   </p>
 
-  <h2>Why injection is the honest default</h2>
+  <h2 id="section-why-injection-is-the-honest-default">Can a swallowed capsule deliver an antibody?</h2>
   <p>
-    Subcutaneous injection exists as the standard peptide route for a simple reason: it
-    sidesteps the entire problem. Injected under the skin, a peptide bypasses stomach
-    acid, gut enzymes, the intestinal wall, and the liver's first pass altogether,
-    delivering a high and — importantly — <em>predictable</em> fraction of the dose into
-    the body.<Cite n={2} /> It also gives control over the shape of the concentration curve
-    over time, which for these drugs is not a technicality.
+    In a study in pigs, researchers tested a capsule called L-SOMA with adalimumab,
+    a monoclonal antibody. The capsule acted as a miniature injector, delivering
+    liquid into the stomach wall. Researchers then measured the antibody in the
+    blood.<Cite n={1} />
   </p>
   <p>
-    That predictability is the whole point for melanocortins specifically. These are
-    super-potent peptides with a narrow margin between the effect you want and the side
-    effects you don't — and, as the <a href="/dose-curve">dose–curve model</a> shows, it
-    is the <em>peak</em> concentration that drives the nausea and other{' '}
-    <a href="/effects">mechanism-based effects</a>. A route that delivers an unknown,
-    erratic amount doesn't just risk doing nothing; it risks doing the wrong thing at the
-    wrong moment. For a potent drug with a narrow window, an unreliable dose is a
-    liability, not a convenience.
+    The phrase “antibody pill” can hide an important detail. The capsule was swallowed, but the device still injected the antibody.
+    The animal study tested whether a device could carry the antibody across a
+    physical barrier. Whether people could safely use such a device over time
+    and benefit from it are separate clinical questions.
   </p>
 
-  <h2>The melanocortin tell</h2>
+  <h2 id="section-the-melanocortin-tell">What if the target is in the colon?</h2>
   <p>
-    You can read this principle straight off the drug catalog. Every approved
-    melanocortin <em>peptide</em> is delivered by injection or implant:{' '}
-    <a href="/setmelanotide">setmelanotide</a> and <a href="/bremelanotide">bremelanotide</a>{' '}
-    are subcutaneous injections, and <a href="/afamelanotide">afamelanotide</a> is a
-    subcutaneous implant. None of them is a pill, because none of them could survive being
-    one.<Cite n={1} />
+    The investigational peptide <a href="/pl-8177">PL-8177</a> targets the{' '}
+    <a href="/receptors/mc1r">MC1 receptor</a>. Researchers designed a polymer
+    formulation to release it in the colon, where they hope to reduce inflammation
+    in <a href="/ulcerative-colitis">ulcerative colitis</a>.<Cite n={5} />
   </p>
   <p>
-    The exception proves the rule beautifully. <a href="/dersimelagon">Dersimelagon</a> is
-    the one melanocortin drug you can take as a tablet — and it is the one that is{' '}
-    <strong>not a peptide</strong>. It is a small molecule built from the ground up to hit
-    the same <a href="/receptors/mc1r">MC1R</a> target, small and stable enough to pass
-    through the gut where a peptide cannot. The route wasn't a marketing choice; it was
-    dictated by what kind of molecule the drug is.
+    In rats and dogs, researchers found higher concentrations in the colon than in
+    the upper gut. In healthy volunteers, they detected PL-8177 and its main
+    metabolite in stool. Neither was detectable in plasma or urine.<Cite n={5} />{' '}
+    Those findings support local delivery. They leave open how much reached the
+    human colon lining and whether patients would feel better.
   </p>
 
-  <h2>Bottom line: where does the evidence stand on oral melanocortin peptides?</h2>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-oral-melanocortin-peptides">How to read an oral delivery claim</h2>
   <p>
-    "Route of administration" sounds like a footnote and is actually one of the first
-    things worth knowing about any peptide. A swallowed or under-the-tongue peptide is,
-    with few exceptions, mostly digested before it works — so a cheaper oral or sublingual
-    version of an injectable peptide is usually not a bargain but a much weaker, less
-    predictable product. The pharmacology here is not controversial and not new; it is
-    just rarely stated plainly. For how the delivered concentration then shapes what you
-    feel, see the <a href="/dose-curve">dose, delivery & side-effect model</a>.
+    Start with the molecule. <a href="/afamelanotide">Afamelanotide</a> is a peptide
+    delivered by an implant under the skin.<Cite n={6} /> Researchers have studied{' '}
+    <a href="/dersimelagon">dersimelagon</a> by mouth for the same receptor. It is
+    a small molecule, so those studies tell us little about whether a swallowed
+    peptide could reach the circulation.<Cite n={7} />
+  </p>
+  <p>
+    Then look at <strong>what the study measured and in whom</strong>. Finding an
+    antibody in a pig’s blood, measuring a peptide in a volunteer’s stool and
+    documenting symptom relief in patients answer three different questions.
+    Only the last directly tells us how patients felt.
   </p>
 
   <div class="aside-note not-prose">
