@@ -329,7 +329,7 @@ input, select, textarea, button[class*="border"], a[class*="rounded"][class*="bo
 
 .site-nav, .reading-nav { position: sticky; background: var(--bg); }
 .site-nav { top: 0; z-index: 50; }
-.site-nav > nav { min-height: 4rem; padding-block: .5rem; gap: 1rem; }
+.site-nav > nav { min-height: 4rem; padding-block: .5rem; }
 .search-link { color: var(--accent-strong); margin-inline-start: auto; }
 .reading-nav { top: 4rem; z-index: 20; border-bottom: 1px solid var(--border); }
 .reading-nav details { max-width: 74ch; margin: auto; padding: .4rem 1.5rem; }

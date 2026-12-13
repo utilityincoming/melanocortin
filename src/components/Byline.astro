@@ -6,8 +6,9 @@ interface Props {
   author?: string;
   updated?: string;
   reviewed?: boolean;
+  visualization?: boolean;
 }
-const { title, author = editorialAuthor, updated, reviewed = false } = Astro.props;
+const { title, author = editorialAuthor, updated, reviewed = false, visualization } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://melanocortin.com');
 const year = updated?.match(/\b\d{4}\b/)?.[0] ?? '2026';
 const key = canonical.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
@@ -36,11 +37,13 @@ const bibtex = [
   </>}
   <span class="text-[var(--accent)]" aria-hidden="true">·</span>
   <details data-page-citation class="basis-auto">
-    <summary class="cursor-pointer text-[var(--accent-strong)]">Cite this page</summary>
-    <div class="mt-2 flex flex-wrap gap-2">
+    <summary class="cursor-pointer text-[var(--accent-strong)]">{visualization ? 'Cite this visualization' : 'Cite this page'}</summary>
+    <div class="mt-2 flex flex-wrap gap-3 [&_button]:min-h-7 [&_button]:underline">
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="plain">Copy citation</button>
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="bibtex">Copy BibTeX</button>
+      {visualization && <button hidden type="button" class="cursor-pointer" data-citation-target="view">Copy link to current view</button>}
     </div>
+    {visualization && <textarea hidden readonly data-citation-format="view" aria-label="Link to current view" class="mt-2 w-full p-2" />}
     <textarea readonly data-citation-format="plain" aria-label="Page citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{citation}</textarea>
     <textarea readonly data-citation-format="bibtex" aria-label="BibTeX citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{bibtex}</textarea>
     <p role="status" class="mt-1"></p>
@@ -48,6 +51,20 @@ const bibtex = [
 </div>
 
 <script>
+  // Citations use the permanent URL. Share only selections the controls
+  // actually accepted, excluding tracking parameters and unrelated fragments.
+  function viewUrl() {
+    const url = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href);
+    for (const control of document.querySelectorAll<HTMLButtonElement | HTMLSelectElement>(
+      'button[data-view-param][aria-pressed="true"], select[data-view-param]'
+    )) {
+      if (control.value) url.searchParams.set(control.dataset.viewParam!, control.value);
+    }
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('td[id^="cell-"], td[id^="pair-"]')) url.hash = target.id;
+    return url.href;
+  }
+
   for (const group of document.querySelectorAll('[data-page-citation]')) {
     const status = group.querySelector('[role="status"]')!;
     for (const field of group.querySelectorAll<HTMLTextAreaElement>('textarea')) field.hidden = true;
@@ -55,15 +72,17 @@ const bibtex = [
       button.hidden = false;
       const field = group.querySelector<HTMLTextAreaElement>(`[data-citation-format="${button.dataset.citationTarget}"]`)!;
       button.addEventListener('click', async () => {
+        const view = button.dataset.citationTarget === 'view';
+        if (view) field.value = viewUrl();
         try {
           await navigator.clipboard.writeText(field.value);
           field.hidden = true;
-          status.textContent = button.dataset.citationTarget === 'bibtex' ? 'BibTeX copied.' : 'Citation copied.';
+          status.textContent = view ? 'View link copied.' : button.dataset.citationTarget === 'bibtex' ? 'BibTeX copied.' : 'Citation copied.';
         } catch {
           field.hidden = false;
           field.focus();
           field.select();
-          status.textContent = 'Citation selected. Use your device’s copy command.';
+          status.textContent = 'Text selected. Use your device’s copy command.';
         }
       });
     }

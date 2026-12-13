@@ -4,7 +4,7 @@ import { missingRecord } from '../../lib/record-labels';
 // receptors, sized by reported −log molar value.
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
 // blank = not cataloged. Data + citations live in src/data/binding.ts.
-import { bindingRows, assayNote, receptorSpecies, concentration } from '../../data/binding';
+import { bindingRows, assayNote, receptorSpecies, concentration, speciesKey, speciesMarker } from '../../data/binding';
 import { receptorIds, receptorTag } from '../../data/ligands';
 
 const colX = 162;
@@ -70,7 +70,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
               </g>
             )}
             <text x={cxj} y={cy(i) + 19} text-anchor="middle" class={c.action === 'agonist' ? 'val' : 'val val-x'}>
-              {c.display}{c.species === 'mouse' ? 'ᵐ' : ''}
+              {c.display}{speciesMarker[c.species ?? 'human']}
             </text>
           </g>
         );
@@ -83,7 +83,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : missingRecord;
     const label = row.name + ' · ' + rid + ' · ' + value;
     return <a href={'#cell-' + row.id + '-' + rid} class="matrix-hit" aria-label={label}
-      data-row={i} data-col={j} data-label={label} data-pmid={c?.pmid}>
+      data-row={i} data-col={j} data-pmid={c?.pmid}>
       <title>{label}</title>
       <rect x={colX + j * colW} y={row0 + i * rowH} width={colW} height={rowH} />
     </a>;
@@ -101,10 +101,10 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
       <line class="anta-bar" x1="440" y1="8" x2="452" y2="8" />
     </g>
     <text x="460" y="12" class="leg">antagonist</text>
-    <text x="16" y="40" class="leg-s">Values are pKi / pKd / pIC50 (−log₁₀ M) curated by IUPHAR/BPS GtoPdb; human unless ᵐ (mouse); blank = not cataloged.</text>
+    <text x="16" y="40" class="leg-s">Sources include IUPHAR/BPS GtoPdb and primary reports. Blank cells have no cataloged measurement.</text>
   </g>
 </svg>
-<p class="matrix-hint">Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>
+<p class="matrix-hint">{speciesKey} Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>
 <div class="matrix-reading" hidden>
   <span role="status"></span> <a data-study hidden>Source record</a> <a data-cell>Cell link</a>
 </div>
@@ -113,17 +113,20 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   const panel = document.querySelector<HTMLElement>('.matrix-reading')!;
   const study = panel.querySelector<HTMLAnchorElement>('[data-study]')!;
   const link = panel.querySelector<HTMLAnchorElement>('[data-cell]')!;
+  let current = hits[0];
   for (const [index, hit] of hits.entries()) {
     hit.setAttribute('tabindex', index === 0 ? '0' : '-1');
     function show() {
       panel.hidden = false;
-      panel.querySelector('[role=status]')!.textContent = hit.dataset.label!;
+      panel.querySelector('[role=status]')!.textContent = hit.getAttribute('aria-label');
       link.href = '/binding-matrix' + hit.getAttribute('href')!;
       study.hidden = !hit.dataset.pmid;
       if (hit.dataset.pmid) study.href = 'https://pubmed.ncbi.nlm.nih.gov/' + hit.dataset.pmid + '/';
     }
     hit.addEventListener('focus', () => {
-      for (const cell of hits) cell.setAttribute('tabindex', cell === hit ? '0' : '-1');
+      current.setAttribute('tabindex', '-1');
+      hit.setAttribute('tabindex', '0');
+      current = hit;
       show();
     });
     hit.addEventListener('pointerenter', show);

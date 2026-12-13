@@ -15,7 +15,7 @@ const isActive = (href: string) => path.startsWith(href);
 
 <header class="site-nav border-b border-[var(--border)]">
   <nav
-    class="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4"
+    class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-4 sm:gap-4 sm:px-6"
     aria-label="Primary"
   >
     <a href="/" class="group flex items-center gap-2 pe-1.5 font-serif text-lg font-semibold tracking-tight no-underline">
@@ -24,7 +24,7 @@ const isActive = (href: string) => path.startsWith(href);
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden items-center gap-6 text-sm sm:flex">
+    <ul class="hidden items-center gap-6 text-sm md:flex">
       {
         links.map((l) => (
           <li>
@@ -46,7 +46,7 @@ const isActive = (href: string) => path.startsWith(href);
 
     <a class="search-link" href="/directory#page-search">Search</a>
     <!-- Mobile menu (no-JS <details> disclosure) -->
-    <details class="group sm:hidden">
+    <details class="group md:hidden">
       <summary
         class="flex cursor-pointer list-none items-center rounded-md p-1 text-[var(--text)] [&::-webkit-details-marker]:hidden"
         aria-label="Menu"

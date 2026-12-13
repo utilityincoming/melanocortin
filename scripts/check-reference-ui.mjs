@@ -14,6 +14,46 @@ try {
   assert.equal(await page.locator('[data-index-group]:visible').count(), 0);
   await search.fill('agrp');
   assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
+  // Exercise the manual copy fallback without accessing the system clipboard.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  const checkShare = async (path, query) => {
+    const url = 'https://melanocortin.com' + path;
+    await page.getByText('Cite this visualization', { exact: true }).click();
+    for (const [format, expected] of [['plain', url], ['bibtex', `url = {${url}}`], ['view', url + query]]) {
+      await page.locator(`[data-citation-target="${format}"]`).click();
+      const field = page.locator(`[data-citation-format="${format}"]`);
+      assert.ok(await field.isVisible());
+      const value = await field.inputValue();
+      if (format === 'view') assert.equal(value, expected);
+      else assert.ok(value.includes(expected) && !value.includes('?'));
+    }
+  };
+  await open('/explorer?utm_source=test&receptor=mc4r');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 640, 768, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'Page overflow at ' + width);
+  }
+  assert.equal(await page.locator('.ex-head[aria-pressed=true]').getAttribute('data-receptor'), 'MC4R');
+  await page.locator('.ex-lig[data-ligand=agrp]').press('Enter');
+  await page.locator('#pair-agrp-MC3R a').press('ArrowRight');
+  assert.equal(await page.locator(':focus').getAttribute('href'), '#pair-agrp-MC4R');
+  await page.keyboard.press('Enter');
+  await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
+  await open('/selectivity#fig-selectivity-agrp');
+  assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
+  await page.locator('.sv-srow[data-pick=setmelanotide]').press('Enter');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'fig-selectivity-setmelanotide');
+  await checkShare('/selectivity', '?ligand=setmelanotide');
+  await page.goBack();
+  assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
+  await open('/binding-matrix#cell-agrp-MC4R');
+  await page.selectOption('#binding-ligand', 'acth');
+  await page.selectOption('#binding-receptor', 'MC2R');
+  await page.reload();
+  assert.equal(await page.locator('#binding-values td:visible').count(), 1);
+  assert.match(await page.locator('#cell-acth-MC2R').innerText(), /0\.84 nM[\s\S]*Mouse receptor/);
+  await checkShare('/binding-matrix', '?ligand=acth&receptor=MC2R');
   await open('/binding-matrix');
   const first = page.locator('.matrix-hit').first();
   await first.focus();
@@ -48,7 +88,15 @@ try {
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
   assert.ok(await plain.locator('#binding-values tbody tr').count() > 1);
-  console.log('Search, matrix keys, dose readout, article navigation, print and static fallbacks passed.');
+  await plain.goto(new URL('/explorer#pair-agrp-MC4R', base).href);
+  assert.ok(await plain.locator('.ex-head').first().isDisabled());
+  assert.match(await plain.locator('td:target a').getAttribute('aria-label'), /Inverse agonist/);
+  await plain.goto(new URL('/selectivity', base).href);
+  const profiles = plain.locator('.sv-slot');
+  assert.equal(await plain.locator('.sv-slot:visible').count(), await profiles.count());
+  await plain.locator('a[href="#fig-selectivity-agrp"]:visible').first().click();
+  assert.equal(await plain.locator(':target').getAttribute('id'), 'fig-selectivity-agrp');
+  console.log('Search, shared views, citations, matrix keys, dose readout, article navigation, print and static fallbacks passed.');
 } finally {
   await browser.close();
 }

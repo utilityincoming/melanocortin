@@ -24,6 +24,7 @@ interface Props {
   author?: string;
   updated?: string;
   reviewed?: boolean;
+  visualization?: boolean;
   thread?: string;
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
 }
@@ -76,7 +77,7 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
             </p>
           )
         }
-        <Byline title={title} author={author} updated={updated} reviewed={reviewed} />
+        <Byline title={title} author={author} updated={updated} reviewed={reviewed} visualization={Astro.props.visualization} />
         {
           status && (
             <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-muted)]">

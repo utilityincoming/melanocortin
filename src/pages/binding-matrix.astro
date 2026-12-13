@@ -78,11 +78,12 @@ const datasetLd = {
 ---
 
 <PageLayout
+  visualization
   title="The binding matrix: how tightly each ligand holds each receptor"
-  seoTitle="The binding matrix: how tightly each ligand binds"
+  seoTitle="Melanocortin receptor binding matrix | MC1R–MC5R"
   kicker="The numbers"
   description="A cited quantitative map of melanocortin pharmacology — the binding affinity and potency of every cataloged ligand at MC1R through MC5R, drawn from the IUPHAR/BPS Guide to Pharmacology. The selectivity story, in one figure."
-  seoDescription="A cited map of melanocortin pharmacology: binding affinity and potency for every cataloged ligand at MC1R–MC5R, from the IUPHAR/BPS Guide to Pharmacology."
+  seoDescription="Find Ki, Kd and IC50 measurements by ligand and melanocortin receptor, with assay type, receptor species and links to the sources for each record."
   thread="The whole system rendered as numbers — every signal and every brake, measured against the five switches it speaks to."
   updated="2026"
   about={[
@@ -118,14 +119,14 @@ const datasetLd = {
   <div id="binding-filters" class="not-prose mt-4 flex flex-wrap gap-4 text-sm" hidden>
     <div class="flex items-center gap-2">
       <label for="binding-ligand">Ligand</label>
-      <select id="binding-ligand" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
+      <select id="binding-ligand" data-view-param="ligand" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
         <option value="">All ligands</option>
         {bindingRows.map(row => <option value={row.id}>{row.name}</option>)}
       </select>
     </div>
     <div class="flex items-center gap-2">
       <label for="binding-receptor">Receptor</label>
-      <select id="binding-receptor" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
+      <select id="binding-receptor" data-view-param="receptor" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
         <option value="">All receptors</option>
         {receptorIds.map(id => <option value={id}>{id}</option>)}
       </select>
@@ -133,7 +134,7 @@ const datasetLd = {
     <span class="sr-only" role="status" id="binding-filter-status"></span>
   </div>
 
-  <div class="not-prose my-6 overflow-x-auto">
+  <div class="not-prose my-6 overflow-x-auto" role="region" aria-label="Binding measurements" tabindex="0">
     <table id="binding-values" class="matrix-table">
       <caption class="sr-only">The values, with sources</caption>
       <thead>
@@ -163,7 +164,7 @@ const datasetLd = {
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
                   <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
-                  <a class="nm" href={`/binding-matrix#cell-${row.id}-${rid}`}>Cell link</a>
+                  <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
                 </td>
               );

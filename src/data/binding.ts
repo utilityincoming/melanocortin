@@ -7,6 +7,10 @@ import type { Ligand, ReceptorId } from './ligands';
 
 export type Param = 'pKi' | 'pKd' | 'pIC50';
 export type ReceptorSpecies = 'human' | 'mouse' | 'rat' | 'mixed' | 'uncertain';
+export const speciesMarker: Record<ReceptorSpecies, string> = {
+  human: '', mouse: 'ᵐ', rat: 'ʳ', mixed: '*', uncertain: '?',
+};
+export const speciesKey = 'Unmarked values are for human receptors. Symbols indicate mouse (ᵐ), rat (ʳ), mixed (*) or unresolved (?) species.';
 export type BindAction = 'agonist' | 'antagonist';
 
 export interface Cell {
