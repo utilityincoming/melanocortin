@@ -22,8 +22,8 @@ const faqs = [
     a: 'The FDA approved it on October 8, 2019 — the agency’s first approved treatment for EPP — to increase pain-free light exposure in adults with a history of phototoxic reactions from the condition. In the European Union it has been authorized since December 22, 2014, to prevent phototoxicity in adults with EPP. It is not a cosmetic tanning product; it is an orphan drug for a specific painful disease.',
   },
   {
-    q: 'How is afamelanotide given?',
-    a: 'Unusually, it is neither a pill nor a self-injection. It is a 16 mg controlled-release implant, about the size of a grain of rice, placed under the skin by a trained clinician roughly every two months. The implant slowly releases the drug, keeping protective pigment topped up.',
+    q: 'What did the afamelanotide trials measure?',
+    a: 'The trials measured how much time people with EPP spent in direct sunlight without pain. Participants who received afamelanotide reported more pain-free time in sunlight than those who received placebo.',
   },
   {
     q: 'Is afamelanotide the same as Melanotan?',
@@ -35,7 +35,7 @@ const references = [
   {
     authors: 'US FDA.',
     title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism, indication, and dosing.',
+    source: 'FDA label (NDA 210797) — mechanism and indication.',
     year: '2019',
     url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
   },
@@ -60,14 +60,21 @@ const references = [
     year: '2014',
     url: 'https://www.ema.europa.eu/en/medicines/human/EPAR/scenesse',
   },
+  {
+    authors: 'Langendonk JG, Balwani M, Anderson KE, et al.',
+    title: 'Afamelanotide for erythropoietic protoporphyria.',
+    source: 'N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.',
+    year: '2015',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26132941/',
+  },
 ];
 ---
 
 <PageLayout
-  title="Afamelanotide (Scenesse): the approved drug that treats light by building a tan"
+  title="Afamelanotide (Scenesse) and pain-free sunlight exposure in EPP"
   seoTitle="Afamelanotide (Scenesse), MC1R and EPP"
-  kicker="First approval"
-  description="The first FDA-approved treatment for erythropoietic protoporphyria (EPP) — a superpotent α-MSH copy that switches on MC1R to build protective pigment without sunlight."
+  kicker="MC1R and photoprotection"
+  description="Afamelanotide activates MC1R and stimulates eumelanin production. In adults with erythropoietic protoporphyria (EPP), trials measured time in direct sunlight without pain."
   seoDescription="How afamelanotide activates MC1R and what clinical trials measured in adults with erythropoietic protoporphyria (EPP), including pain-free time in sunlight."
   thread="The system spoken back to itself — a sturdier copy of α-MSH offered to people for whom sunlight is not warmth but injury."
   updated="2026"
@@ -79,10 +86,10 @@ const references = [
 >
   <KeyTakeaways
     items={[
-      'Afamelanotide (brand name Scenesse) is a synthetic, longer-lasting analogue of α-MSH and a selective MC1R agonist — a durable copy of the body’s natural pigment signal.',
+      'Afamelanotide (Scenesse) is a synthetic analogue of α-MSH that activates MC1R on melanocytes.',
       'On October 8, 2019, it became the first FDA-approved treatment for erythropoietic protoporphyria (EPP), indicated to increase pain-free light exposure in affected adults. The European Union had authorized it earlier, on December 22, 2014.',
-      'Its trick is to drive protective eumelanin independent of sunlight, so patients build up pigment in advance rather than relying on the light that hurts them.',
-      'It is delivered as a 16 mg controlled-release implant placed under the skin by a clinician about every two months — not a pill or self-injection.',
+      'It stimulates production of the pigment eumelanin independently of sunlight.',
+      'In clinical trials, participants with EPP reported more pain-free time in direct sunlight with afamelanotide than with placebo.',
       'It is the approved, regulated medicine of the “Melanotan-I” lineage — the legitimate counterpart to the unapproved tanning peptide Melanotan II.',
     ]}
   />
@@ -101,8 +108,7 @@ const references = [
     <a href="/epp"><strong>Erythropoietic protoporphyria (EPP)</strong></a> is a rare inherited disorder in
     which a molecule called protoporphyrin IX builds up in the skin. In sunlight that
     build-up makes the skin burn with intense, disabling pain — so severe that patients
-    often structure their whole lives around avoiding light.<Cite n={3} /> Before 2019 there
-    was no approved treatment; the only option was avoidance.
+    often structure their whole lives around avoiding light.<Cite n={3} />
   </p>
 
   <h2>What "sturdier" actually means</h2>
@@ -112,9 +118,7 @@ const references = [
   <p>
     α-MSH and afamelanotide are both <strong>tridecapeptides</strong> — thirteen-residue
     chains, acetylated at one end and amidated at the other. Read them side by side and they
-    are the same molecule everywhere except positions 4 and 7. Those two changes are the
-    entire difference between a signal the body clears in minutes and a drug that can hold a
-    receptor open for weeks.
+    are the same molecule everywhere except positions 4 and 7.
   </p>
 
   <Figure
@@ -177,21 +181,20 @@ const references = [
 
   <h2>How does afamelanotide work?</h2>
   <p>
-    Afamelanotide binds predominantly to MC1R and drives eumelanin production{' '}
-    <em>independently of sunlight</em>.<Cite n={1} /> That independence is the whole point.
-    A person with EPP cannot safely build a tan the normal way, because the ultraviolet
-    exposure that would do it is exactly what causes them pain. Afamelanotide supplies
-    the receptor signal directly, so protective pigment accumulates in advance — lengthening
-    the time patients can tolerate light before symptoms start.<Cite n={1} />
+    Afamelanotide activates MC1R and stimulates eumelanin production
+    independently of sunlight.<Cite n={1} />
+  </p>
+  <p>
+    In two randomized trials, participants with EPP recorded the time they spent in
+    direct sunlight without pain. In both trials, the afamelanotide group reported
+    more pain-free time than the placebo group.<Cite n={5} />
   </p>
   <p>
     The FDA approved it on <strong>October 8, 2019</strong> to increase pain-free light
-    exposure in adults with a history of phototoxic reactions from EPP — the agency’s first
-    approval for the condition, granted under Priority Review and Orphan Drug
-    designation.<Cite n={2} />
+    exposure in adults with a history of phototoxic reactions from EPP.<Cite n={1} /><Cite n={2} />
   </p>
   <p>
-    Europe got there first. The European Commission authorized afamelanotide on{' '}
+    The European Commission authorized afamelanotide on{' '}
     <strong>December 22, 2014</strong>, for the prevention of phototoxicity in adults
     with EPP. It did so under “exceptional circumstances,” because comprehensive data on
     efficacy and safety under normal conditions of use could not be provided.<Cite n={4} />
@@ -201,19 +204,9 @@ const references = [
 
   <h2>An unusual delivery system</h2>
   <p>
-    Afamelanotide is as distinctive in form as in mechanism. Rather than a pill or a
-    self-injection, it is a <strong>16 mg controlled-release implant</strong> — a bioresorbable
-    rod roughly 1.7 cm long and 1.45 mm across, about the size of a grain of rice — inserted
-    under the skin by a trained clinician about every two months.<Cite n={1} /> The peptide is
-    dispersed through a poly(DL-lactide-co-glycolide) matrix that softens as it takes on water,
-    releasing its contents steadily rather than all at once. That design suits a preventive,
-    always-on job: maintaining a baseline of photoprotection rather than reacting dose by dose.
-  </p>
-  <p>
-    It is worth being precise about what travels where, because the usual mental picture is
-    wrong. The implant sits in the subcutaneous tissue, below both the dermis and the epidermis.
-    The peptide has to migrate upward to reach the melanocytes sitting at the base of the
-    epidermis — and when it arrives, it stops at their surface.
+    Scenesse is a controlled-release implant. The peptide is dispersed in a
+    biodegradable polymer called poly(DL-lactide-co-glycolide) (PLGA), which
+    releases the peptide over time.<Cite n={1} />
   </p>
 
   <Figure
@@ -295,12 +288,9 @@ const references = [
 
   <h2>Bottom line: where does the evidence stand on afamelanotide?</h2>
   <p>
-    Afamelanotide is a small, elegant proof that the melanocortin pigment switch is
-    genuinely druggable and genuinely useful. It does not cure EPP — it manages it, by
-    turning a cosmetic side effect of melanocortin agonists, skin darkening, into the
-    therapeutic goal. For the receptor it acts on, see{' '}
-    <a href="/receptors/mc1r">MC1R — the pigment switch</a>; for the oral drug chasing the
-    same target, see <a href="/dersimelagon">dersimelagon</a>.
+    The clinical benefit measured in the trials was more time in direct sunlight
+    without pain.<Cite n={5} /> For the biology behind this effect, see{' '}
+    <a href="/receptors/mc1r">MC1R — the pigment switch</a>; for another drug studied in EPP, see <a href="/dersimelagon">dersimelagon</a>.
   </p>
 
   <div class="aside-note not-prose">
