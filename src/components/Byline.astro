@@ -55,8 +55,8 @@ const bibtex = [
   // actually accepted, excluding tracking parameters and unrelated fragments.
   function viewUrl() {
     const url = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href);
-    for (const control of document.querySelectorAll<HTMLButtonElement | HTMLSelectElement>(
-      'button[data-view-param][aria-pressed="true"], select[data-view-param]'
+    for (const control of document.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>(
+      'button[data-view-param][aria-pressed="true"], select[data-view-param], input[type="range"][data-view-param]'
     )) {
       if (control.value) url.searchParams.set(control.dataset.viewParam!, control.value);
     }

@@ -54,13 +54,13 @@ const faqs = [
       whether the curve crosses into the side-effect zone. Companion to{' '}
       <a href="/effects" class="text-[var(--accent)] quiet">why melanocortin agonists make you queasy and tan</a>.
     </p>
-    <Byline title="Dose, delivery & the side-effect peak" updated="2026" />
+    <Byline title="Dose, delivery & the side-effect peak" updated="2026" visualization />
 
     <!-- Control -->
     <div class="not-prose mt-8 flex items-center gap-4">
       <label for="dose" class="text-sm font-medium">Dose</label>
-      <input disabled id="dose" type="range" min="0.5" max="2" step="0.05" value="1" class="dose-range flex-1" />
-      <span aria-live="polite" id="dose-val" class="w-12 text-right font-mono text-sm text-[var(--accent)]">×1.00</span>
+      <input disabled id="dose" type="range" data-view-param="dose" aria-describedby="dose-model-note" min="0.5" max="2" step="0.05" value="1" class="dose-range flex-1" />
+      <span id="dose-val" class="w-12 text-right font-mono text-sm text-[var(--accent)]">×1.00</span>
     </div>
 
     <!-- Chart -->
@@ -162,6 +162,7 @@ const faqs = [
   function update(dose: number) {
     const dv = document.getElementById('dose-val');
     if (dv) dv.textContent = '×' + dose.toFixed(2);
+    slider?.setAttribute('aria-valuetext', dose.toFixed(2) + ' times the model baseline');
     for (const r of modelRoutes) {
       document.getElementById('curve-' + r.key)?.setAttribute('d', pathFor(r, dose));
       const reading = results(r, dose);
