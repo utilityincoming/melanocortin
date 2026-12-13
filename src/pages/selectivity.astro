@@ -78,7 +78,7 @@ const datasetLd = {
     <AssayGloss />
 
     <!-- Ligand selector -->
-    <div class="not-prose mt-8 border-t border-[var(--border)] pt-5">
+    <div class="not-prose mt-8 border-t border-[var(--border)] pt-5 print:hidden">
       <p class="text-sm font-medium">Choose a ligand</p>
       <noscript>
         <ul class="mt-2 flex flex-wrap gap-3">
@@ -348,9 +348,9 @@ const datasetLd = {
 
   function restoreView() {
     const params = new URLSearchParams(window.location.search);
-    const fragment = window.location.hash.slice(1);
-    const want = params.get('ligand') || fragment.replace(/^fig-selectivity-/, '');
-    show(want && ids.has(want) ? want : defaultId);
+    const figure = window.location.hash.match(/^#fig-selectivity-(.+)$/)?.[1];
+    const ligand = figure && ids.has(figure) ? figure : params.get('ligand');
+    show(ligand && ids.has(ligand) ? ligand : defaultId);
   }
   window.addEventListener('popstate', restoreView);
   window.addEventListener('hashchange', restoreView);

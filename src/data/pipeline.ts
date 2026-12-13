@@ -120,7 +120,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 3,
     status: 'active',
     note: 'MELODY-1 Phase 3 hit its co-primary symptom endpoint but missed the co-primary sign endpoint (conjunctival staining); FDA accepted the remaining MELODY-2/3 design, now sublicensed and awaiting funding',
-    href: '/dry-eye-disease',
+    href: '/pl-9643',
   },
   {
     name: 'PL-8177',
@@ -130,7 +130,7 @@ export const pipeline: PipelineEntry[] = [
     stage: 2,
     status: 'active',
     note: 'Positive Phase 2 topline (2025); Palatin capped enrollment to out-license and refocus on its obesity program',
-    href: '/ulcerative-colitis',
+    href: '/pl-8177',
   },
   {
     name: 'PL-7737',

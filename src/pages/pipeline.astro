@@ -11,7 +11,10 @@ import { pipelineChangelog, rhythmQ1 } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const milestones = [...pipelineChangelog].sort((a, b) => b.date.localeCompare(a.date));
+const anchorIds = new Set<string>();
 for (const entry of milestones) {
+  if (anchorIds.has(entry.id)) throw new Error(`Duplicate pipeline milestone: ${entry.id}`);
+  anchorIds.add(entry.id);
   const date = new Date(entry.date);
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date ||
       date.getUTCFullYear() > Number(snapshotYear)) {
@@ -22,6 +25,12 @@ for (const entry of milestones) {
 const stageColor = ['var(--ui-line)', 'var(--ui-line)', 'var(--tier-mid)', 'var(--tier-late)', 'var(--success)'];
 
 const stageId = (name: string) => 'stage-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+for (const program of pipeline) {
+  const id = stageId(program.name);
+  if (anchorIds.has(id)) throw new Error(`Duplicate pipeline anchor: ${id}`);
+  anchorIds.add(id);
+}
+
 const sorted = [...pipeline].sort((a, b) => {
   const rank = (e: (typeof pipeline)[number]) =>
     e.status === 'discontinued' ? 100 : 4 - e.stage;
@@ -283,7 +292,8 @@ const references = [
       <h2 id="pipeline-changelog-title" class="font-serif text-2xl font-semibold tracking-tight">Pipeline changelog</h2>
       <p class="mt-2 text-sm text-[var(--text-muted)]">
         Each date refers to the event in the linked source for the indication shown.
-        The changelog covers selected milestones. Other programs may have changed since review.
+        The {snapshotYear} snapshot lists selected milestones. It does not give a separate
+        verification date for each program. Other programs may have changed since review.
       </p>
       <ol class="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
         {milestones.map(entry => (
@@ -380,7 +390,7 @@ const references = [
         <a href="/bremelanotide">bremelanotide</a> added to tirzepatide produced
         more weight loss than tirzepatide alone and stopped the rapid regain that
         followed withdrawing it.<Cite n={8} /> Rhythm's oral{' '}
-        <a href="/bivamelagon">bivamelagon</a> and weekly, MC1R-sparing RM-718
+        <a href="/bivamelagon">bivamelagon</a> and weekly, MC1R-sparing <a href={'#' + stageId(rm718.name)}>RM-718</a>{' '}
         are both aimed first at hypothalamic obesity, with a Phase 3 of
         bivamelagon planned for late 2026,<Cite n={9} /> and Palatin's oral PL-7737
         has entered Phase 1. The mechanics of why MC4R activation helps where

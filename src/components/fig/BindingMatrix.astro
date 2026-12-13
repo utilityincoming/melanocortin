@@ -131,6 +131,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     });
     hit.addEventListener('pointerenter', show);
     hit.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       let row = Number(hit.dataset.row), col = Number(hit.dataset.col);
       switch (event.key) {
         case 'ArrowRight': col++; break;

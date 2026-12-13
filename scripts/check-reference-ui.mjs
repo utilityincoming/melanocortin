@@ -40,7 +40,13 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('href'), '#pair-agrp-MC4R');
   await page.keyboard.press('Enter');
   await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
-  await open('/selectivity#fig-selectivity-agrp');
+  await open('/explorer#pair-agrp-MC3R');
+  await page.locator('#pair-agrp-MC4R a').press('Enter');
+  await page.waitForURL(url => url.hash === '#pair-agrp-MC4R');
+  await page.goBack();
+  await page.locator('#pair-agrp-MC3R a[tabindex="0"]').waitFor();
+  assert.equal(await page.locator('.record-dot[tabindex="0"]').count(), 1);
+  await open('/selectivity?ligand=acth#fig-selectivity-agrp');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
   await page.locator('.sv-srow[data-pick=setmelanotide]').press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'fig-selectivity-setmelanotide');
@@ -57,6 +63,8 @@ try {
   await open('/binding-matrix');
   const first = page.locator('.matrix-hit').first();
   await first.focus();
+  await page.keyboard.press('Control+ArrowDown');
+  assert.equal(await page.locator(':focus').getAttribute('data-row'), '0');
   await page.keyboard.press('ArrowDown');
   assert.equal(await page.locator(':focus').getAttribute('data-row'), '1');
   await page.keyboard.press('ArrowRight');
@@ -80,6 +88,14 @@ try {
   assert.equal(await page.locator('.site-nav').isVisible(), false);
   assert.ok(await page.locator('li[id^="ref-"]').first().isVisible());
   assert.ok(await page.locator('footer').getByText(/Educational resource only/).isVisible());
+  for (const [route, selectors] of [
+    ['/explorer', ['.ex-head', '.ex-lig']],
+    ['/selectivity', ['.sv-srow', '.sv-slot[data-active]']],
+    ['/binding-matrix', ['.faq-toggle', '[data-faq-panel]']],
+  ]) {
+    await open(route);
+    for (const selector of selectors) assert.ok(await page.locator(selector).first().isVisible(), selector);
+  }
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(new URL('/dose-curve', base).href);
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
