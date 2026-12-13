@@ -7,6 +7,9 @@ updates:
     open-pull-requests-limit: 5
     # One PR per week for all minor/patch bumps; majors still arrive separately.
     groups:
+      npm-security-patches:
+        applies-to: security-updates
+        update-types: ["patch"]
       npm-minor-patch:
         update-types: ["minor", "patch"]
     ignore:
