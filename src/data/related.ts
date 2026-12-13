@@ -138,7 +138,7 @@ export const PAGES: Record<string, PageMeta> = {
   therapeutics: {
     href: '/therapeutics',
     title: 'Therapeutics & the frontier',
-    blurb: 'Every approved melanocortin drug and the investigational programs behind them.',
+    blurb: 'Four approved therapies and the research into oral delivery and receptor signaling.',
   },
   'melanocortin-agonists': {
     href: '/melanocortin-agonists',
