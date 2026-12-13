@@ -4,14 +4,15 @@
 // attribution line in the site's voice. Visuals stay self-contained; this
 // only standardizes the caption + provenance styling beneath them.
 interface Props {
+  id?: string;
   caption?: string;
   source?: string;
   sourceCount?: number;
 }
-const { caption, source, sourceCount } = Astro.props;
+const { id, caption, source, sourceCount } = Astro.props;
 ---
 
-<figure class="cited-figure not-prose">
+<figure id={id} class="cited-figure not-prose">
   <div class="fig-body"><slot /></div>
   {(caption || source) && (
     <figcaption>

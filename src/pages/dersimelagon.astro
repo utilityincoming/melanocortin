@@ -12,19 +12,19 @@ import OneReceptorTwoDiseases from '../components/fig/OneReceptorTwoDiseases.ast
 const faqs = [
   {
     q: 'What is dersimelagon?',
-    a: 'Dersimelagon (MT-7117) is an investigational oral drug that activates the MC1R pigment receptor. Unlike afamelanotide, which is an injected implant, dersimelagon is a small-molecule tablet — a once-daily pill being developed for the same light-sensitivity disease, erythropoietic protoporphyria, and for the fibrotic disease systemic sclerosis.',
+    a: 'Dersimelagon (MT-7117) is an investigational oral drug that activates MC1R, a receptor involved in skin pigmentation. Researchers have studied whether it can delay the first symptoms of a painful reaction to sunlight in people with EPP or XLP.',
   },
   {
-    q: 'How is dersimelagon different from afamelanotide?',
-    a: 'They hit the same target (MC1R) with the same basic strategy — build protective pigment — but in different forms. Afamelanotide is an approved α-MSH-like peptide delivered as a two-monthly implant; dersimelagon is an investigational small molecule you swallow. If approved, it would offer an oral alternative to the implant.',
+    q: 'What counts as a first symptom in the sunlight trial?',
+    a: 'The INSPIRE trial counted early signs such as tingling, itching, stinging or burning. The researchers measured how long participants spent in sunlight before one of these symptoms began. They did not have to wait for severe pain.',
   },
   {
-    q: 'What is dersimelagon being tested for?',
-    a: 'Two things. First, erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP), where its global Phase 3 INSPIRE trial (165 patients, once-daily 200 mg) met its primary endpoint in January 2026. Second, diffuse cutaneous systemic sclerosis, a fibrotic disease, where a Phase 2 proof-of-concept study (73 patients) is testing whether MC1R activation has disease-modifying, anti-fibrotic effects.',
+    q: 'Did the trial compare dersimelagon with afamelanotide?',
+    a: 'No. INSPIRE compared dersimelagon with placebo. The two drugs act on the same receptor, but the study cannot tell us which works better.',
   },
   {
-    q: 'What are dersimelagon’s side effects?',
-    a: 'They are mechanism-based and predictable from the target: activating MC1R increases pigment, so the most common effects in trials were skin hyperpigmentation and freckle-like lentigines. These are the same family-resemblance pigment effects seen across melanocortin agonists.',
+    q: 'Does FDA priority review mean dersimelagon is approved?',
+    a: 'No. The September 2026 report describes the FDA accepting the application for priority review. That is a step in evaluating the application. It does not authorize the drug for use.',
   },
 ];
 
@@ -38,7 +38,7 @@ const references = [
     url: 'https://pubmed.ncbi.nlm.nih.gov/37060458/',
   },
   {
-    authors: 'Open-access study (PMC).',
+    authors: 'Kondo M, Suzuki T, Kawano Y, et al.',
     title:
       'Dersimelagon, a novel oral melanocortin 1 receptor agonist, demonstrates disease-modifying effects in preclinical models of systemic sclerosis.',
     source: 'Preclinical evidence for MC1R activation in fibrosis.',
@@ -56,10 +56,9 @@ const references = [
   {
     authors: 'ClinicalTrials.gov.',
     title:
-      'Efficacy, safety, and tolerability of MT-7117 in subjects with erythropoietic protoporphyria or X-linked protoporphyria (INSPIRE).',
-    source:
-      'Phase 3 INSPIRE trial record (NCT04402489) — 165 patients, 200 mg once daily vs placebo, 16-week primary period + 36-week open-label extension; primary endpoint = daily sunlight exposure to first prodromal symptom.',
-    year: '2026',
+      'Study of MT-7117 in erythropoietic protoporphyria or X-linked protoporphyria (MT-7117-G01).',
+    source: 'ClinicalTrials.gov record NCT04402489. Primary assessment at week 26.',
+    year: '2025',
     url: 'https://clinicaltrials.gov/study/NCT04402489',
   },
   {
@@ -67,19 +66,47 @@ const references = [
     title:
       'Efficacy, safety, and tolerability of MT-7117 in subjects with diffuse cutaneous systemic sclerosis.',
     source: 'Phase 2 proof-of-concept trial record (NCT04440592) in dcSSc.',
-    year: '2024',
+    year: '2025',
     url: 'https://clinicaltrials.gov/study/NCT04440592',
+  },
+  {
+    authors: 'Balwani M, Bonkovsky HL, Levy C, et al.',
+    title: 'Dersimelagon in erythropoietic protoporphyrias.',
+    source: 'N Engl J Med. 388(15):1376–1385 — Phase 2 (ENDEAVOR) of the oral MC1R agonist.',
+    year: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37043653/',
+  },
+  {
+    authors: 'Dermatology Times.',
+    title: 'Dersimelagon NDA accepted by FDA with priority review for EPP, XLP.',
+    source: 'News report on the 2026 NDA acceptance and review timeline.',
+    year: '2026',
+    url: 'https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp',
+  },
+  {
+    authors: 'US FDA.',
+    title: 'SCENESSE (afamelanotide) implant — prescribing information.',
+    source: 'FDA label (NDA 210797) — indication and mechanism of action.',
+    year: '2019',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
+  },
+  {
+    authors: 'Langendonk JG, Balwani M, Anderson KE, et al.',
+    title: 'Afamelanotide for erythropoietic protoporphyria.',
+    source: 'N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.',
+    year: '2015',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26132941/',
   },
 ];
 ---
 
 <PageLayout
-  title="Dersimelagon (MT-7117): the oral MC1R agonist chasing the afamelanotide target"
-  seoTitle="Dersimelagon (MT-7117): the oral MC1R agonist"
-  kicker="In trials"
-  description="Dersimelagon is an investigational once-daily pill that activates MC1R — the small-molecule, oral answer to afamelanotide's implant. Its Phase 3 trial in erythropoietic protoporphyria read out positive in 2026, and it has a second life in fibrosis."
-  seoDescription="Dersimelagon (MT-7117) is a once-daily oral MC1R agonist — afamelanotide's job in a pill. Its Phase 3 trial in EPP read out positive in 2026."
-  thread="The system asked to do two of its jobs at once — an MC1R pill chasing both the light-sensitive and the inflamed."
+  title="Dersimelagon (MT-7117) and sensitivity to sunlight"
+  seoTitle="Dersimelagon (MT-7117) trials in EPP and XLP"
+  kicker="Investigational MC1R agonist"
+  description="For people with protoporphyria, tingling or stinging in sunlight can signal that intense pain may follow. Dersimelagon trials measured the time before those first warning signs."
+  seoDescription="What dersimelagon trials measured in EPP and XLP, how the results differ from afamelanotide studies and what FDA priority review means."
+  thread="What does more time in sunlight before symptoms begin mean for someone living with protoporphyria?"
   updated="2026"
   about={[
     { name: 'Dersimelagon', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Dersimelagon'] },
@@ -89,109 +116,102 @@ const references = [
 >
   <KeyTakeaways
     items={[
-      'Dersimelagon (MT-7117) is an investigational oral, selective MC1R agonist — a small-molecule tablet, not a peptide.',
-      'It targets the same receptor and strategy as afamelanotide (build protective pigment), but as a once-daily pill rather than a two-monthly implant.',
-      'Its global Phase 3 INSPIRE trial (165 patients, once-daily 200 mg) in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP) met its primary endpoint in January 2026.',
-      'It has a distinct second use: a Phase 2 study is testing whether the same MC1R activation is disease-modifying in diffuse cutaneous systemic sclerosis, a fibrotic disease.',
-      'Its main side effects are mechanism-based pigment changes — skin hyperpigmentation and freckle-like lentigines.',
+      'Dersimelagon is an investigational oral drug that activates MC1R, a receptor involved in making skin pigment.',
+      'The Phase 3 INSPIRE trial measured time in sunlight before symptoms began. Its sponsor reported that the trial met its main goal.',
+      'In September 2026, Dermatology Times reported that the FDA had accepted the application for priority review. Approval is a separate decision.',
     ]}
   />
 
   <p>
-    Dersimelagon — development code <strong>MT-7117</strong> — is what happens when you
-    take the <a href="/afamelanotide">afamelanotide</a> idea and try to put it in a pill.
-    It aims at the same target, <a href="/receptors/mc1r">MC1R</a>, with the same
-    strategy — build protective pigment to defend against light — but as an oral
-    small-molecule drug rather than an injected peptide implant.<Cite n={1} /> That
-    shift, from injected peptides to pills, is the move the whole melanocortin
-    pipeline is now making — and dersimelagon is one of the first to show it can
-    work.
+    For people with <a href="/epp">erythropoietic protoporphyria (EPP)</a> or{' '}
+    <a href="/x-linked-protoporphyria">X-linked protoporphyria (XLP)</a>, the first
+    hint of tingling in sunlight can be a warning that severe pain may follow.
+    That distinction matters when reading the trial results. Researchers counted
+    the time before even an early symptom appeared.<Cite n={3} />
   </p>
 
-  <h2>Same target, different form</h2>
+  <h2 id="section-same-target-different-form">How does dersimelagon differ from afamelanotide?</h2>
   <p>
-    Afamelanotide proved that switching on MC1R can treat the light-sensitivity disease{' '}
-    <a href="/afamelanotide">erythropoietic protoporphyria</a>, but it does so as a
-    two-monthly implant placed by a clinician. Dersimelagon is the attempt to deliver the
-    same benefit more conveniently: a <strong>once-daily tablet</strong> a patient can take
-    at home.<Cite n={1} /> Because it is a small molecule rather than an α-MSH-like peptide,
-    it can be absorbed orally — a meaningful practical difference for a chronic,
-    preventive therapy.
+    Dersimelagon is a small molecule studied as an oral tablet.<Cite n={1} />{' '}
+    <a href="/afamelanotide">Afamelanotide</a> is a peptide implant approved in the
+    US to increase pain-free light exposure in adults with a history of phototoxic
+    reactions from EPP.<Cite n={8} /> Both activate{' '}
+    <a href="/receptors/mc1r">MC1R</a>, which stimulates production of the
+    light-absorbing pigment eumelanin.<Cite n={1} /><Cite n={8} />
   </p>
 
   <Figure
-    caption="Same receptor, same goal — different molecule and route. Afamelanotide is an α-MSH-like peptide implant placed every two months; dersimelagon is a small-molecule tablet taken once a day. Both switch on MC1R to build protective eumelanin."
+    id="figure-same-receptor-same-goal-different-molecule-and-route-afamela"
+    caption="The two drugs activate the same receptor. The diagram shows the link to pigmentation, without comparing clinical benefits."
     sourceCount={2}
-    source="Forms and schedules per FDA SCENESSE label (NDA 210797) and the INSPIRE Phase 3 record (ClinicalTrials.gov NCT04402489)."
+    source="FDA Scenesse label (NDA 210797) and Ogasawara et al. (PMID 37060458)."
   >
     <OralTurn />
   </Figure>
 
-  <h2>What did the Phase 3 trial show for dersimelagon?</h2>
+  <h2 id="section-what-did-the-phase-3-trial-show-for-dersimelagon">What did the sunlight trials measure?</h2>
   <p>
-    Dersimelagon's lead program is in <a href="/epp">EPP</a> and the related disorder{' '}
-    <a href="/x-linked-protoporphyria"><strong>X-linked protoporphyria (XLP)</strong></a>. Its pivotal trial,{' '}
-    <strong>INSPIRE</strong>, was a global, randomized, double-blind, placebo-controlled
-    Phase 3 study in <strong>165</strong> adults and adolescents (ages 12–75), comparing
-    dersimelagon <strong>200 mg once daily</strong> against placebo over 16 weeks, with a
-    36-week open-label extension.<Cite n={4} /> Its primary endpoint was the one that
-    actually matters in this disease: the change in average daily <em>time in sunlight
-    before the first prodromal symptom</em> — how long a patient can stay in the light
-    before the warning signs of a phototoxic reaction begin.<Cite n={4} />
+    <strong>Phase 2.</strong> In a published randomized trial, participants with
+    EPP or XLP recorded their sunlight exposure and symptoms. Over 16 weeks,
+    the average time before symptoms began increased more with dersimelagon
+    than with placebo.<Cite n={6} />
   </p>
   <p>
-    In <strong>January 2026</strong>, Tanabe Pharma America reported that INSPIRE{' '}
-    <strong>met its primary endpoint</strong> with a favorable safety profile — the key
-    clinical milestone on dersimelagon's path toward becoming an oral option alongside the
-    approved implant.<Cite n={3} /> Full trial data had not yet been published at the time
-    of writing and regulatory filings were still awaited, but the program already carries
-    FDA <strong>Fast Track</strong> (2018) and <strong>Orphan Drug</strong> (2020)
-    designations.<Cite n={3} /> As with every drug in this family, the most common side
-    effects were mechanism-based pigment changes — skin hyperpigmentation and freckle-like
-    lentigines, the expected signature of MC1R activation.<Cite n={1} />
+    <strong>Phase 3.</strong> The sponsor described INSPIRE as a placebo-controlled
+    trial involving 165 adults and adolescents with EPP or XLP. Researchers
+    compared the start of the study with week 16. They measured the change in
+    average daily sunlight exposure before the first tingling, itching, stinging
+    or burning sensation.<Cite n={3} />
+  </p>
+  <p>
+    In January 2026, Tanabe Pharma America reported that INSPIRE met its primary
+    endpoint. The announcement did not give a separate estimate for people with
+    XLP or say how much extra time any one person could expect.<Cite n={3} />
+  </p>
+  <p>
+    <strong>Reading the trial records.</strong> The registry entry for MT-7117-G01
+    (NCT04402489) lists 184 participants and a week 26 assessment.<Cite n={4} />{' '}
+    The 165-person INSPIRE study described above used a week 16 assessment.<Cite n={3} />
+  </p>
+  <p>
+    The afamelanotide trials measured total time in direct sunlight without
+    pain.<Cite n={9} /> Someone might feel tingling before pain begins, so the
+    two measures can give different answers. Neither set of placebo-controlled
+    trials tells us which drug works better.<Cite n={3} /><Cite n={9} />
   </p>
 
-  <h2>A second life in fibrosis</h2>
+  <h2>What adverse events were reported?</h2>
   <p>
-    Dersimelagon's more surprising story is outside pigment biology altogether. Preclinical
-    research shows that MC1R activation can produce <strong>disease-modifying,
-    anti-fibrotic effects</strong> in models of{' '}
-    <strong><a href="/systemic-sclerosis">systemic sclerosis</a></strong> — a
-    serious autoimmune disease in which skin and internal organs become scarred and
-    stiff.<Cite n={2} /> The reason it can reach beyond the skin is that MC1R sits not only
-    on pigment cells but on the <strong>immune cells, blood-vessel lining, and
-    fibroblasts</strong> that drive the disease; in these models dersimelagon acted on all
-    three at once — damping inflammation, easing vascular dysfunction, and suppressing the
-    fibrosis itself.<Cite n={2} />
+    In the published Phase 2 study, the most common events that began or
+    worsened during treatment were nausea, freckles, headache and darkening
+    of the skin (hyperpigmentation).<Cite n={6} />
   </p>
+
+  <h2 id="section-a-second-life-in-fibrosis">Why study dersimelagon in systemic sclerosis?</h2>
   <p>
-    That rationale has moved into people: a <strong>Phase 2</strong> proof-of-concept study
-    enrolled <strong>73</strong> patients with diffuse cutaneous systemic sclerosis
-    (dcSSc).<Cite n={5} /> It is an early but striking example of the same receptor being
-    pointed at a completely different disease — the pigment switch repurposed as an
-    anti-fibrotic.
+    Researchers observed reduced inflammation and scarring in preclinical
+    models of <a href="/systemic-sclerosis">systemic sclerosis</a>.<Cite n={2} />{' '}
+    A separate Phase 2 trial enrolled 76 people with diffuse cutaneous systemic
+    sclerosis.<Cite n={5} /> Findings in laboratory models alone cannot establish
+    whether people experience a clinical benefit.
   </p>
 
   <Figure
-    caption="One oral MC1R agonist, two unrelated diseases. In erythropoietic protoporphyria it builds protective pigment; on the immune, vascular and fibroblast cells that drive systemic sclerosis, the same receptor calms inflammation and fibrosis."
+    id="figure-one-oral-mc1r-agonist-two-unrelated-diseases-in-erythropoiet"
+    caption="The sunlight trial and the systemic sclerosis study asked different questions. The time before symptoms begin in sunlight cannot tell us whether scarring improves."
     sourceCount={3}
-    source="EPP: INSPIRE Phase 3 (ClinicalTrials.gov NCT04402489). dcSSc: preclinical PMID 36050717 + Phase 2 (NCT04440592)."
+    source="Tanabe Pharma America’s INSPIRE announcement, Kondo et al. (PMID 36050717) and ClinicalTrials.gov (NCT04440592)."
   >
     <OneReceptorTwoDiseases />
   </Figure>
 
-  <h2>Bottom line: where does the evidence stand on dersimelagon?</h2>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-dersimelagon">What does FDA priority review mean?</h2>
   <p>
-    Dersimelagon is investigational — a positive Phase 3 topline is not the same as
-    approval, full INSPIRE data are still to come, and the fibrosis program is only at
-    Phase 2. But it captures two live themes on the melanocortin frontier: making these
-    drugs easier to take (a pill instead of an implant), and pushing MC1R beyond pigment
-    into inflammation and fibrosis. For the approved drug it is chasing, see{' '}
-    <a href="/afamelanotide">afamelanotide</a>; for the broader anti-inflammatory arm its
-    fibrosis work belongs to, see <a href="/inflammation">the inflammation axis</a>; for
-    why swallowing a peptide is so hard in the first place, see{' '}
-    <a href="/oral-peptides">the route problem</a>; and for where it sits among everything
-    else in development, see the <a href="/pipeline">melanocortin pipeline</a>.
+    In September 2026, <em>Dermatology Times</em> reported that the FDA had
+    accepted the application for dersimelagon in EPP and XLP and granted
+    priority review.<Cite n={7} /> Priority review concerns the evaluation of the application.
+    It does not establish approval. See the{' '}
+    <a href="/pipeline">melanocortin pipeline</a> for the dated development summary.
   </p>
 
   <div class="aside-note not-prose">
