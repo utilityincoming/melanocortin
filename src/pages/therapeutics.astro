@@ -6,6 +6,7 @@ import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import FAQ from '../components/FAQ.astro';
+import { setmelanotideApproval } from '../data/pipeline-changelog';
 
 const approved = [
   {
@@ -26,13 +27,13 @@ const approved = [
     name: 'Bremelanotide',
     brand: 'Vyleesi',
     target: 'Non-selective MCR agonist',
-    use: 'Hypoactive sexual desire disorder',
+    use: 'Acquired, generalized HSDD in premenopausal women',
     href: '#bremelanotide',
   },
   {
     name: 'Repository corticotropin',
     brand: 'Acthar Gel',
-    target: 'Pan-MCR agonist (ACTH)',
+    target: 'ACTH activity',
     use: 'Infantile spasms · MS relapses · sarcoidosis',
     href: '#corticotropin',
   },
@@ -62,11 +63,11 @@ const references = [
     url: 'https://www.hcplive.com/view/fda-afamelanotide-erythropoietic-protoporphyria',
   },
   {
-    authors: 'American College of Clinical Pharmacy.',
-    title: 'FDA approves SCENESSE implant for erythropoietic protoporphyria.',
-    source: 'News (mechanism & dosing).',
+    authors: 'US FDA.',
+    title: 'SCENESSE (afamelanotide) implant — prescribing information.',
+    source: 'FDA label (NDA 210797) — indication and mechanism of action.',
     year: '2019',
-    url: 'https://accp1.org/Members/ACCP1/5Publications_and_News/FDA-Approves-SCENESSE-Implant-Erythropoietic-Protoporphyria.aspx',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
   },
   {
     authors: 'US FDA.',
@@ -76,7 +77,7 @@ const references = [
     url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf',
   },
   {
-    authors: 'Palatin Technologies / AMAG.',
+    authors: 'US FDA.',
     title:
       'FDA approves new treatment for hypoactive sexual desire disorder in premenopausal women.',
     source: 'Press release.',
@@ -84,18 +85,17 @@ const references = [
     url: 'https://www.prnewswire.com/news-releases/fda-approves-new-treatment-for-hypoactive-sexual-desire-disorder-in-premenopausal-women-300872998.html',
   },
   {
-    authors: 'Balwani M, et al.',
-    title:
-      'Erythropoietic protoporphyria: phase 2 trial of dersimelagon (MT-7117), an oral MC1R agonist.',
-    source: 'Blood. 136(Suppl 1):51.',
-    year: '2020',
-    url: 'https://ashpublications.org/blood/article/136/Supplement%201/51/472215/',
+    authors: 'Balwani M, Bonkovsky HL, Levy C, et al.',
+    title: 'Dersimelagon in erythropoietic protoporphyrias.',
+    source: 'N Engl J Med. 388(15):1376–1385 — Phase 2 (ENDEAVOR) of the oral MC1R agonist.',
+    year: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37043653/',
   },
   {
     authors: 'Kondo M, et al.',
     title:
       'Dersimelagon, a novel oral MC1R agonist, demonstrates disease-modifying effects in preclinical models of systemic sclerosis.',
-    source: 'Review (PMC9434962).',
+    source: 'Preclinical study (PMC9434962).',
     year: '2022',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9434962/',
   },
@@ -117,10 +117,10 @@ const references = [
   {
     authors: 'Palatin Technologies.',
     title:
-      'Positive topline phase 2 results: oral MC1R agonist PL-8177 in ulcerative colitis.',
-    source: 'Press release.',
+      'Positive topline results from Phase 2 ulcerative colitis study of oral MC1R agonist PL-8177.',
+    source: 'Press release — Phase 2 UC topline (NCT05466890).',
     year: '2025',
-    url: 'https://palatin.com/press_releases/palatin-announces-positive-topline-results-from-phase-2-ulcerative-colitis-uc-study-of-oral-melanocortin-1-receptor-agonist-pl8177/',
+    url: 'https://www.prnewswire.com/news-releases/palatin-announces-positive-topline-results-from-phase-2-ulcerative-colitis-uc-study-of-oral-melanocortin-1-receptor-agonist-pl8177-302413472.html',
   },
   {
     authors: 'Palatin Technologies.',
@@ -146,33 +146,63 @@ const references = [
     year: '2020',
     url: 'https://www.jci.org/articles/view/138392',
   },
+  {
+    authors: 'Dodd J, Jordan R, Makhlina M, et al.',
+    title:
+      'A novel oral formulation of the melanocortin-1 receptor agonist PL8177 resolves inflammation in preclinical studies of inflammatory bowel disease and is gut restricted in rats, dogs, and humans.',
+    source: 'Front Immunol. 14:1083333.',
+    year: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36891301/',
+  },
+  {
+    authors: 'Lotta LA, Mokrosinski J, Mendes de Oliveira E, et al.',
+    title: 'Human gain-of-function MC4R variants show signaling bias and protect against obesity.',
+    source: 'Cell. 177(3):597–607.e9.',
+    year: '2019',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31002796/',
+  },
+  setmelanotideApproval,
+  {
+    authors: 'Langendonk JG, Balwani M, Anderson KE, et al.',
+    title: 'Afamelanotide for erythropoietic protoporphyria.',
+    source: 'N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.',
+    year: '2015',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26132941/',
+  },
+  {
+    authors: 'Applied Clinical Trials.',
+    title: 'Results of Phase III trial show promise of potential first-in-class treatment for dry eye disease.',
+    source: 'Independent coverage of MELODY-1 results.',
+    year: '2024',
+    url: 'https://www.appliedclinicaltrialsonline.com/view/results-of-phase-iii-trial-show-promise-of-potential-first-in-class-treatment-for-dry-eye-disease',
+  },
 ];
 
 const faqs = [
   {
-    q: 'What melanocortin drugs are FDA-approved?',
-    a: 'Four, and each targets a different receptor: setmelanotide (Imcivree), an MC4R agonist for rare genetic and hypothalamic obesity; afamelanotide (Scenesse), an MC1R agonist implant for erythropoietic protoporphyria; bremelanotide (Vyleesi), a centrally acting agonist for hypoactive sexual desire disorder; and repository corticotropin (Acthar Gel), an ACTH-based pan-melanocortin agent used in several inflammatory conditions.',
+    q: 'Which melanocortin therapies have FDA approval?',
+    a: 'This guide covers setmelanotide, afamelanotide, bremelanotide and repository corticotropin. Their receptor activity overlaps. Each has specific approved uses.',
   },
   {
-    q: 'Can the melanocortin system be treated by blocking it, not just activating it?',
-    a: 'Yes. Because the pathway has a natural brake (AgRP opposing α-MSH), it can be treated in reverse. In cachexia, the wasting of cancer and chronic kidney disease, an overactive central melanocortin tone collapses appetite, so an MC4R antagonist such as TCMCB07 lifts appetite and preserves lean mass. The same receptor is agonized for obesity and antagonized for wasting.',
+    q: 'Why would researchers block a receptor that other medicines activate?',
+    a: 'The research question depends on the condition. Setmelanotide activates MC4R in certain forms of obesity. In animal models of illness-related weight loss, researchers have studied whether blocking MC4R could help preserve appetite and lean mass. Those experiments cannot establish a benefit in people.',
   },
   {
-    q: 'Is there an oral melanocortin drug?',
-    a: 'Not yet approved, but close. The approved agents are given by injection, implant or gel. Oral candidates in trials include dersimelagon, a small-molecule MC1R agonist that reported a positive phase 3 (INSPIRE) result in 2026 for erythropoietic protoporphyria, and Palatin’s PL-8177, an oral MC1R agonist studied in ulcerative colitis.',
+    q: 'Are researchers studying oral melanocortin therapies?',
+    a: 'Yes. Dersimelagon is a small molecule studied in people with protoporphyria. PL-8177 is a peptide studied in an oral formulation designed to act in the gut. The two approaches have different goals.',
   },
   {
-    q: 'Are Melanotan and Melanotan II approved treatments?',
-    a: 'No. They are α-MSH-like peptides sold online as tanning or libido aids, and they are not approved medicines in the US, UK or EU. Their purity and dosing are unverified and regulators have warned about adverse effects. This site documents the biology without endorsing unapproved products.',
+    q: 'Does targeting one receptor guarantee fewer side effects?',
+    a: 'No. Receptor studies can show which receptors a molecule activates under laboratory conditions. Researchers still need to measure unwanted effects and benefits in people.',
   },
 ];
 ---
 
 <PageLayout
-  title="Approved melanocortin therapies"
+  title="Melanocortin therapies and the research frontier"
   seoTitle="FDA-approved melanocortin therapies and their targets"
   kicker="Clinical Translation"
-  description="Compare four FDA-approved melanocortin medicines, their receptor targets, and the conditions they treat."
+  description="Four FDA-approved therapies act on an overlapping family of receptors. Researchers are exploring how to control where a signal reaches and what happens inside the cell."
   seoDescription="Compare the receptor targets, approved indications and evidence for setmelanotide, afamelanotide, bremelanotide and repository corticotropin."
   updated="2026"
   about={[
@@ -185,12 +215,12 @@ const faqs = [
 
   <div class="not-prose mt-6 overflow-hidden rounded-lg border border-[var(--border)]">
     <table class="w-full text-left text-sm">
-        <caption class="sr-only">Approved melanocortin drugs: agent, receptor target, and approved indication</caption>
+        <caption class="sr-only">Selected FDA-approved melanocortin therapies, targets and indications</caption>
       <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
         <tr>
           <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Agent</th>
           <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Target</th>
-          <th scope="col" class="px-2 py-3 font-medium sm:px-4">Approved for</th>
+          <th scope="col" class="px-2 py-3 font-medium sm:px-4">Selected uses</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[var(--border)]">
@@ -214,33 +244,23 @@ const faqs = [
 
   <KeyTakeaways
     items={[
-      'Four FDA-approved melanocortin therapies have distinct clinical uses: setmelanotide (MC4R, obesity), afamelanotide (MC1R, photoprotection), bremelanotide (central MCRs, sexual desire), and repository corticotropin (ACTH activity, inflammatory and seizure indications).',
-      'One system can be used two opposite ways — agonists to switch a pathway on, antagonists to switch it off.',
-      'A broad pipeline of oral agonists, antagonists, and biased (signaling-selective) ligands is in trials.',
-      'The same receptor family is reached by every route — injection, implant, or oral — chosen to fit the target tissue.',
+      'A receptor can play a part in several conditions. An FDA approval applies to a particular therapy and indication.',
+      'An agonist activates a receptor. An antagonist blocks activation. Researchers have studied both approaches at MC4R.',
+      'Two questions guide current research. Can a therapy reach a particular tissue? Can it favor one signal inside a cell?',
     ]}
   />
 
   <p>
-    For decades, the melanocortin system was a topic for physiology textbooks,
-    not pharmacies. Because one precursor gene (<em>POMC</em>) feeds five
-    closely related receptors, early peptide agonists hit multiple targets at
-    once—pairing intended metabolic or anti-inflammatory effects with nausea,
-    flushing, and unwanted tanning.
+    For someone with <a href="/epp">erythropoietic protoporphyria</a>, a meaningful
+    outcome might be more time in sunlight without pain.<Cite n={18} /> For someone
+    with distressing low <a href="/sexual-function">sexual desire</a>, it might be
+    feeling less troubled by that change.<Cite n={5} /> A receptor name alone tells
+    us little about either experience.
   </p>
   <p>
-    That bottleneck is breaking. Four agents are now FDA-approved, each solving
-    a distinct clinical problem: <strong>overcoming leptin resistance</strong>{' '}
-    at <a href="/receptors/mc4r">MC4R</a> (setmelanotide),{' '}
-    <strong>restoring photoprotection</strong> at{' '}
-    <a href="/receptors/mc1r">MC1R</a> (afamelanotide),{' '}
-    <strong>modulating central desire</strong> (bremelanotide), and{' '}
-    <strong>suppressing inflammation</strong> via{' '}
-    <a href="/receptors/mc2r">MC2R</a>-led adrenal signaling (repository
-    corticotropin). Behind them, advances in{' '}
-    <a href="/biased-agonism">biased agonism</a>, oral small-molecule scaffolds,
-    and tissue-restricted delivery are separating therapeutic utility from
-    off-target effects.
+    The four profiles below cover approved uses in the United States.
+    Jump to <a href="#frontier">biotechnology research</a> for experimental
+    approaches or explore the <a href="/pipeline">dated pipeline</a> by stage.
   </p>
 
   <h2 id="setmelanotide" class="scroll-mt-24">Setmelanotide (Imcivree) — MC4R</h2>
@@ -250,70 +270,49 @@ const faqs = [
     missing. Its clearest benefit is therefore in obesity caused by deficiencies{' '}
     <em>above</em> the receptor — in POMC, the processing enzyme PCSK1, or the
     leptin receptor (LEPR) — rather than in obesity from MC4R mutations
-    themselves.<Cite n={1} /> It is given as a once-daily subcutaneous injection.
+    themselves.<Cite n={1} />
   </p>
   <p>
-    The approval history tracks the science outward from the rarest cases: the FDA
-    cleared it in November 2020 for{' '}
+    The FDA approved setmelanotide in November 2020 for{' '}
     <a href="/pomc-deficiency">POMC, PCSK1, and LEPR deficiency</a>, in 2022 for{' '}
     <a href="/bardet-biedl">Bardet–Biedl syndrome</a>, and in 2026 for acquired hypothalamic
-    obesity.<Cite n={1} /><Cite n={2} /> A characteristic and revealing side effect is
+    obesity.<Cite n={1} /><Cite n={2} /><Cite n={17} /> A characteristic and revealing side effect is
     skin darkening: setmelanotide is not perfectly selective, and partial
     activation of <a href="/receptors/mc1r">MC1R</a> increases eumelanin — the same
     pigment mechanism that whole receptor page describes.<Cite n={1} />
   </p>
   <p>
-    For the full story — how it repairs the appetite circuit, why it is not "the next
-    Ozempic," and what the pivotal trial showed — see the dedicated{' '}
-    <a data-clinical-link="profile" href="/setmelanotide">setmelanotide explainer</a> and the page on{' '}
-    <a href="/hypothalamic-obesity">hypothalamic obesity</a>, the condition behind its
-    2026 approval.
+    Read the <a data-clinical-link="profile" href="/setmelanotide">setmelanotide explainer</a>{' '}
+    for the trial findings in <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>.
   </p>
 
   <h2 id="afamelanotide" class="scroll-mt-24">Afamelanotide (Scenesse) — MC1R</h2>
   <p>
-    Afamelanotide is a synthetic analogue of α-MSH that binds predominantly to{' '}
-    <a href="/receptors/mc1r">MC1R</a> and drives eumelanin production{' '}
-    <em>independently of sunlight</em>.<Cite n={4} /> That property is the whole point
-    of its use: in <a href="/epp">erythropoietic protoporphyria (EPP)</a>, a rare inherited disorder,
-    a build-up of protoporphyrin IX makes sunlight intensely painful, so building
-    up protective pigment in advance lengthens the time patients can tolerate
-    light.<Cite n={4} />
+    Afamelanotide is a synthetic analogue of α-MSH. It activates{' '}
+    <a href="/receptors/mc1r">MC1R</a> and stimulates production of the pigment
+    eumelanin independently of sunlight.<Cite n={4} />
   </p>
   <p>
-    The FDA approved it on October 8, 2019 — the agency’s first approved treatment for EPP — to
-    increase pain-free light exposure in affected adults.<Cite n={3} /> It is unusual
-    in form as well as mechanism: a 16 mg controlled-release implant placed under
-    the skin by a trained clinician roughly every two months, rather than a pill or
-    a self-injection.<Cite n={4} />
-  </p>
-  <p>
-    For the full story — the disease it treats, how pigment-on-demand works, and its
-    tangled relationship to the Melanotan peptides — see the dedicated{' '}
-    <a data-clinical-link="profile" href="/afamelanotide">afamelanotide explainer</a>.
+    The FDA approved the implant in 2019 to increase pain-free light exposure in
+    adults with a history of phototoxic reactions from EPP.<Cite n={3} /><Cite n={4} />{' '}
+    Read how participants recorded their time in sunlight in the{' '}
+    <a data-clinical-link="profile" href="/afamelanotide">afamelanotide trials</a>.<Cite n={18} />
   </p>
 
-  <h2 id="bremelanotide" class="scroll-mt-24">Bremelanotide (Vyleesi) — central MCRs</h2>
+  <h2 id="bremelanotide" class="scroll-mt-24">Bremelanotide (Vyleesi)</h2>
   <p>
-    Bremelanotide is a non-selective melanocortin agonist; at therapeutic doses its
-    relevant activity is at MC1R and <a href="/receptors/mc4r">MC4R</a>, and it is
-    thought to act on MC4R-bearing circuits in the brain to influence <a href="/sexual-function">sexual
-    desire</a> — a mechanism entirely different from blood-flow agents used for erectile
-    dysfunction.<Cite n={5} /> The FDA approved it in June 2019 for acquired,
-    generalized hypoactive sexual desire disorder (HSDD) in premenopausal women,
-    the first on-demand treatment for that condition.<Cite n={6} />
+    Bremelanotide is a synthetic peptide that activates several melanocortin
+    receptors. The precise mechanism behind its effect on desire remains
+    unknown.<Cite n={5} /> In June 2019 the FDA approved it for acquired,
+    generalized hypoactive sexual desire disorder (HSDD) in premenopausal
+    women.<Cite n={6} />
   </p>
   <p>
-    It is a subcutaneous autoinjection taken as needed before anticipated activity.
-    Its side-effect profile is a textbook illustration of melanocortin
-    pharmacology: nausea is common, focal skin hyperpigmentation can occur, and
-    each dose causes a transient rise in blood pressure with a fall in heart rate —
-    which is why it is contraindicated in uncontrolled hypertension or known
-    cardiovascular disease.<Cite n={5} /> Those cardiovascular effects are a recurring
-    consideration across MC4R-active agents. For why the nausea and skin-darkening
-    happen at all, see <a href="/effects">why melanocortin agonists make you queasy
-    and tan</a>; for its origin in the melanotan lineage, see the{' '}
-    <a data-clinical-link="profile" href="/bremelanotide">bremelanotide / PT-141 explainer</a>.
+    The indication concerns low desire that causes marked distress or
+    interpersonal difficulty. The trials measured desire and distress
+    separately.<Cite n={5} /> See the{' '}
+    <a data-clinical-link="profile" href="/bremelanotide">bremelanotide evidence review</a>{' '}
+    for the results and reported side effects.
   </p>
 
   <h2 id="corticotropin" class="scroll-mt-24">Repository corticotropin (Acthar Gel) — the original</h2>
@@ -345,91 +344,113 @@ const faqs = [
 
   <h2>Agonist or antagonist? Two ways to use one system</h2>
   <p>
-    Most melanocortin medicines <em>switch the system on</em>. But because the
-    pathway has a natural brake — <a href="/receptors/mc4r">AgRP</a> opposing α-MSH
-    — it can also be treated by <em>blocking</em> it, and that mirror-image strategy
-    is therapeutically distinct.
+    Consider <a href="/receptors/mc4r">MC4R</a>. Setmelanotide activates it in
+    certain forms of obesity.<Cite n={1} /> In <a href="/cachexia">cachexia</a>,
+    people can lose weight and muscle during serious illness. Researchers have
+    explored the opposite approach for this problem.
   </p>
   <p>
-    The clearest example is wasting. In cancer, chronic kidney disease, and other
-    serious illness, an overactive central melanocortin tone drives <a href="/cachexia">cachexia</a> —
-    appetite collapses and lean mass is lost. Setmelanotide's logic run in reverse
-    applies here: an <strong>MC4R antagonist</strong> lifts appetite and preserves
-    weight and lean mass. TCMCB07, a cyclic-peptide MC4R antagonist, does exactly
-    this in models of cancer- and kidney-disease-associated cachexia and has moved
-    into clinical testing.<Cite n={14} /> The full off-switch ledger — natural brakes,
-    research tools, cachexia antagonists and the MC2R blocker <a href="/atumelnant">atumelnant</a> — is on the{' '}
-    <a href="/melanocortin-antagonists">antagonists hub</a>. The same receptor, agonized for obesity and
-    antagonized for wasting, captures how versatile the target is.
+    In rat models of cancer and chronic kidney disease, the MC4R antagonist{' '}
+    <a href="/tcmcb07">TCMCB07</a> increased food intake and helped preserve lean mass.<Cite n={14} />{' '}
+    These experiments leave open whether people would experience the same
+    benefit. See <a href="/melanocortin-antagonists">melanocortin antagonists</a>{' '}
+    for other examples of receptor blockade.
   </p>
 
-  <h2 id="frontier" class="scroll-mt-24">The frontier</h2>
+  <h2 id="frontier" class="scroll-mt-24">The biotechnology frontier</h2>
   <p>
-    Several directions are in active development — see the dated{' '}
-    <a href="/pipeline">melanocortin pipeline</a> for the full picture:
+    Two oral candidates illustrate why the word “oral” tells only part of
+    the story. One is a small molecule studied for a reaction to sunlight.
+    The other is a peptide designed to stay in the digestive tract.
   </p>
-  <ul>
-    <li>
-      <strong>Oral MC1R agonists.</strong> <a href="/dersimelagon">Dersimelagon
-      (MT-7117)</a>, a small-molecule oral MC1R agonist, raised symptom-free light
-      exposure in a phase 2 trial in EPP/XLP, and its phase 3 program (INSPIRE)
-      reported a positive primary endpoint in 2026 — potentially an oral alternative
-      to the afamelanotide implant. It is also being studied in diffuse cutaneous{' '}
-      <a href="/systemic-sclerosis">systemic sclerosis</a>.<Cite n={7} /><Cite n={13} /><Cite n={8} />
-    </li>
-    <li>
-      <strong>Melanocortin agonists for inflammation.</strong> Palatin's{' '}
-      <a href="/pl-8177">PL-8177</a>, an oral MC1R agonist, showed clinical remission
-      in a small phase 2 <a href="/ulcerative-colitis">ulcerative colitis</a> study
-      (33% vs 0% on placebo), though the trial was too small to prove
-      significance.<Cite n={11} /> Its ophthalmic agonist{' '}
-      <a href="/pl-9643">PL-9643</a> met its co-primary <em>symptom</em> endpoint in
-      the phase 3 MELODY-1 trial for <a href="/dry-eye-disease">dry eye disease</a>{' '}
-      but missed its co-primary <em>sign</em> endpoint; further phase 3 studies are
-      designed to show both.<Cite n={12} /> Both pursue MC1R/MC3R's pro-resolving,
-      anti-inflammatory actions rather than pigment or appetite.
-    </li>
-    <li>
-      <strong>Next-generation and dual agonists.</strong> Work continues on
-      selective and biased <a href="/receptors/mc4r">MC4R</a> agonists aimed at
-      appetite efficacy while minimizing the blood-pressure liabilities of
-      non-selective activation, and on dual <a href="/receptors/mc3r">MC3R</a>/MC4R
-      approaches to body weight.<Cite n={5} /> The same appetite circuit is where
-      the GLP-1 weight drugs act — see{' '}
-      <a href="/glp1-appetite">GLP-1 drugs and the appetite system</a>.
-    </li>
-  </ul>
+  <h3>Can an oral therapy change sensitivity to sunlight?</h3>
+  <p>
+    In a published Phase 2 trial of <a href="/dersimelagon">dersimelagon</a>,
+    people with EPP or <a href="/x-linked-protoporphyria">XLP</a> recorded how
+    long they spent in sunlight before the first warning symptom. That interval
+    increased more with dersimelagon than with placebo.<Cite n={7} /> In 2026,
+    the sponsor reported that the Phase 3 INSPIRE trial met its primary
+    endpoint.<Cite n={13} /> Tingling can precede pain, so this measure differs
+    from the total pain-free time recorded in the afamelanotide trials.<Cite n={13} /><Cite n={18} />
+  </p>
+  <p>
+    The same molecule has also been studied in models of{' '}
+    <a href="/systemic-sclerosis">systemic sclerosis</a>. The reported effects
+    on scarring in those models are preclinical findings.<Cite n={8} />
+  </p>
 
-  <h2>Every route, one system</h2>
+  <h3>Can a peptide stay in the gut?</h3>
   <p>
-    A striking feature of the field is how many <em>forms</em> these agents now take
-    — and the route is not a detail. A controlled-release implant or an oral pill
-    spreads exposure and softens the <a href="/dose-curve">concentration peak</a> that drives nausea, whereas
-    a bolus injection maximizes it. Approved and investigational melanocortin agents
-    already span a daily injection (setmelanotide), a bimonthly implant
-    (afamelanotide), an on-demand autoinjector (bremelanotide), an intramuscular gel
-    (corticotropin), oral tablets (dersimelagon, PL-8177), and an eye drop
-    (PL-9643). Why the peak matters is covered in{' '}
-    <a href="/effects">why melanocortin agonists make you queasy and tan</a>.
+    In a study of an oral formulation of <a href="/pl-8177">PL-8177</a>,
+    researchers detected the peptide and its main metabolite in stool samples
+    from volunteers. Neither was detected in their blood plasma or urine.
+    This supports the idea of local delivery.<Cite n={15} />
   </p>
+  <p>
+    Whether that delivery translates into remission of{' '}
+    <a href="/ulcerative-colitis">ulcerative colitis</a> is a separate question. In a small Phase 2 study, the sponsor
+    reported clinical remission in <strong>3 of 9</strong> participants receiving
+    PL-8177 and <strong>0 of 3</strong> receiving placebo.<Cite n={11} /> With
+    only three people in the placebo group, the size of any benefit remains
+    uncertain.
+  </p>
+
+  <h2 id="section-every-route-one-system">Can one receptor send different signals?</h2>
+  <p>
+    A receptor can start several processes inside a cell. In a study of
+    naturally occurring MC4R variants, some variants favored recruitment of
+    a protein called β-arrestin. People carrying those variants had lower
+    odds of obesity.<Cite n={16} />
+  </p>
+  <p>
+    This observation raises a question about <a href="/biased-agonism">biased agonism</a>.
+    Could a molecule favor the same signal and have a similar effect on weight? A genetic association alone cannot tell
+    us whether such a therapy would work or what side effects it might have.
+  </p>
+
+  <h2>What counts as an improvement?</h2>
+  <p>
+    In <a href="/dry-eye-disease">dry eye disease</a>, how much a person’s eyes
+    hurt and what an examiner sees on the eye surface can tell different stories.
+    The MELODY-1 trial of <a href="/pl-9643">PL-9643</a> measured both pain and
+    staining of the conjunctiva, the membrane covering the white of the eye.<Cite n={19} />
+  </p>
+  <p>
+    After adjustment for age and sex, the difference between groups reached
+    statistical significance for pain but fell short for staining.<Cite n={12} /><Cite n={19} />{' '}
+    In the unadjusted analysis, neither difference reached statistical
+    significance.<Cite n={19} />
+  </p>
+
+  <details class="aside-note not-prose">
+    <summary class="cursor-pointer font-medium text-[var(--text)]">A fantasy thought experiment · The mirror of five doors</summary>
+    <div data-nosnippet>
+      <p class="mt-3">
+        In a mountain library hangs a mirror with five silver doors, one for each
+        melanocortin receptor. A visitor draws a molecule on the glass. One door
+        opens. Beyond it, every cell the molecule reaches lights up, and a thread
+        of gold traces each signal through the cell.
+      </p>
+      <p class="mt-3">
+        A girl watching the lights asks, “Will I be able to stay outside until
+        the last bell at recess?” The mirror goes dark.
+      </p>
+      <p class="mt-3">
+        The mirror is imaginary. Even a perfect map of receptor activity would
+        leave her question unanswered. What would she want researchers to record
+        about a day in the sun?
+      </p>
+    </div>
+  </details>
 
   <div class="aside-note not-prose">
-    <p class="font-medium text-[var(--text)]">A note on unlicensed "tanning peptides"</p>
+    <p class="font-medium text-[var(--text)]">Reading the evidence</p>
     <p class="mt-2 text-[var(--text)]">
-      Melanotan and Melanotan II are α-MSH-like peptides sold online as tanning or
-      libido aids. They are <strong>not approved medicines</strong> in the US, UK,
-      or EU; their purity and dosing are unverified, and regulators have warned
-      about adverse effects including nausea and changes to moles. This site
-      documents the biology — it does not endorse the use of unapproved products.
-      See the full <a href="/melanotan">melanotan explainer</a>.
+      A trial announcement describes what a sponsor reports. An FDA approval
+      specifies an indication. This guide is for education only and does not
+      offer medical advice. See the <a href="/about">editorial standards</a>.
     </p>
   </div>
-
-  <p class="mt-8 text-sm text-[var(--text-muted)]">
-    Indications, dosing, and eligibility are clinical decisions. This page
-    describes mechanism and regulatory status for education only — it is not
-    medical advice. See the <a href="/about">editorial standards</a>.
-  </p>
 
   <FAQ items={faqs} />
 
