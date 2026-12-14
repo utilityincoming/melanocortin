@@ -1,9 +1,21 @@
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
+// Prepares rendered article HTML for reading: section anchors, citation
+// back-links, source badges and table scroll regions.
+//
+// The HTML is parsed once with source offsets. Each pass below records text
+// insertions at those offsets, and the original string is reassembled once at
+// the end, so markup the passes don't touch is passed through byte for byte.
+// Pass order matters: generated ids are claimed first come, first served.
+
 type Element = DefaultTreeAdapterMap['element'];
 type Node = DefaultTreeAdapterMap['node'];
+
 const attr = (el: Element, name: string) =>
   el.attrs.find((a) => a.name === name)?.value;
+const hasClass = (el: Element, name: string) =>
+  attr(el, 'class')?.split(' ').includes(name) ?? false;
+
 function elements(node: Node): Element[] {
   if (!('childNodes' in node)) return [];
   return node.childNodes.flatMap((child) =>
@@ -14,55 +26,102 @@ function words(node: Node): string {
   if ('value' in node) return node.value;
   return 'childNodes' in node ? node.childNodes.map(words).join('') : '';
 }
+function inside(el: Element, test: (parent: Element) => boolean) {
+  for (let p = el.parentNode; p && 'attrs' in p; p = p.parentNode) {
+    if (test(p)) return true;
+  }
+  return false;
+}
 const escape = (value: string) =>
   value
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
-export function prepareReading(html: string, author: string, year: string) {
-  const nodes = elements(parseFragment(html, { sourceCodeLocationInfo: true }));
-  const ids = new Set(nodes.map((el) => attr(el, 'id')));
-  const edits: { at: number; text: string }[] = [];
-  function anchor(el: Element, prefix: string) {
+const sourceLabel = (count: number) =>
+  count + (count === 1 ? ' source' : ' sources');
+const loc = (el: Element) => el.sourceCodeLocation!;
+
+/** Text insertions keyed by source offset, applied in one pass. */
+class Edits {
+  private list: { at: number; text: string }[] = [];
+  insert(at: number, text: string) {
+    this.list.push({ at, text });
+  }
+  /** Adds attribute text just before the start tag's closing `>`. */
+  addAttrs(el: Element, text: string) {
+    this.insert(loc(el).startTag!.endOffset - 1, text);
+  }
+  before(el: Element, text: string) {
+    this.insert(loc(el).startOffset, text);
+  }
+  after(el: Element, text: string) {
+    this.insert(loc(el).endOffset, text);
+  }
+  /** Appends inside the element, before its end tag. */
+  append(el: Element, text: string) {
+    this.insert(loc(el).endTag!.startOffset, text);
+  }
+  apply(html: string) {
+    // Insertions that share an offset land in reverse order of recording,
+    // which is what the passes' output depends on.
+    const ordered = this.list
+      .map((edit, i) => ({ ...edit, i }))
+      .sort((a, b) => a.at - b.at || b.i - a.i);
+    let out = '';
+    let from = 0;
+    for (const { at, text } of ordered) {
+      out += html.slice(from, at) + text;
+      from = at;
+    }
+    return out + html.slice(from);
+  }
+}
+
+class Page {
+  readonly nodes: Element[];
+  readonly edits = new Edits();
+  private ids: Set<string | undefined>;
+  constructor(html: string) {
+    this.nodes = elements(
+      parseFragment(html, { sourceCodeLocationInfo: true }),
+    );
+    this.ids = new Set(this.nodes.map((el) => attr(el, 'id')));
+  }
+  /** Returns the element's id, giving it a unique `prefix`-based one if it has none. */
+  anchor(el: Element, prefix: string) {
     const existing = attr(el, 'id');
     if (existing) return existing;
     let id = prefix,
       n = 1;
-    while (ids.has(id)) id = prefix + '-' + ++n;
-    ids.add(id);
-    edits.push({
-      at: el.sourceCodeLocation!.startTag!.endOffset - 1,
-      text: ' id="' + id + '"',
-    });
+    while (this.ids.has(id)) id = prefix + '-' + ++n;
+    this.ids.add(id);
+    this.edits.addAttrs(el, ' id="' + id + '"');
     return id;
   }
-  // Wide article tables preserve their native semantics inside a focusable scroll region.
-  for (const el of nodes.filter((el) => el.tagName === 'table')) {
+}
+
+// Wide article tables keep their native semantics inside a focusable scroll region.
+function wrapTables(page: Page) {
+  for (const el of page.nodes) {
     const parent = el.parentNode;
     if (
-      parent &&
-      'attrs' in parent &&
-      attr(parent, 'class')?.includes('article-links')
-    ) {
-      edits.push({
-        at: el.sourceCodeLocation!.startOffset,
-        text: '<div tabindex="0" role="region" aria-label="Data table" class="article-table-scroll">',
-      });
-      edits.push({ at: el.sourceCodeLocation!.endOffset, text: '</div>' });
-    }
+      el.tagName !== 'table' ||
+      !parent ||
+      !('attrs' in parent) ||
+      !attr(parent, 'class')?.includes('article-links')
+    )
+      continue;
+    page.edits.before(
+      el,
+      '<div tabindex="0" role="region" aria-label="Data table" class="article-table-scroll">',
+    );
+    page.edits.after(el, '</div>');
   }
-  const inside = (el: Element, test: (parent: Element) => boolean) => {
-    for (
-      let parent = el.parentNode;
-      parent && 'attrs' in parent;
-      parent = parent.parentNode
-    ) {
-      if (test(parent)) return true;
-    }
-    return false;
-  };
-  const headings = nodes
+}
+
+function sectionHeadings(page: Page) {
+  return page.nodes
     .filter(
       (el) =>
         el.tagName === 'h2' &&
@@ -74,66 +133,104 @@ export function prepareReading(html: string, author: string, year: string) {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
-      return { label, id: anchor(el, 'section-' + slug) };
+      return { label, id: page.anchor(el, 'section-' + slug) };
     });
-  const firstCitation = new Map<string, string>();
-  for (const el of nodes.filter(el => attr(el, 'data-citation'))) {
-    const n = attr(el, 'data-citation')!;
-    const id = anchor(el, 'cite-' + n);
-    if (!firstCitation.has(n)) firstCitation.set(n, id);
+}
+
+/** Anchors every in-text citation; returns the first anchor for each reference number. */
+function anchorCitations(page: Page) {
+  const first = new Map<string, string>();
+  for (const el of page.nodes) {
+    const n = attr(el, 'data-citation');
+    if (!n) continue;
+    const id = page.anchor(el, 'cite-' + n);
+    if (!first.has(n)) first.set(n, id);
   }
-  const pageRefs = nodes.filter((el) =>
-    el.tagName === 'li' && /^ref-\d+$/.test(attr(el, 'id') ?? ''),
-  );
-  for (const entry of pageRefs) {
+  return first;
+}
+
+function backLinks(page: Page, refs: Element[], first: Map<string, string>) {
+  for (const entry of refs) {
     const n = attr(entry, 'id')!.slice(4);
-    const cite = firstCitation.get(n);
-    edits.push({ at: entry.sourceCodeLocation!.endTag!.startOffset,
-      text: cite ? ` <a class="ref-back" href="#${cite}" aria-label="Back to citation ${n}">↩ Citation</a>`
-        : ' <a class="ref-back" href="#main-content">↩ Article</a>' });
+    const cite = first.get(n);
+    page.edits.append(
+      entry,
+      cite
+        ? ` <a class="ref-back" href="#${cite}" aria-label="Back to citation ${n}">↩ Citation</a>`
+        : ' <a class="ref-back" href="#main-content">↩ Article</a>',
+    );
   }
-  const byline = nodes.find(
+}
+
+function bylineCount(page: Page, refs: Element[]) {
+  const byline = page.nodes.find(
     (el) => attr(el, 'data-page-citation') !== undefined,
   );
-  if (byline && pageRefs.length) {
-    edits.push({
-      at: byline.sourceCodeLocation!.startOffset,
-      text:
-        '<a class="page-source-count" href="#' +
-        escape(attr(pageRefs[0], 'id')!) +
-        '">' +
-        pageRefs.length +
-        ' page sources</a>',
-    });
-  }
-  const attribution = escape(author) + ' · Page updated ' + escape(year);
-  const sourceLabel = (count: number) =>
-    count + (count === 1 ? ' source' : ' sources');
-  for (const group of nodes.filter((el) =>
-    attr(el, 'class')?.split(' ').includes('key-takeaways'),
+  if (!byline || !refs.length) return;
+  page.edits.before(
+    byline,
+    '<a class="page-source-count" href="#' +
+      escape(attr(refs[0], 'id')!) +
+      '">' +
+      refs.length +
+      ' page sources</a>',
+  );
+}
+
+function takeawayBadges(page: Page, refs: Element[], attribution: string) {
+  if (!refs.length) return;
+  const href = '#' + attr(refs[0], 'id');
+  for (const group of page.nodes.filter((el) =>
+    hasClass(el, 'key-takeaways'),
   )) {
-    if (!pageRefs.length) continue;
-    const href = '#' + attr(pageRefs[0], 'id');
-    edits.push({
-      at: group.sourceCodeLocation!.endTag!.startOffset,
-      text: `<div class="source-badge"><span>${attribution}</span> <a href="${escape(href)}">${sourceLabel(pageRefs.length)} on this page</a></div>`,
-    });
+    page.edits.append(
+      group,
+      `<div class="source-badge"><span>${attribution}</span> <a href="${escape(href)}">${sourceLabel(refs.length)} on this page</a></div>`,
+    );
   }
-  const slug = (name: string) =>
-    name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .slice(0, 60)
-      .replace(/-$/, '');
-  const visuals = nodes.filter(
-    (el) =>
-      el.tagName === 'figure' ||
-      (/^fig-/.test(attr(el, 'id') ?? '') &&
-        ['div', 'svg', 'table', 'section'].includes(el.tagName)),
+}
+
+const figureSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 60)
+    .replace(/-$/, '');
+
+// SVG viewBox reserves the drawing's dimensions. Defer paint for offscreen
+// diagrams while keeping the vector and its description in the initial HTML.
+function deferPaint(page: Page, svg: Element) {
+  if (
+    !svg.sourceCodeLocation ||
+    inside(
+      svg,
+      (p) =>
+        p.tagName === 'astro-island' ||
+        attr(p, 'class')?.includes('pillar-visual') === true,
+    )
+  )
+    return;
+  const box = attr(svg, 'viewBox')?.split(/\s+/).map(Number);
+  if (box?.length === 4 && box[2] > 0 && box[3] > 0 && !attr(svg, 'style')) {
+    page.edits.addAttrs(
+      svg,
+      ' style="aspect-ratio:' + box[2] + '/' + box[3] + '" data-defer-paint',
+    );
+  }
+}
+
+function figureBadges(page: Page, refs: Element[], attribution: string) {
+  const visuals = new Set(
+    page.nodes.filter(
+      (el) =>
+        el.tagName === 'figure' ||
+        (/^fig-/.test(attr(el, 'id') ?? '') &&
+          ['div', 'svg', 'table', 'section'].includes(el.tagName)),
+    ),
   );
   for (const el of visuals) {
     // A named wrapper and its nested figure describe the same graphic.
-    if (inside(el, (parent) => visuals.includes(parent))) continue;
+    if (inside(el, (parent) => visuals.has(parent))) continue;
     const children = elements(el);
     const caption = children.find((child) => child.tagName === 'figcaption');
     const sourceLine = children.find((child) =>
@@ -141,118 +238,113 @@ export function prepareReading(html: string, author: string, year: string) {
         attr(child, 'class') ?? '',
       ),
     );
-    const id = anchor(
+    const id = page.anchor(
       el,
-      'figure-' + (slug(words(caption ?? el).trim()) || 'graphic'),
+      'figure-' + (figureSlug(words(caption ?? el).trim()) || 'graphic'),
     );
-    // SVG viewBox reserves the drawing's dimensions. Defer paint for offscreen
-    // diagrams while keeping the vector and its description in the initial HTML.
-    for (const svg of children.filter((child) => child.tagName === 'svg')) {
-      if (
-        !svg.sourceCodeLocation ||
-        inside(
-          svg,
-          (p) =>
-            p.tagName === 'astro-island' ||
-            attr(p, 'class')?.includes('pillar-visual') === true,
-        )
-      )
-        continue;
-      const box = attr(svg, 'viewBox')?.split(/\s+/).map(Number);
-      if (
-        box?.length === 4 &&
-        box[2] > 0 &&
-        box[3] > 0 &&
-        !attr(svg, 'style')
-      ) {
-        edits.push({
-          at: svg.sourceCodeLocation.startTag!.endOffset - 1,
-          text:
-            ' style="aspect-ratio:' +
-            box[2] +
-            '/' +
-            box[3] +
-            '" data-defer-paint',
-        });
-      }
+    for (const svg of children) {
+      if (svg.tagName === 'svg') deferPaint(page, svg);
     }
-    const sourceLinks = sourceLine
-      ? elements(sourceLine).filter(
-          (link) =>
-            link.tagName === 'a' && !attr(link, 'href')?.startsWith('#'),
-        )
-      : [];
-    const count =
-      sourceLine && attr(sourceLine, 'data-source-count')
-        ? Number(attr(sourceLine, 'data-source-count'))
-        : new Set(sourceLinks.map((link) => attr(link, 'href'))).size;
-    const target = sourceLine ?? pageRefs[0];
-    const linkedRecord = attr(el, 'data-source-href');
-    const linkedCount = Number(attr(el, 'data-source-count'));
-    const source = linkedRecord
-      ? `<a href="${escape(linkedRecord)}">${linkedCount ? sourceLabel(linkedCount) : 'Model note'}</a>`
-      : target
-        ? '<a href="#' +
-          escape(anchor(target, id + '-source')) +
-          '">' +
-          (sourceLine
-            ? count
-              ? sourceLabel(count)
-              : 'Source note'
-            : sourceLabel(pageRefs.length) + ' on this page') +
-          '</a>'
-        : '';
-    const hasLink = children.some(
-      (child) => child.tagName === 'a' && attr(child, 'href') === '#' + id,
-    );
-    const permalink = hasLink
-      ? ''
-      : ' <a href="#' + escape(id) + '">Figure link</a>';
     const badge =
       '<div class="source-badge"><span>' +
       attribution +
       '</span> ' +
-      source +
-      permalink +
+      figureSource(page, el, id, sourceLine, refs) +
+      (children.some(
+        (child) => child.tagName === 'a' && attr(child, 'href') === '#' + id,
+      )
+        ? ''
+        : ' <a href="#' + escape(id) + '">Figure link</a>') +
       '</div>';
-    edits.push({ at: el.sourceCodeLocation!.endOffset, text: badge });
+    page.edits.after(el, badge);
   }
-  // Cite groups retain their individual footnotes. Count distinct source targets,
-  // including repeated mentions of the same study only once per paragraph.
-  for (const el of nodes.filter(
-    (el) => el.tagName === 'p' || el.tagName === 'li',
-  )) {
-    const refs = elements(el).filter(
+}
+
+/** The badge's source link: a linked record, the figure's own source line, or the page's references. */
+function figureSource(
+  page: Page,
+  el: Element,
+  id: string,
+  sourceLine: Element | undefined,
+  refs: Element[],
+) {
+  const linkedRecord = attr(el, 'data-source-href');
+  if (linkedRecord) {
+    const linkedCount = Number(attr(el, 'data-source-count'));
+    return `<a href="${escape(linkedRecord)}">${linkedCount ? sourceLabel(linkedCount) : 'Model note'}</a>`;
+  }
+  const target = sourceLine ?? refs[0];
+  if (!target) return '';
+  let label: string;
+  if (sourceLine) {
+    const declared = attr(sourceLine, 'data-source-count');
+    const count = declared
+      ? Number(declared)
+      : new Set(
+          elements(sourceLine)
+            .filter(
+              (link) =>
+                link.tagName === 'a' && !attr(link, 'href')?.startsWith('#'),
+            )
+            .map((link) => attr(link, 'href')),
+        ).size;
+    label = count ? sourceLabel(count) : 'Source note';
+  } else {
+    label = sourceLabel(refs.length) + ' on this page';
+  }
+  return (
+    '<a href="#' + escape(page.anchor(target, id + '-source')) + '">' + label + '</a>'
+  );
+}
+
+// Cite groups retain their individual footnotes. Count distinct source targets,
+// including repeated mentions of the same study only once per paragraph.
+function claimSources(page: Page, attribution: string) {
+  for (const el of page.nodes) {
+    if (el.tagName !== 'p' && el.tagName !== 'li') continue;
+    if (!el.sourceCodeLocation?.endTag) continue;
+    const within = elements(el);
+    if (within.some((child) => child.tagName === 'p' || child.tagName === 'li'))
+      continue;
+    const refs = within.filter(
       (link) =>
         link.tagName === 'a' && /^#ref-\d+$/.test(attr(link, 'href') ?? ''),
     );
-    if (
-      !refs.length ||
-      !el.sourceCodeLocation?.endTag ||
-      elements(el).some(
-        (child) => child.tagName === 'p' || child.tagName === 'li',
-      )
-    )
-      continue;
+    if (!refs.length) continue;
     const targets = new Set(refs.map((link) => attr(link, 'href')!));
-    edits.push({
-      at: el.sourceCodeLocation.endTag.startOffset,
-      text:
-        ' <span class="claim-source"><a href="' +
+    page.edits.append(
+      el,
+      ' <span class="claim-source"><a href="' +
         escape(attr(refs[0], 'href')!) +
         '">' +
         sourceLabel(targets.size) +
         '</a> · ' +
         attribution +
         '</span>',
-    });
+    );
   }
-  for (const edit of edits.sort((a, b) => b.at - a.at)) {
-    html = html.slice(0, edit.at) + edit.text + html.slice(edit.at);
-  }
+}
+
+export function prepareReading(html: string, author: string, year: string) {
+  const page = new Page(html);
+  const attribution = escape(author) + ' · Page updated ' + escape(year);
+  const refs = page.nodes.filter(
+    (el) => el.tagName === 'li' && /^ref-\d+$/.test(attr(el, 'id') ?? ''),
+  );
+
+  wrapTables(page);
+  const headings = sectionHeadings(page);
+  backLinks(page, refs, anchorCitations(page));
+  bylineCount(page, refs);
+  takeawayBadges(page, refs, attribution);
+  figureBadges(page, refs, attribution);
+  claimSources(page, attribution);
+
   return {
-    html,
+    html: page.edits.apply(html),
     headings,
-    hasCrumbs: nodes.some((el) => attr(el, 'aria-label') === 'Breadcrumb'),
+    hasCrumbs: page.nodes.some(
+      (el) => attr(el, 'aria-label') === 'Breadcrumb',
+    ),
   };
 }
