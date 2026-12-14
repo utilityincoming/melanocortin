@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { lastmod } from './src/lib/pagedates.mjs';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
 /** @param {string} page */
@@ -53,6 +53,36 @@ function interactDirective() {
   };
 }
 
+// One-hop redirects for slashed aliases. The Vercel adapter puts its catch-all
+// "drop the trailing slash" 308 ahead of the alias redirects, so /mc1r/ took
+// two hops (/mc1r/ → /mc1r → /receptors/mc1r). Give every exact-path redirect
+// a slashed twin, placed before that rule, that goes straight to the target.
+// Derived from the adapter's own output, so the redirects above stay the only
+// list to maintain.
+/** @returns {import('astro').AstroIntegration} */
+function slashedRedirects() {
+  return {
+    name: 'slashed-redirects',
+    hooks: {
+      'astro:build:done': () => {
+        const file = new URL('./.vercel/output/config.json', import.meta.url);
+        if (!existsSync(file)) return;
+        /** @typedef {{ src?: string, status?: number, headers?: Record<string, string> }} Route */
+        /** @type {{ routes: Route[] }} */
+        const config = JSON.parse(readFileSync(file, 'utf8'));
+        const strip = config.routes.findIndex((r) => r.src === '^/(.*)/$' && r.status === 308);
+        if (strip === -1) throw new Error('slashed-redirects: trailing-slash rule not found in .vercel/output/config.json');
+        const twins = config.routes
+          .slice(strip + 1)
+          .filter((r) => r.headers?.Location && [301, 302, 307, 308].includes(r.status ?? 0) && /^\^\/[\w/-]+\$$/.test(r.src ?? ''))
+          .map((r) => ({ ...r, src: (r.src ?? '').replace(/\$$/, '/$') }));
+        config.routes.splice(strip, 0, ...twins);
+        writeFileSync(file, JSON.stringify(config, null, '\t'));
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
@@ -92,6 +122,7 @@ export default defineConfig({
       },
     }),
     flatSitemap(),
+    slashedRedirects(),
   ],
   vite: {
     plugins: [tailwindcss()],
