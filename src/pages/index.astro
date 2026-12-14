@@ -188,7 +188,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
             {t.preview === 'binding-matrix' && <AssayGloss />}
             <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
               caption={t.caption} sources={t.sources}>
-              <ToolMiniExhibits tool={t.preview} client:visible />
+              <ToolMiniExhibits tool={t.preview} client:interact />
             </ScientificFigure>
             <a href={t.href} aria-label={`Open the tool → ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
               Open the tool →
@@ -209,7 +209,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <ScientificFigure id="fig-pomc-cleavage" number={1} title="An anatomical atlas of POMC cleavage"
         caption="Tissue-specific POMC processing routes ACTH to the adrenal cortex and α-MSH to skin and hypothalamic receptors."
         sources={[figureSources.processing, figureSources.harno, figureSources.sequence]}>
-        <PomcAnatomicalAtlas client:visible />
+        <PomcAnatomicalAtlas client:interact />
       </ScientificFigure>
     </div>
   </section>
@@ -259,7 +259,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
             <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{example.body}</p>
             <div class="mb-3 mt-4">
               <ScientificFigure {...example.figure} number={index + 3} title={example.title}>
-                <ClinicalStoryArt receptor={example.receptor} client:visible />
+                <ClinicalStoryArt receptor={example.receptor} client:interact />
               </ScientificFigure>
             </div>
             <a href={example.href} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">{example.cta} →</a>
@@ -270,7 +270,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
     <div class="mt-8">
       <ScientificFigure id="fig-clinical-pipeline" number={6} title="Selected melanocortin clinical programs"
         caption="Furthest clinical stage reached for nine selected programs." sources={[figureSources.pipeline]}>
-        <PipelinePreviewStrip client:visible />
+        <PipelinePreviewStrip client:interact />
       </ScientificFigure>
     </div>
     <p class="mt-8 max-w-2xl leading-relaxed text-[var(--text)]">
@@ -318,7 +318,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <ScientificFigure id="fig-pomc-sequence" number={7} title="POMC sequence and cleavage sites"
         caption="Selected peptides and cleavage sites on the 241-residue chain after signal peptide removal."
         sources={[figureSources.sequence, figureSources.processing]}>
-        <PomcSequenceMap client:visible />
+        <PomcSequenceMap client:interact />
       </ScientificFigure>
     </div>
   </section>

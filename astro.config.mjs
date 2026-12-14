@@ -38,6 +38,21 @@ function flatSitemap() {
   };
 }
 
+// client:interact — hydrate an island on the first pointer, touch, focus or
+// key event inside it (src/lib/client-interact.ts). The homepage previews use
+// it so React is only downloaded by readers who reach for a control.
+/** @returns {import('astro').AstroIntegration} */
+function interactDirective() {
+  return {
+    name: 'client-interact',
+    hooks: {
+      'astro:config:setup': ({ addClientDirective }) => {
+        addClientDirective({ name: 'interact', entrypoint: './src/lib/client-interact.ts' });
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
@@ -61,6 +76,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
+    interactDirective(),
     sitemap({
       filter: inSitemap,
       // Emit a real <lastmod> per URL from each page's last git commit date.
