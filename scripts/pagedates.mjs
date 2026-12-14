@@ -3,6 +3,16 @@
 // can't answer for most files, so the build falls back to this manifest.
 //
 //   npm run pagedates          (run after content changes; commit the result)
+//   npm run pagedates -- --check [--exempt-changed-since <ref>]
+//
+// --check writes nothing and exits 1 when the committed manifest differs from
+// full history. A Vercel clone is about 10 commits deep, so git dates the
+// newest changes itself and the manifest only has to be right for older ones.
+// --exempt-changed-since skips pages whose source changed between <ref> and
+// HEAD. Git dates those itself on Vercel, and in a pull request their final
+// date is the squash-merge date, which does not exist yet. CI passes HEAD~5,
+// half the observed clone depth, so a stale entry fails the check well
+// before it can be published.
 //
 // Refuses to run in a shallow clone, since that would bake in the same bogus
 // boundary dates the manifest exists to avoid.
@@ -22,6 +32,11 @@ if (shallow === 'true') {
   process.exit(1);
 }
 
+const args = process.argv.slice(2);
+const check = args.includes('--check');
+const sinceAt = args.indexOf('--exempt-changed-since');
+const since = sinceAt === -1 ? null : args[sinceAt + 1];
+
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -32,12 +47,22 @@ const files = [];
 })(PAGES);
 
 const dates = {};
+const exempt = new Set();
+const changed = since
+  ? new Set(
+      execSync(`git diff --name-only ${JSON.stringify(since)} HEAD -- src/pages`, { cwd: ROOT })
+        .toString()
+        .split('\n')
+        .filter(Boolean),
+    )
+  : new Set();
 for (const abs of files) {
   const rel = relative(ROOT, abs).split(sep).join('/');
   let route = relative(PAGES, abs).split(sep).join('/').replace(/\.(astro|mdx?)$/, '');
   if (route === '404') continue;
   route = route.replace(/(^|\/)index$/, '');
   const key = route ? `/${route}` : '/';
+  if (changed.has(rel)) for (const k of [key, ...expandDynamic(key)]) exempt.add(k);
   const date = gitDate(rel, { trustRoot: true });
   if (date) {
     dates[key] = date;
@@ -72,5 +97,17 @@ let prev = '';
 try {
   prev = readFileSync(OUT, 'utf8');
 } catch {}
+if (check) {
+  const committed = prev ? JSON.parse(prev) : {};
+  const keys = [...new Set([...Object.keys(committed), ...Object.keys(sorted)])].sort();
+  const wrong = keys.filter((k) => !exempt.has(k) && committed[k] !== sorted[k]);
+  for (const k of wrong) console.error(`  ${k}: manifest ${committed[k] ?? '(missing)'}, history ${sorted[k] ?? '(no page)'}`);
+  if (wrong.length) {
+    console.error(`pagedates: ${wrong.length} stale manifest entr${wrong.length === 1 ? 'y' : 'ies'}. Run \`npm run pagedates\` with full history and commit src/data/pagedates.json.`);
+    process.exit(1);
+  }
+  console.log(`pagedates: manifest current (${keys.length} pages, ${exempt.size} dated by git after merge)`);
+  process.exit(0);
+}
 writeFileSync(OUT, next);
 console.log(`pagedates: ${Object.keys(sorted).length} pages → ${relative(ROOT, OUT)}${prev === next ? ' (unchanged)' : ''}`);

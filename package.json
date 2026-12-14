@@ -18,6 +18,7 @@
     "gsc:check": "node scripts/gsc-report.mjs --check",
     "astro": "astro",
     "pagedates": "node scripts/pagedates.mjs",
+    "check:dates": "node scripts/pagedates.mjs --check",
     "indexnow": "node scripts/indexnow.mjs",
     "check:figures": "node scripts/check-figures.mjs",
     "check:ui": "node scripts/check-reference-ui.mjs",
