@@ -18,11 +18,13 @@
 //      i.e. it is not a shallow boundary), else
 //   2. the committed manifest generated from full history by
 //      `npm run pagedates`, else
-//   3. file mtime, else a fixed fallback.
+//   3. the shallow-boundary commit date (never earlier than the real
+//      change), else a fixed fallback. Never file mtime: in a fresh clone
+//      that is the build day, which published false freshness.
 // Everything is wrapped so a missing git history degrades gracefully.
 
 import { execSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // The build (and dev) always runs from the project root, and unlike
@@ -79,33 +81,43 @@ export function dynamicSource(pathname) {
 }
 
 /**
+ * Latest commit touching each file under src/pages, from ONE `git log` pass.
+ * Spawning `git log -1 -- <file>` per lookup cost about 300 processes and
+ * roughly 2 s per build. Walking history newest-first, the first commit that
+ * names a file is its last change, as `git log -1 -- <file>` reports it.
+ */
+let history = null;
+function readHistory() {
+  if (history) return history;
+  history = new Map();
+  try {
+    const out = execSync('git log "--format=%x01%cI %P" --name-only -- src/pages', {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 64 * 1024 * 1024,
+    }).toString();
+    for (const entry of out.split('\x01').slice(1)) {
+      const [header, ...names] = entry.split('\n');
+      const [date, ...parents] = header.trim().split(' ');
+      const commit = { date: date.slice(0, 10), hasParent: parents.some(Boolean) };
+      for (const name of names) if (name && !history.has(name)) history.set(name, commit);
+    }
+  } catch {
+    /* no git: every lookup falls through to the manifest */
+  }
+  return history;
+}
+
+/**
  * Last commit date for `file`, or null when git can't answer reliably.
  * A commit with no parent is either the repo root or a shallow-clone graft
  * boundary; in both cases the date is not evidence of when the page changed.
  */
 export function gitDate(file, { trustRoot = false } = {}) {
-  try {
-    const out = execSync(`git log -1 --format=%cI%n%P -- "${file}"`, {
-      cwd: ROOT,
-      stdio: ['ignore', 'pipe', 'ignore'],
-    })
-      .toString()
-      .trim();
-    if (!out) return null;
-    const [date, parents = ''] = out.split('\n');
-    if (!parents.trim() && !trustRoot) return null;
-    return date.slice(0, 10); // YYYY-MM-DD
-  } catch {
-    return null;
-  }
-}
-
-function fsDate(file) {
-  try {
-    return statSync(join(ROOT, file)).mtime.toISOString().slice(0, 10);
-  } catch {
-    return null;
-  }
+  const commit = readHistory().get(file);
+  if (!commit) return null;
+  if (!commit.hasParent && !trustRoot) return null;
+  return commit.date; // YYYY-MM-DD
 }
 
 /** ISO (YYYY-MM-DD) last-modified date for the page at `pathname`. */
@@ -117,14 +129,19 @@ export function lastmod(pathname) {
     date = gitDate(file);
     if (date) break;
   }
+  // A dynamic route's template counts as the page's source, so a trusted git
+  // date for it wins over the manifest exactly as it does for a plain page.
+  const ownFile = candidateFiles(pathname).some((f) => existsSync(join(ROOT, f)));
+  const dyn = ownFile ? null : dynamicSource(key);
+  if (!date && dyn) date = gitDate(dyn.file);
   date ??= readManifest()[key] ?? null;
+  if (!date && dyn) date = readManifest()[dyn.manifestKey] ?? null;
+  // Last resort: the shallow-boundary commit. Its date is real and never
+  // earlier than the page's true last change. File mtime is not used: in a
+  // fresh clone it is the build day, which published false freshness.
   if (!date) {
-    const dyn = dynamicSource(key);
-    if (dyn) date = gitDate(dyn.file) ?? readManifest()[dyn.manifestKey] ?? null;
-  }
-  if (!date) {
-    for (const file of candidateFiles(pathname)) {
-      date = fsDate(file);
+    for (const file of [...candidateFiles(pathname), ...(dyn ? [dyn.file] : [])]) {
+      date = gitDate(file, { trustRoot: true });
       if (date) break;
     }
   }
