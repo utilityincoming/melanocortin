@@ -11,7 +11,6 @@ import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
-import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 
 interface Props {
@@ -172,7 +171,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin />
+    {/* Preload only the 600 face: it sets every page's heading, the LCP
+        element. No page paints 400 normal in the first 360 px viewport, and
+        preloading it delayed the 600 face by about 130 ms on mobile. */}
     <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
