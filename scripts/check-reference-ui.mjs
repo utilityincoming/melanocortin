@@ -39,6 +39,7 @@ try {
   await page.locator('#pair-agrp-MC3R a').press('ArrowRight');
   assert.equal(await page.locator(':focus').getAttribute('href'), '#pair-agrp-MC4R');
   await page.keyboard.press('Enter');
+  await page.waitForURL(url => url.hash === '#pair-agrp-MC4R');
   await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
   await open('/explorer#pair-agrp-MC3R');
   await page.locator('#pair-agrp-MC4R a').press('Enter');
@@ -71,6 +72,7 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('data-col'), '1');
   const destination = await page.locator(':focus').getAttribute('href');
   await page.keyboard.press('Enter');
+  await page.waitForURL(url => url.hash === destination, { timeout: 5000 }).catch(() => {});
   assert.equal(new URL(page.url()).hash, destination);
   await open('/dose-curve?utm_source=test&dose=invalid');
   const initialPeak = await page.locator('#peak-bolus').innerText();
@@ -87,6 +89,7 @@ try {
   const jump = page.locator('.reading-nav a').nth(1);
   const target = await jump.getAttribute('href');
   await jump.click();
+  await page.waitForURL(url => url.hash === target, { timeout: 5000 }).catch(() => {});
   assert.equal(new URL(page.url()).hash, target);
   await page.waitForFunction(hash => document.querySelector('.reading-nav [aria-current]')?.hash === hash, target);
   await page.emulateMedia({ media: 'print' });
@@ -116,6 +119,7 @@ try {
   const profiles = plain.locator('.sv-slot');
   assert.equal(await plain.locator('.sv-slot:visible').count(), await profiles.count());
   await plain.locator('a[href="#fig-selectivity-agrp"]:visible').first().click();
+  await plain.waitForURL(url => url.hash === '#fig-selectivity-agrp', { timeout: 5000 }).catch(() => {});
   assert.equal(await plain.locator(':target').getAttribute('id'), 'fig-selectivity-agrp');
   console.log('Search, shared views, citations, matrix keys, dose readout, article navigation, print and static fallbacks passed.');
 } finally {
