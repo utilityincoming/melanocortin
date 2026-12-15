@@ -122,13 +122,6 @@ export const NETWORK: Record<string, NetworkLink[]> = {
       blurb:
         'Afamelanotide as the approved, rigorously tested melanocortin drug locked inside a rare-disease label.',
     },
-    {
-      href: 'https://melanotanii.com/articles/the-vitiligo-readout',
-      site: 'Tan Lines',
-      title: "The vitiligo readout: what CUV105 settles",
-      blurb:
-        'What the Phase III vitiligo trial of afamelanotide can and cannot establish for melanocortin pigment drugs.',
-    },
   ],
   dersimelagon: [
     {
