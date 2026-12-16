@@ -103,7 +103,7 @@ export const SITE_INDEX: IndexSection[] = [
   },
   {
     title: 'Data & tools',
-    pages: pick('binding-matrix', 'selectivity', 'explorer', 'dose-curve', 'glossary'),
+    pages: pick('compare', 'binding-matrix', 'selectivity', 'explorer', 'dose-curve', 'glossary'),
   },
   {
     title: 'About',
@@ -111,10 +111,28 @@ export const SITE_INDEX: IndexSection[] = [
   },
 ];
 
-/** Every indexed page, flat, in section order. */
-export const ALL_PAGES: PageMeta[] = SITE_INDEX.flatMap((s) => s.pages);
+// Keep the original sections for breadcrumb ancestry. Divide the longer
+// directory lists by the question each group answers.
+const questionGroups: Record<string, [string, string[]]> = {
+  'The drugs': ['Which compounds are under investigation?', [
+    'dersimelagon', 'bivamelagon', 'resomelagon', 'pl-8177', 'pl-9643',
+    'tcmcb07', 'pf-07258669', 'atumelnant', 'pipeline',
+  ]],
+  'Conditions & questions': ['How do appetite and adrenal signals change?', [
+    'hypothalamic-obesity', 'pomc-deficiency', 'bardet-biedl', 'cachexia',
+    'addisons-disease', 'familial-glucocorticoid-deficiency', 'congenital-adrenal-hyperplasia',
+    'cushings-disease', 'glp1-appetite', 'mc3r-physiology',
+  ]],
+};
 
-export const siteGroups = () => [...SITE_INDEX,
+export const siteGroups = () => [...SITE_INDEX.flatMap(section => {
+  const group = questionGroups[section.title];
+  if (!group) return [section];
+  const [title, slugs] = group;
+  const selected = new Set(slugs.map(slug => PAGES[slug].href));
+  return [{ ...section, pages: section.pages.filter(p => !selected.has(p.href)) },
+    { title, pages: section.pages.filter(p => selected.has(p.href)) }];
+}),
   { title: 'Ligand selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
   { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Ligand selectivity' })) }
 ];

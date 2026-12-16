@@ -10,6 +10,7 @@ export interface PageMeta {
 }
 
 export const PAGES: Record<string, PageMeta> = {
+  compare: { href: '/compare', title: 'Compare compounds', blurb: 'Which receptors, indications and stages are reported for each program?' },
   methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
   corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
   conditions: {
@@ -458,7 +459,8 @@ export const RELATED: Record<string, string[]> = {
   'glp1-appetite': ['setmelanotide', 'hypothalamic-obesity', 'receptors/mc4r', 'therapeutics', 'glp1-and-melanocortin'],
   effects: ['dose-curve', 'vitiligo', 'addisons-disease', 'mc1r-pain', 'alpha-msh', 'receptors/mc1r'],
   'oral-peptides': ['pl-8177', 'afamelanotide', 'bivamelagon', 'bremelanotide', 'dersimelagon', 'ulcerative-colitis'],
-  pipeline: ['atumelnant', 'therapeutics', 'setmelanotide', 'dersimelagon', 'resomelagon', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
+  compare: ['pipeline', 'conditions', 'binding-matrix'],
+  pipeline: ['compare', 'atumelnant', 'therapeutics', 'setmelanotide', 'dersimelagon', 'resomelagon', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
   therapeutics: ['infantile-spasms', 'sarcoidosis', 'multiple-sclerosis-relapse', 'setmelanotide', 'afamelanotide', 'bremelanotide', 'pipeline', 'melanocortin-antagonists', 'conditions', 'biased-agonism', 'glp1-and-melanocortin'],
   'glp1-and-melanocortin': ['system', 'pomc', 'receptors/mc4r', 'setmelanotide', 'glp1-appetite', 'hypothalamic-obesity', 'bivamelagon'],
   'biased-agonism': ['selectivity', 'binding-matrix', 'dose-curve', 'therapeutics', 'pl-8177', 'effects', 'oral-peptides'],

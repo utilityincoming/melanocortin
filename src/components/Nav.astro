@@ -1,13 +1,9 @@
 ---
-// The interactive tools (explorer, dose-curve, pipeline) are intentionally kept
-// out of the nav — they are treated as beta and reachable via in-content links
-// and the sitemap, not featured as top-level navigation.
 const links = [
-  { href: '/system', label: 'The system' },
-  { href: '/receptors', label: 'Receptors' },
-  { href: '/genetics', label: 'Genetics' },
-  { href: '/therapeutics', label: 'Therapeutics' },
-  { href: '/glossary', label: 'Glossary' },
+  { href: '/explorer', label: 'By ligand' },
+  { href: '/receptors', label: 'By receptor' },
+  { href: '/conditions', label: 'By indication' },
+  { href: '/compare', label: 'By compound' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
@@ -24,7 +20,7 @@ const isActive = (href: string) => path.startsWith(href);
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden items-center gap-6 text-sm md:flex">
+    <ul class="hidden items-center gap-6 text-sm lg:flex">
       {
         links.map((l) => (
           <li>
@@ -46,7 +42,7 @@ const isActive = (href: string) => path.startsWith(href);
 
     <a class="search-link" href="/directory#page-search">Search</a>
     <!-- Mobile menu (no-JS <details> disclosure) -->
-    <details class="group md:hidden">
+    <details class="group lg:hidden">
       <summary
         class="flex cursor-pointer list-none items-center rounded-md p-1 text-[var(--text)] [&::-webkit-details-marker]:hidden"
         aria-label="Menu"
