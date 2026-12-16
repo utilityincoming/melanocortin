@@ -124,8 +124,8 @@ export const terms: Term[] = [
   },
   {
     term: 'MRAP2',
-    def: 'The paralogue of MRAP. Rather than enabling MC2R, it modulates MC4R and MC3R signaling and oligomerisation; its variants are linked to obesity, not adrenal disease. Easy to confuse with MRAP1 — the two have opposite jobs.',
-    href: '/structures',
+    def: 'A relative of MRAP that modulates MC3R and MC4R signaling. In cell studies it can carry MC2R to the cell surface, but does not support a normal ACTH response.',
+    href: '/receptors/mc2r',
   },
   {
     term: 'Attractin',
