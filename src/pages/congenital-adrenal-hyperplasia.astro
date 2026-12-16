@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -92,12 +93,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Congenital adrenal hyperplasia: when the ACTH signal never hears 'enough'"
+  title="Congenital adrenal hyperplasia"
   seoTitle="Congenital adrenal hyperplasia (CAH) & the ACTH signal"
-  kicker="The condition"
+  kicker="Adrenal function"
   description="Congenital adrenal hyperplasia is a group of inherited disorders that impair adrenal steroid synthesis."
   seoDescription="CAH is an enzyme defect that leaves ACTH without a brake: the melanocortin signal at adrenal MC2R drives androgen excess. The biology and the new drugs."
-  thread="A thermostat with a broken sensor: the furnace is not the fault, but it is the furnace that burns the house."
   updated="2026"
   about={[
     { name: 'Congenital adrenal hyperplasia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Congenital_adrenal_hyperplasia'] },
@@ -105,6 +105,10 @@ const references = [
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why does ACTH rise?', '#section-how-is-the-melanocortin-system-involved-in-cah'],
+    ['What is the rationale for blocking MC2R?', '#section-treating-the-signal-instead'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'The most common form involves 21-hydroxylase deficiency.'],
     [2, 'Reduced cortisol feedback raises ACTH and promotes adrenal androgen production.'],

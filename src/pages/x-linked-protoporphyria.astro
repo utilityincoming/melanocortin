@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -61,18 +62,21 @@ const references = [
 ---
 
 <PageLayout
-  title="X-linked protoporphyria (XLP) and pain from light"
+  title="X-linked protoporphyria"
   seoTitle="X-linked protoporphyria (XLP) and light sensitivity"
-  kicker="The condition"
+  kicker="Pigmentation and light"
   description="X-linked protoporphyria is an inherited disorder of heme synthesis that causes painful photosensitivity through accumulation of protoporphyrin."
   seoDescription="Why light can cause severe pain without visible skin changes in X-linked protoporphyria, how XLP differs from EPP and what clinical trials can tell us."
-  thread="Why can two inherited conditions cause such similar pain?"
   updated="2026"
   about={[
     { name: 'X-linked protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/X-linked_protoporphyria'] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How does XLP differ from EPP?', '#section-too-much-of-the-first-enzyme-not-too-little-of-the-last'],
+    ['What remains despite photoprotection?', '#section-what-pigment-does-not-fix'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Gain-of-function variants in ALAS2 can cause X-linked protoporphyria.'],
     [2, 'Accumulated protoporphyrin can cause painful photosensitivity.'],

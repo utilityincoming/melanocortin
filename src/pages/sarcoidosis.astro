@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -60,18 +61,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Sarcoidosis: the granulomatous disease on the ACTH label"
+  title="Symptomatic sarcoidosis"
   seoTitle="Sarcoidosis and repository corticotropin"
-  kicker="The condition"
+  kicker="Inflammation and fibrosis"
   description="Sarcoidosis is an inflammatory disease that forms granulomas, often in the lungs."
   seoDescription="Sarcoidosis is on the Acthar label because ACTH is a melanocortin. The modern trials are small, and how much of the effect is cortisol is still debated."
-  thread="An old ACTH gel, a disease of granulomas, and an argument that has never quite settled: is the drug only a roundabout steroid, or is the melanocortin system doing something steroids do not?"
   updated="2026"
   about={[
     { name: 'Sarcoidosis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Sarcoidosis'] },
     { name: 'Adrenocorticotropic hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Adrenocorticotropic_hormone'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why is ACTH on the label?', '#section-why-an-acth-gel-is-on-the-label'],
+    ['What do the newer trials establish?', '#section-what-the-newer-studies-can-and-cannot-say'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'The US label for repository corticotropin includes symptomatic sarcoidosis.'],
     [2, 'Clinical studies have investigated chronic pulmonary disease.'],

@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -71,12 +72,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Rheumatoid arthritis: can a melanocortin switch inflammation off instead of blocking it?"
+  title="Rheumatoid arthritis"
   seoTitle="Rheumatoid arthritis & melanocortins: the resolution bet"
-  kicker="The condition"
+  kicker="Inflammation and fibrosis"
   description="Rheumatoid arthritis is a chronic inflammatory disease that affects the joints and can damage surrounding tissue."
   seoDescription="Rheumatoid arthritis is inflammation that fails to resolve. MC1R and MC3R on immune cells are part of the off-switch — and a Phase 2b trial tested it."
-  thread="Not another wall against the attack — an attempt to hand the immune system its own stand-down order."
   updated="2026"
   about={[
     { name: 'Rheumatoid arthritis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Rheumatoid_arthritis'] },
@@ -84,6 +84,10 @@ const references = [
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why study biased agonism?', '#section-biased-on-purpose'],
+    ['Did the trial meet its primary endpoint?', '#section-what-the-trials-showed'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Rheumatoid arthritis causes persistent inflammation of the joints.'],
     [2, 'Experimental work investigated melanocortin signaling as a route to resolving inflammation.'],

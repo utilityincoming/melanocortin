@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import CachexiaDial from '../components/fig/CachexiaDial.astro';
@@ -53,18 +54,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Cachexia: the appetite switch turned against the body"
-  kicker="The condition"
-  description="Cachexia is the involuntary wasting of muscle and fat that accompanies serious illness such as cancer and kidney disease. In melanocortin terms it is obesity in reverse: inflammation jams the MC4R appetite circuit on ‘stop eating and burn’, which is why MC4R antagonists are in development."
+  title="Cachexia"
+  kicker="Appetite and energy balance"
+  description="Cachexia is a wasting syndrome associated with serious illness that causes involuntary muscle loss."
   seoTitle="Cachexia and MC4R antagonists in research"
   seoDescription="How inflammation may affect appetite and energy use in cachexia, and why researchers are studying the MC4R antagonists TCMCB07 and PF-07258669."
-  thread="The same rheostat that fails open in obesity, failing shut here — the appetite brake held down by illness until the body consumes itself."
   updated="2026"
   about={[
     { name: 'Cachexia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Cachexia'] },
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why block MC4R in cachexia?', '#section-one-receptor-two-diseases-opposite-drugs'],
+    ['What remains uncertain in humans?', '#section-what-are-the-limits-of-the-cachexia-evidence'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Cancer cachexia involves ongoing loss of skeletal muscle.'],
     [3, 'Reduced food intake and altered metabolism both contribute.'],

@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import DesireAndDistress from '../components/fig/DesireAndDistress.astro';
@@ -62,11 +63,10 @@ const references = [
 ---
 
 <PageLayout
-  title="Sexual desire, distress and the melanocortin system"
+  title="Sexual desire and distress"
   seoTitle="Sexual desire, distress and melanocortins"
-  kicker="Sexual health"
+  kicker="Nervous system and behavior"
   description="Sexual desire is one component of sexual function that researchers measure separately from distress in trials of bremelanotide."
-  thread="What can a questionnaire tell us that a count of sexual experiences cannot?"
   updated="2026"
   about={[
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
@@ -74,6 +74,10 @@ const references = [
     { name: 'Bremelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Bremelanotide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How did trials measure desire?', '#section-how-did-researchers-ask-about-desire'],
+    ['What changed with bremelanotide?', '#section-what-the-evidence-actually-shows'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Early PT-141 studies examined sexual responses.'],
     [4, 'Trials of bremelanotide assessed sexual desire and associated distress separately.'],

@@ -154,6 +154,33 @@ try {
   await checkShare('/compare', '?receptor=MC1R+agonist&sort=stage&order=asc');
   await page.locator('#program-filter button').click();
   assert.equal(await page.locator('#programs tbody tr:visible').count(), 22);
+  await open('/conditions');
+  const finder = page.locator('.finder form');
+  const entries = page.locator('#condition-list .entry:visible');
+  const articles = await entries.evaluateAll(links => links.map(link => link.getAttribute('href')));
+  assert.equal(articles.length, 24);
+  await finder.locator('input').fill('MC1R');
+  await finder.locator('select').selectOption('skin');
+  await page.reload();
+  assert.equal(await entries.count(), 4);
+  await finder.locator('input').fill('xlp');
+  assert.equal(await entries.count(), 1);
+  assert.equal(await entries.first().getAttribute('href'), '/x-linked-protoporphyria');
+  await finder.locator('input').fill('unknown condition');
+  assert.ok(await page.locator('#empty-conditions').isVisible());
+  await finder.locator('[type=reset]').click();
+  assert.equal(await entries.count(), 24);
+  await finder.locator('input').fill('atumelnant');
+  await finder.locator('input').press('Enter');
+  await page.waitForURL(url => url.hash === '#condition-list');
+  assert.equal(await entries.count(), 2);
+  for (const path of articles) {
+    await open(path);
+    const links = page.locator('.indication a[href^="#"]');
+    assert.equal(await links.count(), 3, path);
+    assert.ok(await links.evaluateAll(items => items.every(a => document.getElementById(a.hash.slice(1)))), path);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+  }
   for (const slug of ['alpha-msh', 'beta-msh', 'gamma-msh', 'acth', 'asip', 'agrp']) {
     await open('/' + slug);
     const guide = page.locator('.pillar-visual');
@@ -307,6 +334,10 @@ try {
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
   assert.ok(await plain.locator('#binding-values tbody tr').count() > 1);
+  await plain.goto(new URL('/conditions#late', base).href);
+  assert.equal(await plain.locator('#condition-list .entry:visible').count(), 24);
+  assert.ok(await plain.locator('#late:target').isVisible());
+  assert.equal(await plain.locator('.finder form').isVisible(), false);
   await plain.goto(new URL('/explorer#pair-agrp-MC4R', base).href);
   assert.ok(await plain.locator('.ex-head').first().isDisabled());
   assert.match(await plain.locator('td:target a').getAttribute('aria-label'), /Inverse agonist/);

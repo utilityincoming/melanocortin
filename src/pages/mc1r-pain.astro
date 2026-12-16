@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import OpioidTone from '../components/OpioidTone.astro';
 
@@ -83,11 +84,10 @@ const references = [
 ---
 
 <PageLayout
-  title="Red hair, MC1R, and the biology of pain"
-  kicker="The redhead paradox"
+  title="Red hair and pain sensitivity"
+  kicker="Nervous system and behavior"
   description="MC1R is a pigment receptor whose genetic variants have also been studied in relation to pain sensitivity and anesthetic response."
   seoDescription="MC1R sets red hair — and its variants also track with real differences in pain, anesthetic need and opioid response. A pigment gene in the nervous system."
-  thread="The system reaching past the skin — where the strength of one pigment signal quietly helps set how much a body can hurt."
   updated="2026"
   about={[
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
@@ -95,6 +95,10 @@ const references = [
     { name: 'Red hair', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Red_hair'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['What do anesthetic studies show?', '#section-more-anesthetic-reliably'],
+    ['Which mechanisms have been tested?', '#section-the-mechanism-finally'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'A small controlled study found higher desflurane requirements in red-haired women.'],
     [2, 'A separate study measured thermal pain sensitivity and the response to local lidocaine.'],

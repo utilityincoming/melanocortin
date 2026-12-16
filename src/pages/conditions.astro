@@ -5,7 +5,8 @@ import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
-import { TIERS, CONDITIONS, DROPPED } from '../data/conditions';
+import ConditionFinder from '../components/ConditionFinder.astro';
+import { TIERS, CONDITIONS, DROPPED, topics } from '../data/conditions';
 
 
 const faqs = [
@@ -47,11 +48,11 @@ const references = [
     url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
   },
   {
-    authors: 'HCPLive.',
-    title: 'FDA approves afamelanotide to treat erythropoietic protoporphyria.',
-    source: 'News.',
+    authors: 'US FDA.',
+    title: 'SCENESSE (afamelanotide implant) prescribing information.',
+    source: 'Label, NDA 210797.',
     year: '2019',
-    url: 'https://www.hcplive.com/view/fda-afamelanotide-erythropoietic-protoporphyria',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
   },
   {
     authors: 'US FDA.',
@@ -100,12 +101,10 @@ const references = [
 ---
 
 <PageLayout
-  title="Conditions the melanocortin system treats — sorted by how good the evidence actually is"
+  title="Conditions map"
   seoTitle="Melanocortin conditions: what's approved, what's in trials"
-  kicker="The conditions map"
-  description="This clinical index groups conditions by the evidence for a melanocortin treatment and its regulatory status."
-  seoDescription="Every condition a melanocortin drug treats or is being tested in, in four evidence tiers: approved, late-stage, mid-stage, and mechanism only."
-  thread="The same signal, read in the skin, the brain, the adrenal and the gut — which is why the list of diseases looks random until you see the receptors underneath it."
+  kicker="Clinical index"
+  description="The conditions map links each clinical question to a melanocortin pathway and its evidence. Development stage describes how far a program has progressed. It does not measure the size or certainty of a benefit."
   updated="2026"
   about={[
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
@@ -113,105 +112,54 @@ const references = [
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
+  <ConditionFinder slot="opening-figure" />
   <KeyTakeaways items={[
     [3, 'The US indication for afamelanotide concerns erythropoietic protoporphyria.'],
     [4, 'The bremelanotide label specifies acquired, generalized hypoactive sexual desire disorder in premenopausal women.'],
     [8, 'MC4R antagonism remains an investigational approach to cachexia.'],
   ]} />
 
-  <p>
-    If you came to melanocortins through one door — a tanning peptide, a weight-loss drug, a
-    rare-disease diagnosis — the full list of conditions is a shock. Skin that burns in visible
-    light. A child who never feels full. An adrenal gland that will not stop. An inflamed
-    colon. It reads like four unrelated specialties, and it is one signaling system: a single
-    precursor, <a href="/pomc">POMC</a>, cut into a handful of peptides and read by{' '}
-    <a href="/receptors">five receptors</a> in five different places.
-  </p>
-  <p>
-    That breadth is exactly why this field attracts loose claims. So the list below is sorted
-    by the only thing that should sort it: how far the evidence has actually got. Approved
-    means a regulator signed off.<Cite n={1} /><Cite n={2} /><Cite n={3} /><Cite n={4} /> Everything
-    below that line is a bet, and the further down you read, the longer the odds. Each row
-    links to the page that carries its own citations.
-  </p>
-
-  <nav class="tier-legend" aria-label="Evidence tiers">{TIERS.map(t => <a class="tier-badge" data-tier={t.id} href={'#' + t.id}>{t.title}</a>)}</nav>
-  {
-    TIERS.map((t) => (
+  <div id="condition-list" tabindex="-1">
+    <p id="empty-conditions" hidden>No matches. <a href="/conditions">Show all conditions</a></p>
+    {TIERS.map(t => (
       <section data-tier={t.id}>
-        <h2 id={t.id} class="scroll-mt-24">{t.title}</h2>
-        <p>{t.blurb}</p>
-        <div class="not-prose mt-5 flex flex-col gap-3">
-          {CONDITIONS.filter((c) => c.tier === t.id).map((c) => (
-            <a
-              href={c.href}
-              class="plate group block p-4 no-underline"
-            >
-              <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">{c.name}</span>
-                <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-strong)]">
-                  {c.receptor}
+        <h2 id={t.id}>{t.title}</h2>
+        <p class="text-sm text-[var(--text-muted)]">{t.blurb}</p>
+        <div class="mt-4">
+          {CONDITIONS.filter(c => c.tier === t.id).map(c => (
+            <div data-topic={c.topic} data-search={[c.name, c.record, c.receptor, c.approach, c.status, c.href, topics[c.topic]].join(' ')}>
+              <a href={c.href} class="entry">
+                <span class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <strong>{c.name}</strong>
+                  <span class="font-mono text-xs text-[var(--accent-strong)]">{c.receptor}</span>
                 </span>
-              </span>
-              <span class="mt-1 block text-sm leading-relaxed text-[var(--text)]">{c.approach}</span>
-              <span class="mt-1 block text-sm leading-relaxed text-[var(--text-muted)]">{c.status}</span>
-            </a>
+                <span class="mt-1 block text-sm">{c.approach}</span>
+                <span class="mt-1 block text-sm text-[var(--text-muted)]">{c.status}</span>
+              </a>
+            </div>
           ))}
         </div>
       </section>
-    ))
-  }
+    ))}
+  </div>
 
-  <h2 id="dropped">Tried and dropped</h2>
-  <p>
-    A field that only lists its wins is a brochure. These programs reached patients and were
-    stopped, and each one taught the field something the survivors are built around — above
-    all that pushing MC4R hard enough to matter can also push blood pressure.<Cite n={9} />
-  </p>
+  <h2 id="dropped">Discontinued programs</h2>
+  <p>These programs stopped for different reasons. Blood pressure limited some early MC4R agonists.<Cite n={9} /></p>
   <ul>
-    {
-      DROPPED.map((d) => (
-        <li>
-          <strong><a href={d.href}>{d.name}</a></strong> ({d.what.toLowerCase()}). {d.why}
-        </li>
-      ))
-    }
+    {DROPPED.map(d => (
+      <li><strong><a href={d.href}>{d.name}</a></strong> · {d.what}. {d.why}</li>
+    ))}
   </ul>
 
   <h2>How to read the pattern</h2>
   <p>
-    Look down the receptor column and the list stops looking random. The{' '}
-    <a href="/receptors/mc4r">MC4R</a> rows are all about energy balance, run in both
-    directions: agonists where the satiety signal is missing, antagonists where it is jammed
-    on.<Cite n={8} /> The <a href="/receptors/mc1r">MC1R</a> rows split in two — pigment
-    for the light-sensitivity diseases, where an oral agonist is now under regulatory
-    review<Cite n={5} /> and a vitiligo trial is fully enrolled,<Cite n={6} /> and the receptor's quieter anti-inflammatory job for
-    the gut, the eye and scarring skin, the story told on the{' '}
-    <a href="/inflammation">inflammation</a> page. The <a href="/receptors/mc2r">MC2R</a>{' '}
-    rows are the newest idea on the board: not adding a signal but blocking one, at the adrenal,
-    in diseases of too much ACTH.<Cite n={7} />
+    Approval applies to a specific indication and population.<Cite n={1} /><Cite n={2} /><Cite n={3} /><Cite n={4} />{' '}
+    For example, the US afamelanotide label covers <a href="/epp">EPP</a>. Dersimelagon has been studied in <a href="/x-linked-protoporphyria">XLP</a>,<Cite n={5} /> while the <a href="/vitiligo">vitiligo</a> trial combines afamelanotide with phototherapy.<Cite n={6} />
   </p>
   <p>
-    Notice also where the recent approvals sit. The modern ones are rare, and in each the
-    broken step is known: a missing precursor, a receptor that cannot reach its cilium, a
-    pigment response that light itself cannot safely trigger. The ACTH-gel labels for
-    sarcoidosis, MS relapse and infantile spasms are older and broader, and their evidence
-    is thinner. That is the real lesson of the last few years. Melanocortin
-    drugs have worked best as precise repairs to a defined fault, and least well as broad
-    levers on common disease. For the drug-by-drug view of the same landscape, see the{' '}
-    <a href="/pipeline">pipeline</a>; for the two directions a receptor can be pushed, the{' '}
-    <a href="/melanocortin-agonists">agonists</a> and{' '}
-    <a href="/melanocortin-antagonists">antagonists</a> hubs.
+    The direction of signaling also matters. Investigators have studied blocking <a href="/receptors/mc2r">MC2R</a> in congenital adrenal hyperplasia<Cite n={7} /> and <a href="/receptors/mc4r">MC4R</a> in cachexia.<Cite n={8} />{' '}
+    See the <a href="/compare">compound comparison</a> for individual programs and the <a href="/pipeline">pipeline</a> for dated milestones.
   </p>
-
-  <div class="aside-note not-prose">
-    <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
-    <p class="mt-2 text-[var(--text)]">
-      This page maps where the evidence stands. It is not medical advice and gives no dosing,
-      sourcing or treatment guidance. An investigational use is exactly that: unproven. See
-      the <a href="/about">editorial standards</a>.
-    </p>
-  </div>
 
   <FAQ items={faqs} />
 
@@ -219,3 +167,10 @@ const references = [
 
   <RelatedPages slug="conditions" />
 </PageLayout>
+
+<style>
+  #condition-list .entry { display: block; padding: 1rem .2rem; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .entry strong { overflow-wrap: anywhere; font: 500 1.25rem/1.35 var(--font-serif); }
+  .entry:is(:hover,:focus-visible) { background: var(--surface); }
+  .entry:is(:hover,:focus-visible) strong { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+</style>

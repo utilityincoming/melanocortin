@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import PomcTriad from '../components/fig/PomcTriad.astro';
@@ -56,12 +57,11 @@ const references = [
 ---
 
 <PageLayout
-  title="POMC & leptin-receptor deficiency: when the appetite signal is missing from birth"
+  title="POMC and LEPR deficiency"
   seoTitle="POMC & leptin-receptor deficiency obesity"
-  kicker="The condition"
-  description="POMC deficiency is the rare genetic disease that proved the melanocortin appetite circuit is real in humans — a single missing precursor that causes severe childhood obesity, adrenal failure, and red hair at once. It was also the first condition setmelanotide was approved to treat."
+  kicker="Appetite and energy balance"
+  description="POMC and leptin receptor deficiencies are genetic disorders that impair satiety signaling and can cause severe early-onset obesity."
   seoDescription="POMC deficiency proved the melanocortin appetite circuit in humans: one missing precursor causes childhood obesity, adrenal failure and red hair at once."
-  thread="One precursor gone, and three systems fall silent together — the clearest proof that a single melanocortin gene can hold color, hormones, and hunger in one hand."
   updated="2026"
   about={[
     { name: 'Proopiomelanocortin deficiency', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
@@ -69,6 +69,10 @@ const references = [
     { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Where does LEPR deficiency interrupt the signal?', '#section-lepr-deficiency-the-neighbouring-break'],
+    ['How strong is the treatment evidence?', '#section-what-are-the-limits-of-the-evidence-in-pomc-deficiency'],
+  ]} />
   <KeyTakeaways items={[
     [3, 'POMC deficiency reduces the signal that normally activates MC4R.'],
     [1, 'Trials examined hunger and weight after direct MC4R activation with setmelanotide.'],

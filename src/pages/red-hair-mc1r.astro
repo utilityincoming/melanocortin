@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -62,18 +63,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Red hair and MC1R: the R alleles, freckles, and a pigment that burns"
+  title="Red hair and MC1R"
   seoTitle="Red hair, MC1R and the R alleles"
-  kicker="The pigment switch"
+  kicker="Pigmentation and light"
   description="Red hair is a pigmentation trait associated with reduced MC1R activity and a shift toward pheomelanin production."
   seoDescription="Red hair and freckles come from loss-of-function MC1R alleles, especially R151C, R160W and D294H. They shift pigment to pheomelanin and raise melanoma risk."
-  thread="One receptor on the melanocyte decides whether the pigment is a sunscreen or a liability. The common variants do not break the cell. They turn the switch down."
   updated="2026"
   about={[
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Red hair', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Red_hair'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['What distinguishes R and r alleles?', '#section-r-alleles-and-r-alleles'],
+    ['How do variants affect the receptor?', '#section-how-a-variant-actually-fails'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Variants in MC1R are associated with red hair and fair skin.'],
     [3, 'Some variants reduce the amount of receptor at the cell surface.'],

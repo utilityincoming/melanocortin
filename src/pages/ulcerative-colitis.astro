@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -75,12 +76,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Ulcerative colitis: melanocortin resolution aimed at the colon lining"
+  title="Ulcerative colitis"
   seoTitle="Ulcerative colitis and the PL-8177 trial"
-  kicker="The condition"
-  description="Ulcerative colitis is chronic inflammation of the colon lining, and MC1R signaling is one of the body’s natural pathways for resolving it. PL-8177, an investigational oral MC1R agonist, tries to drug that pathway locally without needing to leave the gut."
+  kicker="Inflammation and fibrosis"
+  description="Ulcerative colitis is a chronic inflammatory disease of the colon lining."
   seoDescription="Why researchers targeted MC1R in the colon and what a small Phase 2 trial of PL-8177 can tell us about remission in ulcerative colitis."
-  thread="Inflammation that will not finish — and a peptide told to settle the colon and go no further."
   updated="2026"
   about={[
     { name: 'Ulcerative colitis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Ulcerative_colitis'] },
@@ -88,6 +88,10 @@ const references = [
     { name: 'PL-8177', type: 'Drug' },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why target MC1R in the colon?', '#section-the-melanocortin-mechanism'],
+    ['How large was the study?', '#section-what-the-pipeline-is-doing'],
+  ]} />
   <KeyTakeaways items={[
     [6, 'Experimental work links α-MSH to regulation of inflammation.'],
     [1, 'An oral formulation of PL-8177 targets peptide delivery to the colon.'],

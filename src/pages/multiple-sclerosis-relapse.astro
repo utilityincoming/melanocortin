@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -53,18 +54,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Multiple sclerosis relapses: why an ACTH gel is still on the label"
+  title="Acute multiple sclerosis relapse"
   seoTitle="MS relapses and repository corticotropin"
-  kicker="The condition"
-  description="Repository corticotropin, a long-acting ACTH gel, is labeled for acute exacerbations of multiple sclerosis in adults. High-dose corticosteroids are the usual relapse treatment. A small placebo-controlled trial in people who had not responded to steroids found more disability-scale responders on the gel. ACTH is a melanocortin; how much of the effect is cortisol, and how much is direct, is still debated."
+  kicker="Inflammation and fibrosis"
+  description="An acute multiple sclerosis relapse is an episode of new or worsening neurological symptoms. The ACTH indication concerns relapses in adults."
   seoDescription="Acthar, an ACTH gel, is labeled for acute MS relapses. A 35-person trial in steroid non-responders favored it on one disability scale; mechanism unclear."
-  thread="A relapse is a flare of inflammation in the central nervous system. The oldest melanocortin drug is still licensed to quiet one — mostly, everyone agrees, by making the adrenal release cortisol."
   updated="2026"
   about={[
     { name: 'Multiple sclerosis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Multiple_sclerosis'] },
     { name: 'Adrenocorticotropic hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Adrenocorticotropic_hormone'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How might ACTH affect a relapse?', '#section-an-indirect-steroid-and-maybe-something-else'],
+    ['What happened after steroid nonresponse?', '#section-the-trial-in-steroid-non-responders'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'The US label for repository corticotropin includes acute exacerbations of multiple sclerosis in adults.'],
     [1, 'The label distinguishes faster recovery from a change in the natural course of the disease.'],

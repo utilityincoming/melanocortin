@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -72,12 +73,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Cushing's disease: a pituitary tumor that will not stop sending ACTH"
+  title="Cushing’s disease"
   seoTitle="Cushing's disease: ACTH excess & the melanocortin axis"
-  kicker="The condition"
-  description="Cushing's disease is cortisol excess driven from the pituitary: a small tumor of the cells that cut ACTH out of POMC, sending a melanocortin signal the adrenal faithfully obeys. It is the clearest example of too much melanocortin tone at MC2R — and of why the same family that tans skin and sets appetite also runs the stress axis."
+  kicker="Adrenal function"
+  description="Cushing’s disease is a form of cortisol excess caused by a pituitary tumor that secretes ACTH."
   seoDescription="Cushing's disease is a pituitary tumor overproducing ACTH — a melanocortin that drives cortisol excess through adrenal MC2R. The biology, plainly."
-  thread="The adrenal is doing exactly what it is told. The fault is upstream, in the cells that make the message."
   updated="2026"
   about={[
     { name: "Cushing's disease", type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Cushing%27s_disease'] },
@@ -85,6 +85,10 @@ const references = [
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How does the disease differ from the syndrome?', '#section-syndrome-versus-disease'],
+    ['Where could MC2R blockade act?', '#section-how-it-is-treated-and-where-the-receptor-fits'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Cushing’s disease is the pituitary form of endogenous cortisol excess.'],
     [2, 'Other causes of Cushing’s syndrome include adrenal disease.'],

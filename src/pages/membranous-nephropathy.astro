@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -60,12 +61,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Membranous nephropathy: the kidney chapter of melanocortin resolution"
+  title="Membranous nephropathy"
   seoTitle="Membranous nephropathy & melanocortins"
-  kicker="The condition"
-  description="Membranous nephropathy is an autoimmune kidney disease in which antibodies damage the glomerular filter, so protein leaks into the urine. Melanocortins enter through an old clue — ACTH’s benefit in the disease — and through resomelagon, an investigational biased agonist designed to keep that benefit without cortisol or pigment effects."
+  kicker="Inflammation and fibrosis"
+  description="Membranous nephropathy is a kidney disease in which damage to the glomerular filter allows protein to leak into urine."
   seoDescription="Membranous nephropathy is autoimmune damage to the kidney filter. Melanocortins enter via ACTH’s old benefit and resomelagon, an investigational biased agonist."
-  thread="A filtration barrier under autoimmune fire — and a resolution signal the kidney has answered before, now rebuilt without the stress hormone."
   updated="2026"
   about={[
     { name: 'Membranous nephropathy', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Membranous_nephropathy'] },
@@ -73,6 +73,10 @@ const references = [
     { name: 'Resomelagon', type: 'Drug', sameAs: ['https://www.synactpharma.com/en/development-program/resomelagon/'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why was ACTH studied in kidney disease?', '#section-the-acth-clue'],
+    ['Where does resomelagon fit?', '#section-what-the-pipeline-is-doing'],
+  ]} />
   <KeyTakeaways items={[
     [4, 'Corticotropin has a history of use in proteinuric kidney disease.'],
     [3, 'Studies of resistant glomerular disease have examined changes in proteinuria.'],

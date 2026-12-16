@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -62,12 +63,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Systemic sclerosis: pointing the pigment receptor at fibrosis"
+  title="Systemic sclerosis"
   seoTitle="Systemic sclerosis and MC1R research"
-  kicker="The condition"
+  kicker="Inflammation and fibrosis"
   description="Systemic sclerosis is an autoimmune disease that affects blood vessels and can cause fibrosis of skin and internal organs."
   seoDescription="Why researchers studied the MC1R agonist dersimelagon in diffuse cutaneous systemic sclerosis and why its use for this condition remains investigational."
-  thread="A receptor famous for color, asked to quiet the scarring that hardens skin and lungs."
   updated="2026"
   about={[
     { name: 'Systemic scleroderma', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Systemic_scleroderma'] },
@@ -75,6 +75,10 @@ const references = [
     { name: 'Dersimelagon', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Dersimelagon'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['What links MC1R to fibrosis?', '#section-why-mc1r-is-on-the-board'],
+    ['What evidence is available for dersimelagon?', '#section-what-the-pipeline-is-doing'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Preclinical studies investigated MC1R activation in models of fibrosis.'],
     [2, 'A clinical study evaluated dersimelagon in systemic sclerosis.'],
