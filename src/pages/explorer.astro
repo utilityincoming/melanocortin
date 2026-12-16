@@ -1,4 +1,5 @@
 ---
+import '../styles/ligand-actions.css';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import { missingRecord } from '../lib/record-labels';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -165,37 +166,6 @@ const data = {
     .ex-legend, .record-dot .dot, .ex-tag { display: none; }
     .ex-matrix .ex-lig { white-space: normal; }
     .ex-matrix td .record-dot::after { content: attr(data-action); font-size: 8pt; }
-  }
-  .dot {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border-radius: 9999px;
-    vertical-align: middle;
-  }
-  .dot.agonist { background: var(--accent); }
-  .dot.partial {
-    border: 2px solid var(--accent);
-    background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
-  }
-  .dot.antagonist { border: 2px solid var(--text-muted); }
-  .dot.inverse {
-    border: 2px solid var(--text-muted);
-    position: relative;
-  }
-  .dot.inverse::after {
-    content: '';
-    position: absolute;
-    inset: 50% 2px auto 2px;
-    height: 2px;
-    margin-top: -1px;
-    background: var(--text-muted);
-  }
-  .dot.none {
-    width: 10px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--text-muted);
   }
   .ex-legend li { display: flex; align-items: center; gap: 7px; }
 

@@ -1,0 +1,31 @@
+:where(.ex-legend, .ex-matrix, .actions) .dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+:where(.ex-legend, .ex-matrix, .actions) .dot.agonist { background: var(--accent); }
+:where(.ex-legend, .ex-matrix, .actions) .dot.partial {
+  border: 2px solid var(--accent);
+  background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
+}
+:where(.ex-legend, .ex-matrix, .actions) .dot.antagonist { border: 2px solid var(--text-muted); }
+:where(.ex-legend, .ex-matrix, .actions) .dot.inverse {
+  border: 2px solid var(--text-muted);
+  position: relative;
+}
+:where(.ex-legend, .ex-matrix, .actions) .dot.inverse::after {
+  content: '';
+  position: absolute;
+  inset: 50% 2px auto 2px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--text-muted);
+}
+:where(.ex-legend, .ex-matrix, .actions) .dot.none {
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-muted);
+}

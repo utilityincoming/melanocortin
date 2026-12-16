@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import BrakeInItsPlace from '../components/fig/BrakeInItsPlace.astro';
@@ -126,12 +127,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Agouti signaling protein (ASIP): the natural off-switch for skin pigment"
+  title="ASIP"
   seoTitle="ASIP (agouti protein): the natural pigment off-switch"
-  kicker="The pigment brake"
+  kicker="Endogenous ligand · Pigmentation"
   description="Agouti signaling protein (ASIP) is an endogenous MC1R antagonist that influences pigment production."
   seoDescription="ASIP (agouti) is the body's own MC1R blocker: it tips melanin from dark to light, shapes hair color and skin-cancer risk — and, misplaced, causes obesity."
-  thread="Even the system's brakes leave their mark — where ASIP holds the pigment signal back, color turns pale and a coat turns banded."
   updated="2026"
   about={[
     { name: 'Agouti signaling peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-signaling_peptide'] },
@@ -139,6 +139,7 @@ const references = [
     { name: 'Agouti-related peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-related_peptide'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="asip" />
   <KeyTakeaways items={[
     [3, 'Agouti signaling protein antagonizes MC1R.'],
     [6, 'Its active domain has a cystine knot structure.'],

@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -51,12 +52,11 @@ const references = [
 ---
 
 <PageLayout
-  title="ACTH (adrenocorticotropic hormone): the melanocortin that runs the stress axis"
+  title="ACTH"
   seoTitle="ACTH: the melanocortin that runs the stress axis"
-  kicker="The stress axis"
-  description="ACTH (adrenocorticotropic hormone) is the POMC peptide that runs the adrenal stress axis, switching on cortisol production through its own dedicated receptor, MC2R. Its melanocortin roots still show when levels run high and the skin darkens."
+  kicker="Endogenous ligand · Adrenal function"
+  description="Adrenocorticotropic hormone (ACTH) is a POMC-derived peptide that stimulates cortisol production through MC2R in the adrenal cortex."
   seoDescription="ACTH is the one POMC peptide with its own receptor. It drives cortisol through MC2R — and still darkens skin like the melanocortin it is when levels run high."
-  thread="Proof of the system's reach — the same POMC lineage that colors the skin also carries the body's alarm to the adrenal."
   updated="2026"
   about={[
     { name: 'Adrenocorticotropic hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Adrenocorticotropic_hormone'] },
@@ -64,6 +64,7 @@ const references = [
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="acth" />
   <KeyTakeaways items={[
     [1, 'ACTH is a 39-amino-acid peptide derived from POMC.'],
     [1, 'Pituitary ACTH stimulates cortisol production in the adrenal cortex.'],

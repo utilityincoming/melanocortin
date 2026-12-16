@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import SaltLoop from '../components/fig/SaltLoop.astro';
@@ -122,12 +123,11 @@ const references = [
 ---
 
 <PageLayout
-  title="γ-MSH (gamma-melanocyte-stimulating hormone): the MC3R-selective melanocortin"
+  title="γ-MSH"
   seoTitle="γ-MSH (gamma-MSH): the MC3R-selective melanocortin"
-  kicker="The odd one out"
-  description="γ-MSH is a melanocortin peptide cut from the N-terminal end of POMC that is relatively selective for MC3R. It is best known not for pigment or appetite but for sodium balance and blood pressure — with a cautionary twist in the brain."
+  kicker="Endogenous ligand · Sodium balance"
+  description="Gamma-melanocyte-stimulating hormone (γ-MSH) is a POMC-derived peptide that preferentially activates MC3R and influences sodium balance in animal models."
   seoDescription="γ-MSH is the MC3R-leaning melanocortin cut from the N-terminal end of POMC — known less for pigment or appetite than for sodium balance and blood pressure."
-  thread="Even the system's edges do useful work — γ-MSH leaves color and appetite to its siblings and keeps watch on the body's inner balance."
   updated="2026"
   about={[
     { name: 'Gamma-melanocyte-stimulating hormone', type: 'MedicalEntity' },
@@ -135,6 +135,7 @@ const references = [
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="g-msh" />
   <KeyTakeaways items={[
     [3, 'γ-MSH derives from the N-terminal region of POMC.'],
     [2, 'γ-MSH activates MC3R.'],
