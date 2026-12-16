@@ -5,10 +5,9 @@ interface Props {
   title: string;
   author?: string;
   updated?: string;
-  reviewed?: boolean;
   visualization?: boolean;
 }
-const { title, author = editorialAuthor, updated, reviewed = false, visualization } = Astro.props;
+const { title, author = editorialAuthor, updated, visualization } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://melanocortin.com');
 const year = updated?.match(/\b\d{4}\b/)?.[0] ?? '2026';
 const key = canonical.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
@@ -33,7 +32,7 @@ const bibtex = [
   </span>
   {updated && <>
     <span class="text-[var(--accent)]" aria-hidden="true">·</span>
-    <span>{reviewed ? 'Last reviewed' : 'Last updated'} {updated}</span>
+    <span>Last updated {updated}</span>
   </>}
   <span class="text-[var(--accent)]" aria-hidden="true">·</span>
   <details data-page-citation class="basis-auto">

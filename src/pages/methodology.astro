@@ -1,0 +1,37 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { evidence } from '../data/evidence';
+---
+<PageLayout title="How we assess evidence" kicker="Methodology" updated="2026"
+  description="The evidence grade identifies the kind of source behind a statement and the limits of the conclusion it can support.">
+  <h2>What we include</h2>
+  <p>We include identifiable studies of melanocortin biology, relevant clinical studies,
+    regulatory records and dated reports of development decisions. We look for the original
+    paper, the population or model studied, the comparison, the outcome and the time of
+    measurement. A review can place a finding in context. For an approved indication,
+    check the relevant agency decision or label. We exclude sales material, testimonials
+    and aggregated topic summaries.</p>
+  <p>A registry can document a planned study. We distinguish posted results from a plan.
+    Where a sponsor announcement is the only available account, we identify it and retain
+    the reporting date. Negative and discontinued programs remain in scope.</p>
+  <h2>How to read a grade</h2>
+  <p>Follow a number to its reference. The adjacent grade describes that record.
+    A label answers a question about authorization. A trial answers a question about a
+    comparison. Neither is a universal measure of certainty. Consider sample size, bias,
+    precision, replication and how closely the study matches the claim.</p>
+  <dl>
+    {Object.entries(evidence).map(([id, [short, name, limits]]) => (
+      <div id={id} class="border-t border-[var(--border)] py-4">
+        <dt>{name} · {short}</dt><dd>{limits}</dd>
+      </div>
+    ))}
+  </dl>
+  <h2>Review and corrections</h2>
+  <p>“Last updated” records an editorial update. A review date requires a documented
+    reviewer and sign-off. See the <a href="/about">editorial standards</a>.</p>
+  <p><a href="/about#corrections">Report a correction</a> with the address, disputed
+    passage and a source. We check the original record, amend the passage and append
+    the date, change and basis to the <a href="/corrections">corrections log</a>.
+    A subsequent correction receives its own entry. Routine copy edits and new program
+    events are separate from corrections.</p>
+</PageLayout>

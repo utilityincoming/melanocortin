@@ -1,3 +1,4 @@
+import { evidence, gradeFor, type Grade } from '../data/evidence';
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
 // Prepares rendered article HTML for reading: section anchors, citation
@@ -297,31 +298,34 @@ function figureSource(
   );
 }
 
-// Cite groups retain their individual footnotes. Count distinct source targets,
-// including repeated mentions of the same study only once per paragraph.
-function claimSources(page: Page, attribution: string) {
+function badge(grade: Grade) {
+  const [short, name, limits] = evidence[grade];
+  const tip = escape(name + '. ' + limits);
+  return ' <a class="evidence-grade" href="/methodology#' + grade +
+    '" aria-label="' + tip + ' Read methodology." data-tip="' + tip + '">' + short + '</a>';
+}
+
+// Resolve local numbers against this page's ordered bibliography. Preserve
+// the citation anchor itself so existing links and return links still work.
+function gradeCitations(page: Page, refs: Element[]) {
+  const grades = new Map<string, Grade>();
+  for (const entry of refs) {
+    const link = elements(entry).find(el => attr(el, 'href')?.startsWith('https://'));
+    const grade = gradeFor(link ? attr(link, 'href')! : '');
+    grades.set('#' + attr(entry, 'id'), grade);
+    page.edits.append(entry, badge(grade));
+  }
   for (const el of page.nodes) {
-    if (el.tagName !== 'p' && el.tagName !== 'li') continue;
-    if (!el.sourceCodeLocation?.endTag) continue;
-    const within = elements(el);
-    if (within.some((child) => child.tagName === 'p' || child.tagName === 'li'))
-      continue;
-    const refs = within.filter(
-      (link) =>
-        link.tagName === 'a' && /^#ref-\d+$/.test(attr(link, 'href') ?? ''),
-    );
-    if (!refs.length) continue;
-    const targets = new Set(refs.map((link) => attr(link, 'href')!));
-    page.edits.append(
-      el,
-      ' <span class="claim-source"><a href="' +
-        escape(attr(refs[0], 'href')!) +
-        '">' +
-        sourceLabel(targets.size) +
-        '</a> · ' +
-        attribution +
-        '</span>',
-    );
+    if (el.tagName !== 'a') continue;
+    const href = attr(el, 'href') ?? '';
+    const grade = grades.get(href);
+    if (grade) {
+      const parent = el.parentNode;
+      page.edits.after(parent && 'tagName' in parent && parent.tagName === 'sup' ? parent : el, badge(grade));
+    } else if (attr(el, 'data-study-source') !== undefined ||
+        (href.startsWith('https:') && inside(el, p => hasClass(p, 'figure-sources') || hasClass(p, 'hero-art-source')))) {
+      page.edits.after(el, badge(gradeFor(href)));
+    }
   }
 }
 
@@ -338,7 +342,7 @@ export function prepareReading(html: string, author: string, year: string) {
   bylineCount(page, refs);
   takeawayBadges(page, refs, attribution);
   figureBadges(page, refs, attribution);
-  claimSources(page, attribution);
+  gradeCitations(page, refs);
 
   return {
     html: page.edits.apply(html),

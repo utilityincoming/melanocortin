@@ -435,3 +435,42 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media print { :root[data-theme] { color-scheme: light; } .theme-picker { display: none; } }
+
+/* Keep each number attached to its own study design. */
+a.evidence-grade {
+  display: inline-block;
+  padding: .1rem .36rem;
+  margin-inline: .1rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  color: var(--accent-strong);
+  background: var(--bg-elevated);
+  font: 600 .75rem/1.55 var(--font-sans);
+  text-decoration: none;
+  vertical-align: .08em;
+  letter-spacing: normal;
+}
+a.evidence-grade:is(:hover, :focus-visible) { background: var(--accent-soft); }
+#grade-tip {
+  position: fixed;
+  z-index: 100;
+  width: min(21rem, 95vw);
+  padding: .75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--ui-line);
+  border-radius: .35rem;
+  font: 400 .875rem/1.5 var(--font-sans);
+}
+.evidence-note {
+  margin-block: 1.25rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--accent);
+  max-width: 70ch;
+  font: 400 .93rem/1.55 var(--font-sans);
+  text-align: start;
+}
+.evidence-note summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.evidence-note details { margin-block: .25rem; }
+.evidence-note small { display: block; color: var(--text-muted); font-size: .82rem; }
+@media print { #grade-tip { display: none; } }
