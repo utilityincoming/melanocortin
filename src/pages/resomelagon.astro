@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
@@ -76,12 +77,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Resomelagon (AP1189): the melanocortin agonist built to resolve"
+  title="Resomelagon"
   seoTitle="Resomelagon (AP1189): the pro-resolution agonist"
-  kicker="The resolution bet"
-  description="Resomelagon (AP1189) is SynAct Pharma’s investigational oral biased agonist of MC1R and MC3R, designed to resolve inflammation rather than merely suppress it while sparing the pigment and cortisol pathways. It is not approved anywhere; its lead indication is rheumatoid arthritis."
+  kicker="AP1189"
+  description="Resomelagon is an investigational oral agonist of MC1R and MC3R studied for its effects on inflammatory signaling."
   seoDescription="Resomelagon (AP1189) is SynAct’s investigational oral biased MC1R/MC3R agonist, designed to resolve inflammation. Lead indication: rheumatoid arthritis."
-  thread="The system’s quieting signal, narrowed to one path — resolution, without the tan or the cortisol."
   updated="2026"
   about={[
     { name: 'Resomelagon', type: 'Drug', sameAs: ['https://www.synactpharma.com/en/development-program/resomelagon/'] },
@@ -90,6 +90,10 @@ const references = [
     { name: 'Rheumatoid arthritis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Rheumatoid_arthritis'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['What does biased agonism mean here?', '#section-biased-by-design'],
+    ['Did ADVANCE meet its primary endpoint?', '#section-the-rheumatoid-arthritis-story'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Resomelagon is the compound developed as AP1189.'],
     [2, 'Experimental work examined biased signaling at melanocortin receptors.'],

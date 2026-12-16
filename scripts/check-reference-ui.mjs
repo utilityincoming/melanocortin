@@ -146,6 +146,40 @@ try {
       else assert.ok(value.includes(expected) && !value.includes('?'));
     }
   };
+  await open('/therapeutics');
+  const tx = page.locator('#compound-index');
+  const lookup = tx.locator('input[type=search]');
+  const compoundProfiles = await tx.locator('.profile').evaluateAll(links =>
+    [...new Set(links.map(link => link.getAttribute('href')).filter(href => !href.includes('#')))]);
+  assert.equal(compoundProfiles.length, 13);
+  await lookup.fill('PT141');
+  assert.equal(await tx.locator('.row:visible').count(), 3);
+  await checkShare('/therapeutics', '?q=PT141');
+  await lookup.fill('vitiligo');
+  assert.equal(await tx.locator('.row:visible').count(), 1);
+  assert.match(await tx.locator('.row:visible').innerText(), /Phase 3/);
+  await tx.locator('button').click();
+  const selectors = tx.locator('select');
+  assert.equal(await selectors.first().inputValue(), 'afamelanotide');
+  await selectors.last().selectOption('atumelnant');
+  await page.reload();
+  assert.deepEqual(await tx.locator('.result').last().locator('.status').allTextContents(), ['Phase 3', 'Early cohorts']);
+  await checkShare('/therapeutics', '?first=afamelanotide&second=atumelnant');
+  await page.goBack();
+  assert.equal(await selectors.last().inputValue(), 'dersimelagon');
+  await open('/therapeutics?first=unknown&second=atumelnant');
+  assert.ok(await lookup.isVisible());
+  for (const path of compoundProfiles) {
+    await open(path);
+    const guide = page.locator('.compound-guide');
+    const anchors = guide.locator('a[href^="#"]');
+    assert.equal(await anchors.count(), 3, path);
+    assert.ok(await anchors.evaluateAll(items => items.every(a => document.getElementById(a.hash.slice(1)))), path);
+    await guide.locator('a[href*="second="]').click();
+    await tx.locator('.result .name').first().waitFor();
+    assert.equal(await tx.locator('.result .name').first().getAttribute('href'), path);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+  }
   await open('/compare?receptor=MC1R+agonist');
   assert.equal(await page.locator('#programs tbody tr:visible').count(), 2);
   await page.locator('th[data-key="stage"] button').press('Enter');
@@ -334,6 +368,10 @@ try {
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
   assert.ok(await plain.locator('#binding-values tbody tr').count() > 1);
+  await plain.goto(new URL('/therapeutics', base).href);
+  assert.equal(await plain.locator('#compound-index input').isVisible(), false);
+  await plain.locator('#catalog summary').nth(1).click();
+  assert.ok(await plain.locator('#catalog a[href="/atumelnant"]').first().isVisible());
   await plain.goto(new URL('/conditions#late', base).href);
   assert.equal(await plain.locator('#condition-list .entry:visible').count(), 24);
   assert.ok(await plain.locator('#late:target').isVisible());

@@ -1,0 +1,38 @@
+---
+import { compounds } from '../data/compounds';
+import { snapshotYear } from '../data/pipeline';
+import CompoundRecord from './CompoundRecord.astro';
+
+interface Props { questions: [string, string][] }
+const { questions } = Astro.props;
+const compound = compounds.find(c => c.href === Astro.url.pathname.replace(/\/$/, ''))!;
+---
+<aside class="compound-guide" aria-label="Compound record">
+  <div class="mb-4 flex flex-wrap justify-between gap-2 text-sm">
+    <span class="text-[var(--text-muted)]">{compound.context ? 'Pharmacology' : `Selected programs · ${snapshotYear}`}</span>
+    <a href="/therapeutics#compound-index">All compounds</a>
+  </div>
+  <CompoundRecord compound={compound} />
+  {compound.conditions.length > 0 && (
+    <details class="border-t border-[var(--border)] pt-3 text-sm">
+      <summary class="cursor-pointer text-[var(--accent-strong)]">Related conditions ({compound.conditions.length})</summary>
+      {compound.conditions.map(c => <a class="mt-2 block underline" href={c.href}>{c.name}</a>)}
+    </details>
+  )}
+  <nav class="mt-3 border-y border-[var(--border)] py-2" aria-label="Questions in this article">
+    {questions.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+  <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <a href={`/therapeutics?first=${compound.id}&second=${compound.peer.id}#compound-index`}>Compare with {compound.peer.name}</a>
+    {compound.binding && <a href={compound.binding}>Binding data</a>}
+    <a href="#section-references">Sources</a>
+  </div>
+</aside>
+<style>
+  :global(article:has(.compound-guide)) { padding-top: 2rem; }
+  :global(.pillar-intro:has(.compound-guide) h1) { font-size: clamp(2rem, 4.3vw, 3.4rem); overflow-wrap: anywhere; }
+  a { color: var(--accent-strong); min-height: 1.6rem; }
+  a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  nav a { display: flex; align-items: center; gap: 1rem; padding: .7rem .25rem .7rem 0; font: 1.2rem/1.35 var(--font-serif); color: var(--text); }
+  nav a::after { content: ''; margin-left: auto; width: .45rem; height: .45rem; flex: none; border: solid var(--accent); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+</style>

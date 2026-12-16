@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -77,12 +78,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Atumelnant (CRN04894): the first drug built to block MC2R"
+  title="Atumelnant"
   seoTitle="Atumelnant (CRN04894): the oral MC2R antagonist"
-  kicker="Blocking the adrenal receptor"
-  description="Atumelnant is an investigational once-daily oral antagonist of MC2R, the adrenal receptor for ACTH. In open-label Phase 2 it lowered the androgen precursors of classic congenital adrenal hyperplasia, and a placebo-controlled Phase 3 trial is now testing whether that holds while glucocorticoid doses come down. It is also in early study for ACTH-dependent Cushing’s. It is not approved."
+  kicker="CRN04894"
+  description="Atumelnant is an investigational oral antagonist of MC2R that blocks ACTH signaling in the adrenal cortex."
   seoDescription="Atumelnant (CRN04894) is an oral MC2R antagonist in Phase 3 for classic CAH and in earlier trials for ACTH-dependent Cushing’s. Not approved."
-  thread="The agonists switch a melanocortin receptor on. This one is built to switch the adrenal’s receptor off — and still leave the patient with enough cortisol to live."
   updated="2026"
   about={[
     { name: 'Atumelnant', type: 'Drug' },
@@ -90,6 +90,10 @@ const references = [
     { name: 'Congenital adrenal hyperplasia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Congenital_adrenal_hyperplasia'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['What did the open-label study measure?', '#section-what-phase-2-actually-showed'],
+    ['What can the controlled trials resolve?', '#section-the-trials-that-have-to-decide-it'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Atumelnant is an investigational oral MC2R antagonist.'],
     [1, 'The Phase 2 study in congenital adrenal hyperplasia was open label.'],
