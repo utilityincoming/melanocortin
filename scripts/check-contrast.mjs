@@ -44,6 +44,9 @@ try {
     await page.goto(new URL('/binding-matrix/', base).href);
     const badge = page.locator('.key-takeaways .evidence-grade').first();
     await badge.scrollIntoViewIfNeeded();
+    // EvidenceTip dismisses on scroll. Deliver the pending scroll event
+    // before testing focus so it cannot dismiss the newly opened tooltip.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await badge.focus();
     const tip = page.locator('#grade-tip');
     await tip.waitFor({ state: 'visible', timeout: 5000 });
