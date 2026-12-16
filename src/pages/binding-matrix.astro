@@ -206,10 +206,15 @@ const datasetLd = {
   .matrix-table {
     border-collapse: collapse;
     width: 100%;
-    min-width: 40rem;
+    /* One layout pass, independent of the length of assay notes. */
+    table-layout: fixed;
+    min-width: 54rem;
+    overflow-wrap: anywhere;
     font-size: 0.8rem;
   }
-  .matrix-table[data-filtered-receptor] { min-width: 0; }
+  .matrix-table[data-filtered-receptor] { min-width: 0; table-layout: auto; }
+  .matrix-table thead .lig { width: 10rem; }
+  .matrix-table[data-filtered-receptor] thead .lig { width: auto; }
   .matrix-table th,
   .matrix-table td {
     border: 1px solid var(--border);

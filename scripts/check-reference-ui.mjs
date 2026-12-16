@@ -98,6 +98,11 @@ try {
   await checkShare('/selectivity', '?ligand=setmelanotide');
   await page.goBack();
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
+  await open('/binding-matrix?ligand=acth#cell-agrp-MC4R');
+  assert.ok(await page.locator('#cell-agrp-MC4R').isVisible());
+  const [revealed] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const exported = await (await import('node:fs/promises')).readFile(await revealed.path(), 'utf8');
+  assert.ok(exported.includes('#cell-agrp-MC4R'));
   await open('/binding-matrix#cell-agrp-MC4R');
   await page.selectOption('#binding-ligand', 'acth');
   await page.selectOption('#binding-receptor', 'MC2R');

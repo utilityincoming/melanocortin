@@ -422,13 +422,20 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   svg[data-defer-paint] { content-visibility: auto; }
   /* Keep reading, find-in-page and fragment navigation native. Let the
      browser skip offscreen layout and remember measured heights. */
-  footer, .thread-path, .home-figures:not(.home-intro), #fig-development-stages,
+  footer, .thread-path, .home-intro ~ section, .home-figures article,
+  #fig-development-stages, #fig-development-stages > div, #pipeline-changelog ~ section,
   #fig-program-distribution, #pipeline-changelog, .reference-list, .article-table-scroll,
   #fig-binding-affinity, .article-links > section, .article-links > figure,
   .article-links > table, .key-takeaways ~ div {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 450px;
   }
+}
+/* Avoid a separate font request on the narrow reading layout. */
+@media screen and (width < 48rem) {
+  :root { --font-serif: ui-serif, Georgia, Cambria, serif; }
+  #fig-development-stages > div { contain-intrinsic-block-size: auto 220px; }
+  .home-figures article { contain-intrinsic-block-size: auto 580px; }
 }
 .page-source-count { color: var(--provenance); text-decoration: underline; }
 
