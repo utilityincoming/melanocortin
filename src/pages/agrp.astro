@@ -83,16 +83,11 @@ const references = [
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'AgRP (agouti-related peptide) is the body’s endogenous hunger signal, released by a dedicated population of neurons in the hypothalamic arcuate nucleus.',
-      'It is the direct opponent of α-MSH: where α-MSH activates MC4R and MC3R to signal fullness, AgRP blocks them to promote eating.',
-      'At MC4R it is both an antagonist and an inverse agonist — it silences the fullness signal and pushes the receptor below its resting activity, a uniquely powerful way to drive hunger.',
-      'The push–pull between AgRP neurons and POMC (α-MSH) neurons in the arcuate nucleus is the core appetite thermostat of the melanocortin system.',
-      'It is a cousin of the skin’s agouti protein (ASIP): same trick — blocking a melanocortin receptor — but AgRP works on appetite, ASIP on pigment.',
-      'An AgRP antibody is a research reagent for seeing that peptide in tissue — not a drug, and not an antibody against MC4R.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'Hypothalamic neurons produce agouti-related peptide.'],
+    [4, 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],
+    [3, 'Experiments in POMC-deficient mice support an inverse agonist effect.'],
+  ]} />
 
   <p>
     If <a href="/alpha-msh">α-MSH</a> is the melanocortin system's "stop eating" signal,

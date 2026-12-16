@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Byline from '../components/Byline.astro';
 import FAQ from '../components/FAQ.astro';
@@ -126,6 +127,19 @@ const references = [
   </header>
 
   <section class="mx-auto max-w-3xl px-6 pb-16">
+  <KeyTakeaways items={[
+    [1, 'PC1/3 processing of POMC releases ACTH and β-lipotropin.'],
+    [2, 'Processing varies with the enzymes present in each tissue.'],
+    [3, 'Products of the same precursor influence adrenal function, pigmentation and appetite.'],
+  ]} />
+    <details class="my-6">
+      <summary>All tissue and peptide notes</summary>
+      <dl>
+        {TISSUES.map(t => <><dt>{t.label}</dt><dd>{t.note}</dd></>)}
+        {Object.values(flat).map(n => <><dt>{n.name}</dt><dd>{n.detail}{' '}{n.href && <a href={n.href}>Full record</a>}</dd></>)}
+      </dl>
+      <a href="#ref-1">POMC processing review</a>
+    </details>
     <!-- Tissue toggle -->
     <div id="tissue-controls" class="plate not-prose mt-12 p-5 sm:p-6">
       <p class="text-sm font-medium">Where is POMC being processed?</p>

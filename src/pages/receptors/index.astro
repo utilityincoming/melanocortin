@@ -118,14 +118,11 @@ const references = [
     <ReceptorOverview />
     <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Explore each receptor</a></p>
   </div>
-  <KeyTakeaways
-    items={[
-      'The melanocortin system runs on five G-protein-coupled receptors, MC1R–MC5R, each reading the same peptide signal in a different tissue.',
-      'Melanocortin peptides share a His-Phe-Arg-Trp recognition core. MC2R also requires ACTH-specific residues and the accessory protein MRAP1. The receptors signal mainly through Gs → cyclic AMP.',
-      'Their jobs diverge by location: pigment (MC1R), cortisol (MC2R), energy partitioning (MC3R), appetite (MC4R), and exocrine secretion (MC5R).',
-      'Two are drug targets today — MC1R (afamelanotide) and MC4R (setmelanotide, bremelanotide) — and MC2R uniquely cannot work without the accessory protein MRAP.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'The family comprises five G protein-coupled receptors, MC1R through MC5R.'],
+    [3, 'Processing of POMC supplies several receptor agonists.'],
+    [2, 'MC2R depends on an accessory protein, MRAP, for functional expression.'],
+  ]} />
 
   <p>
     Everything in this field routes through five receptors. Same messenger, five

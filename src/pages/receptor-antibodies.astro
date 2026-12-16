@@ -71,15 +71,11 @@ const references = [
     { name: 'Antibody', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Antibody'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'A melanocortin-receptor antibody is a research reagent, not a fact — what it shows you is only as trustworthy as the way it was validated.',
-      'Across G-protein-coupled receptors, non-specificity has repeatedly proven to be the rule rather than the exception: a landmark survey found poor selectivity across 49 antibodies to 19 receptor subtypes.',
-      'The melanocortin receptors are a hard case for a specific reason — the five of them (MC1R–MC5R) are one close-knit subfamily, so an antibody can cross-react with the receptor’s structural cousins.',
-      'The strongest proof of specificity is simple to state: the signal should disappear in a knockout that no longer makes the receptor. A right-size band on a blot is the weakest.',
-      'No one has published that systematic knockout test for the melanocortin antibodies in particular — which is the honest point: the reassurance isn’t on the record, so the burden stays on the reagent.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'Antibodies to G protein-coupled receptors can bind unintended targets.'],
+    [2, 'Validation depends on the intended application.'],
+    [4, 'Negative controls help identify signals that persist without the target.'],
+  ]} />
 
   <p>
     Somewhere in most melanocortin papers is a figure that depends on an antibody: a slice of

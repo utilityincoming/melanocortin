@@ -95,15 +95,11 @@ const references = [
     { name: 'Red hair', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Red_hair'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'MC1R, the receptor that sets red hair and fair skin, is also active in the nervous system — so its common loss-of-function "red-hair" variants track with measurable differences in pain and anesthesia.',
-      'In a controlled study, redheaded women needed about 19% more of the inhaled anesthetic desflurane than dark-haired women.',
-      'Redheads have also been shown to be more sensitive to thermal pain and more resistant to injected lidocaine — a plausible basis for the widely reported trouble with dental freezing.',
-      'Yet the same variants can mean more relief from certain opioids: a female-specific boost from kappa-opioids and an enhanced response to the morphine metabolite M6G.',
-      'The mechanism: weaker MC1R signaling means melanocytes make less α-MSH, which lifts a melanocortin brake off the brain’s own opioid tone — a skin receptor quietly tuning central pain circuits.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'A small controlled study found higher desflurane requirements in red-haired women.'],
+    [2, 'A separate study measured thermal pain sensitivity and the response to local lidocaine.'],
+    [6, 'Experiments in mice implicated MC4R signaling in altered pain thresholds.'],
+  ]} />
 
   <p>
     <a href="/receptors/mc1r">MC1R</a> is famous as the "redhead gene" — the switch on

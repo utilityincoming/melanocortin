@@ -61,14 +61,11 @@ const faqs = [
     { name: 'Proopiomelanocortin', type: 'Gene', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'The melanocortin pathway is where "skin genes" and "obesity genes" overlap: MC1R tunes pigment and UV risk, while MC4R, POMC and LEPR set appetite and body weight.',
-      'Some genes sit on both axes at once — biallelic POMC loss causes early obesity, adrenal insufficiency, and red hair simultaneously, because one precursor feeds all three receptor arms.',
-      'Variants are not all vulnerabilities: MC4R I251L is a resilience allele associated with lower obesity risk, alongside the loss-of-function alleles that raise it.',
-      'This is a population-level research reference, not a diagnostic tool. It reports what the literature associates with a variant — never a personal risk score.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [8, 'MC1R variants are associated with red hair and fair skin.'],
+    [3, 'MC4R variants can contribute to early-onset obesity.'],
+    [6, 'POMC deficiency can affect weight, adrenal function and pigmentation together.'],
+  ]} />
 
   <aside
     class="not-prose my-8 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5 text-sm leading-relaxed text-[var(--text-muted)]"
