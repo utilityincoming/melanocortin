@@ -1,0 +1,146 @@
+---
+import { receptors } from '../data/receptors';
+
+// At-a-glance comparison rows. Kept explicit (not derived from the data file)
+// so each cell can be tuned for scanning and the receptor id can link out.
+const rows = [
+  {
+    id: 'MC1R',
+    slug: 'mc1r',
+    where: 'Skin & hair (melanocytes); immune cells',
+    job: 'Balance of eumelanin and pheomelanin',
+    ligands: 'α-MSH, ACTH; ASIP (antagonist)',
+    fails: 'Red hair, fair skin, ↑ melanoma risk',
+    drug: 'Afamelanotide',
+  },
+  {
+    id: 'MC2R',
+    slug: 'mc2r',
+    where: 'Adrenal cortex',
+    job: 'Cortisol output at the bottom of the stress axis',
+    ligands: 'ACTH only',
+    fails: 'Familial glucocorticoid deficiency',
+    drug: '—',
+  },
+  {
+    id: 'MC3R',
+    slug: 'mc3r',
+    where: 'Hypothalamus; gut, heart, immune cells',
+    job: 'Energy partitioning; timing of growth & puberty',
+    ligands: 'α-, β-, γ-MSH, ACTH; AgRP (antagonist)',
+    fails: 'Later puberty, reduced lean mass',
+    drug: '—',
+  },
+  {
+    id: 'MC4R',
+    slug: 'mc4r',
+    where: 'Hypothalamus & wider CNS',
+    job: 'Appetite and body weight',
+    ligands: 'α-MSH; AgRP is an inverse agonist',
+    fails: 'Loss of function can cause severe early-onset obesity',
+    drug: 'Setmelanotide, bremelanotide',
+  },
+  {
+    id: 'MC5R',
+    slug: 'mc5r',
+    where: 'Exocrine glands (sebaceous, lacrimal); immune cells',
+    job: 'Exocrine secretion — sebum and lipids',
+    ligands: 'α-MSH, ACTH',
+    fails: 'Reduced sebum in mice. Human effects remain uncertain.',
+    drug: '—',
+  },
+];
+
+const fields = [
+  ['Tissue', 'where'], ['Function', 'job'], ['Selected ligands', 'ligands'],
+  ['Accessory protein', 'accessory'], ['Gene locus', 'gene'],
+  ['Loss of function', 'fails'], ['Approved drug examples', 'drug'],
+] as const;
+const profiles = rows.map(row => {
+  const receptor = receptors.find(r => r.slug === row.slug);
+  if (!receptor) throw new Error('Missing receptor profile ' + row.slug);
+  return { ...receptor, ...row };
+});
+---
+
+<section id="receptor-guide">
+  <h2 id="section-the-five-at-a-glance">Compare receptors</h2>
+  <p class="text-sm text-[var(--text-muted)]">Each receptor links to its profile and sources. A dash means no example is listed.</p>
+  <div hidden class="pickers">
+    <label class="mt-3 flex min-h-9 items-center gap-2 text-sm">
+      <input type="checkbox" class="size-4 accent-[var(--accent-strong)]" /> Show all five receptors
+    </label>
+    <div class="my-4 grid grid-cols-2 gap-4">
+      {['First receptor', 'Second receptor'].map(label => (
+        <select aria-label={label} class="w-full rounded border bg-[var(--surface)] p-3 font-mono">
+          {profiles.map(r => <option value={r.slug}>{r.id}</option>)}
+        </select>
+      ))}
+    </div>
+  </div>
+  <div class="overflow-x-auto" role="region" aria-label="Receptor comparison" tabindex="0">
+    <table class="w-full border-collapse text-left">
+      <caption class="sr-only">Melanocortin receptors by tissue, ligands and function</caption>
+      <thead>
+        <tr>{profiles.map(r => <th scope="col" data-slug={r.slug}><a href={`/receptors/${r.slug}`}>{r.id} profile</a></th>)}</tr>
+      </thead>
+      {fields.map(([label, key]) => (
+        <tbody>
+          <tr><th scope="rowgroup" colspan={profiles.length}><span>{label}</span></th></tr>
+          <tr>{profiles.map(r => (
+            <td data-slug={r.slug}>
+              {key === 'gene' ? <a href={r.hgnc}>{r.gene} · HGNC<span class="sr-only"> for {r.id}</span></a> : r[key]}
+            </td>
+          ))}</tr>
+        </tbody>
+      ))}
+    </table>
+  </div>
+</section>
+<style>
+  table { min-width: 60rem; table-layout: fixed; }
+  .paired table { min-width: 0; }
+  th[scope=rowgroup] span { position: sticky; left: .5rem; }
+  td, th { padding: .5rem .65rem; vertical-align: top; overflow-wrap: anywhere; }
+  td { font-size: .94rem; padding-bottom: 1rem; }
+  td + td { border-left: 1px solid var(--border); }
+  th[scope=rowgroup] { background: var(--surface); border-top: 1px solid var(--border); font: 600 .75rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; }
+  select:disabled { opacity: .6; }
+  a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+</style>
+<script>
+  const comparison = document.getElementById('receptor-guide')!;
+  const controls = comparison.querySelector<HTMLElement>('.pickers')!;
+  const all = controls.querySelector('input')!;
+  const selects = Array.from(controls.querySelectorAll('select'));
+  const choices = Array.from(selects[0].options, option => option.value);
+  const columns = Array.from(comparison.querySelectorAll('tr'), row => ({
+    row, cells: new Map(Array.from(row.querySelectorAll<HTMLElement>('[data-slug]'), cell => [cell.dataset.slug, cell])),
+  })).filter(group => group.cells.size);
+
+  function render(pair: string[]) {
+    const visible = all.checked ? choices : pair;
+    comparison.classList.toggle('paired', !all.checked);
+    for (const heading of comparison.querySelectorAll<HTMLTableCellElement>('th[colspan]')) {
+      heading.colSpan = visible.length;
+    }
+    selects.forEach((select, i) => {
+      select.disabled = all.checked;
+      select.value = pair[i];
+      for (const option of select.options) option.disabled = option.value === pair[1-i];
+    });
+    for (const {row, cells} of columns) row.replaceChildren(...visible.map(slug => cells.get(slug)!));
+  }
+  const pair = new URLSearchParams(location.search).get('pair')?.split(',');
+  all.checked = pair?.[0] === 'all';
+  render(pair?.length === 2 && pair[0] !== pair[1] && pair.every(id => choices.includes(id)) ? pair : ['mc3r', 'mc4r']);
+  controls.hidden = false;
+  controls.addEventListener('change', () => {
+    const selected = selects.map(select => select.value);
+    render(selected);
+    const url = new URL(location.href);
+    url.searchParams.set('pair', all.checked ? 'all' : selected.join(','));
+    url.hash = comparison.id;
+    history.replaceState(history.state, '', url);
+  });
+</script>
