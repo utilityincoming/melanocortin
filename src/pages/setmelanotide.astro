@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import AppetiteSentence from '../components/fig/AppetiteSentence.astro';
 import KeyForOneLock from '../components/fig/KeyForOneLock.astro';
@@ -94,12 +95,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Setmelanotide (Imcivree): the MC4R drug that treats a broken appetite circuit"
+  title="Setmelanotide"
   seoTitle="Setmelanotide (Imcivree) and MC4R signaling"
-  kicker="First-in-class"
-  description="Setmelanotide (Imcivree) is an FDA-approved MC4R agonist that restores signaling in the melanocortin appetite pathway when the pathway is broken upstream of the receptor. It is approved for obesity caused by POMC, PCSK1, or leptin-receptor deficiency, for Bardet–Biedl syndrome, and for acquired hypothalamic obesity — not as a general weight-loss drug."
+  kicker="Imcivree"
+  description="Setmelanotide is an MC4R agonist that activates the satiety pathway in specific genetic and acquired forms of obesity."
   seoDescription="How setmelanotide activates MC4R, with trial evidence and FDA indications for certain genetic forms of obesity and acquired hypothalamic obesity."
-  thread="The system's broken sentence, restored — an agonist that re-supplies the word for 'enough' where the body has lost it."
   updated="2026"
   about={[
     { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
@@ -107,6 +107,10 @@ const references = [
     { name: 'Hypothalamic obesity', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Hypothalamic_obesity'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['Which forms of obesity are covered?', '#section-what-is-setmelanotide-approved-for'],
+    ['What did the pivotal trial measure?', '#section-what-the-pivotal-trial-showed'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Setmelanotide activates MC4R directly.'],
     [1, 'The initial US approval covered specific genetic forms of obesity.'],

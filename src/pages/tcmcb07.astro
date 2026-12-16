@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -54,12 +55,11 @@ const references = [
 ---
 
 <PageLayout
-  title="TCMCB07 (mifomelatide): the MC4R antagonist that treats wasting — setmelanotide in reverse"
+  title="Mifomelatide"
   seoTitle="TCMCB07 (mifomelatide) and cancer cachexia"
-  kicker="The mirror image"
-  description="TCMCB07 (mifomelatide) is an investigational MC4R antagonist that blocks the melanocortin satiety signal to restore appetite and preserve body weight in cachexia, the wasting of cancer and kidney disease. It is the mirror image of setmelanotide and mimics the body’s own hunger peptide, AgRP."
+  kicker="TCMCB07"
+  description="Mifomelatide is an investigational peptide antagonist of MC4R being studied for appetite loss in cancer cachexia."
   seoDescription="How the investigational drug TCMCB07 (mifomelatide) blocks MC4R and why researchers are studying its effects on appetite in cancer cachexia."
-  thread="The system used in reverse — lifting the melanocortin brake on hunger to keep a wasting body from disappearing."
   updated="2026"
   about={[
     { name: 'TCMCB07', type: 'Drug' },
@@ -67,6 +67,10 @@ const references = [
     { name: 'Cachexia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Cachexia'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['Why block MC4R in cachexia?', '#section-why-block-mc4r-to-treat-wasting'],
+    ['How far does the evidence extend?', '#section-bottom-line-where-does-the-evidence-stand-on-tcmcb07'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'TCMCB07 is a peptide antagonist of MC4R.'],
     [1, 'Researchers measured food intake and weight in animal models of cachexia.'],

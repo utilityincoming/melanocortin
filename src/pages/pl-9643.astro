@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import SignsAndSymptoms from '../components/fig/SignsAndSymptoms.astro';
@@ -101,11 +102,11 @@ const references = [
 ---
 
 <PageLayout
-  title="PL-9643: a melanocortin eye drop for dry eye disease"
-  kicker="The eye drop"
-  description="PL-9643 is an investigational melanocortin pan-agonist eye drop for dry eye disease — the anti-inflammatory arm of the melanocortin system applied straight to the ocular surface. Its Phase 3 MELODY-1 trial met its co-primary symptom endpoint but not its sign endpoint; two more trials must show both."
+  title="PL-9643"
+  seoTitle="PL-9643: a melanocortin eye drop for dry eye disease"
+  kicker="Investigational · Ophthalmology"
+  description="PL-9643 is an investigational eye drop that activates multiple melanocortin receptors and has been studied in dry eye disease."
   seoDescription="PL-9643 is a melanocortin pan-agonist eye drop for dry eye disease. Its Phase 3 MELODY-1 trial hit its symptom endpoint but missed its sign endpoint."
-  thread="The system's quieting signal, delivered by drop — the same peptide logic, asked only to calm an eye."
   updated="2026"
   about={[
     { name: 'PL-9643', type: 'Drug' },
@@ -113,6 +114,10 @@ const references = [
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['Did pain and staining improve together?', '#section-what-did-the-phase-3-trial-show-for-pl-9643'],
+    ['Where does the program stand?', '#section-where-the-program-stands'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'PL-9643 is an investigational topical melanocortin agonist for dry eye disease.'],
     [2, 'MELODY-1 assessed symptoms and ocular signs separately.'],

@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -54,12 +55,11 @@ const references = [
 ---
 
 <PageLayout
-  title="PF-07258669: Pfizer's oral MC4R antagonist for appetite loss"
+  title="PF-07258669"
   seoTitle="PF-07258669: Pfizer's oral MC4R antagonist"
-  kicker="Designed, then shelved"
-  description="PF-07258669 is Pfizer’s discontinued oral small-molecule MC4R antagonist, designed to stimulate appetite in anorexia and cachexia. It reached Phase 1 before Pfizer stopped development for business reasons, not safety ones, after validating the same target as the peptide TCMCB07."
+  kicker="Discontinued program"
+  description="PF-07258669 is an oral MC4R antagonist developed to stimulate appetite. Pfizer discontinued the program during Phase 1."
   seoDescription="PF-07258669 is Pfizer’s discontinued oral MC4R antagonist for appetite loss in anorexia and cachexia. Phase 1 ended for business, not safety, reasons."
-  thread="The same brake, met by design - where TCMCB07 is a peptide, this is a small molecule shaped to loosen the melanocortin grip that a wasting illness turns against the body."
   updated="2026"
   about={[
     { name: 'PF-07258669', type: 'Drug' },
@@ -67,6 +67,10 @@ const references = [
     { name: 'Cachexia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Cachexia'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['How does it differ from mifomelatide?', '#section-the-same-target-as-tcmcb07-a-different-kind-of-molecule'],
+    ['Why did development stop?', '#section-into-the-clinic-then-paused'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'PF-07258669 is a small-molecule antagonist of MC4R.'],
     [2, 'A clinical registry describes early human testing.'],

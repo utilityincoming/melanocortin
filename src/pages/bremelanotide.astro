@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -87,12 +88,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Bremelanotide (PT-141) and sexual desire"
+  title="Bremelanotide"
   seoTitle="Bremelanotide (PT-141, Vyleesi) and low sexual desire"
-  kicker="Peptide pharmacology"
+  kicker="Vyleesi · PT-141"
   description="Bremelanotide is a synthetic peptide modeled on the hormone α-MSH. Researchers studied how it affects sexual desire and the distress some people feel when desire changes."
   seoDescription="What bremelanotide trials found about sexual desire and distress in HSDD, how long nausea lasted and why peptide half-life cannot predict benefit."
-  thread="How do researchers measure a change as personal as sexual desire?"
   updated="2026"
   about={[
     { name: 'Bremelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Bremelanotide'] },
@@ -100,6 +100,10 @@ const references = [
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['What does the US label cover?', '#section-what-is-approved-and-what-is-sold-as-pt-141'],
+    ['Which adverse effects were reported?', '#section-what-side-effects-does-bremelanotide-cause'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'PT-141 is the development code for bremelanotide.'],
     [4, 'The RECONNECT trials measured sexual desire and associated distress separately.'],

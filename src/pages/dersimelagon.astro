@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import OralTurn from '../components/fig/OralTurn.astro';
@@ -101,12 +102,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Dersimelagon (MT-7117) and sensitivity to sunlight"
+  title="Dersimelagon"
   seoTitle="Dersimelagon (MT-7117) trials in EPP and XLP"
-  kicker="Investigational MC1R agonist"
+  kicker="MT-7117"
   description="Dersimelagon is an investigational oral MC1R agonist studied for its effects on light tolerance in protoporphyria."
   seoDescription="What dersimelagon trials measured in EPP and XLP, how the results differ from afamelanotide studies and what FDA priority review means."
-  thread="What does more time in sunlight before symptoms begin mean for someone living with protoporphyria?"
   updated="2026"
   about={[
     { name: 'Dersimelagon', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Dersimelagon'] },
@@ -114,6 +114,10 @@ const references = [
     { name: 'Erythropoietic protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Erythropoietic_protoporphyria'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['What did INSPIRE measure?', '#section-what-did-the-phase-3-trial-show-for-dersimelagon'],
+    ['Why study the same compound in fibrosis?', '#section-a-second-life-in-fibrosis'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Dersimelagon is an investigational oral MC1R agonist.'],
     [6, 'A controlled trial measured time in sunlight before the first warning symptoms.'],

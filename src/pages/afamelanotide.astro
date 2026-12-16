@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import PigmentOnDemand from '../components/PigmentOnDemand.astro';
 import Figure from '../components/Figure.astro';
@@ -71,12 +72,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Afamelanotide (Scenesse) and pain-free sunlight exposure in EPP"
+  title="Afamelanotide"
   seoTitle="Afamelanotide (Scenesse), MC1R and EPP"
-  kicker="MC1R and photoprotection"
+  kicker="Scenesse · Melanotan I"
   description="Afamelanotide is a synthetic peptide that activates MC1R and increases eumelanin production."
   seoDescription="How afamelanotide activates MC1R and what clinical trials measured in adults with erythropoietic protoporphyria (EPP), including pain-free time in sunlight."
-  thread="The system spoken back to itself — a sturdier copy of α-MSH offered to people for whom sunlight is not warmth but injury."
   updated="2026"
   about={[
     { name: 'Afamelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Afamelanotide'] },
@@ -84,6 +84,10 @@ const references = [
     { name: 'Erythropoietic protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Erythropoietic_protoporphyria'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['How does it increase pigmentation?', '#section-how-does-afamelanotide-work'],
+    ['Why use an implant?', '#section-an-unusual-delivery-system'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Afamelanotide is a synthetic analogue of α-MSH that increases eumelanin production.'],
     [5, 'Trials in adults with erythropoietic protoporphyria measured time in sunlight without pain.'],

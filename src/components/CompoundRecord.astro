@@ -1,0 +1,28 @@
+---
+import type { Compound } from '../data/compounds';
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const parts = compound.target.split(/(MC[1-5]R)/);
+---
+<div class="record">
+  <div class="target">{parts.map(part => /^MC[1-5]R$/.test(part)
+    ? <a href={`/receptors/${part.toLowerCase()}`}>{part}</a>
+    : part)}</div>
+  {compound.context && <span class="status">{compound.context}</span>}
+  {compound.studies.map(study => (
+    <a class="study" href={study.href}>
+      <span class="status" data-approved={study.stage === 'Approved'}>{study.stage}</span>
+      <span>{study.indication}</span>
+    </a>
+  ))}
+</div>
+<style>
+  .target { font: 1.25rem/1.35 var(--font-serif); margin-bottom: .75rem; }
+  .target a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .15em; }
+  .record { container-type: inline-size; }
+  .study { display: grid; gap: .35rem; padding: .75rem 0; border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.4; }
+  .status { font: 500 .78rem/1.55 var(--font-mono); color: var(--accent-strong); }
+  .status[data-approved="true"] { color: var(--success); }
+  .study:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  @container (width >= 22rem) { .study { grid-template-columns: 7.2rem 1fr; gap: .8rem; } }
+</style>

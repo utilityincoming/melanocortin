@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import MelanotanFamily from '../components/MelanotanFamily.astro';
 import MelanotanReceptors from '../components/MelanotanReceptors.astro';
@@ -233,12 +234,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Melanotan and Melanotan II: what they are, why they tan you, and the real risks"
+  title="Melanotan II"
   seoTitle="Melanotan & Melanotan II: how they tan, and the risks"
-  kicker="The gray market"
-  description="Melanotan I and Melanotan II are synthetic analogs of the melanocortin hormone α-MSH that darken skin through MC1R; Melanotan II was never approved and is sold illegally online as a tanning peptide. Melanotan I became the approved drug afamelanotide (Scenesse). This page covers their pharmacology, origin, and documented risks — cited, not sold."
+  kicker="MT-II · Unapproved peptide"
+  description="Melanotan II is an unapproved synthetic analogue of α-MSH that activates several melanocortin receptors. Melanotan I is the earlier name for afamelanotide."
   seoDescription="Melanotan II is an unapproved α-MSH analog sold online for tanning; Melanotan I became afamelanotide (Scenesse). Pharmacology, origin, and documented risks."
-  thread="The system's oldest trick, taken without its safeguards — the MC1R pigment switch, flipped by a peptide the law never cleared."
   updated="2026"
   about={[
     { name: 'Melanotan II', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Melanotan_II'] },
@@ -246,6 +246,10 @@ const references = [
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
+  <CompoundGuide slot="opening-figure" questions={[
+    ['How do Melanotan I and II differ?', '#section-two-melanotans-and-the-medicines-they-became'],
+    ['Which risks are documented?', '#section-the-risks-that-matter'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Melanotan II is a cyclic analogue of α-MSH.'],
     [3, 'An early human study examined its effects on pigmentation.'],
