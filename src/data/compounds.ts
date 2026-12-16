@@ -47,7 +47,7 @@ export const compounds = Object.entries(profiles).map(([id, profile]) => {
     return matches.map(p => ({
       stage: p.stage,
       indication: uses[name] ?? p.indication,
-      href: p.stage === 'Early cohorts' ? p.source! : p.record,
+      href: p.record,
     }));
   });
   const target = profile.target ?? programs.find(p => p.compound === profile.programs[0])!.receptor;

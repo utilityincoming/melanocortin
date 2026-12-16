@@ -32,7 +32,7 @@ const groups = [
               <strong>{c.name}</strong>{c.alias && <small>{c.alias}</small>}
               <span>{indication}</span>
             </a>
-            <a class="record-link" href={href} aria-label={`${c.name} · ${indication} · ${stage} record`}>
+            <a class="record-link" href={href} aria-label={`${stage === 'Approved' ? c.target : stage} · ${c.name} · ${indication} · Program record`}>
               {stage === 'Approved' ? c.target : stage}
             </a>
           </div>
