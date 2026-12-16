@@ -21,7 +21,7 @@ function ribbon(y1: number, phase: number, amp: number, cycles: number) {
   const p0 = ORIGIN, p3 = { x: RING_X - 40, y: y1 };
   const p1 = { x: p0.x + 90, y: p0.y }, p2 = { x: p3.x - 90, y: y1 };
   const pts: string[] = [];
-  const N = 56;
+  const N = 42;
   for (let i = 0; i <= N; i++) {
     const t = i / N, u = 1 - t;
     const x = u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x;
@@ -33,7 +33,7 @@ function ribbon(y1: number, phase: number, amp: number, cycles: number) {
     const off = amp * env * Math.sin(2 * Math.PI * cycles * t + phase);
     pts.push(`${f(x - (dy / len) * off)} ${f(y + (dx / len) * off)}`);
   }
-  return 'M' + pts.join(' L');
+  return 'M' + pts.join(' ');
 }
 
 // The precursor: five fine striations of one wave, slightly out of phase.
@@ -44,7 +44,7 @@ function precursor(offset: number) {
     const y = ORIGIN.y + offset + 11 * Math.sin((x / 52) * 2 * Math.PI + offset * 0.35) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.15)));
     pts.push(`${f(x)} ${f(y)}`);
   }
-  return 'M' + pts.join(' L');
+  return 'M' + pts.join(' ');
 }
 const striations = [-4, -2, 0, 2, 4].map(precursor);
 
@@ -52,12 +52,12 @@ const helices = helixRing(0, 0, 17);
 
 // Each receptor keeps the same seven-helix geometry inside its own contour field.
 function contour(radius: number, phase: number) {
-  const points = Array.from({ length: 72 }, (_, i) => {
-    const angle = 2 * Math.PI * i / 72;
+  const points = Array.from({ length: 36 }, (_, i) => {
+    const angle = 2 * Math.PI * i / 36;
     const wave = radius + 2.2 * Math.cos(3 * angle + phase) + 1.2 * Math.sin(5 * angle);
     return `${f(wave * Math.cos(angle))} ${f(wave * Math.sin(angle))}`;
   });
-  return `M${points.join(' L')}Z`;
+  return `M${points.join(' ')}Z`;
 }
 
 const grid = { xs: [] as number[], ys: [] as number[] };
@@ -75,14 +75,6 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
         the receptor family, MC1R through MC5R. The anatomical atlas below shows the
         tissue-specific peptide pathways.
       </desc>
-      <defs>
-        <radialGradient id="hero-glow" cx="0.42" cy="0.5" r="0.6">
-          <stop offset="0" class="glow-a" />
-          <stop offset="1" class="glow-b" />
-        </radialGradient>
-      </defs>
-
-      <rect width={W} height={H} fill="url(#hero-glow)" />
       <g class="grid" aria-hidden="true">
         {grid.xs.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
         {grid.ys.map((y) => <line x1="0" y1={y} x2={W} y2={y} />)}
@@ -149,8 +141,6 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
     outline: 2px solid var(--accent-strong);
     outline-offset: -2px;
   }
-  .glow-a { stop-color: light-dark(var(--color-pigment-100), var(--color-pigment-800)); stop-opacity: 0.55; }
-  .glow-b { stop-color: var(--bg); stop-opacity: 0; }
   .grid line { stroke: var(--text); stroke-width: 0.5; opacity: 0.06; }
   .precursor path {
     fill: none; stroke: var(--accent-strong); stroke-width: 1.25;
