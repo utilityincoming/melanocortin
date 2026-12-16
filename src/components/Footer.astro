@@ -1,113 +1,97 @@
 ---
-// Curated pillar footer. The full ~75-page index lives at /directory (and on
-// the homepage), linked from column 4, so every page stays within two clicks
-// without repeating the whole directory on every page.
-import { siteGroups } from '../data/siteindex';
+import { helixRing } from '../lib/figure';
+import { PAGES } from '../data/related';
 
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, '');
 
-const columns: { title: string; links: { href: string; label: string }[] }[] = [
-  {
-    title: 'Core biology',
-    links: [
-      { href: '/system', label: 'The melanocortin system' },
-      { href: '/pomc', label: 'POMC cleavage tree' },
-      { href: '/receptors', label: 'The five receptors (MC1R–MC5R)' },
-      { href: '/receptors/mc1r', label: 'MC1R: pigment & inflammation' },
-      { href: '/receptors/mc4r', label: 'MC4R: appetite & body weight' },
-      { href: '/alpha-msh', label: 'α-MSH, the prototype peptide' },
-    ],
-  },
-  {
-    title: 'Therapeutics & pipeline',
-    links: [
-      { href: '/therapeutics', label: 'Therapeutics & the frontier' },
-      { href: '/pipeline', label: 'The melanocortin pipeline' },
-      { href: '/setmelanotide', label: 'Setmelanotide (Imcivree)' },
-      { href: '/afamelanotide', label: 'Afamelanotide (Scenesse)' },
-      { href: '/bremelanotide', label: 'Bremelanotide (PT-141)' },
-      { href: '/therapeutics#frontier', label: 'Oral & next-generation candidates' },
-    ],
-  },
-  {
-    title: 'Data & tools',
-    links: [
-      { href: '/binding-matrix', label: 'The binding matrix' },
-      { href: '/selectivity', label: 'Selectivity visualizer' },
-      { href: '/explorer', label: 'Receptor–ligand explorer' },
-      { href: '/dose-curve', label: 'Dose, delivery & the peak' },
-      { href: '/conditions', label: 'The conditions map' },
-    ],
-  },
-  {
-    title: 'Reference & governance',
-    links: [
-      { href: '/directory', label: `Complete site index (${siteGroups().flatMap(group => group.pages).length} pages)` },
-      { href: '/glossary', label: 'Glossary' },
-      { href: '/about', label: 'Editorial standards' },
-      { href: '/methodology', label: 'Methodology' },
-      { href: '/corrections', label: 'Corrections' },
-      { href: '/why-melanocortins', label: 'Why melanocortins' },
-      { href: '/fearfully-and-wonderfully-made', label: 'Fearfully and Wonderfully Made' },
-    ],
-  },
+// A single editorial cross-reference beyond the usual next and previous
+// pages. Keep it stable for readers who return to follow a citation.
+const questions: [string[], string, string][] = [
+  [['receptors/mc1r', 'red-hair-mc1r', 'asip', 'alpha-msh', 'genetics', 'topical-tanning', 'afamelanotide', 'vitiligo', 'epp'],
+    'mc1r-pain', 'What connects red hair and pain sensitivity?'],
+  [['receptors/mc2r', 'acth', 'atumelnant', 'cushings-disease', 'congenital-adrenal-hyperplasia', 'familial-glucocorticoid-deficiency'],
+    'addisons-disease', 'Why can adrenal failure darken the skin?'],
+  [['receptors/mc3r', 'mc3r-physiology', 'beta-msh', 'pomc', 'inflammation'],
+    'gamma-msh', 'What does γ-MSH have to do with salt balance?'],
+  [['receptors/mc4r', 'setmelanotide', 'agrp', 'cachexia', 'glp1-appetite', 'bardet-biedl', 'hypothalamic-obesity'],
+    'mc3r-physiology', 'How does nutrition affect the timing of puberty?'],
+  [['binding-matrix', 'selectivity', 'explorer', 'compare', 'structures', 'resomelagon', 'rheumatoid-arthritis', 'pipeline', 'therapeutics'],
+    'biased-agonism', 'Can two ligands activate the same receptor differently?'],
+  [['methodology', 'corrections', 'about', 'receptors', 'receptors/mc5r'],
+    'receptor-antibodies', 'How specific is a receptor antibody?'],
+];
+const topic = slug.replace(/^selectivity\/receptor\//, 'receptors/').replace(/^selectivity\/.+/, 'selectivity');
+const [, destination, question] = questions.find(([topics]) => topics.includes(topic))
+  ?? [[], 'pomc', 'How can one precursor yield different hormones?'];
+
+const groups = [
+  { title: 'Explore', links: [
+    ['/directory', 'Site index'], ['/binding-matrix', 'Binding matrix'],
+    ['/selectivity', 'Selectivity'], ['/pipeline', 'Drug pipeline'],
+  ] },
+  { title: 'Reference', links: [
+    ['/glossary', 'Glossary'], ['/methodology', 'Methodology'],
+    ['/corrections', 'Corrections'], ['/about', 'Editorial standards'],
+  ] },
 ];
 ---
 
-<footer class="mt-24 border-t border-[var(--border)]">
-  <div class="mx-auto max-w-5xl px-6 py-12 text-sm text-[var(--text-muted)]">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        columns.map((col) => (
-          <nav aria-label={col.title}>
-            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-[var(--text)]">
-              {col.title}
-            </h2>
-            <ul class="mt-4 space-y-2">
-              {col.links.map((l) => (
-                <li>
-                  <a
-                    href={l.href}
-                    class="no-underline hover:text-[var(--accent)]"
-                    aria-current={l.href === path ? 'page' : undefined}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
-    </div>
-
-    <div class="mt-12 border-t border-[var(--border)] pt-6 text-xs leading-relaxed sm:flex sm:items-start sm:justify-between sm:gap-10">
-      <div class="max-w-md">
-        <p class="font-serif text-base text-[var(--text)]">melanocortin.com</p>
-        <p class="mt-2 font-serif text-[0.9rem] italic leading-relaxed">
-          An open, citation-first reference on the melanocortin system — POMC,
-          MC1R–MC5R, and the therapeutics that target them.
+<footer class="mt-12 border-t border-[var(--border)]">
+  <div class="mx-auto max-w-5xl px-6">
+    <nav aria-label="Further reading" class="grid grid-cols-2 gap-x-5 gap-y-7 py-8 md:grid-cols-[2fr_1fr_1fr] md:gap-10">
+      <a class="question col-span-2 self-start md:col-span-1" href={PAGES[destination].href}>
+        <span class="caption flex items-center gap-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            {helixRing(12, 12, 8).map(({cx, cy}) => <circle cx={cx} cy={cy} r="2.5" fill="none" stroke="currentColor" stroke-width="1.25" />)}
+          </svg>
+          Cross-reference
+        </span>
+        <span class="prompt mt-3 block max-w-[27ch] text-balance font-serif text-2xl leading-tight">
+          {question}<span aria-hidden="true">&nbsp;<svg class="inline-block" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12m-5-5 5 5-5 5" /></svg></span>
+        </span>
+      </a>
+      {groups.map(({ title, links }) => (
+        <div>
+          <h2 class="caption">{title}</h2>
+          <ul class="mt-2 text-sm">
+            {links.map(([href, label]) => (
+              <li><a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] py-5 text-xs leading-relaxed text-[var(--text-muted)]">
+      <div>
+        <p>© 2026 <a class="font-serif text-base text-[var(--text)]" href="/">melanocortin.com</a> · Text and figures under{' '}
+          <a class="quiet whitespace-nowrap" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </p>
+        <p>Educational resource only — not medical advice, diagnosis, or treatment.</p>
       </div>
-      <div class="mt-6 max-w-sm sm:mt-0 sm:text-right">
-        <p>
-          <strong class="font-medium">Educational resource only — not medical advice, diagnosis, or treatment.</strong>{' '}
-          Always consult a qualified clinician before making health or treatment decisions.
-        </p>
-        <p class="mt-2">
-          © 2026 melanocortin.com · Text and figures licensed under{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="quiet">CC BY 4.0</a>{' '}
-          with attribution.
-        </p>
-      </div>
+      <label hidden class="theme-picker text-sm">Appearance
+        <select class="ml-1 rounded border bg-[var(--surface)] px-2 py-1 text-[var(--text)]">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
     </div>
   </div>
-  <label hidden class="theme-picker mx-auto block max-w-5xl px-6 pb-6 text-sm">Appearance
-    <select class="rounded border bg-[var(--surface)] px-2 py-1">
-      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-    </select>
-  </label>
 </footer>
+<style>
+  .caption {
+    font: 600 .7rem/1.5rem var(--font-mono);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .question .caption, .prompt span { color: var(--accent-strong); }
+  li a { display: inline-block; padding-block: .3rem; }
+  a:hover, a:focus-visible, a[aria-current] {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  @media (width < 48rem) { li a { padding-block: .48rem; } }
+</style>
 <script>
   const picker = document.querySelector<HTMLLabelElement>('.theme-picker')!;
   const select = picker.querySelector('select')!;
