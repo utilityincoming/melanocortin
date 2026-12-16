@@ -38,20 +38,6 @@ function flatSitemap() {
   };
 }
 
-// client:interact — hydrate an island on the first pointer, touch, focus or
-// key event inside it (src/lib/client-interact.ts). The homepage previews use
-// it so React is only downloaded by readers who reach for a control.
-/** @returns {import('astro').AstroIntegration} */
-function interactDirective() {
-  return {
-    name: 'client-interact',
-    hooks: {
-      'astro:config:setup': ({ addClientDirective }) => {
-        addClientDirective({ name: 'interact', entrypoint: './src/lib/client-interact.ts' });
-      },
-    },
-  };
-}
 
 // One-hop redirects for slashed aliases. The Vercel adapter puts its catch-all
 // "drop the trailing slash" 308 ahead of the alias redirects, so /mc1r/ took
@@ -102,11 +88,11 @@ export default defineConfig({
   // reliability, and cost. Web Analytics is handled by the <Analytics/>
   // component in BaseLayout, so the adapter needs no options.
   output: 'static',
+  build: { inlineStylesheets: "always" },
   adapter: vercel(),
   integrations: [
     mdx(),
     react(),
-    interactDirective(),
     sitemap({
       filter: inSitemap,
       // Emit a real <lastmod> per URL from each page's last git commit date.

@@ -18,6 +18,27 @@ try {
   assert.equal(await paper(), light);
   assert.equal(await page.locator('animateMotion, animate').count(), 0);
   assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
+  const press = selector => page.locator(selector).first().press('Enter');
+  await press('[data-tool=explorer] button:last-child');
+  await press('[data-tool=explorer] [data-panel]:visible g[role=button]:nth-of-type(2)');
+  assert.match(await page.locator('[data-dial]:visible').innerText(), /Atumelnant.*MC2R.*Antagonist/);
+  await press('[data-tool=selectivity] button:last-child');
+  assert.ok(await page.getByText('Discovery study', { exact: true }).isVisible());
+  await press('[data-tool=binding-matrix] g[role=button]');
+  assert.ok(await page.locator('[data-tool=binding-matrix] a[href*=pubmed]:visible').count());
+  await press('.atlas .preview-controls button:last-child');
+  assert.match(await page.locator('.atlas-readout:visible').innerText(), /epidermal/i);
+  await press('.sequence-preview button:last-child');
+  assert.match(await page.locator('.sequence-preview [aria-live]:visible').innerText(), /α-MSH/);
+  await press('.pipeline-preview .preview-controls button:nth-child(3)');
+  assert.equal(await page.locator('li.pipeline-lane:visible').count(), 1);
+  await press('.pipeline-program:visible');
+  assert.match(await page.locator('.pipeline-readout').innerText(), /Atumelnant/);
+  for (const selector of ['.release-control input', '.story-control input']) {
+    const range = page.locator(selector);
+    await range.press('End');
+    assert.match(await range.getAttribute('aria-valuetext'), /^100%/);
+  }
   await appearance.selectOption('system');
   assert.equal(await paper(), dark);
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });

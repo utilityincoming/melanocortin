@@ -1,4 +1,3 @@
-import { useId, useState } from 'react';
 
 const vignette = {
   MC1R: { color: 'mc1', title: 'Sunlight, a melanocyte, and protective pigment caps' },
@@ -7,8 +6,8 @@ const vignette = {
 };
 
 export default function ClinicalStoryArt({ receptor }: { receptor: keyof typeof vignette }) {
-  const titleId = useId();
-  const [exposure, setExposure] = useState(45);
+  const titleId = 'clinical-' + receptor;
+  const exposure = 45;
   const { color, title } = vignette[receptor];
   return <div className={`story-art ${color}`}>
     <svg viewBox="0 0 280 144" role="img" aria-labelledby={titleId}>
@@ -54,8 +53,8 @@ export default function ClinicalStoryArt({ receptor }: { receptor: keyof typeof 
       </>}
     </svg>
     {receptor === 'MC1R' && <label className="story-control">
-      Sunlight exposure <input type="range" min="0" max="100" value={exposure}
-        aria-valuetext={`${exposure}% illustration intensity`} onChange={event => setExposure(event.currentTarget.valueAsNumber)} />
+      Sunlight exposure <input type="range" min="0" max="100" defaultValue={exposure} disabled
+        aria-valuetext={`${exposure}% illustration intensity`} />
     </label>}
   </div>;
 }
