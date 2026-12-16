@@ -20,7 +20,11 @@ const programs = pipeline.flatMap(entry => {
 });
 const fields = ['compound', 'receptor', 'indication', 'stage'] as const;
 const labels = ['Compound or program', 'Receptor target', 'Indication', 'Development stage'];
-const options = fields.map(field => Array.from(new Set(programs.map(p => p[field]))).sort());
+const options = fields.map(field => {
+  const values = programs.map(p => p[field]);
+  if (field === 'receptor') values.push(...values.flatMap(value => value.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? []));
+  return [...new Set(values)].sort();
+});
 ---
 <PageLayout title="Compare melanocortin compounds" kicker="Clinical programs" updated={snapshotYear} visualization
   description="This comparison table links each development program to its reported receptor target, indication and stage in the current pipeline snapshot.">
@@ -80,7 +84,13 @@ const options = fields.map(field => Array.from(new Set(programs.map(p => p[field
       : a.cells[sort].textContent!.localeCompare(b.cells[sort].textContent!, 'en')));
     let count = 0;
     for (const row of ordered) {
-      row.hidden = filters.some((f,i) => f.value && f.value !== row.cells[i].textContent!.trim());
+      row.hidden = filters.some((f,i) => {
+        const value = row.cells[i].textContent!.trim();
+        if (f.name === 'receptor' && /^MC[1-5]R$/.test(f.value)) {
+          return !value.replace(' (MC1R-sparing)', '').includes(f.value);
+        }
+        return f.value && f.value !== value;
+      });
       if (!row.hidden) count++;
       table.tBodies[0].append(row);
     }

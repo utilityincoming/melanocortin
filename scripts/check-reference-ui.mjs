@@ -28,6 +28,14 @@ try {
       else assert.ok(value.includes(expected) && !value.includes('?'));
     }
   };
+  await open('/compare?receptor=MC1R+agonist');
+  assert.equal(await page.locator('#programs tbody tr:visible').count(), 2);
+  await page.locator('th[data-key="stage"] button').press('Enter');
+  await page.reload();
+  assert.match(await page.locator('#programs tbody tr:visible').first().textContent(), /Vitiligo/);
+  await checkShare('/compare', '?receptor=MC1R+agonist&sort=stage&order=asc');
+  await page.locator('#program-filter button').click();
+  assert.equal(await page.locator('#programs tbody tr:visible').count(), 22);
   await open('/explorer?utm_source=test&receptor=mc4r');
   await page.evaluate(() => document.fonts.ready);
   for (const width of [320, 640, 768, 360]) {
