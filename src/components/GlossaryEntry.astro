@@ -1,0 +1,18 @@
+---
+import type { Term } from '../data/glossary';
+interface Props { entry: Term; id: string; preview?: boolean }
+const { entry, id, preview } = Astro.props;
+---
+<div class="entry" id={preview ? undefined : id}>
+  <dt class="flex flex-wrap items-baseline justify-between gap-x-3">
+    <a href={`/glossary#${id}`} class="font-serif text-xl font-semibold">{entry.term}</a>
+    <a class="record" href={entry.href} aria-label={`Reference for ${entry.term}`}>Reference</a>
+  </dt>
+  <dd class="mt-1 text-[.95rem] leading-relaxed">{entry.def}</dd>
+</div>
+<style>
+  .entry { padding-block: 1rem; border-top: 1px solid var(--border); }
+  .entry:target { border-left: 2px solid var(--accent-strong); padding-left: 1rem; background: var(--surface); }
+  .record { font-size: .875rem; color: var(--accent-strong); min-height: 1.5rem; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+</style>

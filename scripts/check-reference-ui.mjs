@@ -93,6 +93,26 @@ try {
   await page.waitForURL(url => url.searchParams.get('q') === 'agrp', { timeout: 3000 });
   await page.reload();
   assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
+  await open('/glossary');
+  await press('#section-where-the-terms-lead summary');
+  assert.equal(await page.locator('#terms .entry:visible').count(), 2);
+  const glossary = page.locator('#term-search input');
+  const matches = page.locator('#term-search dt a:first-child');
+  for (const [term, id] of [
+    ['alpha MSH', 'alpha-msh'], ['HFRW', 'his-phe-arg-trp'], ['EC₅₀', 'potency-ec50'],
+    ['MRAP1', 'mrap'], ['TCMCB07', 'mifomelatide'], ['Kᵢ', 'affinity-ki'],
+  ]) {
+    await glossary.fill(term);
+    assert.equal(await matches.first().getAttribute('href'), '/glossary#' + id);
+  }
+  assert.equal(await matches.count(), 1);
+  await glossary.press('Escape');
+  assert.equal(await page.locator('#terms .entry:visible').count(), 2);
+  await glossary.fill('Kir7.1');
+  await page.waitForURL(url => url.searchParams.get('q') === 'Kir7.1');
+  await page.reload();
+  await matches.first().click();
+  await page.locator('#kir7-1:target').waitFor({ state: 'visible' });
   // Exercise the manual copy fallback without accessing the system clipboard.
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
   const checkShare = async (path, query) => {
@@ -219,6 +239,9 @@ try {
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/glossary/#message-address', base).href);
+  await plain.locator('#message-address .record').waitFor({ state: 'visible' });
+  assert.equal(await plain.locator('#term-search input').isVisible(), false);
   await plain.goto(new URL('/directory/#section-the-peptides', base).href);
   await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#page-search input').isVisible(), false);

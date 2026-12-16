@@ -1,8 +1,8 @@
 export interface Term {
   term: string;
   def: string;
-  /** Optional internal link to the page that covers this term in depth. */
-  href?: string;
+  /** Reference page or source record for this definition. */
+  href: string;
 }
 
 /** Glossary of melanocortin terms. Kept unsorted here for readability;
@@ -124,8 +124,8 @@ export const terms: Term[] = [
   },
   {
     term: 'MRAP2',
-    def: 'The paralogue of MRAP. Rather than enabling MC2R, it modulates MC4R and MC3R signaling and oligomerisation; its variants are linked to obesity, not adrenal disease. Easy to confuse with MRAP1 — the two have opposite jobs.',
-    href: '/structures',
+    def: 'A relative of MRAP that modulates MC3R and MC4R signaling. In cell studies it can carry MC2R to the cell surface, but does not support a normal ACTH response.',
+    href: '/receptors/mc2r',
   },
   {
     term: 'Attractin',
@@ -144,11 +144,13 @@ export const terms: Term[] = [
   },
   {
     term: 'Adenylyl cyclase',
-    def: 'The membrane enzyme that the melanocortin receptors switch on (via Gs) to convert ATP into the second messenger cyclic AMP.',
+    def: 'The enzyme that converts ATP to cyclic AMP and diphosphate.',
+    href: 'https://www.ebi.ac.uk/QuickGO/term/GO:0004016',
   },
   {
     term: 'cAMP',
-    def: 'Cyclic adenosine monophosphate. The intracellular second messenger raised by all five melanocortin receptors; activates protein kinase A, which in melanocytes drives MITF and pigment genes, and in the adrenal drives steroidogenesis.',
+    def: 'Cyclic adenosine monophosphate. An intracellular second messenger that rises when melanocortin receptors signal through Gs.',
+    href: '/receptors',
   },
   {
     term: 'Kir7.1',
@@ -219,13 +221,13 @@ export const terms: Term[] = [
   },
   {
     term: 'Affinity (Ki)',
-    def: 'How tightly a ligand binds a receptor, expressed as the concentration at which half the receptors are occupied; lower is tighter. The binding matrix tabulates it across the five receptors.',
+    def: 'Affinity describes how tightly a ligand binds a receptor. In competitive binding assays, Ki is the inhibition constant. Under comparable conditions, a lower Ki indicates higher affinity.',
     href: '/binding-matrix',
   },
   {
     term: 'Potency (EC50)',
-    def: 'The concentration of an agonist that produces half its maximal effect; lower is more potent. Distinct from affinity and from efficacy, the size of the maximal effect.',
-    href: '/dose-curve',
+    def: 'EC50 is the concentration of an agonist that produces half its maximal response in a given assay. A lower EC50 indicates greater potency under matched conditions.',
+    href: 'https://doi.org/10.1124/pr.55.4.4',
   },
   {
     term: 'SHU9119',

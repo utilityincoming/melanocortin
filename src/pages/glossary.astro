@@ -1,6 +1,8 @@
 ---
+import GlossaryEntry from '../components/GlossaryEntry.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
-import PageLayout from '../layouts/PageLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Byline from '../components/Byline.astro';
 import { terms } from '../data/glossary';
 import { serializeJsonLd } from '../lib/editorial';
 
@@ -32,6 +34,19 @@ const letters = [...groups.keys()].sort((a, b) =>
   a === 'α–ω' ? -1 : b === 'α–ω' ? 1 : a.localeCompare(b)
 );
 const count = terms.length;
+const idOf = (term: string) => slugify(sortKey(term));
+const byId = new Map(sorted.map(entry => [idOf(entry.term), entry]));
+const pairs = [
+  ['affinity-ki', 'potency-ec50'],
+  ['antagonist', 'inverse-agonist'],
+  ['mrap', 'mrap2'],
+  ['his-phe-arg-trp', 'message-address'],
+  ['camp', 'kir7-1'],
+].map(ids => ids.map(id => {
+  const entry = byId.get(id);
+  if (!entry) throw new Error('Unknown glossary term ' + id);
+  return entry;
+}));
 
 // Each term as a schema.org DefinedTerm, addressable at its on-page anchor.
 const glossaryUrl = 'https://melanocortin.com/glossary';
@@ -44,127 +59,183 @@ const termSetLd = {
   inLanguage: 'en-US',
   hasDefinedTerm: sorted.map((t) => ({
     '@type': 'DefinedTerm',
-    '@id': `${glossaryUrl}#${slugify(sortKey(t.term))}`,
+    '@id': `${glossaryUrl}#${idOf(t.term)}`,
     name: t.term,
     description: t.def,
-    url: `${glossaryUrl}#${slugify(sortKey(t.term))}`,
+    citation: new URL(t.href, glossaryUrl).href,
+    url: `${glossaryUrl}#${idOf(t.term)}`,
     inDefinedTermSet: { '@id': `${glossaryUrl}#terms` },
   })),
 };
 ---
 
-<PageLayout
-  title="Glossary"
-  seoTitle="Melanocortin glossary — every term, plain-language"
-  kicker="Reference"
-  description={`This glossary is an index that defines ${count} melanocortin terms and links each to the relevant reference page.`}
-  seoDescription={`Plain-language definitions of ${count} melanocortin terms — peptides, receptors, pharmacology and drugs — each linked to the page that covers it in depth.`}
-  updated="2026"
+<BaseLayout
+  pageType="article" headline="Glossary"
+  title="Melanocortin glossary — peptides, receptors and pharmacology"
+  description={`Definitions of ${count} melanocortin terms, with paired comparisons and links to the evidence behind each entry.`}
   about={[
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
 >
-  <KeyTakeaways items={[
-    ['/pomc', 'POMC is the precursor of several peptide hormones.'],
-    ['/receptors', 'MC1R through MC5R identify the five melanocortin receptors.'],
-    ['/binding-matrix', 'Affinity and functional potency are distinct assay endpoints.'],
-  ]} />
-  <p>
-    The melanocortin system borrows vocabulary from endocrinology, pharmacology,
-    pigment genetics and neuroscience at once, and the same word can mean subtly
-    different things in each. This glossary defines the {count} terms this site
-    leans on, in plain language, with each entry linked to the page that carries
-    the mechanism and the citations. Definitions are written to stand alone: you
-    should be able to read one and go back to whatever page sent you here.
-  </p>
+  <article class="mx-auto max-w-5xl px-5 sm:px-6 lg:grid lg:grid-cols-[21rem_1fr] lg:gap-12 lg:pt-6">
+    <header>
+      <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Glossary</h1>
+      <p class="page-lede">This glossary defines {count} terms in melanocortin biology and pharmacology.</p>
+      <Byline title="Glossary" updated="2026" />
+      <details id="section-how-to-read-the-definitions" class="guide">
+        <summary>How to read the definitions</summary>
+        <p class="text-sm">Select a term for its permanent link. Follow Reference for the underlying evidence.</p>
+        <KeyTakeaways items={[
+          ['/pomc', 'POMC is the precursor of several peptide hormones.'],
+          ['/receptors', 'MC1R through MC5R identify the five melanocortin receptors.'],
+          ['/binding-matrix', 'Affinity and functional potency are distinct assay endpoints.'],
+        ]} />
+      </details>
+    </header>
 
-  <h2>How to read the definitions</h2>
-  <p>
-    A few conventions run through the whole site and are worth fixing before the
-    list. <strong>Agonist</strong>, <strong>antagonist</strong> and{' '}
-    <strong>inverse agonist</strong> describe what a molecule does to a receptor,
-    not what it is: ASIP and AgRP are proteins the body makes, yet they are
-    antagonists in the same sense a synthetic drug is. <strong>MC1R</strong>{' '}
-    through <strong>MC5R</strong> are the receptors; <strong>α-, β- and γ-MSH</strong>{' '}
-    and <strong>ACTH</strong> are the peptides that act on them; and{' '}
-    <strong>melanocortin</strong> on its own means the peptide family, though it is
-    often stretched to cover the drugs that mimic them. Where a term has a
-    development code and a generic name — PT-141 and bremelanotide, TCMCB07 and
-    mifomelatide, MT-7117 and dersimelagon — both are listed. Greek-letter terms
-    are grouped first.
-  </p>
+    <div class="mt-5 min-w-0 lg:mt-0">
+      <div id="term-search" hidden>
+        <div class="field flex items-center gap-3 rounded-md border border-[var(--ui-line)] bg-[var(--surface)] px-4">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--accent-strong)" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" /><path d="m12.5 12.5 5 5" />
+          </svg>
+          <input type="search" aria-label="Search terms and definitions" placeholder="Find a term or phrase" class="min-w-0 flex-1 py-4" autocomplete="off" spellcheck="false" />
+          <button type="button" class="min-h-11" hidden>Clear</button>
+        </div>
+        <div class="examples flex flex-wrap items-center gap-x-4 pt-2 text-sm text-[var(--text-muted)]">
+          Try {['α-MSH', 'HFRW', 'Kir7.1', 'EC₅₀'].map(example => <button class="min-h-9" type="button">{example}</button>)}
+        </div>
+        <p role="status" class="mt-4 text-sm text-[var(--text-muted)]"></p>
+        <dl class="mt-2"></dl>
+      </div>
 
-  <nav class="not-prose mt-8 flex flex-wrap gap-1.5" aria-label="Jump to letter">
-    {
-      letters.map((l) => (
-        <a
-          href={`#letter-${l === 'α–ω' ? 'greek' : l}`}
-          class="flex h-8 min-w-8 items-center justify-center rounded-md border border-[var(--border)] px-2 font-mono text-sm no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
-        >
-          {l}
-        </a>
-      ))
-    }
-  </nav>
-
-  <div class="not-prose mt-8 flex flex-col gap-10">
-    {
-      letters.map((l) => (
-        <section>
-          <h2
-            id={`letter-${l === 'α–ω' ? 'greek' : l}`}
-            class="scroll-mt-24 border-b border-[var(--border)] pb-2 font-serif text-2xl font-semibold tracking-tight text-[var(--accent)]"
-          >
-            {l}
-          </h2>
-          <dl class="mt-4 divide-y divide-[var(--border)]">
-            {groups.get(l)!.map((t) => (
-              <div
-                id={slugify(sortKey(t.term))}
-                class="grid scroll-mt-24 grid-cols-1 gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6"
-              >
-                <dt class="font-serif text-base font-semibold tracking-tight">
-                  {t.href ? (
-                    <a href={t.href} class="text-[var(--accent)] no-underline hover:underline">
-                      {t.term}
-                    </a>
-                  ) : (
-                    <span>{t.term}</span>
-                  )}
-                </dt>
-                <dd class="text-sm leading-relaxed text-[var(--text-muted)]">{t.def}</dd>
-              </div>
-            ))}
-          </dl>
+      <div id="terms">
+        <section id="section-where-the-terms-lead">
+          <h2 class="label">Read together</h2>
+          {pairs.map(pair => (
+            <details>
+              <summary>
+                <span>{pair[0].term} <span class="separator">/</span> {pair[1].term}</span>
+              </summary>
+              <dl>{pair.map(entry => <GlossaryEntry entry={entry} id={idOf(entry.term)} preview />)}</dl>
+            </details>
+          ))}
         </section>
-      ))
-    }
-  </div>
 
-  <h2>Where the terms lead</h2>
-  <p>
-    If you are new to the system, the entries fall into a handful of stories, and
-    each has a page that tells it whole. The peptides and how they are cut from
-    POMC are on the <a href="/system">overview</a>. The five receptors each have a
-    page, starting from the <a href="/receptors">receptor index</a>, and their
-    shared architecture is on <a href="/structures">structural biology</a>. The
-    pharmacology terms — affinity, potency, selectivity, bias — are illustrated on
-    the <a href="/binding-matrix">binding matrix</a>, the{' '}
-    <a href="/dose-curve">dose–response</a> page and the{' '}
-    <a href="/mc1r-selectivity">selectivity problem</a>. The appetite vocabulary
-    runs through <a href="/receptors/mc4r">MC4R</a> and{' '}
-    <a href="/glp1-appetite">GLP-1 and appetite</a>; the adrenal vocabulary through{' '}
-    <a href="/receptors/mc2r">MC2R</a> and <a href="/acth">ACTH</a>; the
-    inflammation vocabulary through <a href="/inflammation">the anti-inflammatory
-    arm</a>. Every drug named here is on the <a href="/pipeline">pipeline</a> and,
-    if approved, in <a href="/therapeutics">therapeutics</a>.
-  </p>
+        <section class="mt-9" aria-label="Alphabetical definitions">
+          <p class="label">All terms</p>
+          {letters.map(letter => {
+            const entries = groups.get(letter)!;
+            return (
+              <details>
+                <summary>
+                  <span class="w-12 shrink-0 font-semibold">{letter}</span>
+                  <span class="min-w-0 flex-1 truncate font-sans text-sm text-[var(--text-muted)]">
+                    {entries.slice(0, 3).map(entry => entry.term).join(' · ')}
+                  </span>
+                  <span class="font-mono text-sm text-[var(--text-muted)]">{entries.length}</span>
+                </summary>
+                <dl id={`letter-${letter === 'α–ω' ? 'greek' : letter}`}>
+                  {entries.map(entry => <GlossaryEntry entry={entry} id={idOf(entry.term)} />)}
+                </dl>
+              </details>
+            );
+          })}
+        </section>
+      </div>
+      <a href="/about#corrections" class="quiet mt-8 inline-block text-sm">Suggest a correction</a>
+    </div>
+    <script type="application/ld+json" set:html={serializeJsonLd(termSetLd)} />
+  </article>
+</BaseLayout>
 
-  <p class="mt-12 text-sm text-[var(--text-muted)]">
-    Terms link to the page that covers them in depth. Missing one, or see a
-    definition that could be sharper?{' '}
-    <a href="/about#corrections" class="text-[var(--accent)] quiet">Corrections are welcome.</a>
-  </p>
-  <script type="application/ld+json" set:html={serializeJsonLd(termSetLd)} />
-</PageLayout>
+<style>
+  :global(main:has(#term-search) .crumb-trail) { max-width: 64rem; }
+  .label { margin-bottom: .75rem; font: 600 .75rem/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-strong); }
+  .guide summary, button { color: var(--accent-strong); font: 500 .875rem/1.5 var(--font-sans); }
+  .field:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  input:focus { outline: none; }
+  input::placeholder, .separator { color: var(--text-muted); }
+  .separator { margin-inline: .4em; }
+  input::-webkit-search-cancel-button, summary::-webkit-details-marker { display: none; }
+  button, summary { cursor: pointer; }
+  button:hover { text-decoration: underline; }
+  #terms details { border-top: 1px solid var(--border); }
+  #terms details:last-child { border-bottom: 1px solid var(--border); }
+  summary { display: flex; align-items: center; gap: .8rem; padding: .85rem .25rem .85rem 0; font: 1.2rem/1.3 var(--font-serif); }
+  summary::after { content: ''; margin-left: auto; width: .45rem; height: .45rem; flex-shrink: 0; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); color: var(--accent-strong); }
+  details[open] summary::after { transform: rotate(225deg); }
+  details[open] summary, summary:hover { color: var(--accent-strong); }
+  dl:target { scroll-margin-top: 4rem; }
+  @media (scripting: enabled) { #term-search[hidden] { display: block; visibility: hidden; } }
+</style>
+
+<script>
+  import { normalize } from '../lib/search';
+  const panel = document.getElementById('term-search')!;
+  const input = panel.querySelector('input')!;
+  const clear = panel.querySelector('button')!;
+  const examples = panel.querySelector<HTMLElement>('.examples')!;
+  const status = panel.querySelector('[role=status]')!;
+  const results = panel.querySelector('dl')!;
+  const index = document.getElementById('terms')!;
+  const aliases: Record<string, string[]> = {
+    'mrap': ['mrap1'], 'his-phe-arg-trp': ['hfrw'], 'affinity-ki': ['pki'],
+    'adenylyl-cyclase': ['adenylate cyclase'], 'tetracosactide': ['cosyntropin'],
+  };
+  const compact = (value: string) => value.replaceAll(' ', '');
+  const records = Array.from(index.querySelectorAll<HTMLElement>('dl[id] .entry'), entry => {
+    const name = normalize(entry.querySelector('dt a')!.textContent!);
+    const definition = normalize(entry.querySelector('dd')!.textContent!);
+    const names = [name, ...name.split(' '), ...(aliases[entry.id] ?? [])].map(compact);
+    return { entry, name, names, definition };
+  });
+
+  function update() {
+    const raw = input.value.trim();
+    const query = normalize(raw);
+    const key = compact(query);
+    const words = query.split(' ');
+    const hits = key ? records.map(({entry, name, names, definition}) => {
+      // Short symbols such as Ki and Gs must not match fragments of ordinary words.
+      const body = name + ' ' + definition;
+      const matches = words.every(word => word.length < 3
+        ? body.split(' ').includes(word) : body.includes(word));
+      const score = compact(name) === key ? 5 : names.includes(key) ? 4
+        : key.length >= 3 && compact(name).includes(key) ? 3
+        : key.length >= 3 && compact(definition).startsWith(key) ? 2 : matches ? 1 : 0;
+      return {entry, score};
+    }).filter(hit => hit.score).sort((a,b) => b.score - a.score) : [];
+    index.hidden = !!raw;
+    clear.hidden = !input.value;
+    examples.hidden = hits.length > 0;
+    status.textContent = !raw ? '' : hits.length ? hits.length + (hits.length === 1 ? ' matching term' : ' matching terms')
+      : 'No matching terms. Try a shorter phrase or clear the search.';
+    results.replaceChildren(...hits.map(({entry}) => {
+      const copy = entry.cloneNode(true) as HTMLElement;
+      copy.removeAttribute('id');
+      return copy;
+    }));
+    const url = new URL(location.href);
+    if (raw) {
+      url.searchParams.set('q', raw);
+      url.hash = 'term-search';
+    } else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+  function search(value: string) {
+    input.value = value;
+    update();
+    input.focus();
+  }
+  panel.hidden = false;
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', event => { if (event.key === 'Escape') search(''); });
+  clear.addEventListener('click', () => search(''));
+  for (const button of examples.querySelectorAll('button')) {
+    button.addEventListener('click', () => search(button.textContent!));
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  update();
+</script>

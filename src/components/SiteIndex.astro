@@ -99,12 +99,7 @@ const groups = siteGroups();
   const subjects = document.querySelector<HTMLElement>('[data-subjects]')!;
   const results = document.querySelector<HTMLUListElement>('ul[data-index-group]')!;
 
-  function normalize(text: string) {
-    return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
-      .replaceAll('α', 'alpha').replaceAll('β', 'beta').replaceAll('γ', 'gamma')
-      .replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  }
-
+  import { normalize } from '../lib/search';
   const compact = (value: string) => value.replaceAll(' ', '');
   const records = Array.from(subjects.querySelectorAll('li'), item => {
     const link = item.querySelector('a')!;
