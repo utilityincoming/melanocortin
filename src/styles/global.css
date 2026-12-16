@@ -354,8 +354,6 @@ html { scroll-padding-top: 7.5rem; }
 .thread-path h2 { font-family: var(--font-serif); font-size: var(--type-heading); }
 .thread-path div { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
 .thread-path small { display: block; color: var(--text-muted); }
-#page-search { margin-top: 1rem; }
-#page-search input { display: block; width: min(100%, 32rem); padding: .5rem; border: 1px solid var(--ui-line); background: var(--surface); }
 
 .tier-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
 [data-tier="approved"] { --tier: var(--success); }

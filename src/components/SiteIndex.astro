@@ -1,125 +1,178 @@
 ---
-// Full site index from src/data/siteindex.ts.
-//   variant="full"    → homepage: section headings + title + blurb per page
-//   variant="compact" → section headings + titles only
 import { siteGroups } from '../data/siteindex';
 
-interface Props {
-  variant?: 'full' | 'compact';
-  /** Heading level for section titles (3 under an <h2>, 2 directly under the page <h1>). */
-  level?: 2 | 3;
-  /** Collapse categories on the homepage while retaining all links in the HTML. */
-  collapsible?: boolean;
-}
-const { variant = 'full', level = 3, collapsible = false } = Astro.props;
+// Keep existing section fragments independent of the shorter display labels.
+const labels: Record<string, string> = {
+  'The system': 'System biology',
+  'The receptors': 'Receptors · MC1R–MC5R',
+  'The peptides': 'Peptides',
+  'The drugs': 'Drugs and pharmacology',
+  'Which compounds are under investigation?': 'Investigational compounds and pipeline',
+  'How do appetite and adrenal signals change?': 'Appetite and adrenal function',
+  'About': 'Editorial standards and site information',
+};
+const aliases: Record<string, string[]> = {
+  '/system': ['melanocortin'],
+  '/pomc': ['proopiomelanocortin'],
+  '/acth': ['adrenocorticotropic hormone', 'corticotropin'],
+  '/agrp': ['agouti related peptide'],
+  '/bremelanotide': ['Vyleesi'],
+  '/bardet-biedl': ['BBS'],
+  '/congenital-adrenal-hyperplasia': ['CAH'],
+  '/binding-matrix': ['pKi', 'pKd', 'pIC50', 'inhibition', 'dissociation', 'affinity', 'assay'],
+};
 const groups = siteGroups();
-const H = level === 2 ? 'h2' : 'h3';
-const Category = collapsible ? 'details' : 'section';
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
-{variant === 'full' && <div id="page-search"><label hidden data-index-search>Search pages <input type="search" placeholder="Title, topic or receptor" /></label><p role="status"></p></div>}
-{
-  variant === 'full' ? (
-    <div class:list={['mt-10 grid items-start sm:grid-cols-2 lg:grid-cols-3', collapsible ? 'gap-3' : 'gap-10']}>
-      {groups.map((section) => (
-        <Category data-index-group={section.title} class:list={[collapsible && 'rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-4']}>
-          {collapsible ? (
-            <summary class="cursor-pointer text-sm font-semibold text-[var(--text)]">
-              {section.title}{' '}
-              <span class="font-normal text-[var(--text-muted)]">(<span data-count>{section.pages.length}</span>)</span>
-            </summary>
-          ) : (
-            <H class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">{section.title}</H>
-          )}
-          <ul class="mt-4 space-y-4">
-            {section.pages.map((p) => (
-              <li data-terms={p.href === "/binding-matrix" || p.href.startsWith("/selectivity") ? "pKi pKd pIC50 inhibition dissociation affinity assay" : undefined}>
-                <a href={p.href} class="group block no-underline" aria-current={p.href === path ? 'page' : undefined}>
-                  <span class="font-medium text-[var(--text)] group-hover:text-[var(--accent)]">{p.title}</span>
-                  <span class="mt-0.5 block text-sm leading-snug text-[var(--text-muted)]">{p.blurb}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Category>
-      ))}
+<div class="mt-7 min-w-0 lg:mt-0">
+  <div id="page-search">
+    <div hidden data-search-controls>
+      <div class="field flex items-center gap-3 px-4">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" /><path d="m12.5 12.5 5 5" />
+        </svg>
+        <input type="search" class="min-w-0 flex-1 py-4" placeholder="Search by name or topic" aria-label="Search the directory" autocomplete="off" spellcheck="false" />
+        <button hidden type="button" class="min-h-11 text-sm" data-clear>Clear</button>
+      </div>
+      <div class="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-[var(--text-muted)]" data-examples>
+        Try {['α-MSH', 'MC4R', 'red hair', 'pKi'].map(term => <button type="button" class="min-h-9">{term}</button>)}
+      </div>
+      <p role="status" class="mt-5 text-sm text-[var(--text-muted)]"></p>
     </div>
-  ) : (
-    <div class="grid gap-8 sm:grid-cols-3 lg:grid-cols-4">
-      {groups.map((section) => (
-        <section>
-          <H class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-[var(--text)]">
-            {section.title}
-          </H>
-          <ul class="mt-3 space-y-1.5">
-            {section.pages.map((p) => (
-              <li>
-                <a
-                  href={p.href}
-                  class="no-underline hover:text-[var(--accent)]"
-                  aria-current={p.href === path ? 'page' : undefined}
-                >
-                  {p.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  )
-}
+  </div>
+  <ul data-index-group="Results" hidden class="entries"></ul>
+  <div data-subjects>
+    <h2 class="mb-3 font-mono text-xs font-semibold tracking-[.14em] text-[var(--accent-strong)] uppercase">Browse by subject</h2>
+    {groups.map(({ title, pages }) => (
+      <details data-index-group={title}>
+        <summary>
+          <span>{labels[title] ?? title}</span>
+          <span class="font-mono text-sm text-[var(--text-muted)]">{pages.length}</span>
+        </summary>
+        <ul class="entries" id={'section-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}>
+          {pages.map(({ href, title: name, blurb }) => (
+            <li data-aliases={aliases[href]?.join('|')} data-terms={href.startsWith('/selectivity') ? aliases['/binding-matrix'].join(' ') : undefined}>
+              <a href={href} class="py-3">
+                <span class="name font-medium">{name}</span>
+                <span class="subject text-xs text-[var(--accent-strong)]">{labels[title] ?? title}</span>
+                <span class="description mt-1 block text-sm leading-relaxed text-[var(--text-muted)]">{blurb}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  @media (scripting: enabled) {
+    [data-search-controls][hidden] { display: block; visibility: hidden; }
+  }
+  .field { background: var(--surface); border: 1px solid var(--ui-line); border-radius: .35rem; }
+  .field:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .field input:focus { outline: none; }
+  .entries:target { scroll-margin-top: 4rem; }
+  input::placeholder { color: var(--text-muted); }
+  input::-webkit-search-cancel-button, summary::-webkit-details-marker { display: none; }
+  button, svg { color: var(--accent-strong); }
+  button, summary { cursor: pointer; }
+  button:hover, a:hover .name, a:focus-visible .name { text-decoration: underline; text-underline-offset: .2em; }
+  details, .entries li + li { border-top: 1px solid var(--border); }
+  details:last-child { border-bottom: 1px solid var(--border); }
+  summary { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: .9rem .3rem .9rem 0; font: 1.2rem/1.3 var(--font-serif); }
+  summary::after { content: ''; width: .45rem; height: .45rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); color: var(--accent-strong); }
+  details[open] summary::after { transform: rotate(225deg); }
+  details[open] summary, summary:hover, a:hover .name { color: var(--accent-strong); }
+  details .entries { padding-left: 1rem; border-left: 1px solid var(--border); margin-bottom: 1rem; }
+  details .subject { display: none; }
+  .subject { order: -1; margin-bottom: .2rem; }
+  .entries a { display: flex; flex-direction: column; }
+</style>
 
 <script>
-  const label = document.querySelector<HTMLElement>('[data-index-search]');
-  if (label) {
-    label.hidden = false;
-    const input = label.querySelector('input')!;
-    if (location.hash === '#page-search') input.focus({ preventScroll: true });
-    // A query handed over from the 404 search box (/directory?q=…).
-    const handed = new URLSearchParams(location.search).get('q');
-    const status = label.parentElement!.querySelector('[role=status]')!;
-    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-index-group]'), group => ({
-      group, items: Array.from(group.querySelectorAll('li')),
-      wasOpen: group instanceof HTMLDetailsElement && group.open
-    }));
-    const normalize = (value: string) => value.normalize('NFKD').toLowerCase();
-    // Permit omitted letters in titles (e.g. "mlncrtn"), plus ordinary topic matches.
-    function matches(term: string, title: string, body: string) {
-      if (body.includes(term)) return true;
-      let next = 0;
-      for (const ch of title) if (ch === term[next]) next++;
-      return term.length >= 3 && next === term.length;
-    }
-    let filtering = false;
-    input.addEventListener('input', () => {
-      const terms = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
-      let total = 0;
-      for (const entry of groups) {
-        const { group, items } = entry;
-        let visible = 0;
-        for (const item of items) {
-          const title = normalize(item.querySelector('a span')?.textContent ?? '');
-          const body = normalize([group.dataset.indexGroup, item.dataset.terms, item.textContent, item.querySelector('a')?.pathname].join(' '));
-          item.hidden = !terms.every(term => matches(term, title, body));
-          if (!item.hidden) visible++;
-        }
-        if (group instanceof HTMLDetailsElement) {
-          if (!filtering) entry.wasOpen = group.open;
-          group.open = terms.length ? visible > 0 : entry.wasOpen;
-        }
-        group.hidden = visible === 0;
-        const count = group.querySelector('[data-count]');
-        if (count) count.textContent = String(visible);
-        total += visible;
-      }
-      filtering = terms.length > 0;
-      status.textContent = filtering ? total + (total === 1 ? ' matching page' : ' matching pages') : '';
-    });
-    if (handed) {
-      input.value = handed;
-      input.dispatchEvent(new Event('input'));
-    }
+  const controls = document.querySelector<HTMLElement>('[data-search-controls]')!;
+  const input = controls.querySelector('input')!;
+  const clear = controls.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const examples = controls.querySelector<HTMLElement>('[data-examples]')!;
+  const status = controls.querySelector<HTMLElement>('[role=status]')!;
+  const subjects = document.querySelector<HTMLElement>('[data-subjects]')!;
+  const results = document.querySelector<HTMLUListElement>('ul[data-index-group]')!;
+
+  function normalize(text: string) {
+    return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
+      .replaceAll('α', 'alpha').replaceAll('β', 'beta').replaceAll('γ', 'gamma')
+      .replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   }
+
+  const compact = (value: string) => value.replaceAll(' ', '');
+  const records = Array.from(subjects.querySelectorAll('li'), item => {
+    const link = item.querySelector('a')!;
+    const title = normalize(link.querySelector('.name')!.textContent!);
+    const aliases = [link.pathname.split('/').pop()!, ...(item.dataset.aliases?.split('|') ?? [])].map(normalize);
+    const body = normalize([title, link.pathname, ...aliases, link.querySelector('.subject')!.textContent,
+      link.querySelector('.description')!.textContent,
+      item.dataset.terms].join(' '));
+    return { item, title, keys: [title, ...aliases].map(compact), body, profile: link.pathname.startsWith('/selectivity/') };
+  });
+
+  // Preserve omitted-letter searches, but only use them if literal matches fail.
+  function abbreviated(term: string, title: string) {
+    let next = 0;
+    for (const ch of title) if (ch === term[next]) next++;
+    return term.length >= 3 && next === term.length;
+  }
+
+  function rank(query: string) {
+    const terms = query.split(' ');
+    const key = compact(query);
+    // Rank by how directly the record names the query. Break ties in favour
+    // of the main article, then keep the directory's editorial ordering.
+    const matches = records.map(record => {
+      const { title, keys, body } = record;
+      const priority = keys.includes(key) ? 4
+        : title.startsWith(query) ? 3
+        : keys[0].includes(key) ? 2
+        : terms.every(term => body.includes(term)) ? 1 : 0;
+      return { ...record, priority };
+    }).filter(match => match.priority > 0);
+    if (!matches.length) return records.filter(record => abbreviated(key, record.title));
+    return matches.sort((a,b) => b.priority - a.priority || Number(a.profile) - Number(b.profile));
+  }
+
+  function update() {
+    const raw = input.value.trim();
+    const query = normalize(raw);
+    const hits = query ? rank(query) : [];
+    subjects.hidden = !!raw;
+    clear.hidden = !input.value;
+    examples.hidden = hits.length > 0;
+    results.hidden = !hits.length;
+    results.replaceChildren(...hits.map(hit => hit.item.cloneNode(true)));
+    status.textContent = !raw ? '' : !hits.length ? 'No matching pages. Try a shorter term or clear the search.'
+      : hits.length === 1 ? '1 matching page' : hits.length + ' matching pages';
+    const url = new URL(location.href);
+    if (raw) url.searchParams.set('q', raw);
+    else url.searchParams.delete('q');
+    if (raw && url.hash.startsWith('#section-')) url.hash = '#page-search';
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function search(value: string) {
+    input.value = value;
+    update();
+    input.focus();
+  }
+  controls.hidden = false;
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && input.value) search('');
+  });
+  clear.addEventListener('click', () => search(''));
+  for (const button of examples.querySelectorAll('button')) {
+    button.addEventListener('click', () => search(button.textContent!));
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  update();
+  if (location.hash === '#page-search') input.focus({ preventScroll: true });
 </script>

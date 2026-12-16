@@ -66,11 +66,32 @@ try {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await open('/directory#page-search');
   const search = page.getByRole('searchbox');
+  const results = page.locator('ul[data-index-group] a');
+  const peptides = page.locator('details[data-index-group="The peptides"]');
+  await peptides.locator('summary').press('Enter');
+  await page.getByRole('button', { name: 'α-MSH', exact: true }).click();
+  assert.equal(await results.first().getAttribute('href'), '/alpha-msh');
+  for (const [term, href] of [
+    ['alpha MSH', '/alpha-msh'], ['PT141', '/bremelanotide'], ['Vyleesi', '/bremelanotide'],
+    ['pKi', '/binding-matrix'], ['CAH', '/congenital-adrenal-hyperplasia'], ['MC4R', '/receptors/mc4r'],
+  ]) {
+    await search.fill(term);
+    assert.equal(await results.first().getAttribute('href'), href);
+  }
+  assert.equal(await results.nth(1).getAttribute('href'), '/selectivity/receptor/mc4r');
+  await search.press('Escape');
+  assert.ok(await peptides.locator('a').first().isVisible());
+  await page.waitForURL(url => !url.searchParams.has('q'), { timeout: 3000 });
   await search.fill('mlncrtn');
   assert.ok(await page.locator('[data-index-group]:visible a:visible').count());
   await search.fill('zzzzxxxxx');
   assert.equal(await page.locator('[data-index-group]:visible').count(), 0);
+  assert.match(await page.locator('#page-search [role=status]').innerText(), /No matching pages/);
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  assert.ok(await search.evaluate(input => document.activeElement === input));
   await search.fill('agrp');
+  await page.waitForURL(url => url.searchParams.get('q') === 'agrp', { timeout: 3000 });
+  await page.reload();
   assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
   // Exercise the manual copy fallback without accessing the system clipboard.
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
@@ -198,6 +219,9 @@ try {
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/directory/#section-the-peptides', base).href);
+  await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
+  assert.equal(await plain.locator('#page-search input').isVisible(), false);
   await plain.goto(new URL('/#fig-pomc-cleavage', base).href);
   await plain.locator('#fig-pomc-cleavage').waitFor({ state: 'visible' });
   assert.ok(await plain.locator('main a[href="/binding-matrix"]:visible').count());
