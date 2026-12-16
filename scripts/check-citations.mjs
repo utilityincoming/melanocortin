@@ -1,8 +1,28 @@
 import assert from 'node:assert/strict';
-import { attr, pages } from './rendered-html.mjs';
+import { attr, pages, descendants } from './rendered-html.mjs';
 let count = 0;
 for await (const { path, nodes } of pages()) {
   assert.equal(nodes.filter(el => attr(el, 'class') === 'evidence-note').length, 1, path + ' review status');
+  const reference = !['/', '/directory', '/404', '/methodology', '/about', '/corrections'].includes(path);
+  if (reference) {
+    const box = nodes.find(el => attr(el, 'class')?.split(' ').includes('key-takeaways'));
+    assert.ok(box, path + ' summary');
+    const bullets = descendants(box).filter(el => el.tagName === 'li');
+    assert.ok(bullets.length >= 3 && bullets.length <= 5, path + ' bullet count');
+    for (const li of bullets) assert.ok(descendants(li).some(el => attr(el, 'href')), path + ' unsourced bullet');
+    const graph = nodes.filter(el => attr(el, 'type') === 'application/ld+json')
+      .map(el => JSON.parse(el.childNodes[0].value)['@graph']).find(Boolean);
+    const article = graph.find(el => [el['@type']].flat().includes('Article'));
+    assert.ok(article.citation.length && article.seeAlso.length, path + ' article links');
+    for (const entity of article.about) {
+      assert.ok(entity.sameAs.length && entity.seeAlso.length, path + ' identity for ' + entity.name);
+    }
+  }
+  if (path !== '/404') {
+    for (const format of ['plain', 'bibtex']) {
+      assert.ok(nodes.some(el => attr(el, 'data-citation-format') === format), path + ' ' + format);
+    }
+  }
   const ids = new Map();
   for (const el of nodes) {
     const id = attr(el, 'id');
