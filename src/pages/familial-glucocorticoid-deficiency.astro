@@ -72,15 +72,11 @@ const references = [
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'Familial glucocorticoid deficiency is an inherited failure of the adrenal cortex to make cortisol when ACTH asks. Children present with hypoglycaemia, illness, and often deep pigmentation.',
-      'Type 1 is MC2R mutations. Type 2 is MRAP mutations. The two genes together explain about half of cases; the rest are genes for adrenal-cell stress defense, not other melanocortin receptors.',
-      'Most disease-causing MC2R mutations strand the receptor inside the cell rather than breaking the signaling switch. The chaperone can be present and the receptor still never arrives.',
-      'Aldosterone is usually preserved, because salt balance is driven by renin and angiotensin, not by ACTH. That separates FGD from salt-wasting congenital adrenal hyperplasia and from many cases of Addison’s disease.',
-      'Care is cortisol replacement. No melanocortin drug repairs this receptor, and an MC2R antagonist would make the failure worse.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'Receptor defects can impair the adrenal response to ACTH.'],
+    [2, 'MRAP mutations cause a second form of ACTH resistance.'],
+    [3, 'Many disease-associated MC2R variants impair transport to the cell surface.'],
+  ]} />
 
   <p>
     <strong>Familial glucocorticoid deficiency</strong> is what it sounds like: cortisol does

@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -68,7 +69,7 @@ const faqs = [
   title="Why melanocortins"
   seoTitle="Why melanocortins: one gene, five receptors"
   kicker="Why this exists"
-  description="One ancient gene keeps the whole body in balance — its color, its hunger, its answer to stress, the way it heals. This page is the reason melanocortin.com exists: to map that system with equal parts wonder and rigor."
+  description="Melanocortins are peptide signals that link a common precursor to pigmentation, adrenal function and appetite."
   seoDescription="One ancient gene keeps the body in balance — its color, hunger, stress response and healing. Why melanocortin.com exists: to map it with wonder and rigor."
   updated="2026"
   about={[
@@ -77,6 +78,11 @@ const faqs = [
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
+  <KeyTakeaways items={[
+    [1, 'Melanocortin receptors participate in pigmentation, adrenal function and appetite.'],
+    [2, 'MC1R signaling influences the type of pigment produced in skin.'],
+    [4, 'Afamelanotide uses this pathway to increase eumelanin production.'],
+  ]} />
   <p>
     Long before there were drugs, there was the signal. A single ancient gene —
     pro-opiomelanocortin, or POMC — is cut, tissue by tissue, into a family of

@@ -173,16 +173,11 @@ const references = [
 
   <ReceptorFacts receptor={receptor} />
 
-  <KeyTakeaways
-    items={[
-      'MC2R is the adrenal ACTH receptor at the bottom of the HPA stress axis, driving steroidogenesis and cortisol output.',
-      'Uniquely among the five melanocortin receptors, it responds only to ACTH — because it reads a basic “address” sequence that the MSH peptides lack.',
-      'It is the smallest receptor of the family, encoded on chromosome 18 next door to MC5R, and was the first to be tied to a human disease.',
-      'It cannot reach the cell surface without its dedicated accessory chaperone, MRAP (MRAP1); the 2023 cryo-EM structure shows the chaperone wrapped across the receptor.',
-      'Loss-of-function mutations in MC2R cause familial glucocorticoid deficiency type 1; mutations in MRAP cause type 2.',
-      'Synthetic ACTH(1–24) is the standard probe of adrenal reserve; MC2R antagonists are now in trials for congenital adrenal hyperplasia and Cushing’s syndrome.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'ACTH activates adrenal MC2R to stimulate cortisol production.'],
+    [6, 'Mutations in the accessory protein MRAP can impair this response.'],
+    [3, 'Many disease-associated MC2R variants fail to reach the cell surface.'],
+  ]} />
 
   <p>
     MC2R is the odd one out of the melanocortin family. Where the other four

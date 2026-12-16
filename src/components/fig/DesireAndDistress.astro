@@ -1,3 +1,6 @@
+---
+import { direction, chevron } from '../../lib/figure';
+---
 <svg
   class="figure-diagram dnp-fig"
   viewBox="0 0 640 316"
@@ -41,11 +44,11 @@
   <text x="370" y="244" class="node-s">Less frequent distress</text>
 
   <defs>
-    <marker id="dnp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--text-muted)" />
+    <marker id="dnp-arr" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--text-muted)" />
     </marker>
-    <marker id="dnp-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--accent)" />
+    <marker id="dnp-arr-a" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
     </marker>
   </defs>
 </svg>

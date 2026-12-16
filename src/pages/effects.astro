@@ -57,7 +57,7 @@ const references = [
 <PageLayout
   title="Why melanocortin agonists make you queasy and tan"
   kicker="The trade-off"
-  description="Nausea and skin darkening — the effects almost everyone on a melanocortin agonist meets — come straight from the receptors, and explain the design challenge."
+  description="Melanocortin agonists are drugs that activate one or more receptor subtypes and can produce effects outside the intended tissue."
   thread="The system's unity, felt as side effects — nausea and tanning are not flaws but one signal reaching more receptors than you aimed at."
   updated="2026"
   about={[
@@ -65,14 +65,11 @@ const references = [
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'The two effects nearly everyone on a melanocortin agonist notices — nausea and skin darkening — are built into the mechanism, not incidental quirks.',
-      'The nausea comes from activating MC4R in the brainstem and hypothalamus, and it tends to track the peak drug concentration after a dose.',
-      'The tan comes from activating MC1R on pigment cells, which raises eumelanin — the same pathway the approved tanning drug afamelanotide uses on purpose.',
-      'Because most melanocortin drugs are not perfectly receptor-selective, the therapeutic effect and these side effects are hard to separate — the central challenge in designing them.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'The bremelanotide label lists both nausea and focal hyperpigmentation.'],
+    [3, 'MC1R influences the balance of eumelanin and pheomelanin in skin.'],
+    [4, 'Increasing pigmentation is an intended effect of afamelanotide in erythropoietic protoporphyria.'],
+  ]} />
 
   <p>
     Nausea and a creeping tan are the two things people notice on almost any

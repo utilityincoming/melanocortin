@@ -7,7 +7,6 @@ import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import { TIERS, CONDITIONS, DROPPED } from '../data/conditions';
 
-const count = (t: string) => CONDITIONS.filter((c) => c.tier === t).length;
 
 const faqs = [
   {
@@ -104,7 +103,7 @@ const references = [
   title="Conditions the melanocortin system treats — sorted by how good the evidence actually is"
   seoTitle="Melanocortin conditions: what's approved, what's in trials"
   kicker="The conditions map"
-  description="One peptide family, five receptors, and a surprisingly long list of diseases. This is every condition a melanocortin drug treats or is being tested in, sorted into four honest tiers: approved, late-stage, mid-stage, and biology that explains a disease without treating it."
+  description="This clinical index groups conditions by the evidence for a melanocortin treatment and its regulatory status."
   seoDescription="Every condition a melanocortin drug treats or is being tested in, in four evidence tiers: approved, late-stage, mid-stage, and mechanism only."
   thread="The same signal, read in the skin, the brain, the adrenal and the gut — which is why the list of diseases looks random until you see the receptors underneath it."
   updated="2026"
@@ -114,15 +113,11 @@ const references = [
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      `This page tracks ${CONDITIONS.length} conditions across four tiers: ${count('approved')} approved, ${count('late')} late-stage, ${count('mid')} mid-stage and ${count('mechanism')} where the biology explains the disease without treating it.`,
-      'Every modern approval is for a rare condition with a clearly identified break in the pathway — a missing signal, a missing pigment response — not for a common disease.',
-      'The list looks scattered because the receptors are: MC1R in skin and immune cells, MC2R in the adrenal, MC3R and MC4R in the brain, MC5R in glands.',
-      'The mid-stage tier is where the hype lives. Several programs there have already had a missed endpoint or a very small trial, and each row says so.',
-      'A drug approved for one condition is not evidence for the next one. Tiers are assigned per condition, not per drug.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [3, 'The US indication for afamelanotide concerns erythropoietic protoporphyria.'],
+    [4, 'The bremelanotide label specifies acquired, generalized hypoactive sexual desire disorder in premenopausal women.'],
+    [8, 'MC4R antagonism remains an investigational approach to cachexia.'],
+  ]} />
 
   <p>
     If you came to melanocortins through one door — a tanning peptide, a weight-loss drug, a

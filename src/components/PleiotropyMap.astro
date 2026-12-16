@@ -5,7 +5,6 @@
 // MC4R in the brain — so "skin genes" and "obesity genes" turn out to be one
 // pathway. ACTH → MC2R is the third (adrenal) arm, which is why losing POMC
 // itself breaks all three at once. Self-contained; themed via CSS vars; the only
-// motion is a gentle flow down the two shared arcs, stilled by reduced-motion.
 interface Props {
   caption?: boolean;
 }
@@ -219,19 +218,10 @@ const { caption = true } = Astro.props;
     fill: none;
     stroke-linecap: round;
     stroke-dasharray: 7 6;
-    animation: pm-flow 1.4s linear infinite;
   }
-  @keyframes pm-flow {
-    to {
-      stroke-dashoffset: -13;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .arc {
-      animation: none;
+  .arc {
       stroke-dasharray: none;
     }
-  }
 
   figcaption {
     margin-top: 0.75rem;

@@ -83,7 +83,7 @@ const datasetLd = {
   title="The binding matrix: how tightly each ligand holds each receptor"
   seoTitle="Melanocortin receptor binding matrix | MC1R–MC5R"
   kicker="The numbers"
-  description="A cited quantitative map of melanocortin pharmacology — the binding affinity and potency of every cataloged ligand at MC1R through MC5R, drawn from the IUPHAR/BPS Guide to Pharmacology. The selectivity story, in one figure."
+  description="The binding matrix is a pharmacology table that compares ligand measurements by receptor, assay endpoint and species."
   seoDescription="Find Ki, Kd and IC50 measurements by ligand and melanocortin receptor, with assay type, receptor species and links to the sources for each record."
   thread="The whole system rendered as numbers — every signal and every brake, measured against the five switches it speaks to."
   updated="2026"
@@ -94,9 +94,9 @@ const datasetLd = {
   ]}
 >
   <KeyTakeaways items={[
-    'Each entry retains its reported metric, receptor species, and reference.',
-    'The primary ACTH(1–39) paper reports a Kd of 0.84 nM at the mouse MC2 receptor.',
-    'The selectivity visualizer shows fold-gaps only within comparable human Ki assay panels.',
+    ['#binding-values', 'Each record retains its assay endpoint, species and source.'],
+    [pmidOrder.indexOf(8754753) + 1, 'ACTH(1–39) had a reported Kᴅ of 0.84 nM at mouse MC2R.'],
+    ['/selectivity', 'The selectivity tool limits fold comparisons to matched human binding panels.'],
   ]} />
 
   <AssayGloss />

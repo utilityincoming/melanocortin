@@ -62,20 +62,16 @@ const references = [
   thread="The system used in reverse — lifting the melanocortin brake on hunger to keep a wasting body from disappearing."
   updated="2026"
   about={[
-    { name: 'TCMCB07', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Cachexia'] },
+    { name: 'TCMCB07', type: 'Drug' },
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
     { name: 'Cachexia', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Cachexia'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'TCMCB07 (now named mifomelatide) is an investigational peptide that blocks MC4R — an antagonist, not an agonist.',
-      'By turning MC4R down, it stimulates appetite and preserves fat and lean body mass, and it is being developed for cachexia — the severe wasting of cancer and chronic kidney disease.',
-      'It is the mirror image of setmelanotide: same receptor, opposite direction, opposite disease (wasting instead of obesity).',
-      'In effect it is a drug version of the body’s own hunger peptide, AgRP, which naturally blocks MC4R to promote eating.',
-      'It is a brain-penetrant, orally active cyclic peptide; development has moved through early clinical trials and into Phase 2 in cancer cachexia.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'TCMCB07 is a peptide antagonist of MC4R.'],
+    [1, 'Researchers measured food intake and weight in animal models of cachexia.'],
+    [2, 'The developer reported regulatory clearance to begin clinical investigation.'],
+  ]} />
 
   <p>
     Almost every melanocortin drug on this site switches a receptor <em>on</em>. TCMCB07 —

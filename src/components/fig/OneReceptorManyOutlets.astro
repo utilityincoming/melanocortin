@@ -42,12 +42,6 @@
   <path class="branch" d="M170 185 C 260 185, 260 174, 350 174" />
   <path class="branch" d="M170 185 C 260 185, 260 272, 350 272" />
 
-  <!-- traveling emphasis dot toward the glands -->
-  <circle class="pulse" r="4">
-    <animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"
-      path="M170 185 C 260 185, 260 64, 350 64" />
-  </circle>
-
   <!-- outlet 1: surface glands -->
   <rect class="card hot" x="352" y="22" width="268" height="84" rx="12" />
   <text x="368" y="46" class="head hot-t">Surface glands</text>
@@ -88,8 +82,4 @@
   .branch { fill: none; stroke: var(--border); stroke-width: 2; }
   .branch.hot { stroke: var(--accent); stroke-width: 2; opacity: 0.6; }
   .arrow { fill: var(--accent); opacity: 0.6; }
-  .pulse { fill: var(--accent); }
-  @media (prefers-reduced-motion: reduce) {
-    .pulse { display: none; }
-  }
 </style>

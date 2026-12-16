@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -54,7 +55,7 @@ const faqs = [
 <PageLayout
   title="Biased Agonism & Tissue-Restricted Delivery"
   seoTitle="Biased Agonism & Tissue-Restricted Delivery in Melanocortins"
-  description="Biased agonism is the design of melanocortin drugs that favor one receptor signaling pathway over another, while tissue-restricted delivery keeps a drug where it is needed. Together they explain why early melanocortin drugs caused nausea, pigmentation, and blood-pressure spikes, and how newer programs avoid them."
+  description="Biased agonism is preferential activation of one signaling pathway over another by a ligand at the same receptor, relative to a reference agonist."
   seoDescription="Why early melanocortin drugs caused nausea, pigmentation and blood-pressure spikes — and how biased signaling and targeted delivery address selectivity."
   kicker="Pharmacology & Drug Design"
   updated="2026"
@@ -64,6 +65,11 @@ const faqs = [
     { name: 'Melanocortin 1 receptor', type: 'Protein' },
   ]}
 >
+  <KeyTakeaways items={[
+    [1, 'MC4R variants differ in their relative activation of downstream pathways.'],
+    [1, 'A human genetic study associated some gain-of-function variants with lower obesity risk.'],
+    [2, 'Studies in hypothalamic neurons also identified coupling between MC4R and the potassium channel Kir7.1.'],
+  ]} />
   <p>
     For decades, the central challenge in melanocortin drug discovery was not
     potency—it was selectivity. Because <a href="/receptors/mc1r">MC1R</a>{' '}

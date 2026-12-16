@@ -85,15 +85,11 @@ const references = [
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'Cushing’s syndrome is prolonged cortisol excess from any cause; Cushing’s disease is the specific case of a pituitary tumor overproducing ACTH, and it is the most common endogenous form.',
-      'The tumor arises from corticotrophs, the pituitary cells that cut ACTH out of POMC — so this is a disease of too much melanocortin signal.',
-      'ACTH acts on MC2R at the adrenal cortex, which answers with cortisol. The adrenal is healthy; it is obeying a signal that is only partly restrained by feedback.',
-      'Because ACTH carries the α-MSH sequence, very high levels can also darken skin through MC1R — most associated with ectopic ACTH syndrome and Nelson’s syndrome.',
-      'First-line treatment is surgery on the pituitary tumor. An MC2R antagonist that would block ACTH at the adrenal is investigational, with only small early cohorts so far.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'Cushing’s disease is the pituitary form of endogenous cortisol excess.'],
+    [2, 'Other causes of Cushing’s syndrome include adrenal disease.'],
+    [3, 'ACTH production outside the pituitary can also cause cortisol excess.'],
+  ]} />
 
   <p>
     The stress axis is a relay with three stations: hypothalamus, pituitary, adrenal. The
