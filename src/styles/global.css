@@ -341,7 +341,6 @@ input, select, textarea, button[class*="border"], a[class*="rounded"][class*="bo
 .site-nav, .reading-nav { position: sticky; background: var(--bg); }
 .site-nav { top: 0; z-index: 50; }
 .site-nav > nav { min-height: 4rem; padding-block: .5rem; }
-.search-link { color: var(--accent-strong); margin-inline-start: auto; }
 .reading-nav { top: 4rem; z-index: 20; border-bottom: 1px solid var(--border); }
 .reading-nav details { max-width: 68ch; margin: auto; padding: .4rem 1.5rem; }
 .reading-nav summary { width: fit-content; cursor: pointer; }
@@ -401,7 +400,7 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   * { box-shadow: none !important; text-shadow: none !important; }
   body { font-size: 10pt; color: black; background: white; }
   .site-nav, .reading-nav, .skip-link, .thread-path, [aria-label="Breadcrumb"],
-  footer nav, .figure-actions, [data-page-citation], #page-search, .search-link,
+  footer nav, .figure-actions, [data-page-citation], #page-search,
   .source-badge a:last-child, button:not(.ex-head, .ex-lig, .sv-srow, .faq-toggle),
   .ex-interactive, .sv-interactive, #binding-filters, input, select { display: none !important; }
   article, main > section, footer { max-width: none !important; padding: 0 !important; margin-block: 1rem !important; }
