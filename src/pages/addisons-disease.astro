@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import BronzingLoop from '../components/fig/BronzingLoop.astro';
@@ -53,12 +54,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Addison's disease: why a hormone problem turns the skin bronze"
+  title="Addison’s disease"
   seoTitle="Addison's disease: why the skin turns bronze"
-  kicker="The condition"
-  description="Addison’s disease is primary adrenal failure, and its skin bronzing is pure melanocortin biology. The failing adrenal makes the pituitary flood the body with ACTH, and because ACTH carries α-MSH inside it, that flood darkens the skin through the same MC1R pigment switch a tanning drug uses."
+  kicker="Adrenal function"
+  description="Addison’s disease is primary adrenal insufficiency. Increased ACTH can stimulate pigmentation through MC1R."
   seoDescription="Why Addison's disease bronzes the skin: a failing adrenal makes the pituitary flood the body with ACTH, and ACTH carries α-MSH — the MC1R pigment signal."
-  thread="A rescue signal that cannot be heard where it is aimed, overheard instead by the skin — the body writing its diagnosis in pigment."
   updated="2026"
   about={[
     { name: 'Addison disease', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Addison%27s_disease'] },
@@ -66,6 +66,10 @@ const references = [
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why does adrenal failure darken the skin?', '#section-a-rescue-signal-overheard-by-the-skin'],
+    ['Where is pigmentation most apparent?', '#section-where-it-shows-and-why-that-matters'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Primary adrenal insufficiency reduces cortisol production.'],
     [1, 'Cortisol normally limits pituitary ACTH release through negative feedback.'],

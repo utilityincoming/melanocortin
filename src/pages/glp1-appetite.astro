@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -60,12 +61,11 @@ const references = [
 ---
 
 <PageLayout
-  title="How GLP-1 drugs (Ozempic, Wegovy) work on appetite — and the melanocortin connection"
+  title="GLP-1 and appetite"
   seoTitle="GLP-1 drugs, appetite & the melanocortin connection"
-  kicker="The GLP-1 link"
+  kicker="Appetite and energy balance"
   description="GLP-1 receptor agonists are medicines that affect appetite through signaling in the brain and other tissues."
   seoDescription="Semaglutide and tirzepatide quiet hunger through the brain's leptin–melanocortin circuitry. Where GLP-1 drugs plug in — and how much they depend on it."
-  thread="The era's biggest drugs are guests in this house — the GLP-1 medicines act on the same hunger circuit the melanocortin signal has always run."
   updated="2026"
   about={[
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
@@ -73,6 +73,10 @@ const references = [
     { name: 'Semaglutide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Semaglutide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Where do the appetite pathways meet?', '#section-where-glp-1-plugs-in'],
+    ['What combinations have been studied?', '#section-one-hub-many-drugs'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Central melanocortin circuits contribute to appetite regulation.'],
     [3, 'A clinical study reported weight loss with a GLP-1 receptor agonist in people with MC4R variants.'],

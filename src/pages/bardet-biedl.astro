@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import CiliaAntenna from '../components/fig/CiliaAntenna.astro';
@@ -54,12 +55,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Bardet–Biedl syndrome: when the appetite receptor can't reach its antenna"
+  title="Bardet–Biedl syndrome"
   seoTitle="Bardet–Biedl syndrome & the MC4R appetite circuit"
-  kicker="The condition"
-  description="Bardet–Biedl syndrome is a ciliopathy — a disease of the cell's antenna — and its obesity is a melanocortin disease by a back door: the receptors that read the appetite signal can't reach the cilium where they must work. It's the second genetic condition setmelanotide was approved to treat."
+  kicker="Appetite and energy balance"
+  description="Bardet–Biedl syndrome is an inherited disorder of cilia that can disrupt appetite regulation and cause obesity."
   seoDescription="Bardet–Biedl syndrome is a ciliopathy whose obesity is melanocortin biology: MC4R can't reach the cilium where it works. Setmelanotide's second approval."
-  thread="Not a missing signal this time, but a signal with nowhere to land — the appetite receptor stranded short of the antenna it was built to stand on."
   updated="2026"
   about={[
     { name: 'Bardet–Biedl syndrome', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Bardet%E2%80%93Biedl_syndrome'] },
@@ -67,6 +67,10 @@ const references = [
     { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How do cilia affect appetite?', '#section-why-the-antenna-matters-for-appetite'],
+    ['Which outcomes did the trial measure?', '#section-the-treatment-and-what-it-reaches'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Bardet–Biedl syndrome affects primary cilia in multiple tissues.'],
     [2, 'Clinical features include retinal disease and early obesity.'],

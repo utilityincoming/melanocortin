@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -54,18 +55,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Infantile spasms: the epilepsy that made ACTH a children’s drug"
+  title="Infantile spasms"
   seoTitle="Infantile spasms and repository corticotropin"
-  kicker="The condition"
-  description="Infantile spasms are a severe epilepsy of infancy. Repository corticotropin, a long-acting ACTH gel, is labeled as monotherapy for them in children under two — the strongest of the old Acthar indications, backed by randomized trials rather than case series. Here the peptide is doing its endocrine job: driving cortisol. A 2012 guideline preferred ACTH to vigabatrin in the short term; that guideline is now retired."
+  kicker="Nervous system and behavior"
+  description="Infantile spasms are a severe form of epilepsy in infancy. Repository corticotropin is labeled as monotherapy in children under two."
   seoDescription="Acthar, an ACTH gel, is labeled for infantile spasms under age two. Randomized trials support hormonal therapy; the 2012 guideline preferring ACTH is retired."
-  thread="A brief bend of an infant’s body, dozens of times a day, and one of the oldest melanocortin drugs still used to stop it — by making the adrenal release cortisol."
   updated="2026"
   about={[
     { name: 'Infantile spasms', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Infantile_spasms'] },
     { name: 'Adrenocorticotropic hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Adrenocorticotropic_hormone'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why study a hormone in epilepsy?', '#section-a-hormone-not-an-immune-modulator'],
+    ['What did the trials compare?', '#section-what-the-trials-can-say'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'The US label for repository corticotropin includes infantile spasms.'],
     [2, 'A guideline review compared ACTH with vigabatrin for short-term control.'],

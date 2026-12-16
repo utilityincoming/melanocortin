@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -80,12 +81,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Dry eye disease: when the ocular surface asks the melanocortin system for quiet"
+  title="Dry eye disease"
   seoTitle="Dry eye disease and the PL-9643 trial"
-  kicker="The condition"
-  description="Dry eye disease is partly an inflammatory disorder of the ocular surface — and the eye already uses melanocortin signals to keep that surface quiet. PL-9643, an investigational melanocortin eye drop, is the first serious attempt to drug that biology; its Phase 3 MELODY-1 trial met its co-primary symptom endpoint."
+  kicker="Inflammation and fibrosis"
+  description="Dry eye disease is a disorder of the ocular surface that can involve inflammation."
   seoDescription="Why researchers studied melanocortin signaling in dry eye disease and how the MELODY-1 trial results differed for eye pain and conjunctival staining."
-  thread="A surface that cannot keep its own calm — and a drug asking the eye’s oldest quieting peptide to finish the job."
   updated="2026"
   about={[
     { name: 'Dry eye syndrome', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Dry_eye_syndrome'] },
@@ -93,6 +93,10 @@ const references = [
     { name: 'PL-9643', type: 'Drug' },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How does the eye use melanocortin signals?', '#section-why-the-eye-already-speaks-melanocortin'],
+    ['Did symptoms and signs change together?', '#section-what-the-pipeline-is-doing'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Preclinical work examined the effect of α-MSH on the corneal surface.'],
     [3, 'A clinical trial evaluated topical PL-9643 for dry eye disease.'],

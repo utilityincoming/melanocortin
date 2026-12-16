@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -62,12 +63,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Hypothalamic obesity: when the brain's hunger brake is physically broken"
+  title="Acquired hypothalamic obesity"
   seoTitle="Hypothalamic obesity: the broken hunger brake"
-  kicker="Not willpower"
-  description="Hypothalamic obesity is weight gain caused by injury to the hypothalamus, which severs the melanocortin appetite brake — not a failure of willpower. It explains why diet and older drugs fail, and why the MC4R agonist setmelanotide became the first approved treatment in 2026."
+  kicker="Appetite and energy balance"
+  description="Acquired hypothalamic obesity is a disorder of energy balance that can follow injury to the hypothalamus."
   seoDescription="Hypothalamic obesity follows injury that severs the melanocortin appetite brake. Why diet and older drugs fail, and why the MC4R agonist setmelanotide works."
-  thread="What the system's silence looks like — when injury cuts the melanocortin signal, the body loses the word for 'full.'"
   updated="2026"
   about={[
     { name: 'Hypothalamic obesity', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Hypothalamic_obesity'] },
@@ -76,6 +76,10 @@ const references = [
     { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['What changes after hypothalamic injury?', '#section-what-actually-breaks'],
+    ['Why target MC4R after injury?', '#section-why-an-mc4r-agonist-finally-fits'],
+  ]} />
   <KeyTakeaways items={[
     [2, 'Hypothalamic injury can alter both appetite and energy expenditure.'],
     [3, 'Craniopharyngioma and its treatment are recognized causes.'],

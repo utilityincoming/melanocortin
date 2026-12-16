@@ -1,0 +1,50 @@
+---
+import { CONDITIONS, TIERS, records } from '../data/conditions';
+import { helixRing } from '../lib/figure';
+import './home/figures.css';
+
+interface Props { questions: [string, string][] }
+const { questions } = Astro.props;
+const item = CONDITIONS.find(c => c.href === Astro.url.pathname.replace(/\/$/, ''))!;
+const tier = TIERS.find(t => t.id === item.tier)!;
+const peer = CONDITIONS.find(c => c.href === item.related)!;
+const receptors = item.receptor.match(/MC[1-5]R/g) ?? [];
+---
+<aside class="mc-art indication" aria-label="Indication guide" data-tier={tier.id}>
+  <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+    <a href={`/conditions#${tier.id}`} class="tier-badge" data-tier={tier.id}>{tier.title}</a>
+    <a href="/conditions">All conditions</a>
+  </div>
+  <div class="pathway">
+    <div class="flex flex-wrap items-center gap-2">
+      {receptors.map(id => (
+        <a href={`/receptors/${id.toLowerCase()}`} style={`--ink:var(--${id.slice(0,3).toLowerCase()})`}>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            {helixRing(18,18,12).map(({cx,cy}) => <circle cx={cx} cy={cy} r="3.9" />)}
+          </svg>{id}
+        </a>
+      ))}
+      {!receptors.length && <a href="/receptors">{item.receptor}</a>}
+      {item.receptor.includes('and others') && <span>and others</span>}
+    </div>
+    <a href={records[item.record]}>{item.record}</a>
+  </div>
+  <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.status}{' '}<a href="#section-references">Sources</a></p>
+  <nav class="mt-4 border-y border-[var(--border)] py-2" aria-label="Questions in this article">
+    {questions.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
+  <p class="mt-4 text-sm">Related reading · <a href={peer.href}>{peer.name}</a></p>
+</aside>
+<style>
+  :global(article:has(.indication)) { padding-top: 2rem; }
+  :global(.pillar-intro:has(.indication) h1) { font-size: clamp(2rem, 4vw, 3.2rem); overflow-wrap: anywhere; }
+  a { color: var(--accent-strong); }
+  a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  .pathway { display: flex; gap: .6rem 1rem; flex-wrap: wrap; align-items: center; margin: 1.25rem 0 .75rem; }
+  .pathway div { color: var(--text-muted); font-size: .85rem; }
+  .pathway div a { display: flex; align-items: center; gap: .4rem; font: 600 .95rem var(--font-mono); color: var(--ink, var(--text)); }
+  svg { width: 2rem; height: 2rem; fill: var(--surface); stroke: currentColor; stroke-width: 1.5; }
+  .pathway > a { font: 1.4rem/1.25 var(--font-serif); }
+  nav a { display: flex; align-items: center; gap: 1rem; padding: .7rem .25rem .7rem 0; font: 1.2rem/1.35 var(--font-serif); color: var(--text); }
+  nav a::after { content: ''; margin-left: auto; width: .45rem; height: .45rem; flex: none; border: solid var(--accent); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+</style>

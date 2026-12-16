@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -58,18 +59,21 @@ const references = [
 ---
 
 <PageLayout
-  title="What MC3R is for: the fast, the meal, and the timing of growing up"
+  title="MC3R, fasting and puberty"
   seoTitle="MC3R physiology: fasting, meals, and puberty"
-  kicker="The receptor's job"
-  description="MC3R is the melanocortin receptor that reports nutritional state. Mice without it do not mobilize fat in a fast, do not anticipate a scheduled meal, and do not time puberty to whether they are fed. They get mildly fat without eating more. MC4R is the appetite switch; this is the receptor that decides what to do with the news that food has stopped."
+  kicker="Appetite and energy balance"
+  description="MC3R is a melanocortin receptor involved in the response to fasting and the timing of growth and puberty."
   seoDescription="MC3R reports nutritional state: the fasting response, meal anticipation, and the timing of puberty. Losing it fattens mice without making them eat more."
-  thread="MC4R asks how much to eat. MC3R asks a prior question: is this a fast, a meal that is about to arrive, or a childhood with enough food to grow on?"
   updated="2026"
   about={[
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
     { name: 'Fasting', type: 'MedicalEntity' },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['What do fasting studies in mice show?', '#section-the-fast-that-does-not-register'],
+    ['What connects nutrition to puberty?', '#section-the-same-report-read-as-permission-to-grow'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Animal studies implicate MC3R in adaptation to changes in energy supply.'],
     [3, 'Human genetic data link MC3R to childhood growth.'],

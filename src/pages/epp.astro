@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import PorphyriaBlock from '../components/fig/PorphyriaBlock.astro';
@@ -60,12 +61,11 @@ const references = [
 ---
 
 <PageLayout
-  title="Erythropoietic protoporphyria (EPP) and pain from sunlight"
+  title="Erythropoietic protoporphyria"
   seoTitle="Erythropoietic protoporphyria (EPP) and light sensitivity"
-  kicker="The condition"
+  kicker="Pigmentation and light"
   description="Erythropoietic protoporphyria (EPP) is a heme synthesis disorder that causes painful sensitivity to visible light."
   seoDescription="Why visible light can cause pain in erythropoietic protoporphyria (EPP), how skin pigment helps and what trials of MC1R agonists measured."
-  thread="How does a change in heme production make skin sensitive to light?"
   updated="2026"
   about={[
     { name: 'Erythropoietic protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Erythropoietic_protoporphyria'] },
@@ -73,6 +73,10 @@ const references = [
     { name: 'Afamelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Afamelanotide'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['Why does visible light cause pain?', '#section-why-light-becomes-pain'],
+    ['What can pigment protection change?', '#section-how-do-melanocortin-drugs-treat-epp'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Reduced ferrochelatase activity permits protoporphyrin IX to accumulate.'],
     [1, 'Visible light can trigger painful skin symptoms.'],

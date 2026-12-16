@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import ConditionGuide from '../components/ConditionGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -60,18 +61,21 @@ const references = [
 ---
 
 <PageLayout
-  title="Familial glucocorticoid deficiency: when the adrenal cannot hear ACTH"
+  title="Familial glucocorticoid deficiency"
   seoTitle="Familial glucocorticoid deficiency and MC2R"
-  kicker="The condition"
-  description="Familial glucocorticoid deficiency is inherited cortisol failure with ACTH running high. The classic causes are a broken MC2R, or a broken MRAP so the receptor never reaches the cell surface. Aldosterone is usually spared. The skin darkens because the unused ACTH spills onto MC1R. There is no drug that repairs the receptor; treatment is cortisol replacement."
+  kicker="Adrenal function"
+  description="Familial glucocorticoid deficiency is an inherited disorder in which the adrenal glands produce too little cortisol despite high ACTH."
   seoDescription="Familial glucocorticoid deficiency is cortisol failure from a broken MC2R or its chaperone MRAP. ACTH stays high, the skin darkens, aldosterone is spared."
-  thread="The receptor is present in the genome and absent at the membrane. ACTH keeps arriving. Nothing in the adrenal answers, and the skin hears the surplus."
   updated="2026"
   about={[
     { name: 'Familial glucocorticoid deficiency', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Familial_glucocorticoid_deficiency'] },
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
+  <ConditionGuide slot="opening-figure" questions={[
+    ['How do MC2R and MRAP variants differ?', '#section-two-ways-to-lose-the-same-receptor'],
+    ['What does hormone replacement address?', '#section-what-medicine-does-and-does-not-do'],
+  ]} />
   <KeyTakeaways items={[
     [1, 'Receptor defects can impair the adrenal response to ACTH.'],
     [2, 'MRAP mutations cause a second form of ACTH resistance.'],
