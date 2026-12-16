@@ -302,7 +302,7 @@ function badge(grade: Grade) {
   const [short, name, limits] = evidence[grade];
   const tip = escape(name + '. ' + limits);
   return ' <a class="evidence-grade" href="/methodology#' + grade +
-    '" aria-label="' + tip + ' Read methodology." data-tip="' + tip + '">' + short + '</a>';
+    '" aria-label="' + escape(short) + '. ' + tip + ' Read methodology." data-tip="' + tip + '">' + short + '</a>';
 }
 
 // Resolve local numbers against this page's ordered bibliography. Preserve

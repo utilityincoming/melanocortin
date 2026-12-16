@@ -20,6 +20,7 @@
     "pagedates": "node scripts/pagedates.mjs",
     "check:dates": "node scripts/pagedates.mjs --check",
     "indexnow": "node scripts/indexnow.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
     "check:figures": "node scripts/check-figures.mjs",
     "check:ui": "node scripts/check-reference-ui.mjs",
     "consistency:report": "node scripts/check-consistency.mjs --report",

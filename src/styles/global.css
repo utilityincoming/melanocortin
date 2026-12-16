@@ -373,6 +373,7 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   font-variant-numeric: tabular-nums;
 }
 .source-badge { display: flex; gap: .35rem .8rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.source-badge a { min-block-size: 26px; }
 .source-badge a, .claim-source a { text-decoration: underline; color: var(--provenance); }
 .claim-source { display: block; margin-top: .25rem; }
 
@@ -383,8 +384,8 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 @media print {
@@ -438,7 +439,7 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .reference-list { padding-inline-start: 2rem; list-style: decimal outside; }
 .reference-list > li { margin-block: .75rem; padding-inline-start: .25rem; }
 .reference-list li::marker { color: var(--accent); font: .9em var(--font-mono); }
-.reference-title summary { cursor: pointer; }
+.reference-title summary { min-block-size: 28px; cursor: pointer; }
 .reference-title:not([open]) summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ref-back { font-size: .8125rem; }
 @media print {
