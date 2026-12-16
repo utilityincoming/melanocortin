@@ -18,10 +18,10 @@ const { l } = Astro.props as Props;
 const primaryRow = l.rows.find(r => r.primary);
 const boundRows = l.rows.filter(r => r.has);
 const title = `${l.name}: melanocortin receptor selectivity`;
-const lead = `The ${l.name} selectivity profile is an assay summary that compares reported measurements across MC1R–MC5R.`;
+const lead = `The ${l.name} selectivity profile is an assay summary that compares reported measurements across the five melanocortin receptors.`;
 const panel = `/binding-matrix?ligand=${l.id}#binding-values`;
 const example = primaryRow ?? boundRows[0];
-const description = `${l.name} across MC1R–MC5R. Review source-linked assay values${l.window ? ` and a ${l.windowDisplay} gap in a matched human binding panel` : ' and the limits of cross-receptor comparison'}.`;
+const description = `${l.name} across the five melanocortin receptors. Review source-linked assay values${l.window ? ` and a ${l.windowDisplay} gap in a matched human binding panel` : ' and the limits of cross-receptor comparison'}.`;
 
 const related = [
   l.href ? { href: l.href, label: `${l.name} — the full page` } : null,

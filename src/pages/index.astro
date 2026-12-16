@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import AssayGloss from '../components/AssayGloss.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroAbstractArt from '../components/art/HeroAbstractArt.astro';
@@ -126,10 +127,8 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <h1 class="mt-5 max-w-3xl text-balance font-serif text-4xl leading-[1.1] font-semibold tracking-tight sm:text-6xl">
         The melanocortin system
       </h1>
-      <p class="page-lede">
-        One precursor protein, five receptors. Follow the peptide signals that
-        connect POMC to skin pigmentation, adrenal cortisol and appetite.
-      </p>
+      <p class="page-lede">The melanocortin system is a signaling network that connects POMC-derived peptides to five receptors involved in pigmentation, adrenal function and appetite.</p>
+      <Byline title="The melanocortin system" />
     </div>
     <div class="pillar-visual">
       <HeroAbstractArt />

@@ -37,6 +37,7 @@ const bibtex = [
   <span class="text-[var(--accent)]" aria-hidden="true">·</span>
   <details data-page-citation class="basis-auto">
     <summary class="cursor-pointer text-[var(--accent-strong)]">{visualization ? 'Cite this visualization' : 'Cite this page'}</summary>
+    <a class="mt-2 block break-all underline" href={canonical.href}>Permalink · {canonical.href}</a>
     <div class="mt-2 flex flex-wrap gap-3 [&_button]:min-h-7 [&_button]:underline">
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="plain">Copy citation</button>
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="bibtex">Copy BibTeX</button>
