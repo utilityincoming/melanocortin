@@ -1,4 +1,5 @@
 ---
+import { helixRing } from '../../lib/figure';
 import { figureSources } from '../home/figureSources';
 
 // The wave and receptor contour fields are generated at build time.
@@ -47,10 +48,7 @@ function precursor(offset: number) {
 }
 const striations = [-4, -2, 0, 2, 4].map(precursor);
 
-const helices = Array.from({ length: 7 }, (_, k) => {
-  const a = (k / 7) * 2 * Math.PI - Math.PI / 2;
-  return { dx: 17 * Math.cos(a), dy: 17 * Math.sin(a) };
-});
+const helices = helixRing(0, 0, 17);
 
 // Each receptor keeps the same seven-helix geometry inside its own contour field.
 function contour(radius: number, phase: number) {
@@ -110,9 +108,8 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
             ))}
           </g>
           <g class="ring" transform={`translate(${RING_X} ${r.y})`}>
-            <path d={contour(35, i * 0.9)} class="halo" />
             {[25, 30, 35].map(radius => <path d={contour(radius, i * 0.9)} class="contour" />)}
-            {helices.map((h) => <circle cx={f(h.dx)} cy={f(h.dy)} r="6" class="helix" />)}
+            {helices.map((h) => <circle cx={f(h.cx)} cy={f(h.cy)} r="6" class="helix" />)}
           </g>
           <text class="mono-cap rid" x={RING_X + 44} y={r.y + 4}>{r.id}</text>
         </g>
@@ -172,7 +169,6 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
   .band.mc4 { --c: var(--mc4); } .band.mc5 { --c: var(--mc5); }
   .strand { fill: none; stroke: var(--c); stroke-width: 1.25; stroke-linecap: round; }
   .strand.s0 { opacity: 0.85; } .strand.s1 { opacity: 0.5; } .strand.s2 { opacity: 0.28; stroke-dasharray: 2 5; }
-  .halo { fill: var(--c); opacity: 0.07; }
   .contour { fill: none; stroke: var(--c); stroke-width: 0.75; opacity: 0.38; }
   .helix { fill: color-mix(in oklab, var(--c) 18%, transparent); stroke: var(--c); stroke-width: 1.25; }
   .whisper-line {

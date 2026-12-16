@@ -16,6 +16,12 @@
 }
 
 .figure-diagram-arrowhead,
+.figure-diagram-chevron {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 
 .figure-diagram-heading {
   font-size: 13px;

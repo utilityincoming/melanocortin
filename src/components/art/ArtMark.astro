@@ -1,4 +1,5 @@
 ---
+import { helixRing } from '../../lib/figure';
 // Small abstract marks that share the hero's geometry: 1.25px hairlines,
 // translucent mineral washes, seven-helix rings and sine contours.
 //   kind="clinical-mc1r" | "clinical-mc2r" | "clinical-mc4r"  → 240×64 header motif
@@ -20,11 +21,6 @@ const hex = (cx: number, cy: number, r: number) =>
     const a = (Math.PI / 3) * k + Math.PI / 6;
     return `${f(cx + r * Math.cos(a))} ${f(cy + r * Math.sin(a))}`;
   }).join(' L') + 'Z';
-const ring7 = (cx: number, cy: number, R: number) =>
-  Array.from({ length: 7 }, (_, k) => {
-    const a = (k / 7) * 2 * Math.PI - Math.PI / 2;
-    return { cx: cx + R * Math.cos(a), cy: cy + R * Math.sin(a) };
-  });
 const lattice: { d: string; o: number }[] = [];
 for (let row = 0; row < 3; row++)
   for (let col = 0; col < 5; col++) {
@@ -62,7 +58,7 @@ const gauss = (() => {
       <g class="c-mc4">
         {[10, 18, 26].map((r) => <ellipse cx="40" cy="34" rx={r * 1.35} ry={r} class="line fine" />)}
         {[10, 18, 26].map((r) => <ellipse cx="200" cy="30" rx={r * 1.35} ry={r} class="line fine" />)}
-        {ring7(200, 30, 7).map((h) => <circle cx={f(h.cx)} cy={f(h.cy)} r="2.6" class="helix" />)}
+        {helixRing(200, 30, 7).map((h) => <circle cx={f(h.cx)} cy={f(h.cy)} r="2.6" class="helix" />)}
         <path d="M58 30 C 100 -2, 140 -2, 182 26" class="line bridge" />
         <circle cx="58" cy="30" r="2.5" class="dot" /><circle cx="182" cy="26" r="2.5" class="dot" />
       </g>
@@ -74,7 +70,7 @@ const gauss = (() => {
       <g>
         <circle cx="24" cy="24" r="17" class="line fine" />
         <circle cx="24" cy="24" r="9" class="line fine" />
-        {ring7(24, 24, 17).slice(0, 5).map((_, k) => {
+        {helixRing(24, 24, 17).slice(0, 5).map((_, k) => {
           const a = (k / 5) * 2 * Math.PI - Math.PI / 2;
           return <circle cx={f(24 + 17 * Math.cos(a))} cy={f(24 + 17 * Math.sin(a))} r="2.6" class={k === 3 ? 'dot' : 'node'} />;
         })}

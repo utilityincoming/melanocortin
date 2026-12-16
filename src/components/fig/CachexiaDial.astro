@@ -1,4 +1,5 @@
 ---
+import { direction, chevron } from '../../lib/figure';
 // cachexia-dial — cachexia as the appetite rheostat stuck the wrong way. In
 // obesity the melanocortin dial is under-driven and sticks on "eat / store". In
 // cachexia the opposite happens: illness-driven inflammation pushes the
@@ -53,14 +54,14 @@
   <path class="flow back" d="M340 230 V206" marker-end="url(#cd-arr-back)" />
 
   <defs>
-    <marker id="cd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--text-muted)" />
+    <marker id="cd-arr" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--text-muted)" />
     </marker>
-    <marker id="cd-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--accent)" />
+    <marker id="cd-arr-a" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
     </marker>
-    <marker id="cd-arr-back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="figure-diagram-chevron" d="M4 1 L8 5 L4 9" stroke="var(--accent)" />
+    <marker id="cd-arr-back" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
     </marker>
   </defs>
 </svg>
