@@ -343,3 +343,48 @@ export function gradeFor(url: string): Grade {
   if (!grade) throw new Error('Classify this source in evidence.ts before publication: ' + url);
   return grade;
 }
+
+// Recorded sign-off only. A repository timestamp is not a review event.
+export const reviews: Partial<Record<string, { reviewer: string; date: string }>> = {};
+
+export function assessment(path: string): [string, string] {
+  const page = path.split('/')[1];
+  switch (page) {
+    case 'binding-matrix': case 'selectivity':
+      return ['The reported values apply to the named assays. Compare like endpoints within a matched panel.',
+        'An unmeasured receptor may still bind the ligand. These records cannot predict clinical response.'];
+    case 'dose-curve':
+      return ['The curves follow chosen assumptions. They have no clinical calibration.',
+        'The model cannot identify a threshold for symptoms in a patient.'];
+    case 'explorer':
+      return ['The symbols describe reported activity. They do not rank potency.',
+        'A missing pair leaves activity unresolved. Effects can depend on the assay.'];
+    case 'pipeline': case 'conditions': case 'therapeutics': case 'compare':
+      return ['A label establishes an indication. Trial stages and sponsor updates describe development at a particular date.',
+        'An ongoing or completed trial alone does not establish benefit or predict approval.'];
+    case 'genetics': case 'red-hair-mc1r': case 'mc1r-pain': case 'pomc-deficiency': case 'bardet-biedl':
+      return ['Interpret each association in the population studied. Functional tests address a separate question about mechanism.',
+        'A variant alone cannot predict the severity of an individual’s symptoms.'];
+    case 'melanotan': case 'pt-141-vs-melanotan': case 'topical-tanning':
+      return ['Case reports can identify possible harms. They cannot establish how often those harms occur.',
+        'The contents of unregulated products and the long-term risks of exposure are uncertain.'];
+    case 'receptors': case 'biased-agonism': case 'structures': case 'receptor-antibodies': case 'mc1r-selectivity':
+      return ['The evidence is most specific for the receptor, model and experimental conditions described.',
+        'Activity in one assay cannot establish the response in another tissue or in a patient.'];
+    case 'pomc': case 'system': case 'alpha-msh': case 'beta-msh': case 'gamma-msh': case 'acth': case 'agrp': case 'asip':
+      return ['The evidence for a peptide’s identity and processing is more direct than estimates of its contribution to a whole-body response.',
+        'The relative contribution of each signal can vary by tissue and species.'];
+    case '404': case 'directory': case 'glossary': case 'about': case 'methodology': case 'corrections': case '':
+      return ['This page provides orientation. The linked records give the evidence for individual claims.',
+        'We cannot rule out omissions or changes since the last update. Please report discrepancies.'];
+    case 'atumelnant': case 'bivamelagon': case 'dersimelagon': case 'pf-07258669': case 'pl-8177': case 'pl-9643': case 'resomelagon': case 'tcmcb07':
+      return ['Interpret each reported outcome within its trial phase, comparator and follow-up. Sponsor reports remain provisional.',
+        'Early findings cannot establish lasting benefit or exclude uncommon harms.'];
+    case 'setmelanotide': case 'afamelanotide': case 'bremelanotide': case 'sexual-function':
+      return ['Controlled comparisons support conclusions about the measured outcomes in the enrolled population.',
+        'Average trial results cannot predict individual benefit or outcomes beyond follow-up.'];
+    default:
+      return ['The evidence is strongest for the observations in the cited population or model. Broader interpretations are less certain.',
+        'How far these findings extend beyond the settings studied remains uncertain.'];
+  }
+}

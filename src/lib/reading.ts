@@ -1,4 +1,4 @@
-import { evidence, gradeFor, type Grade } from '../data/evidence';
+import { assessment, reviews, evidence, gradeFor, type Grade } from '../data/evidence';
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
 // Prepares rendered article HTML for reading: section anchors, citation
@@ -329,13 +329,30 @@ function gradeCitations(page: Page, refs: Element[]) {
   }
 }
 
-export function prepareReading(html: string, author: string, year: string) {
+function reviewNote(page: Page, path: string) {
+  const byline = page.nodes.find(el => attr(el, 'data-page-citation') !== undefined)?.parentNode;
+  const lede = page.nodes.find(el => hasClass(el, 'page-lede'));
+  const anchor = byline && 'tagName' in byline ? byline : lede;
+  if (!anchor) throw new Error('Missing page introduction on ' + path);
+  const [confidence, unknown] = assessment(path);
+  const review = reviews[path];
+  const status = review
+    ? 'Last reviewed <time>' + escape(review.date) + '</time> · Reviewer ' + escape(review.reviewer)
+    : 'Last reviewed — no independent review recorded · Reviewer unconfirmed';
+  page.edits.after(anchor, `<aside class="evidence-note" aria-label="Evidence and review">
+    <strong>How confident are we?</strong> ${escape(confidence)}
+    <details><summary>What we still don’t know</summary>${escape(unknown)}</details>
+    <small>${status} · <a href="/methodology">Methods</a></small></aside>`);
+}
+
+export function prepareReading(html: string, author: string, year: string, path: string) {
   const page = new Page(html);
   const attribution = escape(author) + ' · Page updated ' + escape(year);
   const refs = page.nodes.filter(
     (el) => el.tagName === 'li' && /^ref-\d+$/.test(attr(el, 'id') ?? ''),
   );
 
+  reviewNote(page, path);
   wrapTables(page);
   const headings = sectionHeadings(page);
   backLinks(page, refs, anchorCitations(page));

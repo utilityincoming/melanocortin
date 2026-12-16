@@ -22,24 +22,15 @@ const routes = [
 
 const initial = Object.fromEntries(modelRoutes.map(r => [r.key, { ...results(r, 1), path: pathFor(r, 1) }]));
 const faqs = [
-  {
-    q: 'Why do injections cause more nausea than pills or implants?',
-    a: 'Acute melanocortin side effects track the peak blood concentration, not the total dose. A subcutaneous bolus is absorbed fast and spikes to a high peak, which is more likely to cross the threshold for nausea; an oral tablet or a slow-release implant spreads the same drug out, so the peak stays lower.',
-  },
-  {
-    q: 'Does a higher dose mean more side effects?',
-    a: 'Largely yes, because a higher dose raises the peak. The same delivery route taken at a higher dose pushes the concentration further above the side-effect threshold and keeps it there longer — which is the logic behind starting low and titrating up.',
-  },
-  {
-    q: 'Why does the afamelanotide implant cause little nausea?',
-    a: 'It releases the peptide slowly over weeks, so blood levels rise to a low plateau rather than a sharp peak. Without the concentration spike, the acute side effects that come with bolus injections are largely avoided.',
-  },
+  { q: 'Are these patient measurements?', a: 'No. Each curve follows a mathematical function and a chosen peak height. See the <a href="#dose-model-note">model assumptions</a>.' },
+  { q: 'Does crossing the line predict nausea?', a: 'No. The line is an illustrative reference level. It has no validated clinical meaning.' },
+  { q: 'Can the curves guide treatment?', a: 'No. The horizontal scale represents simulated time. The multiplier has no conversion to a prescribed amount.' },
 ];
 ---
 
 <BaseLayout
   title="Dose, delivery & the side-effect peak: a model"
-  description="An interactive model of why melanocortin injections cause more nausea than pills or implants: it's the concentration peak, not the dose."
+  description="A model of relative concentration over time for three illustrative delivery profiles, with a reference line for comparing their shapes."
   pageType="article"
   headline="Dose, delivery & the side-effect peak"
 >
@@ -49,9 +40,9 @@ const faqs = [
       Dose, delivery & the side-effect peak
     </h1>
     <p class="page-lede">
-      Acute melanocortin side effects track the <em>peak</em> concentration, not
-      the total dose. Drag the dose and watch how the delivery route decides
-      whether the curve crosses into the side-effect zone. Companion to{' '}
+      This model illustrates how three assumed release profiles change relative
+      concentration over time. The curves and reference line are simulated.
+      For clinical evidence, see{' '}
       <a href="/effects" class="text-[var(--accent)] quiet">why melanocortin agonists make you queasy and tan</a>.
     </p>
     <Byline title="Dose, delivery & the side-effect peak" updated="2026" visualization />
@@ -137,7 +128,7 @@ const faqs = [
     <FAQ items={faqs} />
     <RelatedPages slug="dose-curve" heading="Related mechanisms & tools" />
   </section>
-  <WebAppLd name="Dose, delivery and side-effect peak model" description="Interactive model of how injection, oral and implant delivery shape the concentration peak that drives melanocortin side effects." />
+  <WebAppLd name="Dose, delivery and side-effect peak model" description="Illustrative concentration curves for three delivery profiles." />
 </BaseLayout>
 
 <style>
