@@ -93,6 +93,25 @@ try {
   await page.waitForURL(url => url.searchParams.get('q') === 'agrp', { timeout: 3000 });
   await page.reload();
   assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
+  await open('/receptors/mc3r');
+  const family = page.getByRole('navigation', { name: 'Receptor profiles' });
+  assert.equal(await family.locator('[aria-current=page]').innerText(), 'MC3R');
+  await press('#profile summary');
+  assert.ok(await page.locator('#profile dl').isVisible());
+  await page.getByRole('link', { name: 'Compare with MC4R' }).click();
+  const guide = page.locator('#receptor-guide');
+  const columns = guide.locator('th[scope=col]');
+  assert.deepEqual(await columns.allTextContents(), ['MC3R profile', 'MC4R profile']);
+  await guide.getByLabel('First receptor').selectOption('mc5r');
+  await guide.getByLabel('Second receptor').selectOption('mc1r');
+  await page.waitForURL(url => url.searchParams.get('pair') === 'mc5r,mc1r');
+  await page.reload();
+  assert.deepEqual(await columns.allTextContents(), ['MC5R profile', 'MC1R profile']);
+  assert.ok(await guide.locator('[role=region]').evaluate(el => el.scrollWidth <= el.clientWidth));
+  await guide.getByRole('checkbox').press('Space');
+  assert.equal(await columns.count(), 5);
+  await open('/receptors?pair=mc2r,mc2r');
+  assert.equal(await columns.count(), 2);
   await open('/glossary');
   await press('#section-where-the-terms-lead summary');
   assert.equal(await page.locator('#terms .entry:visible').count(), 2);
@@ -239,6 +258,9 @@ try {
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/receptors/#receptor-guide', base).href);
+  assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
+  assert.equal(await plain.locator('#receptor-guide select:visible').count(), 0);
   await plain.goto(new URL('/glossary/#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
