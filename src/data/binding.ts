@@ -190,3 +190,14 @@ export const bindingRefs: Record<number, string> = {
   7935841: "Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).",
   9454589: "Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).",
 };
+
+// Keep the printed range or inequality alongside the sorting key.
+export function recordAttributes(c: Cell) {
+  return {
+    'data-value': c.p, 'data-limit': c.lowerLimit ? 'yes' : undefined,
+    'data-metric': c.param, 'data-display': c.display, 'data-action': c.action,
+    'data-species': receptorSpecies(c), 'data-concentration': concentration(c),
+    'data-panel': c.panel, 'data-sources': [c.pmid, ...c.otherPmids ?? []]
+      .map(id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/').join(' '),
+  };
+}

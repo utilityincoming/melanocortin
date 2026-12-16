@@ -8,7 +8,8 @@ import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
-import { assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import StudyControls from '../components/StudyControls.astro';
+import { recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
 // Number the primary sources by first appearance, so the table superscripts and
@@ -107,6 +108,7 @@ const datasetLd = {
     for reported functional activity.
   </p>
 
+  <p class="text-sm">The overview shows all records. Filters and CSV export apply to the table below.</p>
   <div id="fig-binding-affinity"><BindingMatrix /></div>
 
   <h2>The values, with sources</h2>
@@ -116,6 +118,7 @@ const datasetLd = {
     identifies values checked directly in the paper.
   </p>
 
+  <StudyControls tool="binding" />
   <div id="binding-filters" class="not-prose mt-4 flex flex-wrap gap-4 text-sm" hidden>
     <div class="flex items-center gap-2">
       <label for="binding-ligand">Ligand</label>
@@ -145,16 +148,17 @@ const datasetLd = {
       </thead>
       <tbody>
         {bindingRows.map((row) => (
-          <tr data-binding-ligand={row.id}>
-            <th scope="row" class="lig">
+          <tr data-ligand={row.id} data-binding-ligand={row.id}>
+            <th scope="row" data-value={row.name} class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
               <a class="nm" href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
             </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
-              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na">{missingRecord}</span></td>;
+              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na measurement">{missingRecord}</span></td>;
               return (
-                <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}>
+                <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}>
+                  <div class="measurement">
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
                     {c.param} {c.display}
                   </span>
@@ -166,6 +170,7 @@ const datasetLd = {
                   <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
+                  </div>
                 </td>
               );
             })}
@@ -263,44 +268,6 @@ const datasetLd = {
 </style>
 
 <script>
-  import { setToolQuery } from '../lib/tool-url';
-
-  const filters = document.querySelector<HTMLElement>('#binding-filters')!;
-  const table = document.querySelector<HTMLTableElement>('#binding-values')!;
-  const ligand = document.querySelector<HTMLSelectElement>('#binding-ligand')!;
-  const receptor = document.querySelector<HTMLSelectElement>('#binding-receptor')!;
-  const status = document.querySelector('#binding-filter-status')!;
-  const validValue = (select: HTMLSelectElement, value: string | null) =>
-    Array.from(select.options).some(option => option.value === value) ? value ?? '' : '';
-
-  function restoreFilters() {
-    const params = new URLSearchParams(window.location.search);
-    ligand.value = validValue(ligand, params.get('ligand'));
-    receptor.value = validValue(receptor, params.get('receptor')?.toUpperCase() ?? null);
-    table.toggleAttribute('data-filtered-receptor', Boolean(receptor.value));
-    for (const row of table.querySelectorAll<HTMLElement>('[data-binding-ligand]')) {
-      row.hidden = Boolean(ligand.value && row.dataset.bindingLigand !== ligand.value);
-    }
-    for (const cell of table.querySelectorAll<HTMLElement>('[data-binding-receptor]')) {
-      cell.hidden = Boolean(receptor.value && cell.dataset.bindingReceptor !== receptor.value);
-    }
-    status.textContent = `Showing ${ligand.selectedOptions[0].text} across ${receptor.selectedOptions[0].text}.`;
-  }
-
-  filters.addEventListener('change', () => {
-    setToolQuery({ ligand: ligand.value || null, receptor: receptor.value || null });
-    restoreFilters();
-  });
-  function revealRecord() {
-    const cell = document.getElementById(location.hash.slice(1));
-    if (!cell?.matches('#binding-values td') || !(cell.hidden || cell.closest('tr')?.hidden)) return;
-    setToolQuery({ ligand: null, receptor: null }, true);
-    restoreFilters();
-    cell.focus();
-  }
-  window.addEventListener('hashchange', revealRecord);
-  window.addEventListener('popstate', restoreFilters);
-  restoreFilters();
-  revealRecord();
-  filters.hidden = false;
+  import { assayView } from '../lib/assay-view';
+  assayView(document.querySelector<HTMLTableElement>('#binding-values')!);
 </script>

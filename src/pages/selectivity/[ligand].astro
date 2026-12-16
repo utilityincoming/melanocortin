@@ -76,7 +76,7 @@ const related = [
               <span class="aff-nm font-mono">
                 {r.metric} {r.nm} · {r.receptorSpecies}
               </span>
-              <a class="quiet text-xs" href={`#pair-${l.id}-${r.rid}`}>Record link</a>
+              <a class="quiet text-xs" href={`#pair-${l.id}-${r.rid}`}>Record link</a> <a class="quiet text-xs" href={`/binding-matrix#cell-${l.id}-${r.rid}`}>Sources</a>
               {r.primary && <span class="aff-flag">strongest in panel</span>}
             </li>
           ))
