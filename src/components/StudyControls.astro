@@ -1,0 +1,50 @@
+---
+import { bindingRows } from '../data/binding';
+import { modelRoutes } from '../lib/dose-model';
+interface Props { tool: 'dose' | 'binding' | 'selectivity' }
+const { tool } = Astro.props;
+const dose = tool === 'dose';
+const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.key })) : bindingRows;
+---
+<details class="guide">
+  <summary>How to read this</summary>
+  {dose ? <p>Each line follows a simulated delivery profile. A higher line means a higher
+    relative concentration at that time. The horizontal line is an arbitrary reference.
+    Compare shapes and time above that line. No dose, drug or clinical risk can be inferred.</p> :
+    <p>Within the same assay, a larger pKᵢ means a smaller inhibition constant.
+    Keep species and endpoints together. Kᵢ, Kᴅ and IC₅₀ answer different questions.
+    A missing entry leaves binding unknown. Numeric filters use the midpoint of a range
+    and exclude one-sided limits. Sorting uses the printed bound for a limit.
+    A selectivity window compares receptors within one matched human Kᵢ panel.</p>}
+</details>
+<form id="study" data-tool={tool} hidden>
+  <fieldset>
+    <legend>Compare up to three {dose ? 'delivery profiles' : 'ligands'}</legend>
+    {choices.map(c => <label><input type="checkbox" name="compare" value={c.id}/> {c.name}</label>)}
+  </fieldset>
+  <div class="thresholds">
+    {!dose && <label>Endpoint <select name="metric">
+      <option value="">All</option>
+      {['pKi', 'pKd', 'pIC50'].map(metric => <option>{metric}</option>)}
+    </select></label>}
+    <label>Minimum {dose ? 'peak (%)' : '−log M'} <input type="number" name="min" step="any" /></label>
+    <label>Maximum {dose ? 'peak (%)' : '−log M'} <input type="number" name="max" step="any" /></label>
+    <button type="reset">Reset</button>
+    <button type="button" id="export">Export CSV</button>
+  </div>
+  <output aria-live="polite"></output>
+</form>
+<style>
+  .guide { margin-block: 1rem; font-size:.95rem; max-width:70ch; }
+  summary, legend { font-weight:600; }
+  summary, button { cursor:pointer; color:var(--accent-strong); }
+  #study { padding:1rem; background:var(--surface); border:1px solid var(--border); margin-block:1rem; font-size:.9rem; }
+  fieldset label { display:inline-flex; align-items:center; min-height:2.25rem; gap:.4rem; margin-right:.85rem; }
+  input { accent-color:var(--accent); }
+  .thresholds { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end; margin-block:.6rem; }
+  .thresholds :is(input,select,button) { display:block; padding:.4rem; border:1px solid var(--ui-line); background:var(--bg); border-radius:.25rem; }
+  .thresholds input { width:8rem; }
+  #export { background:var(--text); color:var(--bg); padding-inline:.8rem; }
+  output { color:var(--text-muted); }
+  @media print { #study {display:none;} }
+</style>

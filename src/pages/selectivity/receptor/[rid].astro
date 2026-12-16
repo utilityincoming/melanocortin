@@ -99,7 +99,7 @@ const cited = bindingRows.flatMap(row => {
                 <div class="rl-bar" style={`width:${b.width}%`} />
                 <span class="rl-val">
                   <span class="pv font-mono">{b.display}{b.species === 'mouse' ? 'ᵐ' : ''}</span>
-                  <span class="nm">{b.metric} {b.nm} · {b.receptorSpecies}</span>
+                  <a class="nm quiet" href={`/binding-matrix#cell-${b.id}-${rid}`}>{b.metric} {b.nm} · {b.receptorSpecies}</a>
                 </span>
                 {b.isPrimary && <span class="rl-flag">strongest in panel</span>}
               </div>

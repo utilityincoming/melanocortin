@@ -1,4 +1,6 @@
 ---
+import StudyControls from '../components/StudyControls.astro';
+import { bindingRows, recordAttributes } from '../data/binding';
 import AssayGloss from '../components/AssayGloss.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Byline from '../components/Byline.astro';
@@ -106,6 +108,26 @@ const datasetLd = {
 
     <p id="sv-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
+    <StudyControls tool="selectivity" />
+    <div tabindex="0" role="region" aria-label="Comparison records" class="overflow-x-auto">
+      <table id="selectivity-values" data-default={defaultId} class="w-full text-left text-sm">
+        <caption>Filtered records · full profiles follow for context</caption>
+        <thead><tr><th scope="col">Ligand</th>{receptorIds.map(id => <th scope="col">{id}</th>)}</tr></thead>
+        <tbody>{bindingRows.map(row => (
+          <tr data-ligand={row.id} data-window={ligands.find(l => l.id === row.id)?.windowDisplay}>
+            <th scope="row" data-value={row.name}>{row.name}</th>
+            {receptorIds.map(rid => {
+              const c = row.cells[rid];
+              return <td {...c ? recordAttributes(c) : {}}>
+                <div class="measurement">{c ? <a class="quiet" href={`/binding-matrix#cell-${row.id}-${rid}`}>
+                  {c.param} {c.display} · {c.species ?? 'human'}</a> : 'Not cataloged'}</div>
+              </td>;
+            })}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+
     <!-- Fingerprint panels (one per ligand; only the active one is shown) -->
     <div class="not-prose mt-6">
       {
@@ -203,6 +225,7 @@ const datasetLd = {
 </BaseLayout>
 
 <style>
+  #selectivity-values :is(th,td) { min-width:7rem; padding:.5rem; border-bottom:1px solid var(--border); }
   /* Every profile is already rendered, so fragment links work without JS. */
   @media (scripting: enabled) {
     .sv-slot:not([data-active]) { display: none; }
@@ -294,6 +317,7 @@ const datasetLd = {
 </style>
 
 <script>
+  import { assayView } from '../lib/assay-view';
   import { setToolQuery } from '../lib/tool-url';
 
   const picks = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pick]'));
@@ -335,7 +359,7 @@ const datasetLd = {
     b.addEventListener('click', () => {
       const id = b.dataset.pick!;
       if (!ids.has(id)) return;
-      setToolQuery({ ligand: id });
+      setToolQuery({ ligand: id, compare:null, metric:null, min:null, max:null });
       show(id);
       announce(id);
       if (b.classList.contains('sv-srow')) {
@@ -355,6 +379,8 @@ const datasetLd = {
   window.addEventListener('popstate', restoreView);
   window.addEventListener('hashchange', restoreView);
   restoreView();
+  const table = document.querySelector<HTMLTableElement>('#selectivity-values')!;
+  assayView(table, table.dataset.default);
   const anchoredFigure = document.getElementById(window.location.hash.slice(1));
   if (anchoredFigure?.id.startsWith('fig-selectivity-') && anchoredFigure.getClientRects().length) {
     anchoredFigure.scrollIntoView();

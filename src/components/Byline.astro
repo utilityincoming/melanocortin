@@ -59,6 +59,8 @@ const bibtex = [
     )) {
       if (control.value) url.searchParams.set(control.dataset.viewParam!, control.value);
     }
+    const study = document.querySelector<HTMLElement>('#study');
+    new URLSearchParams(study?.dataset.view).forEach((value, key) => url.searchParams.set(key, value));
     const sort = document.querySelector<HTMLElement>("[data-key][aria-sort]");
     if (sort) {
       url.searchParams.set("sort", sort.dataset.key!);
