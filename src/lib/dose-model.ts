@@ -1,7 +1,7 @@
 const T = 12, STEPS = 120, THRESH = 55;
 const P = { x0: 48, x1: 704, y0: 16, y1: 324 };
 const X = (t: number) => P.x0 + (t / T) * (P.x1 - P.x0);
-const Y = (c: number) => P.y0 + (1 - Math.min(c, 100) / 100) * (P.y1 - P.y0);
+const Y = (c: number) => P.y0 + (1 - c / 160) * (P.y1 - P.y0);
 
 interface Route { key: string; ka?: number; ke?: number; F?: number; implant?: boolean; target: number; scale?: number; }
 export const modelRoutes: Route[] = [
@@ -21,7 +21,7 @@ for (const r of modelRoutes) {
   for (let i = 0; i <= STEPS; i++) m = Math.max(m, rawAt(r, (T * i) / STEPS));
   r.scale = r.target / m;
 }
-const concAt = (r: Route, t: number, dose: number) => rawAt(r, t) * r.scale! * dose;
+export const concAt = (r: Route, t: number, dose: number) => rawAt(r, t) * r.scale! * dose;
 
 export function pathFor(r: Route, dose: number) {
   let d = '';
@@ -32,10 +32,11 @@ export function pathFor(r: Route, dose: number) {
   return d;
 }
 
-function loadFor(peak: number): [string, string] {
-  if (peak < THRESH) return ['Low', 'load-low'];
-  if (peak < THRESH * 1.35) return ['Moderate', 'load-mod'];
-  return ['High', 'load-high'];
+export function samples(r: Route, multiplier: number) {
+  return Array.from({ length: STEPS + 1 }, (_, i) => {
+    const t = T * i / STEPS;
+    return [t, concAt(r, t, multiplier)] as const;
+  });
 }
 
 export function results(r: Route, dose: number) {
@@ -45,6 +46,5 @@ export function results(r: Route, dose: number) {
     peak = Math.max(peak, c);
     if (c >= THRESH) above += T / STEPS;
   }
-  const [label, cls] = loadFor(peak);
-  return { peak: Math.round(peak) + '%', above: above > 0 ? above.toFixed(1) + ' h' : '—', label, cls };
+  return { peak: Math.round(peak) + '%', above: above.toFixed(1) + ' h' };
 }

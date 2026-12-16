@@ -112,6 +112,28 @@ try {
     await open(route);
     for (const selector of selectors) assert.ok(await page.locator(selector).first().isVisible(), selector);
   }
+  await page.emulateMedia({ media: 'screen' });
+  for (const route of ['/selectivity','/binding-matrix','/dose-curve']) {
+    const dose = route === '/dose-curve';
+    const choices = dose ? 'bolus,oral' : 'bremelanotide,setmelanotide';
+    await open(route + '?compare=' + choices + (dose ? '&dose=2' : '&metric=pKi'));
+    const table = dose ? '#routes' : route === '/selectivity' ? '#selectivity-values' : '#binding-values';
+    await page.locator(table + ' .sort-column').first().press('Enter');
+    await page.reload();
+    assert.equal(await page.locator(table + ' tbody tr:visible').count(), 2);
+    assert.equal(await page.locator('#study input:checked').count(), 2);
+    if (dose) assert.equal(await page.locator('#peak-bolus').innerText(), '156%');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+    const csv = await (await import('node:fs/promises')).readFile(await download.path(), 'utf8');
+    assert.ok(csv.includes(dose ? '2026.1' : '2026.3.1'));
+    assert.ok(csv.includes(dose ? 'dose-model-note' : 'pubmed.ncbi.nlm.nih.gov'));
+    assert.equal(csv.split('\r\n').length, dose ? 244 : 10);
+    await page.locator('#study input[name=min]').fill('999');
+    await page.locator('#study input[name=min]').press('Tab');
+    assert.equal(await page.locator(table + ' tbody tr:visible').count(), 0);
+    await page.locator('#study button[type=reset]').click();
+    assert.ok(await page.locator(table + ' tbody tr:visible').count());
+  }
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(new URL('/dose-curve', base).href);
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
