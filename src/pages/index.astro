@@ -3,7 +3,6 @@ import Byline from '../components/Byline.astro';
 import AssayGloss from '../components/AssayGloss.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroAbstractArt from '../components/art/HeroAbstractArt.astro';
-import ArtMark from '../components/art/ArtMark.astro';
 import PomcAnatomicalAtlas from '../components/home/PomcAnatomicalAtlas';
 import ScientificFigure from '../components/home/ScientificFigure.astro';
 import { figureSources } from '../components/home/figureSources';
@@ -15,102 +14,72 @@ import '../components/home/editorial.css';
 import ToolMiniExhibits from '../components/home/ToolMiniExhibits';
 import PomcSequenceMap from '../components/home/PomcSequenceMap';
 import PipelinePreviewStrip from '../components/home/PipelinePreviewStrip';
-import SiteIndex from '../components/SiteIndex.astro';
+import { pipeline, stageLabel } from '../data/pipeline';
 import { siteGroups } from '../data/siteindex';
-
-const receptors = [
-  { id: 'MC1R', note: 'Skin & hair pigmentation' },
-  { id: 'MC2R', note: 'Adrenal cortisol (the ACTH receptor)' },
-  { id: 'MC3R', note: 'Energy balance & inflammation' },
-  { id: 'MC4R', note: 'Appetite & body weight' },
-  { id: 'MC5R', note: 'Exocrine gland function' },
-];
 
 const clinicalExamples = [
   {
-    status: 'FDA-approved treatment',
-    title: 'The skin remembers light',
-    body: 'Pigment is part of how skin adapts to its environment. MC1R gives medicine a way into that response. For adults with erythropoietic protoporphyria, the benefit of afamelanotide can be measured in a human unit: more time in direct sunlight without pain.',
+    title: 'How does skin respond to sunlight?',
+    drug: 'Afamelanotide',
     receptor: 'MC1R' as const,
     figure: { id: 'fig-skin-photoprotection', caption: 'Eumelanin granules form protective caps over epidermal cell nuclei.', sources: [figureSources.pigmentation, figureSources.skin] },
     href: '/afamelanotide',
-    cta: 'Explore afamelanotide',
   },
   {
-    status: 'Investigational',
-    title: 'The quiet architecture of hormones',
-    body: 'ACTH carries an instruction the adrenal gland reads through MC2R. In classic congenital adrenal hyperplasia, excess ACTH drives excess androgen production. Atumelnant is being studied to see whether blocking MC2R can reduce that burden.',
+    title: 'How does ACTH control cortisol?',
+    drug: 'Atumelnant',
     receptor: 'MC2R' as const,
     figure: { id: 'fig-adrenal-blockade', caption: 'Atumelnant blocks ACTH signaling at adrenal MC2R.', sources: [figureSources.adrenal] },
     href: '/atumelnant',
-    cta: 'Explore MC2R blockade',
   },
   {
-    status: 'FDA-approved treatment',
-    title: 'Beyond the body’s usual range',
-    body: 'A drug can change the strength, duration, or selectivity of signaling. In certain rare forms of obesity, setmelanotide activates MC4R directly, engaging the satiety pathway downstream of disrupted signaling.',
+    title: 'How does the brain regulate appetite?',
+    drug: 'Setmelanotide',
     receptor: 'MC4R' as const,
     figure: { id: 'fig-appetite-circuit', caption: 'Setmelanotide activates MC4R downstream of disrupted appetite signaling.', sources: [figureSources.appetite] },
     href: '/setmelanotide',
-    cta: 'Explore setmelanotide',
   },
-];
+].map(example => {
+  const program = pipeline.find(entry => entry.href === example.href);
+  if (!program) throw new Error(`Missing pipeline record for ${example.href}`);
+  return { ...example, stage: stageLabel(program) };
+});
 
 const tools = [
   {
+    question: 'Which receptors does a ligand activate or block?',
     preview: 'explorer' as const,
     href: '/explorer',
     caption: 'Receptor activity across three ligand profiles.',
     sources: [{ label: 'Receptor–ligand evidence', url: '/explorer' }, figureSources.adrenal],
     title: 'Receptor–ligand explorer',
-    body: 'Map which peptides and drugs act on which of the five receptors — agonist, antagonist, or inverse agonist — and what each interaction does.',
   },
   {
+    question: 'How selective is a compound?',
     preview: 'selectivity' as const,
     href: '/selectivity',
     caption: 'Log-scale separation between the two strongest measured affinities.',
     sources: [figureSources.binding, figureSources.adrenal],
     title: 'Selectivity visualizer',
-    body: 'Compare the strongest measured receptor affinity with the nearest measured off-target affinity.',
   },
   {
+    question: 'Where was an affinity value measured?',
     preview: 'binding-matrix' as const,
     href: '/binding-matrix',
     caption: 'Reported assay values for four ligands across five receptors.',
     sources: [figureSources.binding],
     title: 'The binding matrix',
-    body: 'Every affinity value, receptor by receptor and ligand by ligand — each number traceable to the source it came from.',
   },
   {
+    question: 'How does release rate affect peak concentration?',
     preview: 'dose-curve' as const,
     href: '/dose-curve',
     caption: 'Illustrative concentration curves as drug release slows.',
     sources: [{ label: 'Model assumptions', url: '/dose-curve' }, figureSources.pk],
     title: 'Dose & side-effect model',
-    body: 'Compare how fast and slow release change peak concentration relative to an illustrative nausea threshold.',
   },
 ];
 
-const pillars = [
-  {
-    href: '/system',
-    kicker: 'Start here',
-    title: 'The melanocortin system',
-    body: 'Follow how POMC is cleaved into α-, β-, and γ-MSH and ACTH, and how endogenous antagonists counterbalance receptor signaling.',
-  },
-  {
-    href: '/receptors',
-    kicker: 'Five targets',
-    title: 'MC1R through MC5R',
-    body: 'Examine MC1R through MC5R — tissue distribution, endogenous ligands, downstream cAMP signaling, and loss-of-function phenotypes.',
-  },
-  {
-    href: '/therapeutics',
-    kicker: 'Clinical translation',
-    title: 'Therapeutics & the pipeline',
-    body: 'Review approved drugs and investigational candidates, from injectable peptides to oral and gut-restricted small molecules.',
-  },
-];
 const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 ---
 
@@ -118,256 +87,131 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
   title="Melanocortin science | Peptides, receptors and therapies"
   description="An independent guide to POMC peptides and the five melanocortin receptors, with interactive maps, drug profiles and links to primary research."
 >
-  <!-- Hero -->
-  <section class="home-figures pillar-intro home-intro mx-auto max-w-6xl px-6 pt-12 pb-10 lg:pt-20 lg:pb-16">
-    <div class="home-lede">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-        POMC → MC1R–MC5R · Melanocortin Science
-      </p>
-      <h1 class="mt-5 max-w-3xl text-balance font-serif text-4xl leading-[1.1] font-semibold tracking-tight sm:text-6xl">
-        The melanocortin system
-      </h1>
-      <p class="page-lede">The melanocortin system is a signaling network that connects POMC-derived peptides to five receptors involved in pigmentation, adrenal function and appetite.</p>
-      <Byline title="The melanocortin system" />
-    </div>
-    <div class="pillar-visual">
-      <HeroAbstractArt />
-    </div>
-    <div class="home-intro-links flex flex-wrap items-center gap-3">
-      <a
-        href="/system"
-        class="ui-sans rounded-md border border-[var(--accent-strong)] bg-[var(--accent-soft)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-strong)] no-underline hover:bg-[var(--bg-elevated)]"
-      >
-        Explore the biology
-      </a>
-      <a
-        href="/pipeline"
-        class="ui-sans rounded-md border border-[var(--border)] px-5 py-2.5 text-sm font-medium no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-      >
-        Follow the clinical pipeline
-      </a>
-    </div>
-  </section>
+  <div class="home-figures mx-auto max-w-5xl px-5 sm:px-6">
+    <section class="grid items-center gap-6 py-9 md:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+      <div>
+        <p class="label">A guide to melanocortin biology</p>
+        <h1 class="mt-4 font-serif text-[clamp(2rem,5vw,3.3rem)] leading-[1.06] font-semibold tracking-tight">
+          The melanocortin system
+        </h1>
+        <p class="page-lede">The melanocortin system is a signaling network that connects POMC-derived peptides to five receptors involved in pigmentation, adrenal function and appetite.</p>
+        <div class="routes mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+          <a href="/system">Overview</a>
+          <a href="/pipeline">Pipeline</a>
+          <a href="#section-explore-the-receptor-data">Tools</a>
+        </div>
+        <Byline title="The melanocortin system" />
+      </div>
+      <div class="pillar-visual mx-auto w-full max-w-md">
+        <HeroAbstractArt />
+      </div>
+    </section>
 
-  <!-- Receptors strip -->
-  <section class="border-y border-[var(--border)] bg-[var(--bg-elevated)]">
-    <div class="mx-auto grid max-w-5xl grid-cols-2 divide-x divide-y divide-[var(--border)] px-0 sm:grid-cols-5 sm:divide-y-0">
-      {
-        receptors.map((r) => (
-          <a
-            href={`/receptors/${r.id.toLowerCase()}`}
-            class="group flex flex-col gap-1 px-6 py-7 no-underline transition-colors hover:bg-[var(--accent-soft)]"
-          >
-            <span class="font-mono text-lg font-semibold tracking-tight group-hover:text-[var(--accent)]">
-              {r.id}
-            </span>
-            <span class="text-xs leading-snug text-[var(--text-muted)]">{r.note}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Explore interactively -->
-  <section class="home-figures mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Explore the data</p>
-    <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight">Explore the receptor data</h2>
-    <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      Compare receptor activity, cited binding measurements, and illustrative concentration profiles.
-    </p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2">
-      {
-        tools.map((t, index) => (
-          <article class="plate flex min-w-0 flex-col gap-3 p-4 sm:p-6">
-            <div class="flex items-center gap-4">
-              <ArtMark kind={`tool-${t.preview}`} />
-              <h3 class="font-serif text-xl font-semibold tracking-tight">{t.title}</h3>
+    <section class="chapter" id="section-from-signal-to-treatment">
+      <h2 class="label" id="section-what-changes-when-we-change-the-signal">Receptors in clinical research</h2>
+      <div class="mt-6 grid gap-7 md:grid-cols-3 md:gap-10">
+        {clinicalExamples.map(example => (
+          <div class="flex flex-col">
+            <h3 class="mb-3 font-serif text-2xl leading-tight text-balance">
+              {example.title}
+            </h3>
+            <div class="routes mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <a href={`/receptors/${example.receptor.toLowerCase()}`} class={`receptor font-mono font-semibold ${example.receptor.slice(0, 3).toLowerCase()}`}>{example.receptor}</a>
+              <a href={example.href}>{example.drug} · {example.stage}</a>
             </div>
-            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{t.body}</p>
-            {t.preview === 'binding-matrix' && <AssayGloss />}
-            <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
-              caption={t.caption} sources={t.sources}>
-              <ToolMiniExhibits tool={t.preview} />
-            </ScientificFigure>
-            <a href={t.href} aria-label={`Open the tool → ${t.title}`} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">
-              Open the tool →
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="section-explore-the-receptor-data" class="chapter">
+      <h2 class="label mb-4">Research tools</h2>
+      <ul class="routes divide-y divide-[var(--border)]">
+        {tools.map(tool => (
+          <li>
+            <a class="grid items-baseline gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-5" href={tool.href}>
+              <span class="font-serif text-xl leading-snug text-[var(--text)]">{tool.question}</span>
+              <span class="text-sm">{tool.title}</span>
             </a>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <!-- How one precursor reaches five receptors: the cited anatomical atlas -->
-  <section class="home-figures mx-auto max-w-5xl px-6 pt-20" aria-labelledby="atlas-title">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">The mechanism</p>
-    <h2 id="atlas-title" class="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight">
-      How does one precursor reach five receptors?
-    </h2>
-    <div class="mx-auto mt-8 max-w-2xl">
-      <ScientificFigure id="fig-pomc-cleavage" number={1} title="An anatomical atlas of POMC cleavage"
-        caption="Tissue-specific POMC processing routes ACTH to the adrenal cortex and α-MSH to skin and hypothalamic receptors."
-        sources={[figureSources.processing, figureSources.harno, figureSources.sequence]}>
-        <PomcAnatomicalAtlas />
-      </ScientificFigure>
-    </div>
-  </section>
-
-  <!-- Why now: the clinical translation -->
-  <section class="home-figures mx-auto grid max-w-5xl items-start gap-8 px-6 py-20 md:grid-cols-2">
-    <div>
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Why now</p>
-      <h2 class="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight">
-        From basic endocrinology to a clinical drug class.
-      </h2>
-      <p class="mt-4 max-w-2xl leading-relaxed text-[var(--text-muted)]">
-        The receptors were cloned long before they could be drugged selectively:
-        early agonists hit several receptors at once, so nausea and pigmentation
-        came with the dose. Medicinal chemistry has since narrowed that spread —
-        receptor-selective peptides, oral small molecules,{' '}
-        <a href="/biased-agonism" class="text-[var(--accent)] underline decoration-dotted">biased agonists and tissue-restricted delivery</a>{' '}
-        — expanding the range of clinical programs.
-      </p>
-      <p class="mt-4 max-w-2xl leading-relaxed text-[var(--text-muted)]">
-        The FDA approved three modern melanocortin therapies in 2019–2020: afamelanotide and
-        bremelanotide in 2019, and setmelanotide in 2020. The{' '}
-        <a href="/pipeline" class="text-[var(--accent)] underline decoration-dotted">pipeline</a>{' '}
-        tracks four FDA-approved therapies in total, including repository corticotropin, first approved in 1952.
-      </p>
-    </div>
-    <ScientificFigure id="fig-receptor-profiles" number={2} title="From broad receptor engagement to targeted drugs"
-      caption="Qualitative comparison of early broad-acting peptides and modern receptor-focused drugs."
-      sources={[figureSources.binding, figureSources.adrenal]}>
-      <ScaffoldProfiles />
-    </ScientificFigure>
-  </section>
-  <!-- Clinical examples -->
-  <section class="home-figures mx-auto max-w-5xl px-6 py-20">
-    <h2 class="max-w-3xl font-serif text-3xl font-semibold tracking-tight">
-      What changes when we change the signal?
-    </h2>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      {
-        clinicalExamples.map((example, index) => (
-          <article class="plate flex min-w-0 flex-col p-5">
-            <ArtMark kind={`clinical-${example.receptor.toLowerCase()}`} />
-            <span class="mt-4 font-mono text-xs uppercase tracking-wide text-[var(--accent)]">
-              {example.status}
-            </span>
-            <h3 class="mt-2 font-serif text-xl font-semibold">{example.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{example.body}</p>
-            <div class="mb-3 mt-4">
-              <ScientificFigure {...example.figure} number={index + 3} title={example.title}>
-                <ClinicalStoryArt receptor={example.receptor} />
+    <section class="chapter" aria-labelledby="atlas-title">
+      <h2 class="label mb-4" id="atlas-title">Figures and interactive previews</h2>
+      <details class="collection">
+        <summary>POMC processing and receptor profiles</summary>
+        <div class="mx-auto grid max-w-2xl gap-8 py-5">
+          <ScientificFigure id="fig-pomc-cleavage" number={1} title="An anatomical atlas of POMC cleavage"
+            caption="Tissue-specific POMC processing routes ACTH to the adrenal cortex and α-MSH to skin and hypothalamic receptors."
+            sources={[figureSources.processing, figureSources.harno, figureSources.sequence]}>
+            <PomcAnatomicalAtlas />
+          </ScientificFigure>
+          <ScientificFigure id="fig-receptor-profiles" number={2} title="From broad receptor engagement to targeted drugs"
+            caption="Qualitative comparison of early broad-acting peptides and modern receptor-focused drugs."
+            sources={[figureSources.binding, figureSources.adrenal]}>
+            <ScaffoldProfiles />
+          </ScientificFigure>
+          <ScientificFigure id="fig-pomc-sequence" number={7} title="POMC sequence and cleavage sites"
+            caption="Selected peptides and cleavage sites on the 241-residue chain after signal peptide removal."
+            sources={[figureSources.sequence, figureSources.processing]}>
+            <PomcSequenceMap />
+          </ScientificFigure>
+        </div>
+      </details>
+      <details class="collection" id="section-from-basic-endocrinology-to-a-clinical-drug-class">
+        <summary>Clinical mechanisms and drug development</summary>
+        <div class="grid gap-6 py-5 md:grid-cols-3">
+          {clinicalExamples.map((example, index) => (
+            <ScientificFigure {...example.figure} number={index + 3} title={example.title}>
+              <ClinicalStoryArt receptor={example.receptor} />
+            </ScientificFigure>
+          ))}
+        </div>
+        <div class="py-5">
+          <ScientificFigure id="fig-clinical-pipeline" number={6} title="Selected melanocortin clinical programs"
+            caption="Furthest clinical stage reached for nine selected programs." sources={[figureSources.pipeline]}>
+            <PipelinePreviewStrip />
+          </ScientificFigure>
+        </div>
+      </details>
+      <details class="collection">
+        <summary>Binding, selectivity and concentration curves</summary>
+        <div class="grid gap-8 py-5 md:grid-cols-2">
+          {tools.map((t, index) => (
+            <div class="min-w-0">
+              <h3 class="mb-3 font-serif text-xl"><a class="quiet" href={t.href}>{t.title}</a></h3>
+              {t.preview === 'binding-matrix' && <AssayGloss />}
+              <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
+                caption={t.caption} sources={t.sources}>
+                <ToolMiniExhibits tool={t.preview} />
               </ScientificFigure>
             </div>
-            <a href={example.href} class="mt-auto self-start text-sm font-medium text-[var(--accent)]">{example.cta} →</a>
-          </article>
-        ))
-      }
-    </div>
-    <div class="mt-8">
-      <ScientificFigure id="fig-clinical-pipeline" number={6} title="Selected melanocortin clinical programs"
-        caption="Furthest clinical stage reached for nine selected programs." sources={[figureSources.pipeline]}>
-        <PipelinePreviewStrip />
-      </ScientificFigure>
-    </div>
-    <p class="mt-8 max-w-2xl leading-relaxed text-[var(--text)]">
-      Melanocortin pharmacology is still early, which is when an accurate map
-      matters most. The{' '}
-      <a href="/pipeline" class="text-[var(--accent)] underline decoration-dotted">live pipeline</a>{' '}
-      tracks every active program by phase and primary source.
-    </p>
-    <h3 class="mt-12 font-serif text-2xl font-semibold">What would it mean to get a function back?</h3>
-    <p class="mt-3 max-w-2xl leading-relaxed text-[var(--text-muted)]">
-      More time in daylight. Less of the day organized around an endocrine
-      disorder. The path toward cure begins with a question specific to each
-      disease. What could a patient get back, and how long could they keep it?
-    </p>
-    <a href="/pipeline" class="mt-4 inline-block text-[var(--accent)] quiet">
-      Track the evidence →
-    </a>
-  </section>
+          ))}
+        </div>
+      </details>
+    </section>
 
-  <!-- Pillars -->
-  <section class="mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20">
-    <h2 class="font-serif text-2xl font-semibold tracking-tight">From signal to treatment</h2>
-    <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      Broad overviews with citations and links to the underlying evidence for the
-      system, the five receptors, and the drugs built on them.
-    </p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-3">
-      {
-        pillars.map((p) => (
-          <a
-            href={p.href}
-            class="plate group flex flex-col p-6 no-underline"
-          >
-            <span class="font-mono text-xs uppercase tracking-[0.15em] text-[var(--accent)]">
-              {p.kicker}
-            </span>
-            <span class="mt-3 font-serif text-xl font-semibold tracking-tight">{p.title}</span>
-            <span class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{p.body}</span>
-            <span class="mt-4 text-sm font-medium text-[var(--accent)]">Read →</span>
-          </a>
-        ))
-      }
-    </div>
-    <div class="home-figures mt-8">
-      <ScientificFigure id="fig-pomc-sequence" number={7} title="POMC sequence and cleavage sites"
-        caption="Selected peptides and cleavage sites on the 241-residue chain after signal peptide removal."
-        sources={[figureSources.sequence, figureSources.processing]}>
-        <PomcSequenceMap />
-      </ScientificFigure>
-    </div>
-  </section>
-
-  <!-- Every page: the full index -->
-  <section class="mx-auto max-w-5xl border-t border-[var(--border)] px-6 py-20" aria-labelledby="site-index">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">The whole map</p>
-    <h2 id="site-index" class="mt-3 font-serif text-2xl font-semibold tracking-tight">
-      Browse the reference
-    </h2>
-    <p class="mt-2 max-w-2xl text-[var(--text-muted)]">
-      {indexCount} pages, each one cited: the system, the five receptors,
-      the peptides that ride them, the drugs built on them, and the data that
-      underpins every claim.
-    </p>
-    <SiteIndex variant="full" collapsible />
-    <p class="mt-10 text-sm">
-      <a href="/directory" class="font-medium text-[var(--accent)]">Browse the complete site index ({indexCount} pages, one list) →</a>
-    </p>
-  </section>
-
-  <!-- Editorial promise -->
-  <section class="mx-auto max-w-5xl px-6 pb-4">
-    <div class="border-l-2 border-[var(--accent)] py-1 pl-6">
-      <h2 class="font-serif text-xl font-semibold tracking-tight">Reverent on the science. Skeptical on the page.</h2>
-      <p class="mt-3 max-w-2xl leading-relaxed text-[var(--text)]">
-        Every page identifies its author and shows when it was updated.
-        Clinical claims link to their sources, and emerging or contested findings
-        are identified as such.
-      </p>
-      <p class="mt-4 text-sm text-[var(--text-muted)]">
-        This is an educational resource, not medical advice.{' '}
-        <a href="/about" class="quiet">Read the editorial standards →</a>
-      </p>
-    </div>
-  </section>
+    <section id="site-index" class="chapter routes flex flex-wrap items-center justify-between gap-5">
+      <h2 class="font-serif text-2xl" id="page-search"><a href="/directory#page-search">Search all {indexCount} pages</a></h2>
+      <a class="text-sm" id="section-reverent-on-the-science-skeptical-on-the-page" href="/about">Editorial standards</a>
+    </section>
+  </div>
   <script>import "../components/home/interactions";</script>
 </BaseLayout>
 
 <style>
-  @media (min-width: 40rem) {
-    .home-intro .pillar-visual {
-      inline-size: min(100%, 28rem);
-      justify-self: center;
-    }
+  .chapter { border-top: 1px solid var(--border); padding-block: 2rem; }
+  .label { color: var(--accent-strong); font: 600 .75rem/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .routes a { min-height: 1.5rem; color: var(--accent-strong); }
+  .routes .receptor { color: var(--receptor); }
+  .routes > a::after, .routes h2 a::after, .routes li span:last-child::after {
+    content: ''; display: inline-block; width: .45em; height: .45em; margin-left: .5em;
+    border-top: 1.5px solid; border-right: 1.5px solid; transform: translateY(-.08em) rotate(45deg);
   }
-
-  @media (min-width: 64rem) {
-    .home-intro .pillar-visual { grid-column: 2; grid-row: 1 / span 2; }
-    .home-lede { align-self: end; }
-    .home-intro-links { align-self: start; }
-  }
+  a:is(:hover, :focus-visible), summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .collection + .collection { border-top: 1px solid var(--border); }
+  .collection > summary { cursor: pointer; padding-block: .9rem; font: 1.25rem/1.4 var(--font-serif); }
+  .collection > summary::marker { color: var(--accent-strong); font-size: .7em; }
 </style>
