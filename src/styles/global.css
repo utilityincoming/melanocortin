@@ -474,3 +474,8 @@ a.evidence-grade:is(:hover, :focus-visible) { background: var(--accent-soft); }
 .evidence-note details { margin-block: .25rem; }
 .evidence-note small { display: block; color: var(--text-muted); font-size: .82rem; }
 @media print { #grade-tip { display: none; } }
+.sort-column { min-height: 2rem; cursor: pointer; text-align: start; color: var(--accent-strong); text-decoration: underline; }
+.sort-column::after { content: ' ↕'; }
+[aria-sort=ascending] .sort-column::after { content: ' ↑'; }
+[aria-sort=descending] .sort-column::after { content: ' ↓'; }
+td.filtered-out::after { content:'Filtered'; font-size:.8rem; color:var(--text-muted); }
