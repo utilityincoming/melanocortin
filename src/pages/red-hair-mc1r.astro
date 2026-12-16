@@ -74,15 +74,11 @@ const references = [
     { name: 'Red hair', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Red_hair'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'MC1R is the receptor on melanocytes that chooses the pigment: eumelanin when the signal is strong, pheomelanin when it is weak.',
-      'The strong loss-of-function alleles — the “R” series, classically R151C, R160W and D294H — are the genetic core of red hair, sun-sensitive fair skin and freckling.',
-      'Weaker “r” alleles (V60L, V92M, R163Q) shift the same traits modestly. One strong allele often freckles without reddening the hair; two strong alleles are the usual red-hair genotype.',
-      'Several R alleles fail by never reaching the cell surface in normal amounts, so α-MSH is present and still cannot signal.',
-      'The same variants raise melanoma risk beyond what fair skin explains. A separate page covers the pain and anesthesia findings. POMC deficiency causes red hair by a different break: no ligand, not a broken receptor.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'Variants in MC1R are associated with red hair and fair skin.'],
+    [3, 'Some variants reduce the amount of receptor at the cell surface.'],
+    [4, 'Reduced MC1R signaling shifts pigment production toward pheomelanin.'],
+  ]} />
 
   <p>
     <a href="/receptors/mc1r">MC1R</a> is the pigment receptor. <a href="/alpha-msh">α-MSH</a>,

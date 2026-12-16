@@ -105,15 +105,11 @@ const references = [
     { name: 'ACTH receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/ACTH_receptor'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'Congenital adrenal hyperplasia (CAH) is an inherited block in cortisol synthesis — in the great majority of cases, a deficiency of the enzyme 21-hydroxylase.',
-      'Without cortisol the pituitary loses its feedback brake and pours out ACTH, the melanocortin that drives the adrenal through MC2R.',
-      'The over-driven gland enlarges and diverts its backed-up steroid precursors into androgens — the cause of most of the condition’s long-term problems.',
-      'Standard care replaces the missing hormones, but quieting ACTH often takes more glucocorticoid than the body would naturally make.',
-      'Two newer strategies aim at the signal itself: a CRF1 antagonist that lowers ACTH release (approved 2024) and an MC2R antagonist that blocks ACTH at the adrenal (in Phase 3, not approved).',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'The most common form involves 21-hydroxylase deficiency.'],
+    [2, 'Reduced cortisol feedback raises ACTH and promotes adrenal androgen production.'],
+    [5, 'A Phase 3 trial examined crinecerfont in adults with the classic form.'],
+  ]} />
 
   <p>
     Most of the conditions on this site are about a melanocortin signal that is missing.{' '}

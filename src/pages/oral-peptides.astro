@@ -96,13 +96,11 @@ const references = [
     { name: 'Bioavailability', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Bioavailability'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'A protein can survive digestion and still have difficulty crossing the gut lining.',
-      'Researchers are studying ways to protect proteins inside tiny lipid particles. Another approach uses a swallowed device to deliver proteins directly into the stomach wall.',
-      'For a peptide designed to act in the colon, low blood levels can fit the delivery goal. Clinical benefit is a separate question.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [4, 'Digestive enzymes can break down a peptide before it reaches its target.'],
+    [1, 'Transport across the intestinal lining also limits systemic exposure.'],
+    [5, 'The oral PL-8177 formulation aims to deliver peptide locally in the colon.'],
+  ]} />
 
   <p>
     Imagine two studies of a swallowed medicine. In one, researchers look for an antibody
