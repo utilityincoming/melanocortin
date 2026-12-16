@@ -268,7 +268,6 @@ p sup a {
   font-size: clamp(1.125rem, 1rem + .5vw, 1.25rem);
   line-height: 1.7;
   color: var(--text);
-  text-wrap: pretty;
 }
 
 /* Opening plates and scientific schematics share the same paper and ink. */
@@ -289,12 +288,16 @@ p sup a {
 
 @media (width < 64rem) {
   .pillar-intro {
+    display: block;
     max-width: 45rem;
     margin-inline: auto;
   }
 }
 
+.pillar-intro > * + * { margin-block-start: 1.5rem; }
+
 @media (min-width: 64rem) {
+  .pillar-intro > * + * { margin-block-start: 0; }
   .pillar-intro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   }
@@ -436,6 +439,9 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
   :root { --font-serif: ui-serif, Georgia, Cambria, serif; }
   #fig-development-stages > div { contain-intrinsic-block-size: auto 220px; }
   .home-figures article { contain-intrinsic-block-size: auto 580px; }
+  /* Reserve each card independently as the one-column layout streams in. */
+  .home-intro ~ section > .grid > article { contain: layout style; }
+  .home-intro .pillar-visual { margin-inline: auto; }
 }
 .page-source-count { color: var(--provenance); text-decoration: underline; }
 

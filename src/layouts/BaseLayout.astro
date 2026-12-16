@@ -215,10 +215,10 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="min-h-screen">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <Nav />
-    <main id="main-content" tabindex="-1" class="flex-1">
+    <main id="main-content" tabindex="-1">
       {crumbs.length > 1 && !reading.hasCrumbs && <nav class="crumb-trail" aria-label="Breadcrumb">{crumbs.map((c,i) => <>{i > 0 && ' › '}{i + 1 === crumbs.length ? <span aria-current="page">{c.name}</span> : <a href={new URL(c.url).pathname}>{c.name}</a>}</>)}</nav>}
       {isArticle && reading.headings.length > 1 && <ReadingNav headings={reading.headings} />}
       <Fragment set:html={reading.html} />
