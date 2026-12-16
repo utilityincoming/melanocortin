@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import ClinicalGuideLink from '../components/ClinicalGuideLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Byline from '../components/Byline.astro';
@@ -185,6 +186,11 @@ const references = [
       and discontinued programs that shaped the field. Expected dates reflect plans at the time of the cited reports.
     </p>
     <Byline title="The melanocortin pipeline" updated={snapshotYear} />
+  <KeyTakeaways items={[
+    [3, 'Rhythm reported US approval of setmelanotide for acquired hypothalamic obesity.'],
+    [4, 'The reported regulatory milestone for dersimelagon was acceptance of an application for review.'],
+    [6, 'Crinetics reported the start of a Phase 3 trial of atumelnant in congenital adrenal hyperplasia.'],
+  ]} />
     <ClinicalGuideLink guide="therapeutics" />
     <a href="#pipeline-changelog" class="quiet mt-3 inline-block text-sm">View the pipeline changelog ↓</a>
 

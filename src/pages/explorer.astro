@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import { missingRecord } from '../lib/record-labels';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebAppLd from '../components/WebAppLd.astro';
@@ -42,6 +43,11 @@ const data = {
       <span class="ex-interactive">Select any ligand or receptor to trace the interactions across the system.</span>
     </p>
     <Byline title="Receptor–ligand explorer" updated="2026" visualization />
+  <KeyTakeaways items={[
+    ['/acth', 'ACTH activates the adrenal receptor MC2R.'],
+    ['/alpha-msh', 'α-MSH activates several receptor subtypes.'],
+    ['/agrp', 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],
+  ]} />
 
     <!-- Legend -->
     <ul class="ex-legend not-prose mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
@@ -110,6 +116,13 @@ const data = {
          non-live so it is not re-read in full on every click. -->
     <p id="ex-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
+    <details class="my-6">
+      <summary>All ligand and receptor notes</summary>
+      <dl>
+        {ligands.map(l => <><dt>{l.href ? <a href={l.href}>{l.name}</a> : l.name}</dt><dd>{l.note}</dd></>)}
+        {receptorsLite.map(r => <><dt><a href={`/receptors/${r.id.toLowerCase()}`}>{r.id}</a></dt><dd>{r.fn}</dd></>)}
+      </dl>
+    </details>
     <!-- Detail panel -->
     <div
       id="ex-detail"

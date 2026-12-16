@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../../../components/KeyTakeaways.astro';
 import AssayGloss from '../../../components/AssayGloss.astro';
 import { bindingRows } from '../../../data/binding';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,7 +23,7 @@ const { rid, tag, binders, selectiveFor } = view;
 
 const title = `${rid} selectivity — melanocortin assay records`;
 const description = `Cited assay measurements at ${rid} (${tag}), with endpoint, species, and any matched-panel affinity comparisons.`;
-const lead = `The matrix contains ${binders.length} records at ${rid}. Each entry retains its assay metric and receptor species.`;
+const lead = `The ${rid} profile is an assay index that compares ligand measurements at this receptor.`;
 
 const cited = bindingRows.flatMap(row => {
   const cell = row.cells[rid];
@@ -51,6 +52,11 @@ const cited = bindingRows.flatMap(row => {
     <p class="mt-1 font-mono text-sm text-[var(--text-muted)]">{meta.name} · {tag}</p>
     <p class="page-lede">{lead}</p>
     <Byline title={`${rid}: ligand selectivity`} updated="2026" />
+    <KeyTakeaways items={[
+      [`/receptors/${meta.slug}`, `${rid} is associated with ${tag}.`],
+      ['#fig-receptor-measurements', `The index includes ${binders.length} ligand ${binders.length === 1 ? 'record' : 'records'}.`],
+      [`/binding-matrix#cell-${binders[0].id}-${rid}`, `${binders[0].name} has a reported ${binders[0].metric} of ${binders[0].nm} at the ${binders[0].receptorSpecies} receptor.`],
+    ]} />
     <AssayGloss />
 
     <!-- Most selective for this receptor -->

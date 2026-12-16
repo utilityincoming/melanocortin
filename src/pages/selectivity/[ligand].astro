@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../../components/KeyTakeaways.astro';
 import AssayGloss from '../../components/AssayGloss.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Byline from '../../components/Byline.astro';
@@ -17,11 +18,9 @@ const { l } = Astro.props as Props;
 const primaryRow = l.rows.find(r => r.primary);
 const boundRows = l.rows.filter(r => r.has);
 const title = `${l.name}: melanocortin receptor selectivity`;
-const lead = l.window && primaryRow
-  ? `In a matched human Kᵢ binding panel, ${l.name} showed its strongest measured affinity at ${l.primary} (${primaryRow.nm}), with a ${l.windowDisplay} separation from ${l.secondRid}.`
-  : l.verdict === 'single'
-    ? `${l.name} has one curated value in this matrix: ${boundRows[0].rid}, ${boundRows[0].metric} ${boundRows[0].nm}. Additional comparable receptor measurements are needed for a fold-gap.`
-    : `${l.name} has ${boundRows.length} curated receptor measurements. A fold-gap requires a matched panel with the same receptor species and assay endpoint.`;
+const lead = `The ${l.name} selectivity profile is an assay summary that compares reported measurements across MC1R–MC5R.`;
+const panel = `/binding-matrix?ligand=${l.id}#binding-values`;
+const example = primaryRow ?? boundRows[0];
 const description = `${l.name} across MC1R–MC5R. Review source-linked assay values${l.window ? ` and a ${l.windowDisplay} gap in a matched human binding panel` : ' and the limits of cross-receptor comparison'}.`;
 
 const related = [
@@ -52,6 +51,11 @@ const related = [
     </h1>
     <p class="page-lede">{lead}</p>
     <Byline title={`${l.name}: receptor selectivity`} updated="2026" />
+    <KeyTakeaways items={[
+      [panel, `The matrix includes measurements at ${boundRows.length} of the five receptor subtypes.`],
+      [`/binding-matrix#cell-${l.id}-${example.rid}`, `${example.rid} (${example.receptorSpecies}) has a reported ${example.metric} of ${example.nm}.`],
+      [panel, l.window ? `The two strongest affinities in the matched human panel differ by ${l.windowDisplay}.` : 'The available records do not support a matched human affinity comparison.'],
+    ]} />
     <AssayGloss />
 
     <div class="not-prose mt-8">
