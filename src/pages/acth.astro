@@ -64,15 +64,11 @@ const references = [
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
-  <KeyTakeaways
-    items={[
-      'ACTH is a 39-amino-acid peptide cut from POMC — a full member of the melanocortin family that even contains α-MSH’s active core within its sequence.',
-      'It is the only natural agonist of MC2R, the melanocortin receptor found almost exclusively in the adrenal cortex, where ACTH drives the release of cortisol.',
-      'MC2R cannot work alone — it needs the accessory protein MRAP to reach the cell surface and respond to ACTH, then signals through Gs → cAMP to switch on cortisol synthesis.',
-      'ACTH sits at the end of the hypothalamic–pituitary–adrenal (HPA) stress axis, translating a brain stress signal into an adrenal hormone response.',
-      'Because it is a melanocortin, very high ACTH also activates MC1R and darkens the skin — the bronzing seen in Addison’s disease.',
-    ]}
-  />
+  <KeyTakeaways items={[
+    [1, 'ACTH is a 39-amino-acid peptide derived from POMC.'],
+    [1, 'Pituitary ACTH stimulates cortisol production in the adrenal cortex.'],
+    [3, 'ACTH acts through the melanocortin receptor MC2R.'],
+  ]} />
 
   <p>
     ACTH — adrenocorticotropic hormone — is the melanocortin that got its own job.

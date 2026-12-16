@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import StudyControls from '../components/StudyControls.astro';
 import { modelRoutes, pathFor, results } from '../lib/dose-model';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -47,6 +48,11 @@ const faqs = [
       <a href="/effects" class="text-[var(--accent)] quiet">why melanocortin agonists make you queasy and tan</a>.
     </p>
     <Byline title="Delivery and relative concentration" updated="2026" visualization />
+  <KeyTakeaways items={[
+    ['#dose-model-note', 'The model compares three assumed release profiles.'],
+    ['#routes', 'Peak height and time above the reference line are separate outputs.'],
+    ['#dose-model-note', 'The reference line has no established clinical threshold.'],
+  ]} />
 
     <StudyControls tool="dose" />
     <div class="not-prose mt-8 flex items-center gap-4">

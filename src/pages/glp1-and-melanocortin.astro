@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../components/KeyTakeaways.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import RelatedPages from '../components/RelatedPages.astro';
@@ -60,7 +61,7 @@ const faqs = [
 <PageLayout
   title="From GLP-1 to Melanocortin: How Incretins and MC4R Connect"
   seoTitle="GLP-1 and Melanocortin: How Incretins Connect to MC4R"
-  description="GLP-1 receptor agonists reduce appetite by acting upstream of, or in parallel to, the hypothalamic melanocortin circuit rather than on melanocortin receptors themselves. Here is how leptin, POMC, α-MSH, and MC4R fit into modern metabolic pharmacology."
+  description="GLP-1 receptor agonists are drugs that reduce appetite through neural circuits that overlap with melanocortin pathways."
   seoDescription="GLP-1 drugs act upstream of or parallel to the hypothalamic melanocortin circuit. How leptin, POMC, α-MSH and MC4R fit into metabolic pharmacology."
   kicker="Metabolic Circuitry"
   updated="2026"
@@ -70,6 +71,11 @@ const faqs = [
     { name: 'Pro-opiomelanocortin', type: 'Protein' },
   ]}
 >
+  <KeyTakeaways items={[
+    [1, 'Animal studies implicated arcuate neurons in the response to liraglutide.'],
+    [2, 'POMC neurons supply peptides to central melanocortin circuits.'],
+    [3, 'Setmelanotide trials examined direct MC4R activation in specific genetic forms of obesity.'],
+  ]} />
   <p>
     The GLP-1 era brought hypothalamic appetite biology into mainstream
     medicine. For readers coming from incretin pharmacology, the melanocortin
