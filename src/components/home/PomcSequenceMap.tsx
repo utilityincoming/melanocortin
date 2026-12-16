@@ -1,4 +1,3 @@
-import { useState } from 'react';
 
 // UniProt P01189 coordinates minus the 26-residue signal peptide.
 const residues = 241;
@@ -18,14 +17,14 @@ const modes = ['Pituitary · PC1/3 only', 'Skin & hypothalamus · PC1/3 + PC2'];
 const x = (boundary: number) => origin + boundary / residues * width;
 
 export default function PomcSequenceMap() {
-  const [pc2, setPC2] = useState(false);
   return <div className="plate interactive-figure sequence-preview">
     <h3>Where POMC is cut</h3>
     <div className="preview-controls" role="group" aria-label="Tissue and convertases">
       {modes.map((label, i) => (
-        <button key={label} type="button" aria-pressed={pc2 === Boolean(i)} onClick={() => setPC2(Boolean(i))}>{label}</button>
+        <button key={label} type="button" disabled aria-pressed={!i}>{label}</button>
       ))}
     </div>
+    {[false, true].map(pc2 => <div key={String(pc2)} data-panel="" hidden={pc2}>
     <svg viewBox="0 0 500 107" role="img" aria-label={`241-residue POMC after signal-peptide removal. ${domains.map(d => `${d.name} ${d.start}–${d.end}`).join(', ')}. ${pc2 ? 'PC1/3 and PC2 processing highlighted.' : 'PC1/3 processing highlighted.'}`}>
       <rect className="preview-empty" x={origin} y="31" width={width} height="23" rx="3" />
       {domains.map(d => {
@@ -53,6 +52,7 @@ export default function PomcSequenceMap() {
       {pc2 ? 'PC2 processing of ACTH yields α-MSH after trimming and modification. α-MSH signals through MC1R and MC4R, among other receptors.' :
         'Anterior pituitary corticotrophs release ACTH, which activates adrenal MC2R to stimulate cortisol production.'}
     </p>
+    </div>)}
     <p className="preview-note">
       Selected peptides and processing boundaries. Numbering starts after the 26-residue signal peptide.
       {' '}<a href="https://www.uniprot.org/uniprotkb/P01189/entry">UniProt P01189</a>

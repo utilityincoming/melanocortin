@@ -96,7 +96,7 @@
 .tool-preview .preview-note { min-height: 2.5em; }
 .tool-preview g[role='button'] { cursor: pointer; }
 .tool-preview g[role='button']:focus-visible { outline: none; }
-.tool-preview g[role='button']:focus-visible .matrix-active { stroke: var(--accent-strong); stroke-width: 2.5; }
+.tool-preview g.is-active rect, .tool-preview g[role=button]:focus-visible rect { stroke: var(--accent-strong); stroke-width: 2.5; }
 
 .pipeline-lane {
   display: grid;
@@ -170,3 +170,5 @@
 /* Legend entries are separated by space, not middots: the "not cataloged"
    symbol is itself a dot, so "· ·" read as a typo. */
 .dial-legend { display: inline-block; margin-inline-end: 0.85em; white-space: nowrap; }
+.home-figures [hidden] { display: none !important; }
+.home-figures svg .preview-empty { stroke: var(--text-muted); }

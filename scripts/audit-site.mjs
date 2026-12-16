@@ -356,8 +356,10 @@ if (wantAxe) {
         const after = await page.locator('#dose-val').textContent();
         if ((await slider.isDisabled()) || before === after) flag(route, 'a11y-behaviour', `dose slider: value text "${before}" → "${after}"`);
       }
+      // Include offscreen figures and records deferred by content-visibility.
+      await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
       await page.addScriptTag({ content: axeSrc });
-      const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
+      const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
       axe[`${route} (${theme})`] = r;
       for (const v of r) flag(route, 'axe', `[${theme}] ${v.id} (${v.impact}) ×${v.nodes} e.g. ${v.sample}`);
       } catch (e) {

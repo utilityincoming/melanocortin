@@ -62,7 +62,12 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
       }
       row.hidden = !visible;
       if (visible) shown.add(id);
-      table.tBodies[0].append(row);
+    }
+    // Retain the server order on first paint and avoid detaching focused cells
+    // when a filter changes visibility without changing sort order.
+    const body = table.tBodies[0];
+    if (rows.some((row, i) => row !== body.rows[i])) {
+      body.append(...rows);
     }
     [...table.tHead!.rows[0].cells].forEach((cell,i) => { cell.hidden = !!i && !!receptor && receptor !== keys[i]; });
     table.toggleAttribute('data-filtered-receptor', !!receptor);

@@ -45,7 +45,11 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
     form.dataset.view = fields.toString();
     const view = {selected, sort, desc, metric: fields.get('metric') ?? '',
       min: Number(fields.get('min') ?? -Infinity), max: Number(fields.get('max') ?? Infinity)};
-    records = draw(view, [...rows]);
+    const next = draw(view, [...rows]);
+    // Revealing a filtered-out fragment can reset the query and trigger a
+    // nested render. Its visible rows and export supersede the stale view.
+    if (query.toString() !== new URLSearchParams(location.search).toString()) return;
+    records = next;
     const count = rows.filter(row => !row.hidden).length;
     form.querySelector('output')!.textContent = view.min > view.max ? 'Minimum exceeds maximum.' :
       count ? count + ' rows shown · ' + vintage : 'No matching records. Adjust the filters.';

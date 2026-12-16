@@ -1,4 +1,3 @@
-import { useId, useState } from 'react';
 
 import { figureSources } from './figureSources';
 const organs = [
@@ -46,35 +45,32 @@ const arcPaths = ['M226 96Q191 96 174 123', 'M226 96Q345 91 384 123',
   'M205 96C217 135 207 229 176 252', 'M205 96C225 145 204 218 318 222Q364 222 384 252'];
 
 export default function PomcAnatomicalAtlas() {
-  const titleId = useId();
-  const cutMaskId = useId();
-  const [selected, setSelected] = useState(0);
-  const [hover, setHover] = useState<number | null>(null);
-  const [focus, setFocus] = useState<number | null>(null);
-  const active = hover ?? focus ?? selected;
-  const organ = organs[active];
+  const titleId = 'atlas-diagram-title';
+  const cutMaskId = 'cut-mask';
   const activeStart = ribbonX(111);
-  const activeEnd = ribbonX(organ.alpha ? 124 : 150);
-  const enzyme = organ.alpha ? 'PC2' : 'PC1/3';
-  const cutX = ribbonX(organ.alpha ? 129 : 152);
   return <div className="atlas plate">
     <div className="preview-controls" role="group" aria-label="Processing enzyme">
-      {(['PC1/3', 'PC2'] as const).map(item => <button key={item} type="button" aria-pressed={item === (organs[selected].alpha ? 'PC2' : 'PC1/3')}
-        onClick={() => setSelected(item === 'PC2' ? 2 : 0)}>{item}</button>)}
+      {(['PC1/3', 'PC2'] as const).map(item => <button key={item} type="button" disabled aria-pressed={item === 'PC1/3'}>{item}</button>)}
     </div>
     <div className="atlas-svg">
       <svg viewBox="0 0 420 334" role="img" aria-labelledby={titleId}>
         <title id={titleId}>Anatomical atlas of POMC, from peptide cleavage to organ signaling</title>
         <text className="tag atlas-label" x="20" y="20">POMC</text>
         <text className="atlas-label" x="400" y="16" textAnchor="end">241 residues after signal peptide removal</text>
-        <defs><mask id={cutMaskId}>
+        {[false, true].map(alpha => {
+          const activeEnd = ribbonX(alpha ? 124 : 150);
+          const cutX = ribbonX(alpha ? 129 : 152);
+          const enzyme = alpha ? 'PC2' : 'PC1/3';
+          const mask = cutMaskId + Number(alpha);
+          return <g key={enzyme} data-cut="" display={alpha ? 'none' : undefined}>
+        <defs><mask id={mask}>
           <rect x="0" y="28" width="420" height="48" fill="white" />
           <rect x={cutX-2.5} y="28" width="5" height="48" fill="black" />
         </mask></defs>
-        <path className="atlas-ribbon" mask={`url(#${cutMaskId})`} d="M20 53Q50 40 80 53T140 53T200 53T260 53T320 53T380 53l20-4" />
-        <rect className={`ribbon-fragment ${organ.palette}`} x={activeStart} y="39" width={activeEnd-activeStart} height="26" rx="4" />
+        <path className="atlas-ribbon" mask={`url(#${mask})`} d="M20 53Q50 40 80 53T140 53T200 53T260 53T320 53T380 53l20-4" />
+        <rect className={`ribbon-fragment ${alpha ? 'mc1' : 'mc2'}`} x={activeStart} y="39" width={activeEnd-activeStart} height="26" rx="4" />
         <path className="ink-line" d={`M${activeStart} 69v6h${activeEnd-activeStart}v-6`} />
-        <text className="tag atlas-label" x={(activeStart+activeEnd)/2} y="91" textAnchor="middle">{organ.alpha ? 'α-MSH' : 'ACTH'}</text>
+        <text className="tag atlas-label" x={(activeStart+activeEnd)/2} y="91" textAnchor="middle">{alpha ? 'α-MSH' : 'ACTH'}</text>
         <line className="cut-guide" x1={cutX} x2={cutX} y1="33" y2="68" />
         <g transform={`translate(${cutX} 39)`}>
           <g className="atlas-scissors" key={enzyme}>
@@ -82,7 +78,9 @@ export default function PomcAnatomicalAtlas() {
             <path className="ink-line" d="M-5-8 6 12M5-8-6 12" />
           </g>
         </g>
-        {organs.map(({ name, tag, palette, x, y }, i) => <g key={name} className={palette} data-active={active === i}>
+        </g>;
+        })}
+        {organs.map(({ name, tag, palette, x, y }, i) => <g key={name} className={palette} data-active={i === 0}>
           <path className="signal-arc" d={arcPaths[i]} />
           <g transform={`translate(${x} ${y})`}>
             <rect className="anatomy-field" x="-93" y="-51" width="186" height="102" rx="9" />
@@ -95,12 +93,10 @@ export default function PomcAnatomicalAtlas() {
         </g>)}
       </svg>
       <div className="atlas-targets" role="group" aria-label="Trace a signal to an organ">
-        {organs.map(({ name }, i) => <button key={name} type="button" aria-pressed={selected === i}
-          onPointerEnter={event => { if (event.pointerType !== 'touch') setHover(i); }} onPointerLeave={() => setHover(null)}
-          onFocus={() => setFocus(i)} onBlur={() => setFocus(null)}
-          onClick={() => setSelected(i)}><span className="sr-only">{name}</span></button>)}
+        {organs.map(({ name, alpha }, i) => <button key={name} type="button" disabled data-enzyme={Number(alpha)} aria-pressed={i === 0}><span className="sr-only">{name}</span></button>)}
       </div>
     </div>
-    <p className="preview-note atlas-readout" aria-live="polite">{organ.insight}{' '}<a href={organ.url}>{organ.label}</a></p>
+    <div aria-live="polite">{organs.map((organ, i) =>
+      <p key={organ.name} hidden={i !== 0} className="preview-note atlas-readout">{organ.insight}{' '}<a href={organ.url}>{organ.label}</a></p>)}</div>
   </div>;
 }

@@ -11,9 +11,6 @@ import { ogPages } from '../data/og-manifest.mjs';
 import { lastmod } from '../lib/pagedates.mjs';
 import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
-import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from '@vercel/speed-insights/astro';
-import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -187,10 +184,6 @@ const jsonLd = {
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* Preload only the 600 face: it sets every page's heading, the LCP
-        element. No page paints 400 normal in the first 360 px viewport, and
-        preloading it delayed the 600 face by about 130 ms on mobile. */}
-    <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -222,10 +215,10 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="min-h-screen">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <Nav />
-    <main id="main-content" tabindex="-1" class="flex-1">
+    <main id="main-content" tabindex="-1">
       {crumbs.length > 1 && !reading.hasCrumbs && <nav class="crumb-trail" aria-label="Breadcrumb">{crumbs.map((c,i) => <>{i > 0 && ' › '}{i + 1 === crumbs.length ? <span aria-current="page">{c.name}</span> : <a href={new URL(c.url).pathname}>{c.name}</a>}</>)}</nav>}
       {isArticle && reading.headings.length > 1 && <ReadingNav headings={reading.headings} />}
       <Fragment set:html={reading.html} />
@@ -233,7 +226,11 @@ const jsonLd = {
     </main>
     <Footer />
     <EvidenceTip />
-    <Analytics />
-    <SpeedInsights />
+    {/* Static routes need no client router or SDK bootstrap. Keep the
+        existing same-origin Vercel endpoints explicit for byte accounting. */}
+    {import.meta.env.PROD && <>
+      <script is:inline defer src="/_vercel/insights/script.js"></script>
+      <script is:inline defer src="/_vercel/speed-insights/script.js" data-route={canonical.pathname}></script>
+    </>}
   </body>
 </html>

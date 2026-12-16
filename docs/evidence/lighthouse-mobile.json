@@ -1,11 +1,11 @@
 [
   {
     "route": "/",
-    "version": "13.7.0",
-    "performance": 0.96,
+    "version": "13.8.0",
+    "performance": 0.88,
     "LCP": {
-      "value": 2141.13,
-      "score": 0.95,
+      "value": 1290.409,
+      "score": 1,
       "unit": "millisecond"
     },
     "CLS": {
@@ -14,7 +14,7 @@
       "unit": "unitless"
     },
     "INP": {
-      "value": 35.984,
+      "value": 75.221,
       "score": 1,
       "unit": "millisecond"
     },
@@ -29,11 +29,11 @@
   },
   {
     "route": "/glp1-and-melanocortin/",
-    "version": "13.7.0",
-    "performance": 0.98,
+    "version": "13.8.0",
+    "performance": 0.89,
     "LCP": {
-      "value": 1859.295,
-      "score": 0.98,
+      "value": 1407.228,
+      "score": 1,
       "unit": "millisecond"
     },
     "CLS": {
@@ -42,8 +42,8 @@
       "unit": "unitless"
     },
     "INP": {
-      "value": 30.164,
-      "score": 1,
+      "value": 99.316,
+      "score": 0.99,
       "unit": "millisecond"
     },
     "settings": {
@@ -57,11 +57,11 @@
   },
   {
     "route": "/binding-matrix/",
-    "version": "13.7.0",
-    "performance": 0.98,
+    "version": "13.8.0",
+    "performance": 0.86,
     "LCP": {
-      "value": 1940.025,
-      "score": 0.97,
+      "value": 1267.793,
+      "score": 1,
       "unit": "millisecond"
     },
     "CLS": {
@@ -70,8 +70,8 @@
       "unit": "unitless"
     },
     "INP": {
-      "value": 36.7,
-      "score": 1,
+      "value": 247.967,
+      "score": 0.83,
       "unit": "millisecond"
     },
     "settings": {
@@ -85,11 +85,11 @@
   },
   {
     "route": "/pipeline/",
-    "version": "13.7.0",
-    "performance": 0.98,
+    "version": "13.8.0",
+    "performance": 1,
     "LCP": {
-      "value": 1907.266,
-      "score": 0.98,
+      "value": 895.103,
+      "score": 1,
       "unit": "millisecond"
     },
     "CLS": {
@@ -98,8 +98,8 @@
       "unit": "unitless"
     },
     "INP": {
-      "value": 31.521,
-      "score": 1,
+      "value": 171.148,
+      "score": 0.93,
       "unit": "millisecond"
     },
     "settings": {
