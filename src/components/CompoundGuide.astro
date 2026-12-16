@@ -13,6 +13,12 @@ const compound = compounds.find(c => c.href === Astro.url.pathname.replace(/\/$/
     <a href="/therapeutics#compound-index">All compounds</a>
   </div>
   <CompoundRecord compound={compound} />
+  {compound.conditions.length > 0 && (
+    <details class="border-t border-[var(--border)] pt-3 text-sm">
+      <summary class="cursor-pointer text-[var(--accent-strong)]">Related conditions ({compound.conditions.length})</summary>
+      {compound.conditions.map(c => <a class="mt-2 block underline" href={c.href}>{c.name}</a>)}
+    </details>
+  )}
   <nav class="mt-3 border-y border-[var(--border)] py-2" aria-label="Questions in this article">
     {questions.map(([label, href]) => <a href={href}>{label}</a>)}
   </nav>

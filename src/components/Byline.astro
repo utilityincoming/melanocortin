@@ -56,7 +56,7 @@ const bibtex = [
   function viewUrl() {
     const url = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href);
     for (const control of document.querySelectorAll<HTMLButtonElement | HTMLSelectElement | HTMLInputElement>(
-      'button[data-view-param][aria-pressed="true"], select[data-view-param], input[type="range"][data-view-param]'
+      'button[data-view-param][aria-pressed="true"], select[data-view-param], input[type="range"][data-view-param], input[type="search"][data-view-param]'
     )) {
       if (control.value) url.searchParams.set(control.dataset.viewParam!, control.value);
     }

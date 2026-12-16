@@ -1,4 +1,5 @@
 ---
+import CompoundIndex from '../components/CompoundIndex.astro';
 import ClinicalGuideLink from '../components/ClinicalGuideLink.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
@@ -7,37 +8,6 @@ import RelatedPages from '../components/RelatedPages.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import FAQ from '../components/FAQ.astro';
 import { setmelanotideApproval } from '../data/pipeline-changelog';
-
-const approved = [
-  {
-    name: 'Setmelanotide',
-    brand: 'Imcivree',
-    target: 'MC4R agonist',
-    use: 'Rare genetic & hypothalamic obesity',
-    href: '#setmelanotide',
-  },
-  {
-    name: 'Afamelanotide',
-    brand: 'Scenesse',
-    target: 'MC1R agonist',
-    use: 'Erythropoietic protoporphyria',
-    href: '#afamelanotide',
-  },
-  {
-    name: 'Bremelanotide',
-    brand: 'Vyleesi',
-    target: 'Non-selective MCR agonist',
-    use: 'Acquired, generalized HSDD in premenopausal women',
-    href: '#bremelanotide',
-  },
-  {
-    name: 'Repository corticotropin',
-    brand: 'Acthar Gel',
-    target: 'ACTH activity',
-    use: 'Infantile spasms · MS relapses · sarcoidosis',
-    href: '#corticotropin',
-  },
-];
 
 const references = [
   {
@@ -199,49 +169,19 @@ const faqs = [
 ---
 
 <PageLayout
-  title="Melanocortin therapies and the research frontier"
+  title="Therapeutics"
   seoTitle="FDA-approved melanocortin therapies and their targets"
-  kicker="Clinical Translation"
+  kicker="Compound index"
   description="Melanocortin therapeutics are drugs that alter receptor signaling to affect pigmentation, appetite or other physiological functions."
   seoDescription="Compare the receptor targets, approved indications and evidence for setmelanotide, afamelanotide, bremelanotide and repository corticotropin."
-  updated="2026"
+  updated="2026" visualization
   about={[
     { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
     { name: 'Afamelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Afamelanotide'] },
     { name: 'Bremelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Bremelanotide'] },
   ]}
 >
-  <ClinicalGuideLink guide="pipeline" />
-
-  <div class="not-prose mt-6 overflow-hidden rounded-lg border border-[var(--border)]">
-    <table class="w-full text-left text-sm">
-        <caption class="sr-only">Selected FDA-approved melanocortin therapies, targets and indications</caption>
-      <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
-        <tr>
-          <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Agent</th>
-          <th scope="col" class="px-2 py-3 sm:px-4 font-medium">Target</th>
-          <th scope="col" class="px-2 py-3 font-medium sm:px-4">Selected uses</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-[var(--border)]">
-        {
-          approved.map((d) => (
-            <tr>
-              <td class="px-2 py-3 sm:px-4">
-                <a href={d.href} data-clinical-link="section" class="font-medium text-[var(--accent)] no-underline hover:underline">
-                  {d.name}
-                </a>
-                <span class="block text-xs text-[var(--text-muted)]">{d.brand}</span>
-              </td>
-              <td class="px-2 py-3 sm:px-4 font-mono text-xs">{d.target}</td>
-              <td class="px-2 py-3 text-[var(--text-muted)] sm:px-4">{d.use}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
-
+  <CompoundIndex slot="opening-figure" />
   <KeyTakeaways items={[
     [1, 'Setmelanotide targets MC4R in the appetite pathway.'],
     [4, 'Afamelanotide increases eumelanin production in erythropoietic protoporphyria.'],
@@ -313,7 +253,7 @@ const faqs = [
     for the results and reported side effects.
   </p>
 
-  <h2 id="corticotropin" class="scroll-mt-24">Repository corticotropin (Acthar Gel) — the original</h2>
+  <h2 id="corticotropin" class="scroll-mt-24">Repository corticotropin (Acthar Gel)</h2>
   <p>
     The oldest melanocortin medicine is also the one least often recognized as one.
     Repository corticotropin injection — a purified porcine ACTH preparation in a
@@ -355,6 +295,7 @@ const faqs = [
     for other examples of receptor blockade.
   </p>
 
+  <ClinicalGuideLink guide="pipeline" />
   <h2 id="frontier" class="scroll-mt-24">The biotechnology frontier</h2>
   <p>
     Two oral candidates illustrate why the word “oral” tells only part of

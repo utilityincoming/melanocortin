@@ -1,4 +1,5 @@
 import { programs } from './programs';
+import { CONDITIONS, records } from './conditions';
 import { bindingRows } from './binding';
 
 // A profile may cover several programs, including different formulations.
@@ -30,6 +31,8 @@ const profiles: Record<string, Profile> = {
 };
 
 const uses: Record<string, string> = {
+  Afamelanotide: 'Erythropoietic protoporphyria (EPP)',
+  Setmelanotide: 'Obesity associated with POMC, PCSK1 or LEPR deficiency, Bardet–Biedl syndrome or acquired hypothalamic injury',
   Bremelanotide: 'Acquired, generalized HSDD in premenopausal women',
   'Bremelanotide + tirzepatide': 'Obesity · with tirzepatide',
   'Bremelanotide (intranasal)': 'Erectile dysfunction · intranasal',
@@ -48,9 +51,13 @@ export const compounds = Object.entries(profiles).map(([id, profile]) => {
     }));
   });
   const target = profile.target ?? programs.find(p => p.compound === profile.programs[0])!.receptor;
+  const conditions = CONDITIONS.filter(c => records[c.record] === href ||
+    (id === 'dersimelagon' && c.href === '/epp') ||
+    (id === 'bivamelagon' && c.href === '/hypothalamic-obesity') ||
+    (id === 'bremelanotide' && c.href === '/glp1-appetite'));
   const binding = bindingRows.find(row => row.href === href);
   return {
-    id, href, studies, target, name: profile.name, alias: profile.alias, context: profile.context,
+    id, href, studies, target, conditions, name: profile.name, alias: profile.alias, context: profile.context,
     peer: { id: profile.peer, name: profiles[profile.peer].name },
     binding: binding && `/binding-matrix?ligand=${binding.id}#binding-values`,
     sources: id === 'corticotropin' ? '/therapeutics#ref-9' : href + '#section-references',

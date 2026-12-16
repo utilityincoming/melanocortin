@@ -1,0 +1,173 @@
+---
+import { compounds } from '../data/compounds';
+import { snapshotYear } from '../data/pipeline';
+import CompoundRecord from './CompoundRecord.astro';
+
+const entries = compounds.flatMap(c => {
+  const rows = c.studies.length ? c.studies : [{ stage: c.context!, indication: c.target, href: c.sources }];
+  return rows.map(row => ({ ...row, compound: c }));
+});
+const groups = [
+  { title: 'US approvals', rows: entries.filter(e => e.stage === 'Approved') },
+  { title: 'Investigational uses', rows: entries.filter(e => !e.compound.context && e.stage !== 'Approved' && !e.stage.startsWith('Discontinued')) },
+  { title: 'Discontinued programs', rows: entries.filter(e => e.stage.startsWith('Discontinued')) },
+  { title: 'Research and unapproved compounds', rows: entries.filter(e => e.compound.context) },
+];
+---
+<div id="compound-index">
+  <div class="tools" hidden>
+    <button type="button" aria-controls="pair" aria-expanded="false">Compare two</button>
+    <label>Find a compound or use
+      <input type="search" data-view-param="q" placeholder="PT-141, MC4R, vitiligo…" />
+    </label>
+    <div role="status" class="text-sm"></div>
+  </div>
+  <div id="catalog">
+    {groups.map(({title, rows}, i) => (
+      <details open={i === 0}>
+        <summary>{title}<span class="float-right font-mono text-sm">{rows.length}</span></summary>
+        {rows.map(({compound: c, stage, indication, href}) => (
+          <div class="row" data-id={c.id} data-peer={c.peer.id} data-terms={[c.name, c.alias, c.id, c.target, stage, indication, title].join(' ')}>
+            <a class="profile" href={c.href} data-clinical-link="profile">
+              <strong>{c.name}</strong>{c.alias && <small>{c.alias}</small>}
+              <span>{indication}</span>
+            </a>
+            <a class="record-link" href={href} aria-label={`${c.name} · ${indication} · ${stage} record`}>
+              {stage === 'Approved' ? c.target : stage}
+            </a>
+          </div>
+        ))}
+      </details>
+    ))}
+  </div>
+  <div id="pair" hidden>
+    <p class="mb-3 text-sm text-[var(--text-muted)]">Selected programs · {snapshotYear}</p>
+    <div class="columns">
+      {['first', 'second'].map((field, i) => (
+        <div class="min-w-0">
+          <select aria-label={i ? 'Second compound' : 'First compound'} data-view-param={field}>
+            <option value="" disabled>Choose compound</option>
+            {compounds.map(c => <option value={c.id}>{c.name}</option>)}
+          </select>
+          <div class="result"></div>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-[var(--text-muted)]">Stages describe individual uses. A side-by-side view cannot establish comparative efficacy.</p>
+    <span class="sr-only" role="status"></span>
+  </div>
+  {compounds.map(c => (
+    <template data-id={c.id}>
+      <a class="name" href={c.href}>{c.name}</a>
+      <small class="mb-3 block">{c.alias}</small>
+      <CompoundRecord compound={c} />
+      <a class="source" href={c.sources}>Sources</a>
+    </template>
+  ))}
+  <nav aria-label="Clinical indexes" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <a href="/conditions">By condition</a>
+    <a href="/compare">All programs</a>
+    <a href="/pipeline">Pipeline · {snapshotYear}</a>
+  </nav>
+</div>
+
+<style>
+  :global(article:has(#compound-index)) { padding-top: 2rem; }
+  #compound-index { min-width: 0; overflow-wrap: anywhere; }
+  .tools:not([hidden]) { display: flow-root; font-size: .9rem; margin-bottom: .75rem; }
+  button, summary, select { cursor: pointer; }
+  button { float: right; color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+  input, select { display: block; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--text-muted); padding: .6rem; border-radius: .3rem; font-size: 1rem; }
+  input { margin-block: .5rem; clear: both; }
+  details { border-bottom: 1px solid var(--border); }
+  summary { padding: .8rem 0; font-weight: 500; }
+  summary span, small, .profile span { color: var(--text-muted); }
+  .row:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(5rem, 28%); gap: .65rem; align-items: baseline; padding-block: .65rem; border-top: 1px solid var(--border); }
+  strong, .name { font: 500 1.22rem/1.3 var(--font-serif); }
+  small { font-size: .78rem; }
+  .profile small { margin-left: .5rem; }
+  .profile span { display: block; margin-top: .15rem; font-size: .875rem; line-height: 1.35; }
+  .record-link { text-align: right; font: .77rem/1.45 var(--font-mono); }
+  a:not(.profile) { color: var(--accent-strong); }
+  summary:hover, a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  .columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+  .name, .source { display: inline-block; margin-block: .7rem .2rem; text-decoration: underline; text-underline-offset: .18em; }
+  .source { font-size: .875rem; }
+  @media (width < 30rem) {
+    .columns { gap: .8rem; }
+    .name { font-size: 1.05rem; }
+    select { padding-inline: .2rem; font-size: .875rem; }
+  }
+  @media print { .tools:not([hidden]), select { display: none; } }
+</style>
+
+<script>
+  import { setToolQuery } from '../lib/tool-url';
+  const index = document.getElementById('compound-index')!;
+  const tools = index.querySelector<HTMLElement>('.tools')!;
+  const mode = tools.querySelector('button')!;
+  const search = tools.querySelector('input')!;
+  const catalog = document.getElementById('catalog')!;
+  const pair = document.getElementById('pair')!;
+  const selects = [...pair.querySelectorAll('select')];
+  const templates = new Map([...index.querySelectorAll('template')].map(t => [t.dataset.id, t]));
+  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  function filter() {
+    const terms = search.value.split(/\s+/).map(normalize).filter(Boolean);
+    let total = 0;
+    for (const [i, group] of catalog.querySelectorAll('details').entries()) {
+      let count = 0;
+      for (const row of group.querySelectorAll<HTMLElement>('.row')) {
+        const text = normalize(row.dataset.terms!);
+        row.hidden = !terms.every(term => text.includes(term));
+        if (!row.hidden) count++;
+      }
+      group.querySelector('summary span')!.textContent = String(count);
+      group.hidden = !count;
+      group.open = terms.length ? !!count : i === 0;
+      total += count;
+    }
+    tools.querySelector('[role=status]')!.textContent = !terms.length ? '' :
+      total ? `${total} matching ${total === 1 ? 'entry' : 'entries'}` : 'No matches. Try a generic name or a receptor.';
+  }
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    const ids = [params.get('first') ?? '', params.get('second') ?? ''];
+    const comparing = ids[0] !== ids[1] && ids.every(id => templates.has(id));
+    pair.hidden = !comparing;
+    catalog.hidden = search.parentElement!.hidden = comparing;
+    mode.setAttribute('aria-expanded', String(comparing));
+    mode.textContent = comparing ? 'Browse all' : 'Compare two';
+    search.value = comparing ? '' : params.get('q') ?? '';
+    filter();
+    selects.forEach((select, i) => {
+      const result = select.nextElementSibling!;
+      select.value = comparing ? ids[i] : '';
+      for (const option of select.options) option.disabled = !option.value || (comparing && option.value === ids[1-i]);
+      result.replaceChildren();
+      if (comparing) result.append(templates.get(ids[i])!.content.cloneNode(true));
+    });
+    pair.querySelector('[role=status]')!.textContent = comparing
+      ? selects.map(select => select.selectedOptions[0].text).join(' and ') : '';
+  }
+  mode.addEventListener('click', () => {
+    const hit = search.value ? catalog.querySelector<HTMLElement>('.row:not([hidden])') : null;
+    setToolQuery(pair.hidden
+      ? { first: hit?.dataset.id ?? 'afamelanotide', second: hit?.dataset.peer ?? 'dersimelagon', q: null }
+      : { first: null, second: null });
+    restore();
+  });
+  search.addEventListener('input', () => {
+    setToolQuery({ q: search.value || null, first: null, second: null }, true);
+    filter();
+  });
+  for (const select of selects) select.addEventListener('change', () => {
+    setToolQuery({ first: selects[0].value, second: selects[1].value });
+    restore();
+  });
+  window.addEventListener('popstate', restore);
+  tools.hidden = false;
+  restore();
+</script>
