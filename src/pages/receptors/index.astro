@@ -6,57 +6,7 @@ import References from '../../components/References.astro';
 import FAQ from '../../components/FAQ.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
-import { receptors } from '../../data/receptors';
-
-// At-a-glance comparison rows. Kept explicit (not derived from the data file)
-// so each cell can be tuned for scanning and the receptor id can link out.
-const rows = [
-  {
-    id: 'MC1R',
-    slug: 'mc1r',
-    where: 'Skin & hair (melanocytes); immune cells',
-    job: 'Sets pigment — protective eumelanin vs. pale pheomelanin',
-    ligands: 'α-MSH, ACTH; ASIP blocks',
-    fails: 'Red hair, fair skin, ↑ melanoma risk',
-    drug: 'Afamelanotide',
-  },
-  {
-    id: 'MC2R',
-    slug: 'mc2r',
-    where: 'Adrenal cortex',
-    job: 'Cortisol output at the bottom of the stress axis',
-    ligands: 'ACTH only',
-    fails: 'Familial glucocorticoid deficiency',
-    drug: '— (needs MRAP to work)',
-  },
-  {
-    id: 'MC3R',
-    slug: 'mc3r',
-    where: 'Hypothalamus; gut, heart, immune cells',
-    job: 'Energy partitioning; timing of growth & puberty',
-    ligands: 'α-, β-, γ-MSH, ACTH; AgRP blocks',
-    fails: 'Later puberty, reduced lean mass',
-    drug: '—',
-  },
-  {
-    id: 'MC4R',
-    slug: 'mc4r',
-    where: 'Hypothalamus & wider CNS',
-    job: 'The appetite & body-weight rheostat',
-    ligands: 'α-MSH; AgRP is an inverse agonist',
-    fails: 'Commonest single-gene cause of severe obesity',
-    drug: 'Setmelanotide, bremelanotide',
-  },
-  {
-    id: 'MC5R',
-    slug: 'mc5r',
-    where: 'Exocrine glands (sebaceous, lacrimal); immune cells',
-    job: 'Exocrine secretion — sebum and lipids',
-    ligands: 'α-MSH, ACTH',
-    fails: 'Defective sebum (mouse); human role emerging',
-    drug: '—',
-  },
-];
+import ReceptorComparison from '../../components/ReceptorComparison.astro';
 
 const faqs = [
   {
@@ -103,12 +53,11 @@ const references = [
 ---
 
 <PageLayout
-  title="The five receptors"
+  title="Melanocortin receptors"
   seoTitle="Melanocortin receptors MC1R–MC5R compared"
-  kicker="Five switches"
-  description="The five melanocortin receptors, MC1R–MC5R, are related G-protein-coupled receptors that respond to POMC-derived hormones. Their distribution and ligand preferences explain how one peptide family regulates pigmentation, cortisol, appetite, and gland secretion."
+  kicker="Receptor index"
+  description="MC1R–MC5R are five G protein-coupled receptors that translate signals from POMC-derived hormones into tissue-specific responses."
   seoDescription="Compare the five melanocortin receptors by tissue, ligand and function, from MC1R in pigment cells to MC2R in the adrenal cortex and MC4R in the brain."
-  thread="The genius of the system is thrift — one signal, read five ways, so a single family of hormones can watch over skin, stress, hunger, and repair at once."
   updated="2026"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
@@ -116,7 +65,7 @@ const references = [
 >
   <div slot="opening-figure">
     <ReceptorOverview />
-    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Explore each receptor</a></p>
+    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Compare two receptors</a></p>
   </div>
   <KeyTakeaways items={[
     [1, 'The family comprises five G protein-coupled receptors, MC1R through MC5R.'],
@@ -124,131 +73,34 @@ const references = [
     [2, 'MC2R depends on an accessory protein, MRAP, for functional expression.'],
   ]} />
 
-  <p>
-    Everything in this field routes through five receptors. Same messenger, five
-    different rooms — and in each room a different job: the color switch in
-    skin, the cortisol trigger in the adrenal gland, the appetite brake in the
-    brain. It is the shortest path into the whole system, because every drug and
-    every disease here comes back to one of these five.
-  </p>
+  <ReceptorComparison />
 
   <h2>What the five have in common</h2>
   <p>
-    The melanocortin receptors are close cousins — a tight subfamily of class-A
-    (rhodopsin-like) G-protein-coupled receptors. Three features are shared across
-    all five, and they are worth holding in mind before the differences:<Cite n={1} />
+    The five receptors belong to the class A family of G protein-coupled receptors.<Cite n={1} />{' '}
+    Three features help explain how their responses vary.
   </p>
   <ul>
     <li>
-      <strong>One activation key.</strong> The melanocortin peptides cut from POMC
-      all carry the same central <strong>His-Phe-Arg-Trp</strong> motif, and that
-      four-residue core helps these peptides activate their receptors. MC2R also
-      recognizes ACTH-specific residues, and synthetic agonists can use modified
-      versions of the core.<Cite n={1} />
+      <strong>Peptide recognition.</strong> POMC-derived melanocortins share the{' '}
+      <a href="/glossary#his-phe-arg-trp">His-Phe-Arg-Trp motif</a>.
+      MC2R also recognizes ACTH-specific residues.<Cite n={1} />
     </li>
     <li>
-      <strong>One main wire.</strong> Activated, each receptor couples to the
-      stimulatory G-protein <strong>Gs</strong>, raising the second messenger{' '}
-      <strong>cyclic AMP</strong> inside the cell. The downstream effect differs
-      only because different cells are listening — a melanocyte makes pigment, an
-      adrenal cell makes cortisol.<Cite n={1} />
+      <strong>Signaling.</strong> Each receptor can couple to Gs and raise{' '}
+      <a href="/glossary#camp">cyclic AMP</a>. The response depends on the cell,
+      from pigment production in melanocytes to cortisol production in the adrenal cortex.<Cite n={1} />
     </li>
     <li>
-      <strong>A recurring need for help.</strong> Several of these receptors depend
-      on small <strong>accessory proteins (MRAP and MRAP2)</strong> to fold, reach
-      the surface, or tune their output. MC2R cannot function at all without MRAP;
-      MRAP2 modulates the appetite receptors.<Cite n={2} />
+      <strong>Accessory proteins.</strong> MC2R requires <a href="/glossary#mrap">MRAP</a>{' '}
+      for a normal ACTH response. MRAP2 modulates MC3R and MC4R signaling.<Cite n={2} />
     </li>
   </ul>
   <p>
-    The system also builds in its own <em>off</em> switches. Where most receptor
-    families are pushed only by agonists, the melanocortins have dedicated
-    endogenous <strong>antagonists</strong>: agouti signaling protein (ASIP)
-    blocks MC1R to lighten skin and coat, and agouti-related peptide (AgRP) opposes
-    MC3R and MC4R to drive hunger — the latter acting as a true inverse agonist that
-    pushes the receptor below its resting activity.<Cite n={1} />
+    Endogenous antagonists also shape the response. ASIP inhibits MC1R.
+    AgRP opposes MC3R and MC4R signaling and can reduce basal MC4R activity.<Cite n={1} />{' '}
+    The <a href="/explorer">receptor–ligand explorer</a> groups these interactions by ligand.
   </p>
-
-  <h2>The five at a glance</h2>
-  <p>
-    Same chemistry, five destinations. This is the whole family on one screen —
-    each receptor links to its full reference page.
-  </p>
-  <div class="overflow-x-auto">
-    <table class="min-w-[46rem]">
-      <caption class="sr-only">The five at a glance</caption>
-      <thead>
-        <tr>
-          <th scope="col">Receptor</th>
-          <th scope="col">Where it acts</th>
-          <th scope="col">Main job</th>
-          <th scope="col">Key ligands</th>
-          <th scope="col">When it fails</th>
-          <th scope="col">Approved drug</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          rows.map((r) => (
-            <tr>
-              <td>
-                <a
-                  href={`/receptors/${r.slug}`}
-                  class="font-mono font-semibold text-[var(--accent)] quiet"
-                >
-                  {r.id}
-                </a>
-              </td>
-              <td>{r.where}</td>
-              <td>{r.job}</td>
-              <td>{r.ligands}</td>
-              <td>{r.fails}</td>
-              <td>{r.drug}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="receptor-guide">Explore each receptor</h2>
-  <p>
-    Each has a full reference page — the mechanism, the human genetics, and the
-    drugs that target it. Or trace which ligands hit which receptor in the{' '}
-    <a href="/explorer">interactive explorer</a>.
-  </p>
-
-  <div class="mt-8 not-prose flex flex-col gap-4">
-    {
-      receptors.map((r) => (
-        <a
-          href={`/receptors/${r.slug}`}
-          class="plate group block p-5 no-underline"
-        >
-          <div class="flex items-baseline justify-between gap-4">
-            <span class="flex items-baseline gap-2.5">
-              <span class="font-mono text-lg font-semibold tracking-tight group-hover:text-[var(--accent)]">
-                {r.id}
-              </span>
-              {r.detailed ? (
-                <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-[var(--accent)] uppercase">
-                  Full page
-                </span>
-              ) : (
-                <span class="text-[0.65rem] tracking-wide text-[var(--text-muted)] uppercase">
-                  Summary
-                </span>
-              )}
-            </span>
-            <span class="text-xs text-[var(--text-muted)]">{r.tissue}</span>
-          </div>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            {r.function}
-          </p>
-        </a>
-      ))
-    }
-  </div>
 
   <FAQ items={faqs} />
 

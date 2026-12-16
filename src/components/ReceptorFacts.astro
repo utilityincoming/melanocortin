@@ -22,7 +22,9 @@ const facts = [
         <dt class="font-mono text-xs uppercase tracking-wide text-[var(--accent)]">
           {f.label}
         </dt>
-        <dd class="text-sm leading-relaxed">{f.value}</dd>
+        <dd class="text-sm leading-relaxed">
+          {f.label === 'Gene' ? <a class="quiet" href={receptor.hgnc}>{f.value} · HGNC</a> : f.value}
+        </dd>
       </div>
     ))
   }

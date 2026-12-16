@@ -1,0 +1,57 @@
+---
+import type { Receptor } from '../data/receptors';
+import ReceptorFamily from './ReceptorFamily.astro';
+import ReceptorFacts from './ReceptorFacts.astro';
+
+interface Props { receptor: Receptor }
+const { receptor } = Astro.props;
+const guides: Record<string, { peer: string; questions: [string, string][] }> = {
+  mc1r: { peer: 'mc5r', questions: [
+    ['How does MC1R control pigmentation?', '#pigmentation'],
+    ['Which variants affect red hair?', '#section-which-mc1r-variants-cause-red-hair'],
+    ['Why is selective targeting difficult?', '/mc1r-selectivity'],
+  ] },
+  mc2r: { peer: 'mc4r', questions: [
+    ['Why does MC2R respond only to ACTH?', '#section-why-only-acth'],
+    ['What does MRAP contribute?', '#section-why-does-mc2r-need-the-chaperone-mrap'],
+    ['Why block the ACTH receptor?', '#section-why-would-a-drug-block-the-acth-receptor'],
+  ] },
+  mc3r: { peer: 'mc4r', questions: [
+    ['How is energy partitioned?', '#section-how-does-mc3r-shape-energy-partitioning'],
+    ['What links nutrition and puberty?', '#section-how-does-mc3r-time-growth-and-puberty'],
+    ['What does meal timing reveal?', '#section-keeping-time-with-meals'],
+  ] },
+  mc4r: { peer: 'mc3r', questions: [
+    ['See the full appetite circuit', '#appetite-circuit'],
+    ['How does setmelanotide act?', '#section-how-does-setmelanotide-restore-mc4r-signaling'],
+    ['Where does Kir7.1 enter the pathway?', '#section-under-the-hood-structure-calcium-and-a-second-wire'],
+  ] },
+  mc5r: { peer: 'mc1r', questions: [
+    ['What do mouse knockouts show?', '#section-what-does-mc5r-do-in-sebaceous-glands'],
+    ['When do human sebocytes express MC5R?', '#section-a-marker-of-the-maturing-sebocyte'],
+    ['What evidence links MC5R to metabolism?', '#section-fuel-at-the-periphery'],
+  ] },
+};
+const { peer, questions } = guides[receptor.slug];
+---
+<ReceptorFamily current={receptor.slug} />
+<nav class="my-4" aria-label={`Explore ${receptor.id}`}>
+  {questions.map(([question, href]) => <a class="question" href={href}>{question}</a>)}
+</nav>
+<details id="profile">
+  <summary class="cursor-pointer py-3 text-sm font-medium">Tissue, ligands, signaling and gene locus</summary>
+  <ReceptorFacts receptor={receptor} />
+</details>
+<div class="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-sm">
+  <a href={`/receptors?pair=${receptor.slug},${peer}#receptor-guide`}>Compare with {peer.toUpperCase()}</a>
+  <a href={`/selectivity/receptor/${receptor.slug}`}>Selectivity data</a>
+  <a href="#section-references">Sources</a>
+</div>
+<style>
+  a, summary { color: var(--accent-strong); }
+  a { min-height: 1.6rem; }
+  a:hover, a:focus-visible, summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .question { display: flex; align-items: center; gap: 1rem; padding: .7rem .25rem .7rem 0; color: var(--text); font: 1.22rem/1.35 var(--font-serif); }
+  .question::after { content: ''; width: .45rem; height: .45rem; flex: none; margin-left: auto; border: solid var(--accent-strong); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  details { border-top: 1px solid var(--border); }
+</style>

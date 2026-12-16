@@ -1,30 +1,9 @@
 ---
 import Figure from '../Figure.astro';
-
-const rows = [
-  ['MC1R', 'Melanocytes', 'Pigmentation'],
-  ['MC2R', 'Adrenal cortex', 'Cortisol production'],
-  ['MC3R', 'Brain and periphery', 'Energy partitioning'],
-  ['MC4R', 'Central nervous system', 'Appetite regulation'],
-  ['MC5R', 'Exocrine glands', 'Secretion'],
-];
+import ReceptorFamily from '../ReceptorFamily.astro';
 ---
 
-<Figure caption="Representative sites and functions of the five melanocortin receptors. MC2R requires ACTH and the accessory protein MRAP1.">
-  <svg class="schematic" viewBox="0 0 400 290" role="img" aria-label="Melanocortin receptors and representative sites and functions">
-    <desc>MC1R: pigmentation in melanocytes. MC2R: cortisol production in the adrenal cortex. MC3R: energy partitioning in the brain and periphery. MC4R: appetite regulation in the central nervous system. MC5R: secretion in exocrine glands.</desc>
-    {rows.map(([name, site, functionLabel], i) => (
-      <g transform={`translate(0 ${18 + i * 52})`}>
-        <rect class="active-node" x="17" y="0" width="82" height="40" rx="6" />
-        <text x="58" y="26">{name}</text>
-        <path class="flow" d="M107 20 H125 m-5-5 5 5-5 5" />
-        <text class="mapping" x="138" y="13">{functionLabel}</text>
-        <text class="detail mapping" x="138" y="37">{site}</text>
-      </g>
-    ))}
-  </svg>
+<Figure id="figure-representative-sites-and-functions-of-the-five-melanocortin"
+  caption="Representative sites and functions. Select a receptor for the studies behind each profile.">
+  <ReceptorFamily />
 </Figure>
-
-<style>
-  .schematic .mapping { text-anchor: start; }
-</style>

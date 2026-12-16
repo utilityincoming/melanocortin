@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import ReceptorFacts from '../../components/ReceptorFacts.astro';
+import ReceptorGuide from '../../components/ReceptorGuide.astro';
 import Cite from '../../components/Cite.astro';
 import References from '../../components/References.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
@@ -148,12 +148,11 @@ const references = [
 ---
 
 <PageLayout
-  title="MC2R — the ACTH receptor"
+  title="MC2R"
   seoTitle="MC2R: the adrenal ACTH receptor and MRAP"
-  kicker="Receptor · Melanocortin 2 receptor"
-  description="MC2R (melanocortin 2 receptor) is the adrenal ACTH receptor: in the adrenal cortex, ACTH activates MC2R to stimulate cortisol production, and no other melanocortin does. The accessory protein MRAP1 helps MC2R reach the cell surface and respond to ACTH."
+  kicker="Receptor · Adrenal signaling"
+  description="MC2R is the adrenal melanocortin receptor that responds to ACTH to stimulate cortisol production. It requires the accessory protein MRAP."
   seoDescription="MC2R is the adrenal ACTH receptor at the bottom of the stress axis: it answers only to ACTH and needs the chaperone MRAP. Gene, disease, structure, drugs."
-  thread="Here the same family that colors skin reaches all the way to the adrenal — one signal, stretched from the body's surface to the chemistry of stress."
   updated="2026"
   about={[
     { name: 'Melanocortin 2 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_2_receptor'] },
@@ -161,17 +160,7 @@ const references = [
     { name: 'Melanocortin 2 receptor accessory protein', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/MRAP_(gene)'] },
   ]}
 >
-  <div slot="opening-figure">
-    <Figure
-      caption="MRAP1 helps MC2R reach the cell surface and respond to ACTH. ACTH carries the shared His–Phe–Arg–Trp core and a basic sequence that MSH peptides lack. In the adrenal cortex, ACTH activation of MC2R stimulates cortisol production."
-      sourceCount={4}
-      source="Metherell et al. (2005), Sebag & Hinkle (2007), Dores (2009), Luo et al. (2023)."
-    >
-      <TwoComponentReceptor />
-    </Figure>
-  </div>
-
-  <ReceptorFacts receptor={receptor} />
+  <ReceptorGuide slot="opening-figure" receptor={receptor} />
 
   <KeyTakeaways items={[
     [1, 'ACTH activates adrenal MC2R to stimulate cortisol production.'],
@@ -180,14 +169,16 @@ const references = [
   ]} />
 
   <p>
-    MC2R is the odd one out of the melanocortin family. Where the other four
-    receptors respond to several melanocortin peptides, MC2R answers to just one —
-    ACTH — and it sits in just one main place: the cortex of the adrenal gland,
-    where it forms the final step of the body's stress-hormone axis.<Cite n={1} />{' '}
-    It is also the only one of the five that is not a complete machine on its
-    own. What follows is the story of a receptor that needs a partner, reads a
-    password, and was the first in the family to explain a human disease.
+    In the adrenal cortex, ACTH binding to MC2R connects the pituitary signal to cortisol production.<Cite n={1} />
   </p>
+
+  <Figure
+    caption="MRAP1 helps MC2R reach the cell surface and respond to ACTH. ACTH carries the shared His–Phe–Arg–Trp core and a basic sequence that MSH peptides lack. In the adrenal cortex, ACTH activation of MC2R stimulates cortisol production."
+    sourceCount={4}
+    source="Metherell et al. (2005), Sebag & Hinkle (2007), Dores (2009), Luo et al. (2023)."
+  >
+    <TwoComponentReceptor />
+  </Figure>
 
   <h2>What does MC2R do in the stress axis?</h2>
   <p>

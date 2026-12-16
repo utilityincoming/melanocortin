@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import ReceptorFacts from '../../components/ReceptorFacts.astro';
+import ReceptorGuide from '../../components/ReceptorGuide.astro';
 import Cite from '../../components/Cite.astro';
 import References from '../../components/References.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
@@ -84,10 +84,10 @@ const references = [
 ---
 
 <PageLayout
-  title="MC1R — the pigment switch"
+  title="MC1R"
   seoTitle="MC1R and pigmentation in skin and hair"
-  kicker="Receptor · Melanocortin 1 receptor"
-  description="MC1R (melanocortin 1 receptor) is the receptor on pigment cells that α-MSH activates to shift melanin production toward brown-black eumelanin; reduced MC1R activity favors reddish-yellow pheomelanin. It shapes skin and hair color, tanning, and skin-cancer risk."
+  kicker="Receptor · Pigmentation"
+  description="MC1R is a melanocortin receptor on pigment cells. Activation by α-MSH shifts melanin production toward brown-black eumelanin."
   seoDescription="How α-MSH activates the melanocortin 1 receptor, how MC1R variants affect melanin production and what studies show about red hair and skin cancer risk."
   updated="2026"
   about={[
@@ -95,15 +95,7 @@ const references = [
     { name: 'Afamelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Afamelanotide'] },
   ]}
 >
-  <nav class="aside-note" aria-label="Explore MC1R">
-    <p>Explore MC1R</p>
-    <ul class="mt-2">
-      <li><a href="#pigmentation">How MC1R controls pigmentation</a></li>
-      <li><a href="/mc1r-selectivity">Why MC1R is hard to target selectively</a></li>
-    </ul>
-  </nav>
-
-  <ReceptorFacts receptor={receptor} />
+  <ReceptorGuide slot="opening-figure" receptor={receptor} />
 
   <KeyTakeaways items={[
     [2, 'MC1R signaling influences the balance of eumelanin and pheomelanin.'],
@@ -112,10 +104,7 @@ const references = [
   ]} />
 
   <p>
-    MC1R is the melanocortin system's contribution to how you look — and to how
-    well your skin defends itself against the sun. Sitting on the surface of
-    melanocytes, it is the master switch that sets which kind of melanin those
-    cells produce.<Cite n={1} />
+    MC1R signaling influences which pigments melanocytes produce and how the skin responds to ultraviolet radiation.<Cite n={1} />
   </p>
 
   <h2 id="pigmentation" class="scroll-mt-24">How does MC1R control pigmentation?</h2>

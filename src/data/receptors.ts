@@ -12,6 +12,7 @@ export interface Receptor {
   accessory?: string;
   /** Chromosomal locus of the human gene. */
   gene?: string;
+  hgnc: string;
   /** True when a hand-written full page exists at /receptors/<slug>.astro
    *  (so the dynamic [mc] stub route skips it to avoid a route collision). */
   detailed?: boolean;
@@ -21,6 +22,7 @@ export const receptors: Receptor[] = [
   {
     id: 'MC1R',
     slug: 'mc1r',
+    hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6929',
     name: 'Melanocortin 1 receptor',
     tissue: 'Melanocytes (skin & hair); immune cells',
     ligands: 'α-MSH, ACTH (agonists); agouti signaling protein (antagonist)',
@@ -36,6 +38,7 @@ export const receptors: Receptor[] = [
   {
     id: 'MC2R',
     slug: 'mc2r',
+    hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6930',
     name: 'Melanocortin 2 receptor',
     tissue: 'Adrenal cortex',
     ligands: 'ACTH only (uniquely selective)',
@@ -51,6 +54,7 @@ export const receptors: Receptor[] = [
   {
     id: 'MC3R',
     slug: 'mc3r',
+    hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6931',
     name: 'Melanocortin 3 receptor',
     tissue: 'Hypothalamus; gut, heart, immune cells',
     ligands: 'α-, β-, γ-MSH, ACTH; AgRP (antagonist)',
@@ -66,6 +70,7 @@ export const receptors: Receptor[] = [
   {
     id: 'MC4R',
     slug: 'mc4r',
+    hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6932',
     name: 'Melanocortin 4 receptor',
     tissue: 'Hypothalamus & wider CNS',
     ligands: 'α-MSH (agonist); AgRP (inverse agonist)',
@@ -81,6 +86,7 @@ export const receptors: Receptor[] = [
   {
     id: 'MC5R',
     slug: 'mc5r',
+    hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6933',
     name: 'Melanocortin 5 receptor',
     tissue: 'Exocrine glands (sebaceous, lacrimal); immune cells',
     ligands: 'α-MSH, ACTH',

@@ -75,6 +75,14 @@ try {
         const figures = await page.locator('svg.schematic:visible').all();
         if (route === '/') {
           assert.equal(await page.locator('.hero-art svg[role="img"]:visible').count(), 1, context);
+        } else if (route === '/receptors') {
+          const family = page.getByRole('navigation', { name: 'Receptor profiles' });
+          assert.equal(await family.locator('a:visible').count(), 5, context);
+          for (let i = 1; i <= 5; i++) {
+            const row = family.locator(`a[href="/receptors/mc${i}r"]`);
+            assert.equal(await row.locator('svg circle').count(), 7, context);
+            assert.ok(await row.evaluate(el => el.scrollWidth <= el.clientWidth), context);
+          }
         } else {
           assert.ok(figures.length, `No schematic on ${context}`);
         }
