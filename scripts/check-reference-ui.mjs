@@ -37,6 +37,10 @@ try {
   assert.equal(await page.locator('animateMotion, animate').count(), 0);
   assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
   const press = selector => page.locator(selector).first().press('Enter');
+  const collections = page.locator('details.collection');
+  assert.equal(await page.locator('.scientific-figure:visible').count(), 0);
+  for (const summary of await collections.locator('summary').all()) await summary.press('Enter');
+  assert.equal(await page.locator('.scientific-figure:visible').count(), 11);
   await press('[data-tool=explorer] button:last-child');
   await press('[data-tool=explorer] [data-panel]:visible g[role=button]:nth-of-type(2)');
   assert.match(await page.locator('[data-dial]:visible').innerText(), /Atumelnant.*MC2R.*Antagonist/);
@@ -194,6 +198,9 @@ try {
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/#fig-pomc-cleavage', base).href);
+  await plain.locator('#fig-pomc-cleavage').waitFor({ state: 'visible' });
+  assert.ok(await plain.locator('main a[href="/binding-matrix"]:visible').count());
   await plain.goto(new URL('/dose-curve', base).href);
   await plain.setViewportSize({ width: 320, height: 568 });
   await plain.locator('.site-nav summary').click();
@@ -203,6 +210,8 @@ try {
   assert.equal(await plain.locator('.site-nav form').isVisible(), false);
   await plain.locator('.site-nav summary').click();
   await plain.setViewportSize({ width: 1280, height: 720 });
+  // The offscreen results table uses content-visibility: auto.
+  await plain.locator('#peak-bolus').scrollIntoViewIfNeeded();
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
   assert.ok((await plain.locator('#curve-bolus').getAttribute('d')).includes('L'));
   assert.ok(await plain.locator('#dose').isDisabled());
