@@ -11,8 +11,6 @@ import { ogPages } from '../data/og-manifest.mjs';
 import { lastmod } from '../lib/pagedates.mjs';
 import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
-import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title?: string;
@@ -228,7 +226,11 @@ const jsonLd = {
     </main>
     <Footer />
     <EvidenceTip />
-    <Analytics />
-    <SpeedInsights />
+    {/* Static routes need no client router or SDK bootstrap. Keep the
+        existing same-origin Vercel endpoints explicit for byte accounting. */}
+    {import.meta.env.PROD && <>
+      <script is:inline defer src="/_vercel/insights/script.js"></script>
+      <script is:inline defer src="/_vercel/speed-insights/script.js" data-route={canonical.pathname}></script>
+    </>}
   </body>
 </html>

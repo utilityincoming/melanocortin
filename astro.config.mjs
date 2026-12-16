@@ -85,8 +85,7 @@ export default defineConfig({
   },
   // Fully static content site: prerender every route to edge-cached HTML.
   // Nothing here renders at request time, so static wins on TTFB, crawl
-  // reliability, and cost. Web Analytics is handled by the <Analytics/>
-  // component in BaseLayout, so the adapter needs no options.
+  // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
   build: { inlineStylesheets: "always" },
   adapter: vercel(),

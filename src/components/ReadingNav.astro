@@ -29,9 +29,12 @@ const { headings } = Astro.props;
     });
     let scheduled = false;
     window.addEventListener('scroll', () => {
+      if (!menu.open && !location.hash) return;
       if (!scheduled) requestAnimationFrame(() => { highlight(); scheduled = false; });
       scheduled = true;
     }, { passive: true });
-    highlight();
+    // No synchronous layout of every section on initial navigation.
+    menu.addEventListener('toggle', () => { if (menu.open) highlight(); });
+    if (location.hash) requestAnimationFrame(highlight);
   }
 </script>
