@@ -95,7 +95,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'approved',
     receptor: 'MC1R',
     approach: 'Afamelanotide implant builds protective pigment without sunlight',
-    status: 'Afamelanotide was approved in 2019. Dersimelagon is under FDA review.',
+    status: 'Afamelanotide was approved in 2019. Dersimelagon is investigational.',
     topic: 'skin', record: 'Afamelanotide', related: '/x-linked-protoporphyria',
     href: '/epp',
     dedicated: true,
@@ -111,7 +111,7 @@ export const CONDITIONS: Condition[] = [
     dedicated: true,
   },
   {
-    name: 'Bardet–Biedl syndrome',
+    name: 'Bardet–Biedl syndrome (BBS)',
     tier: 'approved',
     receptor: 'MC4R',
     approach: 'Setmelanotide, for the obesity and hunger of a ciliopathy',
@@ -121,7 +121,7 @@ export const CONDITIONS: Condition[] = [
     dedicated: true,
   },
   {
-    name: 'Acquired hypothalamic obesity',
+    name: 'Acquired hypothalamic obesity (aHO)',
     tier: 'approved',
     receptor: 'MC4R',
     approach: 'Setmelanotide activates the MC4R that survives hypothalamic injury',
@@ -193,7 +193,7 @@ export const CONDITIONS: Condition[] = [
     dedicated: true,
   },
   {
-    name: 'Congenital adrenal hyperplasia',
+    name: 'Congenital adrenal hyperplasia (CAH)',
     tier: 'late',
     receptor: 'MC2R',
     approach: 'Atumelnant blocks ACTH at the adrenal',
@@ -205,7 +205,7 @@ export const CONDITIONS: Condition[] = [
   {
     name: 'Dry eye disease',
     tier: 'late',
-    receptor: 'Pan-MCR',
+    receptor: 'MC1R / MC3R / MC4R / MC5R',
     approach: 'PL-9643, a melanocortin agonist eye drop',
     status: 'MELODY-1 met the ocular pain endpoint and missed the conjunctival staining endpoint.',
     topic: 'immune', record: 'PL-9643', related: '/ulcerative-colitis',
@@ -219,7 +219,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'mid',
     receptor: 'MC2R',
     approach: 'Atumelnant, paired with cortisol replacement',
-    status: 'Small early-phase cohorts only.',
+    status: 'Atumelnant has been studied in small early-phase cohorts.',
     topic: 'adrenal', record: 'Atumelnant', related: '/congenital-adrenal-hyperplasia',
     href: '/cushings-disease',
     dedicated: true,
