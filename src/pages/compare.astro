@@ -1,0 +1,117 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { pipeline, snapshotYear, stageId, stageLabel } from '../data/pipeline';
+import { CONDITIONS } from '../data/conditions';
+import RelatedPages from '../components/RelatedPages.astro';
+
+// The pipeline reports the furthest stage of a program. CALM-CAH does
+// not establish the stage for the second indication in its program row.
+const programs = pipeline.flatMap(entry => {
+  const common = {
+    compound: entry.name, receptor: entry.target, indication: entry.indication,
+    stage: (entry.status === 'discontinued' ? 'Discontinued · ' : '') + stageLabel(entry),
+    source: entry.href, record: '/pipeline#' + stageId(entry.name),
+    order: entry.status === 'discontinued' ? -1 : entry.stage,
+  };
+  if (entry.milestone !== 'atumelnant-calm-cah-phase-3-start') return [common];
+  const second = CONDITIONS.find(c => c.href === '/cushings-disease')!;
+  return [{ ...common, indication: 'Congenital adrenal hyperplasia' },
+    { ...common, indication: second.name, stage: 'Early cohorts', order: 1, source: second.href, record: second.href }];
+});
+const fields = ['compound', 'receptor', 'indication', 'stage'] as const;
+const labels = ['Compound or program', 'Receptor target', 'Indication', 'Development stage'];
+const options = fields.map(field => {
+  const values = programs.map(p => p[field]);
+  if (field === 'receptor') values.push(...values.flatMap(value => value.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? []));
+  return [...new Set(values)].sort();
+});
+---
+<PageLayout title="Compare melanocortin compounds" kicker="Clinical programs" updated={snapshotYear} visualization
+  description="This comparison table links each development program to its reported receptor target, indication and stage in the current pipeline snapshot.">
+  <p>Targets describe the program’s intended action. For measured affinities, see the{' '}
+    <a href="/binding-matrix">binding matrix</a>. Stages reflect the furthest reported study for
+    a program, including discontinued work. See the <a href="/pipeline">dated pipeline</a> for context.</p>
+  <form hidden id="program-filter">
+    {fields.map((field,i) => <label>{labels[i]}
+      <select name={field} data-view-param={field}>
+        <option value="">All</option>
+        {options[i].map(value => <option>{value}</option>)}
+      </select>
+    </label>)}
+    <button type="reset">Clear filters</button>
+    <output role="status"></output>
+  </form>
+  <table id="programs">
+    <caption>Clinical and preclinical programs · {snapshotYear}</caption>
+    <thead><tr>{fields.map((field,i) => <th scope="col" data-key={field}>{labels[i]}</th>)}</tr></thead>
+    <tbody>{programs.map(p => <tr data-stage={p.order}>
+      <th scope="row"><a href={p.source ?? p.record}>{p.compound}</a></th>
+      <td>{p.receptor}</td><td>{p.indication}</td>
+      <td><a href={p.record}>{p.stage}</a></td>
+    </tr>)}</tbody>
+  </table>
+  <RelatedPages slug="compare" />
+</PageLayout>
+<style>
+  #program-filter:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:1rem; margin-block:2rem; }
+  label { font-size:.875rem; font-weight:600; min-width:0; }
+  select { display:block; width:100%; padding:.6rem; background:var(--surface); border:1px solid var(--ui-line); }
+  button, th :global(button) { color:var(--accent-strong); cursor:pointer; text-align:left; text-decoration:underline; }
+  th[aria-sort="ascending"]::after { content:' ↑'; }
+  th[aria-sort="descending"]::after { content:' ↓'; }
+  table { min-width:38rem; }
+  caption { text-align:left; margin-bottom:.75rem; }
+</style>
+<script>
+  import { setToolQuery } from '../lib/tool-url';
+  const form = document.querySelector<HTMLFormElement>('#program-filter')!;
+  const table = document.querySelector<HTMLTableElement>('#programs')!;
+  const filters = [...form.querySelectorAll('select')];
+  const rows = [...table.tBodies[0].rows];
+  const heads = [...table.tHead!.rows[0].cells];
+  function render() {
+    const query = new URLSearchParams(location.search);
+    const sort = heads.findIndex(head => head.dataset.key === query.get('sort'));
+    const desc = query.get('order') === 'desc';
+    filters.forEach(f => { f.value = query.get(f.name) ?? ''; if (!f.value) f.selectedIndex = 0; });
+    heads.forEach((head,i) => {
+      head.removeAttribute('aria-sort');
+      if (sort === i) head.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
+    });
+    const ordered = [...rows];
+    if (sort >= 0) ordered.sort((a,b) => (desc ? -1 : 1) * (sort === 3
+      ? Number(a.dataset.stage) - Number(b.dataset.stage)
+      : a.cells[sort].textContent!.localeCompare(b.cells[sort].textContent!, 'en')));
+    let count = 0;
+    for (const row of ordered) {
+      row.hidden = filters.some((f,i) => {
+        const value = row.cells[i].textContent!.trim();
+        if (f.name === 'receptor' && /^MC[1-5]R$/.test(f.value)) {
+          return !value.replace(' (MC1R-sparing)', '').includes(f.value);
+        }
+        return f.value && f.value !== value;
+      });
+      if (!row.hidden) count++;
+      table.tBodies[0].append(row);
+    }
+    form.querySelector('output')!.textContent = count + ' of ' + rows.length + ' entries';
+  }
+  for (const head of heads) {
+    const button = document.createElement('button');
+    button.textContent = head.textContent;
+    head.replaceChildren(button);
+    button.onclick = () => {
+      setToolQuery({ sort: head.dataset.key!, order: head.getAttribute('aria-sort') === 'ascending' ? 'desc' : 'asc' });
+      render();
+    };
+  }
+  form.onchange = () => { setToolQuery(Object.fromEntries(filters.map(f => [f.name, f.value || null]))); render(); };
+  form.onreset = event => {
+    event.preventDefault();
+    setToolQuery(Object.fromEntries([...filters.map(f => f.name), 'sort', 'order'].map(key => [key,null])));
+    render();
+  };
+  window.addEventListener('popstate', render);
+  form.hidden = false;
+  render();
+</script>

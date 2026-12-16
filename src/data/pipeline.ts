@@ -248,3 +248,5 @@ export const pipeline: PipelineEntry[] = [
     href: '/bremelanotide',
   },
 ];
+
+export const stageId = (name: string) => 'stage-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');

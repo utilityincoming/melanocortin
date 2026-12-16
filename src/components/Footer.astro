@@ -2,7 +2,7 @@
 // Curated pillar footer. The full ~75-page index lives at /directory (and on
 // the homepage), linked from column 4, so every page stays within two clicks
 // without repeating the whole directory on every page.
-import { ALL_PAGES } from '../data/siteindex';
+import { siteGroups } from '../data/siteindex';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
@@ -42,7 +42,7 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: 'Reference & governance',
     links: [
-      { href: '/directory', label: `Complete site index (${ALL_PAGES.length} pages)` },
+      { href: '/directory', label: `Complete site index (${siteGroups().flatMap(group => group.pages).length} pages)` },
       { href: '/glossary', label: 'Glossary' },
       { href: '/about', label: 'Editorial standards' },
       { href: '/methodology', label: 'Methodology' },

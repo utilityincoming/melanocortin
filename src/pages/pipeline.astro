@@ -6,7 +6,7 @@ import FAQ from '../components/FAQ.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
-import { pipeline, rm718, snapshotYear, stageLabel, stages } from '../data/pipeline';
+import { stageId, pipeline, rm718, snapshotYear, stageLabel, stages } from '../data/pipeline';
 import { pipelineChangelog, rhythmQ1 } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -24,7 +24,7 @@ for (const entry of milestones) {
 
 const stageColor = ['var(--ui-line)', 'var(--ui-line)', 'var(--tier-mid)', 'var(--tier-late)', 'var(--success)'];
 
-const stageId = (name: string) => 'stage-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+
 for (const program of pipeline) {
   const id = stageId(program.name);
   if (anchorIds.has(id)) throw new Error(`Duplicate pipeline anchor: ${id}`);
@@ -189,6 +189,7 @@ const references = [
     <a href="#pipeline-changelog" class="quiet mt-3 inline-block text-sm">View the pipeline changelog ↓</a>
 
     <!-- Distribution bar -->
+    <p class="mt-5"><a class="quiet" href="/compare">Compare compounds by target, indication and development stage →</a></p>
     <div id="fig-program-distribution" class="not-prose mt-8">
       <p class="chart-unit">Programs by stage or status (count). Early stage includes preclinical, Phase 1 and combined Phase 1/2 studies.</p>
       <div class="flex h-4 overflow-hidden rounded-full">

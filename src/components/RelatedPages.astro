@@ -2,6 +2,7 @@
 // Renders the "Related reading" card grid for a page, from the central graph
 // in src/data/related.ts. Pass the current page's slug (path without slashes).
 import { PAGES, RELATED } from '../data/related';
+import { SITE_INDEX } from '../data/siteindex';
 
 interface Props {
   slug: string;
@@ -10,14 +11,20 @@ interface Props {
 const { slug, heading = 'Related reading' } = Astro.props;
 
 const items = (RELATED[slug] ?? []).map((s) => PAGES[s]).filter(Boolean);
+const groups = items.length <= 10 ? [{ title: '', pages: items }] :
+  SITE_INDEX.map(section => ({
+    title: section.title, pages: items.filter(item => section.pages.includes(item)),
+  })).filter(group => group.pages.length);
 ---
 
 {
   items.length > 0 && (
     <nav class="not-prose mt-14 border-t border-[var(--border)] pt-8" aria-label="Related pages">
       <h2 class="font-serif text-2xl font-semibold tracking-tight">{heading}</h2>
+      {groups.map(group => <>
+      {group.title && <h3 class="mt-5 font-semibold">{group.title}</h3>}
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
-        {items.map((it) => (
+        {group.pages.map((it) => (
           <a
             href={it.href}
             class="plate group block p-4 no-underline"
@@ -39,6 +46,7 @@ const items = (RELATED[slug] ?? []).map((s) => PAGES[s]).filter(Boolean);
           </a>
         ))}
       </div>
+      </>)}
     </nav>
   )
 }
