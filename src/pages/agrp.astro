@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -71,18 +72,18 @@ const references = [
 ---
 
 <PageLayout
-  title="AgRP antibody and agouti-related peptide: the hunger signal that fights α-MSH"
+  title="AgRP"
   seoTitle="AgRP antibody and agouti-related peptide: the hunger signal"
-  kicker="The hunger signal"
+  kicker="Endogenous ligand · Feeding"
   description="Agouti-related peptide (AgRP) is a hypothalamic peptide that opposes melanocortin signaling at MC3R and MC4R and promotes feeding."
   seoDescription="AgRP (agouti-related peptide) is the hunger peptide that blocks MC4R and drives eating — plus what an AgRP antibody is, as a research reagent."
-  thread="The system keeps its own brakes — AgRP is the hand that pushes back, the reason appetite is a balance and not a switch."
   updated="2026"
   about={[
     { name: 'Agouti-related peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-related_peptide'] },
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="agrp" />
   <KeyTakeaways items={[
     [1, 'Hypothalamic neurons produce agouti-related peptide.'],
     [4, 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],

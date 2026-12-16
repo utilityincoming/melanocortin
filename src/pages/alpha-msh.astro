@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
 const faqs = [
@@ -71,12 +72,11 @@ const references = [
 ---
 
 <PageLayout
-  title="α-MSH (alpha-melanocyte-stimulating hormone): the body's broad-spectrum melanocortin signal"
+  title="α-MSH"
   seoTitle="α-MSH (alpha-MSH): the broad-spectrum melanocortin"
-  kicker="The template"
-  description="α-MSH is the prototypical melanocortin — a short peptide cut from POMC that activates four of the five receptors. One molecule that darkens skin, signals fullness, tunes energy balance, and calms inflammation, and the natural template every melanocortin drug is built to copy."
+  kicker="Endogenous ligand · Pigmentation and satiety"
+  description="Alpha-melanocyte-stimulating hormone (α-MSH) is a POMC-derived peptide that activates four melanocortin receptors and regulates pigmentation and satiety."
   seoDescription="α-MSH is the prototype melanocortin: a 13-residue POMC peptide that darkens skin, signals fullness and calms inflammation — the template every drug copies."
-  thread="One short peptide the body has always used to protect, color, and calm — the system's oldest sentence, spoken wherever a receptor is listening."
   updated="2026"
   about={[
     { name: 'Alpha-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Alpha-melanocyte-stimulating_hormone'] },
@@ -84,6 +84,7 @@ const references = [
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="a-msh" />
   <KeyTakeaways items={[
     [1, 'α-MSH is a 13-amino-acid peptide derived from POMC.'],
     [2, 'MC1R activation promotes eumelanin production.'],

@@ -154,6 +154,24 @@ try {
   await checkShare('/compare', '?receptor=MC1R+agonist&sort=stage&order=asc');
   await page.locator('#program-filter button').click();
   assert.equal(await page.locator('#programs tbody tr:visible').count(), 22);
+  for (const slug of ['alpha-msh', 'beta-msh', 'gamma-msh', 'acth', 'asip', 'agrp']) {
+    await open('/' + slug);
+    const guide = page.locator('.pillar-visual');
+    assert.equal(await guide.locator('[aria-current=page]').getAttribute('href'), '/' + slug);
+    assert.equal(await guide.locator('a[href^="/receptors/"]').count(), 5);
+    assert.ok(await guide.locator('a[href^="#"]').evaluateAll(links =>
+      links.every(link => document.getElementById(link.hash.slice(1)))));
+  }
+  await page.locator('.pillar-visual a[href*="compare="]').click();
+  await page.locator('#selection tbody').waitFor();
+  assert.equal(await page.locator('#selection tbody tr').count(), 5);
+  assert.equal(await page.locator('#compare').inputValue(), 'a-msh');
+  await page.locator('#compare').selectOption('acth');
+  await checkShare('/explorer', '?ligand=agrp&compare=acth');
+  await page.goBack();
+  assert.equal(await page.locator('#compare').inputValue(), 'a-msh');
+  await page.locator('#reset').click();
+  assert.equal(await page.locator('.row-sel').count(), 0);
   await open('/explorer?utm_source=test&receptor=mc4r');
   await page.evaluate(() => document.fonts.ready);
   for (const width of [320, 640, 768, 360]) {
@@ -166,6 +184,8 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('href'), '#pair-agrp-MC4R');
   await page.keyboard.press('Enter');
   await page.waitForURL(url => url.hash === '#pair-agrp-MC4R');
+  await page.locator('#pair-note a[href="/receptors/mc4r"]').waitFor();
+  assert.match(await page.locator('#pair-note').textContent(), /Inverse agonist/);
   await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
   await open('/explorer#pair-agrp-MC3R');
   await page.locator('#pair-agrp-MC4R a').press('Enter');

@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
+import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import CutTheMouseCannotMake from '../components/fig/CutTheMouseCannotMake.astro';
@@ -93,12 +94,11 @@ const references = [
 ---
 
 <PageLayout
-  title="β-MSH (beta-melanocyte-stimulating hormone): the POMC peptide tied to human appetite"
+  title="β-MSH"
   seoTitle="β-MSH (beta-MSH): the appetite-linked POMC peptide"
-  kicker="The human one"
-  description="β-MSH is a broad-spectrum melanocortin cut from the lipotropin end of POMC. Its standout feature is species-specific: humans and dogs make it in the brain and rodents cannot, which puts β-MSH at the center of translating melanocortin appetite biology to people — and in the genetics of obesity in both species."
+  kicker="Endogenous ligand · Appetite"
+  description="Beta-melanocyte-stimulating hormone (β-MSH) is a peptide released from the lipotropin region of POMC that contributes to appetite regulation in humans."
   seoDescription="β-MSH is the POMC peptide humans and dogs make in the brain but rodents can't — which puts it at the center of human appetite biology and obesity genetics."
-  thread="The verse of the system that speaks loudest in humans — a melanocortin the mouse mostly skips, and a reminder the map is redrawn in people."
   updated="2026"
   about={[
     { name: 'Beta-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocyte-stimulating_hormone'] },
@@ -106,6 +106,7 @@ const references = [
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
+  <PeptideGuide slot="opening-figure" id="b-msh" />
   <KeyTakeaways items={[
     [2, 'Human POMC processing yields β-MSH.'],
     [1, 'β-MSH activates MC4R in the central appetite pathway.'],

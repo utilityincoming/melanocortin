@@ -1,4 +1,5 @@
 ---
+import '../styles/ligand-actions.css';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import { missingRecord } from '../lib/record-labels';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -23,7 +24,6 @@ const data = {
   ligands,
   receptors: receptorsLite,
   actionLabel: ACTION_LABEL,
-  kindLabel: KIND_LABEL,
 };
 ---
 
@@ -33,88 +33,117 @@ const data = {
   pageType="article"
   headline="Receptor–ligand explorer"
 >
-  <section class="mx-auto max-w-5xl px-6 py-16">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
-    <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
-      Receptor–ligand explorer
-    </h1>
-    <p class="page-lede">
-      The receptor–ligand explorer is a map of agonist and antagonist activity across the five melanocortin receptors.{' '}
-      <span class="ex-interactive">Select any ligand or receptor to trace the interactions across the system.</span>
-    </p>
-    <Byline title="Receptor–ligand explorer" updated="2026" visualization />
-  <KeyTakeaways items={[
-    ['/acth', 'ACTH activates the adrenal receptor MC2R.'],
-    ['/alpha-msh', 'α-MSH activates several receptor subtypes.'],
-    ['/agrp', 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],
-  ]} />
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+    <div class="lg:grid lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
+        <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
+          Receptor–ligand explorer
+        </h1>
+        <p class="page-lede">
+          The receptor–ligand explorer maps the actions of endogenous peptides and drugs across MC1R–MC5R.
+        </p>
+        <Byline title="Receptor–ligand explorer" updated="2026" visualization />
+      </div>
+      <KeyTakeaways items={[
+        ['/acth', 'ACTH activates the adrenal receptor MC2R.'],
+        ['/alpha-msh', 'α-MSH activates several receptor subtypes.'],
+        ['/agrp', 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],
+      ]} />
+    </div>
+
+    <details class="border-y border-[var(--border)] py-3 text-sm">
+      <summary class="cursor-pointer font-medium">How to read the matrix</summary>
+      <p class="mt-3 max-w-[70ch]">Read across for one ligand or down for one receptor. The symbols describe the type of action. They do not rank potency or predict clinical benefit. “Partial / weaker” includes approximate selectivity. A weaker response alone does not establish partial agonism. A dash means the catalog has no entry for this pair.</p>
+      <p class="mt-2">For measured affinities and assay sources, see the <a class="quiet" href="/binding-matrix">binding matrix</a>.</p>
+    </details>
 
     <!-- Legend -->
-    <ul class="ex-legend not-prose mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+    <ul class="ex-legend not-prose mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
       <li><span class="dot agonist"></span> Agonist</li>
       <li><span class="dot partial"></span> Partial / weaker</li>
       <li><span class="dot antagonist"></span> Antagonist</li>
       <li><span class="dot inverse"></span> Inverse agonist</li>
-      <li><span class="dot none"></span> {missingRecord} · No notable activity listed</li>
+      <li><span class="dot none"></span> {missingRecord}</li>
     </ul>
 
     <!-- Matrix -->
     <p class="ex-interactive mt-3 text-sm text-[var(--text-muted)]">
-      Use arrow keys to move between cells and Enter to link to a pair.{' '}
+      Select a ligand to compare, a receptor to group ligands or a symbol to inspect a pair. Use arrow keys between symbols and Enter to link.{' '}
       <a class="quiet" href="#ex-detail">Skip to selection details</a>
     </p>
-    <div class="mt-5 overflow-x-auto">
-      <table id="fig-receptor-ligand-matrix" class="ex-matrix w-full border-collapse text-sm">
-        <caption class="sr-only">Melanocortin ligands and their action at each receptor, MC1R–MC5R</caption>
-        <thead>
-          <tr>
-            <th class="ex-corner" scope="col"><span class="sr-only">Ligand</span></th>
+    <div class="workspace mt-5">
+      <div class="min-w-0">
+        <table id="fig-receptor-ligand-matrix" class="ex-matrix w-full border-collapse text-sm">
+          <caption class="sr-only">Melanocortin ligands and their action at each receptor, MC1R–MC5R</caption>
+          <thead>
+            <tr>
+              <th class="ex-corner" scope="col"><span class="text-sm font-medium">Ligand</span></th>
+              {
+                receptorsLite.map((r) => (
+                  <th scope="col">
+                    <button disabled type="button" class="ex-head" data-receptor={r.id} data-view-param="receptor" value={r.id} aria-controls="ex-detail" aria-pressed="false">
+                      <span class="font-mono font-semibold">{r.id}</span>
+                      <span class="ex-tag">{r.tag}</span>
+                    </button>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
             {
-              receptorsLite.map((r) => (
-                <th scope="col">
-                  <button disabled type="button" class="ex-head" data-receptor={r.id} data-view-param="receptor" value={r.id} aria-controls="ex-detail" aria-pressed="false">
-                    <span class="font-mono font-semibold">{r.id}</span>
-                    <span class="ex-tag">{r.tag}</span>
-                  </button>
-                </th>
+              ligands.map((l) => (
+                <tr data-row={l.id}>
+                  <th scope="row" class="ex-rowhead">
+                    <button disabled type="button" class="ex-lig" data-ligand={l.id} data-view-param="ligand" value={l.id} aria-controls="ex-detail" aria-pressed="false">
+                      <span>{l.name}</span>
+                      <span class={`ex-kind ex-kind-${l.kind}`}>{KIND_LABEL[l.kind]}</span>
+                    </button>
+                  </th>
+                  {
+                    receptorIds.map((rid) => {
+                      const action = l.actions[rid];
+                      const actionLabel = action ? ACTION_LABEL[action] : missingRecord;
+                      const label = `${l.name} · ${rid} · ${actionLabel}`;
+                      return (
+                        <td data-receptor={rid} id={`pair-${l.id}-${rid}`}>
+                          <a class="record-dot" data-action={actionLabel} href={`#pair-${l.id}-${rid}`} aria-label={label} title={label}>
+                            <span aria-hidden="true" class={`dot ${action ?? 'none'}`} />
+                          </a>
+                        </td>
+                      );
+                    })
+                  }
+                </tr>
               ))
             }
-          </tr>
-        </thead>
-        <tbody>
-          {
-            ligands.map((l) => (
-              <tr data-row={l.id}>
-                <th scope="row" class="ex-rowhead">
-                  <button disabled type="button" class="ex-lig" data-ligand={l.id} data-view-param="ligand" value={l.id} aria-controls="ex-detail" aria-pressed="false">
-                    <span>{l.name}</span>
-                    <span class={`ex-kind ex-kind-${l.kind}`}>{KIND_LABEL[l.kind]}</span>
-                  </button>
-                </th>
-                {
-                  receptorIds.map((rid) => {
-                    const action = l.actions[rid];
-                    const actionLabel = action ? ACTION_LABEL[action] : missingRecord;
-                    const label = `${l.name} · ${rid} · ${actionLabel}`;
-                    return (
-                      <td data-receptor={rid} id={`pair-${l.id}-${rid}`}>
-                        <a class="record-dot" data-action={actionLabel} href={`#pair-${l.id}-${rid}`} aria-label={label} title={label}>
-                          <span aria-hidden="true" class={`dot ${action ?? 'none'}`} />
-                        </a>
-                      </td>
-                    );
-                  })
-                }
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+        <button type="button" id="jump" hidden class="sticky bottom-0 w-full border-y border-[var(--border)] bg-[var(--bg-elevated)] py-3 text-sm text-[var(--accent-strong)] lg:hidden"></button>
+      </div>
+      <p id="ex-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="ex-detail" tabindex="-1" role="region" aria-label="Selection details" class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm">
+        <div id="pair-note" class="mb-4 empty:hidden"></div>
+        <div id="selection">
+          <p class="font-serif text-2xl">Compare two ligands</p>
+          <p class="my-3 text-[var(--text-muted)]">Choose a row in the matrix or start with a pair.</p>
+          <ul class="space-y-4">
+            <li><a class="quiet" href="?ligand=a-msh&compare=agrp#ex-detail">α-MSH and AgRP</a><br />Opposing actions at MC4R</li>
+            <li><a class="quiet" href="?ligand=acth&compare=a-msh#ex-detail">ACTH and α-MSH</a><br />The adrenal receptor</li>
+            <li><a class="quiet" href="?ligand=g-msh&compare=b-msh#ex-detail">γ-MSH and β-MSH</a><br />Selectivity across subtypes</li>
+          </ul>
+        </div>
+        <label id="compare-label" class="mt-4" hidden>Compare with
+          <select id="compare" data-view-param="compare" class="mt-1 w-full rounded border border-[var(--text-muted)] bg-[var(--bg)] p-2">
+            <option value="">None</option>
+            {ligands.map(l => <option value={l.id}>{l.name}</option>)}
+          </select>
+        </label>
+        <a class="quiet mr-4 inline-block py-1 lg:hidden" href="#fig-receptor-ligand-matrix">Back to matrix</a>
+        <button type="button" id="reset" hidden class="mt-3 py-1 underline">Clear selection</button>
+      </div>
     </div>
-
-    <!-- Short announcement of the selection; the detail panel itself stays
-         non-live so it is not re-read in full on every click. -->
-    <p id="ex-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
     <details class="my-6">
       <summary>All ligand and receptor notes</summary>
@@ -123,30 +152,6 @@ const data = {
         {receptorsLite.map(r => <><dt><a href={`/receptors/${r.id.toLowerCase()}`}>{r.id}</a></dt><dd>{r.fn}</dd></>)}
       </dl>
     </details>
-    <!-- Detail panel -->
-    <div
-      id="ex-detail"
-      tabindex="-1"
-      role="region"
-      aria-label="Selection details"
-      class="not-prose mt-6 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6"
-    >
-      <p class="text-sm text-[var(--text-muted)]">
-        Select a <strong class="text-[var(--text)]">ligand</strong> (row) or a{' '}
-        <strong class="text-[var(--text)]">receptor</strong> (column) above to see
-        the interactions and what they do.
-      </p>
-    </div>
-
-    <p class="mt-8 text-sm text-[var(--text-muted)]">
-      Activity profiles are simplified for clarity; where selectivity is
-      approximate, weaker activity is shown as “partial.” For the cited binding
-      numbers behind these profiles — how tightly each ligand actually holds each
-      receptor — see the <a href="/binding-matrix" class="quiet">binding matrix</a>.
-      For education, not medical advice — see the <a href="/about" class="quiet">editorial standards</a>.
-      Receptor detail draws on the <a href="/receptors" class="quiet">receptor pages</a>.
-    </p>
-
     <script type="application/json" id="ex-data" set:html={JSON.stringify(data)} />
     <RelatedPages slug="explorer" heading="Related mechanisms & tools" />
   </section>
@@ -158,44 +163,36 @@ const data = {
     .ex-interactive, #ex-detail { display: none; }
     .ex-matrix button:disabled { cursor: default; }
   }
-  .record-dot { display: inline-grid; min-width: 28px; min-height: 28px; place-items: center; }
+  .record-dot { display: inline-grid; width: 100%; min-height: 42px; place-items: center; }
   td:target { outline: 2px solid var(--accent); outline-offset: -2px; }
-  td:target .record-dot::after { content: attr(aria-label); font-size: .8rem; }
+  .workspace { display: grid; gap: 1.5rem; }
+  #compare-label:not([hidden]) { display: block; }
+  .workspace :global(a.quiet) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+  #ex-detail :global(th), #ex-detail :global(td) { overflow-wrap: anywhere; padding-block: .6rem; border-bottom: 1px solid var(--border); }
+  .ex-matrix :is(a, button) { scroll-margin-block: 6rem; }
+  @media screen and (min-width: 64rem) and (scripting: enabled) {
+    .workspace { grid-template-columns: minmax(0, 1.8fr) minmax(21rem, 1fr); }
+    #ex-detail { align-self: start; position: sticky; top: 7rem; }
+  }
+  @media screen and (max-width: 42rem), screen and (min-width: 64rem) {
+    .ex-tag { display: none; }
+  }
+  @media screen and (max-width: 36rem) {
+    .ex-matrix { table-layout: fixed; }
+    .ex-matrix thead th.ex-corner { width: 31%; }
+    .ex-matrix .ex-head { padding-inline: 0; font-size: clamp(.65rem, 3vw, .85rem); }
+    .ex-matrix .ex-lig { white-space: normal; width: 100%; overflow-wrap: anywhere; padding-inline: 0; font-size: .8rem; }
+    .ex-matrix .ex-kind { display: none; }
+  }
+  @media screen and (scripting: none) {
+    tr:has(td:target) { position: relative; }
+    tr:has(td:target) th { padding-bottom: 2.5rem; }
+    td:target .record-dot::after { content: attr(aria-label); position: absolute; inset: auto 0 .4rem; font-size: .8rem; }
+  }
   @media print {
-    .ex-legend, .record-dot .dot, .ex-tag { display: none; }
+    #jump, #reset, #compare-label, .ex-legend, .record-dot .dot, .ex-tag { display: none; }
     .ex-matrix .ex-lig { white-space: normal; }
     .ex-matrix td .record-dot::after { content: attr(data-action); font-size: 8pt; }
-  }
-  .dot {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border-radius: 9999px;
-    vertical-align: middle;
-  }
-  .dot.agonist { background: var(--accent); }
-  .dot.partial {
-    border: 2px solid var(--accent);
-    background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
-  }
-  .dot.antagonist { border: 2px solid var(--text-muted); }
-  .dot.inverse {
-    border: 2px solid var(--text-muted);
-    position: relative;
-  }
-  .dot.inverse::after {
-    content: '';
-    position: absolute;
-    inset: 50% 2px auto 2px;
-    height: 2px;
-    margin-top: -1px;
-    background: var(--text-muted);
-  }
-  .dot.none {
-    width: 10px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--text-muted);
   }
   .ex-legend li { display: flex; align-items: center; gap: 7px; }
 
@@ -205,8 +202,8 @@ const data = {
     padding: 0;
   }
   .ex-matrix thead th { border-bottom: 2px solid var(--border); text-align: center; }
-  .ex-corner { width: 1%; }
-  .ex-matrix td { text-align: center; padding: 12px 8px; }
+  .ex-matrix thead .ex-corner { width: 28%; text-align: left; }
+  .ex-matrix td { text-align: center; padding: 0; }
 
   .ex-head {
     display: flex;
@@ -233,8 +230,9 @@ const data = {
   .ex-lig {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 10px 14px 10px 4px;
+    min-height: 42px;
+    justify-content: center;
+    padding: 6px 4px;
     cursor: pointer;
     background: transparent;
     border: 0;
@@ -260,6 +258,7 @@ const data = {
 </style>
 
 <script>
+  import { missingRecord } from '../lib/record-labels';
   import { setToolQuery } from '../lib/tool-url';
 
   type Action = 'agonist' | 'partial' | 'antagonist' | 'inverse' | null;
@@ -272,13 +271,16 @@ const data = {
     ligands: Ligand[];
     receptors: RecLite[];
     actionLabel: Record<string, string>;
-    kindLabel: Record<string, string>;
   }
 
   const el = document.getElementById('ex-data');
   if (el) {
     const data: Data = JSON.parse(el.textContent || '{}');
-    const detail = document.getElementById('ex-detail')!;
+    const detail = document.getElementById('selection')!;
+    const compare = document.querySelector<HTMLSelectElement>('#compare')!;
+    const reset = document.getElementById('reset')!;
+    const jump = document.getElementById('jump')!;
+    const note = document.getElementById('pair-note')!;
     const initialDetail = detail.innerHTML;
     const esc = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -295,45 +297,43 @@ const data = {
       return `<div class="mt-1"><span class="font-mono text-xs uppercase tracking-wide" style="color:var(--accent)">${label}</span> ${body}</div>`;
     }
 
-    function selectLigand(id: string) {
-      const l = data.ligands.find((x) => x.id === id);
-      if (!l) return;
-      clearSel();
-      document.querySelector(`tr[data-row="${id}"]`)?.classList.add('row-sel');
-      document.querySelector(`.ex-lig[data-ligand="${id}"]`)?.setAttribute('aria-pressed', 'true');
-      const hits = data.receptors.filter((r) => l.actions[r.id]).map((r) => r.id);
-      announcement = `${l.name} selected. ${hits.length ? `Acts on ${hits.join(', ')}.` : 'No notable activity at the five receptors.'}`;
-      const acts = data.receptors
-        .filter((r) => l.actions[r.id])
-        .map((r) => {
-          const a = l.actions[r.id]!;
-          return `<li class="mt-1.5"><span class="font-mono font-semibold">${r.id}</span> <span class="text-[var(--text-muted)]">(${esc(r.tag)})</span> — ${data.actionLabel[a]}</li>`;
-        })
-        .join('');
-      const link = l.href
-        ? ` <a href="${l.href}" class="quiet">Read more →</a>`
-        : '';
-      detail.innerHTML =
-        `<p class="font-serif text-xl font-semibold tracking-tight">${esc(l.name)} <span class="ml-1 align-middle text-xs font-normal uppercase tracking-wide text-[var(--text-muted)]">${data.kindLabel[l.kind]}</span></p>` +
-        `<p class="mt-2 leading-relaxed text-[var(--text-muted)]">${esc(l.note)}${link}</p>` +
-        (acts
-          ? `<p class="mt-4 text-sm font-medium">Acts on</p><ul class="mt-1 text-sm">${acts}</ul>`
-          : `<p class="mt-4 text-sm text-[var(--text-muted)]">No notable activity at the five receptors.</p>`);
+    const profile = (l: Ligand) => l.href ? `<a class="quiet" href="${l.href}">${esc(l.name)}</a>` : esc(l.name);
+    const receptorLink = (id: string) => `<a class="quiet" href="/receptors/${id.toLowerCase()}">${id}</a>`;
+
+    function selectLigand(l: Ligand, peer?: Ligand) {
+      const selected = peer ? [l, peer] : [l];
+      for (const entry of selected) {
+        document.querySelector(`tr[data-row="${entry.id}"]`)?.classList.add('row-sel');
+      }
+      document.querySelector(`.ex-lig[data-ligand="${l.id}"]`)?.setAttribute('aria-pressed', 'true');
+      for (const option of compare.options) option.disabled = option.value === l.id;
+      compare.value = peer?.id ?? '';
+      announcement = selected.map(entry => entry.name).join(' and ') + ' selected.';
+      const rows = data.receptors.map(r => {
+        const cells = selected.map(entry => {
+          const action = entry.actions[r.id];
+          return `<td>${action ? data.actionLabel[action] : missingRecord}</td>`;
+        });
+        return `<tr><th scope="row">${receptorLink(r.id)}</th>${cells.join('')}</tr>`;
+      });
+      detail.innerHTML = (peer ? '' : `<p class="mb-3">${esc(l.note)}</p>`) +
+        `<table class="w-full table-fixed text-center"><caption class="sr-only">Activity by receptor</caption>
+          <thead><tr><th scope="col" class="w-16">Target</th>${selected.map(entry => `<th scope="col">${profile(entry)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.join('')}</tbody></table>`;
     }
 
     function selectReceptor(rid: string) {
       const r = data.receptors.find((x) => x.id === rid);
       if (!r) return;
-      clearSel();
       document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.classList.add('col-sel');
       document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.setAttribute('aria-pressed', 'true');
       const ligandCount = data.ligands.filter((l) => l.actions[rid]).length;
-      announcement = `${r.id} selected. ${ligandCount} ligands act on it.`;
+      announcement = `${r.id} selected. ${ligandCount} ligands listed.`;
       document.querySelectorAll(`td[data-receptor="${rid}"]`).forEach((n) => n.classList.add('col-sel'));
       const group = (label: string, test: (a: Action) => boolean) => {
         const names = data.ligands
           .filter((l) => test(l.actions[rid]))
-          .map((l) => esc(l.name))
+          .map(profile)
           .join(', ');
         return names ? row(label, `<span class="text-[var(--text-muted)]">${names}</span>`) : '';
       };
@@ -350,15 +350,43 @@ const data = {
 
     function restoreView() {
       const params = new URLSearchParams(window.location.search);
-      const ligand = params.get('ligand');
-      const receptor = params.get('receptor')?.toUpperCase();
-      if (ligand && data.ligands.some(entry => entry.id === ligand)) selectLigand(ligand);
-      else if (receptor && data.receptors.some(entry => entry.id === receptor)) selectReceptor(receptor);
-      else {
-        clearSel();
-        detail.innerHTML = initialDetail;
+      const ligand = data.ligands.find(l => l.id === params.get('ligand'));
+      const peer = data.ligands.find(l => l !== ligand && l.id === params.get('compare'));
+      const receptor = data.receptors.find(r => r.id === params.get('receptor')?.toUpperCase());
+      clearSel();
+      announcement = '';
+      compare.value = '';
+      compare.parentElement!.hidden = !ligand;
+      if (ligand) selectLigand(ligand, peer);
+      else if (receptor) selectReceptor(receptor.id);
+      else detail.innerHTML = initialDetail;
+
+      const target = document.getElementById(location.hash.slice(1));
+      const pair = target?.querySelector<HTMLAnchorElement>(':scope > .record-dot');
+      const entry = data.ligands.find(l => l.id === target?.closest('tr')?.dataset.row);
+      const rid = target?.dataset.receptor;
+      note.replaceChildren();
+      if (pair && entry && rid) {
+        announcement = pair.getAttribute('aria-label')!;
+        if (!ligand && !receptor) detail.replaceChildren();
+        note.innerHTML = `<p class="font-medium">${profile(entry)} · ${receptorLink(rid)}</p>
+          <p class="mt-1">${esc(pair.dataset.action!)}</p>`;
       }
+      jump.hidden = reset.hidden = !announcement;
+      jump.textContent = announcement + ' ↓';
+      if (announcement || status.textContent) status.textContent = announcement || 'Selection cleared';
     }
+
+    jump.addEventListener('click', () => document.getElementById('ex-detail')!.focus());
+    compare.addEventListener('change', () => {
+      setToolQuery({ compare: compare.value || null });
+      restoreView();
+    });
+    reset.addEventListener('click', () => {
+      setToolQuery({ ligand: null, receptor: null, compare: null });
+      restoreView();
+      document.getElementById('ex-detail')!.focus();
+    });
 
     // Keep individual cell links accessible without requiring a Tab per pair.
     const matrix = document.querySelector<HTMLTableElement>('.ex-matrix')!;
@@ -374,6 +402,7 @@ const data = {
       if (event.target instanceof HTMLAnchorElement) setActive(event.target);
     });
     window.addEventListener('hashchange', () => {
+      restoreView();
       const pair = matrix.querySelector<HTMLAnchorElement>('td:target .record-dot');
       if (!pair) return;
       if (document.activeElement === active) pair.focus({ preventScroll: true });
@@ -397,9 +426,8 @@ const data = {
     for (const button of matrix.querySelectorAll<HTMLButtonElement>('button[data-view-param]')) {
       button.disabled = false;
       button.addEventListener('click', () => {
-        setToolQuery({ receptor: button.dataset.receptor ?? null, ligand: button.dataset.ligand ?? null });
+        setToolQuery({ compare: null, receptor: button.dataset.receptor ?? null, ligand: button.dataset.ligand ?? null });
         restoreView();
-        status.textContent = announcement;
       });
     }
     window.addEventListener('popstate', restoreView);
