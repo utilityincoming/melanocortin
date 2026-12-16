@@ -86,19 +86,12 @@
   .attr { font-size: 11.5px; fill: var(--text); }
 
   .feed { fill: none; stroke: var(--accent); stroke-width: 1.75; opacity: 0.3; stroke-dasharray: 3 4; }
-  .mc1r-glow { fill: var(--accent); opacity: 0; animation: oral-glow 4.5s ease-in-out infinite; }
+  .mc1r-glow { fill: var(--accent); opacity: 0; }
   .receptor { fill: var(--accent); }
   .cap-a { font-size: 12px; font-weight: 600; fill: var(--accent-strong); }
   .cap { font-size: 11px; fill: var(--text-muted); }
   .shield { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; opacity: 0.9; }
   .skin { fill: var(--eumel); stroke: var(--border); stroke-width: 1; }
   .skin-t { font-size: 11px; font-weight: 600; fill: var(--on-dark); }
-
-  @keyframes oral-glow {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 0.8; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mc1r-glow { animation: none; opacity: 0.5; }
-  }
+  .mc1r-glow { opacity: 0.5; }
 </style>

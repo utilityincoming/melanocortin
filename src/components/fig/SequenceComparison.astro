@@ -169,13 +169,6 @@ const lastRight = x0 + 12 * pitch + w;
   .hl-band {
     fill: var(--accent);
     opacity: 0.13;
-    animation: seq-pulse 4.5s ease-in-out infinite;
   }
-  @keyframes seq-pulse {
-    0%, 100% { opacity: 0.09; }
-    50% { opacity: 0.2; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hl-band { animation: none; opacity: 0.15; }
-  }
+  .hl-band { opacity: 0.15; }
 </style>

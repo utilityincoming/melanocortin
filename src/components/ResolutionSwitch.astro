@@ -1,10 +1,10 @@
 ---
-// "The resolution switch" — an original, self-contained animated explainer for
-// the anti-inflammatory axis. Big idea in one loop: α-MSH activates MC1R/MC3R on
+// "The resolution switch" — an original, self-contained schematic for
+// the anti-inflammatory axis. α-MSH activates MC1R/MC3R on
 // a macrophage, which does TWO things — quiets NF-κB (less inflammatory output)
 // AND actively clears the apoptotic cell (efferocytosis) — so the tissue doesn't
 // just switch inflammation off, it RESOLVES back to baseline. No external assets;
-// themed via CSS vars; honors prefers-reduced-motion with a resolved still frame.
+// themed via CSS vars; shows a resolved still frame.
 interface Props {
   caption?: boolean;
 }
@@ -178,104 +178,35 @@ const { caption = true } = Astro.props;
   .wash-flare { fill: var(--flare); opacity: 0.07; }
   .wash-calm { fill: var(--calm); opacity: 0; }
 
-  /* animation */
   .signal-pulse {
     fill: var(--accent); opacity: 0;
     transform-box: view-box;
-    animation: rsPulse 10s linear infinite;
   }
   .macro-glow {
     fill: var(--accent); opacity: 0;
     transform-box: fill-box; transform-origin: center;
-    animation: rsMacroGlow 10s linear infinite;
   }
   .receptor-glow {
     fill: var(--accent); opacity: 0;
     transform-box: fill-box; transform-origin: center;
-    animation: rsMacroGlow 10s linear infinite;
   }
   .effero {
     transform-box: fill-box; transform-origin: center;
-    animation: rsEffero 10s ease-in-out infinite;
   }
-  .effero-label { animation: rsFadeOut 10s linear infinite; }
-  .apoptotic2 { animation: rsFadeOut 10s linear infinite; }
   .cytokine {
     transform-box: fill-box; transform-origin: center;
     fill: var(--flare);
-    animation: rsTwinkle 1.5s ease-in-out infinite var(--d, 0s), rsCytoClear 10s linear infinite;
-  }
-  .neutrophil { animation: rsDim 10s linear infinite; }
-  .status-inflamed { animation: rsFadeOut 10s linear infinite; }
-  .status-resolved { animation: rsFadeIn 10s linear infinite; }
-  .nfkb-on { animation: rsFadeOut 10s linear infinite; }
-  .nfkb-off { animation: rsFadeIn 10s linear infinite; }
-  .wash-flare { animation: rsWashOut 10s linear infinite; }
-  .wash-calm { animation: rsWashIn 10s linear infinite; }
-
-  @keyframes rsPulse {
-    0%, 8% { opacity: 0; transform: translate(0, 0); }
-    12% { opacity: 1; }
-    22% { opacity: 1; transform: translate(114px, 104px); }
-    26%, 100% { opacity: 0; transform: translate(114px, 104px); }
-  }
-  @keyframes rsMacroGlow {
-    0%, 20% { opacity: 0; }
-    28%, 66% { opacity: 0.55; }
-    82%, 100% { opacity: 0; }
-  }
-  @keyframes rsEffero {
-    0%, 30% { opacity: 1; transform: translate(0, 0) scale(1); }
-    52% { opacity: 1; transform: translate(-188px, 24px) scale(0.12); }
-    56%, 90% { opacity: 0; transform: translate(-188px, 24px) scale(0.12); }
-    93% { opacity: 0; transform: translate(0, 0) scale(1); }
-    98%, 100% { opacity: 1; transform: translate(0, 0) scale(1); }
-  }
-  @keyframes rsCytoClear {
-    0%, 34% { opacity: 1; }
-    58%, 90% { opacity: 0; }
-    98%, 100% { opacity: 1; }
-  }
-  @keyframes rsTwinkle {
-    0%, 100% { transform: scale(0.82); }
-    50% { transform: scale(1.12); }
-  }
-  @keyframes rsDim {
-    0%, 34% { opacity: 1; }
-    62%, 90% { opacity: 0.4; }
-    98%, 100% { opacity: 1; }
-  }
-  @keyframes rsFadeOut {
-    0%, 40% { opacity: 1; }
-    54%, 90% { opacity: 0; }
-    98%, 100% { opacity: 1; }
-  }
-  @keyframes rsFadeIn {
-    0%, 42% { opacity: 0; }
-    56%, 90% { opacity: 1; }
-    97%, 100% { opacity: 0; }
-  }
-  @keyframes rsWashOut {
-    0%, 36% { opacity: 0.07; }
-    60%, 90% { opacity: 0; }
-    98%, 100% { opacity: 0.07; }
-  }
-  @keyframes rsWashIn {
-    0%, 36% { opacity: 0; }
-    62%, 90% { opacity: 0.12; }
-    98%, 100% { opacity: 0; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .signal-pulse, .macro-glow, .receptor-glow, .effero, .effero-label,
-    .apoptotic2, .cytokine, .neutrophil, .status-inflamed, .status-resolved,
-    .nfkb-on, .nfkb-off, .wash-flare, .wash-calm { animation: none; }
-    .macro-glow, .receptor-glow { opacity: 0.55; }
-    .effero, .effero-label, .apoptotic2, .cytokine, .status-inflamed, .nfkb-on, .wash-flare { opacity: 0; }
-    .status-resolved, .nfkb-off { opacity: 1; }
-    .wash-calm { opacity: 0.12; }
-    .neutrophil { opacity: 0.4; }
-  }
+  .macro-glow, .receptor-glow { opacity: 0.55; }
+
+  .effero, .effero-label, .apoptotic2, .cytokine, .status-inflamed, .nfkb-on, .wash-flare { opacity: 0; }
+
+  .status-resolved, .nfkb-off { opacity: 1; }
+
+  .wash-calm { opacity: 0.12; }
+
+  .neutrophil { opacity: 0.4; }
 
   figcaption {
     margin-top: 0.75rem;

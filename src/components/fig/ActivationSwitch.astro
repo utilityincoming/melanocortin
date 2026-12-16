@@ -109,19 +109,7 @@
   .gprot { fill: var(--accent-soft); stroke: var(--accent-strong); stroke-width: 1.2; }
   .gp-l { font-size: 11px; font-weight: 700; fill: var(--accent-strong); }
   .on-l { font-size: 11px; font-weight: 700; fill: var(--accent-strong); }
-  .camp circle { fill: var(--accent-strong); opacity: 0; animation: act-rise 5s linear infinite; }
-  .camp circle:nth-child(1) { animation-delay: 0s; }
-  .camp circle:nth-child(2) { animation-delay: 0.7s; }
-  .camp circle:nth-child(3) { animation-delay: 1.4s; }
+  .camp circle { fill: var(--accent-strong); opacity: 0; }
   .foot { font-size: 10.5px; font-style: italic; fill: var(--text-muted); }
-
-  @keyframes act-rise {
-    0% { transform: translateY(0); opacity: 0; }
-    15% { opacity: 1; }
-    70% { transform: translateY(-30px); opacity: 1; }
-    85%, 100% { transform: translateY(-30px); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .camp circle { animation: none; opacity: 0.9; }
-  }
+  .camp circle { opacity: 0.9; }
 </style>

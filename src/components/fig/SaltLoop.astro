@@ -59,12 +59,6 @@
   <polygon class="arrow dimfill" points="85,96 95,96 90,88" />
   <text x="332" y="113" text-anchor="middle" class="tag">blood pressure stays normal — the loop closes</text>
 
-  <!-- traveling dot -->
-  <circle class="pulse" r="4">
-    <animateMotion dur="4.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"
-      path="M160 59 L530 59" />
-  </circle>
-
   <!-- ===== broken loop ===== -->
   <text x="20" y="160" class="head">Break any link and the same diet raises blood pressure</text>
 
@@ -108,8 +102,4 @@
   .branch.hot { stroke: var(--accent); stroke-width: 2; opacity: 0.6; }
   .arrow { fill: var(--accent); opacity: 0.6; }
   .arrow.dimfill { fill: var(--border); opacity: 1; }
-  .pulse { fill: var(--accent); }
-  @media (prefers-reduced-motion: reduce) {
-    .pulse { display: none; }
-  }
 </style>

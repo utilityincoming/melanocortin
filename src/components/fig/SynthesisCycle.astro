@@ -138,7 +138,6 @@ const cyc = (c: number) => beads[c - 1].x;
     fill: var(--accent);
     stroke: var(--accent-strong);
     stroke-width: 1.2;
-    animation: syn-glow 4s ease-in-out infinite;
   }
   .num {
     font-size: 10px;
@@ -174,12 +173,5 @@ const cyc = (c: number) => beads[c - 1].x;
     font-size: 11px;
     fill: var(--text-muted);
   }
-
-  @keyframes syn-glow {
-    0%, 100% { opacity: 0.75; }
-    50% { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bead-d { animation: none; opacity: 1; }
-  }
+  .bead-d { opacity: 1; }
 </style>

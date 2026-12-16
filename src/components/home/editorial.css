@@ -89,18 +89,7 @@
 .ink-line, .signal-arc { fill: none; }
 .ink-dot, .signal-pulse { fill: var(--receptor); }
 .signal-pulse, .signal-arc { opacity: 0.22; }
-[data-active='true'] .signal-arc { opacity: 1; filter: drop-shadow(0 0 2px var(--receptor)); }
-[data-active='true'] .signal-pulse { animation: signal-pulse 1.2s ease-out; }
-.atlas-scissors { animation: atlas-snip 0.45s ease-out; }
-@keyframes signal-pulse {
-  from { transform: scale(0.6); opacity: 0.62; }
-  to { transform: scale(1.3); opacity: 0.22; }
-}
-@keyframes atlas-snip {
-  from { transform: translateY(-7px) rotate(-14deg); }
-  to { transform: translateY(0) rotate(0); }
-}
-.signal-pulse, .atlas-scissors { transform-box: fill-box; transform-origin: center; }
+[data-active='true'] .signal-arc { opacity: 1; }
 
 .story-art { max-inline-size: 19rem; margin-inline: auto; }
 .story-paper { fill: color-mix(in srgb, var(--receptor) 6%, var(--bg)); }
@@ -118,10 +107,6 @@
 g[role='button']:focus-visible .dial-hit,
 g[aria-pressed='true'] .dial-hit { stroke: var(--accent-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .selectivity-band { fill: color-mix(in srgb, var(--mc1) 14%, var(--bg-elevated)); }
-
-@media (prefers-reduced-motion: reduce) {
-  .atlas-scissors, [data-active='true'] .signal-pulse { animation: none; }
-}
 .release-endpoints {
   display: flex;
   justify-content: space-between;
