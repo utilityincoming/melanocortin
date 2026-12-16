@@ -6,6 +6,24 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
   const open = route => page.goto(new URL(route, base).href);
+  await open('/acth');
+  const nav = page.locator('.site-nav');
+  const toggle = nav.locator('summary');
+  const query = nav.getByRole('searchbox');
+  await toggle.press('Enter');
+  assert.equal(await nav.locator('li a:visible').count(), 6);
+  assert.ok(await nav.locator('a[href="/receptors/mc2r"]').isVisible());
+  await query.press('Escape');
+  assert.ok(await toggle.evaluate(el => document.activeElement === el));
+  assert.equal(await query.isVisible(), false);
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await toggle.click();
+  await nav.locator('input:focus').waitFor({ timeout: 3000 });
+  await query.fill('agrp');
+  await query.press('Enter');
+  await page.waitForURL(url => url.searchParams.get('q') === 'agrp' && url.hash === '#page-search');
+  assert.equal(await page.locator('#page-search input').inputValue(), 'agrp');
+  await page.setViewportSize({ width: 360, height: 800 });
   await open('/directory#page-search');
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
   const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -177,6 +195,14 @@ try {
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(new URL('/dose-curve', base).href);
+  await plain.setViewportSize({ width: 320, height: 568 });
+  await plain.locator('.site-nav summary').click();
+  for (const href of ['/explorer', '/receptors', '/conditions', '/compare', '/directory']) {
+    assert.ok(await plain.locator(`.site-nav details a[href="${href}"]`).isVisible());
+  }
+  assert.equal(await plain.locator('.site-nav form').isVisible(), false);
+  await plain.locator('.site-nav summary').click();
+  await plain.setViewportSize({ width: 1280, height: 720 });
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
   assert.ok((await plain.locator('#curve-bolus').getAttribute('d')).includes('L'));
   assert.ok(await plain.locator('#dose').isDisabled());
