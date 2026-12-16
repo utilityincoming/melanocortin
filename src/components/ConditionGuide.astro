@@ -39,7 +39,7 @@ const receptors = item.receptor.match(/MC[1-5]R/g) ?? [];
   :global(article:has(.indication)) { padding-top: 2rem; }
   :global(.pillar-intro:has(.indication) h1) { font-size: clamp(2rem, 4vw, 3.2rem); overflow-wrap: anywhere; }
   a { color: var(--accent-strong); }
-  a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  p a, a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
   .pathway { display: flex; gap: .6rem 1rem; flex-wrap: wrap; align-items: center; margin: 1.25rem 0 .75rem; }
   .pathway div { color: var(--text-muted); font-size: .85rem; }
   .pathway div a { display: flex; align-items: center; gap: .4rem; font: 600 .95rem var(--font-mono); color: var(--ink, var(--text)); }
