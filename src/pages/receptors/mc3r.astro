@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import ReceptorFacts from '../../components/ReceptorFacts.astro';
+import ReceptorGuide from '../../components/ReceptorGuide.astro';
 import Cite from '../../components/Cite.astro';
 import References from '../../components/References.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
@@ -77,17 +77,16 @@ const references = [
 ---
 
 <PageLayout
-  title="MC3R — the energy-partitioning receptor"
-  kicker="Receptor · Melanocortin 3 receptor"
-  description="MC3R (melanocortin 3 receptor) is a hypothalamic melanocortin receptor that governs how the body spends energy rather than switching appetite on and off. It also helps set the timing of growth and puberty, which makes it MC4R’s quieter sibling."
+  title="MC3R"
+  kicker="Receptor · Energy partitioning"
+  description="MC3R is a melanocortin receptor involved in energy partitioning. Human genetic studies link it to growth and the timing of puberty."
   seoDescription="MC3R is a hypothalamic melanocortin receptor that governs how the body spends energy, and the timing of growth and puberty — MC4R’s quieter sibling."
-  thread="The system's quiet accountant — not whether the body eats, but how it spends: the same melanocortin signal tuned to balance rather than command."
   updated="2026"
   about={[
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
   ]}
 >
-  <ReceptorFacts receptor={receptor} />
+  <ReceptorGuide slot="opening-figure" receptor={receptor} />
 
   <KeyTakeaways items={[
     [1, 'MC3R participates in central regulation of energy balance.'],
@@ -96,11 +95,7 @@ const references = [
   ]} />
 
   <p>
-    MC3R shares the hypothalamus with MC4R and responds to the same melanocortin
-    peptides, yet it does a different job. For years it was the harder of the two
-    central receptors to pin down — clearly involved in energy balance, but not in
-    the simple "eat / don't eat" way of MC4R.<Cite n={1} /> Recent human genetics has
-    given it a much sharper identity.
+    MC3R and MC4R both respond to melanocortin peptides in the hypothalamus. Their contributions to energy balance differ.<Cite n={1} />
   </p>
 
   <Figure

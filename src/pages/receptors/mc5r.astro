@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import ReceptorFacts from '../../components/ReceptorFacts.astro';
+import ReceptorGuide from '../../components/ReceptorGuide.astro';
 import Cite from '../../components/Cite.astro';
 import References from '../../components/References.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
@@ -128,18 +128,17 @@ const references = [
 ---
 
 <PageLayout
-  title="MC5R — the exocrine receptor"
+  title="MC5R"
   seoTitle="MC5R, exocrine glands and sebum production"
-  kicker="Receptor · Melanocortin 5 receptor"
-  description="MC5R is a melanocortin receptor implicated in exocrine gland function, particularly in animal studies."
+  kicker="Receptor · Exocrine glands"
+  description="MC5R is a melanocortin receptor implicated in exocrine gland function. Much of the evidence for its role in secretion comes from mice."
   seoDescription="MC5R is the least understood melanocortin receptor, with one clear job: exocrine glands, especially sebum — plus roles in muscle fuel, fat and immunity."
-  thread="The system's least-told chapter — the same signal at the body's surface glands, a quiet corner of the map still being read for the first time."
   updated="2026"
   about={[
     { name: 'Melanocortin 5 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_5_receptor'] },
   ]}
 >
-  <ReceptorFacts receptor={receptor} />
+  <ReceptorGuide slot="opening-figure" receptor={receptor} />
 
   <KeyTakeaways items={[
     [4, 'MC5R is the fifth cloned member of the melanocortin receptor family.'],
@@ -148,12 +147,7 @@ const references = [
   ]} />
 
   <p>
-    MC5R is the melanocortin family's generalist. Its messenger RNA shows up in a
-    strikingly wide range of tissues, which long made its core function hard to
-    name. The answer came from removing it: the defining role of MC5R is the
-    control of exocrine glands.<Cite n={1} /> What has emerged since is a receptor
-    that reads the same melanocortin signal at several of the body's peripheral
-    outlets at once — glands, fuel stores, and immune cells.
+    MC5R is expressed in multiple tissues.<Cite n={1} /> Mouse knockout experiments provide direct evidence for its role in exocrine secretion.<Cite n={2} />
   </p>
 
   <Figure
