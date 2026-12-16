@@ -10,6 +10,8 @@ export interface PageMeta {
 }
 
 export const PAGES: Record<string, PageMeta> = {
+  methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
+  corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
   conditions: {
     href: '/conditions',
     title: 'The conditions map',
@@ -388,6 +390,8 @@ export const PAGES: Record<string, PageMeta> = {
 };
 
 export const RELATED: Record<string, string[]> = {
+  methodology: ['corrections', 'about'],
+  corrections: ['methodology', 'about'],
   'rheumatoid-arthritis': ['resomelagon', 'inflammation', 'ulcerative-colitis', 'membranous-nephropathy', 'receptors/mc1r', 'receptors/mc3r', 'conditions'],
   'congenital-adrenal-hyperplasia': ['atumelnant', 'cushings-disease', 'addisons-disease', 'acth', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
   'cushings-disease': ['atumelnant', 'congenital-adrenal-hyperplasia', 'familial-glucocorticoid-deficiency', 'addisons-disease', 'acth', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],

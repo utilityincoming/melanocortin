@@ -107,7 +107,7 @@ export const SITE_INDEX: IndexSection[] = [
   },
   {
     title: 'About',
-    pages: pick('about', 'fearfully-and-wonderfully-made'),
+    pages: pick('about', 'methodology', 'corrections', 'fearfully-and-wonderfully-made'),
   },
 ];
 

@@ -23,13 +23,12 @@ interface Props {
   status?: string;
   author?: string;
   updated?: string;
-  reviewed?: boolean;
   visualization?: boolean;
   thread?: string;
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
 }
 
-const { title, seoTitle, description, seoDescription, kicker, status, author, updated, reviewed, thread, about } =
+const { title, seoTitle, description, seoDescription, kicker, status, author, updated, thread, about } =
   Astro.props;
 const trail = breadcrumbs(Astro.url.pathname, seoTitle ?? title);
 const hasOpeningFigure = Astro.slots.has('opening-figure');
@@ -77,7 +76,7 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
             </p>
           )
         }
-        <Byline title={title} author={author} updated={updated} reviewed={reviewed} visualization={Astro.props.visualization} />
+        <Byline title={title} author={author} updated={updated} visualization={Astro.props.visualization} />
         {
           status && (
             <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--text-muted)]">

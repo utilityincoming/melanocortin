@@ -1,4 +1,5 @@
 ---
+import EvidenceTip from '../components/EvidenceTip.astro';
 import '../styles/global.css';
 import ReadingNav from '../components/ReadingNav.astro';
 import { prepareReading } from '../lib/reading';
@@ -143,7 +144,7 @@ if (crumbs.length > 1) {
     })),
   });
 }
-const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4));
+const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4), canonical.pathname);
 // Declare only speakable regions this page actually renders; a selector that
 // matches nothing is a schema.org validation error.
 const pageNode = graph[2] as { speakable?: { cssSelector: string[] } };
@@ -216,6 +217,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       {isArticle && section && <nav class="thread-path" aria-label="Continues in this thread"><h2>Continues in this thread</h2><p>{section.title}</p><div>{neighbors.map((p,i) => p && <a rel={i ? 'next' : 'prev'} href={p.href}><small>{i ? 'Next' : 'Previous'}</small>{p.title}</a>)}</div></nav>}
     </main>
     <Footer />
+    <EvidenceTip />
     <Analytics />
     <SpeedInsights />
   </body>

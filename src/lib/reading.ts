@@ -1,3 +1,4 @@
+import { assessment, reviews, evidence, gradeFor, type Grade } from '../data/evidence';
 import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 
 // Prepares rendered article HTML for reading: section anchors, citation
@@ -297,48 +298,68 @@ function figureSource(
   );
 }
 
-// Cite groups retain their individual footnotes. Count distinct source targets,
-// including repeated mentions of the same study only once per paragraph.
-function claimSources(page: Page, attribution: string) {
+function badge(grade: Grade) {
+  const [short, name, limits] = evidence[grade];
+  const tip = escape(name + '. ' + limits);
+  return ' <a class="evidence-grade" href="/methodology#' + grade +
+    '" aria-label="' + tip + ' Read methodology." data-tip="' + tip + '">' + short + '</a>';
+}
+
+// Resolve local numbers against this page's ordered bibliography. Preserve
+// the citation anchor itself so existing links and return links still work.
+function gradeCitations(page: Page, refs: Element[]) {
+  const grades = new Map<string, Grade>();
+  for (const entry of refs) {
+    const link = elements(entry).find(el => attr(el, 'href')?.startsWith('https://'));
+    const grade = gradeFor(link ? attr(link, 'href')! : '');
+    grades.set('#' + attr(entry, 'id'), grade);
+    page.edits.append(entry, badge(grade));
+  }
   for (const el of page.nodes) {
-    if (el.tagName !== 'p' && el.tagName !== 'li') continue;
-    if (!el.sourceCodeLocation?.endTag) continue;
-    const within = elements(el);
-    if (within.some((child) => child.tagName === 'p' || child.tagName === 'li'))
-      continue;
-    const refs = within.filter(
-      (link) =>
-        link.tagName === 'a' && /^#ref-\d+$/.test(attr(link, 'href') ?? ''),
-    );
-    if (!refs.length) continue;
-    const targets = new Set(refs.map((link) => attr(link, 'href')!));
-    page.edits.append(
-      el,
-      ' <span class="claim-source"><a href="' +
-        escape(attr(refs[0], 'href')!) +
-        '">' +
-        sourceLabel(targets.size) +
-        '</a> · ' +
-        attribution +
-        '</span>',
-    );
+    if (el.tagName !== 'a') continue;
+    const href = attr(el, 'href') ?? '';
+    const grade = grades.get(href);
+    if (grade) {
+      const parent = el.parentNode;
+      page.edits.after(parent && 'tagName' in parent && parent.tagName === 'sup' ? parent : el, badge(grade));
+    } else if (attr(el, 'data-study-source') !== undefined ||
+        (href.startsWith('https:') && inside(el, p => hasClass(p, 'figure-sources') || hasClass(p, 'hero-art-source')))) {
+      page.edits.after(el, badge(gradeFor(href)));
+    }
   }
 }
 
-export function prepareReading(html: string, author: string, year: string) {
+function reviewNote(page: Page, path: string) {
+  const byline = page.nodes.find(el => attr(el, 'data-page-citation') !== undefined)?.parentNode;
+  const lede = page.nodes.find(el => hasClass(el, 'page-lede'));
+  const anchor = byline && 'tagName' in byline ? byline : lede;
+  if (!anchor) throw new Error('Missing page introduction on ' + path);
+  const [confidence, unknown] = assessment(path);
+  const review = reviews[path];
+  const status = review
+    ? 'Last reviewed <time>' + escape(review.date) + '</time> · Reviewer ' + escape(review.reviewer)
+    : 'Last reviewed — no independent review recorded · Reviewer unconfirmed';
+  page.edits.after(anchor, `<aside class="evidence-note" aria-label="Evidence and review">
+    <strong>How confident are we?</strong> ${escape(confidence)}
+    <details><summary>What we still don’t know</summary>${escape(unknown)}</details>
+    <small>${status} · <a href="/methodology">Methods</a></small></aside>`);
+}
+
+export function prepareReading(html: string, author: string, year: string, path: string) {
   const page = new Page(html);
   const attribution = escape(author) + ' · Page updated ' + escape(year);
   const refs = page.nodes.filter(
     (el) => el.tagName === 'li' && /^ref-\d+$/.test(attr(el, 'id') ?? ''),
   );
 
+  reviewNote(page, path);
   wrapTables(page);
   const headings = sectionHeadings(page);
   backLinks(page, refs, anchorCitations(page));
   bylineCount(page, refs);
   takeawayBadges(page, refs, attribution);
   figureBadges(page, refs, attribution);
-  claimSources(page, attribution);
+  gradeCitations(page, refs);
 
   return {
     html: page.edits.apply(html),
