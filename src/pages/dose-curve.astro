@@ -1,28 +1,16 @@
 ---
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import StudyControls from '../components/StudyControls.astro';
-import { modelRoutes, pathFor, results } from '../lib/dose-model';
+import { modelRoutes, pathFor, results, concAt, hours, reference, ceiling, vintage, Y } from '../lib/dose-model';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WebAppLd from '../components/WebAppLd.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
 import FAQ from '../components/FAQ.astro';
 
-// Chart geometry (shared shape with the client script below).
-const P = { x0: 48, x1: 704, y0: 16, y1: 324 };
-const X = (t: number) => P.x0 + (t / 12) * (P.x1 - P.x0);
-const Y = (c: number) => P.y0 + (1 - c / 160) * (P.y1 - P.y0);
-const yThresh = Y(55);
-const xTicks = [0, 3, 6, 9, 12];
-const yTicks = [0, 40, 80, 120, 160];
-
-const routes = [
-  { key: 'bolus', label: 'Subcutaneous bolus', swatch: 'var(--accent)' },
-  { key: 'oral', label: 'Oral tablet (dashed)', swatch: 'var(--tier-mid)' },
-  { key: 'implant', label: 'Controlled-release implant (dotted)', swatch: 'var(--success)' },
-];
-
-const initial = Object.fromEntries(modelRoutes.map(r => [r.key, { ...results(r, 1), path: pathFor(r, 1) }]));
+const xTicks = [0, 3, 6, 9, hours];
+const yTicks = [0, 40, 80, 120, ceiling];
+const initial = modelRoutes.map(r => ({ ...r, ...results(r, 1), path: pathFor(r, 1) }));
 const faqs = [
   { q: 'Are these patient measurements?', a: 'No. Each curve follows a mathematical function and a chosen peak height. See the <a href="#dose-model-note">model assumptions</a>.' },
   { q: 'Does crossing the line predict nausea?', a: 'No. The line is an illustrative reference level. It has no validated clinical meaning.' },
@@ -37,147 +25,187 @@ const faqs = [
   headline="Delivery and relative concentration"
 >
   <section class="mx-auto max-w-3xl px-6 py-16">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Simulation · 0–{hours} hours</p>
     <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
       Delivery and relative concentration
     </h1>
     <p class="page-lede">
-      This model illustrates how three assumed release profiles change relative
-      concentration over time. The curves and reference line are simulated.
-      For clinical evidence, see{' '}
-      <a href="/effects" class="text-[var(--accent)] quiet">why melanocortin agonists make you queasy and tan</a>.
+      This simulation compares peak concentration, time to peak and area under the curve for three assumed delivery profiles.
+      The multiplier has no equivalent in a prescribed dose.
     </p>
     <Byline title="Delivery and relative concentration" updated="2026" visualization />
-  <KeyTakeaways items={[
-    ['#dose-model-note', 'The model compares three assumed release profiles.'],
-    ['#routes', 'Peak height and time above the reference line are separate outputs.'],
-    ['#dose-model-note', 'The reference line has no established clinical threshold.'],
-  ]} />
+    <KeyTakeaways items={[
+      ['#dose-model-note', 'Each curve has a chosen peak. The relative heights are assumptions.'],
+      ['#routes', 'The implant curve is still rising at 12 hours, when the simulation ends.'],
+      ['#dose-model-note', 'The 55% line is an arbitrary reference. It cannot predict symptoms.'],
+    ]} />
+
+    <section class="plot" aria-label="Simulated profiles">
+      <div class="controls">
+        <label>Model multiplier <output id="dose-val" for="dose">×1.00</output>
+          <input disabled id="dose" type="range" data-view-param="dose" aria-describedby="dose-model-note" min="0.5" max="2" step="0.05" value="1" />
+        </label>
+        <label>Inspect at <output id="hour-val" for="hour">3.0 h</output>
+          <input disabled id="hour" type="range" min="0" max={hours} step="0.1" value="3" />
+        </label>
+      </div>
+      <div class="chart-unit">Relative concentration (%) · <span class="whitespace-nowrap">reference {reference}%</span></div>
+      <div class="axes">
+        {yTicks.map(c => <span class="y" style={`bottom:${100*c/ceiling}%`}>{c}</span>)}
+        {xTicks.map(t => <span class="x" style={`left:${100*t/hours}%`}>{t}h</span>)}
+        <svg data-source-href="#dose-model-note" id="fig-dose-curves" viewBox="0 0 656 308" preserveAspectRatio="none" role="img" aria-label="Simulated concentration over 12 hours. The horizontal reference is 55%. Values follow in the table.">
+          {yTicks.map(c => <line x1="0" y1={Y(c)} x2="656" y2={Y(c)} stroke="var(--border)" />)}
+          <line x1="0" y1={Y(reference)} x2="656" y2={Y(reference)} stroke="var(--text-muted)" stroke-dasharray="5 4" />
+          {initial.map(r => <path stroke-dasharray={r.dash} id={`curve-${r.key}`} d={r.path} fill="none" stroke={r.swatch} stroke-width="2.5" />)}
+        </svg>
+        <span id="cursor" style="left:25%" aria-hidden="true"></span>
+        {initial.map(r => <span class="point" aria-hidden="true" id={`point-${r.key}`} style={`left:25%;bottom:${100*concAt(r,3,1)/ceiling}%;background:${r.swatch}`} />)}
+        <div class="readings">
+          {initial.map(r => (
+            <a id={`read-${r.key}`} href="#dose-model-note" title={r.label} style={`--ink:${r.swatch}`}>
+              <span class={r.key}>{r.name}</span>
+              <strong>{concAt(r,3,1).toFixed(1)}%</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </section>
 
     <StudyControls tool="dose" />
-    <div class="not-prose mt-8 flex items-center gap-4">
-      <label for="dose" class="text-sm font-medium">Model multiplier</label>
-      <input disabled id="dose" type="range" data-view-param="dose" aria-describedby="dose-model-note" min="0.5" max="2" step="0.05" value="1" class="dose-range flex-1" />
-      <span id="dose-val" class="w-12 text-right font-mono text-sm text-[var(--accent)]">×1.00</span>
-    </div>
-
-    <!-- Chart -->
-    <div class="not-prose mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-      <p class="chart-unit">Relative plasma concentration (%)</p>
-      <svg data-source-href="#dose-model-note" id="fig-dose-curves" viewBox="0 0 720 360" class="w-full" role="img" aria-label="Plasma concentration over time for three delivery routes, with a reference level.">
-        <!-- reference zone -->
-        <rect x={P.x0} y={P.y0} width={P.x1 - P.x0} height={yThresh - P.y0} fill="var(--accent)" opacity="0.06" />
-        <text x={P.x1 - 6} y={P.y0 + 16} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--warning)">reference zone</text>
-        <!-- gridlines + y labels -->
-        {
-          yTicks.map((c) => (
-            <g>
-              <line x1={P.x0} y1={Y(c)} x2={P.x1} y2={Y(c)} stroke="var(--border)" stroke-width="1" />
-              <text x={P.x0 - 8} y={Y(c) + 4} text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">{c}</text>
-            </g>
-          ))
-        }
-        <!-- threshold -->
-        <line x1={P.x0} y1={yThresh} x2={P.x1} y2={yThresh} stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4" />
-        <!-- x labels -->
-        {
-          xTicks.map((t) => (
-            <text x={X(t)} y={P.y1 + 22} text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">{t}h</text>
-          ))
-        }
-        <text x={(P.x0 + P.x1) / 2} y="356" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">hours after a dose</text>
-        <!-- curves (drawn by script) -->
-        <path stroke-dasharray="2 4" id="curve-implant" d={initial.implant.path} fill="none" stroke="var(--success)" stroke-width="2.5" />
-        <path stroke-dasharray="9 4" id="curve-oral" d={initial.oral.path} fill="none" stroke="var(--tier-mid)" stroke-width="2.5" />
-        <path id="curve-bolus" d={initial.bolus.path} fill="none" stroke="var(--accent)" stroke-width="3" />
-      </svg>
-    </div>
-
-    <!-- Legend + readout -->
-    <div tabindex="0" role="region" aria-label="Dose model results" class="not-prose mt-5 overflow-x-auto rounded-lg border border-[var(--border)]">
+    <section tabindex="0" role="region" aria-label="Dose model results" class="overflow-x-auto">
       <table id="routes" class="w-full text-left text-sm">
-        <caption class="sr-only">Modeled peak concentration, time in the reference zone, and model source by delivery route</caption>
-        <thead class="bg-[var(--bg-elevated)] text-xs uppercase tracking-wide text-[var(--text-muted)]">
-          <tr>
-            <th scope="col" class="px-4 py-2 font-medium">Delivery route</th>
-            <th scope="col" class="px-4 py-2 font-medium">Peak (%)</th>
-            <th scope="col" class="px-4 py-2 font-medium">Time in zone</th>
-            <th scope="col" class="px-4 py-2 font-medium">Source</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[var(--border)]">
-          {
-            routes.map((r) => (
-              <tr data-route={r.key}>
-                <td class="px-4 py-3">
-                  <span class="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={`background:${r.swatch}`} />
-                  {r.label}
-                </td>
-                <td class="px-4 py-3 font-mono" id={`peak-${r.key}`}>{initial[r.key].peak}</td>
-                <td class="px-4 py-3 font-mono" id={`above-${r.key}`}>{initial[r.key].above}</td>
-                <td class="px-4 py-3"><a href="#dose-model-note">Model</a></td>
-              </tr>
-            ))
-          }
+        <caption class="sr-only">Simulated concentration and exposure over 12 hours</caption>
+        <thead><tr>
+          <th scope="col">Profile</th>
+          <th scope="col">Peak (%)</th>
+          <th scope="col">Above {reference}%</th>
+          <th scope="col">Peak time</th>
+          <th scope="col">AUC (%·h)</th>
+        </tr></thead>
+        <tbody>
+          {initial.map(r => (
+            <tr data-route={r.key}>
+              <th scope="row"><a class="quiet" href="#dose-model-note">{r.name}</a></th>
+              <td id={`peak-${r.key}`}>{r.peak}%</td>
+              <td id={`above-${r.key}`}>{r.above.toFixed(2)} h</td>
+              <td>{r.peakHour.toFixed(1)} h</td>
+              <td>{r.area.toFixed(1)}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
-    </div>
-
-    <p id="dose-model-note" class="mt-6 text-sm leading-relaxed text-[var(--text-muted)]">
-      Model version 2026.1. At a multiplier of one, the bolus, oral and implant
-      profiles have chosen maxima of 78%, 44% and 22%. The reference level is 55%.
-      Time in the zone is estimated at intervals of 0.1 hours. These are simulated
-      values, with no clinical cutoff. See the{' '}
-      <a class="quiet" href="https://github.com/utilityincoming/melanocortin/blob/main/src/lib/dose-model.ts">equations and parameters</a>.
-    </p>
+    </section>
+    <p class="mt-3 text-sm">AUC is the area under the curve from 0 to 12 hours. Peak time refers to the highest sample in that interval.</p>
+    <section id="dose-model-note" class="mt-8 border-t border-[var(--border)] pt-5 text-sm leading-relaxed">
+      <h2 class="font-serif text-xl font-semibold">Model assumptions</h2>
+      <p class="mt-2">At ×1, each curve is scaled independently to the peak below. The multiplier changes every concentration by the same factor. The percentage scale is arbitrary.</p>
+      <dl class="my-4">
+        {initial.map(r => (
+          <div><dt>{r.label} · {r.target}%</dt>
+            <dd>{r.implant ? 'Rises toward a plateau as 1 − exp(−0.5t).' :
+              `Difference of exponentials with rate constants ${r.ka} and ${r.ke} per hour.`}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>Model {vintage} samples every 0.1 hour. Straight lines between samples determine the crossing times and trapezoidal area. A curve that only touches {reference}% spends zero time above it.</p>
+      <p class="mt-3"><a class="quiet" href="https://github.com/utilityincoming/melanocortin/blob/main/src/lib/dose-model.ts">Equations and parameters</a> · <a class="quiet" href="/effects">Clinical evidence on adverse effects</a></p>
+    </section>
 
     <FAQ items={faqs} />
     <RelatedPages slug="dose-curve" heading="Related mechanisms & tools" />
   </section>
-  <WebAppLd name="Dose, delivery and side-effect peak model" description="Illustrative concentration curves for three delivery profiles." />
+  <WebAppLd name="Delivery and relative concentration" description="Illustrative concentration curves for three delivery profiles." />
 </BaseLayout>
 
 <style>
-  .dose-range { accent-color: var(--accent); }
+  .plot { border-block:1px solid var(--border); padding:1.25rem 0; }
+  .controls, .readings { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:.875rem; }
+  output { float:right; color:var(--accent-strong); font-variant-numeric:tabular-nums; }
+  input { width:100%; min-height:2.25rem; accent-color:var(--accent); cursor:pointer; }
+  .axes { position:relative; display:grid; margin-top:1rem; grid-template-columns:2.4rem minmax(0,1fr) 1rem; grid-template-rows:clamp(12rem,42vw,19.25rem) auto auto; }
+  .axes :global(.source-badge) { grid-area:3 / 1 / 4 / -1; margin:0; }
+  #fig-dose-curves { grid-area:1 / 2 / 2 / 3; width:100%; height:100%; overflow:visible; }
+  svg :is(line,path) { vector-effect:non-scaling-stroke; }
+  .axes > span { position:absolute; grid-area:1 / 2 / 2 / 3; font:.75rem var(--font-mono); color:var(--text-muted); }
+  .y { right:calc(100% + .5rem); transform:translateY(50%); }
+  .x { top:calc(100% + .35rem); transform:translateX(-50%); }
+  #cursor { inset-block:0; border-left:1px solid var(--text); }
+  .point { width:.7rem; height:.7rem; border:2px solid var(--bg); border-radius:50%; transform:translate(-50%,50%); }
+  .readings { grid-area:2 / 1 / 3 / -1; margin-top:2.1rem; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-bottom:.75rem; }
+  .readings a { padding:.4rem 0; color:var(--text); }
+  .readings a:hover { background:var(--accent-soft); }
+  .readings span::before { content:''; display:inline-block; width:1.25rem; margin-right:.35rem; border-top:3px solid var(--ink); vertical-align:middle; }
+  .readings .oral::before { border-top-style:dashed; }
+  .readings .implant::before { border-top-style:dotted; }
+  .readings strong { display:block; font:600 1.35rem var(--font-serif); font-variant-numeric:tabular-nums; }
+  th, td { border-bottom:1px solid var(--border); padding:.65rem .5rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  th:first-child { position:sticky; left:0; background:var(--bg); }
+  dl div { padding:.5rem 0; border-top:1px solid var(--border); }
+  dt { font-weight:600; }
+  @media(max-width:32rem) { .controls { grid-template-columns:1fr; gap:0; } .readings {font-size:.8rem;} }
 </style>
 
 <script>
   import { study } from '../lib/study';
   import { setToolQuery } from '../lib/tool-url';
-  import { modelRoutes, pathFor, results, samples } from '../lib/dose-model';
+  import { modelRoutes, pathFor, results, samples, concAt, vintage, hours, ceiling, reference } from '../lib/dose-model';
 
   const slider = document.querySelector<HTMLInputElement>('#dose')!;
-  slider.disabled = false;
-  slider.oninput = () => setToolQuery({ dose: slider.valueAsNumber.toFixed(2) }, true);
+  const probe = document.querySelector<HTMLInputElement>('#hour')!;
+  slider.disabled = probe.disabled = false;
+  slider.oninput = () => setToolQuery({dose:slider.valueAsNumber.toFixed(2)}, true);
+  probe.oninput = () => setToolQuery({hour:probe.valueAsNumber.toFixed(1)}, true);
   const table = document.querySelector<HTMLTableElement>('#routes')!;
-  study(table, ['route','peak','time'], '2026.1', (view, rows) => {
-    const raw = Number(new URLSearchParams(location.search).get('dose'));
+  study(table, ['route','peak','time','peakHour','area'], vintage, (view, rows) => {
+    const params = new URLSearchParams(location.search);
+    const raw = Number(params.get('dose'));
     slider.value = String(raw >= 0.5 && raw <= 2 ? raw : 1);
     const dose = slider.valueAsNumber;
+    const requested = Number(params.get('hour') || 3);
+    probe.value = String(requested >= 0 && requested <= hours ? requested : 3);
+    const hour = probe.valueAsNumber;
+    if (hour === 3) delete probe.dataset.viewParam;
+    else probe.dataset.viewParam = 'hour';
     slider.setAttribute('aria-valuetext', dose.toFixed(2) + ' times the model baseline');
     document.getElementById('dose-val')!.textContent = '×' + dose.toFixed(2);
+    document.getElementById('hour-val')!.textContent = hour.toFixed(1) + ' h';
+    const left = 100 * hour / hours + '%';
+    document.getElementById('cursor')!.style.left = left;
+    const readings = [hour.toFixed(1) + ' hours'];
     const profiles = rows.map(row => {
       const route = modelRoutes.find(r => r.key === row.dataset.route)!;
-      const result = results(route, dose);
-      const peak = parseFloat(result.peak);
-      const time = parseFloat(result.above);
-      row.cells[1].textContent = result.peak;
-      row.cells[2].textContent = result.above;
+      const {peak,above,peakHour,area} = results(route, dose);
+      row.cells[1].textContent = peak + '%';
+      row.cells[2].textContent = above.toFixed(2) + ' h';
+      row.cells[4].textContent = area.toFixed(1);
       row.hidden = (view.selected.length > 0 && !view.selected.includes(route.key)) || peak < view.min || peak > view.max;
       const path = document.getElementById('curve-' + route.key)!;
+      const point = document.getElementById('point-' + route.key)!;
+      const card = document.getElementById('read-' + route.key)!;
       path.style.display = row.hidden ? 'none' : '';
-      path.setAttribute('d', pathFor(route, dose));
-      return {row,route,peak,time};
+      point.hidden = card.hidden = row.hidden;
+      const value = concAt(route,hour,dose);
+      point.style.left = left;
+      point.style.bottom = 100 * value / ceiling + '%';
+      card.querySelector('strong')!.textContent = value.toFixed(1) + '%';
+      if (!row.hidden) readings.push(route.name + ' ' + value.toFixed(1) + '%');
+      path.setAttribute('d', pathFor(route,dose));
+      return {row,route,peak,time:above,peakHour,area};
     });
-    if (view.sort) profiles.sort((a,b) => (view.desc ? -1 : 1) *
-      (view.sort === 'peak' ? a.peak - b.peak : view.sort === 'time' ? a.time - b.time :
-        a.row.innerText.localeCompare(b.row.innerText, 'en')));
-    const csv = [['Simulated profile','Multiplier','Hours','Relative concentration (%)','Peak (%)','Hours above line','Model']];
-    for (const {row,route,peak,time} of profiles) {
-      table.tBodies[0].append(row);
+    probe.setAttribute('aria-valuetext', readings.join(', '));
+    const sort = view.sort;
+    if (sort) profiles.sort((a,b) => (view.desc ? -1 : 1) *
+      (sort === 'peak' || sort === 'time' || sort === 'peakHour' || sort === 'area'
+        ? a[sort] - b[sort] : a.route.name.localeCompare(b.route.name,'en')));
+    const csv = [['Simulated profile','Multiplier','Hours','Relative concentration (%)','Peak (%)','Hours above line','Model',
+      'Peak hour','AUC 0–12 h (%·h)','Reference (%)','Selected hour']];
+    const body = table.tBodies[0];
+    if (profiles.some(({row},i) => row !== body.rows[i])) body.append(...profiles.map(p => p.row));
+    for (const {row,route,peak,time,peakHour,area} of profiles) {
       if (!row.hidden) for (const [t,c] of samples(route,dose)) {
-        csv.push([route.key,String(dose),String(t),c.toFixed(4),String(peak),String(time),
-          'https://melanocortin.com/dose-curve#dose-model-note']);
+        csv.push([route.key,String(dose),String(t),c.toFixed(4),String(peak),time.toFixed(2),
+          'https://melanocortin.com/dose-curve#dose-model-note',peakHour.toFixed(1),area.toFixed(1),String(reference),String(hour)]);
       }
     }
     return csv;
