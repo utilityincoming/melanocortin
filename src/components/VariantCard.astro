@@ -21,19 +21,18 @@ const evidenceClass: Record<Evidence, string> = {
 
 const receptorSlug = v.receptor ? v.receptor.toLowerCase() : null;
 
-// Human-readable chips. `both`-axis rows advertise their pleiotropy explicitly
-// so the same card appearing under two sections reads as intended, not doubled.
+// A protective association is already listed under consequence.
 const tags = [
   v.axis === 'both' ? 'Both axes' : null,
   v.consequence.replace(/-/g, ' '),
-  v.inheritance.replace(/-/g, ' '),
+  v.inheritance === 'protective-allele' ? null : v.inheritance.replace(/-/g, ' '),
 ].filter((t): t is string => Boolean(t));
 ---
 
-<article class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+<article id={"variant-" + v.id} tabindex="-1" class="variant-record not-prose my-5 target:border-[var(--accent)] rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
   <div class="flex items-start justify-between gap-4">
     <div class="min-w-0">
-      <span class="font-mono text-base font-semibold tracking-tight">{v.gene}</span>
+      <a class="font-mono text-base font-semibold tracking-tight quiet" aria-label={v.gene + " " + v.variant} href={"#variant-" + v.id}>{v.gene}</a>
       <span class="ml-2 text-sm text-[var(--text-muted)]">{v.variant}</span>
     </div>
     <span
@@ -57,8 +56,8 @@ const tags = [
     }
   </div>
 
-  <p class="mt-3 text-[15px] leading-relaxed text-[var(--text)]">{v.phenotype}</p>
-  <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{v.mechanism}</p>
+  <p class="mt-3 text-[15px] leading-relaxed text-[var(--text)]"><strong>Phenotype.</strong> {v.phenotype}</p>
+  <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]"><strong>Mechanism.</strong> {v.mechanism}</p>
 
   <dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--text-muted)]">
     <div>
@@ -76,7 +75,7 @@ const tags = [
               rel="noopener noreferrer"
               class="quiet"
             >
-              {v.rsid} ↗
+              {v.rsid}
             </a>
           </dd>
         </div>
@@ -93,7 +92,7 @@ const tags = [
               rel="noopener noreferrer"
               class="quiet"
             >
-              {v.clinvar} ↗
+              {v.clinvar}
             </a>
           </dd>
         </div>
@@ -110,7 +109,7 @@ const tags = [
               rel="noopener noreferrer"
               class="quiet"
             >
-              {v.omim} ↗
+              {v.omim}
             </a>
           </dd>
         </div>
@@ -119,6 +118,7 @@ const tags = [
   </dl>
 
   <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--border)] pt-3 text-xs">
+    <a class="quiet" href="#gene-map">↑ Gene map</a>
     {
       receptorSlug && (
         <a
@@ -138,7 +138,7 @@ const tags = [
             rel="noopener noreferrer"
             class="inline-block min-h-6 leading-6 text-[var(--text-muted)] quiet"
           >
-            {s.authors} {s.year} ↗
+            {s.authors} {s.year}
           </a>
         ))
       }

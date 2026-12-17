@@ -1,4 +1,5 @@
 ---
+import Cite from "../components/Cite.astro";
 import PageLayout from '../layouts/PageLayout.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import References from '../components/References.astro';
@@ -11,7 +12,7 @@ import AlleleSpectrum from '../components/AlleleSpectrum.astro';
 import FAQ from '../components/FAQ.astro';
 import { variantsByAxis, type Variant } from '../data/variants';
 
-const skin = variantsByAxis('skin');
+const skin = variantsByAxis('skin').filter(v => v.axis !== 'both');
 const metabolic = variantsByAxis('metabolic');
 
 // One deduped, alphabetised bibliography across every variant shown. Cards cite
@@ -28,22 +29,43 @@ for (const v of [...skin, ...metabolic] as Variant[]) {
 }
 references.sort((a, b) => a.authors.localeCompare(b.authors));
 
+references.push(
+  {
+    authors: 'Clément K, van den Akker E, Argente J, et al.',
+    title:
+      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
+    source:
+      'Lancet Diabetes Endocrinol. PMID 33137293.',
+    year: '2020',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
+  },
+);
+
+const routes = [
+  ['POMC', 'Peptide precursor', 'Pigment, cortisol and appetite'],
+  ['MC1R', 'Pigment receptor', 'Hair color and UV sensitivity'],
+  ['ASIP', 'MC1R antagonist', 'Pigmentation and skin cancer risk'],
+  ['LEPR', 'Leptin receptor', 'Hunger and weight gain'],
+  ['PCSK1', 'Prohormone processing', 'Weight and endocrine function'],
+  ['MC4R', 'Satiety receptor', 'Higher or lower obesity risk'],
+] as const;
+const records = [...skin, ...metabolic];
 const faqs = [
   {
-    q: 'Are "skin genes" and "obesity genes" really the same genes?',
-    a: 'Not identical genes, but one pathway. The melanocortin system runs from a single precursor, POMC, cut into signals that act on five receptors: the same α-MSH drives pigment through MC1R in the skin and satiety through MC4R in the brain. So MC1R and ASIP variants shape sun sensitivity and melanoma risk, while MC4R, POMC, LEPR and PCSK1 variants shape appetite and body weight — neighboring parts of one circuit. A few genes, POMC above all, sit on both axes at once.',
+    q: 'How are pigmentation and appetite connected?',
+    a: 'POMC supplies peptides that act at different receptors. Compare <a href="/system#path-mc1r">MC1R in melanocytes</a> with <a href="/system#path-mc4r">MC4R in the brain</a>.',
   },
   {
-    q: 'Can a melanocortin variant lower obesity risk instead of raising it?',
-    a: 'Yes. MC4R is a "Janus" gene: loss-of-function alleles such as R165W weaken the satiety brake and raise obesity risk, while protective alleles such as V103I and I251L strengthen it and are associated with lower BMI. Most attention goes to the risk alleles, but resilience alleles sit on the very same gene.',
+    q: 'Can variants in one gene have opposite associations?',
+    a: 'Yes. Compare <a href="#variant-mc4r-r165w">MC4R R165W</a> with <a href="#variant-mc4r-v103i">V103I</a> and <a href="#variant-mc4r-i251l">I251L</a>. The direction of association depends on the allele.',
   },
   {
-    q: 'Why does losing the POMC gene cause obesity, adrenal failure and red hair together?',
-    a: 'Because POMC is the shared precursor for both α-MSH (appetite via MC4R and pigment via MC1R) and ACTH (adrenal cortisol via MC2R). Biallelic POMC deficiency removes all of them at once, so severe early-onset obesity, adrenal insufficiency and — in fair-skinned backgrounds — red hair appear together. It is the clearest example of one gene acting on all three arms of the pathway, and it responds to the MC4R-pathway drug setmelanotide.',
+    q: 'Why can POMC deficiency affect cortisol as well as weight?',
+    a: 'The <a href="/pomc">same precursor</a> gives rise to ACTH, which stimulates adrenal cortisol production, and peptides involved in appetite regulation.',
   },
   {
-    q: 'Does this page tell me what my own genotype means?',
-    a: 'No. Every entry describes population-level associations from the published literature, each carrying a strength-of-evidence tag. It is a research reference, not a diagnostic tool: penetrance varies, most traits are polygenic, and interpreting an individual genotype belongs with a qualified genetic counselor.',
+    q: 'Can these records predict an individual outcome?',
+    a: 'No. A study of a group cannot determine whether a particular carrier will develop a trait. The records summarize research and do not classify individual test results.',
   },
 ];
 ---
@@ -52,8 +74,8 @@ const faqs = [
   title="Genetics of the melanocortin system"
   kicker="Genetics"
   description="Melanocortin genetics is the study of how inherited changes in peptide and receptor signaling affect traits such as pigmentation and body weight."
-  seoDescription="Where skin and body-weight genetics become one pathway: a research-grade reference to MC1R, MC4R and POMC variants and what the literature ties to each."
-  thread="The system written into DNA — where a single changed letter can lighten hair, unhinge hunger, or dim the stress axis."
+  seoDescription="Trace inherited changes in six genes to pigmentation, adrenal function and appetite. Compare individual alleles, human phenotypes and receptor studies."
+  visualization
   updated="2026"
   about={[
     { name: 'MC1R', type: 'Gene', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
@@ -61,85 +83,74 @@ const faqs = [
     { name: 'Proopiomelanocortin', type: 'Gene', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
+  <nav slot="opening-figure" id="gene-map" aria-label="Find a genetic record">
+    <div class="map-title">Gene and mechanism <span>Reported traits</span></div>
+    {routes.map(([gene, mechanism, traits]) => {
+      const matches = records.filter(v => v.gene === gene);
+      return <div class="gene-row">
+        <a class="route" href={'#variant-' + matches[0].id}>
+          <span><strong>{gene}</strong>{' '}{mechanism}</span>
+          <span>{traits}</span>
+        </a>
+        {matches.length > 1 && <div class="alleles">
+          {matches.map(v => <a href={'#variant-' + v.id} aria-label={gene + ' ' + v.id.split('-')[1].toUpperCase()}>{v.id.split('-')[1].toUpperCase()}</a>)}
+        </div>}
+      </div>;
+    })}
+  </nav>
   <KeyTakeaways items={[
     [8, 'MC1R variants are associated with red hair and fair skin.'],
     [3, 'MC4R variants can contribute to early-onset obesity.'],
     [6, 'POMC deficiency can affect weight, adrenal function and pigmentation together.'],
   ]} />
 
-  <aside
-    class="not-prose my-8 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5 text-sm leading-relaxed text-[var(--text-muted)]"
-  >
-    <p class="!mt-0">
-      <strong class="font-medium text-[var(--text)]">Research-grade, not diagnostic.</strong>{' '}
-      Each entry summarizes published, population-level associations with strength-of-evidence
-      noted. It cannot tell you what a variant means for you: penetrance varies, most traits are
-      polygenic, and genotype interpretation belongs with a qualified genetic counselor.
-    </p>
-  </aside>
-
   <p>
-    Ask which genes shape the skin and which shape body weight, and you expect two
-    different answers. In the melanocortin system you get one pathway. A single
-    precursor — <a href="/system">pro-opiomelanocortin (POMC)</a> — is cut into the
-    peptides that act on <a href="/receptors">five receptors</a>: the same <a href="/alpha-msh">α-MSH</a>{' '}
-    signal that drives pigment through <a href="/receptors/mc1r">MC1R</a> in the skin
-    drives satiety through <a href="/receptors/mc4r">MC4R</a> in the hypothalamus. So
-    the genetics of sun sensitivity and the genetics of appetite run through
-    neighboring parts of one circuit — and a few genes sit squarely on both. Some
-    reach further still: MC1R variants shift{' '}
-    <a href="/mc1r-pain">pain and anesthetic response</a>, and losing POMC outright
-    produces the <a href="/pomc-deficiency">obesity, adrenal failure and red hair</a>{' '}
-    triad in a single patient.
+    <strong>Penetrance</strong> is the proportion of carriers who develop a trait.
+    A change in receptor activity measured in cells cannot tell us that proportion.
+    Compare the functional studies of <a href="#variant-mc1r-r151c">MC1R</a><Cite n={1} />{' '}
+    with observations in people with <a href="#variant-mc4r-r165w">MC4R variants</a>.<Cite n={3} />
   </p>
-
-  <p>
-    The entries below are grouped by the axis each variant speaks to. Genuinely
-    pleiotropic variants (tagged <span class="font-mono text-[0.8em]">Both axes</span>)
-    appear under both headings on purpose.
-  </p>
-
   <PleiotropyMap />
+  <p>
+    <a href="/pomc-deficiency">POMC deficiency</a> can affect pigmentation, adrenal function
+    and body weight together.<Cite n={6} /> Follow the <a href="/pomc">cleavage tree</a>{' '}
+    or trace the <a href="/system#path-mc2r">ACTH response at MC2R</a>.
+  </p>
+  {metabolic.filter(v => v.axis === 'both').map(v => <VariantCard variant={v} />)}
 
   <h2>Skin &amp; UV-risk axis</h2>
   <PigmentSwitch />
   <p>
-    Pigmentation and photoprotection. MC1R is one of the most variable genes in the
-    human genome; its loss-of-function "R" alleles bias melanocytes toward red/yellow
-    pheomelanin and away from the eumelanin that shields DNA from UV — so the variants
-    below are, in effect, different settings of the switch shown above.
+    Compare coding variants in <a href="/receptors/mc1r">MC1R</a> associated with{' '}
+    <a href="/red-hair-mc1r">red hair and fair skin</a><Cite n={8} /> with the{' '}
+    <a href="#variant-asip-pigment-locus">ASIP region</a>, where a study identified
+    associations with melanoma and basal cell carcinoma.<Cite n={4} />
   </p>
-  <div class="not-prose mt-6 flex flex-col gap-4">
-    {skin.map((v) => <VariantCard variant={v} />)}
-  </div>
+  {skin.map(v => <VariantCard variant={v} />)}
 
   <h2>Appetite &amp; body-weight axis</h2>
   <AppetiteCircuit />
   <p>
-    The leptin–melanocortin circuit that sets energy balance. Loss-of-function
-    variants here are the most common monogenic causes of severe early-onset obesity
-    — and several respond to the MC4R-pathway agonist{' '}
-    <a href="/setmelanotide">setmelanotide</a>. Resilience alleles that strengthen the
-    satiety brake live on the same axis. Each variant below is a place the circuit
-    above can break — or, for the protective alleles, hold firmer.
+    Some MC4R variants impair signaling and increase obesity risk.<Cite n={3} />{' '}
+    Others are associated with lower risk.<Cite n={7} />{' '}
+    Compare <a href="#variant-mc4r-r165w">R165W</a> and <a href="#variant-mc4r-v103i">V103I</a>.
   </p>
-  <div class="not-prose mt-6 flex flex-col gap-4">
-    {metabolic.map((v) => <VariantCard variant={v} />)}
-  </div>
-
+  <p>
+    <strong>Clinical evidence.</strong> Single-arm trials studied{' '}
+    <a href="/setmelanotide">setmelanotide</a> in people with severe obesity due to{' '}
+    <a href="#variant-pomc-deficiency">POMC deficiency</a> or{' '}
+    <a href="#variant-lepr-deficiency">LEPR deficiency</a>. These trials cannot establish
+    treatment response for an arbitrary MC4R variant.<Cite n={9} />
+  </p>
+  {metabolic.filter(v => v.axis !== 'both').map(v => <VariantCard variant={v} />)}
   <AlleleSpectrum />
 
   <h2>How to read the evidence tags</h2>
   <p>
-    Every card carries a strength-of-evidence badge so a textbook variant is never
-    mistaken for a single-cohort signal:{' '}
-    <strong class="font-medium">Established</strong> (reproduced, mechanism understood,
-    in clinical databases), <strong class="font-medium">Strong</strong> (multiple
-    independent cohorts agree), <strong class="font-medium">Emerging</strong> (real but
-    limited replication), and <strong class="font-medium">Contested</strong> (published
-    both ways). Each variant links out to its primary literature, and its dbSNP and
-    OMIM identifiers resolve to the source databases; allele-frequency notes are
-    deliberately qualitative and ancestry-aware rather than a single global figure.
+    The record tags summarize confidence in an association. Established and strong indicate
+    replicated findings. Emerging indicates limited replication and contested indicates disagreement.
+    These tags do not classify a variant as pathogenic or estimate an individual’s risk.
+    The <a href="/methodology">source grades</a> describe the study design separately.
   </p>
 
   <FAQ items={faqs} />
@@ -147,3 +158,17 @@ const faqs = [
   <RelatedPages slug="genetics" />
   <References items={references} />
 </PageLayout>
+
+<style>
+  #gene-map { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:1rem 1.2rem .4rem; }
+  .map-title,.route { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:center; }
+  .map-title { font:600 .75rem/1.4 var(--font-mono); color:var(--text-muted); padding-bottom:.75rem; }
+  .gene-row { border-top:1px solid var(--border); }
+  .route { font-size:.9rem; line-height:1.35; padding:.6rem 0; }
+  .route span:first-child { color:var(--text-muted); font-size:.8rem; }
+  .route strong,.alleles { font-family:var(--font-mono); color:var(--accent-strong); }
+  .route strong { display:block; font-size:1rem; }
+  .alleles { display:flex; flex-wrap:wrap; gap:.25rem; padding-bottom:.6rem; }
+  .alleles a { background:var(--accent-soft); padding:.3rem .45rem; border-radius:.2rem; font-size:.8rem; }
+  .route:hover strong,.alleles a:hover { text-decoration:underline; }
+</style>

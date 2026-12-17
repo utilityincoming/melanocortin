@@ -328,9 +328,9 @@ export const variants: Variant[] = [
     consequence: 'protective',
     inheritance: 'protective-allele',
     frequency: 'Common variant in European-ancestry populations (a few percent of alleles).',
-    phenotype: 'Associated with modestly LOWER obesity risk — the common resilience allele, replicated in large meta-analyses.',
+    phenotype: 'Associated with modestly lower obesity risk.',
     mechanism:
-      'Blunts AgRP inverse-agonism at MC4R, so the satiety brake is less easily released — a small effect, but common enough to matter at the population scale.',
+      'The association alone cannot establish how V103I changes the receptor response to AgRP.',
     evidence: 'strong',
     sources: [MC4R_STUTZMANN],
   },
@@ -344,9 +344,9 @@ export const variants: Variant[] = [
     consequence: 'loss-of-function',
     inheritance: 'dominant',
     frequency: 'Rare; recurrent among monogenic-obesity cohorts.',
-    phenotype: 'Early-onset obesity with hyperphagia; heterozygotes affected.',
+    phenotype: 'Early-onset obesity with increased hunger has been reported in heterozygous carriers.',
     mechanism:
-      'Disrupts the central appetite rheostat — loss of MC4R signaling in the hypothalamus removes a key satiety brake.',
+      'Reduced MC4R signaling can impair satiety.',
     evidence: 'established',
     sources: [
       {
@@ -368,9 +368,9 @@ export const variants: Variant[] = [
     consequence: 'protective',
     inheritance: 'protective-allele',
     frequency: 'Low-frequency variant; enriched in leaner individuals.',
-    phenotype: 'Associated with LOWER obesity risk and reduced BMI — a resilience allele.',
+    phenotype: 'Associated with lower obesity risk and lower body mass index.',
     mechanism:
-      'Enhances MC4R signaling / surface expression, strengthening the satiety brake rather than weakening it.',
+      'The association alone cannot distinguish altered receptor signaling from a change in receptor abundance.',
     evidence: 'strong',
     sources: [MC4R_STUTZMANN],
   },
@@ -386,9 +386,9 @@ export const variants: Variant[] = [
     inheritance: 'recessive',
     frequency: 'Very rare; a handful of families worldwide.',
     phenotype:
-      'Severe early-onset obesity, adrenal insufficiency, and — in fair-skinned backgrounds — red hair: the whole pathway failing at once.',
+      'Severe early-onset obesity and adrenal insufficiency can occur together with red hair.',
     mechanism:
-      'POMC is the precursor for both α-MSH (appetite + pigment via MC4R/MC1R) and ACTH (adrenal via MC2R); losing it hits all three receptors upstream. Responsive to setmelanotide.',
+      'Loss of POMC reduces the supply of ACTH and melanocortin peptides involved in pigmentation and appetite.',
     evidence: 'established',
     sources: [
       {
@@ -413,7 +413,7 @@ export const variants: Variant[] = [
     frequency: 'Very rare; enriched in consanguineous pedigrees.',
     phenotype: 'Severe early-onset obesity with hyperphagia and hypogonadotropic hypogonadism.',
     mechanism:
-      'Removes the leptin signal that drives POMC neurons, collapsing the melanocortin satiety tone downstream. Responsive to setmelanotide.',
+      'Loss of leptin receptor function impairs leptin signaling upstream of POMC neurons.',
     evidence: 'established',
     sources: [
       {
@@ -440,7 +440,7 @@ export const variants: Variant[] = [
     phenotype:
       'Severe early-onset obesity with malabsorptive diarrhea and multiple endocrine defects — the enzyme processes many prohormones, so its loss reaches well beyond appetite.',
     mechanism:
-      'PC1/3 is the convertase that cleaves POMC into α-MSH (and processes proinsulin, proglucagon, and more); without it POMC stays uncut and the melanocortin satiety signal is never made. The third gene responsive to setmelanotide.',
+      'PCSK1 encodes the enzyme PC1/3. Its deficiency impairs processing of several prohormones, including POMC.',
     evidence: 'established',
     sources: [
       {
