@@ -25,41 +25,6 @@ const faqs = [
     a: 'Same receptor, different job. In EPP, MC1R activation builds protective eumelanin. In systemic sclerosis the bet is anti-inflammatory and anti-fibrotic signaling on immune, vascular and fibroblast cells — pigment side effects can still appear because the receptor is shared.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Kondo M, Suzuki T, Kawano Y, et al.',
-    title:
-      'Dersimelagon, a novel oral melanocortin 1 receptor agonist, demonstrates disease-modifying effects in preclinical models of systemic sclerosis.',
-    source: 'Preclinical evidence for MC1R activation in fibrosis. PMID 36050717.',
-    year: '2022',
-    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9434962/',
-  },
-  {
-    authors: 'ClinicalTrials.gov.',
-    title:
-      'Efficacy, safety, and tolerability of MT-7117 in subjects with diffuse cutaneous systemic sclerosis.',
-    source: 'Phase 2 proof-of-concept trial record (NCT04440592) in dcSSc — 76 participants.',
-    year: '2025',
-    url: 'https://clinicaltrials.gov/study/NCT04440592',
-  },
-  {
-    authors: 'Ogasawara A, Ogawa K, Ide R, et al.',
-    title:
-      'Results from a first-in-human study of dersimelagon, an investigational oral selective MC1R agonist.',
-    source: 'Eur J Clin Pharmacol. 79(6):801–13.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37060458/',
-  },
-  {
-    authors: 'Tanabe Pharma America.',
-    title:
-      'Positive topline results for dersimelagon in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP).',
-    source: 'Phase 3 INSPIRE trial press release — context for the same molecule’s lead program.',
-    year: '2026',
-    url: 'https://www.prnewswire.com/news-releases/tanabe-pharma-america-announces-positive-topline-results-for-dersimelagon-in-erythropoietic-protoporphyria-epp-and-x-linked-protoporphyria-xlp-302663740.html',
-  },
-];
 ---
 
 <PageLayout
@@ -146,7 +111,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="systemic-sclerosis" />
 </PageLayout>

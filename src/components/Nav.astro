@@ -6,6 +6,7 @@ const links = [
   { href: '/receptors', label: 'Receptors', task: 'Explore MC1R–MC5R' },
   { href: '/conditions', label: 'Indications', task: 'Review clinical evidence' },
   { href: '/compare', label: 'Compounds', task: 'Compare drug programs' },
+  { href: '/literature', label: 'Literature', task: 'Search cited sources' },
 ];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const current = (href: string) => path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined;

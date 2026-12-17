@@ -6,6 +6,10 @@ import Byline from '../components/Byline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteIndex from '../components/SiteIndex.astro';
 import { siteGroups } from '../data/siteindex';
+import { references } from '../data/references';
+import { letterOf } from '../lib/literature-filter';
+const byLetter = [...Map.groupBy([...references].sort((a, b) => a.authors[0].localeCompare(b.authors[0]) || a.year - b.year), letterOf)]
+  .sort(([a], [b]) => a.localeCompare(b));
 const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 ---
 
@@ -21,8 +25,27 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
     </div>
     <SiteIndex />
   </section>
+  <nav class="directory-literature mx-auto max-w-5xl px-5 sm:px-6" aria-labelledby="directory-literature">
+    <h2 id="directory-literature">Literature records</h2>
+    <p>Every work cited on this site has a record. Search them in the <a href="/literature">literature explorer</a>; all {references.length} are listed here by first author.</p>
+    {byLetter.map(([letter, records]) => (
+      <details>
+        <summary>{letter.toUpperCase()} <span>{records.length}</span></summary>
+        <ul>
+          {records.map((r) => <li><a href={`/literature/${r.key}`}>{r.title.replace(/[.\s]+$/, '')}</a> <span>{r.authors[0]}, {r.year}</span></li>)}
+        </ul>
+      </details>
+    ))}
+  </nav>
 </BaseLayout>
 
 <style>
   :global(main:has(#directory-title) .crumb-trail) { max-width: 64rem; }
+  .directory-literature { margin-top: 3rem; }
+  .directory-literature h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; }
+  .directory-literature > p { margin-top: 0.5rem; }
+  .directory-literature details { border-top: 1px solid var(--border); padding: 0.6rem 0; }
+  .directory-literature summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; gap: 0.6rem; }
+  .directory-literature summary span, .directory-literature li span { color: var(--text-muted); font-size: 0.85rem; font-weight: 400; }
+  .directory-literature li { margin-top: 0.4rem; overflow-wrap: anywhere; }
 </style>

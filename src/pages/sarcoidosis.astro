@@ -25,39 +25,6 @@ const faqs = [
     a: 'No. First-line care for sarcoidosis that needs treatment is usually glucocorticoids, managed by a clinician. This page is about why an ACTH preparation is on the label at all.',
   },
 ];
-
-const references = [
-  {
-    authors: 'US FDA / DailyMed.',
-    title:
-      'ACTHAR (repository corticotropin injection) prescribing information — labeled indications include symptomatic sarcoidosis.',
-    source: 'Label.',
-    year: '2024',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30',
-  },
-  {
-    authors: 'Baughman RP, Sweiss N, Keijsers R, et al.',
-    title: 'Repository corticotropin for chronic pulmonary sarcoidosis.',
-    source: 'Lung. 195(3):313–322.',
-    year: '2017',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5437201/',
-  },
-  {
-    authors: 'Mirsaeidi M, Baughman RP, Sahoo D, Tarau E.',
-    title:
-      'Results from a phase 4, multicenter, randomized, double-blind, placebo-controlled study of repository corticotropin injection for the treatment of pulmonary sarcoidosis.',
-    source: 'Pulm Ther. 9(2):237–253. Stopped early; not powered for a definitive comparison.',
-    year: '2023',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10113127/',
-  },
-  {
-    authors: 'Gettig J, Cummings JP, Matuszewski K.',
-    title: 'H.P. Acthar Gel and cosyntropin review: clinical and financial implications.',
-    source: 'P T. 34(5):250–257.',
-    year: '2009',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2697107/',
-  },
-];
 ---
 
 <PageLayout
@@ -164,7 +131,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="sarcoidosis" />
 </PageLayout>

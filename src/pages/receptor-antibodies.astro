@@ -26,37 +26,6 @@ const faqs = [
     a: 'The same validation question applies to an ELISA as to an antibody for staining or a blot: what independent evidence shows it measures the intended receptor and nothing else? A kit that reports only a standard curve, with no genetic or orthogonal control, has shown you precision, not specificity. This page explains how to tell the difference; it does not endorse or rank any vendor’s product.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Michel MC, Wieland T, Tsujimoto G.',
-    title: 'How reliable are G-protein-coupled receptor antibodies?',
-    source: 'Naunyn-Schmiedeberg’s Arch Pharmacol. 379(4):385–8 — the editorial for an issue that found poor selectivity across 49 antibodies to 19 receptor subtypes.',
-    year: '2009',
-    url: 'https://link.springer.com/article/10.1007/s00210-009-0395-y',
-  },
-  {
-    authors: 'Uhlén M, Bandrowski A, Carr S, et al. (International Working Group for Antibody Validation).',
-    title: 'A proposal for validation of antibodies.',
-    source: 'Nat Methods 13(10):823–7 — the five “conceptual pillars” of antibody validation (genetic/knockout, orthogonal, independent antibody, tagged expression, immunocapture–MS).',
-    year: '2016',
-    url: 'https://v16.proteinatlas.org/blog/2016-09-05/proposed-guidelines-for-antibody-validation',
-  },
-  {
-    authors: 'Herrera M, et al.',
-    title: 'Validation of six commercially available angiotensin II type 1 receptor antibodies.',
-    source: 'A modern knockout test of a peptide-GPCR reagent — most of the commercial antibodies failed to behave specifically in knockout or knockdown tissue.',
-    year: '2025',
-    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12130704/',
-  },
-  {
-    authors: 'Antibody validation (review).',
-    title: 'Negative controls and the case for genetic knockouts in antibody validation.',
-    source: 'Why disappearance of staining after peptide blocking is not sufficient, and knockout cells provide the best negative control.',
-    year: '2014',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3891910/',
-  },
-];
 ---
 
 <PageLayout
@@ -178,7 +147,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="receptor-antibodies" />
 </PageLayout>

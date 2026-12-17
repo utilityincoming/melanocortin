@@ -11,35 +11,20 @@ import PleiotropyMap from '../components/PleiotropyMap.astro';
 import AlleleSpectrum from '../components/AlleleSpectrum.astro';
 import FAQ from '../components/FAQ.astro';
 import { variantsByAxis, type Variant } from '../data/variants';
+import { cited } from '../data/citations';
 
 const skin = variantsByAxis('skin').filter(v => v.axis !== 'both');
 const metabolic = variantsByAxis('metabolic');
 
-// One deduped, alphabetised bibliography across every variant shown. Cards cite
-// inline; this is the formal reference list the rest of the site ends with.
-const references = [];
-const seen = new Set<string>();
-for (const v of [...skin, ...metabolic] as Variant[]) {
-  for (const s of v.sources) {
-    if (!seen.has(s.url)) {
-      seen.add(s.url);
-      references.push(s);
-    }
-  }
+// The formal reference list lives in src/data/citations.ts. It is the deduped,
+// alphabetised set of every variant source shown here, then the setmelanotide
+// trial; check that a variant edit has not left the two out of step.
+const expected = new Set<string>();
+for (const v of [...skin, ...metabolic] as Variant[]) for (const s of v.sources) expected.add(s.url);
+const listed = cited['/genetics'].map(c => c.url);
+for (const url of expected) {
+  if (!listed.includes(url)) throw new Error('genetics: variant source missing from src/data/citations.ts: ' + url);
 }
-references.sort((a, b) => a.authors.localeCompare(b.authors));
-
-references.push(
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source:
-      'Lancet Diabetes Endocrinol. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-);
 
 const routes = [
   ['POMC', 'Peptide precursor', 'Pigment, cortisol and appetite'],
@@ -156,7 +141,7 @@ const faqs = [
   <FAQ items={faqs} />
 
   <RelatedPages slug="genetics" />
-  <References items={references} />
+  <References />
 </PageLayout>
 
 <style>

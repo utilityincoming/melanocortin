@@ -6,31 +6,6 @@ import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
-
-const references = [
-  {
-    authors: 'Lotta LA, Mokrosinski J, Mendes de Oliveira E, et al.',
-    title: 'Human gain-of-function MC4R variants show signaling bias and protect against obesity.',
-    source: 'Cell. 177(3):597–607.e9.',
-    year: '2019',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/31002796/',
-  },
-  {
-    authors: 'Ghamari-Langroudi M, Digby GJ, Sebag JA, et al.',
-    title: 'G-protein-independent coupling of MC4R to Kir7.1 in hypothalamic neurons.',
-    source: 'Nature. 520(7545):94–98.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/25600267/',
-  },
-  {
-    authors: 'Spana C, Jordan R, Fischkoff S.',
-    title: 'Effect of bremelanotide on body weight of obese women: data from two phase 1 randomized controlled trials.',
-    source: 'Diabetes Obes Metab. 24(6):1084–1093.',
-    year: '2022',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/35137517/',
-  },
-];
-
 // Every answer restates a claim made and cited in the body above; no new claims.
 const faqs = [
   {
@@ -149,5 +124,5 @@ const faqs = [
 
   <RelatedPages slug="biased-agonism" />
 
-  <References items={references} />
+  <References />
 </PageLayout>

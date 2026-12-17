@@ -1,0 +1,142 @@
+# Literature explorer
+
+One record per cited work, built from the reference lists the content pages
+already had. Pages keep their own numbering; the store adds a site-wide key
+that never appears in a per-page anchor.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `src/data/references.ts` | The store: `ReferenceRecord[]`, one per work. Generated once by the migration, then edited by hand. |
+| `src/data/citations.ts` | `cited[path]`: each page's list in its original order, with the page's own citation text kept verbatim. `citations[path]` is the same list as keys. `citedBy` is the reverse map. `citationNumber(path, url)` gives a page's `[N]` for a URL. |
+| `src/components/References.astro` | Renders `cited[Astro.url.pathname]`. Output is byte-identical to the old inline arrays, plus one "Cited by N pages" link per entry. |
+| `src/components/Cite.astro` | Unchanged output. Asserts `1 ≤ n ≤` the page's list length at build time. |
+| `src/lib/literature.ts` | Kind union and labels, grade order, search folding and synonyms, BibTeX and CSV writers. |
+| `src/lib/literature-filter.ts`, `src/lib/literature-pages.ts` | Filter semantics shared by views, exports and the explorer; page helpers. |
+| `src/data/views.ts` | Saved views: `slug`, `title`, `filter`, `description`, `created`. |
+| `src/pages/literature/` | `/literature`, `/literature/<key>`, `/literature/letter/<a-z>`, `/literature/view/<slug>`, and the `.csv` / `.bib` exports. |
+| `src/integrations/literature-excerpts.mjs` | After the build, fills each record page's "Cited on" excerpt from the citing page's rendered text. |
+| `scripts/migrate-references.mjs` | The one-off migration, kept so it can be re-run against a pre-migration build. |
+| `scripts/reference-resolutions.json` | Reviewed decisions the migration applies: wrong identifiers, year and title conflicts. |
+| `scripts/references-baseline.json` | Snapshot of every page's rendered reference list before migration. |
+| `scripts/check-references.mjs` | The guard (see below). Runs in `postbuild`. |
+| `scripts/check-links-external.mjs` | Report-only reachability check of every cited URL. |
+
+## Schema
+
+```ts
+type ReferenceRecord = {
+  key: string;                  // pmid-<id> | doi-<slug>-<hash6> | src-<slug>
+  authors: string[]; title: string; source: string; year: number;
+  volume?: string; pages?: string;
+  pmid?: string; doi?: string; pmcid?: string;
+  url: string;                  // doi.org > pubmed > primary
+  grade: EvidenceGrade;         // Grade from evidence.ts, unchanged
+  kind: ReferenceKind;          // paper | review | label | registry | release | record
+                                // | model | abstract | notice | case | report | sponsor | clinical
+  receptors?: ReceptorId[]; compounds?: CompoundId[]; indications?: ConditionId[];
+  verified: string;             // YYYY-MM
+  unresolved?: string;          // why no PMID or DOI
+  notes?: string;
+};
+```
+
+- `kind` follows from `grade` (`KIND_OF_GRADE` in `src/lib/literature.ts`); the guard checks they agree.
+- `url` is the record's canonical link. Pages keep linking to whatever they linked before.
+- `verified` means identity and metadata were checked against the pages that cite the work, not that anyone re-reviewed the source. Record pages say so.
+- `CompoundId` and `ConditionId` are declared in `references.ts` because the repo had no such unions; they list the ids in `compounds.ts` and the dedicated condition pages.
+- Tags come from the citing pages (a work cited on `/receptors/mc4r` gets `MC4R`) plus receptor and compound names in the title. A broad review cited on every receptor page carries all five.
+
+## Identity rules
+
+A work is one record when any of these match, in order:
+
+1. PMID (from the citation or a `pubmed.ncbi.nlm.nih.gov/<id>` link).
+2. DOI, compared case-insensitively. The stored DOI keeps the publisher's case.
+3. PMCID.
+4. The normalized URL (scheme, `www.`, trailing slash and fragment dropped).
+5. Normalized title + year + grade. Grade is in the token so a sponsor page and a paper with the same title stay apart.
+
+Two different PMIDs or DOIs landing in one record is a hard error in the
+migration, as is one PMID with two grades. Each case found was checked in
+PubMed and settled in `scripts/reference-resolutions.json`, never by guessing.
+
+Keys: `pmid-<id>` when there is a PMID; otherwise `doi-<slug>-<sha1-6>` from the
+lowercased DOI; otherwise `src-` plus the PMCID, NCT or NBK number, or the
+first six title words and the year. A key never changes once published.
+
+Unresolved records (no PMID or DOI) ship with a reason, never with invented
+identifiers. The reason names the kind of source: regulatory document,
+publisher page, press release, archived press release, sponsor material,
+secondary report, conference abstract, agency notice, NCBI Bookshelf chapter,
+trial registry record or PubMed Central article.
+
+### Adding a citation
+
+1. Add the work to `references.ts` if it is not there (check by PMID, DOI and URL first).
+2. Append `{ key, ...citation text }` to `cited['/your-page']` in `citations.ts`. Never insert in the middle: positions are the page's `[N]`.
+3. Run `npm run build`. The guard fails until the record, the page and the snapshot agree. When a page's list legitimately changes, regenerate the snapshot from the new build and review the diff of `scripts/references-baseline.json` in the pull request.
+
+## Index policy
+
+| URL | Indexed | Canonical |
+| --- | --- | --- |
+| `/literature` | yes | itself |
+| `/literature?...` (any filter parameter) | no: `X-Robots-Tag: noindex, follow` from `vercel.json` | `/literature` |
+| `/literature/<key>` | yes, `ScholarlyArticle` JSON-LD | itself |
+| `/literature/letter/<a-z>` | yes | itself |
+| `/literature/view/<slug>` | yes | itself |
+| `*.csv`, `*.bib` | not in the sitemap | served as `text/csv` and `application/x-bibtex` |
+
+The site is static, so filtering happens in the browser. Without JavaScript the
+page shows every record and the form submits a GET that reloads the same full
+list; the letter pages and saved views are the server-rendered subsets. The
+explorer's script is one inline module under 2 KB; no other page gains any JS.
+
+Search folds case and diacritics and expands synonyms: `MC4R`, `MC4-R`,
+`melanocortin 4 receptor` and `melanocortin-4 receptor` match each other, the
+same for MC1R to MC5R, and compound aliases from `compounds.ts` (for example
+`PT-141`) match the compound id.
+
+## Excerpts
+
+Each "Cited on" entry quotes the sentence that carries the citation on the
+citing page, found after the build in the rendered HTML (`[N]` anchor, then
+the enclosing sentence, at most 320 characters). When no sentence qualifies,
+the page title stands in. The guard fails on an empty excerpt or one longer
+than two sentences.
+
+## Guards
+
+`postbuild` runs `scripts/check-references.mjs`, which fails the build on:
+
+- duplicate keys, malformed keys, or a key that does not match the record's PMID or DOI;
+- a record with neither PMID, DOI nor `unresolved` reason;
+- an unknown grade, a kind that does not follow from the grade, or an unknown tag id;
+- orphan records (cited nowhere) and citations naming no record;
+- a citation whose link carries a different PMID than its record, unless that PMID is listed as a known wrong identifier in `reference-resolutions.json`;
+- a citation whose grade differs from its record's;
+- any page whose rendered reference list differs from the snapshot, position by position (number, citation text, link);
+- a missing record page, or one over 90 KB;
+- "Cited on" lists or "Cited by N" counts that disagree with `citedBy`, in either direction;
+- an empty or over-long excerpt;
+- a saved view with an unknown filter key, an unknown value, or no rows, or a view without its exports;
+- `library.csv` or `library.bib` missing a record.
+
+Existing guards adjusted: `check-consistency.mjs` skips `/literature/*`, whose
+text repeats other pages' titles by design.
+
+`npm run check:links-external` (`--strict` to fail) checks every record URL
+and cited URL, HEAD then GET, and reports new 404s against
+`scripts/external-links-baseline.json`. CI runs it as a non-blocking step.
+
+## Editorial follow-ups found during migration
+
+These are recorded in `reference-resolutions.json` and on the record pages;
+the page text was left as it was.
+
+- `/melanocortin-antagonists` [2] links PMID 7650689, an unrelated paper. The cited work is PMID 7658432.
+- `/membranous-nephropathy` [2] links PMID 25716996, an unrelated paper. The cited work is PMID 25725103.
+- `/pl-9643` cites the Applied Clinical Trials dry-eye article as 2025; it was published 2024-02-28.
+- The ACR EXPAND abstract is cited as 2023 on one page and 2024 on two; the record keeps 2023 pending confirmation.

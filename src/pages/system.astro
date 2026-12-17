@@ -7,120 +7,6 @@ import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import RelatedPages from '../components/RelatedPages.astro';
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Harno E, Gali Ramamoorthy T, Coll AP, White A.',
-    title: 'POMC: The Physiological Power of Hormone Processing.',
-    source: 'Physiol Rev. 98(4):2381–2430.',
-    year: '2018',
-    url: 'https://journals.physiology.org/doi/full/10.1152/physrev.00024.2017',
-  },
-  {
-    authors: 'Ramachandrappa S, Gorrigan RJ, Clark AJL, Chan LF.',
-    title: 'The melanocortin receptors and their accessory proteins.',
-    source: 'Front Endocrinol (Lausanne). 4:9.',
-    year: '2013',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3567503/',
-  },
-  {
-    authors: 'Cawley NX, Li Z, Loh YP.',
-    title: 'Biosynthesis, trafficking, and secretion of POMC-derived peptides.',
-    source: 'Review (PMC4899099).',
-    year: '2016',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4899099/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism and indication.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Clark AJ, McLoughlin L, Grossman A.',
-    title: 'Familial glucocorticoid deficiency associated with point mutation in the adrenocorticotropin receptor.',
-    source: 'Lancet. 341(8843):461–2.',
-    year: '1993',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8094489/',
-  },
-  {
-    authors: 'Ni XP, Pearce D, Butler AA, Cone RD, Humphreys MH.',
-    title: 'Genetic disruption of γ-melanocyte-stimulating hormone signaling leads to salt-sensitive hypertension in the mouse.',
-    source: 'J Clin Invest. 111(8):1251–8.',
-    year: '2003',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/12697744/',
-  },
-  {
-    authors: 'Lam BYH, Williamson A, Finer S, et al.',
-    title:
-      'MC3R links nutritional state to childhood growth and the timing of puberty.',
-    source: 'Nature. 599(7885):436–41.',
-    year: '2021',
-    url: 'https://www.nature.com/articles/s41586-021-04088-9',
-  },
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source:
-      'Lancet Diabetes Endocrinol. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-  {
-    authors: 'Chen W, Kelly MA, Opitz-Araya X, et al.',
-    title:
-      'Exocrine gland dysfunction in MC5-R-deficient mice: evidence for coordinated regulation of exocrine gland function by melanocortin peptides.',
-    source: 'Cell. 91(6):789–98.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9413988/',
-  },
-  {
-    authors: 'Zhang L, Li WH, Anthonavage M, Eisinger M.',
-    title: 'Melanocortin-5 receptor: a marker of human sebocyte differentiation.',
-    source: 'Peptides. 27(2):413–20.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16309786/',
-  },
-  {
-    authors: 'Ollmann MM, Wilson BD, Yang YK, et al.',
-    title: 'Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.',
-    source: 'Science. 278(5335):135–138.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9311920/',
-  },
-  {
-    authors: 'Tolle V, Low MJ.',
-    title:
-      'In vivo evidence for inverse agonism of agouti-related peptide in the central nervous system of POMC-deficient mice.',
-    source: 'Diabetes. 57(1):86–94.',
-    year: '2008',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17909095/',
-  },
-  {
-    authors: 'Wang W, Guo DY, Lin YJ, Tao YX.',
-    title: 'Melanocortin regulation of inflammation.',
-    source: 'Front Endocrinol (Lausanne). 10:683.',
-    year: '2019',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6794349/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'Label, NDA 210557.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf',
-  },
-];
-
 const faqs = [
   {
     q: 'What is the melanocortin system?',
@@ -270,7 +156,7 @@ const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor)
     or browse <a href="/therapeutics">therapeutics</a> by compound.
   </p>
   <FAQ items={faqs} />
-  <References items={references} />
+  <References />
   <RelatedPages slug="system" />
 </PageLayout>
 

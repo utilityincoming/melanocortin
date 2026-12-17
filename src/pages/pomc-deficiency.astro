@@ -27,33 +27,6 @@ const faqs = [
     a: 'It is the neighboring break in the same circuit. Leptin-receptor (LEPR) deficiency sits one step upstream: the POMC neurons are intact but never hear leptin’s signal to fire. The downstream result — unrelenting hunger and early, severe obesity — is similar, and setmelanotide is approved for both because it acts below the break, at MC4R.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source:
-      'Lancet Diabetes Endocrinol — the pivotal genetic-obesity trials; 80% (POMC) and 45% (LEPR) achieved ≥10% weight loss at ~1 year. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-  {
-    authors: 'US FDA.',
-    title:
-      'FDA approves first treatment for weight management for people with certain rare genetic conditions.',
-    source: 'News release — the November 2020 approval of setmelanotide for POMC, PCSK1, and LEPR deficiency.',
-    year: '2020',
-    url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-weight-management-people-certain-rare-genetic-conditions',
-  },
-  {
-    authors: 'Markham A. / StatPearls.',
-    title: 'Setmelanotide.',
-    source: 'NCBI Bookshelf (NBK589641) — mechanism, genetic-obesity indications, and adverse effects.',
-    year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK589641/',
-  },
-];
 ---
 
 <PageLayout
@@ -182,7 +155,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="pomc-deficiency" />
 </PageLayout>

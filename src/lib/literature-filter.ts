@@ -1,0 +1,55 @@
+// Filtering and ordering for the literature explorer, shared by the server-
+// rendered pages (/literature, letters, saved views, exports) and the guard.
+// The inline enhancement on /literature applies the same rules in the browser.
+import type { ReferenceRecord, EvidenceGrade, CompoundId, ConditionId, ReceptorId } from '../data/references';
+import type { ReferenceKind } from './literature';
+import { GRADE_ORDER, buildSynonyms, canonicalize } from './literature';
+import { compounds } from '../data/compounds';
+import { views } from '../data/views';
+
+export interface LiteratureFilter {
+  q?: string;
+  receptor?: ReceptorId;
+  compound?: CompoundId;
+  indication?: ConditionId;
+  grade?: EvidenceGrade;
+  kind?: ReferenceKind;
+  from?: number;
+  to?: number;
+}
+export const VIEW_FILTER_KEYS = ['q', 'receptor', 'compound', 'indication', 'grade', 'kind', 'from', 'to'];
+
+export const synonyms = buildSynonyms(compounds);
+
+/** The folded, alias-normalised text a query is matched against. */
+export function haystack(r: ReferenceRecord): string {
+  return canonicalize([r.title, r.authors.join(' '), r.source, ...(r.receptors ?? []), ...(r.compounds ?? [])].join(' '), synonyms);
+}
+
+export function matchesView(r: ReferenceRecord, f: LiteratureFilter): boolean {
+  if (f.receptor && !r.receptors?.includes(f.receptor)) return false;
+  if (f.compound && !r.compounds?.includes(f.compound)) return false;
+  if (f.indication && !r.indications?.includes(f.indication)) return false;
+  if (f.grade && r.grade !== f.grade) return false;
+  if (f.kind && r.kind !== f.kind) return false;
+  if (f.from && r.year < f.from) return false;
+  if (f.to && r.year > f.to) return false;
+  if (f.q) {
+    const text = haystack(r);
+    if (!canonicalize(f.q, synonyms).split(' ').every((token) => text.includes(token))) return false;
+  }
+  return true;
+}
+
+/** Grade strength first, then newest, then title. */
+export function byStrength(a: ReferenceRecord, b: ReferenceRecord): number {
+  return GRADE_ORDER.indexOf(a.grade) - GRADE_ORDER.indexOf(b.grade) || b.year - a.year || a.title.localeCompare(b.title);
+}
+
+/** Index letter: the first author's (or organisation's) initial, A–Z. */
+export function letterOf(r: ReferenceRecord): string {
+  const initial = r.authors[0].normalize('NFD').replace(/\p{M}/gu, '').match(/[A-Za-z]/)?.[0];
+  return (initial ?? 'z').toLowerCase();
+}
+
+export { views };

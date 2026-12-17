@@ -25,33 +25,6 @@ const faqs = [
     a: 'Stronger. Sarcoidosis and multiple-sclerosis relapses rest on old labels plus small modern studies. Infantile spasms has randomized trials, including a trial in which low-dose and high-dose natural ACTH did not clearly separate, and it is the indication for which the gel is labeled as monotherapy in infants.',
   },
 ];
-
-const references = [
-  {
-    authors: 'US FDA / DailyMed.',
-    title:
-      'ACTHAR (repository corticotropin injection) prescribing information — monotherapy for infantile spasms in infants and children under 2 years of age.',
-    source: 'Label.',
-    year: '2024',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30',
-  },
-  {
-    authors: 'Go CY, Mackay MT, Weiss SK, et al.',
-    title:
-      'Evidence-based guideline update: medical treatment of infantile spasms. Report of the Guideline Development Subcommittee of the American Academy of Neurology and the Practice Committee of the Child Neurology Society.',
-    source:
-      'Neurology. 78(24):1974–1980. Retired by the AAN; cited as the evidence review, not as a current protocol.',
-    year: '2012',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3369510/',
-  },
-  {
-    authors: 'Gettig J, Cummings JP, Matuszewski K.',
-    title: 'H.P. Acthar Gel and cosyntropin review: clinical and financial implications.',
-    source: 'P T. 34(5):250–257.',
-    year: '2009',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2697107/',
-  },
-];
 ---
 
 <PageLayout
@@ -159,7 +132,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="infantile-spasms" />
 </PageLayout>

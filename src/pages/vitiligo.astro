@@ -27,31 +27,6 @@ const faqs = [
     a: 'Because the two do different jobs. Repigmentation needs melanocytes to be present in the patch and then driven to make pigment. Narrowband UVB helps mobilize and recruit the pigment cells; the MC1R agonist amplifies their pigment output. Used alone, an MC1R agonist has little to act on in skin that has lost its melanocytes.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Lim HW, Grimes PE, Agbai O, et al.',
-    title:
-      'Afamelanotide and narrowband UV-B phototherapy for the treatment of vitiligo: a randomized multicenter trial.',
-    source: 'JAMA Dermatol. 151(1):42–50 — combination vs phototherapy alone. PMID 25230094.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/25230094/',
-  },
-  {
-    authors: 'Bergqvist C, Ezzedine K.',
-    title: 'Vitiligo: A Review.',
-    source: 'Dermatology. 236(6):571–592 — pathogenesis, autoimmunity, and treatment. PMID 32155629.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/32155629/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant — prescribing information.',
-    source: 'FDA label (NDA 210797) — MC1R agonism and eumelanin synthesis.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-];
 ---
 
 <PageLayout
@@ -154,7 +129,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="vitiligo" />
 </PageLayout>

@@ -8,7 +8,6 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import ConditionFinder from '../components/ConditionFinder.astro';
 import { TIERS, CONDITIONS, DROPPED, topics } from '../data/conditions';
 
-
 const faqs = [
   {
     q: 'What conditions are melanocortin drugs approved to treat?',
@@ -29,73 +28,6 @@ const faqs = [
   {
     q: 'Is this page medical advice?',
     a: 'No. It is a map of where the evidence stands, kept for readers who want to understand the field. It gives no dosing, sourcing or treatment guidance. Diagnosis and treatment decisions belong with a clinician.',
-  },
-];
-
-const references = [
-  {
-    authors: 'StatPearls.',
-    title: 'Setmelanotide.',
-    source: 'NCBI Bookshelf (NBK589641) — indications and approval history.',
-    year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK589641/',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title: 'FDA approval of IMCIVREE (setmelanotide) for acquired hypothalamic obesity.',
-    source: 'Press release.',
-    year: '2026',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide implant) prescribing information.',
-    source: 'Label, NDA 210797.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'Label, NDA 210557.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf',
-  },
-  {
-    authors: 'Dermatology Times.',
-    title: 'Dersimelagon NDA accepted by FDA with priority review for EPP, XLP.',
-    source: 'News report on the 2026 NDA acceptance and review timeline.',
-    year: '2026',
-    url: 'https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp',
-  },
-  {
-    authors: 'Dermatology Times.',
-    title: 'Clinuvel completes enrollment in Phase III afamelanotide vitiligo trial.',
-    source: 'News report on the CUV105 trial.',
-    year: '2025',
-    url: 'https://www.dermatologytimes.com/view/clinuvel-completes-enrollment-in-phase-iii-afamelanotide-vitiligo-trial',
-  },
-  {
-    authors: 'Merke DP, Auchus RJ.',
-    title: 'The evolution of new approaches to the treatment of congenital adrenal hyperplasia.',
-    source: 'Endocr Rev. bnag033 (online ahead of print).',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42639844/',
-  },
-  {
-    authors: 'Shi J, Xiong J, Hao C, et al.',
-    title: 'MC4R antagonists: a promising new hope for the treatment of cachexia and wasting diseases.',
-    source: 'Pharmazie. 81(1–4):51802.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42057680/',
-  },
-  {
-    authors: 'Prindle CR, Bennett TL, Rajewski BH, et al.',
-    title:
-      'The melanocortin receptors as targets for general obesity: contextualizing clinical failures and analyzing future perspectives.',
-    source: 'Front Endocrinol (Lausanne). 17:1797586.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/41907544/',
   },
 ];
 ---
@@ -163,7 +95,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="conditions" />
 </PageLayout>

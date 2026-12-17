@@ -28,55 +28,6 @@ const faqs = [
     a: 'A neutral antagonist occupies the receptor and blocks the agonist without changing the receptor’s baseline activity. An inverse agonist actively suppresses constitutive (agonist-independent) signaling. AgRP behaves as an inverse agonist at MC4R; PF-07258669 was designed as a neutral antagonist.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Hruby VJ, Lu D, Sharma SD, et al.',
-    title:
-      'Cyclic lactam α-melanotropin analogues with bulky aromatic amino acids at position 7 show high antagonist potency and selectivity at specific melanocortin receptors.',
-    source: 'J Med Chem. 38(18):3454–61 — the SHU9119 design paper.',
-    year: '1995',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/7650689/',
-  },
-  {
-    authors: 'Ollmann MM, Wilson BD, Yang YK, et al.',
-    title: 'Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.',
-    source: 'Science. 278(5335):135–8.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9311920/',
-  },
-  {
-    authors: 'Zhu X, et al.',
-    title:
-      'Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease–associated cachexia.',
-    source: 'J Clin Invest. 130(9):4921–34.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/32544094/',
-  },
-  {
-    authors: 'Garnsey MR, Smith AC, et al.',
-    title:
-      'Discovery of the potent and selective MC4R antagonist PF-07258669 for the potential treatment of appetite loss.',
-    source: 'J Med Chem. 66(5):3195–3211.',
-    year: '2023',
-    url: 'https://pubs.acs.org/doi/10.1021/acs.jmedchem.2c02012',
-  },
-  {
-    authors: 'Srirangalingam U, Bruera D, Ayala A, et al.',
-    title:
-      'Once-daily oral atumelnant (CRN04894) induces rapid, substantial, and sustained reductions of androstenedione and 17-hydroxyprogesterone in adults with classical congenital adrenal hyperplasia: interim results from a 12-week, phase 2, open-label study.',
-    source: 'J Endocr Soc. 9(Suppl 1):bvaf149.272 (OR07-06) — Phase 2 CAH readout for the first clinical MC2R antagonist.',
-    year: '2025',
-    url: 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490',
-  },
-];
 ---
 
 <PageLayout
@@ -250,7 +201,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="melanocortin-antagonists" />
 </PageLayout>

@@ -1,0 +1,65 @@
+---
+// Server-rendered result table. Every row carries its facets as data
+// attributes so the /literature enhancement can filter without a request.
+// Grade cells use the compact badge; the record page carries the full tip.
+import type { ReferenceRecord } from '../../data/references';
+import { evidence } from '../../data/evidence';
+import { citedBy } from '../../data/citations';
+import { kindName, recordPath } from '../../lib/literature-pages';
+
+interface Props {
+  records: ReferenceRecord[];
+  caption: string;
+  id?: string;
+}
+const { records, caption, id } = Astro.props;
+const authorLine = (r: ReferenceRecord) =>
+  r.authors.length > 3 ? r.authors.slice(0, 3).join(', ') + (r.authors.includes('et al.') ? '' : ', et al.') : r.authors.join(', ');
+---
+
+<table class="lit-table">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Work</th>
+      <th scope="col">Year</th>
+      <th scope="col">Grade</th>
+      <th scope="col" class="lit-wide">Kind</th>
+      <th scope="col" class="lit-wide">Cited on</th>
+    </tr>
+  </thead>
+  <tbody id={id}>
+    {records.map((r) => (
+      <tr data-r={(r.receptors ?? []).join(' ')} data-c={(r.compounds ?? []).join(' ')}
+        data-i={(r.indications ?? []).join(' ')} data-g={r.grade} data-k={r.kind} data-y={r.year}>
+        <th scope="row">
+          <a href={recordPath(r.key)}>{r.title.replace(/[.\s]+$/, '')}</a>
+          <span class="lit-byline">{authorLine(r)} · {r.source}</span>
+        </th>
+        <td>{r.year}</td>
+        <td><a class="lit-grade" href={`/methodology#${r.grade}`} title={evidence[r.grade][1]}>{evidence[r.grade][0]}</a></td>
+        <td class="lit-wide">{kindName(r)}</td>
+        <td class="lit-wide">{citedBy.get(r.key)!.length}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .lit-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; table-layout: auto; }
+  .lit-table caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+  .lit-table th, .lit-table td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.5rem; text-align: left; vertical-align: top; }
+  .lit-table thead th { font-size: 0.8rem; color: var(--text-muted); }
+  .lit-table tbody th { font-weight: 400; overflow-wrap: anywhere; }
+  .lit-table tbody th a { font-weight: 600; }
+  .lit-byline { display: block; margin-top: 0.2rem; color: var(--text-muted); font-size: 0.8rem; }
+  .lit-table td:nth-child(2) { white-space: nowrap; }
+  /* The reference-list badge without its tooltip hook (EvidenceTip expects data-tip). */
+  .lit-grade { display: inline-block; min-block-size: 24px; padding: .1rem .36rem; border: 1px solid currentColor; border-radius: .3rem;
+    color: var(--accent-strong); background: var(--bg-elevated); font: 600 .75rem/1.55 var(--font-sans); text-decoration: none; white-space: nowrap; }
+  .lit-grade:is(:hover, :focus-visible) { background: var(--accent-soft); }
+  @media (max-width: 40rem) {
+    .lit-wide { display: none; }
+    .lit-table th, .lit-table td { padding: 0.5rem 0.3rem; }
+  }
+</style>

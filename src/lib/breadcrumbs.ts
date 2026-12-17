@@ -33,6 +33,7 @@ const SHORT: Record<string, string> = {
   therapeutics: 'Therapeutics',
   conditions: 'Conditions',
   selectivity: 'Selectivity visualizer',
+  literature: 'Literature',
 };
 
 // Built lazily: data modules can still be initialising when this file loads
@@ -65,6 +66,13 @@ export function breadcrumbs(pathname: string, pageTitle: string): Crumb[] {
 
   if (slug.startsWith('selectivity/')) {
     trail.push({ name: label('selectivity'), href: '/selectivity' });
+    trail.push({ name: fromTitle(pageTitle), href: `/${slug}` });
+    return trail;
+  }
+
+  // Literature records, letters and saved views hang from the explorer.
+  if (slug.startsWith('literature/')) {
+    trail.push({ name: label('literature'), href: '/literature' });
     trail.push({ name: fromTitle(pageTitle), href: `/${slug}` });
     return trail;
   }

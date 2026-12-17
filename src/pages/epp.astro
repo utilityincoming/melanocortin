@@ -27,37 +27,6 @@ const faqs = [
     a: 'No. In clinical trials, people with EPP who received afamelanotide reported more time in direct sunlight without pain than those who received placebo. The underlying enzyme deficiency remains.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Lecha M, Puy H, Deybach JC.',
-    title: 'Erythropoietic protoporphyria.',
-    source: 'Orphanet J Rare Dis. 4:19 — mechanism, genetics, and clinical picture.',
-    year: '2009',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/19744342/',
-  },
-  {
-    authors: 'Langendonk JG, Balwani M, Anderson KE, et al.',
-    title: 'Afamelanotide for erythropoietic protoporphyria.',
-    source: 'N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26132941/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant — prescribing information.',
-    source: 'FDA label (NDA 210797) — indication and mechanism of action.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Balwani M, Bonkovsky HL, Levy C, et al.',
-    title: 'Dersimelagon in erythropoietic protoporphyrias.',
-    source: 'N Engl J Med. 388(15):1376–1385 — Phase 2 (ENDEAVOR) of the oral MC1R agonist.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37043653/',
-  },
-];
 ---
 
 <PageLayout
@@ -179,7 +148,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="epp" />
 </PageLayout>

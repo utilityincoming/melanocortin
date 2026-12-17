@@ -25,41 +25,6 @@ const faqs = [
     a: 'Yes. In 2026 the FDA approved setmelanotide (Imcivree), an MC4R agonist, as the first therapy for acquired hypothalamic obesity — it re-supplies the satiety signal downstream of the injury. In its pivotal trial it produced about a 20% placebo-adjusted BMI reduction over a year.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Roth CL, et al.',
-    title:
-      'Treatment of hypothalamic obesity in people with hypothalamic injury: new drugs are on the horizon.',
-    source: 'Front Endocrinol / PMC10533996.',
-    year: '2023',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10533996/',
-  },
-  {
-    authors: 'van Iersel L, et al.',
-    title:
-      'Pathophysiology and individualized treatment of hypothalamic obesity following craniopharyngioma and other suprasellar tumors: a systematic review.',
-    source: 'Endocr Rev. 40(1):193–235.',
-    year: '2019',
-    url: 'https://academic.oup.com/edrv/article/40/1/193/5103298',
-  },
-  {
-    authors: 'Roth CL, et al.',
-    title:
-      'Hypothalamic obesity in craniopharyngioma patients: disturbed energy homeostasis related to extent of hypothalamic damage.',
-    source: 'PMC4600159.',
-    year: '2015',
-    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4600159/',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title:
-      'FDA approval of IMCIVREE (setmelanotide) for patients with acquired hypothalamic obesity.',
-    source: 'Press release.',
-    year: '2026',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
-  },
-];
 ---
 
 <PageLayout
@@ -182,7 +147,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="hypothalamic-obesity" />
 </PageLayout>

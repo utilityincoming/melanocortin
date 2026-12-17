@@ -29,46 +29,6 @@ const faqs = [
     a: 'A research reagent that binds agouti-related peptide so the peptide can be seen in tissue. It is not a medicine, and it is not an antibody against the MC4R receptor. A published stain found AgRP in NPY terminals of the paraventricular hypothalamus, marking them as coming from the arcuate nucleus. A stain is not, by itself, proof the reagent is specific, and this site does not compare or recommend clones.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Frontiers in Endocrinology.',
-    title: 'Arcuate AgRP neurons and the regulation of energy balance.',
-    source: 'Review of AgRP-neuron circuitry and its role in feeding.',
-    year: '2012',
-    url: 'https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2012.00169/full',
-  },
-  {
-    authors: 'Open-access review (PMC).',
-    title: 'AgRP neurons: regulators of feeding, energy expenditure, and behavior.',
-    source: 'Review of arcuate AgRP-neuron function and energy balance.',
-    year: '2022',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9040143/',
-  },
-  {
-    authors: 'Tolle V, Low MJ.',
-    title:
-      'In vivo evidence for inverse agonism of agouti-related peptide in the central nervous system of POMC-deficient mice.',
-    source: 'Diabetes. 57(1):86–94.',
-    year: '2008',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17909095/',
-  },
-  {
-    authors: 'Ollmann MM, Wilson BD, Yang YK, et al.',
-    title: 'Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.',
-    source: 'Science. 278(5335):135–138.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9311920/',
-  },
-  {
-    authors: 'Broberger C, Visser TJ, Kuhar MJ, Hökfelt T.',
-    title:
-      'Neuropeptide Y innervation and neuropeptide-Y-Y1-receptor-expressing neurons in the paraventricular hypothalamic nucleus of the mouse.',
-    source: 'Neuroendocrinology. 70(5):295–305.',
-    year: '1999',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/10567855/',
-  },
-];
 ---
 
 <PageLayout
@@ -174,7 +134,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="agrp" />
 </PageLayout>

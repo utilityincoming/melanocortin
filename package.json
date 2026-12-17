@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node scripts/check-script-budget.mjs && node scripts/audit-site.mjs",
+    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/audit-site.mjs",
     "check:ws": "node scripts/check-link-whitespace.mjs",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:graph": "node scripts/check-related-graph.mjs",
@@ -27,7 +27,9 @@
     "check:performance": "node scripts/verify-mobile-performance.mjs",
     "check:design": "node scripts/verify-reference-design.mjs",
     "check:site": "node scripts/audit-site.mjs",
-    "check:a11y": "node scripts/audit-site.mjs --axe"
+    "check:a11y": "node scripts/audit-site.mjs --axe",
+    "check:references": "node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs",
+    "check:links-external": "node --import ./scripts/ts-resolve.mjs scripts/check-links-external.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

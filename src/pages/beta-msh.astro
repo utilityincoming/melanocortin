@@ -31,66 +31,6 @@ const faqs = [
     a: 'No. No β-MSH-based medicine exists. Its relevance to drugs is indirect: it is a natural ligand of MC4R in humans, so it is part of the signal that MC4R agonists such as setmelanotide replace, and part of the reason rodent models of melanocortin appetite drugs need a translation step.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Harrold JA, Widdowson PS, Williams G.',
-    title: 'β-MSH: a functional ligand that regulated energy homeostasis via hypothalamic MC4-R?',
-    source: 'Peptides. 24(3):397–405.',
-    year: '2003',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/12732337/',
-  },
-  {
-    authors: 'Pritchard LE, Turnbull AV, White A.',
-    title: 'Pro-opiomelanocortin processing in the hypothalamus: impact on melanocortin signaling and obesity.',
-    source: 'J Endocrinol. 172(3):411–21.',
-    year: '2002',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11874690/',
-  },
-  {
-    authors: 'Lindberg I, Fricker LD.',
-    title: 'Obesity, POMC, and POMC-processing enzymes: surprising results from animal models.',
-    source: 'Endocrinology. 162(12):bqab155.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34333593/',
-  },
-  {
-    authors: 'Lee YS, Challis BG, Thompson DA, et al.',
-    title: 'A POMC variant implicates β-melanocyte-stimulating hormone in the control of human energy balance.',
-    source: 'Cell Metab. 3(2):135–40.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16459314/',
-  },
-  {
-    authors: 'Biebermann H, Castañeda TR, van Landeghem F, et al.',
-    title: 'A role for β-melanocyte-stimulating hormone in human body-weight regulation.',
-    source: 'Cell Metab. 3(2):141–6.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16459315/',
-  },
-  {
-    authors: 'Raffan E, Dennis RJ, O’Donovan CJ, et al.',
-    title:
-      'A deletion in the canine POMC gene is associated with weight and appetite in obesity-prone Labrador retriever dogs.',
-    source: 'Cell Metab. 23(5):893–900.',
-    year: '2016',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/27157046/',
-  },
-  {
-    authors: 'Dittmann MT, Lakatos G, Wainwright JF, et al.',
-    title: 'Low resting metabolic rate and increased hunger due to β-MSH and β-endorphin deletion in a canine model.',
-    source: 'Sci Adv. 10(10):eadj3823.',
-    year: '2024',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/38446876/',
-  },
-  {
-    authors: 'Pritchard LE, White A.',
-    title: 'Neuropeptide processing and its impact on melanocortin pathways.',
-    source: 'Endocrinology. 148(9):4201–7.',
-    year: '2007',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17584964/',
-  },
-];
 ---
 
 <PageLayout
@@ -243,7 +183,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="beta-msh" />
 </PageLayout>

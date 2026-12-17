@@ -25,33 +25,6 @@ const faqs = [
     a: 'No - it was deliberately designed as a neutral antagonist. It blocks MC4R without disturbing the receptor’s baseline (constitutive) activity, which distinguishes it from some earlier melanocortin blockers that suppress that basal signaling. Leaving the resting tone untouched was one of the design goals.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Garnsey MR, Smith AC, et al.',
-    title:
-      'Discovery of the potent and selective MC4R antagonist PF-07258669 for the potential treatment of appetite loss.',
-    source: 'J Med Chem. 66(5):3195–3211.',
-    year: '2023',
-    url: 'https://pubs.acs.org/doi/10.1021/acs.jmedchem.2c02012',
-  },
-  {
-    authors: 'ClinicalTrials.gov (sponsor: Pfizer).',
-    title:
-      'A study to learn about PF-07258669 in older adults including those at risk of malnutrition (NCT07086664) — terminated; "prematurely discontinued due to a business decision," not a safety concern.',
-    source: 'Phase 1 trial record.',
-    year: '2025',
-    url: 'https://clinicaltrials.gov/study/NCT07086664',
-  },
-  {
-    authors: 'AllSci.',
-    title:
-      'Pfizer halts Phase 1 trial of Nxera-licensed MC4R antagonist PF-07258669 in malnutrition research.',
-    source: 'News (origin in the Sosei Heptares / Nxera GPCR partnership).',
-    year: '2025',
-    url: 'https://allsci.com/news/pfizer-halts-phase-i-trial-of-mc4r-antagonist-pf-07258669-in-malnutrition-research/',
-  },
-];
 ---
 
 <PageLayout
@@ -185,7 +158,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="pf-07258669" />
 </PageLayout>

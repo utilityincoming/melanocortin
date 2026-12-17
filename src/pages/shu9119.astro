@@ -25,32 +25,6 @@ const faqs = [
     a: 'Two reasons. First, the 1997 experiment: injected into the brain it made animals eat and blocked the appetite-suppressing effect of a melanocortin agonist, proving that melanocortin neurons tonically restrain feeding and explaining the agouti obesity syndrome. Second, it is the ligand in the 2020 crystal structure of MC4R that revealed calcium as a cofactor for melanocortin binding.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Hruby VJ, Lu D, Sharma SD, Castrucci AL, Kesterson RA, al-Obeidi FA, Hadley ME, Cone RD.',
-    title:
-      'Cyclic lactam α-melanotropin analogues with bulky aromatic amino acids at position 7 show high antagonist potency and selectivity at specific melanocortin receptors.',
-    source: 'J Med Chem. 38(18):3454–61.',
-    year: '1995',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/7658432/',
-  },
-  {
-    authors: 'Fan W, Boston BA, Kesterson RA, Hruby VJ, Cone RD.',
-    title: 'Role of melanocortinergic neurons in feeding and the agouti obesity syndrome.',
-    source: 'Nature. 385(6612):165–8.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8990120/',
-  },
-  {
-    authors: 'Yu J, Gimenez LE, Hernandez CC, et al.',
-    title:
-      'Determination of the melanocortin-4 receptor structure identifies Ca²⁺ as a cofactor for ligand binding.',
-    source: 'Science. 368(6489):428–33.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/32327598/',
-  },
-];
 ---
 
 <PageLayout
@@ -194,7 +168,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="shu9119" />
 </PageLayout>

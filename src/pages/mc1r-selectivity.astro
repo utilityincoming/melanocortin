@@ -30,100 +30,6 @@ const faqs = [
     a: 'No. Both Melanotan I (afamelanotide) and Melanotan II are broad melanocortin agonists that activate several receptors, not MC1R alone. That breadth is exactly why Melanotan II’s documented effects include nausea, facial flushing and spontaneous erections alongside the tan — the erections and nausea are MC4R, the tan is MC1R, one molecule doing both.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Schiöth HB, Muceniece R, Mutulis F, et al.',
-    title: 'Selectivity of cyclic [D-Nal7] and [D-Phe7] substituted MSH analogues for the melanocortin receptor subtypes.',
-    source: 'Peptides. 18(7):1009–13.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9357059/',
-  },
-  {
-    authors: 'Al-Obeidi F, Castrucci AM, Hadley ME, Hruby VJ.',
-    title: 'Potent and prolonged acting cyclic lactam analogues of alpha-melanotropin: design based on molecular dynamics.',
-    source: 'J Med Chem. 32(12):2555–61.',
-    year: '1989',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/2555512/',
-  },
-  {
-    authors: 'Heyder NA, Kleinau G, Speck D, et al.',
-    title: 'Structures of active melanocortin-4 receptor–Gs-protein complexes with NDP-α-MSH and setmelanotide.',
-    source: 'Cell Res. 31(11):1176–1189.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34561620/',
-  },
-  {
-    authors: 'Barnetson RS, Ooi TK, Zhuang L, et al.',
-    title: '[Nle4-D-Phe7]-α-melanocyte-stimulating hormone significantly increased pigmentation and decreased UV damage in fair-skinned Caucasian volunteers.',
-    source: 'J Invest Dermatol. 126(8):1869–78.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16763547/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism, indication, and dosing.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title: 'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source: 'Lancet Diabetes Endocrinol. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-  {
-    authors: 'Hruby VJ, Lu D, Sharma SD, et al.',
-    title: 'Cyclic lactam α-melanotropin analogues with bulky aromatic amino acids at position 7 show high antagonist potency and selectivity at specific melanocortin receptors.',
-    source: 'J Med Chem. 38(18):3454–61.',
-    year: '1995',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/7658432/',
-  },
-  {
-    authors: 'Kang L, McIntyre KW, Gillooly KM, et al.',
-    title: 'A selective small molecule agonist of the melanocortin-1 receptor inhibits lipopolysaccharide-induced cytokine accumulation and leukocyte infiltration in mice.',
-    source: 'J Leukoc Biol. 80(4):897–904.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16888084/',
-  },
-  {
-    authors: 'Ma S, Chen Y, Dai A, et al.',
-    title: 'Structural mechanism of calcium-mediated hormone recognition and Gβ interaction by the human melanocortin-1 receptor.',
-    source: 'Cell Res. 31(10):1061–1071.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34453129/',
-  },
-  {
-    authors: 'Luo P, Feng W, Ma S, et al.',
-    title: 'Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.',
-    source: 'Cell Res. 33(1):46–54.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36588120/',
-  },
-  {
-    authors: 'Beaumont KA, Newton RA, Smit DJ, et al.',
-    title: 'Altered cell surface expression of human MC1R variant receptor alleles associated with red hair and skin cancer risk.',
-    source: 'Hum Mol Genet. 14(15):2145–54.',
-    year: '2005',
-    url: 'https://academic.oup.com/hmg/article/14/15/2145/551635',
-  },
-  {
-    authors: 'Guo C, Luo T, Dong Y, et al.',
-    title: 'SAR investigation and synergistic optimization of setmelanotide yields a potent, selective, and soluble MC4R agonist.',
-    source: 'Bioorg Chem. 168:109370.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/41401696/',
-  },
-];
 ---
 
 <PageLayout
@@ -332,7 +238,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="mc1r-selectivity" />
 </PageLayout>

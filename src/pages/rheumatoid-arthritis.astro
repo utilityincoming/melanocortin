@@ -29,46 +29,6 @@ const faqs = [
     a: 'With disease-modifying antirheumatic drugs, started early and adjusted to a target of low disease activity or remission, under a rheumatologist’s care. Methotrexate is the usual first drug, with biologic and targeted synthetic agents added when needed. This page explains the biology and is not treatment advice.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Smolen JS, Aletaha D, McInnes IB.',
-    title: 'Rheumatoid arthritis.',
-    source: 'Lancet. 388(10055):2023–2038.',
-    year: '2016',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/27156434/',
-  },
-  {
-    authors: 'Montero-Meléndez T, Gobbetti T, Cooray SN, et al.',
-    title:
-      'Biased agonism as a novel strategy to harness the proresolving properties of melanocortin receptors without eliciting melanogenic effects.',
-    source: 'J Immunol. 194(7):3381–8.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/25725103/',
-  },
-  {
-    authors: 'SynAct Pharma (ACR Convergence).',
-    title:
-      'Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.',
-    source: 'Conference abstract — 82% ACR20 (resomelagon + MTX, n=28) vs 52% (placebo + MTX, n=27).',
-    year: '2024',
-    url: 'https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/',
-  },
-  {
-    authors: 'SynAct Pharma.',
-    title: 'Phase 2b ADVANCE study of resomelagon in rheumatoid arthritis — topline results.',
-    source: 'Company report — an interested-party source. Primary DAS28-CRP endpoint not met amid a high placebo response.',
-    year: '2026',
-    url: 'https://www.synactpharma.com/en/synact-pharma-publishes-q2-2026-interim-results/',
-  },
-  {
-    authors: 'Edison Group.',
-    title: 'SynAct Pharma — ADVANCE data support continued development.',
-    source: 'Analyst note — reads the Phase 2b as mixed.',
-    year: '2026',
-    url: 'https://www.edisongroup.com/research/advance-data-support-continued-development/',
-  },
-];
 ---
 
 <PageLayout
@@ -195,7 +155,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="rheumatoid-arthritis" />
 </PageLayout>

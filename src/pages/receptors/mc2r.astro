@@ -38,113 +38,6 @@ const faqs = [
     a: 'The classic one is diagnostic: synthetic ACTH(1–24), given in the Synacthen or cosyntropin stimulation test, is an MC2R agonist used to measure adrenal reserve. Therapeutically, MC2R antagonists that would block ACTH-driven cortisol and androgen output are in clinical trials for congenital adrenal hyperplasia and ACTH-dependent Cushing’s syndrome, but none has yet been approved.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Ramachandrappa S, Gorrigan RJ, Clark AJL, Chan LF.',
-    title: 'The melanocortin receptors and their accessory proteins.',
-    source: 'Front Endocrinol (Lausanne). 4:9.',
-    year: '2013',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3567503/',
-  },
-  {
-    authors: 'Chung TT, Webb TR, Chan LF, et al.',
-    title:
-      'The majority of ACTH receptor (MC2R) mutations found in familial glucocorticoid deficiency type 1 lead to defective trafficking of the receptor to the cell surface.',
-    source: 'J Clin Endocrinol Metab. 93(12):4948–54.',
-    year: '2008',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2635546/',
-  },
-  {
-    authors: 'Mountjoy KG, Robbins LS, Mortrud MT, Cone RD.',
-    title: 'The cloning of a family of genes that encode the melanocortin receptors.',
-    source: 'Science. 257(5074):1248–51.',
-    year: '1992',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/1325670/',
-  },
-  {
-    authors: 'Clark AJ, McLoughlin L, Grossman A.',
-    title: 'Familial glucocorticoid deficiency associated with point mutation in the adrenocorticotropin receptor.',
-    source: 'Lancet. 341(8843):461–2.',
-    year: '1993',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8094489/',
-  },
-  {
-    authors: 'Metherell LA, Chapple JP, Cooray S, et al.',
-    title:
-      'Mutations in MRAP, encoding a new interacting partner of the ACTH receptor, cause familial glucocorticoid deficiency type 2.',
-    source: 'Nat Genet. 37(2):166–70.',
-    year: '2005',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15654338/',
-  },
-  {
-    authors: 'Sebag JA, Hinkle PM.',
-    title: 'Melanocortin-2 receptor accessory protein MRAP forms antiparallel homodimers.',
-    source: 'Proc Natl Acad Sci USA. 104(51):20244–9.',
-    year: '2007',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/18077336/',
-  },
-  {
-    authors: 'Chan LF, Webb TR, Chung TT, et al.',
-    title: 'MRAP and MRAP2 are bidirectional regulators of the melanocortin receptor family.',
-    source: 'Proc Natl Acad Sci USA. 106(15):6146–51.',
-    year: '2009',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/19329486/',
-  },
-  {
-    authors: 'Dores RM.',
-    title:
-      'Adrenocorticotropic hormone, melanocyte-stimulating hormone, and the melanocortin receptors: revisiting the work of Robert Schwyzer.',
-    source: 'Ann N Y Acad Sci. 1163:93–100.',
-    year: '2009',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/19456331/',
-  },
-  {
-    authors: 'Fridmanis D, Roga A, Klovins J.',
-    title: 'ACTH receptor (MC2R) specificity: what do we know about underlying mechanisms?',
-    source: 'Front Endocrinol (Lausanne). 8:13.',
-    year: '2017',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5292628/',
-  },
-  {
-    authors: 'Luo P, Feng W, Ma S, et al.',
-    title: 'Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.',
-    source: 'Cell Res. 33(1):46–54.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36588120/',
-  },
-  {
-    authors: 'Bornstein SR, Allolio B, Arlt W, et al.',
-    title:
-      'Diagnosis and treatment of primary adrenal insufficiency: an Endocrine Society clinical practice guideline.',
-    source: 'J Clin Endocrinol Metab. 101(2):364–89.',
-    year: '2016',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26760044/',
-  },
-  {
-    authors: 'Boston BA, Cone RD.',
-    title:
-      'Characterization of melanocortin receptor subtype expression in murine adipose tissues and in the 3T3-L1 cell line.',
-    source: 'Endocrinology. 137(5):2043–50.',
-    year: '1996',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8612546/',
-  },
-  {
-    authors: 'Srirangalingam U, Bruera D, Ayala A, et al.',
-    title:
-      'Once-daily oral atumelnant (CRN04894) induces rapid, substantial, and sustained reductions of androstenedione and 17-hydroxyprogesterone in adults with classical congenital adrenal hyperplasia: interim results from a 12-week, phase 2, open-label study.',
-    source: 'J Endocr Soc. 9(Suppl 1):bvaf149.272 (OR07-06).',
-    year: '2025',
-    url: 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490',
-  },
-];
 ---
 
 <PageLayout
@@ -378,7 +271,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="receptors/mc2r" heading="Related peptides, conditions and tools" />
 </PageLayout>

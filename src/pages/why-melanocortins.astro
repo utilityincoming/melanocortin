@@ -6,48 +6,6 @@ import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import References from '../components/References.astro';
 import PigmentSwitch from '../components/PigmentSwitch.astro';
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Nasti TH, Timares L.',
-    title:
-      'MC1R, eumelanin and pheomelanin: their role in determining the susceptibility to skin cancer.',
-    source: 'Photochem Photobiol. 91(1):188–200.',
-    year: '2015',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4299862/',
-  },
-  {
-    authors: 'Beaumont KA, et al.',
-    title:
-      'Altered cell surface expression of human MC1R variant receptor alleles associated with red hair and skin cancer risk.',
-    source: 'Hum Mol Genet. 14(15):2145–54.',
-    year: '2005',
-    url: 'https://academic.oup.com/hmg/article/14/15/2145/551635',
-  },
-  {
-    authors: 'US FDA.',
-    title:
-      'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism, indication, and dosing.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Drugs.com.',
-    title: 'Scenesse (afamelanotide) FDA approval history.',
-    source: 'Summary of the 8 October 2019 approval for erythropoietic protoporphyria.',
-    year: '2019',
-    url: 'https://www.drugs.com/history/scenesse.html',
-  },
-];
-
 // Every answer restates a claim made and cited in the body above; no new claims.
 const faqs = [
   {
@@ -197,5 +155,5 @@ const faqs = [
 
   <RelatedPages slug="why-melanocortins" />
 
-  <References items={references} />
+  <References />
 </PageLayout>

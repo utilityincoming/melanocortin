@@ -25,40 +25,6 @@ const faqs = [
     a: 'The 2019 US label specifies adults with a history of phototoxic reactions from EPP. It does not list XLP. The dersimelagon trial was a separate study that included people with EPP or XLP.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Whatley SD, Ducamp S, Gouya L, et al.',
-    title:
-      'C-terminal deletions in the ALAS2 gene lead to gain of function and cause X-linked dominant protoporphyria without anemia or iron overload.',
-    source: 'Am J Hum Genet. 83(3):408–414.',
-    year: '2008',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/18760763/',
-  },
-  {
-    authors: 'Leaf RK, Dickey AK.',
-    title: 'How I treat erythropoietic protoporphyria and X-linked protoporphyria.',
-    source: 'Blood. 141(24):2921–2931.',
-    year: '2023',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10646811/',
-  },
-  {
-    authors: 'US Food and Drug Administration.',
-    title:
-      'SCENESSE (afamelanotide) label: to increase pain-free light exposure in adult patients with a history of phototoxic reactions from erythropoietic protoporphyria.',
-    source: 'Approved indication, October 2019. The labeled disease is EPP.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Tanabe Pharma America.',
-    title:
-      'Positive topline results for dersimelagon in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP).',
-    source: 'Sponsor announcement of the INSPIRE Phase 3 primary endpoint — an interested-party source.',
-    year: '2026',
-    url: 'https://www.prnewswire.com/news-releases/tanabe-pharma-america-announces-positive-topline-results-for-dersimelagon-in-erythropoietic-protoporphyria-epp-and-x-linked-protoporphyria-xlp-302663740.html',
-  },
-];
 ---
 
 <PageLayout
@@ -174,7 +140,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="x-linked-protoporphyria" />
 </PageLayout>

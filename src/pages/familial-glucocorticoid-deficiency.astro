@@ -25,39 +25,6 @@ const faqs = [
     a: 'No. Care is cortisol replacement, managed by a pediatric endocrinologist. Atumelnant, the MC2R antagonist in trials for congenital adrenal hyperplasia, blocks this receptor; it is the opposite tool, and it has no role here. This page is not treatment advice.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Clark AJ, McLoughlin L, Grossman A.',
-    title: 'Familial glucocorticoid deficiency associated with point mutation in the adrenocorticotropin receptor.',
-    source: 'Lancet. 341(8843):461–462.',
-    year: '1993',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8094489/',
-  },
-  {
-    authors: 'Metherell LA, Chapple JP, Cooray S, et al.',
-    title:
-      'Mutations in MRAP, encoding a new interacting partner of the ACTH receptor, cause familial glucocorticoid deficiency type 2.',
-    source: 'Nat Genet. 37(2):166–170.',
-    year: '2005',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15654338/',
-  },
-  {
-    authors: 'Chung TT, Webb TR, Chan LF, et al.',
-    title:
-      'The majority of ACTH receptor (MC2R) mutations found in familial glucocorticoid deficiency type 1 lead to defective trafficking of the receptor to the cell surface.',
-    source: 'J Clin Endocrinol Metab. 93(12):4948–4954.',
-    year: '2008',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2635546/',
-  },
-  {
-    authors: 'Ramachandrappa S, Gorrigan RJ, Clark AJL, Chan LF.',
-    title: 'The melanocortin receptors and their accessory proteins.',
-    source: 'Front Endocrinol (Lausanne). 4:9.',
-    year: '2013',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3567503/',
-  },
-];
 ---
 
 <PageLayout
@@ -161,7 +128,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="familial-glucocorticoid-deficiency" />
 </PageLayout>

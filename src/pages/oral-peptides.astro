@@ -24,63 +24,6 @@ const faqs = [
     a: 'Some experimental capsules deliver a protein directly into the gut wall. Researchers have studied this approach with the antibody adalimumab in pigs. That experiment leaves safety and effectiveness in people open.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Baral KC, Choi KY.',
-    title:
-      'Barriers and strategies for oral peptide and protein therapeutics delivery: update on clinical advances.',
-    source: 'Pharmaceutics. 17(4):397.',
-    year: '2025',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12030352/',
-  },
-  {
-    authors: 'Khalid NU, Rivera-Delgado E, von Erlach T.',
-    title:
-      'Navigating the complexity of oral peptide delivery: challenges and strategies to enhance oral bioavailability.',
-    source: 'Front Drug Deliv. 6:1809842.',
-    year: '2026',
-    url: 'https://www.frontiersin.org/journals/drug-delivery/articles/10.3389/fddev.2026.1809842/full',
-  },
-  {
-    authors: 'Mehrdadi S.',
-    title:
-      'Lipid-based nanoparticles as oral drug delivery systems: overcoming poor gastrointestinal absorption and enhancing bioavailability of peptide and protein therapeutics.',
-    source: 'Adv Pharm Bull. 14.',
-    year: '2024',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10997935/',
-  },
-  {
-    authors: 'Langguth P, Bohner V, Heizmann J, et al.',
-    title: 'The challenge of proteolytic enzymes in intestinal peptide delivery.',
-    source: 'J Control Release. 46(1–2):39–57.',
-    year: '1997',
-    url: 'https://doi.org/10.1016/S0168-3659(96)01586-6',
-  },
-  {
-    authors: 'Dodd J, Jordan R, Makhlina M, et al.',
-    title:
-      'A novel oral formulation of the melanocortin-1 receptor agonist PL8177 resolves inflammation in preclinical studies of inflammatory bowel disease and is gut restricted in rats, dogs, and humans.',
-    source: 'Front Immunol. 14:1083333.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36891301/',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism and indication.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Ogasawara A, Ogawa K, Ide R, et al.',
-    title:
-      'Results from a first-in-human study of dersimelagon, an investigational oral selective MC1R agonist.',
-    source: 'Eur J Clin Pharmacol. 79(6):801–13.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37060458/',
-  },
-];
 ---
 
 <PageLayout
@@ -196,7 +139,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="oral-peptides" />
 </PageLayout>

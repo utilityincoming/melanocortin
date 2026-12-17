@@ -1,4 +1,15 @@
 @import 'tailwindcss';
+/* Bibliographic text is data, not markup: words in titles must not become utilities. */
+@source not '../data/references.ts';
+@source not '../data/citations.ts';
+@source not '../data/views.ts';
+@source not '../pages/literature';
+@source not '../components/literature';
+@source not '../lib/literature.ts';
+@source not '../lib/literature-filter.ts';
+@source not '../lib/literature-pages.ts';
+@source not '../lib/sentences.mjs';
+@source not '../integrations';
 @import './scientific-figures.css';
 
 /* Latin only, woff2 only. Weights 400 and 600, roman and italic. */
@@ -450,10 +461,10 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .reference-list li::marker { color: var(--accent); font: .9em var(--font-mono); }
 .reference-title summary { min-block-size: 28px; cursor: pointer; }
 .reference-title:not([open]) summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ref-back { font-size: .8125rem; }
+.ref-back, .ref-record { font-size: .8125rem; }
 @media print {
   .reference-title:not([open]) summary { white-space: normal; }
-  .ref-back { display: none; }
+  .ref-back, .ref-record { display: none; }
 }
 
 [id^="stage-"]:target, .aff-row:target { outline: 2px solid var(--accent); outline-offset: 2px; }
