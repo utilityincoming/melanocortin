@@ -116,7 +116,7 @@ function apply(q){
   const t=canon(q.get('q')??'').split(' ').filter(Boolean),from=+q.get('from')||0,to=+q.get('to')||1e4;
   let n=0;
   for(const r of rows){const d=r.dataset,y=+d.y;
-    const ok=t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
+    d.s??=canon(r.cells[0].textContent+' '+d.r+' '+d.c);const ok=t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
     r.hidden=!ok;n+=ok}
   none.hidden=n>0;
   out.textContent=n===total?`Showing all ${total} records.`:`Showing ${n} of ${total} records.`;

@@ -117,7 +117,7 @@ export function toBibtex(row: ExportRow, recordUrl: string): string {
   const volume = row.volume?.match(/^([^()]+)(?:\(([^)]+)\))?$/);
   const fields: [string, string | undefined][] = [
     ['author', authors.length ? authors.join(' and ') : undefined],
-    ['title', '{' + bibEscape(row.title) + '}'],
+    ['title', '{' + bibEscape(row.title.replace(/\.$/, '')) + '}'],
     [article ? 'journal' : 'howpublished', bibEscape(row.source)],
     ['year', String(row.year)],
     ['volume', volume?.[1] && bibEscape(volume[1].trim())],

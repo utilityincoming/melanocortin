@@ -40,6 +40,12 @@ jobs:
         run: npx astro check
       - name: Build + link guards
         run: npm run build
+      - name: External reference links (report only)
+        # HEAD-then-GET every cited URL. Prints new 404s as warnings against the
+        # baseline in scripts/external-links-baseline.json; never fails the job.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm run check:links-external
       - name: Accessibility (axe-core + keyboard checks, every page, light and dark)
         # Uses the runner's preinstalled Chrome; no browser download.
         env:

@@ -11,7 +11,6 @@
 // pages exist and stay under the size cap, "Cited by" counts and "Cited on"
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
-import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
 import { attr, descendants, pages } from './rendered-html.mjs';

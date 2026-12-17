@@ -85,7 +85,7 @@ export function fillExcerpts(dir) {
       if (found.id) linkTargets.set(path + '#' + n, found.id);
       return `<q data-excerpt="${path}#${n}"${rest}>${escape(found.text)}</q>`;
     });
-    html = html.replace(/<a href="([^"#]+)#ref-(\d+)" data-excerpt-link="([^"]+)"/g, (whole, path, n, key) =>
+    html = html.replace(/<a href="([^"#]+)#ref-(\d+)" data-excerpt-link="([^"]+)"/g, (whole, path, _n, key) =>
       linkTargets.has(key) ? `<a href="${path}#${linkTargets.get(key)}" data-excerpt-link="${key}"` : whole);
     writeFileSync(file, html);
   }

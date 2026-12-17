@@ -48,7 +48,7 @@ function identifiers(r) {
   const doi = (url.match(/\b(10\.\d{4,9}\/[^\s?#]+)/)?.[1] ?? text.match(/\bdoi:?\s*(10\.\d{4,9}\/\S+)/i)?.[1])
     ?.replace(/[.,;)]+$/, '').replace(/\/(?:full|abstract|pdf|epdf)$/, '');
   const pmcid = (url + ' ' + text).match(/\b(PMC\d+)\b/)?.[1];
-  return { pmid, doi: doi?.toLowerCase(), pmcid };
+  return { pmid, doi, pmcid };
 }
 const normUrl = (u) => u.replace(/^https?:\/\/(?:www\.)?/, '').replace(/^ncbi\.nlm\.nih\.gov\/pmc\/articles\//, 'pmc.ncbi.nlm.nih.gov/articles/').replace(/\/$/, '');
 
@@ -70,7 +70,7 @@ const union = (a, b) => { for (const x of [a, b]) if (!parent.has(x)) parent.set
 for (const it of items) {
   const tokens = [
     it.pmid && 'pmid:' + it.pmid,
-    it.doi && 'doi:' + it.doi,
+    it.doi && 'doi:' + it.doi.toLowerCase(),
     it.pmcid && 'pmc:' + it.pmcid,
     'url:' + normUrl(it.url),
     // A sponsor page that reprints a paper's title is a different record.
@@ -94,12 +94,13 @@ const used = new Set();
 
 for (const group of groups.values()) {
   const one = (field) => [...new Set(group.map((g) => g[field]).filter(Boolean))];
-  const tokens = new Set(group.flatMap((g) => [g.pmid && 'pmid:' + g.pmid, g.doi && 'doi:' + g.doi, g.pmcid && 'pmc:' + g.pmcid, 'url:' + normUrl(g.url)]).filter(Boolean));
+  const tokens = new Set(group.flatMap((g) => [g.pmid && 'pmid:' + g.pmid, g.doi && 'doi:' + g.doi.toLowerCase(), g.pmcid && 'pmc:' + g.pmcid, 'url:' + normUrl(g.url)]).filter(Boolean));
   const resolution = Object.entries(resolutions).find(([id]) => tokens.has(id))?.[1] ?? {};
   const wrong = new Set(resolution.wrongIdentifiers ?? []);
   let [pmids, dois, pmcids] = [one('pmid'), one('doi'), one('pmcid')];
+  dois = [...new Map(dois.map((d) => [d.toLowerCase(), d])).values()];
   pmids = pmids.filter((p) => !wrong.has('pmid:' + p));
-  dois = dois.filter((d) => !wrong.has('doi:' + d));
+  dois = dois.filter((d) => !wrong.has('doi:' + d.toLowerCase()));
   if (resolution.pmid) pmids = [resolution.pmid];
   const ident = pmids[0] ? 'pmid:' + pmids[0] : dois[0] ? 'doi:' + dois[0] : pmcids[0] ? 'pmc:' + pmcids[0] : 'url:' + normUrl(group[0].url);
   if (pmids.length > 1) errors.push(`${ident}: several PMIDs in one work: ${pmids}`);
@@ -143,7 +144,7 @@ for (const group of groups.values()) {
   const nbk = group.map((g) => g.url.match(/\b(NBK\d+)\b/)?.[1]).find(Boolean);
   let key;
   if (pmids[0]) key = 'pmid-' + pmids[0];
-  else if (dois[0]) key = 'doi-' + dois[0].split('/').slice(1).join('-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + '-' + createHash('sha1').update(dois[0]).digest('hex').slice(0, 6);
+  else if (dois[0]) key = 'doi-' + dois[0].toLowerCase().split('/').slice(1).join('-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + '-' + createHash('sha1').update(dois[0].toLowerCase()).digest('hex').slice(0, 6);
   else key = 'src-' + (pmcids[0] ?? nct ?? nbk ?? slug(title) + '-' + (resolution.year ?? years[0])).toLowerCase();
   if (used.has(key)) {
     let n = 2;
@@ -199,7 +200,7 @@ for (const group of groups.values()) {
   for (const g of group) keyOf.set(g, key);
 }
 for (const id of Object.keys(resolutions)) {
-  if (![...groups.values()].some((g) => g.some((it) => [it.pmid && 'pmid:' + it.pmid, it.doi && 'doi:' + it.doi, it.pmcid && 'pmc:' + it.pmcid, 'url:' + normUrl(it.url)].includes(id)))) {
+  if (![...groups.values()].some((g) => g.some((it) => [it.pmid && 'pmid:' + it.pmid, it.doi && 'doi:' + it.doi.toLowerCase(), it.pmcid && 'pmc:' + it.pmcid, 'url:' + normUrl(it.url)].includes(id)))) {
     errors.push(`resolution ${id} matches no citation`);
   }
 }
@@ -333,7 +334,7 @@ if (process.argv.includes('--rewrite-pages')) {
         .replace(/^(import References from '[^']+';)$/m, (m) => m + "\nimport { citationNumber } from '" + m.match(/'([^']+)\/components\/References\.astro'/)[1] + "/data/citations';");
     }
     // Drop named imports the array was the only user of.
-    source = source.replace(/^import \{([^}]+)\} from '([^']+)';$/gm, (line, names, from) => {
+    source = source.replace(/^import \{([^}]+)\} from '([^']+)';$/gm, (_line, names, from) => {
       const kept = names.split(',').map((n) => n.trim()).filter(Boolean)
         .filter((n) => source.split(new RegExp('\\b' + n.replace(/^type /, '') + '\\b')).length > 2);
       return kept.length ? `import { ${kept.join(', ')} } from '${from}';` : '';
