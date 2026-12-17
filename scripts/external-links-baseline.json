@@ -1,13 +1,6 @@
 {
-  "source": "docs/site-audit-2026-12-14.md, finding 2: eight dead citation and reference links (404 to a browser user agent).",
+  "source": "docs/site-audit-2026-12-14.md, finding 2: eight dead citation and reference links (404 to a browser user agent). Six Palatin originals answered again and were restored 2026-12; the melanotanii.com article is no longer cited.",
   "known404": [
-    "https://palatin.com/press_releases/palatin-announces-results-of-pl9643-melody-1-pivotal-phase-3-clinical-trial-in-patients-with-dry-eye-disease-ded/",
-    "https://palatin.com/press_releases/palatin-reports-second-quarter-fiscal-year-2026-financial-results-and-provides-corporate-update/",
-    "https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/",
-    "https://palatin.com/press_releases/palatin-presents-breakthrough-symptom-resolution-data-from-phase-3-pl9643-melody-1-clinical-trial-in-dry-eye-disease-at-arvo-2025/",
-    "https://palatin.com/press_releases/palatin-announces-positive-topline-results-from-phase-2-ulcerative-colitis-uc-study-of-oral-melanocortin-1-receptor-agonist-pl8177/",
-    "https://palatin.com/press_releases/palatin-technologies-granted-fda-orphan-drug-designation-pl-8177-for-the-treatment-of-non-infectious-uveitis/",
-    "https://crinetics.com/press-releases/crinetics-announces-first-patient-dosed-in-pivotal-adult-trial-of-atumelnant-in-congenital-adrenal-hyperplasia-cah/",
-    "https://melanotanii.com/articles/the-vitiligo-readout"
+    "https://crinetics.com/press-releases/crinetics-announces-first-patient-dosed-in-pivotal-adult-trial-of-atumelnant-in-congenital-adrenal-hyperplasia-cah/"
   ]
 }

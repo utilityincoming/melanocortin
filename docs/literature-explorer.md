@@ -133,10 +133,13 @@ and cited URL, HEAD then GET, and reports new 404s against
 
 ## Editorial follow-ups found during migration
 
-These are recorded in `reference-resolutions.json` and on the record pages;
-the page text was left as it was.
+Fixed 2026-12:
 
-- `/melanocortin-antagonists` [2] links PMID 7650689, an unrelated paper. The cited work is PMID 7658432.
-- `/membranous-nephropathy` [2] links PMID 25716996, an unrelated paper. The cited work is PMID 25725103.
-- `/pl-9643` cites the Applied Clinical Trials dry-eye article as 2025; it was published 2024-02-28.
-- The ACR EXPAND abstract is cited as 2023 on one page and 2024 on two; the record keeps 2023 pending confirmation.
+- `/melanocortin-antagonists` [2] linked PMID 7650689, an unrelated paper; it now links 7658432.
+- `/membranous-nephropathy` [2] linked PMID 25716996, an unrelated paper; it now links 25725103.
+- `/pl-9643` cited the Applied Clinical Trials dry-eye article as 2025; it was published 2024-02-28.
+- Six Palatin press releases cited through archived copies answer again at their original addresses, which the pages now link.
+
+Open:
+
+- The ACR EXPAND abstract is cited as 2023 on one page and 2024 on two; the record keeps 2023 pending confirmation. acrabstracts.org refuses automated requests, so this needs a person with a browser.
