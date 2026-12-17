@@ -2,109 +2,165 @@
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import { snapshotYear } from '../data/pipeline';
-import { programs } from '../data/programs';
+import { register, programStatus, programTargets } from '../data/pipeline-register';
+import { CONDITIONS } from '../data/conditions';
+import { compounds } from '../data/compounds';
 import RelatedPages from '../components/RelatedPages.astro';
 
 const fields = ['compound', 'receptor', 'indication', 'stage'] as const;
-const labels = ['Compound or program', 'Receptor target', 'Indication', 'Development stage'];
+const labels = ['Program', 'Target', 'Indication', 'Stage'];
 const options = fields.map(field => {
-  const values = programs.map(p => p[field]);
-  if (field === 'receptor') values.push(...values.flatMap(value => value.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? []));
-  return [...new Set(values)].sort();
+  const values = [...new Set(register.map(p => p[field]))];
+  return field === 'stage' ? values : values.sort();
 });
+const targets = [...new Set(register.flatMap(p => programTargets(p.receptor)))].sort();
+const entries = register.map(p => {
+  const profile = compounds.find(c => c.studies.some(s => s.href === p.record));
+  const use = profile?.studies.find(s => s.href === p.record)?.indication ?? p.indication;
+  const terms = CONDITIONS.map(c => c.name.match(/^(.+) \(([A-Z]+)\)$/))
+    .filter(m => m && p.indication.includes(m[1])).map(m => m![2]);
+  return { ...p, use, alias: [profile?.alias, ...terms].join(' ') };
+});
+const cases = [
+  ['?q=afamelanotide', 'One compound, two uses', 'Afamelanotide · protoporphyria and vitiligo'],
+  ['?receptor=MC4R', 'Which programs target MC4R?', 'Agonists, antagonists and combinations'],
+  ['?status=discontinued&sort=stage&order=desc', 'Where did development stop?', 'Discontinued programs by last reported stage'],
+];
 ---
-<PageLayout title="Compare melanocortin compounds" kicker="Clinical programs" updated={snapshotYear} visualization
-  description="This comparison table links each development program to its reported receptor target, indication and stage in the current pipeline snapshot.">
-  <p><a href="/therapeutics#compound-index">Browse compound profiles or compare two side by side</a></p>
+<PageLayout title="Compare compounds" kicker={`Development programs · ${snapshotYear}`} updated={snapshotYear} visualization
+  description="This matrix compares melanocortin programs by intended receptor target, indication and furthest reported development stage.">
+  <nav slot="opening-figure" class="cases" aria-label="Example comparisons">
+    <span class="font-mono text-xs uppercase tracking-widest">{entries.length} entries · {snapshotYear} snapshot</span>
+    {cases.map(([query,title,subtitle]) => (
+      <a href={query + '#matrix'}>{title}<small>{subtitle}</small></a>
+    ))}
+  </nav>
   <KeyTakeaways items={[
-    ['/pipeline', 'Stages follow the reported development history of each program.'],
-    ['/binding-matrix', 'The binding matrix records measured receptor interactions.'],
-    ['/cushings-disease', 'The stage for atumelnant in Cushing’s disease differs from its stage in congenital adrenal hyperplasia.'],
+    ['/pipeline#register', 'Stage applies to the listed use. Discontinued programs retain their last reported stage.'],
+    ['/cushings-disease', 'Atumelnant has separate entries for congenital adrenal hyperplasia and Cushing’s disease.'],
+    ['/binding-matrix', 'The binding matrix reports measured affinities. This table lists intended targets.'],
   ]} />
-  <p>Targets describe the program’s intended action. For measured affinities, see the{' '}
-    <a href="/binding-matrix">binding matrix</a>. Stages reflect the furthest reported study for
-    a program, including discontinued work. See the <a href="/pipeline">dated pipeline</a> for context.</p>
-  <form hidden id="program-filter">
-    {fields.map((field,i) => <label>{labels[i]}
-      <select name={field} data-view-param={field}>
-        <option value="">All</option>
-        {options[i].map(value => <option>{value}</option>)}
-      </select>
-    </label>)}
-    <button type="reset">Clear filters</button>
-    <output role="status"></output>
-  </form>
-  <table id="programs">
-    <caption>Clinical and preclinical programs · {snapshotYear}</caption>
-    <thead><tr>{fields.map((field,i) => <th scope="col" data-key={field}>{labels[i]}</th>)}</tr></thead>
-    <tbody>{programs.map(p => <tr data-stage={p.order}>
-      <th scope="row"><a href={p.source ?? p.record}>{p.compound}</a></th>
-      <td>{p.receptor}</td><td>{p.indication}</td>
-      <td><a href={p.record}>{p.stage}</a></td>
-    </tr>)}</tbody>
-  </table>
+  <div class="matrix" id="matrix">
+    <form hidden id="program-filter" aria-label="Filter development programs" data-vintage={snapshotYear}>
+      <label class="search">Find a program
+        <input type="search" name="q" data-view-param="q" placeholder="PT-141, EPP, sponsor…" />
+      </label>
+      {fields.map((field,i) => <label>{labels[i]}
+        <select name={field} data-view-param={field}>
+          <option value="">All</option>
+          {field === 'receptor' ? <>
+            <optgroup label="Named receptors">
+              {targets.map(t => <option value={t}>{t === 'Other' ? 'Other or broad' : t}</option>)}
+            </optgroup>
+            <optgroup label="Exact target description">{options[i].map(value => <option>{value}</option>)}</optgroup>
+          </> : options[i].map(value => <option>{value}</option>)}
+        </select>
+      </label>)}
+      <label>Status
+        <select name="status" data-view-param="status">
+          <option value="">All</option>
+          {Object.entries(programStatus).map(([key,label]) => <option value={key}>{label}</option>)}
+        </select>
+      </label>
+      <div class="actions">
+        <output role="status"></output>
+        <button type="reset">Clear filters</button>
+        <button type="button" id="export">Export CSV ↓</button>
+      </div>
+    </form>
+    <details class="guide">
+      <summary>How to read this matrix</summary>
+      <p>Stage alone cannot establish efficacy or current enrollment. Open Sources for the evidence behind a row.
+        Named receptor filters include dual targets and exclude spared receptors. “Other or broad” covers programs without a named subtype.
+        See the <a href="/pipeline#register">pipeline register</a> for study findings or{' '}
+        <a href="/therapeutics#compound-index">compare compound profiles</a>.</p>
+    </details>
+    <div class="selection" hidden>
+      <span>Select 2–3 rows.</span>
+      <button id="compare-selected" type="button" aria-pressed="false" data-view-param="compare" disabled>Show selected</button>
+    </div>
+    <p hidden id="empty">No matching programs. Clear a filter or broaden the search.</p>
+    <table id="programs" role="table">
+      <caption class="sr-only">Development programs · {snapshotYear}</caption>
+      <thead role="rowgroup"><tr role="row">{fields.map((field,i) => <th role="columnheader" scope="col" data-key={field}>{labels[i]}</th>)}</tr></thead>
+      <tbody role="rowgroup">{entries.map(p => (
+        <tr role="row" data-id={p.id.replace(/^stage-/, '')} data-order={p.entry.status === 'discontinued' ? p.entry.stage : p.order} data-status={p.entry.status}
+          data-compound={p.compound} data-indication={p.indication} data-receptor={p.receptor}
+          data-stage={p.stage} data-targets={programTargets(p.receptor).join(' ')} data-alias={p.alias}>
+          <th role="rowheader" scope="row">
+            <div class="identity">
+              <input hidden type="checkbox" aria-label={`Select ${p.compound} for ${p.indication}`} />
+              <div><a href={p.source ?? p.record}>{p.compound}</a><small>{p.entry.sponsor}</small></div>
+            </div>
+          </th>
+          <td role="cell" class="target">{p.receptor}</td>
+          <td role="cell" class="use">{p.use}</td>
+          <td role="cell" class="stage">
+            <a href={p.record}>{p.stage}</a>
+            <details>
+              <summary>Sources ({p.evidence.length})</summary>
+              {p.evidence.map(([label,url]) => <a href={url}>{label}</a>)}
+            </details>
+          </td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>
   <RelatedPages slug="compare" />
 </PageLayout>
 <style>
-  #program-filter:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:1rem; margin-block:2rem; }
-  label { font-size:.875rem; font-weight:600; min-width:0; }
-  select { display:block; width:100%; padding:.6rem; background:var(--surface); border:1px solid var(--ui-line); }
-  button, th :global(button) { color:var(--accent-strong); cursor:pointer; text-align:left; text-decoration:underline; }
-  th[aria-sort="ascending"]::after { content:' ↑'; }
-  th[aria-sort="descending"]::after { content:' ↓'; }
-  table { min-width:38rem; }
-  caption { text-align:left; margin-bottom:.75rem; }
+  .cases > span, small { color:var(--text-muted); }
+  .cases a { display:block; position:relative; padding:1rem 1.5rem 1rem 0; font:1.45rem/1.25 var(--font-serif); text-decoration:none; border-bottom:1px solid var(--border); }
+  .cases a::after { content:'›'; position:absolute; right:.25rem; top:30%; color:var(--accent); }
+  small { display:block; font:normal .85rem/1.5 var(--font-sans); margin-top:.25rem; }
+  .matrix { margin-inline:calc((100% - min(100vw - 3rem, 68rem)) / 2); font-size:.92rem; }
+  form:not([hidden]) { display:grid; grid-template-columns:1.5fr 1.2fr 1fr 1.3fr 1fr 1fr; gap:.8rem; }
+  label { min-width:0; font-size:.84rem; font-weight:600; }
+  select, input[type=search] { display:block; width:100%; height:2.75rem; margin-top:.35rem; padding-inline:.5rem; border:1px solid var(--text-muted); border-radius:.25rem; background:var(--surface); font:normal 1rem var(--font-sans); }
+  .actions, .selection:not([hidden]) { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1rem; font-size:.875rem; }
+  output { margin-right:auto; }
+  button, summary, th :global(button) { min-height:2rem; color:var(--accent-strong); cursor:pointer; font-weight:600; }
+  button:disabled { color:var(--text-muted); cursor:default; font-weight:400; }
+  .guide { margin-block:.5rem 1rem; }
+  .guide p { max-width:70ch; }
+  .selection { position:sticky; top:4rem; z-index:1; background:var(--surface); border-block:1px solid var(--border); padding:.25rem .75rem; }
+  .selection span { margin-right:auto; }
+  table { width:100%; table-layout:fixed; text-align:left; line-height:1.45; overflow-wrap:anywhere; }
+  th, td { padding:1rem .65rem; vertical-align:top; }
+  thead th { padding-block:.45rem; font-size:.85rem; }
+  thead th:first-child { width:27%; }
+  thead th:nth-child(2) { width:21%; }
+  thead th:nth-child(3) { width:30%; }
+  tbody tr { border-top:1px solid var(--border); }
+  tbody tr:has(:checked) { background:var(--accent-soft); }
+  .identity { display:flex; gap:.65rem; font:600 1.12rem/1.3 var(--font-serif); }
+  input[type=checkbox] { margin-top:.1rem; accent-color:var(--accent); flex:none; width:1.5rem; height:1.5rem; cursor:pointer; }
+  .stage { font-size:.85rem; }
+  .stage > a { display:inline-block; min-height:1.625rem; font-weight:600; }
+  [data-status=approved] .stage > a { color:var(--success); }
+  [data-status=discontinued] .stage > a { color:var(--warning); }
+  .stage summary { font-weight:400; padding-block:.3rem; }
+  .stage details a { display:block; text-decoration:underline; padding-block:.25rem; }
+  .identity a, .stage > a { text-decoration:underline; text-underline-offset:.18em; text-decoration-color:var(--text-muted); }
+  tbody tr { scroll-margin-top:4rem; }
+  a:hover, button:enabled:hover { text-decoration:underline; }
+  @media (width < 60rem) { form:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (width < 46rem) {
+    form:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .search, label:has([name=compound]) { grid-column:1/-1; }
+    table, thead, tbody { display:block; }
+    thead tr { display:flex; justify-content:space-between; flex-wrap:wrap; }
+    thead tr th:nth-child(n) { width:auto; font-size:.78rem; padding-inline:0; }
+    tbody tr:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr) 6.8rem; gap:.5rem; padding-block:1rem; }
+    tbody :is(td,th) { padding:0; }
+    .stage { grid-column:2; grid-row:1/3; text-align:right; }
+    .use { grid-column:1/-1; }
+    .target { font-size:.85rem; color:var(--text-muted); }
+    .selection { font-size:.8rem; gap:0 .5rem; }
+  }
+  @media (scripting:none) { .cases { display:none; } }
+  @media print { #program-filter, .selection { display:none; } }
 </style>
 <script>
-  import { setToolQuery } from '../lib/tool-url';
-  const form = document.querySelector<HTMLFormElement>('#program-filter')!;
-  const table = document.querySelector<HTMLTableElement>('#programs')!;
-  const filters = [...form.querySelectorAll('select')];
-  const rows = [...table.tBodies[0].rows];
-  const heads = [...table.tHead!.rows[0].cells];
-  function render() {
-    const query = new URLSearchParams(location.search);
-    const sort = heads.findIndex(head => head.dataset.key === query.get('sort'));
-    const desc = query.get('order') === 'desc';
-    filters.forEach(f => { f.value = query.get(f.name) ?? ''; if (!f.value) f.selectedIndex = 0; });
-    heads.forEach((head,i) => {
-      head.removeAttribute('aria-sort');
-      if (sort === i) head.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
-    });
-    const ordered = [...rows];
-    if (sort >= 0) ordered.sort((a,b) => (desc ? -1 : 1) * (sort === 3
-      ? Number(a.dataset.stage) - Number(b.dataset.stage)
-      : a.cells[sort].textContent!.localeCompare(b.cells[sort].textContent!, 'en')));
-    let count = 0;
-    for (const row of ordered) {
-      row.hidden = filters.some((f,i) => {
-        const value = row.cells[i].textContent!.trim();
-        if (f.name === 'receptor' && /^MC[1-5]R$/.test(f.value)) {
-          return !value.replace(' (MC1R-sparing)', '').includes(f.value);
-        }
-        return f.value && f.value !== value;
-      });
-      if (!row.hidden) count++;
-      table.tBodies[0].append(row);
-    }
-    form.querySelector('output')!.textContent = count + ' of ' + rows.length + ' entries';
-  }
-  for (const head of heads) {
-    const button = document.createElement('button');
-    button.textContent = head.textContent;
-    head.replaceChildren(button);
-    button.onclick = () => {
-      setToolQuery({ sort: head.dataset.key!, order: head.getAttribute('aria-sort') === 'ascending' ? 'desc' : 'asc' });
-      render();
-    };
-  }
-  form.onchange = () => { setToolQuery(Object.fromEntries(filters.map(f => [f.name, f.value || null]))); render(); };
-  form.onreset = event => {
-    event.preventDefault();
-    setToolQuery(Object.fromEntries([...filters.map(f => f.name), 'sort', 'order'].map(key => [key,null])));
-    render();
-  };
-  window.addEventListener('popstate', render);
-  form.hidden = false;
-  render();
+  import '../lib/comparison';
 </script>
