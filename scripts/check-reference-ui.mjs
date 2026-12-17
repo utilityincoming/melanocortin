@@ -146,6 +146,15 @@ try {
       else assert.ok(value.includes(expected) && !value.includes('?'));
     }
   };
+  await open('/genetics');
+  const records = page.locator('.variant-record');
+  assert.equal(await records.count(), 16);
+  for (const id of await records.evaluateAll(rows => rows.map(row => row.id))) {
+    assert.ok(await page.locator(`#gene-map a[href="#${id}"]`).first().isVisible());
+  }
+  await page.locator('#gene-map .alleles a[href="#variant-mc4r-r165w"]').press('Enter');
+  await page.locator('#variant-mc4r-r165w:target').waitFor({ state: 'visible' });
+  await checkShare('/genetics', '#variant-mc4r-r165w');
   await open('/system?utm_source=test');
   const systemMap = page.locator('#system-map');
   assert.equal(await systemMap.locator('.branch').count(), 5);
@@ -550,6 +559,10 @@ try {
   await plain.goto(new URL('/directory/#section-the-peptides', base).href);
   await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#page-search input').isVisible(), false);
+  await plain.goto(new URL('/genetics', base).href);
+  await plain.locator('#gene-map a[href="#variant-pomc-deficiency"]').click();
+  await plain.locator('#variant-pomc-deficiency:target').waitFor({ state: 'visible' });
+  assert.equal(await plain.locator('.variant-record:visible').count(), 16);
   await plain.goto(new URL('/system', base).href);
   assert.equal(await plain.locator('.system-path:visible').count(), 5);
   await plain.locator('#system-map a[href="#path-mc5r"]').click();
