@@ -3,7 +3,7 @@
 // Each node is a button that opens a detail panel (wired by the page script).
 // `needsPC2` is computed cumulatively down the tree: a node carries it if any
 // PC2 cut lies on its path from POMC. The page toggles a tissue that does or
-// doesn't carry PC2, and dims the nodes that can't be made there.
+// doesn't carry PC2 and marks branches requiring further processing.
 import type { PomcNode } from '../data/pomc';
 import Self from './PomcTree.astro';
 
@@ -21,7 +21,7 @@ const { nodes, parentNeedsPC2 = false, depth = 0 } = Astro.props;
       const needsPC2 = parentNeedsPC2 || node.enzyme === 'PC2';
       return (
         <li data-id={node.id} data-pc2={needsPC2 ? 'true' : 'false'}>
-          <button type="button" class={`pomc-node cls-${node.nodeClass}`} data-node={node.id} aria-controls="pomc-detail" aria-pressed="false">
+          <button type="button" class={`pomc-node cls-${node.nodeClass}`} data-node={node.id} value={node.id} data-view-param="peptide" aria-controls="pomc-detail" aria-pressed="false">
             <span class="pomc-name">{node.name}</span>
             {node.enzyme !== 'none' && (
               <span class={`enz ${node.enzyme === 'PC2' ? 'enz-pc2' : ''}`}>
@@ -29,8 +29,9 @@ const { nodes, parentNeedsPC2 = false, depth = 0 } = Astro.props;
               </span>
             )}
             <span class="pomc-tag">{node.tagline}</span>
-            {needsPC2 && <span class="pomc-unavailable">Unavailable in this tissue</span>}
+            {needsPC2 && <span class="pomc-unavailable">Requires PC2</span>}
           </button>
+          <noscript><a class="quiet" href={`#peptide-${node.id}`}>{node.name} · {node.enzyme === 'none' ? 'precursor' : node.enzyme}</a></noscript>
           {node.children && node.children.length > 0 && (
             <Self nodes={node.children} parentNeedsPC2={needsPC2} depth={depth + 1} />
           )}
@@ -50,7 +51,7 @@ const { nodes, parentNeedsPC2 = false, depth = 0 } = Astro.props;
 
   .pomc-subtree {
     --branch-indent: clamp(0.85rem, 3vw, 1.5rem);
-    --branch-gap: 0.5rem;
+    --branch-gap: 0.25rem;
     --branch-joint: calc(var(--branch-gap) + 1.25rem);
     margin-inline-start: 0.45rem;
   }
@@ -96,12 +97,19 @@ const { nodes, parentNeedsPC2 = false, depth = 0 } = Astro.props;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left-width: 3px;
-    border-radius: 0.5rem;
-    padding: 0.55rem 0.8rem;
+    border-radius: .25rem;
+    padding: .45rem .65rem;
     color: inherit;
     transition:
       border-color 0.15s,
       background-color 0.15s;
+  }
+  li[data-traced] > .pomc-node { border-left-color:var(--accent); }
+  li[data-traced]::before, li[data-traced]::after { border-color:var(--accent); }
+  @media (scripting:none) { .pomc-node { display:none; } }
+  @media (width < 48rem) {
+    .pomc-node { padding:.45rem; gap:.1rem .25rem; }
+    .pomc-tag { display:none; }
   }
   .pomc-node:hover {
     border-color: var(--accent);
@@ -153,6 +161,7 @@ const { nodes, parentNeedsPC2 = false, depth = 0 } = Astro.props;
   }
 
   .pomc-unavailable { display: none; }
+  :global(.pomc-tree.no-pc2) li[data-pc2=true] > .pomc-node .pomc-tag { display:none; }
 
   :global(.pomc-tree.no-pc2) li[data-pc2='true'] > .pomc-node {
     border-block-style: dashed;

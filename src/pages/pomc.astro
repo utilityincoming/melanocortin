@@ -13,62 +13,30 @@ import {
   TISSUES,
   CLASS_LABEL,
   type PomcNode,
-  type PomcClass,
 } from '../data/pomc';
 
-// Flatten the tree into an id-keyed map for the detail panel, tagging each node
-// with whether it needs PC2 (any PC2 cut on its path from POMC).
-interface FlatNode {
-  id: string;
-  name: string;
-  aka?: string;
-  enzyme: string;
-  nodeClass: PomcClass;
-  classLabel: string;
-  detail: string;
-  receptors?: string;
-  href?: string;
-  needsPC2: boolean;
+function paths(node: PomcNode, parents: PomcNode[] = []): PomcNode[][] {
+  const path = [...parents, node];
+  return [path, ...(node.children ?? []).flatMap(child => paths(child, path))];
 }
-const flat: Record<string, FlatNode> = {};
-const walk = (node: PomcNode, parentNeedsPC2: boolean) => {
-  const needsPC2 = parentNeedsPC2 || node.enzyme === 'PC2';
-  flat[node.id] = {
-    id: node.id,
-    name: node.name,
-    aka: node.aka,
-    enzyme: node.enzyme,
-    nodeClass: node.nodeClass,
-    classLabel: CLASS_LABEL[node.nodeClass],
-    detail: node.detail,
-    receptors: node.receptors,
-    href: node.href,
-    needsPC2,
-  };
-  node.children?.forEach((c) => walk(c, needsPC2));
-};
-walk(POMC_TREE, false);
-
-const data = { nodes: flat, tissues: TISSUES };
-
-const legendClasses: PomcClass[] = ['melanocortin', 'intermediate', 'opioid', 'other'];
+const routes = paths(POMC_TREE).map(path => ({ path, node: path[path.length - 1] }));
 
 const faqs = [
   {
     q: 'What is the POMC cleavage tree?',
-    a: 'It is the branching set of peptides produced when the precursor protein pro-opiomelanocortin (POMC) is cut by enzymes. POMC is biologically inert until prohormone convertases snip it at pairs of basic amino acids, releasing — step by step — ACTH, the melanocyte-stimulating hormones (α-, β- and γ-MSH), and β-endorphin.',
+    a: 'The tree maps how cells process the precursor POMC into smaller peptides. It shows the main convertase steps and omits some intermediates.',
   },
   {
-    q: 'Why does the same POMC gene make ACTH in the pituitary but α-MSH in the brain and skin?',
-    a: 'Because the tissues carry different enzymes. The first cuts are made by prohormone convertase PC1/3, which is present everywhere POMC is made, and they stop at ACTH and β-lipotropin. The second round of cuts needs PC2, which is present in the hypothalamus, skin and intermediate lobe of the pituitary but not in anterior-pituitary corticotrophs. Only where PC2 is present does ACTH get cut further into α-MSH.',
+    q: 'Why do the anterior pituitary and hypothalamus release different POMC products?',
+    a: 'In anterior pituitary corticotrophs, PC1/3 predominates. In some hypothalamic neurons, PC2 can process ACTH further. Other enzymes then modify the fragments to produce mature peptides such as α-MSH.',
   },
   {
     q: 'Which POMC products are melanocortins and which are not?',
-    a: 'The melanocortins — the peptides that act on the MC1R–MC5R receptors through a shared His-Phe-Arg-Trp core — are α-, β- and γ-MSH and ACTH. The same precursor also releases β-endorphin, an opioid peptide that acts on the opioid receptors, plus processing fragments such as the joining peptide and CLIP that have no melanocortin activity.',
+    a: 'ACTH and α-, β- and γ-MSH are melanocortins. β-Endorphin belongs to the opioid peptide family. Both families derive from POMC.',
   },
   {
     q: 'Are agouti and AgRP part of the POMC tree?',
-    a: 'No. Agouti signaling protein (ASIP) and agouti-related peptide (AgRP) are the system’s two natural brakes, but they are made from their own separate genes — they are not cut from POMC. They act as antagonists at the same receptors the POMC melanocortins switch on.',
+    a: 'No. Separate genes encode agouti signaling protein (ASIP) and agouti-related peptide (AgRP).',
   },
 ];
 
@@ -94,6 +62,20 @@ const references = [
     year: '2006',
     url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
   },
+  {
+    authors: 'Ni XP, Pearce D, Butler AA, Cone RD, Humphreys MH.',
+    title: 'Genetic disruption of γ-melanocyte-stimulating hormone signaling leads to salt-sensitive hypertension in the mouse.',
+    source: 'J Clin Invest. 111(8):1251–8.',
+    year: '2003',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/12697744/',
+  },
+  {
+    authors: 'Lee YS, Challis BG, Thompson DA, et al.',
+    title: 'A POMC variant implicates β-melanocyte-stimulating hormone in the control of human energy balance.',
+    source: 'Cell Metab. 3(2):135–40.',
+    year: '2006',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16459314/',
+  },
 ];
 ---
 
@@ -117,7 +99,7 @@ const references = [
         Proopiomelanocortin (POMC) is a precursor protein that yields different peptide hormones according to the enzymes present in each tissue. PC1/3 releases ACTH and β-lipotropin. Where PC2 is present, further
         processing yields products including <a href="/alpha-msh">α-MSH</a> and β-endorphin.
       </p>
-      <Byline title="The POMC cleavage tree" updated="2026" />
+      <Byline title="The POMC cleavage tree" updated="2026" visualization />
     </div>
     <div class="pillar-visual">
       <PomcOverview />
@@ -126,125 +108,86 @@ const references = [
   </header>
 
   <section class="mx-auto max-w-3xl px-6 pb-16">
-  <KeyTakeaways items={[
-    [1, 'PC1/3 processing of POMC releases ACTH and β-lipotropin.'],
-    [2, 'Processing varies with the enzymes present in each tissue.'],
-    [3, 'Products of the same precursor influence adrenal function, pigmentation and appetite.'],
-  ]} />
-    <details class="my-6">
-      <summary>All tissue and peptide notes</summary>
-      <dl>
-        {TISSUES.map(t => <><dt>{t.label}</dt><dd>{t.note}</dd></>)}
-        {Object.values(flat).map(n => <><dt>{n.name}</dt><dd>{n.detail}{' '}{n.href && <a href={n.href}>Full record</a>}</dd></>)}
-      </dl>
-      <a href="#ref-1">POMC processing review</a>
-    </details>
-    <!-- Tissue toggle -->
-    <div id="tissue-controls" class="plate not-prose mt-12 p-5 sm:p-6">
-      <p class="text-sm font-medium">Where is POMC being processed?</p>
-      <div id="tissue-toggle" class="mt-2 inline-flex flex-wrap gap-2" role="group" aria-label="Choose a tissue">
-        {
-          TISSUES.map((t, i) => (
-            <button
-              type="button"
-              class="tissue-btn"
-              data-tissue={t.id}
-              aria-pressed={i === TISSUES.length - 1 ? 'true' : 'false'}
-            >
-              <span class="font-medium">{t.label}</span>
-              <span class="tissue-enz">{t.short}</span>
-            </button>
-          ))
-        }
+    <KeyTakeaways items={[
+      [1, 'PC1/3 processing of POMC releases ACTH and β-lipotropin.'],
+      [2, 'Processing varies with the enzymes present in each tissue.'],
+      [3, 'Products of the same precursor influence adrenal function, pigmentation and appetite.'],
+    ]} />
+    <section id="tissue-controls" aria-label="POMC processing pathways">
+      <h2 class="mb-4 font-serif text-2xl font-semibold">Trace a peptide</h2>
+      <div id="tissue-toggle" role="group" aria-label="Choose a tissue">
+        {TISSUES.map(t => (
+          <button type="button" class="tissue-btn" data-tissue={t.id} data-view-param="tissue"
+            value={t.id} data-pc2={String(t.enzymes.includes('PC2'))} aria-pressed="false">
+            {t.label}<span>{t.short}</span>
+          </button>
+        ))}
       </div>
-      <p id="tissue-note" class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]"></p>
-    </div>
-
-    <!-- Legend -->
-    <ul class="pomc-legend not-prose mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
-      {
-        legendClasses.map((c) => (
-          <li>
-            <span class={`swatch cls-${c}`} />
-            {CLASS_LABEL[c]}
-          </li>
-        ))
-      }
-      <li><span class="enz-key">PC1/3</span> first cut</li>
-      <li><span class="enz-key enz-pc2">PC2</span> second cut</li>
-    </ul>
-
-    <!-- The tree -->
-    <div id="fig-pomc-cleavage" class="not-prose mt-5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-7">
-      <p id="pomc-keys" class="sr-only">Arrow keys move between peptides: up and down through the list, right to a product, left to its precursor.</p>
-      <div id="pomc-root" class="pomc-tree-wrap" role="group" aria-label="POMC cleavage tree" aria-describedby="pomc-keys">
-        <PomcTree nodes={[POMC_TREE]} />
+      <div id="tissue-note">
+        {TISSUES.map(t => <p data-context={t.id} data-active={t.id === 'brain-skin' || undefined}><strong>{t.label}.</strong>{' '}{t.note}<Cite n={1} /></p>)}
       </div>
-    </div>
+      <div id="fig-pomc-cleavage">
+        <div id="pomc-root" role="group" aria-label="POMC cleavage tree" aria-describedby="pomc-keys">
+          <p id="pomc-keys">Select a peptide to trace its path. <span class="sr-only">Up and down move through the tree. Right moves to a product, left to its precursor.</span></p>
+          <PomcTree nodes={[POMC_TREE]} />
+        </div>
+        <div id="pomc-detail" tabindex="-1">
+          {routes.map(({path,node}) => (
+            <article id={`peptide-${node.id}`} data-route={node.id} data-active={node.id === 'a-msh' || undefined} data-path={path.map(n => n.id).join(' ')}>
+              <div class="kind">{CLASS_LABEL[node.nodeClass]}</div>
+              <h3>{node.name}</h3>
+              <div class="alias">{node.aka}</div>
+              <ol class="steps" aria-label="Processing path">
+                {path.map(n => <li>
+                  <a href={`#peptide-${n.id}`}>{n.name}</a>
+                  {n.enzyme !== 'none' && <span>{n.enzyme}</span>}
+                </li>)}
+              </ol>
+              {path.some(n => n.enzyme === 'PC2') && <p class="limit">This branch requires PC2. Anterior pituitary corticotrophs usually stop at the preceding PC1/3 products.<Cite n={1} /></p>}
+              <p>{node.detail}<Cite n={node.id === 'a-msh' ? 2 : 1} /></p>
+              {node.signals?.map(signal => (
+                <p class="signal"><a href={`/explorer#pair-${node.id}-${signal.receptor}`}>{signal.receptor}</a> · {signal.effect}<Cite n={signal.ref} /></p>
+              ))}
+              {node.children && <div class="products">
+                <span>Further processing</span>
+                {node.children.map(child => <a class="quiet" href={`#peptide-${child.id}`}>{child.name} →</a>)}
+              </div>}
+              {node.href && <a class="record quiet" href={node.href}>{node.name} record →</a>}
+            </article>
+          ))}
+          <button type="button" id="return-tree">↑ Return to tree</button>
+        </div>
+      </div>
+      <p id="pomc-status" class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
 
-    <!-- Short announcement of the current tissue and selection; the detail
-         panel itself stays non-live so it is not re-read in full. -->
-    <p id="pomc-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-
-    <!-- Detail panel -->
-    <div
-      id="pomc-detail"
-      class="not-prose mt-6 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6"
-    >
-      <p class="text-sm text-[var(--text-muted)]">
-        Select any peptide in the tree to see what it is, which enzyme cuts it
-        out, and what it does.
-      </p>
-    </div>
-
-    <!-- Prose -->
     <div class="prose-body mt-16">
-      <h2 class="font-serif text-2xl font-semibold tracking-tight">One gene, two scissors</h2>
-      <p class="mt-3 leading-relaxed">
-        POMC is a <strong>prohormone</strong>: a long, inactive chain that only
-        becomes useful once it is cut. The cutting is done by{' '}
-        <strong>prohormone convertases</strong>, enzymes that recognize pairs of
-        basic amino acids and snip the chain there. Two of them do almost all the
-        branching. <strong>PC1/3</strong> makes the first cuts and is present in
-        every POMC-expressing cell, releasing the N-terminal fragment, the
-        joining peptide, ACTH, and β-lipotropin. <strong>PC2</strong> makes a
-        second round of cuts — but only in tissues that carry it.<Cite n={1} />
+      <h2 id="section-one-gene-two-scissors">Where processing diverges</h2>
+      <p>
+        Prohormone convertases cleave POMC at specific sites. PC1/3 processing releases the N-terminal fragment,
+        joining peptide, ACTH and β-lipotropin. These branches follow the order of the precursor sequence.
+        The tree groups intermediate steps and does not indicate relative abundance.<Cite n={1} />
       </p>
-      <p class="mt-4 leading-relaxed">
-        That is the whole trick of the system’s economy. In the anterior
-        pituitary, which lacks PC2, processing stops at ACTH: the gland’s job is
-        the cortisol stress axis. In the hypothalamus, the skin, and the
-        intermediate lobe of the pituitary, PC2 keeps going — cutting ACTH into
-        α-MSH, β-lipotropin into β-endorphin, and liberating <a href="/beta-msh">β-MSH</a> and <a href="/gamma-msh">γ-MSH</a>. Same
-        precursor, same first cuts, a different set of final messengers, decided
-        entirely by which scissors the cell owns.<Cite n={1} />
+      <p>
+        Anterior pituitary corticotrophs release ACTH, which stimulates adrenal cortisol production.
+        In cells with PC2, including melanotrophs in the pituitary intermediate lobe of many species,
+        further processing of ACTH can yield α-MSH and CLIP.
+        The N-terminal fragment contains the sequence of{' '}
+        <a href="/gamma-msh">γ-MSH</a>. The β-lipotropin branch contains the sequences of{' '}
+        <a href="/beta-msh">β-MSH</a> and β-endorphin.<Cite n={1} />
       </p>
-
-      <h2 class="mt-14 font-serif text-2xl font-semibold tracking-tight">The finishing touches</h2>
-      <p class="mt-3 leading-relaxed">
-        A few more enzymes tidy up the ends after the convertases cut.{' '}
-        <strong>Carboxypeptidase E</strong> trims the leftover basic residues
-        from each new C-terminus; the amidating enzyme <strong>PAM</strong> caps
-        many of the peptides with an amide; and an{' '}
-        <strong>N-acetyltransferase</strong> acetylates α-MSH at its front end,
-        which stabilizes it and sharpens its activity. These steps are why the
-        mature α-MSH is written as <em>acetyl-ACTH(1–13)-amide</em> rather than a
-        bare fragment — but they trim and cap rather than branch, so they sit
-        off the tree above.<Cite n={2} />
+      <h2 id="section-the-finishing-touches">How α-MSH matures</h2>
+      <p>
+        PC2 cleavage alone leaves an intermediate. Carboxypeptidase E removes basic residues,
+        peptidylglycine α-amidating monooxygenase (PAM) mediates amidation, and N-terminal acetylation
+        completes the modification of the peptide to <em>acetyl-ACTH(1–13)-amide</em>.<Cite n={2} />
       </p>
-
-      <h2 class="mt-14 font-serif text-2xl font-semibold tracking-tight">What is <em>not</em> on the tree</h2>
-      <p class="mt-3 leading-relaxed">
-        Two important players are missing by design. The system’s natural brakes
-        — <a href="/asip">agouti signaling protein</a> and{' '}
-        <a href="/agrp">AgRP</a> — are antagonists at the melanocortin receptors,
-        but they are made from their own separate genes, not cut from POMC. And
-        β-endorphin, though it rides out of the same precursor, is an{' '}
-        <em>opioid</em>, not a melanocortin: it is the clearest sign of how much
-        functional range one gene can hold. For the bigger picture of how these
-        products act once released, see{' '}
-        <a href="/system">the melanocortin system</a> and the{' '}
-        <a href="/receptors">five receptors</a> that read them.<Cite n={3} />
+      <h2 id="section-what-is-not-on-the-tree">Which signals come from other genes?</h2>
+      <p>
+        Separate genes encode <a href="/asip">agouti signaling protein</a> and{' '}
+        <a href="/agrp">AgRP</a>. Both can antagonize melanocortin receptors.<Cite n={3} />
+        {' '}For the relationship between these signals and their targets, see the{' '}
+        <a href="/system">melanocortin system</a> and the <a href="/receptors">five receptors</a>.
       </p>
     </div>
 
@@ -254,234 +197,139 @@ const references = [
 
     <RelatedPages slug="pomc" />
 
-    <script type="application/json" id="pomc-data" set:html={JSON.stringify(data)} />
   </section>
 </BaseLayout>
-
 <style>
-  .tissue-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    padding: 0.5rem 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 0.55rem;
-    background: var(--bg-elevated);
-    color: inherit;
-    cursor: pointer;
-    text-align: left;
-    transition:
-      border-color 0.15s,
-      background-color 0.15s;
+  #tissue-controls { margin-inline:calc((100% - min(100vw - 3rem, 61rem)) / 2); }
+  #tissue-toggle { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .tissue-btn { border:1px solid var(--ui-line); padding:.75rem; text-align:left; font-weight:600; cursor:pointer; border-radius:.3rem; }
+  .tissue-btn span, .kind, .products span { display:block; font: .78rem/1.5 var(--font-mono); color:var(--text-muted); }
+  .tissue-btn[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); }
+  #tissue-note, #pomc-keys { font-size:.9rem; color:var(--text-muted); }
+  #tissue-note { margin-block:1rem 1.5rem; }
+  #pomc-keys { margin-bottom:.75rem; }
+  #fig-pomc-cleavage { display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(1rem,4vw,3rem); align-items:start; }
+  #pomc-detail { position:sticky; top:7.5rem; background:var(--surface); border-block:1px solid var(--border); border-top:2px solid var(--accent); padding:clamp(1rem,2.5vw,2rem); }
+  #pomc-detail article { overflow-wrap:anywhere; }
+  h3 { font:600 1.85rem/1.25 var(--font-serif); margin-top:.25rem; }
+  .alias { font-size:.9rem; color:var(--text-muted); }
+  .kind, .products span { text-transform:uppercase; letter-spacing:.08em; color:var(--accent-strong); }
+  .steps { margin-block:1.1rem; list-style:none; font-size:.95rem; }
+  .steps li { position:relative; display:flex; align-items:center; justify-content:space-between; padding:.35rem 0 .35rem 1.35rem; }
+  .steps li::before { content:''; position:absolute; left:.28rem; inset-block:0; border-left:1px solid var(--accent); }
+  .steps li:first-child::before { top:50%; }
+  .steps li:last-child::before { bottom:50%; }
+  .steps li::after { content:''; position:absolute; left:0; width:.625rem; height:.625rem; border-radius:50%; border:1px solid var(--accent); background:var(--surface); }
+  .steps li:last-child::after { background:var(--accent); }
+  .steps li:last-child { font-weight:600; }
+  .steps span { font: .8rem var(--font-mono); color:var(--accent-strong); }
+  .steps a:hover, .signal a, .prose-body a { text-decoration:underline; text-underline-offset:.2em; color:var(--accent-strong); }
+  article p, .products { margin-top:1rem; }
+  .signal, .limit { font-size:.9rem; border-top:1px solid var(--border); padding-top:.65rem; }
+  .limit { display:none; }
+  .restricted .limit { display:block; font-weight:600; }
+  .products a, .record, #return-tree { display:inline-block; padding-block:.45rem; margin-right:.75rem; font-size:.9rem; }
+  #return-tree { display:none; }
+  .prose-body h2 { margin-top:2.5rem; font:600 1.55rem/1.25 var(--font-serif); }
+  .prose-body p { line-height:1.7; margin-top:.85rem; }
+  @media (scripting:enabled) {
+    article:not([data-active]), [data-context]:not([data-active]) { display:none; }
   }
-  .tissue-btn:hover {
-    border-color: var(--accent);
+  @media (width < 48rem) {
+    #fig-pomc-cleavage { grid-template-columns:1fr; }
+    #pomc-detail { position:static; }
+    .tissue-btn { font-size:.9rem; padding:.55rem; }
+    #return-tree { display:block; color:var(--accent-strong); cursor:pointer; }
   }
-  .tissue-btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .tissue-btn[aria-pressed='true'] {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .tissue-enz {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-  }
-  .tissue-btn[aria-pressed='true'] .tissue-enz {
-    color: var(--accent-strong);
-  }
-
-  .pomc-legend li {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .swatch {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    border-left: 3px solid;
-    background: var(--bg-elevated);
-  }
-  .swatch.cls-melanocortin { border-left-color: var(--accent); }
-  .swatch.cls-intermediate { border-left-color: var(--color-ink-400); }
-  .swatch.cls-opioid { border-left-color: var(--color-pigment-300); }
-  .swatch.cls-other { border-left-color: var(--border); border: 1px solid var(--border); }
-  .enz-key {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.4;
-    padding: 0.04rem 0.35rem;
-    border: 1px solid var(--border);
-    border-radius: 0.3rem;
-    color: var(--text);
-  }
-  .enz-key.enz-pc2 {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
-
-  .prose-body a {
-    color: var(--accent);
-    text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
-    text-underline-offset: 0.18em;
-  }
-  .prose-body a:hover {
-    text-decoration-color: var(--accent);
+  @media (scripting:none), print {
+    #pomc-detail .limit { display:none; }
+    #tissue-toggle, #return-tree { display:none; }
+    #fig-pomc-cleavage { display:block; }
+    #pomc-detail { position:static; }
+    #pomc-detail article, [data-context] { display:block; break-inside:avoid; padding-block:1rem; }
   }
 </style>
-
 <script>
-  interface FlatNode {
-    id: string;
-    name: string;
-    aka?: string;
-    enzyme: string;
-    nodeClass: string;
-    classLabel: string;
-    detail: string;
-    receptors?: string;
-    href?: string;
-    needsPC2: boolean;
-  }
-  interface Tissue {
-    id: string;
-    label: string;
-    short: string;
-    enzymes: string[];
-    note: string;
-  }
-  interface Data {
-    nodes: Record<string, FlatNode>;
-    tissues: Tissue[];
+  const tree = document.querySelector<HTMLElement>('.pomc-tree')!;
+  const nodes = [...tree.querySelectorAll<HTMLButtonElement>('[data-node]')];
+  const tissues = [...document.querySelectorAll<HTMLButtonElement>('[data-tissue]')];
+  const detail = document.getElementById('pomc-detail')!;
+  const routes = [...detail.querySelectorAll<HTMLElement>('[data-route]')];
+  const status = document.getElementById('pomc-status')!;
+
+  function rove(button: HTMLButtonElement) {
+    for (const node of nodes) node.tabIndex = node === button ? 0 : -1;
   }
 
-  const el = document.getElementById('pomc-data');
-  if (el) {
-    const data: Data = JSON.parse(el.textContent || '{}');
-    const tree = document.querySelector('.pomc-tree') as HTMLElement | null;
-    const detail = document.getElementById('pomc-detail')!;
-    const note = document.getElementById('tissue-note')!;
-    const status = document.getElementById('pomc-status')!;
-    const nodeButtons = Array.from(tree?.querySelectorAll<HTMLButtonElement>('.pomc-node[data-node]') ?? []);
-    const esc = (s: string) =>
-      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-    let currentTissue =
-      data.tissues.find((t) => t.enzymes.includes('PC2')) ?? data.tissues[0];
-    let selectedId: string | null = null;
-
-    const hasPC2 = (t: Tissue) => t.enzymes.includes('PC2');
-
-    function renderDetail(id: string) {
-      const n = data.nodes[id];
-      if (!n) return;
-      const madeHere = !n.needsPC2 || hasPC2(currentTissue);
-      const enzLine =
-        n.enzyme === 'none'
-          ? 'The intact precursor — nothing has been cut yet.'
-          : `Cut out by <span class="font-mono font-semibold">${n.enzyme}</span>.`;
-      const aka = n.aka
-        ? `<span class="ml-1 align-middle text-xs font-normal text-[var(--text-muted)]">${esc(n.aka)}</span>`
-        : '';
-      const madeBadge = madeHere
-        ? ''
-        : `<p class="mt-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text-muted)]"><strong class="text-[var(--text)]">Not made in ${esc(currentTissue.label.toLowerCase())}.</strong> This peptide needs PC2, which this tissue lacks — so processing stops before it.</p>`;
-      const recLine = n.receptors
-        ? `<p class="mt-3 text-sm"><span class="font-mono text-xs uppercase tracking-wide" style="color:var(--accent)">Receptors</span> <span class="text-[var(--text-muted)]">${esc(n.receptors)}</span></p>`
-        : '';
-      const link = n.href
-        ? `<p class="mt-4"><a href="${n.href}" class="text-sm quiet">Full page on ${esc(n.name)} →</a></p>`
-        : '';
-      detail.innerHTML =
-        `<p class="font-serif text-xl font-semibold tracking-tight">${esc(n.name)}${aka}</p>` +
-        `<p class="mt-1 text-xs uppercase tracking-wide text-[var(--text-muted)]">${esc(n.classLabel)} · ${enzLine}</p>` +
-        madeBadge +
-        `<p class="mt-3 leading-relaxed text-[var(--text-muted)]">${esc(n.detail)}</p>` +
-        recLine +
-        link;
+  function render() {
+    const params = new URLSearchParams(location.search);
+    const tissue = tissues.find(t => t.value === params.get('tissue')) ?? tissues.find(t => t.dataset.pc2 === 'true')!;
+    const target = document.getElementById(location.hash.slice(1));
+    const id = target?.closest<HTMLElement>('[data-route]')?.dataset.route ?? params.get('peptide');
+    const active = nodes.find(n => n.value === id) ?? nodes.find(n => n.value === 'a-msh')!;
+    const route = routes.find(r => r.dataset.route === active.value)!;
+    const path = route.dataset.path!.split(' ');
+    const restricted = tissue.dataset.pc2 === 'false';
+    tree.classList.toggle('no-pc2', restricted);
+    detail.classList.toggle('restricted', restricted);
+    for (const t of tissues) t.setAttribute('aria-pressed', String(t === tissue));
+    for (const note of document.querySelectorAll<HTMLElement>('[data-context]'))
+      note.toggleAttribute('data-active', note.dataset.context === tissue.value);
+    for (const r of routes) r.toggleAttribute('data-active', r === route);
+    for (const node of nodes) {
+      node.setAttribute('aria-pressed', String(node === active));
+      node.parentElement!.toggleAttribute('data-traced', path.includes(node.value));
     }
-
-    const madeIn = (id: string) => !data.nodes[id]?.needsPC2 || hasPC2(currentTissue);
-    const tissueName = () => currentTissue.label.toLowerCase();
-
-    function selectNode(id: string) {
-      selectedId = id;
-      tree?.querySelector('.pomc-node[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
-      tree?.querySelector(`.pomc-node[data-node="${id}"]`)?.setAttribute('aria-pressed', 'true');
-      renderDetail(id);
-      const n = data.nodes[id];
-      if (n) status.textContent = `${n.name} selected — ${madeIn(id) ? 'made' : 'not made'} in ${tissueName()}.`;
-    }
-
-    // Roving tabindex: the tree is one Tab stop; arrows move within it.
-    function focusNode(target: HTMLButtonElement | null | undefined) {
-      if (!target) return;
-      for (const b of nodeButtons) b.tabIndex = b === target ? 0 : -1;
-      target.focus();
-    }
-    nodeButtons.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
-    tree?.addEventListener('keydown', (event) => {
-      const current = (event.target as HTMLElement).closest<HTMLButtonElement>('.pomc-node');
-      if (!current) return;
-      const i = nodeButtons.indexOf(current);
-      const item = current.parentElement!;
-      const moves: Record<string, () => HTMLButtonElement | null | undefined> = {
-        ArrowDown: () => nodeButtons[i + 1],
-        ArrowUp: () => nodeButtons[i - 1],
-        Home: () => nodeButtons[0],
-        End: () => nodeButtons[nodeButtons.length - 1],
-        ArrowRight: () => item.querySelector<HTMLButtonElement>(':scope > ul > li > .pomc-node'),
-        ArrowLeft: () => item.parentElement?.closest('li')?.querySelector<HTMLButtonElement>(':scope > .pomc-node'),
-      };
-      const move = moves[event.key];
-      if (!move) return;
-      event.preventDefault();
-      focusNode(move());
-    });
-
-    function applyTissue(t: Tissue) {
-      currentTissue = t;
-      tree?.classList.toggle('no-pc2', !hasPC2(t));
-      document.querySelectorAll<HTMLElement>('.tissue-btn').forEach((b) =>
-        b.setAttribute('aria-pressed', b.dataset.tissue === t.id ? 'true' : 'false')
-      );
-      note.textContent = t.note;
-      if (selectedId) renderDetail(selectedId);
-    }
-
-    function announceTissue() {
-      const missing = Object.values(data.nodes).filter((n) => n.needsPC2 && !hasPC2(currentTissue)).length;
-      const reach = missing ? `${missing} peptides are not made here.` : 'Every peptide in the tree can be made here.';
-      const sel = selectedId && data.nodes[selectedId]
-        ? ` ${data.nodes[selectedId].name} is ${madeIn(selectedId) ? 'made' : 'not made'} here.`
-        : '';
-      status.textContent = `${currentTissue.label} selected (${currentTissue.short}). ${reach}${sel}`;
-    }
-
-    nodeButtons.forEach((b) =>
-      b.addEventListener('click', () => {
-        focusNode(b);
-        selectNode(b.dataset.node!);
-      })
-    );
-    document.querySelectorAll<HTMLElement>('.tissue-btn').forEach((b) =>
-      b.addEventListener('click', () => {
-        const t = data.tissues.find((x) => x.id === b.dataset.tissue);
-        if (t) {
-          applyTissue(t);
-          announceTissue();
-        }
-      })
-    );
-
-    applyTissue(currentTissue);
+    rove(active);
+    status.textContent = tissue.firstChild!.textContent + ' selected (' + tissue.querySelector('span')!.textContent +
+      '). ' + route.querySelector('h3')!.textContent + ' selected.' +
+      (restricted && route.querySelector('.limit') ? ' This branch requires PC2.' : '');
   }
+
+  function select(peptide: string, tissue?: string) {
+    const url = new URL(location.href);
+    url.hash = '';
+    url.searchParams.set('tissue', tissue ?? tissues.find(t => t.ariaPressed === 'true')!.value);
+    url.searchParams.set('peptide', peptide);
+    if (url.href !== location.href) history.pushState(history.state, '', url);
+    render();
+  }
+  for (const t of tissues) t.onclick = () => select(nodes.find(n => n.ariaPressed === 'true')!.value, t.value);
+  for (const node of nodes) node.onclick = () => {
+    select(node.value);
+    if (matchMedia('(width < 48rem)').matches) detail.focus();
+  };
+  detail.addEventListener('click', e => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#peptide-"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    select(link.hash.slice('#peptide-'.length));
+    detail.focus();
+  });
+  document.getElementById('return-tree')!.onclick = () => nodes.find(n => n.tabIndex === 0)!.focus();
+  tree.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const current = e.target as HTMLButtonElement;
+    const i = nodes.indexOf(current);
+    if (i < 0) return;
+    const item = current.parentElement!;
+    const moves: Record<string, HTMLButtonElement | undefined | null> = {
+      ArrowDown: nodes[i + 1], ArrowUp: nodes[i - 1], Home: nodes[0], End: nodes[nodes.length - 1],
+      ArrowRight: item.querySelector(':scope > ul > li > button'),
+      ArrowLeft: item.parentElement?.closest('li')?.querySelector(':scope > button'),
+    };
+    if (!Object.hasOwn(moves, e.key)) return;
+    e.preventDefault();
+    const next = moves[e.key];
+    if (next) { rove(next); next.focus(); }
+  });
+  window.addEventListener('popstate',render);
+  function restoreFragment() {
+    render();
+    // A citation backlink may refer to a previously hidden peptide record.
+    const anchor = document.getElementById(location.hash.slice(1));
+    if (anchor?.closest('[data-route]')) anchor.scrollIntoView();
+  }
+  window.addEventListener('hashchange',restoreFragment);
+  restoreFragment();
 </script>
