@@ -27,30 +27,6 @@ const faqs = [
     a: 'Treatment is hormone replacement — cortisol (and often aldosterone) replacement managed by an endocrinologist. Restoring cortisol restores the pituitary’s brake, ACTH falls back toward normal, and the excess pigment signal eases. This page explains the biology; it is not medical advice.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Yamamoto R, Kaur J. / StatPearls.',
-    title: 'Physiology, Adrenocorticotropic Hormone (ACTH).',
-    source: 'NCBI Bookshelf (NBK500031) — POMC processing, the HPA axis, and ACTH’s melanotropic sequence.',
-    year: '2025',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK500031/',
-  },
-  {
-    authors: 'Munir S, Quintanilla Rodriguez BS, Waseem M. / StatPearls.',
-    title: 'Addison Disease.',
-    source: 'NCBI Bookshelf (NBK441994) — primary adrenal insufficiency, hyperpigmentation, and management.',
-    year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK441994/',
-  },
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–749.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-];
 ---
 
 <PageLayout
@@ -165,7 +141,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="addisons-disease" />
 </PageLayout>

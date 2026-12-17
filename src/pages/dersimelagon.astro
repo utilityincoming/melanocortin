@@ -28,77 +28,6 @@ const faqs = [
     a: 'No. The September 2026 report describes the FDA accepting the application for priority review. That is a step in evaluating the application. It does not authorize the drug for use.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Ogasawara A, Ogawa K, Ide R, et al.',
-    title:
-      'Results from a first-in-human study of dersimelagon, an investigational oral selective MC1R agonist.',
-    source: 'Eur J Clin Pharmacol. 79(6):801–13.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37060458/',
-  },
-  {
-    authors: 'Kondo M, Suzuki T, Kawano Y, et al.',
-    title:
-      'Dersimelagon, a novel oral melanocortin 1 receptor agonist, demonstrates disease-modifying effects in preclinical models of systemic sclerosis.',
-    source: 'Preclinical evidence for MC1R activation in fibrosis.',
-    year: '2022',
-    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9434962/',
-  },
-  {
-    authors: 'Tanabe Pharma America.',
-    title:
-      'Positive topline results for dersimelagon in erythropoietic protoporphyria (EPP) and X-linked protoporphyria (XLP).',
-    source: 'Phase 3 INSPIRE trial press release.',
-    year: '2026',
-    url: 'https://www.prnewswire.com/news-releases/tanabe-pharma-america-announces-positive-topline-results-for-dersimelagon-in-erythropoietic-protoporphyria-epp-and-x-linked-protoporphyria-xlp-302663740.html',
-  },
-  {
-    authors: 'ClinicalTrials.gov.',
-    title:
-      'Study of MT-7117 in erythropoietic protoporphyria or X-linked protoporphyria (MT-7117-G01).',
-    source: 'ClinicalTrials.gov record NCT04402489. Primary assessment at week 26.',
-    year: '2025',
-    url: 'https://clinicaltrials.gov/study/NCT04402489',
-  },
-  {
-    authors: 'ClinicalTrials.gov.',
-    title:
-      'Efficacy, safety, and tolerability of MT-7117 in subjects with diffuse cutaneous systemic sclerosis.',
-    source: 'Phase 2 proof-of-concept trial record (NCT04440592) in dcSSc.',
-    year: '2025',
-    url: 'https://clinicaltrials.gov/study/NCT04440592',
-  },
-  {
-    authors: 'Balwani M, Bonkovsky HL, Levy C, et al.',
-    title: 'Dersimelagon in erythropoietic protoporphyrias.',
-    source: 'N Engl J Med. 388(15):1376–1385 — Phase 2 (ENDEAVOR) of the oral MC1R agonist.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37043653/',
-  },
-  {
-    authors: 'Dermatology Times.',
-    title: 'Dersimelagon NDA accepted by FDA with priority review for EPP, XLP.',
-    source: 'News report on the 2026 NDA acceptance and review timeline.',
-    year: '2026',
-    url: 'https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant — prescribing information.',
-    source: 'FDA label (NDA 210797) — indication and mechanism of action.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'Langendonk JG, Balwani M, Anderson KE, et al.',
-    title: 'Afamelanotide for erythropoietic protoporphyria.',
-    source: 'N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26132941/',
-  },
-];
 ---
 
 <PageLayout
@@ -228,7 +157,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="dersimelagon" />
 </PageLayout>

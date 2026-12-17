@@ -25,32 +25,6 @@ const faqs = [
     a: 'Partly, and maybe not only. ACTH drives the adrenal to release cortisol through MC2R, so the gel is at least an indirect steroid. Melanocortin receptors also sit on immune cells, and a steroid-independent effect has been proposed. How much of the clinical effect that accounts for is unresolved.',
   },
 ];
-
-const references = [
-  {
-    authors: 'US FDA / DailyMed.',
-    title:
-      'ACTHAR (repository corticotropin injection) prescribing information — labeled for acute exacerbations of multiple sclerosis in adults.',
-    source: 'Label.',
-    year: '2024',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30',
-  },
-  {
-    authors: 'Wynn D, Goldstick L, Bauer W, et al.',
-    title:
-      'Results from a multicenter, randomized, double-blind, placebo-controlled study of repository corticotropin injection for multiple sclerosis relapse that did not adequately respond to corticosteroids.',
-    source: 'CNS Neurosci Ther. 28(3):364–371. NCT03126760; 35 randomized. Sponsor-supported.',
-    year: '2022',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8841301/',
-  },
-  {
-    authors: 'Gettig J, Cummings JP, Matuszewski K.',
-    title: 'H.P. Acthar Gel and cosyntropin review: clinical and financial implications.',
-    source: 'P T. 34(5):250–257.',
-    year: '2009',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2697107/',
-  },
-];
 ---
 
 <PageLayout
@@ -142,7 +116,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="multiple-sclerosis-relapse" />
 </PageLayout>

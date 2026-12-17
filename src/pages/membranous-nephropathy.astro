@@ -25,39 +25,6 @@ const faqs = [
     a: 'ACTH activates MC2R and raises cortisol, and it also hits other melanocortin receptors. Resomelagon is built to drive the MC1R/MC3R resolution arm (ERK1/2) while largely sparing cAMP-linked pigment signaling and ignoring MC2R — the same therapeutic idea without the stress-hormone lever.',
   },
 ];
-
-const references = [
-  {
-    authors: 'SynAct Pharma.',
-    title: 'Resomelagon (AP1189) — development program: mechanism and indications.',
-    source:
-      'Company program page — oral biased MC1R/MC3R agonist; RA, idiopathic membranous nephropathy, and host-directed antiviral programs.',
-    year: '2026',
-    url: 'https://www.synactpharma.com/en/development-program/resomelagon/',
-  },
-  {
-    authors: 'Montero-Melendez T, Gobbetti T, Cooray SN, Jonassen TE, Perretti M.',
-    title:
-      'Biased agonism as a novel strategy to harness the proresolving properties of melanocortin receptors without eliciting melanogenic effects.',
-    source: 'J Immunol. 194(7):3381–8 — AP1189 drives ERK1/2 without cAMP; no melanogenesis.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/25716996/',
-  },
-  {
-    authors: 'Bomback AS, Canetta PA, Beck LH Jr, Radhakrishnan J, Appel GB.',
-    title: 'Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel.',
-    source: 'Nephrol Dial Transplant. — clinical context for ACTH/corticotropin in membranous and related nephropathies.',
-    year: '2011',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/21292815/',
-  },
-  {
-    authors: 'Gong R.',
-    title: 'The renaissance of corticotropin therapy in proteinuric nephropathies.',
-    source: 'Nat Rev Nephrol. 8(2):122–8 — why ACTH re-entered glomerular disease, beyond cortisol.',
-    year: '2012',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/22143333/',
-  },
-];
 ---
 
 <PageLayout
@@ -150,7 +117,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="membranous-nephropathy" />
 </PageLayout>

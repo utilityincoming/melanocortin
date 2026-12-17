@@ -25,30 +25,6 @@ const faqs = [
     a: 'ACTH binds MC2R on adrenal cortical cells, but MC2R only works when paired with a helper protein called MRAP. Together they activate the Gs → cAMP signaling pathway, which switches on the enzymes that manufacture cortisol. It is the final step of the hypothalamic–pituitary–adrenal (HPA) stress axis.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Yamamoto R, Kaur J. / StatPearls.',
-    title: 'Physiology, Adrenocorticotropic Hormone (ACTH).',
-    source: 'NCBI Bookshelf (NBK500031) — synthesis, HPA axis, and cortisol regulation.',
-    year: '2025',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK500031/',
-  },
-  {
-    authors: 'StatPearls.',
-    title: 'Physiology, Cortisol.',
-    source: 'NCBI Bookshelf (NBK538239) — the adrenal hormone ACTH controls.',
-    year: '2023',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK538239/',
-  },
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–749.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-];
 ---
 
 <PageLayout
@@ -143,7 +119,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="acth" />
 </PageLayout>

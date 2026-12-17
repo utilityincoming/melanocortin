@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Bibliographic text is data, not markup: words in titles must not become utilities. */
+@source not '../data/references.ts';
+@source not '../data/citations.ts';
 @import './scientific-figures.css';
 
 /* Latin only, woff2 only. Weights 400 and 600, roman and italic. */

@@ -27,31 +27,6 @@ const faqs = [
     a: 'They converge. POMC and leptin-receptor deficiency break the appetite circuit by removing the signal or its receptor; BBS breaks it by stopping the receptors from reaching the place they need to work. All of them end at an under-driven MC4R, which is why setmelanotide — acting at MC4R — helps across the group.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Haqq AM, Chung WK, Dollfus H, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, a melanocortin-4 receptor agonist, in patients with Bardet-Biedl syndrome and Alström syndrome: a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial.',
-    source: 'Lancet Diabetes Endocrinol. 10(12):859–868 — the pivotal BBS trial. PMID 36370713.',
-    year: '2022',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36370713/',
-  },
-  {
-    authors: 'Forsythe E, Beales PL.',
-    title: 'Bardet-Biedl syndrome.',
-    source: 'Eur J Hum Genet. 21(1):8–13 — clinical features, the ciliopathy mechanism, and genetics. PMID 22713813.',
-    year: '2013',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/22713813/',
-  },
-  {
-    authors: 'Markham A. / StatPearls.',
-    title: 'Setmelanotide.',
-    source: 'NCBI Bookshelf (NBK589641) — mechanism and the Bardet–Biedl syndrome indication.',
-    year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK589641/',
-  },
-];
 ---
 
 <PageLayout
@@ -169,7 +144,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="bardet-biedl" />
 </PageLayout>

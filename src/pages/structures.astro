@@ -32,107 +32,6 @@ const faqs = [
     a: 'Because all five receptors share almost the same pocket and the same calcium-assisted way of gripping the His-Phe-Arg-Trp core of their ligands. A molecule shaped to switch on MC4R (appetite) easily touches MC1R (skin pigment) or MC2R (the adrenal axis). The structures make that family resemblance visible, and structure-guided redesign is now beginning to prise the subtypes apart.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Yu J, Gimenez LE, Hernandez CC, et al.',
-    title: 'Determination of the melanocortin-4 receptor structure identifies Ca²⁺ as a cofactor for ligand binding.',
-    source: 'Science. 368(6489):428–433.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/32327598/',
-  },
-  {
-    authors: 'Israeli H, Degtjarik O, Fierro F, et al.',
-    title: 'Structure reveals the activation mechanism of the MC4 receptor to initiate satiation signaling.',
-    source: 'Science. 372(6544):808–814.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33858992/',
-  },
-  {
-    authors: 'Ma S, Chen Y, Dai A, et al.',
-    title: 'Structural mechanism of calcium-mediated hormone recognition and Gβ interaction by the human melanocortin-1 receptor.',
-    source: 'Cell Res. 31(10):1061–1071.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34453129/',
-  },
-  {
-    authors: 'Zhang H, Chen LN, Yang D, et al.',
-    title: 'Structural insights into ligand recognition and activation of the melanocortin-4 receptor.',
-    source: 'Cell Res. 31(11):1163–1175.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34433901/',
-  },
-  {
-    authors: 'Heyder NA, Kleinau G, Speck D, et al.',
-    title: 'Structures of active melanocortin-4 receptor–Gs-protein complexes with NDP-α-MSH and setmelanotide.',
-    source: 'Cell Res. 31(11):1176–1189.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34561620/',
-  },
-  {
-    authors: 'Feng W, Zhou Q, Chen X, et al.',
-    title: 'Structural insights into ligand recognition and subtype selectivity of the human melanocortin-3 and melanocortin-5 receptors.',
-    source: 'Cell Discov. 9(1):81.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/37524700/',
-  },
-  {
-    authors: 'Luo P, Feng W, Ma S, et al.',
-    title: 'Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.',
-    source: 'Cell Res. 33(1):46–54.',
-    year: '2023',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36588120/',
-  },
-  {
-    authors: 'Feng W, Zhou Q, Zheng C, et al.',
-    title: 'Structural basis for the constitutive activity of the melanocortin receptor family.',
-    source: 'Structure. 33(6):1074–1087.',
-    year: '2025',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/40157361/',
-  },
-  {
-    authors: 'Fontaine T, Busch A, Laeremans T, et al.',
-    title: 'Structure elucidation of a human melanocortin-4 receptor specific orthosteric nanobody agonist.',
-    source: 'Nat Commun. 15(1):7029.',
-    year: '2024',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/39353917/',
-  },
-  {
-    authors: 'Chai BX, Neubig RR, Millhauser GL, et al.',
-    title: 'Inverse agonist activity of agouti and agouti-related protein.',
-    source: 'Peptides. 24(4):603–609.',
-    year: '2003',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/12860205/',
-  },
-  {
-    authors: 'Ghamari-Langroudi M, Digby GJ, Sebag JA, et al.',
-    title: 'G-protein-independent coupling of MC4R to Kir7.1 in hypothalamic neurons.',
-    source: 'Nature. 520(7545):94–98.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/25600267/',
-  },
-  {
-    authors: 'Peisley A, Hernandez CC, Dahir NS, et al.',
-    title: 'Structural and functional studies of inward rectifier Kir7.1 and its regulation by the melanocortin-4 receptor.',
-    source: 'Nat Commun. 17(1).',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42649184/',
-  },
-  {
-    authors: 'Sohail I, Laurin SA, Kleinau G, et al.',
-    title: 'MRAP2 modifies the signaling and oligomerization state of the melanocortin-4 receptor.',
-    source: 'Nat Commun. 16(1):8324.',
-    year: '2025',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/40998819/',
-  },
-  {
-    authors: 'Guo C, Luo T, Dong Y, et al.',
-    title: 'SAR investigation and synergistic optimization of setmelanotide yields a potent, selective, and soluble MC4R agonist.',
-    source: 'Bioorg Chem. 168:109370.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/41401696/',
-  },
-];
 ---
 
 <PageLayout
@@ -379,7 +278,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="structures" />
 </PageLayout>

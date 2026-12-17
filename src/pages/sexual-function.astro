@@ -27,39 +27,6 @@ const faqs = [
     a: 'The US indication for Vyleesi is acquired, generalized hypoactive sexual desire disorder in premenopausal women. It does not include sexual performance enhancement.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Molinoff PB, Shadiack AM, Earle D, Diamond LE, Quon CY.',
-    title: 'PT-141: a melanocortin agonist for the treatment of sexual dysfunction.',
-    source: 'Ann N Y Acad Sci. 994:96–102.',
-    year: '2003',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/12851303/',
-  },
-  {
-    authors: 'Diamond LE, Earle DC, Rosen RC, Willett MS, Molinoff PB.',
-    title:
-      'Double-blind, placebo-controlled evaluation of the safety, pharmacokinetic properties and pharmacodynamic effects of intranasal PT-141, a melanocortin receptor agonist, in healthy males and patients with mild-to-moderate erectile dysfunction.',
-    source: 'Int J Impot Res. 16(1):51–59.',
-    year: '2004',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/14963471/',
-  },
-  {
-    authors: 'US FDA / DailyMed.',
-    title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'NDA 210557. February revision, sections 1, 2, 4–6, 12 and 14.',
-    year: '2021',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9',
-  },
-  {
-    authors: 'Kingsberg SA, Clayton AH, Portman D, et al.',
-    title:
-      'Bremelanotide for the treatment of hypoactive sexual desire disorder: two randomized phase 3 trials (RECONNECT).',
-    source: 'Obstet Gynecol. 134(5):899–908 — the pivotal efficacy and safety data.',
-    year: '2019',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/',
-  },
-];
 ---
 
 <PageLayout
@@ -158,7 +125,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="sexual-function" />
 </PageLayout>

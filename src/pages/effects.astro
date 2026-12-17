@@ -20,38 +20,6 @@ const faqs = [
     a: 'A general tan fades as pigment turns over, but focal hyperpigmentation — of moles or gums, for example — does not always fully resolve, and people with darker skin are more affected. Any new or changing mole warrants review by a clinician.',
   },
 ];
-
-const references = [
-  {
-    authors: 'US FDA.',
-    title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'Label, NDA 210557.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf',
-  },
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Nasti TH, Timares L.',
-    title:
-      'MC1R, eumelanin and pheomelanin: their role in determining the susceptibility to skin cancer.',
-    source: 'Photochem Photobiol. 91(1):188–200.',
-    year: '2015',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4299862/',
-  },
-  {
-    authors: 'American College of Clinical Pharmacy.',
-    title: 'FDA approves SCENESSE implant for erythropoietic protoporphyria.',
-    source: 'News (controlled-release dosing).',
-    year: '2019',
-    url: 'https://accp1.org/Members/ACCP1/5Publications_and_News/FDA-Approves-SCENESSE-Implant-Erythropoietic-Protoporphyria.aspx',
-  },
-];
 ---
 
 <PageLayout
@@ -158,7 +126,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="effects" />
 </PageLayout>

@@ -25,100 +25,6 @@ const faqs = [
     a: 'Several are in trials: PL-8177, an oral MC1R agonist for ulcerative colitis; PL-9643, a melanocortin eye drop for dry eye disease; resomelagon (AP1189), an oral biased MC1R/MC3R agonist tested in rheumatoid arthritis and kidney disease; and dersimelagon, an MC1R agonist studied in the fibrosis of systemic sclerosis.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Catania A, Gatti S, Colombo G, Lipton JM.',
-    title: 'Targeting melanocortin receptors as a novel strategy to control inflammation.',
-    source: 'Pharmacol Rev. 56(1):1–29.',
-    year: '2004',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15001661/',
-  },
-  {
-    authors: 'Wang W, Guo DY, Lin YJ, Tao YX.',
-    title: 'Melanocortin regulation of inflammation.',
-    source: 'Front Endocrinol (Lausanne). 10:683.',
-    year: '2019',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6794349/',
-  },
-  {
-    authors: 'Getting SJ, Allcock GH, Flower R, Perretti M.',
-    title:
-      'Natural and synthetic agonists of the melanocortin receptor type 3 possess anti-inflammatory properties.',
-    source: 'J Leukoc Biol. 69(1):98–104.',
-    year: '2001',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11200074/',
-  },
-  {
-    authors: 'Montero-Melendez T, Patel HB, Seed M, Nielsen S, Jonassen TEN, Perretti M.',
-    title: 'The melanocortin agonist AP214 exerts anti-inflammatory and proresolving properties.',
-    source: 'Am J Pathol. 179(1):259–269.',
-    year: '2011',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3123798/',
-  },
-  {
-    authors: 'Patel HB, Montero-Melendez T, Greco KV, Perretti M.',
-    title: 'Melanocortin receptors as novel effectors of macrophage responses in inflammation.',
-    source: 'Front Immunol. 2:41.',
-    year: '2011',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3342072/',
-  },
-  {
-    authors: 'Arnason BG, Berkovich R, Catania A, Lisak RP, Zaidi M.',
-    title:
-      'Mechanisms of action of adrenocorticotropic hormone and other melanocortins relevant to the clinical management of patients with multiple sclerosis.',
-    source: 'Mult Scler. 19(2):130–136.',
-    year: '2013',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3573675/',
-  },
-  {
-    authors: 'Palatin Technologies.',
-    title:
-      'Positive topline results from Phase 2 ulcerative colitis study of oral MC1R agonist PL-8177.',
-    source: 'Press release — Phase 2 UC topline (NCT05466890).',
-    year: '2025',
-    url: 'https://www.prnewswire.com/news-releases/palatin-announces-positive-topline-results-from-phase-2-ulcerative-colitis-uc-study-of-oral-melanocortin-1-receptor-agonist-pl8177-302413472.html',
-  },
-  {
-    authors: 'Kondo M, Suzuki T, Kawano Y, et al.',
-    title:
-      'Dersimelagon, a novel oral melanocortin 1 receptor agonist, demonstrates disease-modifying effects in preclinical models of systemic sclerosis.',
-    source: 'Arthritis Res Ther. 24(1):210.',
-    year: '2022',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36050717/',
-  },
-  {
-    authors: 'SynAct Pharma (ACR Convergence).',
-    title:
-      'Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.',
-    source: 'Conference abstract — Phase 2b RA (missed primary endpoint; subgroup signal).',
-    year: '2023',
-    url: 'https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/',
-  },
-  {
-    authors: 'US FDA / DailyMed.',
-    title:
-      'ACTHAR (repository corticotropin injection) prescribing information — labeled indications include acute exacerbations of multiple sclerosis in adults and symptomatic sarcoidosis.',
-    source: 'Label.',
-    year: '2024',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30',
-  },
-  {
-    authors: 'Wynn D, Goldstick L, Bauer W, et al.',
-    title:
-      'Results from a multicenter, randomized, double-blind, placebo-controlled study of repository corticotropin injection for multiple sclerosis relapse that did not adequately respond to corticosteroids.',
-    source: 'CNS Neurosci Ther. 28(3):364–371. NCT03126760; 35 randomized. Sponsor-supported.',
-    year: '2022',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8841301/',
-  },
-  {
-    authors: 'Bomback AS, Canetta PA, Beck LH Jr, Radhakrishnan J, Appel GB.',
-    title: 'Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel.',
-    source: 'Nephrol Dial Transplant. — clinical context for ACTH/corticotropin in membranous and related nephropathies.',
-    year: '2011',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/21292815/',
-  },
-];
 ---
 
 <PageLayout
@@ -296,7 +202,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="inflammation" />
 </PageLayout>

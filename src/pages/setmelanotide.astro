@@ -8,7 +8,6 @@ import CompoundGuide from '../components/CompoundGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import AppetiteSentence from '../components/fig/AppetiteSentence.astro';
 import KeyForOneLock from '../components/fig/KeyForOneLock.astro';
-import { setmelanotideApproval } from '../data/pipeline-changelog';
 
 const faqs = [
   {
@@ -31,66 +30,6 @@ const faqs = [
     q: 'What are the side effects of setmelanotide?',
     a: 'The most characteristic is skin darkening — the same MC1R pigment effect seen across melanocortin agonists. Others include injection-site reactions, nausea, diarrhea, and headache. Spontaneous penile erections can occur in males, and the label carries a warning about depression and suicidal ideation.',
   },
-];
-
-const references = [
-  {
-    authors: 'US FDA.',
-    title:
-      'FDA approves first treatment for weight management for people with certain rare genetic conditions.',
-    source: 'News release.',
-    year: '2020',
-    url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-weight-management-people-certain-rare-genetic-conditions',
-  },
-  {
-    authors: 'Markham A. / StatPearls.',
-    title: 'Setmelanotide.',
-    source: 'NCBI Bookshelf (NBK589641) — mechanism, indications, adverse effects.',
-    year: '2024',
-    url: 'https://www.ncbi.nlm.nih.gov/books/NBK589641/',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title:
-      'FDA approval of IMCIVREE (setmelanotide) for patients with acquired hypothalamic obesity.',
-    source: 'Press release.',
-    year: '2026',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title:
-      'Pivotal Phase 3 TRANSCEND trial meets primary endpoint with −19.8% placebo-adjusted BMI reduction (N=120).',
-    source: 'Sponsor announcement of the trial results.',
-    year: '2025',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-pivotal-phase-3-transcend-trial',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title:
-      'New England Journal of Medicine publication of Phase 3 TRANSCEND trial results in acquired hypothalamic obesity.',
-    source: 'Press release.',
-    year: '2026',
-    url: 'https://www.biospace.com/press-releases/rhythm-pharmaceuticals-announces-the-new-england-journal-of-medicine-publication-of-phase-3-transcend-trial-results-in-acquired-hypothalamic-obesity',
-  },
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source:
-      'Lancet Diabetes Endocrinol — pivotal genetic-obesity trials; 80% (POMC) and 45% (LEPR) achieved ≥10% weight loss at ~1 year. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-  {
-    authors: 'TRANSCEND investigators.',
-    title: 'Setmelanotide for the treatment of acquired hypothalamic obesity.',
-    source:
-      'N Engl J Med — the Phase 3 TRANSCEND trial: −16.5% BMI on setmelanotide vs +3.3% on placebo at 52 weeks (N=120). PMID 42418774.',
-    year: '2026',
-    url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2512275',
-  },
-  setmelanotideApproval,
 ];
 ---
 
@@ -246,7 +185,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="setmelanotide" />
 </PageLayout>

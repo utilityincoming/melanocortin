@@ -26,61 +26,6 @@ const faqs = [
     a: 'It is reasonable to mention, since clinicians increasingly know the association — but dosing is individualized and monitored regardless, and hair color is only a rough proxy for the underlying MC1R genotype. This page explains the science; it is not medical advice.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Liem EB, Lin CM, Suleman MI, et al.',
-    title: 'Anesthetic requirement is increased in redheads.',
-    source: 'Anesthesiology. 101(2):279–283.',
-    year: '2004',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15277908/',
-  },
-  {
-    authors: 'Liem EB, Joiner TV, Tsueda K, Sessler DI.',
-    title: 'Increased sensitivity to thermal pain and reduced subcutaneous lidocaine efficacy in redheads.',
-    source: 'Anesthesiology. 102(3):509–514.',
-    year: '2005',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15731586/',
-  },
-  {
-    authors: 'Mogil JS, Wilson SG, Chesler EJ, et al.',
-    title:
-      'The melanocortin-1 receptor gene mediates female-specific mechanisms of analgesia in mice and humans.',
-    source: 'Proc Natl Acad Sci USA. 100(8):4867–4872.',
-    year: '2003',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/12663858/',
-  },
-  {
-    authors: 'Mogil JS, Ritchie J, Smith SB, et al.',
-    title: 'Melanocortin-1 receptor gene variants affect pain and mu-opioid analgesia in mice and humans.',
-    source: 'J Med Genet. 42(7):583–587.',
-    year: '2005',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15994880/',
-  },
-  {
-    authors: 'Binkley CJ, Beacham A, Neace W, Gregg RG, Liem EB, Sessler DI.',
-    title:
-      'Genetic variations associated with red hair color and fear of dental pain, anxiety regarding dental care and avoidance of dental care.',
-    source: 'J Am Dent Assoc. 140(7):896–905.',
-    year: '2009',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/19571053/',
-  },
-  {
-    authors: 'Robinson KC, Kemény LV, Fell GL, et al.',
-    title: 'Reduced MC4R signaling alters nociceptive thresholds associated with red hair.',
-    source: 'Sci Adv. 7(14):eabd1310.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33811065/',
-  },
-  {
-    authors: 'Augustinsson A, Franze E, Almqvist M, et al.',
-    title:
-      'Red-haired people’s altered responsiveness to pain, analgesics, and hypnotics: myth or fact? — a narrative review.',
-    source: 'J Pers Med. 14(6):583.',
-    year: '2024',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/38929804/',
-  },
-];
 ---
 
 <PageLayout
@@ -201,7 +146,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="mc1r-pain" />
 </PageLayout>

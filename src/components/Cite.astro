@@ -1,8 +1,17 @@
 ---
+// In-text citation marker. The number is the position in this page's list in
+// src/data/citations.ts; a number past the end of that list fails the build.
+import { citations } from '../data/citations';
+
 interface Props {
   n: number;
 }
 const { n } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const count = citations[path]?.length ?? 0;
+if (!Number.isInteger(n) || n < 1 || n > count) {
+  throw new Error(`Cite: ${path} cites [${n}] but src/data/citations.ts lists ${count} references for it`);
+}
 ---
 
 <sup class="font-serif text-[0.72em] font-semibold"

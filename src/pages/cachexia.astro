@@ -27,30 +27,6 @@ const faqs = [
     a: 'Precisely opposite, through the same receptor. In genetic obesity the MC4R pathway is under-driven and setmelanotide, an agonist, turns it back up to restrain appetite. In cachexia the pathway is over-driven and the goal is an antagonist to turn it down and restore appetite. One receptor, two diseases, opposite drugs.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Marks DL, Ling N, Cone RD.',
-    title: 'Role of the central melanocortin system in cachexia.',
-    source: 'Cancer Res. 61(4):1432–1438 — the foundational demonstration that MC4R signaling drives wasting. PMID 11245447.',
-    year: '2001',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11245447/',
-  },
-  {
-    authors: 'Fearon K, Strasser F, Anker SD, et al.',
-    title: 'Definition and classification of cancer cachexia: an international consensus.',
-    source: 'Lancet Oncol. 12(5):489–495 — the consensus clinical definition. PMID 21296615.',
-    year: '2011',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/21296615/',
-  },
-  {
-    authors: 'Baracos VE, Martin L, Korc M, Guttridge DC, Fearon KCH.',
-    title: 'Cancer-associated cachexia.',
-    source: 'Nat Rev Dis Primers. 4:17105 — mechanisms, inflammation, and the wasting phenotype. PMID 29345251.',
-    year: '2018',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/29345251/',
-  },
-];
 ---
 
 <PageLayout
@@ -163,7 +139,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="cachexia" />
 </PageLayout>

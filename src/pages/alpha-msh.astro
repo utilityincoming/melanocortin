@@ -29,46 +29,6 @@ const faqs = [
     a: 'At the appetite receptors MC3R and MC4R, α-MSH is countered by AgRP, the "hunger peptide," which acts as an antagonist and inverse agonist. In the skin, the agouti protein (ASIP) blocks α-MSH at MC1R, switching pigment production from dark eumelanin toward red-yellow pheomelanin. Melanocortin tone is always this push–pull between an activator and its brake.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Journal of Molecular Medicine.',
-    title: 'α-Melanocyte-stimulating hormone: production and degradation.',
-    source: 'Review of α-MSH synthesis from POMC and its rapid enzymatic turnover.',
-    year: '2010',
-    url: 'https://link.springer.com/article/10.1007/s00109-010-0651-0',
-  },
-  {
-    authors: 'Open-access review (PMC).',
-    title:
-      'Alpha-melanocyte stimulating hormone (α-MSH): biology, clinical relevance and implication in melanoma.',
-    source: 'Comprehensive review of α-MSH biology, receptor targets, and pigment signaling.',
-    year: '2023',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10463388/',
-  },
-  {
-    authors: 'Neuroendocrinology (Karger).',
-    title:
-      'Alpha-Melanocyte-Stimulating Hormone–Mediated Appetite Regulation in the Central Nervous System.',
-    source: 'Review of the arcuate POMC → α-MSH → MC4R satiety pathway.',
-    year: '2023',
-    url: 'https://karger.com/nen/article/113/9/885/836595/Alpha-Melanocyte-Stimulating-Hormone-Mediated',
-  },
-  {
-    authors: 'Eves PC, MacNeil S, Haycock JW.',
-    title: 'α-Melanocyte stimulating hormone, inflammation and human melanoma.',
-    source: 'Peptides. 27(2):444–52.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16274844/',
-  },
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–749.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-];
 ---
 
 <PageLayout
@@ -228,7 +188,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="alpha-msh" />
 </PageLayout>

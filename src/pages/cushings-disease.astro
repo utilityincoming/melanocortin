@@ -29,47 +29,6 @@ const faqs = [
     a: 'Not an approved one. An investigational MC2R antagonist that blocks ACTH at the adrenal has been tested in small, short, open-label cohorts. The first-line treatment for Cushing’s disease is surgery to remove the pituitary tumor, and existing medicines act at other points in the pathway.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Fleseriu M, Auchus R, Bancos I, Ben-Shlomo A, et al.',
-    title: 'Consensus on diagnosis and management of Cushing’s disease: a guideline update.',
-    source: 'Lancet Diabetes Endocrinol. 9(12):847–875.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/34687601/',
-  },
-  {
-    authors: 'Lacroix A, Feelders RA, Stratakis CA, Nieman LK.',
-    title: 'Cushing’s syndrome.',
-    source: 'Lancet. 386(9996):913–927.',
-    year: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26004339/',
-  },
-  {
-    authors: 'Isidori AM, Kaltsas GA, Pozza C, et al.',
-    title:
-      'The ectopic adrenocorticotropin syndrome: clinical features, diagnosis, management, and long-term follow-up.',
-    source: 'J Clin Endocrinol Metab. 91(2):371–377.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16303835/',
-  },
-  {
-    authors: 'Reincke M, Albani A, Assie G, et al.',
-    title:
-      'Corticotroph tumor progression after bilateral adrenalectomy (Nelson’s syndrome): systematic review and expert consensus recommendations.',
-    source: 'Eur J Endocrinol. 184(3):P1–P16.',
-    year: '2021',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33444221/',
-  },
-  {
-    authors: 'Crinetics Pharmaceuticals.',
-    title:
-      'Crinetics announces positive initial findings at ENDO 2024 for atumelnant in two ongoing, open-label studies for the treatment of congenital adrenal hyperplasia (CAH) and ACTH-dependent Cushing’s syndrome (ADCS).',
-    source: 'Company press release — an interested-party source for the first small cohort.',
-    year: '2024',
-    url: 'https://www.biospace.com/crinetics-announces-positive-initial-findings-at-endo-2024-for-atumelnant-in-two-ongoing-open-label-studies-for-the-treatment-of-congenital-adrenal-hyperplasia-cah-and-acth-dependent-cushing-s-syndrome-adcs',
-  },
-];
 ---
 
 <PageLayout
@@ -201,7 +160,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="cushings-disease" />
 </PageLayout>

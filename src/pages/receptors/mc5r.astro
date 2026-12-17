@@ -34,97 +34,6 @@ const faqs = [
     a: 'Its messenger RNA appears in a very wide range of tissues, which long obscured a single core function, and its human physiology is still being mapped. The clearest role — exocrine secretion — comes largely from mouse knockouts; the metabolic and immune roles are more recent and less settled. Its structure was not solved until 2023.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Chen W, Kelly MA, Opitz-Araya X, et al.',
-    title:
-      'Exocrine gland dysfunction in MC5-R-deficient mice: evidence for coordinated regulation of exocrine gland function by melanocortin peptides.',
-    source: 'Cell. 91(6):789–98.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/9413988/',
-  },
-  {
-    authors: 'Xu Y, Guan X, Zhou R, Gong R.',
-    title: 'Melanocortin 5 receptor signaling pathway in health and disease.',
-    source: 'Cell Mol Life Sci. 77(19):3831–40.',
-    year: '2020',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7511443/',
-  },
-  {
-    authors: 'Chhajlani V, Muceniece R, Wikberg JE.',
-    title: 'Molecular cloning of a novel human melanocortin receptor.',
-    source: 'Biochem Biophys Res Commun. 195(2):866–73.',
-    year: '1993',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8396929/',
-  },
-  {
-    authors: 'Hatta N, Dixon C, Ray AJ, et al.',
-    title: 'Expression, candidate gene, and population studies of the melanocortin 5 receptor.',
-    source: 'J Invest Dermatol. 116(4):564–70.',
-    year: '2001',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11286624/',
-  },
-  {
-    authors: 'Zhang L, Li WH, Anthonavage M, Eisinger M.',
-    title: 'Melanocortin-5 receptor: a marker of human sebocyte differentiation.',
-    source: 'Peptides. 27(2):413–20.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/16309786/',
-  },
-  {
-    authors: 'Eisinger M, Li WH, Anthonavage M, et al.',
-    title:
-      'A melanocortin receptor 1 and 5 antagonist inhibits sebaceous gland differentiation and the production of sebum-specific lipids.',
-    source: 'J Dermatol Sci. 63(1):23–32.',
-    year: '2011',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/21602033/',
-  },
-  {
-    authors: 'An JJ, Rhee Y, Kim SH, et al.',
-    title: 'Peripheral effect of α-melanocyte-stimulating hormone on fatty acid oxidation in skeletal muscle.',
-    source: 'J Biol Chem. 282(5):2862–70.',
-    year: '2007',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17127674/',
-  },
-  {
-    authors: 'Enriori PJ, Chen W, Garcia-Rudaz MC, et al.',
-    title: 'α-Melanocyte stimulating hormone promotes muscle glucose uptake via melanocortin 5 receptors.',
-    source: 'Mol Metab. 5(10):807–22.',
-    year: '2016',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5034615/',
-  },
-  {
-    authors: 'Rodrigues AR, Almeida H, Gouveia AM.',
-    title: 'Alpha-MSH signaling via melanocortin 5 receptor promotes lipolysis and impairs re-esterification in adipocytes.',
-    source: 'Biochim Biophys Acta. 1831(7):1267–75.',
-    year: '2013',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/24046867/',
-  },
-  {
-    authors: 'Lee DJ, Taylor AW.',
-    title:
-      'Both MC5r and A2Ar are required for protective regulatory immunity in the spleen of post-experimental autoimmune uveitis in mice.',
-    source: 'J Immunol. 191(8):4103–11.',
-    year: '2013',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3796047/',
-  },
-  {
-    authors: 'Feng W, Zhou Q, Chen X, et al.',
-    title:
-      'Structural insights into ligand recognition and subtype selectivity of the human melanocortin-3 and melanocortin-5 receptors.',
-    source: 'Cell Discov. 9:81.',
-    year: '2023',
-    url: 'https://www.nature.com/articles/s41421-023-00586-4',
-  },
-];
 ---
 
 <PageLayout
@@ -294,7 +203,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="receptors/mc5r" heading="Related peptides, conditions and tools" />
 </PageLayout>

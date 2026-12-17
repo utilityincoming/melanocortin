@@ -1,9 +1,10 @@
 ---
 import { rm718, stageLabel } from '../data/pipeline';
-import { rhythmQ1, setmelanotideApproval } from '../data/pipeline-changelog';
+import { rhythmQ1 } from '../data/pipeline-changelog';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
+import { citationNumber } from '../data/citations';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
@@ -29,63 +30,6 @@ const faqs = [
     q: 'What is the difference between an agonist and an antagonist?',
     a: 'An agonist turns a receptor on; an antagonist blocks it so the natural activator cannot. At MC4R, setmelanotide (agonist) signals fullness, while AgRP and the research compound SHU9119 (antagonists) do the reverse and drive hunger. Some blockers go further still: AgRP is an inverse agonist, pushing the receptor below its resting activity.',
   },
-];
-
-const references = [
-  {
-    authors: 'Cone RD.',
-    title: 'Studies on the physiological functions of the melanocortin system.',
-    source: 'Endocr Rev. 27(7):736–49.',
-    year: '2006',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17077189/',
-  },
-  {
-    authors: 'Harno E, Gali Ramamoorthy T, Coll AP, White A.',
-    title: 'POMC: The Physiological Power of Hormone Processing.',
-    source: 'Physiol Rev. 98(4):2381–2430.',
-    year: '2018',
-    url: 'https://journals.physiology.org/doi/full/10.1152/physrev.00024.2017',
-  },
-  {
-    authors: 'US FDA.',
-    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
-    source: 'FDA label (NDA 210797) — mechanism, indication, and dosing.',
-    year: '2019',
-    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
-  },
-  {
-    authors: 'US FDA.',
-    title:
-      'FDA approves first treatment for weight management for people with certain rare genetic conditions.',
-    source: 'News release (setmelanotide / IMCIVREE).',
-    year: '2020',
-    url: 'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-weight-management-people-certain-rare-genetic-conditions',
-  },
-  {
-    authors: 'US FDA / DailyMed.',
-    title: 'VYLEESI (bremelanotide injection) prescribing information.',
-    source: 'Label, NDA 210557.',
-    year: '2019',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9',
-  },
-  {
-    authors: 'Clément K, van den Akker E, Argente J, et al.',
-    title:
-      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
-    source: 'Lancet Diabetes Endocrinol. PMID 33137293.',
-    year: '2020',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title:
-      'Oral MC4R agonist bivamelagon achieved statistically significant, clinically meaningful BMI reductions in a placebo-controlled Phase 2 trial in acquired hypothalamic obesity.',
-    source: 'Press release — SIGNAL Phase 2 topline.',
-    year: '2025',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-oral-mc4r-agonist-bivamelagon',
-  },
-  rhythmQ1,
-  setmelanotideApproval,
 ];
 ---
 
@@ -220,7 +164,7 @@ const references = [
         <tr class="border-b border-[var(--border)]">
           <td class="py-2 pr-4 font-medium text-[var(--text)]"><a href="/pipeline#stage-rm-718">RM-718</a></td>
           <td class="py-2 pr-4 text-[var(--text)]">Subcutaneous (weekly)</td>
-          <td class="py-2 pr-4 text-[var(--text)]">{stageLabel(rm718)}, Part C (May 2026)<Cite n={references.indexOf(rhythmQ1) + 1} /></td>
+          <td class="py-2 pr-4 text-[var(--text)]">{stageLabel(rm718)}, Part C (May 2026)<Cite n={citationNumber(Astro.url.pathname, rhythmQ1.url)} /></td>
           <td class="py-2 text-[var(--text)]"><a href="/hypothalamic-obesity">{rm718.indication}</a></td>
         </tr>
         <tr>
@@ -290,7 +234,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="melanocortin-agonists" />
 </PageLayout>

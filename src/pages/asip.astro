@@ -35,95 +35,6 @@ const faqs = [
     a: 'No. In dogs the dominant black coat is caused by a β-defensin, a protein previously known only from innate immunity, which binds MC1R with high affinity and overrides the agouti system. Human β-defensin 3 does the same in cultured human melanocytes. ASIP is the classic brake, but not the only one.',
   },
 ];
-
-const references = [
-  {
-    authors: 'Bultman SJ, Michaud EJ, Woychik RP.',
-    title: 'Molecular characterization of the mouse agouti locus.',
-    source: 'Cell. 71(7):1195–204.',
-    year: '1992',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/1473152/',
-  },
-  {
-    authors: 'Miller MW, Duhl DM, Vrieling H, et al.',
-    title:
-      'Cloning of the mouse agouti gene predicts a secreted protein ubiquitously expressed in mice carrying the lethal yellow mutation.',
-    source: 'Genes Dev. 7(3):454–67.',
-    year: '1993',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8449404/',
-  },
-  {
-    authors: 'Lu D, Willard D, Patel IR, et al.',
-    title: 'Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor.',
-    source: 'Nature. 371(6500):799–802.',
-    year: '1994',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/7935841/',
-  },
-  {
-    authors: 'Fan W, Boston BA, Kesterson RA, Hruby VJ, Cone RD.',
-    title: 'Role of melanocortinergic neurons in feeding and the agouti obesity syndrome.',
-    source: 'Nature. 385(6612):165–8.',
-    year: '1997',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/8990120/',
-  },
-  {
-    authors: 'He L, Gunn TM, Bouley DM, et al.',
-    title: 'A biochemical function for attractin in agouti-induced pigmentation and obesity.',
-    source: 'Nat Genet. 27(1):40–7.',
-    year: '2001',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11137996/',
-  },
-  {
-    authors: 'McNulty JC, Jackson PJ, Thompson DA, et al.',
-    title: 'Structures of the agouti signaling protein.',
-    source: 'J Mol Biol. 346(4):1059–70.',
-    year: '2005',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/15701517/',
-  },
-  {
-    authors: 'Swope VB, Jameson JA, McFarland KL, et al.',
-    title:
-      'Defining MC1R regulation in human melanocytes by its agonist α-melanocortin and antagonists agouti signaling protein and β-defensin 3.',
-    source: 'J Invest Dermatol. 132(9):2255–62.',
-    year: '2012',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/22572817/',
-  },
-  {
-    authors: 'Candille SI, Kaelin CB, Cattanach BM, et al.',
-    title: 'A β-defensin mutation causes black coat color in domestic dogs.',
-    source: 'Science. 318(5855):1418–23.',
-    year: '2007',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/17947548/',
-  },
-  {
-    authors: 'Kanetsky PA, Swoyer J, Panossian S, et al.',
-    title: 'A polymorphism in the agouti signaling protein gene is associated with human pigmentation.',
-    source: 'Am J Hum Genet. 70(3):770–5.',
-    year: '2002',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/11833005/',
-  },
-  {
-    authors: 'Sulem P, Gudbjartsson DF, Stacey SN, et al.',
-    title: 'Two newly identified genetic determinants of pigmentation in Europeans.',
-    source: 'Nat Genet. 40(7):835–7.',
-    year: '2008',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/18488028/',
-  },
-  {
-    authors: 'Gudbjartsson DF, Sulem P, Stacey SN, et al.',
-    title: 'ASIP and TYR pigmentation variants associate with cutaneous melanoma and basal cell carcinoma.',
-    source: 'Nat Genet. 40(7):886–91.',
-    year: '2008',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/18488027/',
-  },
-  {
-    authors: 'Kempf E, Landgraf K, Stein R, et al.',
-    title: 'Aberrant expression of agouti signaling protein (ASIP) as a cause of monogenic severe childhood obesity.',
-    source: 'Nat Metab. 4(12):1697–712.',
-    year: '2022',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/36536132/',
-  },
-];
 ---
 
 <PageLayout
@@ -299,7 +210,7 @@ const references = [
 
   <FAQ items={faqs} />
 
-  <References items={references} />
+  <References />
 
   <RelatedPages slug="asip" />
 </PageLayout>

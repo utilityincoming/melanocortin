@@ -10,7 +10,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import { stageId, rm718, snapshotYear, stageLabel } from '../data/pipeline';
-import { pipelineChangelog, rhythmQ1 } from '../data/pipeline-changelog';
+import { pipelineChangelog } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const milestones = [...pipelineChangelog].sort((a, b) => b.date.localeCompare(a.date));
@@ -70,91 +70,6 @@ const faqs = [
   {
     q: 'What is an MC2R antagonist for?',
     a: 'Blocking ACTH at the adrenal. In congenital adrenal hyperplasia and ACTH-dependent Cushing’s syndrome, too much ACTH drives the adrenal to overproduce androgens or cortisol; an MC2R antagonist cuts that response at its receptor whatever the source of the ACTH. The Phase 3 CALM-CAH trial concerns congenital adrenal hyperplasia. The Cushing’s program has separate early cohort data.',
-  },
-];
-
-const references = [
-  {
-    authors: 'Prindle CR, Bennett TL, Rajewski BH, et al.',
-    title:
-      'The melanocortin receptors as targets for general obesity: contextualizing clinical failures and analyzing future perspectives.',
-    source: 'Front Endocrinol (Lausanne). 17:1797586.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/41907544/',
-  },
-  {
-    authors: 'Greenfield JR, Miller JW, Keogh JM, et al.',
-    title: 'Modulation of blood pressure by central melanocortinergic pathways.',
-    source: 'N Engl J Med. 360(1):44–52.',
-    year: '2009',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/19092146/',
-  },
-  {
-    authors: 'Rhythm Pharmaceuticals.',
-    title: 'FDA approval of setmelanotide for acquired hypothalamic obesity.',
-    source: 'Sponsor announcement of March 2026 label expansion and TRANSCEND results (N=142).',
-    year: '2026',
-    url: 'https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1',
-  },
-  {
-    authors: 'Dermatology Times.',
-    title: 'Dersimelagon NDA accepted by FDA with priority review for EPP, XLP.',
-    source: 'News report on the 2026 NDA acceptance and review timeline.',
-    year: '2026',
-    url: 'https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp',
-  },
-  {
-    authors: 'Srirangalingam U, Bruera D, Ayala A, et al.',
-    title:
-      'Once-daily oral atumelnant (CRN04894) induces rapid, substantial, and sustained reductions of androstenedione and 17-hydroxyprogesterone in adults with classical congenital adrenal hyperplasia: interim results from a 12-week, phase 2, open-label study.',
-    source: 'J Endocr Soc. 9(Suppl 1):bvaf149.272 (OR07-06).',
-    year: '2025',
-    url: 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490',
-  },
-  {
-    authors: 'Crinetics Pharmaceuticals.',
-    title: 'Crinetics announces first patient dosed in pivotal adult trial of atumelnant in congenital adrenal hyperplasia (CAH).',
-    source: 'Company announcement of the CALM-CAH Phase 3 trial.',
-    year: '2025',
-    url: 'https://web.archive.org/web/20260815093426/https://crinetics.com/press-releases/crinetics-announces-first-patient-dosed-in-pivotal-adult-trial-of-atumelnant-in-congenital-adrenal-hyperplasia-cah/',
-  },
-  {
-    authors: 'Seiler JL, Impastato AC, Zhang EX, et al.',
-    title: 'Dual activation of MC3R and MC4R drives weight loss and reduces food intake in male primates with obesity.',
-    source: 'Nat Commun. 17:4808.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42215442/',
-  },
-  {
-    authors: 'Palatin Technologies.',
-    title:
-      'Palatin announces MC4R agonist bremelanotide co-administered with GLP-1/GIP tirzepatide meets primary endpoint in Phase 2 obesity study.',
-    source: 'Company announcement of the BMT-801 topline results.',
-    year: '2025',
-    url: 'https://web.archive.org/web/20261121102009/https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/',
-  },
-  rhythmQ1,
-  {
-    authors: 'Dermatology Times.',
-    title: 'Clinuvel completes enrollment in Phase III afamelanotide vitiligo trial.',
-    source: 'News report on the CUV105 trial.',
-    year: '2025',
-    url: 'https://www.dermatologytimes.com/view/clinuvel-completes-enrollment-in-phase-iii-afamelanotide-vitiligo-trial',
-  },
-  {
-    authors: 'Shi J, Xiong J, Hao C, et al.',
-    title: 'MC4R antagonists: a promising new hope for the treatment of cachexia and wasting diseases.',
-    source: 'Pharmazie. 81(1–4):51802.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42057680/',
-  },
-  {
-    authors: 'Tao YX, Ji RL.',
-    title:
-      'Small molecule ligands for the melanocortin-4 receptor: pharmacology, biased signaling, and pharmacoperone potential.',
-    source: 'Mol Cell Endocrinol. 621:112876.',
-    year: '2026',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/42508632/',
   },
 ];
 ---
@@ -420,7 +335,7 @@ const references = [
     <ClinicalGuideLink guide="therapeutics" />
     <FAQ items={faqs} />
 
-    <References items={references} />
+    <References />
 
     <RelatedPages slug="pipeline" />
     </div>
