@@ -132,16 +132,6 @@ export function buildLigands(): LigandView[] {
   });
 }
 
-/** Spectrum order: most selective first; single-value ligands last. */
-export function bySelectivity(ligands: LigandView[]): LigandView[] {
-  return [...ligands].sort((a, b) => {
-    if (!a.window && !b.window) return 0;
-    if (!a.window) return 1;
-    if (!b.window) return -1;
-    return b.window - a.window;
-  });
-}
-
 // ── Per-receptor view: who binds a given receptor, and who is selective FOR it ──
 
 export interface ReceptorLigand {

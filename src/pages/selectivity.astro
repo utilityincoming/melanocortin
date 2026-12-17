@@ -8,12 +8,13 @@ import Byline from '../components/Byline.astro';
 import FAQ from '../components/FAQ.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import SelectivityFingerprint from '../components/SelectivityFingerprint.astro';
-import { buildLigands, bySelectivity } from '../data/selectivity';
+import { buildLigands } from '../data/selectivity';
 import { receptorIds, receptorTag } from '../data/ligands';
 import { serializeJsonLd } from '../lib/editorial';
 
 const ligands = buildLigands();
-const spectrum = bySelectivity(ligands);
+const matched = ligands.filter(l => l.window);
+const other = ligands.filter(l => !l.window);
 const defaultId = 'bremelanotide'; // a clean, high-window example to open on
 
 const faqs = [
@@ -37,7 +38,7 @@ const faqs = [
 
 // The visualizer is a derived view of the binding matrix; describe it as a
 // Dataset that names its source so the two read as one citable data asset.
-const nMatched = ligands.filter((l) => l.window > 0).length;
+const nMatched = matched.length;
 const datasetLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
@@ -68,63 +69,63 @@ const datasetLd = {
   ]}
 >
   <section class="mx-auto max-w-3xl px-6 py-16">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Binding profiles · MC1R–MC5R</p>
     <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
-      The selectivity visualizer
+      Receptor selectivity
     </h1>
     <p class="page-lede">
-      The selectivity visualizer is a comparison tool for ligand measurements at the five melanocortin receptors.
-      The <strong class="font-semibold">selectivity window</strong> is the ratio between
-      the strongest two human Kᵢ measurements in a matched panel.
+      The selectivity visualizer compares binding measurements across five melanocortin receptors.
+      {nMatched} of {ligands.length} ligands have a matched human Kᵢ panel.
     </p>
     <Byline title="The selectivity visualizer" updated="2026" visualization />
-  <KeyTakeaways items={[
-    ['/binding-matrix', 'Measurements retain the receptor species and assay endpoint.'],
-    ['/selectivity/acth', 'The ACTH profile includes a mouse MC2R measurement.'],
-    ['/selectivity/setmelanotide', 'A matched panel supports a fold comparison for setmelanotide.'],
-  ]} />
-    <AssayGloss />
-
-    <!-- Ligand selector -->
-    <div class="not-prose mt-8 border-t border-[var(--border)] pt-5 print:hidden">
-      <p class="text-sm font-medium">Choose a ligand</p>
+    <div id="sv-picker" role="group" aria-label="Choose a ligand">
+      <h2 id="section-the-selectivity-spectrum" class="font-serif text-xl font-semibold">Matched panels</h2>
+      <p class="my-2 text-sm">Each window compares the two lowest Kᵢ values within one study. The studies used different assays.</p>
       <noscript>
-        <ul class="mt-2 flex flex-wrap gap-3">
-          {ligands.map(l => <li><a class="quiet" href={`#fig-selectivity-${l.id}`}>{l.name}</a></li>)}
-        </ul>
+        <div class="flex flex-wrap gap-3">
+          {matched.map(l => <a class="quiet" href={`#fig-selectivity-${l.id}`}>{l.name}</a>)}
+        </div>
       </noscript>
-      <div id="sv-picker" class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Choose a ligand">
-        {
-          ligands.map((l) => (
-            <button
-              type="button"
-              class="sv-pick"
-              data-view-param="ligand"
-              value={l.id}
-              aria-controls={`fig-selectivity-${l.id}`}
-              data-pick={l.id}
-              aria-pressed={l.id === defaultId ? 'true' : 'false'}
-            >
-              {l.name}
-            </button>
-          ))
-        }
+      {matched.map(l => (
+        <button type="button" class="sv-srow" data-view-param="ligand" value={l.id}
+          data-pick={l.id} aria-controls={`fig-selectivity-${l.id}`} aria-pressed={l.id === defaultId}>
+          <span class="font-serif text-lg">{l.name}</span>
+          <span class="text-sm">{l.primary} over {l.secondRid}</span>
+          <strong class="font-mono">{l.windowDisplay}</strong>
+        </button>
+      ))}
+      <a class="quiet my-3 inline-block text-sm sv-interactive" href={`?compare=${matched.map(l => l.id).join(',')}#assay-records`}>Inspect both studies ↓</a>
+      <h2 class="mt-4 font-serif text-xl font-semibold">Profiles without a matched panel</h2>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <noscript>
+          <div class="flex flex-wrap gap-3">
+            {other.map(l => <a class="quiet" href={`#fig-selectivity-${l.id}`}>{l.name}</a>)}
+          </div>
+        </noscript>
+        {other.map(l => (
+          <button type="button" class="sv-pick" data-view-param="ligand" value={l.id}
+            data-pick={l.id} aria-controls={`fig-selectivity-${l.id}`} aria-pressed="false">{l.name}</button>
+        ))}
       </div>
     </div>
-
-    <p id="sv-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-
+    <p id="sv-status" class="sr-only" role="status"></p>
+    <KeyTakeaways items={[
+      ['/binding-matrix', 'A smaller Kᵢ indicates tighter binding within the same assay.'],
+      ['/selectivity/setmelanotide', 'The window uses the two lowest Kᵢ values, even when other receptors are filtered out.'],
+      ['/selectivity/acth', 'The ACTH profile includes a mouse MC2R measurement and lacks a matched human panel.'],
+    ]} />
+    <h2 id="assay-records" class="mt-8 font-serif text-xl font-semibold">Assay records</h2>
     <StudyControls tool="selectivity" />
     <div tabindex="0" role="region" aria-label="Comparison records" class="overflow-x-auto">
       <table id="selectivity-values" data-default={defaultId} class="w-full text-left text-sm">
         <caption>Filtered records · full profiles follow for context</caption>
         <thead><tr><th scope="col">Ligand</th>{receptorIds.map(id => <th scope="col">{id}</th>)}</tr></thead>
-        <tbody>{bindingRows.map(row => (
-          <tr data-ligand={row.id} data-window={ligands.find(l => l.id === row.id)?.windowDisplay}>
+        <tbody>{bindingRows.map((row, index) => (
+          <tr data-ligand={row.id} data-window={ligands[index].windowDisplay.replace('×', '')} data-reference={ligands[index].primary} data-second={ligands[index].secondRid}>
             <th scope="row" data-value={row.name}>{row.name}</th>
-            {receptorIds.map(rid => {
+            {receptorIds.map((rid, column) => {
               const c = row.cells[rid];
-              return <td {...c ? recordAttributes(c) : {}}>
+              return <td data-relative={ligands[index].rows[column].relativeKi?.replace('×', '')} {...c ? recordAttributes(c) : {}}>
                 <div class="measurement">{c ? <a class="quiet" href={`/binding-matrix#cell-${row.id}-${rid}`}>
                   {c.param} {c.display} · {c.species ?? 'human'}</a> : 'Not cataloged'}</div>
               </td>;
@@ -134,8 +135,8 @@ const datasetLd = {
       </table>
     </div>
 
-    <!-- Fingerprint panels (one per ligand; only the active one is shown) -->
-    <div class="not-prose mt-6">
+    <!-- Keep full profiles alongside the filtered records. -->
+    <div class="profiles not-prose mt-6">
       {
         ligands.map((l) => (
           <div class="sv-slot" data-slot={l.id} data-active={l.id === defaultId || undefined}>
@@ -145,7 +146,7 @@ const datasetLd = {
                 href={`/selectivity/${l.id}`}
                 class="quiet"
               >
-                Open the dedicated {l.name} selectivity page →
+                {l.name} · measurements and sources →
               </a>
             </p>
           </div>
@@ -158,35 +159,13 @@ const datasetLd = {
       <span class="sv-interactive">Use “Cite this visualization” to copy a link to the selected ligand.</span>
     </p>
 
-    <!-- Selectivity spectrum -->
-    <div class="not-prose mt-10">
-      <h2 class="font-serif text-xl font-semibold tracking-tight">The selectivity spectrum</h2>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Available matched-panel comparisons appear first.{' '}
-        <span class="sv-interactive">Select any ligand to explore its assay records.</span>
-      </p>
-      <ul class="sv-spectrum mt-4 flex flex-col gap-1.5">
-        {
-          spectrum.map((l) => (
-            <li>
-              <button disabled type="button" class="sv-srow" data-pick={l.id} aria-pressed={l.id === defaultId ? 'true' : 'false'}>
-                <span class="sv-sname">{l.name}</span>
-                <span class={`sv-schip v-${l.verdict}`}>{l.verdictLabel}</span>
-                <span class="sv-sfold font-mono">{l.window ? l.windowDisplay : '—'}</span>
-                <span class="sv-starget font-mono">{l.primary ?? ''}</span>
-              </button>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <AssayGloss />
 
     <!-- By receptor -->
     <div class="not-prose mt-10">
-      <h2 class="font-serif text-xl font-semibold tracking-tight">Or start from a receptor</h2>
+      <h2 id="section-or-start-from-a-receptor" class="font-serif text-xl font-semibold tracking-tight">Browse by receptor</h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Flip the question around: for each of the five receptors, which ligands
-        bind it — and which ligands favor it in a matched panel.
+        Find every recorded ligand for a receptor and check which panels support a preference.
       </p>
       <div class="mt-4 grid gap-2 sm:grid-cols-2">
         {
@@ -237,8 +216,7 @@ const datasetLd = {
     .sv-slot:not([data-active]) { display: none; }
   }
   @media (scripting: none) {
-    #sv-picker, .sv-interactive { display: none; }
-    .sv-srow:disabled { cursor: default; }
+    #sv-picker button, .sv-interactive { display: none; }
     .sv-slot + .sv-slot { margin-top: 2rem; }
   }
   .sv-pick {
@@ -262,38 +240,27 @@ const datasetLd = {
     color: var(--accent-strong);
   }
 
-  .sv-spectrum { list-style: none; margin: 0; padding: 0; }
+  #sv-picker { margin-top: 2rem; }
   .sv-srow {
     display: grid;
-    grid-template-columns: 1fr auto 3.2rem 3rem;
-    align-items: center;
-    gap: 0.6rem;
+    grid-template-columns: 1fr 1fr auto;
     width: 100%;
+    align-items: baseline;
     text-align: left;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    background: var(--bg-elevated);
-    color: inherit;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid var(--border);
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
   }
-  .sv-srow:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .sv-sname { font-weight: 600; font-size: 0.9rem; }
-  .sv-schip {
-    justify-self: start;
-    font-size: 0.64rem;
-    font-weight: 600;
-    padding: 0.1rem 0.45rem;
-    border-radius: 9999px;
-    background: var(--bg-elevated);
-    color: var(--text-muted);
-    white-space: nowrap;
+  .sv-srow:hover, .sv-srow[aria-pressed="true"] { color: var(--accent-strong); background: var(--accent-soft); }
+  .sv-srow[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); }
+  .profiles { display: grid; gap: 1rem; }
+  @media (min-width: 68rem) {
+    .profiles:has([data-active] ~ [data-active]) {
+      margin-inline: calc((100% - min(92vw, 68rem)) / 2);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  .sv-schip.v-selective, .sv-schip.v-high { background: var(--accent-soft); color: var(--accent-strong); }
-  .sv-sfold { justify-self: end; font-size: 0.85rem; font-weight: 700; }
-  .sv-starget { justify-self: end; font-size: 0.72rem; color: var(--text-muted); }
-
+  #selectivity-values th:first-child { position: sticky; left: 0; background: var(--surface); }
   .prose-body a {
     color: var(--accent);
     text-decoration-line: underline;
@@ -318,7 +285,7 @@ const datasetLd = {
   .sv-rlink-tag { font-size: 0.72rem; color: var(--text-muted); }
   @media (max-width: 32rem) {
     .sv-srow { grid-template-columns: 1fr auto; }
-    .sv-sfold, .sv-starget { justify-self: start; }
+    .sv-srow strong { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   }
 </style>
 
@@ -326,69 +293,17 @@ const datasetLd = {
   import { assayView } from '../lib/assay-view';
   import { setToolQuery } from '../lib/tool-url';
 
-  const picks = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pick]'));
-  const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-slot]'));
-  const ids = new Set(slots.map((p) => p.dataset.slot!));
-
-  const defaultId = slots.find(slot => slot.hasAttribute('data-active'))!.dataset.slot!;
-
-  function pressed(id: string) {
-    picks.forEach((b) =>
-      b.setAttribute('aria-pressed', b.dataset.pick === id ? 'true' : 'false')
-    );
-  }
-
-  // Short summary from the spectrum row: name, verdict, fold window, target.
-  const status = document.getElementById('sv-status')!;
-  function announce(id: string) {
-    const row = document.querySelector<HTMLElement>(`.sv-srow[data-pick="${id}"]`);
-    const part = (cls: string) => row?.querySelector(cls)?.textContent?.trim() ?? '';
-    const fold = part('.sv-sfold');
-    const target = part('.sv-starget');
-    status.textContent = [
-      `${part('.sv-sname')} selected: ${part('.sv-schip')}`,
-      fold && fold !== '—' ? `${fold} window` : '',
-      target ? `strongest at ${target}` : '',
-    ].filter(Boolean).join(', ') + '.';
-  }
-
-  function show(id: string) {
-    if (!ids.has(id)) return;
-    slots.forEach((p) => {
-      p.toggleAttribute('data-active', p.dataset.slot === id);
-    });
-    pressed(id);
-  }
-
-  for (const b of picks) {
-    b.disabled = false;
-    b.addEventListener('click', () => {
-      const id = b.dataset.pick!;
-      if (!ids.has(id)) return;
-      setToolQuery({ ligand: id, compare:null, metric:null, min:null, max:null });
-      show(id);
-      announce(id);
-      if (b.classList.contains('sv-srow')) {
-        const figure = document.getElementById(`fig-selectivity-${id}`)!;
-        figure.focus({ preventScroll: true });
-        figure.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
-      }
-    });
-  }
-
-  function restoreView() {
-    const params = new URLSearchParams(window.location.search);
-    const figure = window.location.hash.match(/^#fig-selectivity-(.+)$/)?.[1];
-    const ligand = figure && ids.has(figure) ? figure : params.get('ligand');
-    show(ligand && ids.has(ligand) ? ligand : defaultId);
-  }
-  window.addEventListener('popstate', restoreView);
-  window.addEventListener('hashchange', restoreView);
-  restoreView();
   const table = document.querySelector<HTMLTableElement>('#selectivity-values')!;
   assayView(table, table.dataset.default);
-  const anchoredFigure = document.getElementById(window.location.hash.slice(1));
-  if (anchoredFigure?.id.startsWith('fig-selectivity-') && anchoredFigure.getClientRects().length) {
-    anchoredFigure.scrollIntoView();
+  const status = document.getElementById('sv-status')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('#sv-picker [data-pick]')) {
+    button.onclick = () => {
+      const id = button.value;
+      setToolQuery({ ligand:id, compare:null, metric:null, min:null, max:null });
+      status.textContent = button.innerText + ' selected.';
+      document.getElementById('fig-selectivity-' + id)?.focus();
+    };
   }
+  const anchor = document.getElementById(location.hash.slice(1));
+  if (anchor?.id.startsWith('fig-selectivity-')) anchor.scrollIntoView();
 </script>
