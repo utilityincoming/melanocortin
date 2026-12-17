@@ -3,7 +3,7 @@ import { missingRecord } from '../lib/record-labels';
 // The selectivity fingerprint for a single ligand: the readout (primary target,
 // window, verdict) and the MC1R–MC5R affinity bars. Shared by the /selectivity
 // hub (one per ligand) and the per-ligand pages at /selectivity/<id>.
-import { bindingRows, speciesKey, speciesMarker } from '../data/binding';
+import { assayNote, bindingRows, speciesKey, speciesMarker } from '../data/binding';
 import type { LigandView } from '../data/selectivity';
 
 interface Props {
@@ -16,6 +16,7 @@ interface Props {
 const { l, hidden = false, as = 'h2' } = Astro.props;
 const Name = as;
 const record = bindingRows.find(row => row.id === l.id);
+const reference = l.primary && record?.cells[l.primary];
 const sourceCount = new Set(Object.values(record?.cells ?? {}).flatMap(cell => [cell.pmid, ...cell.otherPmids ?? []])).size;
 const description = l.rows.map((row) => {
   if (!row.has) return `${row.rid} (${row.tag}): ${missingRecord}.`;
@@ -44,28 +45,24 @@ const description = l.rows.map((row) => {
   </div>
   <p class="mt-1 text-sm text-[var(--text-muted)]">{l.role}</p>
 
-  <div class="sv-readout mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-    <div>
-      <span class="sv-k">Strongest in matched panel</span>
-      <span class="sv-v font-mono">{l.primary ?? '—'}</span>
-      {l.primaryTag && <span class="sv-sub">{l.primaryTag}</span>}
+  {reference ? (
+    <div class="panel-report">
+      <p class="font-serif text-xl">{l.primary} over {l.secondRid} · <strong>{l.windowDisplay}</strong></p>
+      <p>Each Kᵢ is divided by the lowest Kᵢ in this panel ({l.primary}). The next lowest defines the window.</p>
+      <div class="ratios">
+        {l.rows.filter(r => r.relativeKi).map(r => (
+          <a href={`/binding-matrix#cell-${l.id}-${r.rid}`} aria-label={`${r.rid}, Kᵢ ${r.nm}, ${r.relativeKi} relative to ${l.primary}. View record`}>
+            {r.rid}<strong>{r.primary ? '1×' : r.relativeKi}</strong>
+          </a>
+        ))}
+      </div>
+      <p>{assayNote(reference)}{' '}
+        <a class="quiet" href={`https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/`}>PMID {reference.pmid}</a>
+      </p>
     </div>
-    <div>
-      <span class="sv-k">Selectivity window</span>
-      {l.window ? (
-        <>
-          <span class="sv-v font-mono">{l.windowDisplay}</span>
-          <span class="sv-sub">over {l.secondRid}</span>
-        </>
-      ) : (
-        <span class="sv-v font-mono">n/a</span>
-      )}
-    </div>
-    <span class={`sv-verdict v-${l.verdict} ${l.action === 'antagonist' ? 'is-anta' : ''}`}>
-      {l.verdictLabel}
-      {l.action === 'antagonist' ? ' · blocker' : ''}
-    </span>
-  </div>
+  ) : (
+    <p class="panel-report"><strong>No matched window.</strong> {l.limitation}</p>
+  )}
 
   <svg data-source-count={sourceCount} data-source-href={`/binding-matrix?ligand=${l.id}#binding-values`} id={`fig-fingerprint-${l.id}`} class="schematic affinity-chart" viewBox="0 0 400 260" role="img" aria-label={`${l.name} across MC1R–MC5R`}>
     <desc>{description}</desc>
@@ -103,22 +100,11 @@ const description = l.rows.map((row) => {
 </article>
 
 <style>
-  .sv-readout { font-size: 0.85rem; }
-  .sv-k { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
-  .sv-v { font-size: 1.05rem; font-weight: 700; }
-  .sv-sub { margin-left: 0.4rem; font-size: 0.72rem; color: var(--text-muted); }
-  .sv-verdict {
-    align-self: center;
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-  }
-  .sv-verdict.v-broad { background: var(--bg); color: var(--text-muted); }
-  .sv-verdict.is-anta { background: var(--bg); color: var(--text); }
-
+  .panel-report { margin-top: 1rem; font-size: .875rem; line-height: 1.55; }
+  .ratios { display: grid; grid-template-columns: repeat(4,1fr); margin-block: .75rem; }
+  .ratios a { border-block: 1px solid var(--border); padding: .5rem 0; color: var(--accent-strong); text-align: center; font-size: .8rem; }
+  .ratios a:hover { background: var(--accent-soft); }
+  .ratios strong { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
   .affinity-chart {
     margin-top: 1.25rem;
     border: 0;
