@@ -290,6 +290,25 @@ try {
   await page.goBack();
   await page.locator('#pair-agrp-MC3R a[tabindex="0"]').waitFor();
   assert.equal(await page.locator('.record-dot[tabindex="0"]').count(), 1);
+  await open('/selectivity');
+  await page.getByRole('link', { name: 'Inspect both studies' }).click();
+  await page.locator('#study input:checked').first().waitFor();
+  assert.equal(await page.locator('.sv-slot:visible').count(), 2);
+  const ratios = page.locator('.sv-slot:visible .ratios a');
+  assert.equal(await ratios.count(), 8);
+  assert.equal(await ratios.locator('strong').allTextContents().then(values => values.join(' ')),
+    '26× 209× 1× 68× 1.9× 4.8× 1× 205×');
+  assert.equal(await ratios.last().getAttribute('href'), '/binding-matrix#cell-setmelanotide-MC5R');
+  const [panelsFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const panelCsv = await (await import('node:fs/promises')).readFile(await panelsFile.path(), 'utf8');
+  assert.ok(panelCsv.includes('"MC4R","MC1R","205","Radioligand binding'));
+  assert.ok(panelCsv.includes('"MC4R","MC1R","26","Radioligand displacement'));
+  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 2);
+  await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
+  assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
+  assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
+  assert.match(await page.locator('.sv-slot:visible .panel-report').textContent(), /endpoints differ/);
+  await checkShare('/selectivity', '?ligand=asip');
   await open('/selectivity?ligand=acth#fig-selectivity-agrp');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
   await page.locator('.sv-srow[data-pick=setmelanotide]').press('Enter');
@@ -333,7 +352,10 @@ try {
   await page.selectOption('#binding-receptor', 'MC2R');
   await page.reload();
   assert.equal(await page.locator('#binding-values td:visible').count(), 1);
-  await page.locator('#cell-acth-MC2R').scrollIntoViewIfNeeded();
+  // Chromium can defer offscreen table layout until after scroll restoration.
+  const mouseRecord = page.locator('#cell-acth-MC2R .measurement');
+  await mouseRecord.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+  await mouseRecord.getByText(/Mouse receptor/).waitFor({state:'visible', timeout:5000});
   assert.match(await page.locator('#cell-acth-MC2R').innerText(), /0\.84 nM[\s\S]*Mouse receptor/);
   await checkShare('/binding-matrix', '?ligand=acth&receptor=MC2R');
   await open('/binding-matrix');
