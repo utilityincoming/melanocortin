@@ -146,6 +146,27 @@ try {
       else assert.ok(value.includes(expected) && !value.includes('?'));
     }
   };
+  await open('/system?utm_source=test');
+  const systemMap = page.locator('#system-map');
+  assert.equal(await systemMap.locator('.branch').count(), 5);
+  for (const [receptor, peptide, refs] of [
+    ['MC1R', 'a-msh', [1, 5]], ['MC2R', 'acth', [3, 6]], ['MC3R', 'g-msh', [7, 8]],
+    ['MC4R', 'a-msh', [1, 9]], ['MC5R', 'a-msh', [3, 10, 11]],
+  ]) {
+    const slug = receptor.toLowerCase();
+    const target = '#path-' + slug;
+    const section = page.locator(target);
+    assert.ok(await systemMap.locator(`a[href="${target}"]`).isVisible());
+    assert.ok(await section.locator(`a[href="/pomc#peptide-${peptide}"]`).isVisible());
+    assert.ok(await section.locator(`a[href="/receptors/${slug}"]`).isVisible());
+    assert.ok(await section.locator(`a[href="/explorer#pair-${peptide}-${receptor}"]`).isVisible());
+    for (const ref of refs) assert.ok(await section.locator(`sup a[href="#ref-${ref}"]`).isVisible());
+  }
+  await systemMap.locator('a[href="#path-mc3r"]').press('Enter');
+  await page.locator('#path-mc3r:target').waitFor({ state: 'visible' });
+  await checkShare('/system', '#path-mc3r');
+  await page.locator('#path-mc3r .pair').click();
+  await page.locator('#pair-g-msh-MC3R:target').waitFor({ state: 'visible' });
   await open('/pomc#tissue-controls');
   const pathway = page.locator('#pomc-detail article:visible');
   await page.locator('[data-node=b-msh]').click();
@@ -529,6 +550,12 @@ try {
   await plain.goto(new URL('/directory/#section-the-peptides', base).href);
   await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#page-search input').isVisible(), false);
+  await plain.goto(new URL('/system', base).href);
+  assert.equal(await plain.locator('.system-path:visible').count(), 5);
+  await plain.locator('#system-map a[href="#path-mc5r"]').click();
+  await plain.locator('#path-mc5r:target').waitFor({ state: 'visible' });
+  await plain.locator('#path-mc5r a[href="/pomc#peptide-a-msh"]').click();
+  await plain.locator('#peptide-a-msh:target').waitFor({ state: 'visible' });
   await plain.goto(new URL('/pomc', base).href);
   assert.equal(await plain.locator('#pomc-detail article:visible').count(), 11);
   assert.equal(await plain.locator('[data-context]:visible').count(), 2);
