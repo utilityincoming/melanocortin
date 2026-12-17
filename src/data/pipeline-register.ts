@@ -34,8 +34,8 @@ export const register = programs.map(program => {
   const evidence = [...(sources[id] ?? [])];
   if (milestone) evidence.push([milestone.source, milestone.sourceUrl]);
   if (!evidence.length) throw new Error('Missing pipeline evidence for ' + id);
-  const finding = program.phase === 'Early cohorts'
-    ? 'The sponsor reported initial open-label findings. CALM-CAH studies a different indication.'
+  const finding = program.source === '/cushings-disease'
+    ? 'The sponsor reported initial open-label findings in ACTH-dependent Cushing’s syndrome.'
     : program.entry.note;
   return { ...program, id, milestone, evidence, finding };
 }).sort((a, b) => b.order - a.order);

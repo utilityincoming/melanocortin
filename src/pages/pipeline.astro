@@ -1,4 +1,6 @@
 ---
+import PipelineRegister from '../components/PipelineRegister.astro';
+import { register } from '../data/pipeline-register';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import ClinicalGuideLink from '../components/ClinicalGuideLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -7,7 +9,7 @@ import FAQ from '../components/FAQ.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
-import { stageId, pipeline, rm718, snapshotYear, stageLabel, stages } from '../data/pipeline';
+import { stageId, rm718, snapshotYear, stageLabel } from '../data/pipeline';
 import { pipelineChangelog, rhythmQ1 } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -23,37 +25,25 @@ for (const entry of milestones) {
   }
 }
 
-const stageColor = ['var(--ui-line)', 'var(--ui-line)', 'var(--tier-mid)', 'var(--tier-late)', 'var(--success)'];
-
-
-for (const program of pipeline) {
-  const id = stageId(program.name);
-  if (anchorIds.has(id)) throw new Error(`Duplicate pipeline anchor: ${id}`);
-  anchorIds.add(id);
+for (const row of register) {
+  if (anchorIds.has(row.id)) throw new Error('Duplicate pipeline anchor: ' + row.id);
+  anchorIds.add(row.id);
 }
 
-const sorted = [...pipeline].sort((a, b) => {
-  const rank = (e: (typeof pipeline)[number]) =>
-    e.status === 'discontinued' ? 100 : 4 - e.stage;
-  return rank(a) - rank(b);
-});
-
-// Distribution for the headline bar (advancing categories + a balanced "paused").
 const counts = {
-  Approved: pipeline.filter((e) => e.status === 'approved').length,
-  'Phase 3': pipeline.filter((e) => e.status === 'active' && e.stage === 3).length,
-  'Phase 2': pipeline.filter((e) => e.status === 'active' && e.stage === 2).length,
-  'Early stage': pipeline.filter((e) => e.status === 'active' && e.stage <= 1).length,
-  Discontinued: pipeline.filter((e) => e.status === 'discontinued').length,
+  Approved: register.filter(p => p.order === 4).length,
+  'Phase 3': register.filter(p => p.order === 3).length,
+  'Phase 2': register.filter(p => p.order === 2).length,
+  'Early stage': register.filter(p => p.order === 0 || p.order === 1).length,
+  Discontinued: register.filter(p => p.order < 0).length,
 };
 const barColor: Record<string, string> = {
   Approved: 'var(--success)',
   'Phase 3': 'var(--tier-late)',
   'Phase 2': 'var(--tier-mid)',
   'Early stage': 'var(--ui-line)',
-  Discontinued: 'var(--color-ink-400)',
+  Discontinued: 'var(--warning)',
 };
-const total = Object.values(counts).reduce((a, b) => a + b, 0);
 const segments = Object.entries(counts).filter(([, n]) => n > 0);
 
 const faqs = [
@@ -79,7 +69,7 @@ const faqs = [
   },
   {
     q: 'What is an MC2R antagonist for?',
-    a: 'Blocking ACTH at the adrenal. In congenital adrenal hyperplasia and ACTH-dependent Cushing’s syndrome, too much ACTH drives the adrenal to overproduce androgens or cortisol; an MC2R antagonist cuts that response at its receptor whatever the source of the ACTH. Atumelnant, the first such drug, reduced adrenal androgens by up to roughly 80% in a Phase 2 study and is now in Phase 3.',
+    a: 'Blocking ACTH at the adrenal. In congenital adrenal hyperplasia and ACTH-dependent Cushing’s syndrome, too much ACTH drives the adrenal to overproduce androgens or cortisol; an MC2R antagonist cuts that response at its receptor whatever the source of the ACTH. The Phase 3 CALM-CAH trial concerns congenital adrenal hyperplasia. The Cushing’s program has separate early cohort data.',
   },
 ];
 
@@ -175,117 +165,41 @@ const references = [
   pageType="article"
   headline="The melanocortin pipeline"
 >
-  <section class="mx-auto max-w-3xl px-6 py-16">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Pipeline</p>
-    <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
-      The melanocortin pipeline
-    </h1>
-    <p class="page-lede">
-      The pipeline is a register of drug candidates grouped by receptor, indication and furthest
-      development stage. This {snapshotYear} snapshot includes approved agents for context
-      and discontinued programs that shaped the field. Expected dates reflect plans at the time of the cited reports.
-    </p>
-    <Byline title="The melanocortin pipeline" updated={snapshotYear} />
-  <KeyTakeaways items={[
-    [3, 'Rhythm reported US approval of setmelanotide for acquired hypothalamic obesity.'],
-    [4, 'The reported regulatory milestone for dersimelagon was acceptance of an application for review.'],
-    [6, 'Crinetics reported the start of a Phase 3 trial of atumelnant in congenital adrenal hyperplasia.'],
-  ]} />
-    <ClinicalGuideLink guide="therapeutics" />
-    <a href="#pipeline-changelog" class="quiet mt-3 inline-block text-sm">View the pipeline changelog ↓</a>
-
-    <!-- Distribution bar -->
-    <p class="mt-5"><a class="quiet" href="/compare">Compare compounds by target, indication and development stage →</a></p>
-    <div id="fig-program-distribution" class="not-prose mt-8">
-      <p class="chart-unit">Programs by stage or status (count). Early stage includes preclinical, Phase 1 and combined Phase 1/2 studies.</p>
-      <div class="flex h-4 overflow-hidden rounded-full">
-        {
-          segments.map(([label, n]) => (
-            <div
-              style={`width:${(n / total) * 100}%;background:${barColor[label]}`}
-              title={`${label}: ${n}`}
-            />
-          ))
-        }
+  <section class="mx-auto max-w-6xl px-6 py-8">
+    <div class="lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-14">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Clinical development · {snapshotYear}</p>
+        <h1 class="mt-3 font-serif text-4xl leading-tight font-semibold tracking-tight">The melanocortin pipeline</h1>
+        <p class="page-lede">The pipeline tracks melanocortin drug programs by target, indication and development stage. Each record pairs the reported stage with the evidence available for that use.</p>
+        <Byline title="The melanocortin pipeline" updated={snapshotYear} visualization />
       </div>
-      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--text-muted)]">
-        {
-          segments.map(([label, n]) => (
-            <li class="flex items-center gap-1.5">
-              <span class="inline-block h-2.5 w-2.5 rounded-full" style={`background:${barColor[label]}`} />
-              <span class="font-medium text-[var(--text)]">{n}</span> {label}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <!-- Stage axis -->
-    <div class="not-prose mt-10 hidden grid-cols-5 gap-1 sm:grid">
-      {
-        stages.map((s) => (
-          <span class="text-center font-mono text-[10px] uppercase tracking-wide text-[var(--text-muted)]">{s}</span>
-        ))
-      }
-    </div>
-
-    <!-- Agent ladders -->
-    <div id="fig-development-stages" class="not-prose mt-3 flex flex-col gap-3">
-      {
-        sorted.map((e) => (
-          <div id={stageId(e.name)} class={`rounded-lg border border-[var(--border)] p-4 ${e.status === 'discontinued' ? 'border-dashed' : ''}`}>
-            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <span class="font-medium">
-                {e.href ? (
-                  <a href={e.href} data-clinical-link="entry" class="quiet">{e.name}</a>
-                ) : (
-                  e.name
-                )}
-                <span class="ml-2 font-mono text-xs text-[var(--text-muted)]">{e.target}</span>
-              </span>
-              {
-                e.status === 'approved' ? (
-                  <span class="tier-badge" data-tier="approved">
-                    Approved {e.since}
-                  </span>
-                ) : e.status === 'discontinued' ? (
-                  <span class="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]">
-                    Discontinued
-                  </span>
-                ) : (
-                  <span class="tier-badge" data-tier={e.stage === 3 ? "late" : e.stage === 2 ? "mid" : "early"}>
-                    {stageLabel(e)}
-                  </span>
-                )
-              }
+      <div id="fig-program-distribution" class="mt-6 lg:mt-0">
+        <p class="mb-2 text-sm font-medium">Full snapshot · {register.length} entries</p>
+        {segments.map(([label, count]) => (
+          <div class="flex items-center gap-4 border-b border-[var(--border)] py-2">
+            <span class="w-28 text-sm">{label}</span>
+            <div class="flex flex-1 gap-1" aria-hidden="true">
+              {Array.from({length: count}, () => <span class="h-3 w-5 rounded-sm" style={`background:${barColor[label]}`} />)}
             </div>
-            <p class="mt-1 text-sm text-[var(--text-muted)]">
-              {e.indication} · <span class="italic">{e.sponsor}</span>
-              {e.note && <span> · {e.note}</span>}
-            </p>
-            <div class="mt-1 flex flex-wrap gap-x-4 text-xs leading-6">
-              <a class="quiet" aria-label={`Stage link for ${e.name}: ${stageLabel(e)}`} href={'#' + stageId(e.name)}>Stage link</a>
-              {e.milestone && <a class="quiet" href={'#' + e.milestone} aria-label={`Dated milestone for ${e.name}`}>Dated milestone</a>}
-            </div>
-            <div class="mt-3 flex gap-1" aria-hidden="true">
-              {
-                stages.map((_, i) => (
-                  <div
-                    class="h-2 flex-1 rounded-full"
-                    style={
-                      i <= e.stage
-                        ? `background:${e.status === 'discontinued' ? 'var(--color-ink-400)' : stageColor[i]}`
-                        : 'background:var(--border)'
-                    }
-                  />
-                ))
-              }
-            </div>
+            <span class="font-mono text-sm">{count}</span>
           </div>
-        ))
-      }
+        ))}
+        <p class="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">Early stage includes preclinical work, Phase 1, Phase 1/2 and early cohorts. Discontinued programs are counted separately.</p>
+        <nav aria-label="Pipeline shortcuts" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a class="quiet" href="#register">Find a program</a>
+          <a class="quiet" href="#pipeline-changelog">Dated milestones ({milestones.length})</a>
+          <a class="quiet" href="/compare">Compare programs</a>
+        </nav>
+        <p class="mt-4 text-sm text-[var(--text-muted)]">Latest entry · <a class="quiet underline" href={'#' + milestones[0].id}>{milestones[0].date} · {milestones[0].drug} · {milestones[0].milestone}</a></p>
+      </div>
     </div>
-
+    <KeyTakeaways items={[
+      [3, 'Rhythm reported US approval of setmelanotide for acquired hypothalamic obesity.'],
+      [4, 'The reported regulatory milestone for dersimelagon was acceptance of an application for review.'],
+      [6, 'Crinetics reported the start of a Phase 3 trial of atumelnant in congenital adrenal hyperplasia.'],
+    ]} />
+    <PipelineRegister />
+    <div class="mx-auto max-w-[45rem]">
     <p class="mt-8 text-sm leading-relaxed text-[var(--text-muted)]">
       Pipeline snapshot, <strong class="text-[var(--text)]">{snapshotYear}</strong>. Phases
       show the furthest stage reached. Enrollment and regulatory status may have
@@ -298,7 +212,7 @@ const references = [
       class="mt-12 scroll-mt-8 border-t border-[var(--border)] pt-8">
       <h2 id="pipeline-changelog-title" class="font-serif text-2xl font-semibold tracking-tight">Pipeline changelog</h2>
       <p class="mt-2 text-sm text-[var(--text-muted)]">
-        Each date refers to the event in the linked source for the indication shown.
+        This timeline covers the full register, independent of filters. Each date marks an event in the linked source.
         The {snapshotYear} snapshot lists selected milestones. It does not give a separate
         verification date for each program. Other programs may have changed since review.
       </p>
@@ -313,6 +227,7 @@ const references = [
               <p class="text-sm font-medium">{entry.indication}</p>
               <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{entry.summary}</p>
               <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <a class="quiet" href={'#' + register.find(p => p.milestone?.id === entry.id)!.id}>Program record</a>
                 <a data-study-source href={entry.sourceUrl} class="quiet">{entry.source}</a>
                 <a href={entry.href} class="quiet">{entry.drug} {entry.href.includes('#') ? 'background' : 'profile'} →</a>
               </p>
@@ -325,9 +240,7 @@ const references = [
     <div class="article-links mt-14 leading-relaxed [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:mt-1.5 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
       <h2>How to read the ladder</h2>
       <p>
-        Each bar shows the furthest stage an agent has reached, not where it is
-        enrolling today, so a drug that has filed for approval still sits at
-        Phase 3 until a regulator says yes. The same molecule can appear twice
+        Each entry shows the furthest stage reported for the listed use. A regulatory filing alone does not move a Phase 3 program into the approved group. The same molecule can appear twice
         when it is being developed for two unrelated diseases, because the
         evidence for one does not transfer to the other. Discontinued programs
         are kept rather than deleted: in this field the failures are as
@@ -504,10 +417,12 @@ const references = [
       </ul>
     </div>
 
+    <ClinicalGuideLink guide="therapeutics" />
     <FAQ items={faqs} />
 
     <References items={references} />
 
     <RelatedPages slug="pipeline" />
+    </div>
   </section>
 </BaseLayout>
