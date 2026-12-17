@@ -1,4 +1,5 @@
 ---
+import { pathways } from '../data/system-pathways';
 import SystemOverview from '../components/fig/SystemOverview.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
@@ -36,176 +37,263 @@ const references = [
     year: '2016',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4899099/',
   },
+  {
+    authors: 'US FDA.',
+    title: 'SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.',
+    source: 'FDA label (NDA 210797) — mechanism and indication.',
+    year: '2019',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf',
+  },
+  {
+    authors: 'Clark AJ, McLoughlin L, Grossman A.',
+    title: 'Familial glucocorticoid deficiency associated with point mutation in the adrenocorticotropin receptor.',
+    source: 'Lancet. 341(8843):461–2.',
+    year: '1993',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/8094489/',
+  },
+  {
+    authors: 'Ni XP, Pearce D, Butler AA, Cone RD, Humphreys MH.',
+    title: 'Genetic disruption of γ-melanocyte-stimulating hormone signaling leads to salt-sensitive hypertension in the mouse.',
+    source: 'J Clin Invest. 111(8):1251–8.',
+    year: '2003',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/12697744/',
+  },
+  {
+    authors: 'Lam BYH, Williamson A, Finer S, et al.',
+    title:
+      'MC3R links nutritional state to childhood growth and the timing of puberty.',
+    source: 'Nature. 599(7885):436–41.',
+    year: '2021',
+    url: 'https://www.nature.com/articles/s41586-021-04088-9',
+  },
+  {
+    authors: 'Clément K, van den Akker E, Argente J, et al.',
+    title:
+      'Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.',
+    source:
+      'Lancet Diabetes Endocrinol. PMID 33137293.',
+    year: '2020',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/',
+  },
+  {
+    authors: 'Chen W, Kelly MA, Opitz-Araya X, et al.',
+    title:
+      'Exocrine gland dysfunction in MC5-R-deficient mice: evidence for coordinated regulation of exocrine gland function by melanocortin peptides.',
+    source: 'Cell. 91(6):789–98.',
+    year: '1997',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9413988/',
+  },
+  {
+    authors: 'Zhang L, Li WH, Anthonavage M, Eisinger M.',
+    title: 'Melanocortin-5 receptor: a marker of human sebocyte differentiation.',
+    source: 'Peptides. 27(2):413–20.',
+    year: '2006',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16309786/',
+  },
+  {
+    authors: 'Ollmann MM, Wilson BD, Yang YK, et al.',
+    title: 'Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.',
+    source: 'Science. 278(5335):135–138.',
+    year: '1997',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9311920/',
+  },
+  {
+    authors: 'Tolle V, Low MJ.',
+    title:
+      'In vivo evidence for inverse agonism of agouti-related peptide in the central nervous system of POMC-deficient mice.',
+    source: 'Diabetes. 57(1):86–94.',
+    year: '2008',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/17909095/',
+  },
+  {
+    authors: 'Wang W, Guo DY, Lin YJ, Tao YX.',
+    title: 'Melanocortin regulation of inflammation.',
+    source: 'Front Endocrinol (Lausanne). 10:683.',
+    year: '2019',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6794349/',
+  },
+  {
+    authors: 'US FDA.',
+    title: 'VYLEESI (bremelanotide injection) prescribing information.',
+    source: 'Label, NDA 210557.',
+    year: '2019',
+    url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf',
+  },
 ];
 
 const faqs = [
   {
     q: 'What is the melanocortin system?',
-    a: 'A compact signaling system built from one gene. Pro-opiomelanocortin (POMC) is cut, tissue by tissue, into a family of short peptides (α-, β- and γ-MSH and ACTH) that act on five G-protein-coupled receptors, MC1R through MC5R, and are opposed by two natural antagonists, agouti and AgRP. Between them they regulate pigmentation, the cortisol stress axis, appetite and body weight, and inflammation.',
+    a: 'It is a <a href="#system-map">signaling network</a> in which peptides derived from proopiomelanocortin (POMC) act on five receptors.',
   },
   {
-    q: 'Why does one POMC gene produce so many different hormones?',
-    a: 'Because POMC is a prohormone cut by enzymes called prohormone convertases (chiefly PC1/3 and PC2), and different tissues carry different convertases. The same POMC molecule therefore yields different products depending on where it is processed: mostly ACTH in the anterior pituitary, but α-MSH and β-endorphin in the hypothalamus, skin and intermediate pituitary.',
+    q: 'Why can one POMC gene produce several hormones?',
+    a: 'The gene encodes a single precursor. Cells use different <a href="#section-one-gene-many-messages">processing enzymes</a> to release different peptides from it.',
   },
   {
-    q: 'What are agouti and AgRP, the system’s natural brakes?',
-    a: 'They are endogenous antagonists, which is rare: most signaling systems are only switched on by agonists. Agouti signaling protein (ASIP) blocks MC1R in the skin, shifting pigment toward pale pheomelanin. Agouti-related peptide (AgRP) blocks MC3R and MC4R in the brain and acts as an inverse agonist at MC4R, driving hunger against α-MSH’s satiety signal.',
+    q: 'What do agouti signaling protein and AgRP do?',
+    a: 'Both oppose melanocortin signaling. <a href="#section-the-brakes-agouti-and-agrp">ASIP acts at MC1R and AgRP at MC3R and MC4R</a>.',
   },
   {
-    q: 'What does the melanocortin system control in the body?',
-    a: 'Four main axes: pigmentation and UV tanning (α-MSH at MC1R), the cortisol stress axis (ACTH at MC2R), appetite and body weight (α-MSH versus AgRP at MC4R), and inflammation (MC1R and MC3R are broadly anti-inflammatory). Secretion, sodium and blood-pressure balance, sexual function and thermoregulation each carry a melanocortin contribution too.',
+    q: 'What does the melanocortin system regulate?',
+    a: 'Examples include <a href="#path-mc1r">pigmentation</a>, <a href="#path-mc2r">cortisol production</a> and <a href="#path-mc4r">appetite</a>. The same peptide can have different effects depending on which receptors a cell expresses.',
   },
 ];
----
 
+const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor));
+---
 <PageLayout
   title="The melanocortin system"
   seoTitle="How the melanocortin system works"
-  kicker="The whole map"
-  description="The melanocortin system is a family of peptides cut from one precursor, POMC, and the five receptors (MC1R–MC5R) that read them. Different tissues make different peptides, and the receptors translate those signals into changes in pigmentation, cortisol, appetite, and inflammation."
-  seoDescription="Follow POMC processing across tissues and see how its peptides signal through MC1R–MC5R to influence pigmentation, cortisol production and appetite."
-  thread="Everything else on this site is a detail of this one page — the system the body reuses to keep itself whole."
+  kicker="System overview"
+  description="The melanocortin system is a signaling network that regulates pigmentation, cortisol production and appetite. Peptides from a common precursor, POMC, act through five receptors in different tissues."
+  seoDescription="Trace POMC peptides through MC1R–MC5R to their effects in skin, adrenal glands and brain. Check the human and animal evidence for each pathway."
   updated="2026"
+  visualization
   about={[
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
     { name: 'Pro-opiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
   ]}
 >
-  <div slot="opening-figure">
+  <div slot="opening-figure" id="system-map">
     <SystemOverview />
-    <p class="mt-4 text-center text-sm"><a class="quiet" href="/pomc">Explore the POMC cleavage tree</a></p>
   </div>
   <KeyTakeaways items={[
-    [2, 'POMC processing generates several biologically active peptides.'],
-    [3, 'Five melanocortin receptors respond to different combinations of ligands.'],
-    [1, 'Their functions include pigmentation, adrenal steroid production and appetite control.'],
+    [2, 'The enzymes in a cell determine which peptides it can release from POMC.'],
+    [3, 'ACTH activates the adrenal receptor MC2R. The shorter MSH peptides cannot substitute for it.'],
+    [1, 'α-MSH acts through different receptors in pigment cells and in the brain.'],
   ]} />
 
+  <h2 id="section-what-the-system-does">What the system does</h2>
   <p>
-    The melanocortin system is one of biology's most economical signaling
-    arrangements — and that economy is exactly why it has become such fertile
-    ground for medicine. A single gene encodes a single precursor protein —
-    pro-opiomelanocortin, or POMC — which is then cut into a family of short
-    peptides. Those peptides act on five related receptors, are opposed by two
-    natural antagonists, and between them regulate processes as different as the
-    color of your hair, the cortisol released under stress, how much you eat,
-    and how inflammation resolves.<Cite n={1} /> The economy is the point: the same
-    molecular toolkit is reused across organs, with specificity coming not from
-    the messenger but from where it is made and which receptor receives it. Get
-    this one system, and a surprising slice of human physiology — and a
-    fast-growing shelf of drugs — comes with it.
+    Each pathway shows a peptide that can activate the receptor. A study of receptor loss
+    can establish a role for the receptor while leaving the contribution of each peptide unresolved.<Cite n={10} />
   </p>
 
-  <h2>One gene, many messages</h2>
-  <p>
-    POMC is a prohormone — a long, inert precursor that has to be cut to become
-    active. The cutting is done by enzymes called prohormone convertases,
-    chiefly PC1/3 and PC2, which snip the chain at specific pairs of basic amino
-    acids.<Cite n={2} /> Crucially, different tissues carry different convertases, so
-    the <em>same</em> POMC molecule yields <em>different</em> products depending on
-    where it is processed.<Cite n={4} />
-  </p>
-  <ul>
-    <li>
-      In the <strong>anterior pituitary</strong>, PC1/3 dominates. Processing
-      largely stops at adrenocorticotropic hormone (ACTH) and β-lipotropin.
-    </li>
-    <li>
-      In the <strong>hypothalamus</strong>, <strong>intermediate pituitary</strong>,
-      and <strong>skin</strong>, both PC1/3 and PC2 are present, so ACTH is cut
-      further into α-melanocyte-stimulating hormone (α-MSH), and β-lipotropin
-      into β-endorphin.<Cite n={2} />
-    </li>
-  </ul>
-  <aside class="aside-note">
-    <p>Why tissue matters</p>
-    <p>
-      ACTH is the dominant pituitary signal to the adrenal gland. Further
-      processing in the brain and skin produces α-MSH, a signal involved in
-      appetite and pigmentation.<Cite n={2} />
-    </p>
-  </aside>
+  <div class="pathways">
+    {ordered.map(({id,slug,ligand,receptor,label}) => (
+      <section class="system-path" id={id} tabindex="-1" aria-labelledby={id + '-title'}>
+        <div class="path-head">
+          <h3 id={id + '-title'}><a href={'#' + id}>{label}</a></h3>
+          <div class="steps">
+            <a href={`/pomc#peptide-${ligand.id}`} aria-label={`Trace ${ligand.name} from POMC`}>{ligand.name}</a>
+            <span aria-hidden="true">→</span>
+            <a href={`/receptors/${slug}`}>{receptor}</a>
+          </div>
+          <a class="pair quiet" href={`/explorer#pair-${ligand.id}-${receptor}`}>Receptor activity →</a>
+        </div>
+        <div class="evidence">
+          {receptor === 'MC1R' && <>
+            <p>In melanocytes, α-MSH activates MC1R and favors production of the brown-black pigment eumelanin.<Cite n={1} /></p>
+            <p>The US label for <a href="/afamelanotide">afamelanotide</a> specifies increased pain-free light exposure in adults with a history of phototoxic reactions from{' '}
+              <a href="/epp">erythropoietic protoporphyria</a>.<Cite n={5} /></p>
+          </>}
+          {receptor === 'MC2R' && <>
+            <p>Pituitary ACTH stimulates cortisol production in the adrenal cortex. MC2R requires the accessory protein{' '}
+              <a href="/glossary#mrap">MRAP</a> for normal signaling.<Cite n={3} /></p>
+            <p>In <a href="/familial-glucocorticoid-deficiency">familial glucocorticoid deficiency</a>,
+              variants in MC2R can impair the adrenal response even when circulating ACTH is high.<Cite n={6} /></p>
+          </>}
+          {receptor === 'MC3R' && <>
+            <p>In mice, disrupting γ-MSH signaling through MC3R led to high blood pressure on a high-salt diet.<Cite n={7} /></p>
+            <p>Human genetic studies address a different question. Reduced MC3R function was associated with slower growth and later puberty.<Cite n={8} /></p>
+          </>}
+          {receptor === 'MC4R' && <>
+            <p>In the brain, α-MSH activates MC4R in circuits that reduce food intake. <a href="/agrp">AgRP</a> opposes that signal.<Cite n={1} /></p>
+            <p>Single-arm trials studied the MC4R agonist <a href="/setmelanotide">setmelanotide</a> in people with severe obesity due to{' '}
+              <a href="/pomc-deficiency">POMC deficiency</a> or LEPR deficiency. Those trials do not establish efficacy for obesity in general.<Cite n={9} /></p>
+          </>}
+          {receptor === 'MC5R' && <>
+            <p>α-MSH can activate MC5R.<Cite n={3} />{' '}Mice lacking MC5R produced fewer sebaceous lipids and showed impaired water repellency.<Cite n={10} /></p>
+            <p>Researchers identified MC5R in differentiating human sebocytes. Receptor expression alone cannot establish how much it controls human sebum output.<Cite n={11} /></p>
+          </>}
+        </div>
+      </section>
+    ))}
+    <nav aria-label="Explore the system">
+      <a class="quiet" href="#system-map">↑ Back to the map</a>
+      <a class="quiet" href="/receptors#receptor-guide">Compare two receptors →</a>
+    </nav>
+  </div>
 
-  <h2>The melanocortin peptides</h2>
+  <h2 id="section-one-gene-many-messages">How tissue changes the signal</h2>
   <p>
-    The peptides cut from POMC fall into two functional groups. The{' '}
-    <strong>melanocortins</strong> proper — α-, β-, and γ-MSH and ACTH — share a
-    common core sequence (His-Phe-Arg-Trp) that is the business end for receptor
-    binding.<Cite n={1} /> Alongside them, the same precursor releases β-endorphin, an
-    opioid peptide, underscoring how much functional range is packed into one
-    gene.<Cite n={2} />
+    The <a href="/pomc">POMC cleavage tree</a> starts with proopiomelanocortin, a precursor protein.
+    In anterior pituitary corticotrophs the enzyme PC1/3 predominates. Processing usually stops at
+    adrenocorticotropic hormone (ACTH) and β-lipotropin.<Cite n={2} />
   </p>
   <p>
-    Different melanocortins prefer different receptors. α-MSH is the broadest
-    agonist; ACTH is the only peptide that meaningfully activates the adrenal
-    receptor; and the relative potencies of <a href="/beta-msh">β-MSH</a> and <a href="/gamma-msh">γ-MSH</a> vary by receptor
-    subtype.<Cite n={3} />
-  </p>
-
-  <h2>Five receptors that read the signal</h2>
-  <p>
-    The melanocortins act through five G-protein-coupled receptors, MC1R through
-    MC5R. All five couple to the stimulatory G-protein Gs, raising intracellular
-    cyclic AMP when activated — a shared mechanism that nonetheless produces very
-    different outcomes because each receptor sits in a different tissue.<Cite n={3} />
-  </p>
-  <ul>
-    <li><a href="/receptors/mc1r">MC1R</a> — melanocytes; the switch between red/yellow and brown/black pigment.</li>
-    <li><a href="/receptors/mc2r">MC2R</a> — adrenal cortex; the ACTH receptor that drives cortisol.</li>
-    <li><a href="/receptors/mc3r">MC3R</a> — hypothalamus and periphery; energy partitioning and inflammation.</li>
-    <li><a href="/receptors/mc4r">MC4R</a> — central nervous system; the master control of appetite and weight.</li>
-    <li><a href="/receptors/mc5r">MC5R</a> — exocrine glands; secretion, including sebum.</li>
-  </ul>
-  <p>
-    Two of the receptors are unusual. MC2R responds only to ACTH and cannot even
-    reach the cell surface without a dedicated chaperone, the melanocortin
-    receptor accessory protein MRAP — a reminder that the system's specificity is
-    built from accessory machinery as much as from the receptors
-    themselves.<Cite n={3} /> See the <a href="/receptors">receptor overview</a> for a
-    page on each.
+    Some hypothalamic neurons and skin cells also express PC2.<Cite n={2} />{' '}Further cleavage of ACTH, followed
+    by trimming and chemical modification, can yield α-melanocyte-stimulating hormone (α-MSH).<Cite n={4} />{' '}
+    Other branches produce γ-MSH from the N-terminal region and β-endorphin from β-lipotropin.<Cite n={2} />
   </p>
 
-  <h2>The brakes: agouti and AgRP</h2>
+  <h2 id="section-the-melanocortin-peptides">The melanocortin peptides</h2>
   <p>
-    Most signaling systems are switched on by agonists and simply fade when the
-    agonist leaves. The melanocortin system is rarer: it has endogenous{' '}
-    <em>antagonists</em> that actively oppose it. Agouti signaling protein blocks
-    MC1R in the skin — the mechanism behind the banded coat color of agouti
-    mice — while agouti-related peptide (AgRP) blocks MC3R and MC4R in the brain,
-    and at MC4R behaves as an inverse agonist, pushing activity below
-    baseline.<Cite n={1} /> The push-and-pull of α-MSH against AgRP in the hypothalamus
-    is one of the body's central controllers of appetite.
+    <a href="/acth">ACTH</a>, <a href="/alpha-msh">α-MSH</a>, <a href="/beta-msh">β-MSH</a> and{' '}
+    <a href="/gamma-msh">γ-MSH</a> share a four-residue sequence involved in receptor activation,{' '}
+    <a href="/glossary#his-phe-arg-trp">His-Phe-Arg-Trp</a>.<Cite n={1} />{' '}
+    β-Endorphin shares their precursor but acts at opioid receptors.<Cite n={2} />
   </p>
 
-  <h2>What the system does</h2>
+  <h2 id="section-five-receptors-that-read-the-signal">How a receptor changes the response</h2>
   <p>
-    Because the same peptides reach different receptors in different tissues, the
-    melanocortin system shows up across an unusually wide span of
-    physiology:<Cite n={1} />
+    All five melanocortin receptors can couple to the G protein Gs and raise intracellular{' '}
+    <a href="/glossary#camp">cyclic AMP</a>.<Cite n={3} />{' '}
+    The response depends on the cell. Compare the effects of α-MSH in a{' '}
+    <a href="#path-mc1r">melanocyte</a> and in an <a href="#path-mc4r">appetite circuit</a>.<Cite n={1} />
   </p>
-  <ul>
-    <li><strong>Pigmentation</strong> — α-MSH at MC1R drives protective eumelanin and the UV-tanning response.</li>
-    <li><strong>The stress axis</strong> — ACTH at MC2R is the final step of the hypothalamic–pituitary–adrenal axis, releasing cortisol.</li>
-    <li><strong>Energy balance</strong> — α-MSH at MC4R suppresses appetite; loss of MC4R signaling is the commonest single-gene cause of severe obesity.</li>
-    <li><strong>Inflammation</strong> — melanocortins at MC1R and MC3R are broadly anti-inflammatory and pro-resolving.</li>
-    <li><strong>Exocrine and other roles</strong> — secretion, natriuresis, <a href="/sexual-function">sexual function</a>, and thermoregulation all carry a melanocortin contribution.</li>
-  </ul>
-
-  <h2>Why it matters in the clinic</h2>
   <p>
-    Each of these levers is now a therapeutic target. Agonists of MC4R are used for rare
-    genetic obesity, MC1R agonists for a light-sensitivity disorder, and
-    melanocortin agonists for sexual dysfunction — with a broader
-    anti-inflammatory frontier still being explored. The{' '}
-    <a href="/therapeutics">therapeutics section</a> covers approved and
-    investigational agents, each verified against current sources. And if you want the
-    argument for why any of this deserves your attention in the first place, it lives at{' '}
-    <a href="/why-melanocortins">why melanocortins</a>.
+    MC2R also recognizes ACTH residues beyond the sequence shared with α-MSH.
+    This explains why the shorter peptide cannot replace ACTH at MC2R.<Cite n={3} />
   </p>
 
+  <h2 id="section-the-brakes-agouti-and-agrp">How ASIP and AgRP oppose signaling</h2>
+  <p>
+    Separate genes encode <a href="/asip">agouti signaling protein (ASIP)</a> and agouti-related peptide (AgRP).
+    ASIP opposes MC1R signaling in pigment cells.<Cite n={1} />{' '}
+    AgRP antagonizes MC3R and MC4R.<Cite n={12} />{' '}
+    At MC4R, AgRP can also lower baseline activity in the absence of an agonist.
+    This effect is called inverse agonism.<Cite n={13} />
+  </p>
+
+  <h2 id="section-why-it-matters-in-the-clinic">From receptor activity to clinical evidence</h2>
+  <p>
+    The <a href="/binding-matrix">binding matrix</a> reports assay measurements.
+    To assess a therapeutic claim, check the population and outcome studied.
+    For example, the US label for <a href="/bremelanotide">bremelanotide</a> specifies acquired,
+    generalized hypoactive sexual desire disorder in premenopausal women.<Cite n={15} />
+  </p>
+  <p>
+    Researchers have also studied melanocortin signaling in <a href="/inflammation">inflammation</a>.<Cite n={14} />{' '}
+    Use the <a href="/compare">comparative matrix</a> to check the stage and sources for each indication,
+    or browse <a href="/therapeutics">therapeutics</a> by compound.
+  </p>
   <FAQ items={faqs} />
-
   <References items={references} />
-
   <RelatedPages slug="system" />
 </PageLayout>
+
+<style>
+  .pathways { margin: 1.6rem calc((100% - min(100vw - 3rem, 60rem)) / 2) 2.5rem; }
+  .system-path {
+    display:grid; grid-template-columns: minmax(12rem,1fr) minmax(0,2.5fr);
+    padding:1.5rem 1.25rem; gap:1.25rem; border-top:1px solid var(--border);
+    break-inside:avoid;
+  }
+  .system-path:target { background:var(--surface); box-shadow:inset 3px 0 var(--accent); }
+  .path-head h3 { margin:0; font:600 1.45rem/1.25 var(--font-serif); }
+  .steps { display:flex; align-items:center; gap:.5rem; margin-block:.5rem; }
+  .steps a { color:var(--accent-strong); font-weight:600; }
+  .steps a:last-child { font-family:var(--font-mono); }
+  .path-head a:hover { text-decoration:underline; text-underline-offset:.2em; }
+  .pair { display:inline-block; min-height:1.6rem; font-size:.85rem; }
+  .evidence p { margin:0; }
+  .evidence p + p { margin-top:.65rem; }
+  .pathways nav { display:flex; flex-wrap:wrap; justify-content:space-between; border-top:1px solid var(--border); padding-block:1rem; gap:.75rem; font-size:.9rem; }
+  @media (width < 46rem) {
+    .system-path { grid-template-columns:1fr; padding:1.25rem .75rem; gap:.6rem; }
+    .path-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1rem; }
+    .path-head h3 { width:100%; }
+  }
+</style>

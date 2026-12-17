@@ -9,7 +9,7 @@ const lastBranch = first + spacing * pathways.findLastIndex(p => p.groupSize > 0
 
 <Figure
   id="figure-selected-pathways-from-pomc-pc1-3-releases-acth-in-tissues-w"
-  caption="Select a receptor to inspect the evidence. Salt balance and gland secretion refer to mouse studies. The map groups processing steps and shows selected agonists."
+  caption="Select a peptide to trace its processing or a receptor to inspect the evidence. Salt balance and gland secretion refer to mouse studies. Each receptor has one example agonist here."
   sourceCount={5}
   source="Cone (2006), Harno et al. (2018), Ramachandrappa et al. (2013), Ni et al. (2003), Chen et al. (1997)."
 >
@@ -35,10 +35,10 @@ const lastBranch = first + spacing * pathways.findLastIndex(p => p.groupSize > 0
             <path class="flow" d={`M130 0 H149 v${spacing * (groupSize - 1)}`} />
           </>}
           <path class="flow" d="M149 0 H168 m-5-5 5 5-5 5" />
-          <a class="branch" href={`#${id}`} aria-label={`${ligand.name} at ${receptor}, ${label}. Inspect evidence`}>
+          <a class="branch" href={`#${id}`} aria-label={`${receptor} ${label}. View pathway with ${ligand.name}`}>
             <rect class="hit" x="173" y="-22" width="238" height="44" rx="5" />
             <rect class="active-node" x="174" y="-19" width="78" height="38" />
-            <text x="213" y="6">{receptor}</text>
+            <text x="213" y="6">{receptor}{' '}</text>
             <path class="flow muted-flow" d="M252 0 H268" />
             <text class="outcome" x="278" y="6">{label}</text>
             <path class="flow" d="M398 -5 l5 5 -5 5" />
