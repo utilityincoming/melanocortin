@@ -52,7 +52,7 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
     records = next;
     const count = rows.filter(row => !row.hidden).length;
     form.querySelector('output')!.textContent = view.min > view.max ? 'Minimum exceeds maximum.' :
-      count ? count + ' rows shown · ' + vintage : 'No matching records. Adjust the filters.';
+      count ? count + (count === 1 ? ' row' : ' rows') + ' shown · ' + vintage : 'No matching records. Adjust the filters.';
     download.disabled = !count;
   }
 
@@ -75,7 +75,8 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
   form.onsubmit = event => event.preventDefault();
   form.onreset = event => {
     event.preventDefault();
-    setToolQuery({compare:null, min:null, max:null, metric:null, sort:null, order:null, ligand:null, receptor:null, dose:null});
+    const extra: Record<string, null> = form.dataset.tool === 'binding' ? {species:null, provenance:null, form:null, panel:null} : {};
+    setToolQuery({...extra, compare:null, min:null, max:null, metric:null, sort:null, order:null, ligand:null, receptor:null, dose:null});
   };
   download.onclick = () => {
     const csv = [['Data vintage',vintage], ...records].map(row =>

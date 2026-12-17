@@ -9,7 +9,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
-import { recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import { sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
 // Number the primary sources by first appearance, so the table superscripts and
@@ -18,7 +18,7 @@ const pmidOrder: number[] = [];
 for (const row of bindingRows)
   for (const rid of receptorIds) {
     const c = row.cells[rid];
-    for (const pmid of c ? [c.pmid, ...c.otherPmids ?? []] : []) {
+    for (const pmid of c ? sourceIds(c) : []) {
       if (!pmidOrder.includes(pmid)) pmidOrder.push(pmid);
     }
   }
@@ -80,12 +80,11 @@ const datasetLd = {
 
 <PageLayout
   visualization
-  title="The binding matrix: how tightly each ligand holds each receptor"
+  title="Binding matrix"
   seoTitle="Melanocortin receptor binding matrix | MC1R–MC5R"
-  kicker="The numbers"
+  kicker="Assay records · 2026.3.1"
   description="The binding matrix is a pharmacology table that compares ligand measurements by receptor, assay endpoint and species."
   seoDescription="Find Ki, Kd and IC50 measurements by ligand and melanocortin receptor, with assay type, receptor species and links to the sources for each record."
-  thread="The whole system rendered as numbers — every signal and every brake, measured against the five switches it speaks to."
   updated="2026"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
@@ -93,6 +92,15 @@ const datasetLd = {
     { name: 'Ligand', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Ligand_(biochemistry)'] },
   ]}
 >
+  <nav slot="opening-figure" class="matrix-guide" aria-label="Explore binding evidence">
+    <div class="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
+      {nValues} measurements · {nLigands} ligands · {receptorIds.length} receptors
+    </div>
+    <a href="#fig-binding-affinity">Scan the full matrix<small>See the endpoint behind each symbol</small></a>
+    <a href="#section-the-values-with-sources">Inspect individual measurements<small>Species, assay notes and sources</small></a>
+    <a class="preset" href="?panel=kumar-2009#section-the-values-with-sources">Compare receptors in one study<small>Setmelanotide · human Kᵢ · Kumar et al.</small></a>
+    <a class="preset" href="?form=range#section-the-values-with-sources">Examine reported ranges<small>Mixed and unresolved receptor species</small></a>
+  </nav>
   <KeyTakeaways items={[
     ['#binding-values', 'Each record retains its assay endpoint, species and source.'],
     [pmidOrder.indexOf(8754753) + 1, 'ACTH(1–39) had a reported Kᴅ of 0.84 nM at mouse MC2R.'],
@@ -115,28 +123,59 @@ const datasetLd = {
   <p>
     Each record shows its endpoint, concentration, receptor species, and references.
     “Curated” identifies values checked against the database export. “Primary measurement”
-    identifies values checked directly in the paper.
+    identifies values checked directly in the paper. A shared species and endpoint alone do not
+    establish comparable assay conditions. Use a single matched panel for within-study comparisons.
   </p>
 
-  <StudyControls tool="binding" />
-  <div id="binding-filters" class="not-prose mt-4 flex flex-wrap gap-4 text-sm" hidden>
-    <div class="flex items-center gap-2">
-      <label for="binding-ligand">Ligand</label>
-      <select id="binding-ligand" data-view-param="ligand" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
-        <option value="">All ligands</option>
-        {bindingRows.map(row => <option value={row.id}>{row.name}</option>)}
-      </select>
+  <div class="bench">
+    <div id="binding-filters" hidden>
+      <label>Ligand
+        <select id="binding-ligand" data-view-param="ligand">
+          <option value="">All ligands</option>
+          {bindingRows.map(row => <option value={row.id}>{row.name}</option>)}
+        </select>
+      </label>
+      <label>Receptor
+        <select id="binding-receptor" data-view-param="receptor">
+          <option value="">All receptors</option>
+          {receptorIds.map(id => <option>{id}</option>)}
+        </select>
+      </label>
+      <label>Receptor species
+        <select data-view-param="species">
+          <option value="">All species</option>
+          <option value="human">Human</option>
+          <option value="mouse">Mouse</option>
+          <option value="rat">Rat</option>
+          <option value="mixed">Mixed</option>
+          <option value="uncertain">Unresolved</option>
+        </select>
+      </label>
+      <label>Verification
+        <select data-view-param="provenance">
+          <option value="">All records</option>
+          <option value="primary">Primary measurement</option>
+          <option value="curated">Curated record</option>
+        </select>
+      </label>
+      <label>Reported value
+        <select data-view-param="form">
+          <option value="">All forms</option>
+          <option value="point">Single value</option>
+          <option value="range">Range</option>
+          <option value="limit">One-sided limit</option>
+        </select>
+      </label>
+      <label>Matched human Kᵢ panel
+        <select data-view-param="panel">
+          <option value="">All records</option>
+          <option value="kumar-2009">Kumar · 2009</option>
+          <option value="conde-frieboes-2012">Conde-Frieboes · 2012</option>
+        </select>
+      </label>
     </div>
-    <div class="flex items-center gap-2">
-      <label for="binding-receptor">Receptor</label>
-      <select id="binding-receptor" data-view-param="receptor" class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-1">
-        <option value="">All receptors</option>
-        {receptorIds.map(id => <option value={id}>{id}</option>)}
-      </select>
-    </div>
-    <span class="sr-only" role="status" id="binding-filter-status"></span>
-  </div>
-
+    <StudyControls tool="binding" />
+    <div role="status" id="binding-filter-status" class="text-sm font-medium"></div>
   <div class="not-prose my-6 overflow-x-auto" role="region" aria-label="Binding measurements" tabindex="0">
     <table id="binding-values" class="matrix-table">
       <caption class="sr-only">The values, with sources</caption>
@@ -151,7 +190,7 @@ const datasetLd = {
           <tr data-ligand={row.id} data-binding-ligand={row.id}>
             <th scope="row" data-value={row.name} class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
-              <a class="nm" href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
+              <a class="nm" data-ligand-record href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
             </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
@@ -162,12 +201,13 @@ const datasetLd = {
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
                     {c.param} {c.display}
                   </span>
-                  {[c.pmid, ...c.otherPmids ?? []].map(pmid => (
+                  {sourceIds(c).map(pmid => (
                     <Cite n={refNum(pmid)} />
                   ))}
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
                   <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
+                  {c.panel && <span class="nm">{c.panel === 'kumar-2009' ? 'Kumar · 2009' : 'Conde-Frieboes · 2012'}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
                   </div>
@@ -178,6 +218,7 @@ const datasetLd = {
         ))}
       </tbody>
     </table>
+  </div>
   </div>
   <p class="text-sm text-[var(--text-muted)]">
     The approximation symbol marks a concentration converted from a −log molar value. Ranges and
@@ -203,18 +244,40 @@ const datasetLd = {
 </PageLayout>
 
 <style>
+  :global(article:has(.matrix-guide)) { padding-top: 2rem; }
+  .matrix-guide a { display: block; padding: .85rem 1.5rem .85rem 0; border-bottom: 1px solid var(--border); position: relative; font: 1.28rem/1.3 var(--font-serif); }
+  .matrix-guide a::after { content: ''; position: absolute; top: 45%; right: .35rem; width: .45rem; height: .45rem; border: solid var(--accent-strong); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .matrix-guide small { display: block; font: .9rem/1.5 var(--font-sans); color: var(--text-muted); margin-top: .25rem; }
+  .matrix-guide a:is(:hover,:focus-visible) { color: var(--accent-strong); background: var(--surface); }
+  @media (scripting: none) { .preset { display: none !important; } }
+  @media screen and (width >= 50rem) {
+    .bench { width: min(100vw - 5rem, 69rem); margin-left: calc(50% - min(50vw - 2.5rem, 34.5rem)); }
+  }
+  #binding-filters:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; margin-top: 1.4rem; }
+  #binding-filters label { font-size: .875rem; }
+  #binding-filters select { display: block; width: 100%; margin-top: .25rem; border: 1px solid var(--ui-line); padding: .5rem; background: var(--surface); color: var(--text); border-radius: .25rem; font-size: 1rem; }
+  @media (width < 40rem) {
+    #binding-filters:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #binding-filters label:nth-child(n+3) { grid-column: 1/-1; }
+    .matrix-table thead th.lig { width: 7.4rem; }
+  }
+  @media screen {
+    .matrix-table .lig { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+    .matrix-table td { scroll-margin-inline-start: 10rem; }
+  }
+  .matrix-table td:target { background: var(--accent-soft); }
   .matrix-table {
     border-collapse: collapse;
     width: 100%;
     /* One layout pass, independent of the length of assay notes. */
     table-layout: fixed;
-    min-width: 54rem;
+    min-width: calc(9rem + var(--receptors, 5) * 9rem);
     overflow-wrap: anywhere;
     font-size: 0.8rem;
   }
   .matrix-table[data-filtered-receptor] { min-width: 0; table-layout: auto; }
-  .matrix-table thead .lig { width: 10rem; }
-  .matrix-table[data-filtered-receptor] thead .lig { width: auto; }
+  .matrix-table thead .lig { width: 9rem; }
+  .matrix-table[data-filtered-receptor] thead .lig { width: 32%; }
   .matrix-table th,
   .matrix-table td {
     border: 1px solid var(--border);
@@ -229,7 +292,7 @@ const datasetLd = {
   }
   .matrix-table th.lig {
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
   }
   .matrix-table tbody th.lig a {
     color: var(--text);
@@ -257,7 +320,7 @@ const datasetLd = {
   }
   .matrix-table .nm {
     display: block;
-    font-size: 0.68rem;
+    font-size: .76rem;
     color: var(--text-muted);
     margin-top: 1px;
   }
