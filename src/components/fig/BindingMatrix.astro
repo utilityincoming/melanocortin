@@ -4,7 +4,7 @@ import { missingRecord } from '../../lib/record-labels';
 // receptors, sized by reported −log molar value.
 // Filled disc = agonist (activates); ring with a bar = antagonist (blocks);
 // blank = not cataloged. Data + citations live in src/data/binding.ts.
-import { bindingRows, assayNote, receptorSpecies, concentration, speciesKey, speciesMarker } from '../../data/binding';
+import { bindingRows, sourceIds, assayNote, receptorSpecies, concentration, speciesKey, speciesMarker } from '../../data/binding';
 import { receptorIds, receptorTag } from '../../data/ligands';
 
 const colX = 162;
@@ -70,7 +70,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
               </g>
             )}
             <text x={cxj} y={cy(i) + 19} text-anchor="middle" class={c.action === 'agonist' ? 'val' : 'val val-x'}>
-              {c.display}{speciesMarker[c.species ?? 'human']}
+              {c.param} {c.display}{speciesMarker[c.species ?? 'human']}
             </text>
           </g>
         );
@@ -83,7 +83,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : missingRecord;
     const label = row.name + ' · ' + rid + ' · ' + value;
     return <a href={'#cell-' + row.id + '-' + rid} class="matrix-hit" aria-label={label}
-      data-row={i} data-col={j} data-pmid={c?.pmid}>
+      data-row={i} data-col={j} data-pmid={c?.pmid} data-sources={c && sourceIds(c).join(' ')}>
       <title>{label}</title>
       <rect x={colX + j * colW} y={row0 + i * rowH} width={colW} height={rowH} />
     </a>;
@@ -106,12 +106,12 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
 </svg>
 <p class="matrix-hint">{speciesKey} Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>
 <div class="matrix-reading" hidden>
-  <span role="status"></span> <a data-study hidden>Source record</a> <a data-cell>Cell link</a>
+  <span role="status"></span> <span data-sources-list></span> <a data-cell>Cell link</a>
 </div>
 <script>
   const hits = Array.from(document.querySelectorAll<SVGAElement>('.matrix-hit'));
   const panel = document.querySelector<HTMLElement>('.matrix-reading')!;
-  const study = panel.querySelector<HTMLAnchorElement>('[data-study]')!;
+  const sources = panel.querySelector<HTMLElement>('[data-sources-list]')!;
   const link = panel.querySelector<HTMLAnchorElement>('[data-cell]')!;
   let current = hits[0];
   for (const [index, hit] of hits.entries()) {
@@ -120,8 +120,12 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
       panel.hidden = false;
       panel.querySelector('[role=status]')!.textContent = hit.getAttribute('aria-label');
       link.href = '/binding-matrix' + hit.getAttribute('href')!;
-      study.hidden = !hit.dataset.pmid;
-      if (hit.dataset.pmid) study.href = 'https://pubmed.ncbi.nlm.nih.gov/' + hit.dataset.pmid + '/';
+      sources.replaceChildren(...(hit.dataset.sources?.split(' ') ?? []).map(id => {
+        const source = document.createElement('a');
+        source.href = 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+        source.textContent = 'PMID ' + id;
+        return source;
+      }));
     }
     hit.addEventListener('focus', () => {
       current.setAttribute('tabindex', '-1');
@@ -155,7 +159,7 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   .matrix-hit:is(:hover,:focus-visible) rect { fill: var(--accent); fill-opacity: .12; stroke: var(--accent); stroke-width: 2; }
   .matrix-hint, .matrix-reading { font-size: .875rem; }
   .matrix-reading { padding: .75rem; border-left: 3px solid var(--accent); }
-  .matrix-reading a { margin-inline-start: .5rem; }
+  .matrix-reading :global(a) { margin-inline-start: .5rem; }
   .zebra { fill: var(--accent-soft); opacity: 0.28; }
   .sep { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
   .col-h { font-size: 13px; font-weight: 700; fill: var(--accent-strong); }
