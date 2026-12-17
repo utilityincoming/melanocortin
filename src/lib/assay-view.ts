@@ -24,6 +24,11 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
     const anchor = document.getElementById(location.hash.slice(1));
     const target = anchor?.closest<HTMLTableCellElement>('#binding-values td');
     const focus = anchor?.closest<HTMLElement>('.sv-slot')?.dataset.slot;
+    // A direct figure link takes precedence over conflicting table controls.
+    if (focus && (view.selected.length || view.metric || isFinite(view.min) || isFinite(view.max))) {
+      setToolQuery({ligand:focus,compare:null,metric:null,min:null,max:null},true);
+      return [];
+    }
     const requested = query.get('ligand');
     const ligand = focus || rows.find(r => r.dataset.ligand === requested)?.dataset.ligand || defaultLigand;
     const selected = view.selected.length && !focus ? view.selected : ligand ? [ligand] : [];
@@ -43,7 +48,7 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
     }
     const index = keys.indexOf(view.sort);
     if (index >= 0 && (!index || !receptor || receptor === view.sort)) rows.sort((a,b) => {
-      if (index && filters) {
+      if (index) {
         const x = matches(a.cells[index].dataset), y = matches(b.cells[index].dataset);
         if (!x || !y) return Number(y) - Number(x);
       }
@@ -53,7 +58,8 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
     });
     const records = [['Ligand','Receptor','Endpoint','Reported value','Species','Action','Concentration',
       'Matched panel','Window (fold)','Source records','Record URL',
-      ...(filters ? ['Value form','Verification','Measurement type','Assay notes','Ligand record'] : [])]];
+      ...(filters ? ['Value form','Verification','Measurement type','Assay notes','Ligand record'] :
+        ['Reference receptor','Next receptor','Ki relative to reference (fold)','Assay notes'])]];
     const columns = new Set<number>();
     let measured = 0;
     const matchedPanels = new Set<string>();
@@ -78,10 +84,12 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
           if (data.panel) matchedPanels.add(data.panel);
         }
         records.push([row.cells[0].dataset.value!, rid, data.metric ?? '', data.display ?? 'Not cataloged',
-          data.species ?? '', data.action ?? '', data.concentration ?? '', data.panel ?? '', row.dataset.window ?? '',
+          data.species ?? '', data.action ?? '', data.concentration ?? '', data.panel ?? '', data.panel ? row.dataset.window ?? '' : '',
           data.sources ?? '', 'https://melanocortin.com/binding-matrix#cell-' + id + '-' + rid,
           ...(filters ? [data.form ?? '', data.provenance ?? '', data.assay ?? '', data.note ?? '',
-          row.querySelector<HTMLAnchorElement>('a[data-ligand-record]')?.href ?? ''] : [])]);
+          row.querySelector<HTMLAnchorElement>('a[data-ligand-record]')?.href ?? ''] :
+            [data.relative ? row.dataset.reference ?? '' : '', data.relative ? row.dataset.second ?? '' : '',
+              data.relative ?? '', data.note ?? ''])]);
       }
       row.hidden = !visible;
       if (visible) shown.add(id);

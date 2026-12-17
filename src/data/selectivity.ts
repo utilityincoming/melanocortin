@@ -4,7 +4,7 @@
 //
 // A fold-gap compares the two strongest measurements within a documented
 // matched human Ki panel. Individual curated records remain visible.
-import { bindingRows, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies } from './binding';
+import { bindingRows, valueForm, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies } from './binding';
 import { receptorIds, receptorTag, KIND_LABEL } from './ligands';
 import type { ReceptorId } from './ligands';
 
@@ -39,6 +39,7 @@ export interface RowView {
   receptorSpecies: string;
   width: number;
   primary: boolean;
+  relativeKi?: string;
 }
 
 export interface LigandView {
@@ -55,6 +56,7 @@ export interface LigandView {
   windowDisplay: string;
   verdict: Verdict;
   verdictLabel: string;
+  limitation: string;
   secondRid: string;
   rows: RowView[];
 }
@@ -66,8 +68,8 @@ export function buildLigands(): LigandView[] {
       .filter((x) => x.cell) as { rid: ReceptorId; cell: NonNullable<(typeof row.cells)[ReceptorId]> }[];
 
     const panel = curated[0]?.cell.panel;
-    const matched = panel && curated.every(({ cell }) =>
-      cell.panel === panel && cell.param === 'pKi' && !cell.lowerLimit &&
+    const matched = panel && curated.length >= 2 && curated.every(({ cell }) =>
+      cell.panel === panel && cell.param === 'pKi' && valueForm(cell) === 'point' &&
       (cell.species ?? 'human') === 'human');
     const sorted = matched ? [...curated].sort((a, b) => b.cell.p - a.cell.p) : [];
     const primary = sorted[0]?.rid;
@@ -99,10 +101,18 @@ export function buildLigands(): LigandView[] {
         species: c?.species ?? null,
         width: c ? widthPct(c.p) : 0,
         primary: rid === primary,
+        relativeKi: matched && c ? fmtFold(10 ** (sorted[0].cell.p - c.p)) : undefined,
       };
     });
 
+    const limitations = [
+      curated.length < 2 && 'Only one receptor has a measurement.',
+      new Set(curated.map(({ cell }) => cell.param)).size > 1 && 'The endpoints differ.',
+      curated.some(({ cell }) => cell.species && cell.species !== 'human') && 'At least one receptor is nonhuman or its species is unresolved.',
+      curated.some(({ cell }) => valueForm(cell) !== 'point') && 'The records include a range or a one-sided limit.',
+    ].filter(Boolean);
     return {
+      limitation: matched ? '' : limitations.join(' ') || 'The records lack a documented common human Kᵢ panel.',
       id: row.id,
       name: row.name,
       kind: row.kind,
@@ -119,16 +129,6 @@ export function buildLigands(): LigandView[] {
       secondRid: sorted[1]?.rid ?? '',
       rows,
     };
-  });
-}
-
-/** Spectrum order: most selective first; single-value ligands last. */
-export function bySelectivity(ligands: LigandView[]): LigandView[] {
-  return [...ligands].sort((a, b) => {
-    if (!a.window && !b.window) return 0;
-    if (!a.window) return 1;
-    if (!b.window) return -1;
-    return b.window - a.window;
   });
 }
 
