@@ -381,6 +381,29 @@ try {
   await open('/dose-curve?dose=1.05');
   assert.equal(await page.locator('#peak-bolus').innerText(), adjustedPeak);
   assert.match(await page.locator('#dose').getAttribute('aria-valuetext'), /1\.05 times/);
+  await open('/dose-curve?dose=1.25&hour=1.7');
+  await page.locator('#hour').press('ArrowRight');
+  assert.equal(await page.locator('#read-oral strong').textContent(), '55.0%');
+  assert.equal(await page.locator('#above-oral').textContent(), '0.00 h');
+  assert.equal(await page.locator('#above-bolus').textContent(), '2.75 h');
+  assert.match(await page.locator('#hour').getAttribute('aria-valuetext'), /1.8 hours.*Oral 55.0%/);
+  // The oral marker touches the reference at 1.8 h, even with attribution below the SVG.
+  const plotBox = await page.locator('#fig-dose-curves').boundingBox();
+  const marker = await page.locator('#point-oral').boundingBox();
+  assert.ok(Math.abs(marker.x + marker.width / 2 - plotBox.x - plotBox.width * 1.8 / 12) < 1);
+  assert.ok(Math.abs(marker.y + marker.height / 2 - plotBox.y - plotBox.height * (1 - 55 / 160)) < 1);
+  await checkShare('/dose-curve', '?dose=1.25&hour=1.8');
+  await page.reload();
+  assert.equal(await page.locator('#hour').inputValue(), '1.8');
+  await page.locator('#study input[value=oral]').check();
+  assert.equal(await page.locator('.point:visible').count(), 1);
+  assert.equal(await page.locator('.readings a:visible').count(), 1);
+  await page.locator('#study [type=reset]').click();
+  assert.equal(await page.locator('#hour').inputValue(), '3');
+  assert.equal(await page.locator('#dose').inputValue(), '1');
+  await page.locator('#routes .sort-column').last().press('Enter');
+  assert.equal(await page.locator('#routes tbody tr').first().getAttribute('data-route'), 'implant');
+  assert.equal(await page.locator('#routes tbody tr').first().locator('td').last().textContent(), '220.6');
   await open('/glp1-and-melanocortin');
   await page.locator('.reading-nav summary').click();
   const jump = page.locator('.reading-nav a').nth(1);
@@ -414,8 +437,15 @@ try {
     if (dose) assert.equal(await page.locator('#peak-bolus').innerText(), '156%');
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
     const csv = await (await import('node:fs/promises')).readFile(await download.path(), 'utf8');
-    assert.ok(csv.includes(dose ? '2026.1' : '2026.3.1'));
+    assert.ok(csv.includes(dose ? '2026.2' : '2026.3.1'));
     assert.ok(csv.includes(dose ? 'dose-model-note' : 'pubmed.ncbi.nlm.nih.gov'));
+    if (dose) {
+      const points = csv.split('\r\n').slice(2, 123).map(line => line.slice(1,-1).split('","'));
+      assert.equal(points[0][0], 'bolus');
+      assert.deepEqual(points[0].slice(7), ['0.9','602.7','55','3']);
+      const area = points.slice(1).reduce((sum, row, i) => sum + (Number(row[3]) + Number(points[i][3])) / 20, 0);
+      assert.equal(area.toFixed(1), points[0][8]);
+    }
     assert.equal(csv.split('\r\n').length, dose ? 244 : 10);
     await page.locator('#study input[name=min]').fill('999');
     await page.locator('#study input[name=min]').press('Tab');
@@ -445,7 +475,6 @@ try {
   assert.equal(await plain.locator('.site-nav form').isVisible(), false);
   await plain.locator('.site-nav summary').click();
   await plain.setViewportSize({ width: 1280, height: 720 });
-  // The offscreen results table uses content-visibility: auto.
   await plain.locator('#peak-bolus').scrollIntoViewIfNeeded();
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
   assert.ok((await plain.locator('#curve-bolus').getAttribute('d')).includes('L'));
