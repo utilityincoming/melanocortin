@@ -39,3 +39,6 @@ export const register = programs.map(program => {
     : program.entry.note;
   return { ...program, id, milestone, evidence, finding };
 }).sort((a, b) => b.order - a.order);
+
+export const programStatus = { active: 'Investigational', approved: 'Approved', discontinued: 'Discontinued' };
+export const programTargets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? ['Other'];
