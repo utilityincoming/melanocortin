@@ -68,7 +68,7 @@ const bibtex = [
       url.searchParams.set("order", sort.ariaSort === "descending" ? "desc" : "asc");
     }
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches('td[id^="cell-"], td[id^="pair-"]')) url.hash = target.id;
+    if (target?.matches('td[id^="cell-"], td[id^="pair-"], .program[id^="stage-"], #pipeline-changelog li[id]')) url.hash = target.id;
     return url.href;
   }
 

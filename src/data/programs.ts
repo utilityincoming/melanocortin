@@ -5,6 +5,7 @@ import { CONDITIONS } from './conditions';
 // not establish the stage for the second indication in its program row.
 export const programs = pipeline.flatMap(entry => {
   const common = {
+    entry, phase: stageLabel(entry) as string, milestone: entry.milestone,
     compound: entry.name, receptor: entry.target, indication: entry.indication,
     stage: (entry.status === 'discontinued' ? 'Discontinued · ' : '') + stageLabel(entry),
     source: entry.href, record: '/pipeline#' + stageId(entry.name),
@@ -13,5 +14,6 @@ export const programs = pipeline.flatMap(entry => {
   if (entry.milestone !== 'atumelnant-calm-cah-phase-3-start') return [common];
   const second = CONDITIONS.find(c => c.href === '/cushings-disease')!;
   return [{ ...common, indication: 'Congenital adrenal hyperplasia' },
-    { ...common, indication: second.name, stage: 'Early cohorts', order: 1, source: second.href, record: second.href }];
+    { ...common, indication: second.name, stage: 'Early cohorts', phase: 'Early cohorts', milestone: undefined,
+      order: 1, source: second.href, record: common.record + '-cushings' }];
 });

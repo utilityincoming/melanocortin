@@ -1,0 +1,199 @@
+---
+import { register } from '../data/pipeline-register';
+import { snapshotYear } from '../data/pipeline';
+
+const sponsors = [...new Set(register.map(p => p.entry.sponsor))].sort();
+const phases = [...new Set(register.map(p => p.phase))];
+const status = { active: 'Investigational', approved: 'Approved', discontinued: 'Discontinued' };
+const targets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? ['Other'];
+---
+<div id="register">
+  <form hidden id="pipeline-filters" data-vintage={snapshotYear} aria-label="Filter development programs">
+    <label>Find a program
+      <input type="search" data-view-param="q" placeholder="Drug, trial or indication" />
+    </label>
+    <label>Receptor
+      <select data-view-param="receptor">
+        <option value="">All targets</option>
+        {['MC1R', 'MC2R', 'MC3R', 'MC4R'].map(id => <option>{id}</option>)}
+        <option value="Other">Other or broad</option>
+      </select>
+    </label>
+    <label>Stage
+      <select data-view-param="stage">
+        <option value="">All stages</option>
+        {phases.map(phase => <option>{phase}</option>)}
+      </select>
+    </label>
+    <label>Status
+      <select data-view-param="status">
+        <option value="">All statuses</option>
+        {Object.entries(status).map(([id,name]) => <option value={id}>{name}</option>)}
+      </select>
+    </label>
+    <label>Sponsor
+      <select data-view-param="sponsor">
+        <option value="">All sponsors</option>
+        {sponsors.map(name => <option>{name}</option>)}
+      </select>
+    </label>
+    <div class="col-span-full flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+      <span class="mr-auto" role="status"></span>
+      <button type="reset">Clear filters</button>
+      <button type="button" id="download-programs">Export CSV ↓</button>
+    </div>
+  </form>
+  <details class="mb-3 text-sm text-[var(--text-muted)]">
+    <summary class="cursor-pointer py-2">How to read the register</summary>
+    <p class="max-w-[70ch] pb-3">Stage is the furthest reported for the listed use. It cannot tell you whether a trial met its endpoint or is enrolling. A discontinued program retains its last stage. Receptor filters follow named targets, including dual targets. Broad or unspecified activity appears under “Other or broad”. Filters apply to this register only.</p>
+  </details>
+  <div id="fig-development-stages">
+    {register.map(p => (
+      <div id={p.id} class="program" data-status={p.entry.status} data-stage={p.phase}
+        data-sponsor={p.entry.sponsor} data-receptor={targets(p.receptor).join(' ')}
+        data-event={p.milestone?.date} data-milestone={p.milestone?.milestone} data-approved={p.entry.since}>
+        <div>
+          <a class="drug" href={p.source} data-clinical-link="entry">{p.compound}</a>
+          <p class="use">{p.indication}</p>
+          <p class="meta"><span class="target">{p.receptor}</span> · {p.entry.sponsor}</p>
+        </div>
+        <div class="phase">
+          <strong>{p.phase}</strong>
+          <span>{p.entry.status === 'approved' ? 'First approval ' + p.entry.since : status[p.entry.status]}</span>
+          <a href={'#' + p.id} aria-label={`Stage link for ${p.compound}, ${p.indication}`}>Stage link</a>
+        </div>
+        <div>
+          {p.finding && <p class="finding">{p.finding}</p>}
+          <div class="links">
+            {p.evidence.map(([label, url]) => <a data-study-source href={url}>{label}</a>)}
+            {p.milestone && <a href={'#' + p.milestone.id}><time datetime={p.milestone.date}>{p.milestone.date}</time> · {p.milestone.milestone}</a>}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p hidden id="no-programs">No matching programs. Clear a filter or try a broader search.</p>
+</div>
+<style>
+  form:not([hidden]) { display: grid; grid-template-columns: 1.65fr 1fr 1fr 1fr 1.3fr; gap: .8rem; }
+  label { font-size: .84rem; min-width: 0; }
+  input, select { display: block; margin-top: .35rem; width: 100%; height: 2.8rem; border: 1px solid var(--text-muted); border-radius: .3rem; padding-inline: .6rem; background: var(--surface); color: var(--text); font-size: 1rem; }
+  button, select { cursor: pointer; }
+  button, a { color: var(--accent-strong); }
+  button { min-height: 2rem; text-decoration: underline; text-underline-offset: .22em; }
+  button:disabled { color: var(--text-muted); cursor: default; }
+  .program:not([hidden]) { display: grid; grid-template-columns: 2fr 1fr 3fr; gap: 1.25rem; padding: 1.25rem .3rem; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+  .program:target { background: var(--surface); }
+  .drug { font: 500 1.3rem/1.3 var(--font-serif); color: var(--text); }
+  .use, .finding { font-size: .95rem; line-height: 1.5; }
+  .meta, .phase, .links { font-size: .84rem; color: var(--text-muted); }
+  .phase strong, .phase span { display: block; }
+  .phase strong { font: 600 .85rem/1.7 var(--font-mono); color: var(--text); }
+  [data-status=approved] strong { color: var(--success); }
+  [data-status=discontinued] .phase span { color: var(--warning); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  .meta, .links, .use, .phase a { margin-top: .4rem; }
+  .phase a, .links a { display: inline-block; min-height: 1.55rem; }
+  a:is(:hover,:focus-visible), .links a { text-decoration: underline; text-underline-offset: .2em; }
+  @media (width < 56rem) {
+    form:not([hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    label:first-child { grid-column: 1/-1; }
+    .program:not([hidden]) { grid-template-columns: minmax(0,1fr) 7rem; gap: .7rem; }
+    .program > div:last-child { grid-column: 1/-1; }
+    .phase { text-align: right; }
+  }
+  @media (width < 24rem) {
+    label:nth-child(n+4) { grid-column: 1/-1; }
+    select { padding-inline: .25rem; }
+  }
+  @media print { form:not([hidden]) { display: none; } .program { break-inside: avoid; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#pipeline-filters')!;
+  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-view-param]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('#fig-development-stages .program')];
+  const output = form.querySelector('[role=status]')!;
+  const download = form.querySelector<HTMLButtonElement>('#download-programs')!;
+  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const records = rows.map(row => ({
+    row, text: normalize([...row.querySelectorAll('.drug, .use, .finding, [data-study-source], time')]
+      .map(el => el.textContent).join(' ')),
+  }));
+  function filter() {
+    let count = 0;
+    for (const { row, text } of records) {
+      row.hidden = !fields.every(field => {
+        const key = field.dataset.viewParam!;
+        if (!field.value) return true;
+        if (key === 'q') return field.value.split(/\s+/).every(word => text.includes(normalize(word)));
+        if (key === 'receptor') return row.dataset.receptor!.split(' ').includes(field.value);
+        return row.dataset[key] === field.value;
+      });
+      if (!row.hidden) count++;
+    }
+    output.textContent = `${count} of ${rows.length} entries`;
+    download.disabled = !count;
+    document.getElementById('no-programs')!.hidden = count > 0;
+  }
+  function update(replace: boolean, keepHash = false) {
+    const url = new URL(location.href);
+    if (!keepHash && url.hash.startsWith('#stage-')) url.hash = '';
+    for (const field of fields) {
+      const key = field.dataset.viewParam!;
+      if (field.value) url.searchParams.set(key, field.value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) {
+      if (replace) history.replaceState(history.state, '', url);
+      else history.pushState(history.state, '', url);
+    }
+    filter();
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      field.value = params.get(field.dataset.viewParam!) ?? '';
+      if (!field.value) field.value = '';
+    }
+    filter();
+    const target = rows.find(row => '#' + row.id === location.hash);
+    if (target?.hidden) {
+      for (const field of fields) field.value = '';
+      update(true, true);
+      target.scrollIntoView();
+    }
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    rows.find(row => !row.hidden)?.querySelector<HTMLAnchorElement>('.drug')?.focus();
+  });
+  form.addEventListener('input', e => update(e.target instanceof HTMLInputElement));
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    for (const field of fields) field.value = '';
+    update(false);
+  });
+  window.addEventListener('popstate', restore);
+  window.addEventListener('hashchange', restore);
+  download.addEventListener('click', () => {
+    const vintage = form.dataset.vintage!;
+    const exported = new Date().toISOString();
+    const data = [['Snapshot', 'Exported UTC', 'Program', 'Indication', 'Target', 'Sponsor', 'Stage', 'Status', 'First approval', 'Finding', 'Event date', 'Event', 'Sources', 'Record']];
+    for (const row of rows.filter(row => !row.hidden)) {
+      const read = (selector: string) => row.querySelector(selector)?.textContent?.trim() ?? '';
+      const d = row.dataset;
+      const sources = [...row.querySelectorAll<HTMLAnchorElement>('[data-study-source]')].map(a => a.href);
+      data.push([vintage, exported, read('.drug'), read('.use'), read('.target'), d.sponsor!, d.stage!, d.status!, d.approved ?? '',
+        read('.finding'), d.event ?? '', d.milestone ?? '',
+        sources.join(' | '), 'https://melanocortin.com/pipeline#' + row.id]);
+    }
+    const csv = data.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    link.download = `melanocortin-pipeline-${vintage}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  form.hidden = false;
+  restore();
+</script>

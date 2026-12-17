@@ -91,7 +91,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Tanabe → LEO Pharma',
     stage: 3,
     status: 'active',
-    note: 'Phase 3 INSPIRE met its primary endpoint; NDA accepted with FDA priority review in 2026, decision expected early 2027; would be the first oral EPP therapy',
+    note: 'The sponsor reported that INSPIRE met its sunlight exposure endpoint. The FDA accepted the application for review.',
     href: '/dersimelagon',
   },
   {
@@ -101,7 +101,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin',
     stage: 2,
     status: 'active',
-    note: 'Phase 2 (BMT-801) met its primary endpoint in 2025; low-dose MC4R activation added to a GLP-1 also curbed weight regain',
+    note: 'The sponsor reported that BMT-801 met its primary endpoint. The combination remains investigational.',
     href: '/pipeline#section-where-each-receptor-stands',
   },
   {
@@ -111,7 +111,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin → Altanispac',
     stage: 3,
     status: 'active',
-    note: 'MELODY-1 Phase 3 hit its co-primary symptom endpoint but missed the co-primary sign endpoint (conjunctival staining); FDA accepted the remaining MELODY-2/3 design, now sublicensed and awaiting funding',
+    note: 'MELODY-1 met the ocular pain endpoint and missed the conjunctival staining endpoint.',
     href: '/pl-9643',
   },
   {
@@ -131,7 +131,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin',
     stage: 1,
     status: 'active',
-    note: 'Oral MC4R agonist entering the clinic (2026) as an obesity monotherapy and GLP-1 add-on',
+    note: 'The sponsor reported orphan drug designation for obesity due to leptin receptor deficiency. Designation alone does not establish efficacy.',
     href: '/bivamelagon#section-where-it-is-headed',
   },
   {
@@ -163,7 +163,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'SynAct Pharma',
     stage: 2,
     status: 'active',
-    note: 'The Phase 2b ADVANCE trial missed its primary DAS28-CRP endpoint. The sponsor also reported subgroup findings.',
+    note: 'In rheumatoid arthritis, ADVANCE missed its primary DAS28-CRP endpoint. The sponsor also reported subgroup findings.',
     href: '/resomelagon',
   },
   {
@@ -173,7 +173,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Tanabe',
     stage: 2,
     status: 'active',
-    note: 'Repurposing MC1R’s anti-inflammatory action',
+    note: 'The registry describes a proof-of-concept trial in diffuse cutaneous systemic sclerosis.',
     href: '/systemic-sclerosis',
   },
   {
@@ -193,7 +193,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Research',
     stage: 0,
     status: 'active',
-    note: 'Aiming for efficacy without the blood-pressure liability',
+    note: 'Researchers are investigating whether signaling bias can separate appetite effects from cardiovascular effects.',
     href: '/biased-agonism#section-2-biased-agonism-pathway-selectivity',
   },
   {
@@ -224,7 +224,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Pfizer',
     stage: 1,
     status: 'discontinued',
-    note: 'Phase 1 terminated in 2025 “due to a business decision”, not a safety concern',
+    note: 'The registry lists a business decision as the reason for termination.',
     href: '/pf-07258669',
   },
   {
@@ -244,7 +244,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin',
     stage: 2,
     status: 'discontinued',
-    note: 'Intranasal program halted over blood-pressure increases (~2008); later reformulated subcutaneously',
+    note: 'The early trial measured erectile responses in men. The later US approval covers a different formulation and indication.',
     href: '/bremelanotide',
   },
 ];
