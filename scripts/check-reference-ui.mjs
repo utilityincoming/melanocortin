@@ -297,6 +297,32 @@ try {
   await checkShare('/selectivity', '?ligand=setmelanotide');
   await page.goBack();
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
+  await open('/binding-matrix');
+  await page.locator('.matrix-hit[href="#cell-afamelanotide-MC4R"]').focus();
+  assert.equal(await page.locator('.matrix-reading a[href*="pubmed"]').count(), 3);
+  const measurements = page.locator('#binding-values td[data-metric]:not(.filtered-out):visible');
+  await page.selectOption('#binding-filters [data-view-param="species"]', 'mixed');
+  await page.selectOption('#binding-filters [data-view-param="form"]', 'range');
+  await page.reload();
+  assert.equal(await measurements.count(), 3);
+  assert.equal(await page.locator('#binding-values thead th:visible').count(), 2);
+  await checkShare('/binding-matrix', '?species=mixed&form=range');
+  const [ranges] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const rangeCsv = await (await import('node:fs/promises')).readFile(await ranges.path(), 'utf8');
+  assert.equal(rangeCsv.split('\r\n').length, 5);
+  for (const field of ['7.4–8.0', '10493100', '11101306', 'Curated range', 'ligandId=1320']) {
+    assert.ok(rangeCsv.includes(field), field);
+  }
+  await page.locator('#study [type="reset"]').click();
+  assert.equal(await measurements.count(), 33);
+  await open('/binding-matrix?provenance=primary');
+  assert.equal(await measurements.count(), 5);
+  await open('/binding-matrix?panel=kumar-2009');
+  assert.equal(await measurements.count(), 4);
+  await open('/binding-matrix?form=limit');
+  assert.equal(await measurements.getAttribute('data-display'), '<5.0');
+  await open('/binding-matrix?species=rat#cell-acth-MC2R');
+  assert.ok(await page.locator('#cell-acth-MC2R .measurement').isVisible());
   await open('/binding-matrix?ligand=acth#cell-agrp-MC4R');
   assert.ok(await page.locator('#cell-agrp-MC4R').isVisible());
   const [revealed] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
@@ -307,6 +333,7 @@ try {
   await page.selectOption('#binding-receptor', 'MC2R');
   await page.reload();
   assert.equal(await page.locator('#binding-values td:visible').count(), 1);
+  await page.locator('#cell-acth-MC2R').scrollIntoViewIfNeeded();
   assert.match(await page.locator('#cell-acth-MC2R').innerText(), /0\.84 nM[\s\S]*Mouse receptor/);
   await checkShare('/binding-matrix', '?ligand=acth&receptor=MC2R');
   await open('/binding-matrix');
