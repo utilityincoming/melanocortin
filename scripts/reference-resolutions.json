@@ -1,17 +1,9 @@
 {
-  "pmid:7658432": {
-    "pmid": "7658432",
-    "wrongIdentifiers": ["pmid:7650689"],
-    "reason": "Checked 2026-12 in PubMed: PMID 7658432 is this paper (J Med Chem 38(18):3454-61). /melanocortin-antagonists [2] links PMID 7650689, an unrelated cyclosporin paper; that page's link needs an editorial correction."
-  },
-  "pmid:25725103": {
-    "pmid": "25725103",
-    "wrongIdentifiers": ["pmid:25716996"],
-    "reason": "Checked 2026-12 in PubMed: PMID 25725103 is this paper (J Immunol 194(7):3381-8). /membranous-nephropathy [2] links PMID 25716996, an unrelated uveitis paper; that page's link needs an editorial correction."
-  },
   "pmid:7581459": {
     "title": "Variants of the melanocyte-stimulating hormone receptor gene are associated with red hair and fair skin in humans.",
-    "titles": ["Variants of the melanocyte-stimulating hormone receptor are associated with red hair and fair skin."],
+    "titles": [
+      "Variants of the melanocyte-stimulating hormone receptor are associated with red hair and fair skin."
+    ],
     "reason": "One page cites a shortened form of the title; the full form is kept as canonical."
   },
   "url:dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9": {
@@ -20,7 +12,7 @@
   },
   "url:appliedclinicaltrialsonline.com/view/results-of-phase-iii-trial-show-promise-of-potential-first-in-class-treatment-for-dry-eye-disease": {
     "year": 2024,
-    "reason": "Checked 2026-12: the article's published date is 2024-02-28. /pl-9643 cites it as 2025."
+    "reason": "Checked 2026-12: the article’s published date is 2024-02-28. /pl-9643 cited it as 2025 until corrected 2026-12."
   },
   "url:acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial": {
     "year": 2023,
