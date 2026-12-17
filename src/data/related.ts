@@ -361,7 +361,7 @@ export const PAGES: Record<string, PageMeta> = {
   'dose-curve': {
     href: '/dose-curve',
     title: 'Dose, delivery & the peak',
-    blurb: 'An interactive model of why timing drives the side effects.',
+    blurb: 'Compare peak timing and area under three simulated delivery curves.',
   },
   explorer: {
     href: '/explorer',

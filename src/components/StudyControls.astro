@@ -4,13 +4,13 @@ import { modelRoutes } from '../lib/dose-model';
 interface Props { tool: 'dose' | 'binding' | 'selectivity' }
 const { tool } = Astro.props;
 const dose = tool === 'dose';
-const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.key })) : bindingRows;
+const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.name })) : bindingRows;
 ---
 <details class="guide">
   <summary>How to read this</summary>
   {dose ? <p>Each line follows a simulated delivery profile. A higher line means a higher
     relative concentration at that time. The horizontal line is an arbitrary reference.
-    Compare shapes and time above that line. No dose, drug or clinical risk can be inferred.</p> :
+    Peak is the highest sampled value. Area under the curve (AUC) adds up relative concentration over 12 hours. A short, high peak and a lower, sustained curve can have similar areas. Neither measure predicts clinical risk.</p> :
     <p>Within the same assay, a larger pKᵢ means a smaller inhibition constant.
     Keep species and endpoints together. Kᵢ, Kᴅ and IC₅₀ answer different questions.
     A missing entry leaves binding unknown. Numeric filters use the midpoint of a range

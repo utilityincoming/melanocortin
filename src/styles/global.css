@@ -378,7 +378,6 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .claim-source { display: block; margin-top: .25rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  #fig-dose-curves path { transition: d 100ms ease-out; }
   .matrix-hit rect { transition: fill-opacity 100ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {

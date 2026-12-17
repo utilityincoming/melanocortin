@@ -57,5 +57,7 @@ export function results(r: Route, multiplier: number) {
     if (low >= reference && high > reference) above += dt;
     else if (high > reference) above += dt * (high - reference) / (high - low);
   }
-  return { peak: Number(peak.toFixed(2)), peakHour, above, area };
+  // The permitted 0.05 increments give peaks with at most two decimals.
+  peak = Number(peak.toFixed(2));
+  return { peak, peakHour, above: peak <= reference ? 0 : above, area };
 }

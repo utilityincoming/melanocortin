@@ -75,7 +75,7 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
   form.onsubmit = event => event.preventDefault();
   form.onreset = event => {
     event.preventDefault();
-    const extra: Record<string, null> = form.dataset.tool === 'binding' ? {species:null, provenance:null, form:null, panel:null} : {};
+    const extra: Record<string, null> = form.dataset.tool === 'binding' ? {species:null, provenance:null, form:null, panel:null} : form.dataset.tool === 'dose' ? {hour:null} : {};
     setToolQuery({...extra, compare:null, min:null, max:null, metric:null, sort:null, order:null, ligand:null, receptor:null, dose:null});
   };
   download.onclick = () => {
