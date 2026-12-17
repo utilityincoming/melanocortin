@@ -1,11 +1,9 @@
 ---
-import { register } from '../data/pipeline-register';
+import { register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
 import { snapshotYear } from '../data/pipeline';
 
 const sponsors = [...new Set(register.map(p => p.entry.sponsor))].sort();
 const phases = [...new Set(register.map(p => p.phase))];
-const status = { active: 'Investigational', approved: 'Approved', discontinued: 'Discontinued' };
-const targets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? ['Other'];
 ---
 <div id="register">
   <form hidden id="pipeline-filters" data-vintage={snapshotYear} aria-label="Filter development programs">
@@ -109,6 +107,7 @@ const targets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[
   @media print { form:not([hidden]) { display: none; } .program { break-inside: avoid; } }
 </style>
 <script>
+  import { downloadCsv } from '../lib/download-csv';
   const form = document.querySelector<HTMLFormElement>('#pipeline-filters')!;
   const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-view-param]')];
   const rows = [...document.querySelectorAll<HTMLElement>('#fig-development-stages .program')];
@@ -187,12 +186,7 @@ const targets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[
         read('.finding'), d.event ?? '', d.milestone ?? '',
         sources.join(' | '), 'https://melanocortin.com/pipeline#' + row.id]);
     }
-    const csv = data.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(',')).join('\r\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
-    link.download = `melanocortin-pipeline-${vintage}.csv`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    downloadCsv(`melanocortin-pipeline-${vintage}.csv`, data);
   });
   form.hidden = false;
   restore();
