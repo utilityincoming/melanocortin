@@ -191,13 +191,19 @@ export const bindingRefs: Record<number, string> = {
   9454589: "Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).",
 };
 
+export const valueForm = (c: Cell) => c.lowerLimit ? 'limit' : c.display.includes('–') ? 'range' : 'point';
+export const provenance = (c: Cell) => c.verifiedPrimary ? 'primary' : 'curated';
+export const sourceIds = (c: Cell) => [c.pmid, ...c.otherPmids ?? []];
+
 // Keep the printed range or inequality alongside the sorting key.
 export function recordAttributes(c: Cell) {
   return {
     'data-value': c.p, 'data-limit': c.lowerLimit ? 'yes' : undefined,
     'data-metric': c.param, 'data-display': c.display, 'data-action': c.action,
     'data-species': receptorSpecies(c), 'data-concentration': concentration(c),
-    'data-panel': c.panel, 'data-sources': [c.pmid, ...c.otherPmids ?? []]
+    'data-receptor-species': c.species ?? 'human', 'data-provenance': provenance(c),
+    'data-form': valueForm(c), 'data-assay': measurementType(c), 'data-note': assayNote(c),
+    'data-panel': c.panel, 'data-sources': sourceIds(c)
       .map(id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/').join(' '),
   };
 }
