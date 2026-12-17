@@ -1,0 +1,8 @@
+---
+// The evidence badge used in reference lists, linking the grade's methodology entry.
+import { evidence, type Grade } from '../../data/evidence';
+interface Props { grade: Grade }
+const [short, name, limits] = evidence[Astro.props.grade];
+const tip = name + '. ' + limits;
+---
+<a class="evidence-grade" href={`/methodology#${Astro.props.grade}`} aria-label={`${short}. ${tip} Read methodology.`} data-tip={tip}>{short}</a>

@@ -1,0 +1,19 @@
+---
+// Same markup and classes as KeyTakeaways, with descriptive link text.
+interface Props {
+  items: [href: string, link: string, statement: string][];
+}
+const { items } = Astro.props;
+---
+
+<aside class="key-takeaways not-prose my-8 rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] p-6 shadow-[inset_3px_0_0_var(--accent)]">
+  <p class="!mt-0 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">TL;DR</p>
+  <ul class="!mt-3 !list-none !pl-0 space-y-2.5">
+    {items.map(([href, link, statement]) => (
+      <li class="!mt-0 flex gap-3 text-[15px] leading-relaxed text-[var(--text)]">
+        <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+        <span>{statement}{' '}<a class="quiet text-xs underline" href={href}>{link}</a></span>
+      </li>
+    ))}
+  </ul>
+</aside>

@@ -2,8 +2,8 @@
 // Renders the page's bibliography from the reference store. Order, numbering
 // (#ref-N, #src-N) and markup are fixed by src/data/citations.ts; the guard
 // scripts/check-references.mjs compares every list with the pre-migration
-// snapshot, so a reorder fails the build.
-import { cited } from '../data/citations';
+// snapshot, so a reorder fails the build. Each entry links its record page.
+import { cited, citedBy } from '../data/citations';
 
 export interface Reference {
   authors: string;
@@ -19,6 +19,7 @@ const { heading = "References" } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const items = cited[path];
 if (!items?.length) throw new Error(`References: no citations recorded for ${path} in src/data/citations.ts`);
+const pages = (key: string) => citedBy.get(key)!.length;
 ---
 
 <section class="mt-14 border-t border-[var(--border)] pt-8">
@@ -41,6 +42,9 @@ if (!items?.length) throw new Error(`References: no citations recorded for ${pat
             rel="noopener noreferrer"
           >
             link ↗
+          </a>{' '}
+          <a class="ref-record quiet" href={`/literature/${r.key}`} data-cited-by={pages(r.key)}>
+            Cited by {pages(r.key)} {pages(r.key) === 1 ? 'page' : 'pages'}
           </a>
         </li>
       ))

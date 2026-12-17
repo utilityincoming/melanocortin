@@ -1,0 +1,33 @@
+---
+// A saved view: a named filter over the store with its own exports.
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Takeaways from '../../../components/literature/Takeaways.astro';
+import RecordTable from '../../../components/literature/RecordTable.astro';
+import { references } from '../../../data/references';
+import { views, matchesView } from '../../../lib/literature-filter';
+import type { SavedView } from '../../../data/views';
+import { sortedRecords } from '../../../lib/literature-pages';
+
+export function getStaticPaths() {
+  return views.map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+interface Props { view: SavedView }
+const { view } = Astro.props;
+const records = sortedRecords().filter((r) => matchesView(r, view.filter));
+const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k, String(v)])).toString();
+---
+
+<PageLayout
+  title={view.title}
+  kicker="Literature explorer · Saved view"
+  description={`${view.description} ${records.length} of ${references.length} records.`}
+  updated={view.created.slice(0, 4)}
+>
+  <Takeaways items={[
+    [`/literature?${query}`, 'Open in the explorer', `${records.length} of ${references.length} cited works match this view.`],
+    [`/literature/view/${view.slug}.csv`, 'CSV', 'This view downloads as CSV and BibTeX with the same rows.'],
+    ['/methodology#section-literature-records', 'Methodology', 'A view selects records. It does not weigh or combine their findings.'],
+  ]} />
+  <p>Defined <time datetime={view.created}>{view.created}</time>. Download: <a href={`/literature/view/${view.slug}.csv`} download>CSV</a> · <a href={`/literature/view/${view.slug}.bib`} download>BibTeX</a></p>
+  <RecordTable records={records} caption={view.title} />
+</PageLayout>

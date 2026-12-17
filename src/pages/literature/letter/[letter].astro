@@ -1,0 +1,35 @@
+---
+// Records whose first author or issuing organisation starts with a letter.
+// Indexed: a fixed, crawlable subset of /literature that needs no script.
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Takeaways from '../../../components/literature/Takeaways.astro';
+import RecordTable from '../../../components/literature/RecordTable.astro';
+import LetterNav from '../../../components/literature/LetterNav.astro';
+import { references, type ReferenceRecord } from '../../../data/references';
+import { letterOf } from '../../../lib/literature-filter';
+import { sortedRecords } from '../../../lib/literature-pages';
+
+export function getStaticPaths() {
+  const groups = Map.groupBy(sortedRecords(), letterOf);
+  return [...groups].map(([letter, records]) => ({ params: { letter }, props: { records } }));
+}
+interface Props { records: ReferenceRecord[] }
+const { records } = Astro.props;
+const letter = Astro.params.letter!.toUpperCase();
+const first = records[0];
+---
+
+<PageLayout
+  title={`Literature: authors starting with ${letter}`}
+  kicker="Literature explorer · Index"
+  description={`${records.length} of ${references.length} cited works whose first author or issuing organisation begins with ${letter}, strongest evidence class first.`}
+  updated="2026"
+>
+  <Takeaways items={[
+    ['/literature', 'Explorer', `${records.length} records start with ${letter}. The explorer filters all ${references.length} by grade, topic and year.`],
+    [`/literature/${first.key}`, 'First record', `The strongest-graded record here is “${first.title.replace(/[.\s]+$/, '')}” (${first.year}).`],
+    ['/methodology#section-literature-records', 'Methodology', 'Each record lists every page that cites it and how its identifier was resolved.'],
+  ]} />
+  <LetterNav current={Astro.params.letter} />
+  <RecordTable records={records} caption={`Cited works, first author ${letter}`} />
+</PageLayout>

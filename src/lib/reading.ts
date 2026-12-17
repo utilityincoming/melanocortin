@@ -368,7 +368,8 @@ export function prepareReading(html: string, author: string, year: string, path:
       if (attr(el, 'data-study-source') !== undefined ||
           inside(el, parent => ['reference-list', 'figure-sources', 'hero-art-source', 'key-takeaways']
             .some(token => hasClass(parent, token)))) {
-        return link.startsWith('#ref-') ? [] : [link];
+        // Record pages on this site are not the cited works themselves.
+        return link.startsWith('#ref-') || link.startsWith('/literature/') ? [] : [link];
       }
       return [];
     }))],

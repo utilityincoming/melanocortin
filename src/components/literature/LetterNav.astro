@@ -1,0 +1,23 @@
+---
+import { references } from '../../data/references';
+import { letterOf } from '../../lib/literature-filter';
+interface Props { current?: string }
+const present = new Set(references.map(letterOf));
+const letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+---
+<nav class="lit-letters" aria-label="Records by first author">
+  <ul>
+    {letters.map((l) => (
+      <li>{present.has(l)
+        ? <a href={`/literature/letter/${l}`} aria-current={Astro.props.current === l ? 'page' : undefined}>{l.toUpperCase()}</a>
+        : <span aria-hidden="true">{l.toUpperCase()}</span>}</li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .lit-letters ul { list-style: none; padding: 0 !important; margin: 0.75rem 0 0 !important; display: flex; flex-wrap: wrap; gap: 0.15rem; }
+  .lit-letters li { margin: 0 !important; }
+  .lit-letters a, .lit-letters span { display: inline-flex; min-width: 2rem; min-height: 2rem; align-items: center; justify-content: center; border-radius: 0.25rem; }
+  .lit-letters span { color: var(--text-muted); opacity: 0.6; }
+  .lit-letters a[aria-current] { background: var(--accent-soft); font-weight: 700; }
+</style>

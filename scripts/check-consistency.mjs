@@ -18,6 +18,9 @@ function inElement(el, predicate) {
   return false;
 }
 for await (const {path,nodes} of pages(process.env.CONSISTENCY_DIST)) {
+  // Literature records quote other pages' sentences and bibliographic titles
+  // verbatim. Those values are scanned on the page that states them.
+  if (path === '/literature' || path.startsWith('/literature/')) continue;
   let section = '';
   for (const el of nodes) {
     if (!inElement(el,p => p.tagName === 'main')) continue;

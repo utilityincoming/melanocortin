@@ -1,0 +1,146 @@
+---
+// The literature explorer: every record in one server-rendered table, ordered
+// by evidence class and then year. The form submits with GET to this page; the
+// inline module below applies the query in the browser and keeps the URL in
+// step. Without JavaScript the full table renders and stays usable, and the
+// letter pages and saved views give fixed, indexable subsets.
+import PageLayout from '../../layouts/PageLayout.astro';
+import Takeaways from '../../components/literature/Takeaways.astro';
+import RecordTable from '../../components/literature/RecordTable.astro';
+import LetterNav from '../../components/literature/LetterNav.astro';
+import { references } from '../../data/references';
+import { cited } from '../../data/citations';
+import { evidence } from '../../data/evidence';
+import { GRADE_ORDER, KIND_LABEL } from '../../lib/literature';
+import { synonyms, views } from '../../lib/literature-filter';
+import { sortedRecords, receptorChip, compoundChip, conditionChip } from '../../lib/literature-pages';
+
+const records = sortedRecords();
+const count = <T extends string>(values: T[]) => {
+  const m = new Map<T, number>();
+  for (const v of values) m.set(v, (m.get(v) ?? 0) + 1);
+  return m;
+};
+const receptorCounts = count(references.flatMap((r) => r.receptors ?? []));
+const compoundCounts = count(references.flatMap((r) => r.compounds ?? []));
+const conditionCounts = count(references.flatMap((r) => r.indications ?? []));
+const gradeCounts = count(references.map((r) => r.grade));
+const kindCounts = count(references.map((r) => r.kind));
+const facets = [
+  { name: 'receptor', label: 'Receptor', options: [...receptorCounts].sort().map(([id, n]) => [id, receptorChip(id).label, n]) },
+  { name: 'compound', label: 'Compound', options: [...compoundCounts].map(([id, n]) => [id, compoundChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
+  { name: 'indication', label: 'Condition', options: [...conditionCounts].map(([id, n]) => [id, conditionChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
+  { name: 'grade', label: 'Evidence grade', options: GRADE_ORDER.filter((g) => gradeCounts.has(g)).map((g) => [g, evidence[g][1], gradeCounts.get(g)]) },
+  { name: 'kind', label: 'Kind', options: [...kindCounts].map(([k, n]) => [k, KIND_LABEL[k], n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
+] as { name: string; label: string; options: [string, string, number][] }[];
+const years = references.map((r) => r.year);
+const [minYear, maxYear] = [Math.min(...years), Math.max(...years)];
+const pageCount = Object.keys(cited).length;
+const unresolved = references.filter((r) => r.unresolved).length;
+---
+
+<PageLayout
+  title="Literature explorer"
+  seoTitle="Literature explorer: every source cited on melanocortin.com"
+  kicker="Data & tools · Evidence"
+  description={`All ${references.length} works cited across ${pageCount} pages, one record each, with evidence grades, identifiers and the pages that cite them.`}
+  seoDescription={`Search ${references.length} cited papers, labels, trials and releases by receptor, compound, condition, evidence grade and year. Export CSV or BibTeX.`}
+  updated="2026"
+>
+  <Takeaways items={[
+    ['#lit-results', 'Results', `${references.length} records cover every reference list on ${pageCount} pages; a work cited on several pages has one record.`],
+    ['/methodology#section-how-to-read-a-grade', 'Methodology', 'Rows are ordered by evidence grade, then by year. A grade describes the record, not the strength of a claim.'],
+    ['/methodology#section-literature-records', 'Identifier rules', `${unresolved} records have no PMID or DOI in their citation. Each one says why on its record page.`],
+  ]} />
+
+  <h2 id="lit-filter-heading">Filter the records</h2>
+  <form id="lit-form" class="lit-form" method="get" action="/literature" aria-labelledby="lit-filter-heading">
+    <div class="lit-field lit-search">
+      <label for="lit-q">Title, author or journal</label>
+      <input id="lit-q" name="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="lit-q-hint" />
+      <small id="lit-q-hint">Ignores case and accents. Receptor and drug aliases match, for example “melanocortin 4 receptor” finds MC4R and “PT-141” finds bremelanotide.</small>
+    </div>
+    {facets.map((f) => (
+      <div class="lit-field">
+        <label for={`lit-${f.name}`}>{f.label}</label>
+        <select id={`lit-${f.name}`} name={f.name}>
+          <option value="">Any</option>
+          {f.options.map(([value, label, n]) => <option value={value}>{label} ({n})</option>)}
+        </select>
+      </div>
+    ))}
+    <fieldset class="lit-field lit-years">
+      <legend>Year</legend>
+      <label for="lit-from">From</label>
+      <input id="lit-from" name="from" type="number" inputmode="numeric" min={minYear} max={maxYear} placeholder={String(minYear)} />
+      <label for="lit-to">to</label>
+      <input id="lit-to" name="to" type="number" inputmode="numeric" min={minYear} max={maxYear} placeholder={String(maxYear)} />
+    </fieldset>
+    <div class="lit-actions">
+      <button type="submit">Apply filters</button>
+      <a href="/literature">Clear</a>
+    </div>
+  </form>
+  <noscript><p class="lit-note">Filtering runs in your browser. Without JavaScript every record is listed below; the letter index and saved views give fixed subsets.</p></noscript>
+
+  <h2 id="lit-results">Records</h2>
+  <p id="lit-count" class="lit-count" role="status" aria-live="polite">Showing all {references.length} records.</p>
+  <p class="lit-downloads">Download: <a href="/literature/library.csv" download>CSV</a> · <a href="/literature/library.bib" download>BibTeX</a></p>
+  <RecordTable records={records} caption="Cited works, strongest evidence class first, then newest" id="lit-rows" />
+  <p id="lit-empty" class="lit-note" hidden>No records match these filters. <a href="/literature">Clear the filters</a>.</p>
+
+  <h2>Browse by first author</h2>
+  <LetterNav />
+
+  <h2>Saved views</h2>
+  <ul>
+    {views.map((v) => <li><a href={`/literature/view/${v.slug}`}>{v.title}</a>: {v.description}</li>)}
+  </ul>
+
+  <h2>What is included</h2>
+  <p>
+    A record exists for every source in a reference list on this site and nothing else. Inclusion is not
+    endorsement. The <a href="/methodology#section-literature-records">methodology</a> explains identity rules,
+    unresolved identifiers and how to propose a correction.
+  </p>
+
+  <script type="application/json" id="lit-syn" set:html={JSON.stringify(synonyms)} />
+  <script is:inline type="module">
+const f=document.getElementById('lit-form'),rows=[...document.querySelectorAll('#lit-rows tr')],out=document.getElementById('lit-count'),none=document.getElementById('lit-empty'),total=rows.length;
+const syn=JSON.parse(document.getElementById('lit-syn').textContent).map(([p,r])=>[new RegExp(' '+p+' ','g'),' '+r+' ']);
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+const canon=s=>{let o=' '+fold(s)+' ';for(const[p,r]of syn)o=o.replace(p,r).replace(p,r);return o.replace(/\s+/g,' ').trim()};
+const has=(v,x)=>!x||v.split(' ').includes(x);
+function apply(q){
+  for(const el of f.elements)if(el.name)el.value=q.get(el.name)??'';
+  const t=canon(q.get('q')??'').split(' ').filter(Boolean),from=+q.get('from')||0,to=+q.get('to')||1e4;
+  let n=0;
+  for(const r of rows){const d=r.dataset,y=+d.y;
+    const ok=t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
+    r.hidden=!ok;n+=ok}
+  none.hidden=n>0;
+  out.textContent=n===total?`Showing all ${total} records.`:`Showing ${n} of ${total} records.`;
+}
+const params=()=>{const q=new URLSearchParams();for(const[k,v]of new FormData(f))if(String(v).trim())q.set(k,String(v).trim());return q};
+f.addEventListener('submit',e=>{e.preventDefault();const q=params(),s=q.toString();history.pushState(null,'',s?'?'+s:location.pathname);apply(q)});
+addEventListener('popstate',()=>apply(new URLSearchParams(location.search)));
+if(location.search)apply(new URLSearchParams(location.search));
+  </script>
+</PageLayout>
+
+<style>
+  .lit-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem 1.25rem; margin-top: 1rem; align-items: end; }
+  .lit-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; margin: 0; border: 0; padding: 0; }
+  .lit-field label, .lit-field legend { font-weight: 600; font-size: 0.875rem; }
+  .lit-search { grid-column: 1 / -1; }
+  .lit-search small { color: var(--text-muted); font-size: 0.8rem; }
+  .lit-form input, .lit-form select { width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--bg-elevated); color: var(--text); font: inherit; }
+  .lit-years { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.4rem; }
+  .lit-years legend { grid-column: 1 / -1; margin-bottom: 0.3rem; padding: 0; }
+  .lit-years label { font-weight: 400; }
+  .lit-actions { display: flex; align-items: center; gap: 1rem; }
+  .lit-actions button { min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 0.3rem; background: var(--accent-strong); color: var(--bg); font-weight: 600; cursor: pointer; }
+  .lit-count { font-weight: 600; }
+  .lit-note { color: var(--text-muted); }
+  .lit-downloads { font-size: 0.9rem; }
+</style>

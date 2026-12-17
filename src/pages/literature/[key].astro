@@ -1,0 +1,128 @@
+---
+// One page per cited work. Metadata comes from src/data/references.ts; the
+// "Cited on" list from src/data/citations.ts. Each excerpt starts as the
+// citing page's title and is replaced at build by the sentence around the
+// first in-text citation (src/integrations/literature-excerpts.mjs).
+import PageLayout from '../../layouts/PageLayout.astro';
+import Takeaways from '../../components/literature/Takeaways.astro';
+import GradeBadge from '../../components/literature/GradeBadge.astro';
+import { references, type ReferenceRecord } from '../../data/references';
+import { evidence } from '../../data/evidence';
+import { serializeJsonLd } from '../../lib/editorial';
+import {
+  citationsOf, compoundChip, conditionChip, receptorChip, recordTitles, recordUrl,
+  kindName, plainCitation, bibtexOf, SITE,
+} from '../../lib/literature-pages';
+
+export function getStaticPaths() {
+  return references.map((record) => ({ params: { key: record.key }, props: { record } }));
+}
+interface Props { record: ReferenceRecord }
+const { record: r } = Astro.props;
+const citing = citationsOf(r.key);
+const [gradeShort, gradeLong, gradeLimits] = evidence[r.grade];
+const title = r.title.replace(/[.\s]+$/, '');
+const links = [
+  r.doi && { label: 'DOI ' + r.doi, href: 'https://doi.org/' + r.doi },
+  r.pmid && { label: 'PubMed ' + r.pmid, href: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` },
+  r.pmcid && { label: 'PubMed Central ' + r.pmcid, href: `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/` },
+].filter(Boolean) as { label: string; href: string }[];
+if (!links.some((l) => l.href === r.url)) links.push({ label: 'Primary source', href: r.url });
+const chips = [
+  ...(r.receptors ?? []).map(receptorChip),
+  ...(r.compounds ?? []).map(compoundChip),
+  ...(r.indications ?? []).map(conditionChip),
+];
+const identity = r.pmid ? `PMID ${r.pmid}` : r.doi ? `DOI ${r.doi}` : 'No PMID or DOI';
+const pages = citing.length === 1 ? '1 page' : citing.length + ' pages';
+const shortTitle = title.length > 90 ? title.slice(0, 88).replace(/\s+\S*$/, '') + '…' : title;
+const description = `“${shortTitle}”: ${kindName(r)} (${r.year}), graded ${gradeShort}, cited on ${pages} of melanocortin.com: ${r.authors[0]}${r.authors.length > 1 ? ' et al.' : ''}, ${r.source}. ${identity}.`;
+const sameAs = links.map((l) => l.href);
+const work = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  '@id': recordUrl(r.key) + '#work',
+  name: title,
+  headline: title.length > 110 ? title.slice(0, 109) + '…' : title,
+  author: r.authors.filter((a) => a !== 'et al.').slice(0, 12).map((name) => ({ '@type': /\s[A-Z]{1,4}$/.test(name) ? 'Person' : 'Organization', name })),
+  datePublished: String(r.year),
+  isPartOf: { '@type': 'Periodical', name: r.source },
+  ...(r.volume ? { volumeNumber: r.volume } : {}),
+  ...(r.pages ? { pagination: r.pages } : {}),
+  identifier: [
+    r.pmid && { '@type': 'PropertyValue', propertyID: 'PMID', value: r.pmid },
+    r.doi && { '@type': 'PropertyValue', propertyID: 'DOI', value: r.doi },
+    r.pmcid && { '@type': 'PropertyValue', propertyID: 'PMCID', value: r.pmcid },
+  ].filter(Boolean),
+  sameAs,
+  url: r.url,
+  subjectOf: { '@id': recordUrl(r.key) + '#article' },
+};
+---
+
+<PageLayout
+  title={title}
+  seoTitle={recordTitles.get(r.key)}
+  kicker={`Literature record · ${kindName(r)}`}
+  description={description}
+  updated={r.verified.slice(0, 4)}
+  about={[{ name: title, type: 'ScholarlyArticle', sameAs }]}
+>
+  <Takeaways items={[
+    [`/methodology#${r.grade}`, 'How grades work', `Graded ${gradeShort}: ${gradeLimits}`],
+    [`${citing[0].path}#ref-${citing[0].n}`, citing[0].title, `Cited on ${pages} of this site, first on ${citing[0].title}.`],
+    [r.url, r.pmid || r.doi ? 'Source' : 'Primary source', r.unresolved ? `No canonical identifier: ${r.unresolved}.` : `Identified by ${identity}.`],
+  ]} />
+
+  <dl class="lit-meta">
+    <dt>Authors</dt><dd>{r.authors.join(', ')}</dd>
+    <dt>Title</dt><dd>{r.title}</dd>
+    <dt>Source</dt><dd>{r.source}{r.volume && <>, {r.volume}</>}{r.pages && <>: {r.pages}</>}</dd>
+    <dt>Year</dt><dd>{r.year}</dd>
+    <dt>Evidence grade</dt><dd><GradeBadge grade={r.grade} /> {gradeLong}</dd>
+    <dt>Kind</dt><dd>{kindName(r)}</dd>
+    {chips.length > 0 && <><dt>Topics</dt><dd><ul class="lit-chips">{chips.map((c) => <li><a href={c.href} title={c.title}>{c.label}</a></li>)}</ul></dd></>}
+    <dt>Links</dt><dd><ul class="lit-links">{links.map((l) => <li><a href={l.href} rel="noopener noreferrer">{l.label} ↗</a></li>)}</ul></dd>
+    {r.unresolved && <><dt>Identifier status</dt><dd>Unresolved: {r.unresolved}.</dd></>}
+    {r.notes && <><dt>Notes</dt><dd>{r.notes}</dd></>}
+    <dt>Record checked</dt><dd><time datetime={r.verified}>{r.verified}</time>, against the pages that cite it. This is not a review of the source.</dd>
+  </dl>
+
+  <h2>Cited on</h2>
+  <ol class="lit-cited">
+    {citing.map((c) => (
+      <li data-citing-page={c.path}>
+        <a href={`${c.path}#ref-${c.n}`} data-excerpt-link={`${c.path}#${c.n}`}>{c.title}</a>, reference [{c.n}]
+        <q data-excerpt={`${c.path}#${c.n}`}>{c.title}</q>
+      </li>
+    ))}
+  </ol>
+
+  <h2>Cite this paper</h2>
+  <p>Plain text and BibTeX for the cited work. To cite this record page instead, use “Cite this page” above.</p>
+  <label class="lit-cite-label" for="cite-plain">Plain citation</label>
+  <textarea id="cite-plain" readonly rows="4" data-citation-format="plain">{plainCitation(r)}</textarea>
+  <label class="lit-cite-label" for="cite-bibtex">BibTeX</label>
+  <textarea id="cite-bibtex" readonly rows="10" data-citation-format="bibtex">{bibtexOf(r)}</textarea>
+  <p class="lit-back"><a href="/literature">All literature records</a> · <a href={`${SITE}/literature/library.bib`}>Full library as BibTeX</a></p>
+
+  <script type="application/ld+json" set:html={serializeJsonLd(work)} />
+</PageLayout>
+
+<style>
+  .lit-meta { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
+  .lit-meta dt { font-weight: 600; color: var(--text-muted); font-size: 0.875rem; }
+  .lit-meta dd { margin: 0; overflow-wrap: anywhere; }
+  .lit-chips, .lit-links { list-style: none; padding: 0 !important; margin: 0 !important; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+  .lit-chips li, .lit-links li { margin: 0 !important; }
+  .lit-chips a { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.875rem; text-decoration: none; }
+  .lit-cited q { display: block; margin-top: 0.35rem; color: var(--text-muted); font-style: italic; }
+  .lit-cited li { margin-top: 0.9rem !important; }
+  .lit-cite-label { display: block; margin-top: 1rem; font-weight: 600; font-size: 0.875rem; }
+  textarea[data-citation-format] { width: 100%; margin-top: 0.35rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 0.25rem; background: var(--bg-elevated); color: var(--text); font-family: var(--font-mono); font-size: 0.8rem; }
+  .lit-back { margin-top: 1.5rem; font-size: 0.9rem; }
+  @media (max-width: 30rem) {
+    .lit-meta { grid-template-columns: minmax(0, 1fr); }
+    .lit-meta dd { margin-bottom: 0.5rem; }
+  }
+</style>
