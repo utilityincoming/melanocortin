@@ -25,6 +25,7 @@
     "check:ui": "node scripts/check-reference-ui.mjs",
     "consistency:report": "node scripts/check-consistency.mjs --report",
     "check:performance": "node scripts/verify-mobile-performance.mjs",
+    "metrics": "node scripts/metrics.mjs",
     "check:design": "node scripts/verify-reference-design.mjs",
     "check:site": "node scripts/audit-site.mjs",
     "check:a11y": "node scripts/audit-site.mjs --axe",
