@@ -115,5 +115,12 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Never inline processed <script> chunks: external, hashed modules are
+      // cached across pages and leave the CSP with a fixed set of inline
+      // hashes. Everything else (small CSS chunks included) keeps Vite's
+      // default 4 KB rule.
+      assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
+    },
   },
 });
