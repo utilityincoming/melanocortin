@@ -1,6 +1,10 @@
 ---
 import EvidenceTip from '../components/EvidenceTip.astro';
 import '../styles/global.css';
+// Above-the-fold serif faces (headings at 600; 400 on every page). Narrow
+// screens use a system serif instead (global.css), hence the media query.
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 import ReadingNav from '../components/ReadingNav.astro';
 import { topicIdentity } from '../lib/topics';
 import { prepareReading } from '../lib/reading';
@@ -185,6 +189,8 @@ const jsonLd = {
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
+    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
