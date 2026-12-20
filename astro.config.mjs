@@ -88,7 +88,9 @@ export default defineConfig({
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  build: { inlineStylesheets: "always" },
+  // "auto": the shared stylesheet ships once as a hashed, immutable file;
+  // only chunks under 4 KB stay inline (check-head.mjs caps them at 10 KB).
+  build: { inlineStylesheets: 'auto' },
   adapter: vercel(),
   integrations: [
     mdx(),
@@ -113,5 +115,12 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Never inline processed <script> chunks: external, hashed modules are
+      // cached across pages and leave the CSP with a fixed set of inline
+      // hashes. Everything else (small CSS chunks included) keeps Vite's
+      // default 4 KB rule.
+      assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
+    },
   },
 });
