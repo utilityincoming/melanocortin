@@ -32,6 +32,7 @@ import { join } from 'node:path';
 // component chunk — so the sitemap and BaseLayout resolve the same paths.
 const ROOT = process.cwd();
 const MANIFEST = 'src/data/pagedates.json';
+const PUBLISHED = 'src/data/pagepublished.json';
 const FALLBACK = '2026-01-01';
 const cache = new Map();
 
@@ -136,6 +137,64 @@ function readHistory() {
     /* no git: every lookup falls through to the manifest */
   }
   return history;
+}
+
+/**
+ * First commit that added each file under src/pages at its current path
+ * (renames count as additions, so a moved page dates from its new URL). In a
+ * shallow clone the boundary commit "adds" every file, so a commit with no
+ * parent is trusted only from full history (trustRoot).
+ */
+let additions = null;
+function readAdditions() {
+  if (additions) return additions;
+  additions = new Map();
+  try {
+    const out = execSync('git log --no-renames --diff-filter=A "--format=%x01%cI %P" --name-only -- src/pages', {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 64 * 1024 * 1024,
+    }).toString();
+    for (const entry of out.split('\x01').slice(1)) {
+      const [header, ...names] = entry.split('\n');
+      const [date, ...parents] = header.trim().split(' ');
+      // Newest first, so the last write is the earliest addition.
+      for (const name of names) if (name) additions.set(name, { date: date.slice(0, 10), hasParent: parents.some(Boolean) });
+    }
+  } catch {
+    /* no git: the published manifest answers */
+  }
+  return additions;
+}
+
+/** Date `file` was first added, or null when git can't answer reliably. */
+export function gitAddedDate(file, { trustRoot = false } = {}) {
+  const added = readAdditions().get(file);
+  if (!added || (!added.hasParent && !trustRoot)) return null;
+  return added.date;
+}
+
+let published = null;
+/**
+ * ISO first-published date for the page at `pathname`: the committed
+ * src/data/pagepublished.json (generated from full history), else a trusted
+ * git addition (a page newer than the manifest), else its last-modified date.
+ */
+export function firstPublished(pathname) {
+  const key = pathname.replace(/\/+$/, '') || '/';
+  if (!published) {
+    try {
+      published = JSON.parse(readFileSync(join(ROOT, PUBLISHED), 'utf8'));
+    } catch {
+      published = {};
+    }
+  }
+  const own = candidateFiles(key).find((f) => existsSync(join(ROOT, f)));
+  const dyn = own ? null : dynamicSource(key);
+  const date = published[key] ?? (dyn && published[dyn.manifestKey]) ?? gitAddedDate(own ?? dyn?.file ?? '') ?? lastmod(pathname);
+  // Never later than the last modification.
+  const modified = lastmod(pathname);
+  return date > modified ? modified : date;
 }
 
 /** Last counted commit ({ hash, date }) for the source of `pathname`, or null. */

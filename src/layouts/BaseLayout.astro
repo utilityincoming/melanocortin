@@ -12,7 +12,7 @@ import { siteGroups } from '../data/siteindex';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
-import { lastmod } from '../lib/pagedates.mjs';
+import { firstPublished, lastmod } from '../lib/pagedates.mjs';
 import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
 
@@ -45,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, site);
 
 // Precise last-modified from git history (machine-only; byline stays year-only).
 const preciseModified = lastmod(Astro.url.pathname);
+const precisePublished = firstPublished(Astro.url.pathname);
 
 // Social cards are keyed by the canonical route, including generated pages.
 const ogSlug = canonical.pathname === '/'
@@ -90,7 +91,11 @@ const graph: Record<string, unknown>[] = [
     '@id': orgId,
     name: 'melanocortin.com',
     url: site.href,
-    logo: new URL('/favicon.svg', site).href,
+    logo: [
+      { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href, width: 512, height: 512 },
+      new URL('/favicon.svg', site).href,
+    ],
+    sameAs: ['https://github.com/utilityincoming/melanocortin'],
   },
   {
     '@type': 'WebSite',
@@ -114,6 +119,7 @@ const graph: Record<string, unknown>[] = [
     ...(isArticle ? {
       mainEntity: { '@id': articleId },
       author: authorEntity,
+      datePublished: precisePublished,
       dateModified: preciseModified,
       about: medicalTopics,
       speakable: {
@@ -137,6 +143,7 @@ if (isArticle) {
     mainEntityOfPage: { '@id': webpageId },
     inLanguage: 'en-US',
     image: ogImage.href,
+    datePublished: precisePublished,
     dateModified: preciseModified,
     author: authorEntity,
     publisher: { '@id': orgId },

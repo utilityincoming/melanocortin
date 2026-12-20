@@ -1,5 +1,6 @@
 // Regenerate src/data/pagedates.json: one precise last-modified date per page
-// URL, from FULL git history. Vercel builds from a shallow clone where git
+// URL, from FULL git history, and src/data/pagepublished.json: the date each
+// page source was first added (JSON-LD datePublished). Vercel builds from a shallow clone where git
 // can't answer for most files, so the build falls back to this manifest.
 //
 //   npm run pagedates          (run after content changes; commit the result)
@@ -33,10 +34,11 @@
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, writeFileSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { gitDate, sourceCommit } from '../src/lib/pagedates.mjs';
+import { gitAddedDate, gitDate, sourceCommit } from '../src/lib/pagedates.mjs';
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'src/data/pagedates.json');
+const OUT_PUBLISHED = join(ROOT, 'src/data/pagepublished.json');
 const PAGES = join(ROOT, 'src/pages');
 
 const shallow = execSync('git rev-parse --is-shallow-repository', { cwd: ROOT }).toString().trim();
@@ -72,6 +74,7 @@ const files = [];
 })(PAGES);
 
 const dates = {};
+const firsts = {};
 const exempt = new Set();
 const changed = since
   ? new Set(
@@ -88,6 +91,8 @@ for (const abs of files) {
   route = route.replace(/(^|\/)index$/, '');
   const key = route ? `/${route}` : '/';
   if (changed.has(rel)) for (const k of [key, ...expandDynamic(key)]) exempt.add(k);
+  const first = gitAddedDate(rel, { trustRoot: true });
+  if (first) for (const k of [key, ...expandDynamic(key)]) firsts[k] = first;
   const date = gitDate(rel, { trustRoot: true });
   if (date) {
     dates[key] = date;
@@ -138,6 +143,12 @@ function expandDynamic(key) {
 
 const sorted = Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)));
 const next = JSON.stringify(sorted, null, 2) + '\n';
+const sortedFirsts = Object.fromEntries(Object.entries(firsts).sort(([a], [b]) => a.localeCompare(b)));
+const nextFirsts = JSON.stringify(sortedFirsts, null, 2) + '\n';
+let prevFirsts = '';
+try {
+  prevFirsts = readFileSync(OUT_PUBLISHED, 'utf8');
+} catch {}
 let prev = '';
 try {
   prev = readFileSync(OUT, 'utf8');
@@ -146,9 +157,20 @@ if (check) {
   const committed = prev ? JSON.parse(prev) : {};
   const keys = [...new Set([...Object.keys(committed), ...Object.keys(sorted)])].sort();
   const wrong = keys.filter((k) => !exempt.has(k) && committed[k] !== sorted[k]);
+  // First-published dates never change once a page exists, so no exemption.
+  const committedFirsts = prevFirsts ? JSON.parse(prevFirsts) : {};
+  const firstKeys = [...new Set([...Object.keys(committedFirsts), ...Object.keys(sortedFirsts)])].sort();
+  for (const k of firstKeys.filter((k) => committedFirsts[k] !== sortedFirsts[k])) {
+    console.error(`  ${k}: published manifest ${committedFirsts[k] ?? '(missing)'}, history ${sortedFirsts[k] ?? '(no page)'}`);
+    wrong.push(k);
+  }
+  for (const k of firstKeys.filter((k) => sortedFirsts[k] && sorted[k] && sortedFirsts[k] > sorted[k])) {
+    console.error(`  ${k}: first published ${sortedFirsts[k]} after last modified ${sorted[k]}`);
+    wrong.push(k);
+  }
   for (const k of wrong) console.error(`  ${k}: manifest ${committed[k] ?? '(missing)'}, history ${sorted[k] ?? '(no page)'}`);
   if (wrong.length) {
-    console.error(`pagedates: ${wrong.length} stale manifest entr${wrong.length === 1 ? 'y' : 'ies'}. Run \`npm run pagedates\` with full history and commit src/data/pagedates.json.`);
+    console.error(`pagedates: ${wrong.length} stale manifest entr${wrong.length === 1 ? 'y' : 'ies'}. Run \`npm run pagedates\` with full history and commit src/data/pagedates.json and src/data/pagepublished.json.`);
   } else {
     console.log(`pagedates: manifest current (${keys.length} pages, ${exempt.size} dated by git after merge)`);
   }
@@ -157,6 +179,8 @@ if (check) {
 }
 writeFileSync(OUT, next);
 console.log(`pagedates: ${Object.keys(sorted).length} pages → ${relative(ROOT, OUT)}${prev === next ? ' (unchanged)' : ''}`);
+writeFileSync(OUT_PUBLISHED, nextFirsts);
+console.log(`pagedates: ${Object.keys(sortedFirsts).length} first-published dates → ${relative(ROOT, OUT_PUBLISHED)}${prevFirsts === nextFirsts ? ' (unchanged)' : ''}`);
 
 /** Date-collapse check (see the header). Returns true when it fails. */
 async function collapse() {
