@@ -88,9 +88,10 @@ export default defineConfig({
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  // "auto": the shared stylesheet ships once as a hashed, immutable file;
-  // only chunks under 4 KB stay inline (check-head.mjs caps them at 10 KB).
-  build: { inlineStylesheets: 'auto' },
+  // "always": most visits are a single page from search, so an external
+  // stylesheet costs a render-blocking request on the visit that matters
+  // and saves only ~9 KB (brotli) on later pages. Measured in .metrics/.
+  build: { inlineStylesheets: 'always' },
   adapter: vercel(),
   integrations: [
     mdx(),
