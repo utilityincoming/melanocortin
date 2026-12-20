@@ -356,6 +356,21 @@ if (wantAxe) {
         const after = await page.locator('#dose-val').textContent();
         if ((await slider.isDisabled()) || before === after) flag(route, 'a11y-behaviour', `dose slider: value text "${before}" → "${after}"`);
       }
+      // The steps above can start a smooth scroll (html { scroll-behavior:
+      // smooth }). Measured mid-animation, targets near the sticky header
+      // read as partly obscured, so target-size failed intermittently. Audit
+      // the state readers settle in: scrollY still for 500 ms (6 s at most).
+      await page.evaluate(() => new Promise((done) => {
+        let last = -1, still = 0, waited = 0;
+        const tick = () => {
+          still = scrollY === last ? still + 100 : 0;
+          last = scrollY;
+          waited += 100;
+          if (still >= 500 || waited >= 6000) done();
+          else setTimeout(tick, 100);
+        };
+        tick();
+      }));
       // Include offscreen figures and records deferred by content-visibility.
       await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
       await page.addScriptTag({ content: axeSrc });
