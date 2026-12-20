@@ -178,6 +178,7 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <script is:inline>
+      document.documentElement.dataset.js = '';
       try {
         const theme = localStorage.getItem('reading-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;

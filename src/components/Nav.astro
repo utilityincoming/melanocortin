@@ -69,8 +69,11 @@ const suggestions = related.length ? related.slice(0, 2) : [PAGES.system, PAGES.
   </nav>
 </header>
 <style>
-  .fallback, details:has(form[hidden]) summary > :not(.fallback, .chevron) { display: none; }
-  details:has(form[hidden]) .fallback { display: inline; }
+  /* Without JavaScript the summary reads "Browse". html[data-js] is set by
+     the inline theme bootstrap before first paint, so the scripted label
+     never swaps in after paint (which shifted the header sideways). */
+  .fallback, :global(html:not([data-js])) summary > :not(.fallback, .chevron) { display: none; }
+  :global(html:not([data-js])) .fallback { display: inline; }
   input::placeholder { color: var(--text-muted); }
   summary::-webkit-details-marker { display: none; }
   details[open] .chevron { transform: rotate(180deg); }
