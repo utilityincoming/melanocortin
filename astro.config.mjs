@@ -10,8 +10,8 @@ import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
-/** @param {string} page */
-const inSitemap = (page) => !page.includes('/404');
+/** @param {string} page  Noindexed routes stay out: 404 and the letter indexes. */
+const inSitemap = (page) => !page.includes('/404') && !/(^|\/)literature\/letter\//.test(page);
 
 // /sitemap.xml — the conventional address crawlers and tools probe first.
 // Built from the same route manifest Astro hands every integration, with the

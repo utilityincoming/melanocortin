@@ -109,10 +109,9 @@ async function literatureUrls(key) {
   if (!key.startsWith('/literature/')) return [];
   const { references } = await import('../src/data/references.ts');
   if (key === '/literature/[key]') return references.map((r) => `/literature/${r.key}`);
-  if (key === '/literature/letter/[letter]') {
-    const { letterOf } = await import('../src/lib/literature-filter.ts');
-    return [...new Set(references.map(letterOf))].map((l) => `/literature/letter/${l}`);
-  }
+  // The letter indexes are noindex and outside the sitemap, so they carry no
+  // <lastmod> and do not count (inSitemap in astro.config.mjs).
+  if (key === '/literature/letter/[letter]') return [];
   if (key === '/literature/view/[slug]') {
     const { views } = await import('../src/data/views.ts');
     return views.map((v) => `/literature/view/${v.slug}`);
