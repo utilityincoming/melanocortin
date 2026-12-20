@@ -1,0 +1,113 @@
+{
+  "ref": "phase2",
+  "generated": "2026-12-20",
+  "sample": [
+    "/",
+    "/setmelanotide",
+    "/receptors/mc4r",
+    "/binding-matrix",
+    "/directory"
+  ],
+  "pages": {
+    "/": {
+      "htmlBytes": 199753,
+      "css": {
+        "inline": 60037,
+        "external": 0,
+        "total": 60037
+      },
+      "scriptBytes": 32769,
+      "viewportOffset": 321,
+      "stylesBeforeViewport": 0,
+      "lighthouse": {
+        "performance": 1,
+        "LCP": 880,
+        "CLS": 0
+      },
+      "axe": {
+        "violations": 0,
+        "ids": []
+      }
+    },
+    "/setmelanotide": {
+      "htmlBytes": 125260,
+      "css": {
+        "inline": 50310,
+        "external": 0,
+        "total": 50310
+      },
+      "scriptBytes": 29593,
+      "viewportOffset": 321,
+      "stylesBeforeViewport": 0,
+      "lighthouse": {
+        "performance": 0.99,
+        "LCP": 794,
+        "CLS": 0
+      },
+      "axe": {
+        "violations": 0,
+        "ids": []
+      }
+    },
+    "/receptors/mc4r": {
+      "htmlBytes": 135989,
+      "css": {
+        "inline": 50000,
+        "external": 0,
+        "total": 50000
+      },
+      "scriptBytes": 29593,
+      "viewportOffset": 321,
+      "stylesBeforeViewport": 0,
+      "lighthouse": {
+        "performance": 1,
+        "LCP": 919,
+        "CLS": 0
+      },
+      "axe": {
+        "violations": 0,
+        "ids": []
+      }
+    },
+    "/binding-matrix": {
+      "htmlBytes": 216040,
+      "css": {
+        "inline": 53466,
+        "external": 0,
+        "total": 53466
+      },
+      "scriptBytes": 37706,
+      "viewportOffset": 321,
+      "stylesBeforeViewport": 0,
+      "lighthouse": {
+        "performance": 1,
+        "LCP": 795,
+        "CLS": 0
+      },
+      "axe": {
+        "violations": 0,
+        "ids": []
+      }
+    },
+    "/directory": {
+      "htmlBytes": 198901,
+      "css": {
+        "inline": 48781,
+        "external": 0,
+        "total": 48781
+      },
+      "scriptBytes": 30693,
+      "viewportOffset": 321,
+      "stylesBeforeViewport": 0,
+      "lighthouse": {
+        "performance": 1,
+        "LCP": 868,
+        "CLS": 0.0582
+      },
+      "axe": {
+        "violations": 0,
+        "ids": []
+      }
+    }
+  }
+}
