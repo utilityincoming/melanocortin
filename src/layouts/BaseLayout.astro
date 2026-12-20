@@ -1,6 +1,10 @@
 ---
 import EvidenceTip from '../components/EvidenceTip.astro';
 import '../styles/global.css';
+// Above-the-fold serif faces (headings at 600; 400 on every page). Narrow
+// screens use a system serif instead (global.css), hence the media query.
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 import ReadingNav from '../components/ReadingNav.astro';
 import { topicIdentity } from '../lib/topics';
 import { prepareReading } from '../lib/reading';
@@ -8,7 +12,7 @@ import { siteGroups } from '../data/siteindex';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
-import { lastmod } from '../lib/pagedates.mjs';
+import { firstPublished, lastmod } from '../lib/pagedates.mjs';
 import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
 
@@ -41,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, site);
 
 // Precise last-modified from git history (machine-only; byline stays year-only).
 const preciseModified = lastmod(Astro.url.pathname);
+const precisePublished = firstPublished(Astro.url.pathname);
 
 // Social cards are keyed by the canonical route, including generated pages.
 const ogSlug = canonical.pathname === '/'
@@ -86,7 +91,11 @@ const graph: Record<string, unknown>[] = [
     '@id': orgId,
     name: 'melanocortin.com',
     url: site.href,
-    logo: new URL('/favicon.svg', site).href,
+    logo: [
+      { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href, width: 512, height: 512 },
+      new URL('/favicon.svg', site).href,
+    ],
+    sameAs: ['https://github.com/utilityincoming/melanocortin'],
   },
   {
     '@type': 'WebSite',
@@ -110,6 +119,7 @@ const graph: Record<string, unknown>[] = [
     ...(isArticle ? {
       mainEntity: { '@id': articleId },
       author: authorEntity,
+      datePublished: precisePublished,
       dateModified: preciseModified,
       about: medicalTopics,
       speakable: {
@@ -133,6 +143,7 @@ if (isArticle) {
     mainEntityOfPage: { '@id': webpageId },
     inLanguage: 'en-US',
     image: ogImage.href,
+    datePublished: precisePublished,
     dateModified: preciseModified,
     author: authorEntity,
     publisher: { '@id': orgId },
@@ -178,16 +189,20 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <script is:inline>
+      document.documentElement.dataset.js = '';
       try {
         const theme = localStorage.getItem('reading-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
+    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="melanocortin.com: corrections and pipeline changes" href="/feed.xml" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#120f0a" media="(prefers-color-scheme: dark)" />
@@ -195,7 +210,7 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
@@ -230,7 +245,6 @@ const jsonLd = {
         existing same-origin Vercel endpoints explicit for byte accounting. */}
     {import.meta.env.PROD && <>
       <script is:inline defer src="/_vercel/insights/script.js"></script>
-      <script is:inline defer src="/_vercel/speed-insights/script.js" data-route={canonical.pathname}></script>
     </>}
   </body>
 </html>

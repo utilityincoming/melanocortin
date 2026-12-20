@@ -18,6 +18,17 @@ for await (const { path, nodes } of pages()) {
       assert.ok(entity.sameAs.length && entity.seeAlso.length, path + ' identity for ' + entity.name);
     }
   }
+  const graph = nodes.filter(el => attr(el, 'type') === 'application/ld+json')
+    .map(el => JSON.parse(el.childNodes[0].value)['@graph']).find(Boolean);
+  if (graph) {
+    const org = graph.find(el => el['@type'] === 'Organization');
+    assert.ok(org?.sameAs?.length, path + ' organization sameAs');
+    assert.ok([org.logo].flat().some(l => l.width >= 512 && l.height >= 512 && /\.png$/.test(l.url)), path + ' raster logo');
+    for (const node of graph.filter(el => el.dateModified)) {
+      assert.match(node.datePublished ?? '', /^\d{4}-\d{2}-\d{2}$/, path + ' datePublished');
+      assert.ok(node.datePublished <= node.dateModified, path + ' published after modified');
+    }
+  }
   if (path !== '/404') {
     for (const format of ['plain', 'bibtex']) {
       assert.ok(nodes.some(el => attr(el, 'data-citation-format') === format), path + ' ' + format);

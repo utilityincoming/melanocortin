@@ -1,6 +1,9 @@
 ---
 // Records whose first author or issuing organisation starts with a letter.
-// Indexed: a fixed, crawlable subset of /literature that needs no script.
+// A crawlable path to every record that needs no script, but thin and
+// duplicative as search results: "noindex, follow", and left out of the
+// sitemaps (inSitemap in astro.config.mjs). No first author starts with Q, so
+// there is no /literature/letter/q; LetterNav shows Q unlinked.
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Takeaways from '../../../components/literature/Takeaways.astro';
 import RecordTable from '../../../components/literature/RecordTable.astro';
@@ -24,6 +27,7 @@ const first = records[0];
   kicker="Literature explorer · Index"
   description={`${records.length} of ${references.length} cited works whose first author or issuing organisation begins with ${letter}, strongest evidence class first.`}
   updated="2026"
+  noindex
 >
   <Takeaways items={[
     ['/literature', 'Explorer', `${records.length} records start with ${letter}. The explorer filters all ${references.length} by grade, topic and year.`],

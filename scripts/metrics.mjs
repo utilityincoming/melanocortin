@@ -22,7 +22,6 @@ export const SAMPLE = ['/', '/setmelanotide', '/receptors/mc4r', '/binding-matri
 // Same reservations as check-script-budget.mjs: offline builds cannot read them.
 const HOSTED = new Map([
   ['/_vercel/insights/script.js', 4600],
-  ['/_vercel/speed-insights/script.js', 20500],
 ]);
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 

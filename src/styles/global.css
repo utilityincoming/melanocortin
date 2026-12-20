@@ -12,12 +12,15 @@
 @source not '../integrations';
 @import './scientific-figures.css';
 
-/* Latin only, woff2 only. Weights 400 and 600, roman and italic. */
+/* Latin only, woff2 only: 400 roman and italic, 600 roman. No page renders
+ * 600 italic (checked in Chromium on all 418 pages), so it is not shipped.
+ * "swap" with the metric-matched fallback below; BaseLayout preloads the two
+ * roman faces on wide screens, the only ones that use this family. */
 @font-face {
   font-family: 'Source Serif 4';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url('../../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2')
     format('woff2');
 }
@@ -25,7 +28,7 @@
   font-family: 'Source Serif 4';
   font-style: italic;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url('../../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2')
     format('woff2');
 }
@@ -33,16 +36,8 @@
   font-family: 'Source Serif 4';
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url('../../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2')
-    format('woff2');
-}
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: italic;
-  font-weight: 600;
-  font-display: optional;
-  src: url('../../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-italic.woff2')
     format('woff2');
 }
 
@@ -429,23 +424,35 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .skip-link { color: var(--bg); }
 
 @media screen {
-  svg[data-defer-paint] { content-visibility: auto; }
-  /* Keep reading, find-in-page and fragment navigation native. Let the
-     browser skip offscreen layout and remember measured heights. */
-  footer, .thread-path, .home-intro ~ section, .home-figures article,
-  #fig-development-stages, #fig-development-stages > div, #pipeline-changelog ~ section,
-  #fig-program-distribution, #pipeline-changelog, .reference-list, .article-table-scroll,
-  #fig-binding-affinity, .article-links > section, .article-links > figure,
-  .article-links > table, .key-takeaways ~ div {
+  /* Skip offscreen layout only for blocks that hold no fragment target
+     (#ref-*, #cite-*, #stage-*, #fig-*, #figure-*, #src-*, .aff-row,
+     .variant-record) and whose height a per-width placeholder predicts. A
+     placeholder that differs from the real height moves every anchor after
+     it, so prose, reference lists, the footer and figures (each its own
+     height, and themselves #figure-* targets) render normally. Placeholder
+     heights are the median rendered heights at 390px (here) and 1280px
+     (below); "auto" then remembers each block's real height once seen.
+     check-anchors.mjs verifies that fragment loads still land. */
+  .thread-path, .article-table-scroll, #pipeline-changelog {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 450px;
   }
+  .thread-path { contain-intrinsic-block-size: auto 211px; }
+  .article-table-scroll { contain-intrinsic-block-size: auto 1716px; }
+  #pipeline-changelog { contain-intrinsic-block-size: auto 1233px; }
+  /* If a future target lands inside one of them, render it for real. */
+  :is(.thread-path, .article-table-scroll,
+    #pipeline-changelog):has(:target) {
+    content-visibility: visible;
+  }
+}
+@media screen and (width >= 48rem) {
+  .thread-path { contain-intrinsic-block-size: auto 157px; }
+  .article-table-scroll { contain-intrinsic-block-size: auto 1102px; }
+  #pipeline-changelog { contain-intrinsic-block-size: auto 900px; }
 }
 /* Avoid a separate font request on the narrow reading layout. */
 @media screen and (width < 48rem) {
   :root { --font-serif: ui-serif, Georgia, Cambria, serif; }
-  #fig-development-stages > div { contain-intrinsic-block-size: auto 220px; }
-  .home-figures article { contain-intrinsic-block-size: auto 580px; }
   /* Reserve each card independently as the one-column layout streams in. */
   .home-intro ~ section > .grid > article { contain: layout style; }
   .home-intro .pillar-visual { margin-inline: auto; }

@@ -7,11 +7,12 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { lastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
+import feed from './src/integrations/feed.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
-/** @param {string} page */
-const inSitemap = (page) => !page.includes('/404');
+/** @param {string} page  Noindexed routes stay out: 404 and the letter indexes. */
+const inSitemap = (page) => !page.includes('/404') && !/(^|\/)literature\/letter\//.test(page);
 
 // /sitemap.xml — the conventional address crawlers and tools probe first.
 // Built from the same route manifest Astro hands every integration, with the
@@ -83,14 +84,23 @@ export default defineConfig({
     '/mc3r': '/receptors/mc3r',
     '/mc4r': '/receptors/mc4r',
     '/mc5r': '/receptors/mc5r',
+    // Brand names and lab codes people type for the compound pages.
+    '/imcivree': '/setmelanotide',
+    '/scenesse': '/afamelanotide',
+    '/vyleesi': '/bremelanotide',
+    '/pt-141': '/bremelanotide',
+    '/mt-2': '/melanotan',
+    '/mt2': '/melanotan',
+    '/melanotan-2': '/melanotan',
   },
   // Fully static content site: prerender every route to edge-cached HTML.
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  // "auto": the shared stylesheet ships once as a hashed, immutable file;
-  // only chunks under 4 KB stay inline (check-head.mjs caps them at 10 KB).
-  build: { inlineStylesheets: 'auto' },
+  // "always": most visits are a single page from search, so an external
+  // stylesheet costs a render-blocking request on the visit that matters
+  // and saves only ~9 KB (brotli) on later pages. Measured in .metrics/.
+  build: { inlineStylesheets: 'always' },
   adapter: vercel(),
   integrations: [
     mdx(),
@@ -112,6 +122,7 @@ export default defineConfig({
     flatSitemap(),
     slashedRedirects(),
     literatureExcerpts(),
+    feed(),
   ],
   vite: {
     plugins: [tailwindcss()],
