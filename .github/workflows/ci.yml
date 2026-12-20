@@ -46,6 +46,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: npm run check:links-external
+      - name: Deep-link landings (fragment targets land under the header)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run check:anchors
       - name: Accessibility (axe-core + keyboard checks, every page, light and dark)
         # Uses the runner's preinstalled Chrome; no browser download.
         env:

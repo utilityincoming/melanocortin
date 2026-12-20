@@ -1,6 +1,6 @@
 // Deep-link landing gate over the BUILT pages in dist/ (Playwright).
 //
-//   npm run build   (runs as part of postbuild)
+//   npm run check:anchors   (after a build; CI runs it, postbuild does not)
 //   node scripts/check-anchors.mjs [--report]
 //
 // Opens sampled fragment targets (#ref-N, #cite-*, #stage-*, #fig-*, #figure-*, #src-*,
@@ -55,7 +55,9 @@ const base = process.env.FIGURE_CHECK_URL || (await localBuild());
 // Same fallback as audit-site.mjs: Playwright's own browser, else the
 // preinstalled Chromium in cloud containers.
 const browser = await chromium
-  .launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+  // Needs a browser, so it runs in CI (CHROME_PATH, the runner's Chrome) and
+  // locally, not in postbuild: Vercel's build image has no browser.
+  .launch({ executablePath: process.env.CHROME_PATH || process.env.CHROMIUM_PATH || undefined })
   .catch(() => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }));
 const failures = [];
 let checked = 0;
