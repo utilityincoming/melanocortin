@@ -83,6 +83,14 @@ export default defineConfig({
     '/mc3r': '/receptors/mc3r',
     '/mc4r': '/receptors/mc4r',
     '/mc5r': '/receptors/mc5r',
+    // Brand names and lab codes people type for the compound pages.
+    '/imcivree': '/setmelanotide',
+    '/scenesse': '/afamelanotide',
+    '/vyleesi': '/bremelanotide',
+    '/pt-141': '/bremelanotide',
+    '/mt-2': '/melanotan',
+    '/mt2': '/melanotan',
+    '/melanotan-2': '/melanotan',
   },
   // Fully static content site: prerender every route to edge-cached HTML.
   // Nothing here renders at request time, so static wins on TTFB, crawl
