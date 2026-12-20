@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { lastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
+import feed from './src/integrations/feed.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
@@ -121,6 +122,7 @@ export default defineConfig({
     flatSitemap(),
     slashedRedirects(),
     literatureExcerpts(),
+    feed(),
   ],
   vite: {
     plugins: [tailwindcss()],
