@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/audit-site.mjs",
+    "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/check-anchors.mjs && node scripts/audit-site.mjs",
     "check:head": "node scripts/check-head.mjs",
+    "check:anchors": "node scripts/check-anchors.mjs",
     "check:ws": "node scripts/check-link-whitespace.mjs",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:graph": "node scripts/check-related-graph.mjs",
