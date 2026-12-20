@@ -1,5 +1,25 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
+
+// Site-wide label pass: every indexable page whose SVGs carry <text> is
+// checked at 320px for clipped or colliding labels (a label hidden at
+// opacity 0, such as the off state of a two-state switch, is not drawn and
+// cannot collide), and for labels set below LABEL_FLOOR in viewBox units.
+// Labels already below the floor are recorded in BASELINE; a new one, or a
+// recorded one set smaller, fails. --update-baseline rewrites the record.
+const LABEL_FLOOR = 12;
+const BASELINE = new URL('./figure-label-floor-baseline.json', import.meta.url);
+const updateBaseline = process.argv.includes('--update-baseline');
+const sitemap = new URL('../dist/sitemap.xml', import.meta.url);
+const labelRoutes = existsSync(sitemap)
+  ? [...readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => new URL(m[1]).pathname)
+    .filter((route) => {
+      const file = new URL(`../dist${route.replace(/\/?$/, '/')}index.html`, import.meta.url);
+      return existsSync(file) && /<svg[\s\S]*?<text[\s>]/.test(readFileSync(file, 'utf8'));
+    })
+  : [];
 
 const baseURL = process.env.FIGURE_CHECK_URL ?? 'http://localhost:4321';
 const browser = await chromium.launch({
@@ -14,10 +34,16 @@ const routes = [
 async function checkLabels(svg) {
   return svg.evaluate((figure) => {
     const bounds = figure.getBoundingClientRect();
+    const drawn = (element) => {
+      for (let node = element; node && node !== figure; node = node.parentElement) {
+        if (getComputedStyle(node).opacity === '0') return false;
+      }
+      return element.checkVisibility() && element.textContent.trim();
+    };
     const labels = Array.from(figure.querySelectorAll('text'), (element) => ({
       text: element.textContent,
       rect: element.getBoundingClientRect(),
-    }));
+    })).filter((_, index) => drawn(figure.querySelectorAll('text')[index]));
     const issues = [];
 
     for (const [index, { text, rect }] of labels.entries()) {
@@ -59,7 +85,50 @@ async function checkTissueControls(page) {
   assert.notEqual(after, before.trim(), 'The tissue note should change with the selection');
 }
 
+async function underFloor(svg) {
+  return svg.evaluate((figure, floor) => Array.from(figure.querySelectorAll('text'))
+    .filter((element) => element.textContent.trim())
+    .map((element) => [element.textContent.trim().replace(/\s+/g, ' '), parseFloat(getComputedStyle(element).fontSize)])
+    .filter(([, size]) => size < floor), LABEL_FLOOR);
+}
+
+async function checkSiteLabels() {
+  assert.ok(labelRoutes.length, 'No built pages with SVG labels: run the build first');
+  const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {};
+  const found = {};
+  const failures = [];
+  const page = await browser.newPage({ viewport: { width: 320, height: 850 }, reducedMotion: 'reduce' });
+  for (const route of labelRoutes) {
+    const response = await page.goto(new URL(route, baseURL).href);
+    assert.ok(response?.ok(), `Could not load ${route}`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const svg of await page.locator('svg:visible').all()) {
+      for (const issue of await checkLabels(svg)) failures.push(`${route} at 320px: ${issue}`);
+      for (const [text, size] of await underFloor(svg)) {
+        const key = `${route} ${text}`;
+        found[key] = Math.min(found[key] ?? Infinity, size);
+      }
+    }
+  }
+  await page.close();
+  const sorted = Object.fromEntries(Object.entries(found).sort(([a], [b]) => a.localeCompare(b)));
+  if (updateBaseline) {
+    writeFileSync(BASELINE, JSON.stringify(sorted, null, 2) + '\n');
+  } else {
+    for (const [key, size] of Object.entries(sorted)) {
+      if (!(key in baseline)) failures.push(`Label below ${LABEL_FLOOR} viewBox units (${size}): ${key}`);
+      else if (size < baseline[key]) failures.push(`Label set smaller than recorded (${baseline[key]} → ${size}): ${key}`);
+    }
+  }
+  const pages = new Set(Object.keys(sorted).map((key) => key.split(' ')[0]));
+  console.log(`Labels: ${labelRoutes.length} pages with SVG text checked at 320px; ` +
+    `${Object.keys(sorted).length} distinct labels on ${pages.size} pages below ${LABEL_FLOOR} viewBox units ` +
+    `(${Object.keys(baseline).length} recorded${updateBaseline ? ', rewritten' : ''}); ${failures.length} failures.`);
+  assert.deepEqual(failures, [], 'Figure labels');
+}
+
 try {
+  await checkSiteLabels();
   for (const width of [320, 360, 768, 1280]) {
     for (const colorScheme of ['light', 'dark']) {
       const page = await browser.newPage({
