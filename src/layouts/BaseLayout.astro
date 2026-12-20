@@ -232,7 +232,6 @@ const jsonLd = {
         existing same-origin Vercel endpoints explicit for byte accounting. */}
     {import.meta.env.PROD && <>
       <script is:inline defer src="/_vercel/insights/script.js"></script>
-      <script is:inline defer src="/_vercel/speed-insights/script.js" data-route={canonical.pathname}></script>
     </>}
   </body>
 </html>

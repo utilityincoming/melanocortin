@@ -10,7 +10,6 @@ const origin = 'https://melanocortin.com';
 // offline builds. Re-measure with --live when checking a deployment.
 const hosted = new Map([
   ['/_vercel/insights/script.js', 4600],
-  ['/_vercel/speed-insights/script.js', 20500],
 ]);
 if (process.argv.includes('--live')) {
   for (const path of hosted.keys()) {
