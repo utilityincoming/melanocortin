@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
-import { lastmod } from './src/lib/pagedates.mjs';
+import { recordedLastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
 import toolPreload from './src/integrations/tool-preload.mjs';
 import feed from './src/integrations/feed.mjs';
@@ -30,7 +30,10 @@ function flatSitemap() {
           .filter(inSitemap)
           .sort();
         const body = urls
-          .map((loc) => `<url><loc>${loc}</loc><lastmod>${lastmod(new URL(loc).pathname)}</lastmod></url>`)
+          .map((loc) => {
+            const date = recordedLastmod(new URL(loc).pathname);
+            return `<url><loc>${loc}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+          })
           .join('');
         writeFileSync(
           new URL('sitemap.xml', dir),
@@ -134,16 +137,13 @@ export default defineConfig({
     react(),
     sitemap({
       filter: inSitemap,
-      // Emit a real <lastmod> per URL from each page's last git commit date.
+      // Emit a real <lastmod> per URL from each page's last git commit date,
+      // and none for a page without a recorded one.
       // Reader-facing bylines stay year-only by editorial policy; this is a
       // machine-only freshness signal for crawlers.
       serialize(item) {
-        try {
-          item.lastmod = lastmod(new URL(item.url).pathname);
-        } catch {
-          /* leave lastmod unset rather than break the build */
-        }
-        return item;
+        const date = recordedLastmod(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
       },
     }),
     flatSitemap(),

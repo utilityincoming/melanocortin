@@ -18,7 +18,7 @@
 //      i.e. it is not a shallow boundary), else
 //   2. the committed manifest generated from full history by
 //      `npm run pagedates`, else
-//   3. the shallow-boundary commit date (never earlier than the real
+//   3. for the page's own metadata only, the shallow-boundary commit date (never earlier than the real
 //      change), else a fixed fallback. Never file mtime: in a fresh clone
 //      that is the build day, which published false freshness.
 // Everything is wrapped so a missing git history degrades gracefully.
@@ -219,9 +219,12 @@ export function gitDate(file, { trustRoot = false } = {}) {
   return commit.date; // YYYY-MM-DD
 }
 
-/** ISO (YYYY-MM-DD) last-modified date for the page at `pathname`. */
-export function lastmod(pathname) {
-  if (cache.has(pathname)) return cache.get(pathname);
+/**
+ * Recorded last-modified date (YYYY-MM-DD) for the page at `pathname`, from a
+ * trusted git commit or the manifest, or null. The sitemaps use this: a page
+ * without a record carries no <lastmod> rather than an approximate one.
+ */
+export function recordedLastmod(pathname) {
   const key = pathname.replace(/\/+$/, '') || '/';
   let date = null;
   for (const file of candidateFiles(pathname)) {
@@ -235,10 +238,18 @@ export function lastmod(pathname) {
   if (!date && dyn) date = gitDate(dyn.file);
   date ??= readManifest()[key] ?? null;
   if (!date && dyn) date = readManifest()[dyn.manifestKey] ?? null;
+  return date;
+}
+
+/** Last-modified date for the page itself, where a value is required. */
+export function lastmod(pathname) {
+  if (cache.has(pathname)) return cache.get(pathname);
+  let date = recordedLastmod(pathname);
   // Last resort: the shallow-boundary commit. Its date is real and never
   // earlier than the page's true last change. File mtime is not used: in a
   // fresh clone it is the build day, which published false freshness.
   if (!date) {
+    const dyn = dynamicSource(pathname.replace(/\/+$/, '') || '/');
     for (const file of [...candidateFiles(pathname), ...(dyn ? [dyn.file] : [])]) {
       date = gitDate(file, { trustRoot: true });
       if (date) break;

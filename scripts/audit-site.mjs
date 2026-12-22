@@ -153,7 +153,9 @@ function checkSitemap(name, files) {
     for (const [, loc, date] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
       if (urls.has(loc)) flag(file, 'sitemap', `duplicate URL ${loc}`);
       if (!canonicals.has(loc)) flag(file, 'sitemap', `noncanonical URL ${loc}`);
-      if (!date || Number.isNaN(Date.parse(date))) flag(file, 'sitemap-lastmod', `invalid or missing date for ${loc}`);
+      // A page without a recorded change date has no <lastmod>. One that is
+      // given must be a real day, not in the future (a day of slack for time zones).
+      if (date && !(Date.parse(date) <= Date.now() + 864e5)) flag(file, 'sitemap-lastmod', `invalid date ${date} for ${loc}`);
       urls.add(loc);
     }
   }
