@@ -1,6 +1,7 @@
 ---
 import EvidenceTip from '../components/EvidenceTip.astro';
 import '../styles/global.css';
+import { criticalCss } from '../lib/critical-css';
 // Above-the-fold serif faces (headings at 600; 400 on every page). Narrow
 // screens use a system serif instead (global.css), hence the media query.
 import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
@@ -13,8 +14,11 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
 import { firstPublished, lastmod } from '../lib/pagedates.mjs';
-import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
+import { editorialAuthor, serializeJsonLd, xAccount } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
+import { citedWorks } from '../lib/citation-graph';
+import { compounds } from '../data/compounds';
+import { reviews } from '../data/evidence';
 
 interface Props {
   title?: string;
@@ -73,17 +77,25 @@ const authorEntity = author === editorialAuthor
   ? { '@type': 'Organization', name: author, url: new URL('/about', site).href }
   : { '@type': 'Person', name: author };
 const reading = prepareReading(await Astro.slots.render('default'), author, preciseModified.slice(0, 4), canonical.pathname);
-const citation = reading.sources.map(link => ({ '@id': new URL(link, canonical).href }));
-const methodsUrl = new URL('/methodology', site).href;
-const seeAlso = [methodsUrl, new URL('/directory', site).href].filter(link => link !== canonical.href);
+const path = canonical.pathname.replace(/\/$/, '') || '/';
+const sections = siteGroups();
+const citation = citedWorks(reading.sources, canonical, href =>
+  sections.flatMap(s => s.pages).find(p => p.href === href)?.title);
+const isHome = path === '/';
 const topics: NonNullable<Props['about']> = about.length ? about : [{ name: 'Melanocortin system' }];
-const medicalTopics = topics.map(({ name, type, sameAs }) => ({
+// A compound's own page describes the drug as a node; other pages only mention it.
+const compound = topics[0].type === 'Drug' ? compounds.find(c => c.href === path) : undefined;
+const drugId = `${canonical.href}#drug`;
+const topicNodes = topics.map(({ name, type, sameAs }) => ({
   '@type': type ?? 'MedicalEntity',
   name,
   sameAs: topicIdentity(name, site, sameAs),
-  seeAlso: [canonical.href, ...seeAlso],
-  subjectOf: { '@id': articleId },
+  ...(isArticle ? { subjectOf: { '@id': articleId } } : {}),
 }));
+const medicalTopics = compound ? [{ '@id': drugId }, ...topicNodes.slice(1)] : topicNodes;
+// Only a recorded sign-off counts as a review (evidence.ts); omit both otherwise.
+const review = reviews[path];
+const reviewed = review ? { lastReviewed: review.date, reviewedBy: { '@type': 'Person', name: review.reviewer } } : {};
 
 const graph: Record<string, unknown>[] = [
   {
@@ -106,7 +118,7 @@ const graph: Record<string, unknown>[] = [
     inLanguage: 'en-US',
   },
   {
-    '@type': isArticle ? 'MedicalWebPage' : 'WebPage',
+    '@type': isArticle || isHome ? 'MedicalWebPage' : 'WebPage',
     '@id': webpageId,
     url: canonical.href,
     name: title,
@@ -116,12 +128,22 @@ const graph: Record<string, unknown>[] = [
     ...(crumbs.length > 1 ? { breadcrumb: { '@id': breadcrumbId } } : {}),
     ...(!isArticle && citation.length ? { citation } : {}),
     primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.href },
+    ...(isHome ? {
+      about: medicalTopics,
+      specialty: 'Endocrinology',
+      audience: { '@type': 'MedicalAudience', audienceType: 'Students, researchers, clinicians and general readers' },
+      author: authorEntity,
+      datePublished: precisePublished,
+      dateModified: preciseModified,
+      ...reviewed,
+    } : {}),
     ...(isArticle ? {
       mainEntity: { '@id': articleId },
       author: authorEntity,
       datePublished: precisePublished,
       dateModified: preciseModified,
       about: medicalTopics,
+      ...reviewed,
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['.page-lede', '.key-takeaways'],
@@ -134,8 +156,7 @@ if (isArticle) {
     // Technical reviews only. An educational summary is not a journal publication.
     '@type': ['/structures', '/mc3r-physiology', '/mc1r-selectivity'].includes(canonical.pathname)
       ? ['Article', 'MedicalScholarlyArticle'] : 'Article',
-    citation,
-    seeAlso,
+    ...(citation.length ? { citation } : {}),
     '@id': articleId,
     headline,
     description,
@@ -148,6 +169,16 @@ if (isArticle) {
     author: authorEntity,
     publisher: { '@id': orgId },
     about: medicalTopics,
+  });
+}
+if (compound) {
+  const alternateName = compound.alias.split(' · ').filter(Boolean);
+  graph.push({
+    ...topicNodes[0],
+    '@id': drugId,
+    ...(alternateName.length ? { alternateName } : {}),
+    url: canonical.href,
+    mainEntityOfPage: { '@id': webpageId },
   });
 }
 if (crumbs.length > 1) {
@@ -171,17 +202,10 @@ if (pageNode.speakable) {
   if (present.length) pageNode.speakable.cssSelector = present;
   else delete pageNode.speakable;
 }
-const path = canonical.pathname.replace(/\/$/, '') || '/';
-const section = siteGroups().find(s => s.pages.some(p => p.href === path));
+const section = sections.find(s => s.pages.some(p => p.href === path));
 const position = section?.pages.findIndex(p => p.href === path) ?? -1;
 const neighbors = [section?.pages[position - 1], section?.pages[position + 1]];
-// seeAlso belongs to RDF Schema. Keep the link distinct from an identity assertion.
-const jsonLd = {
-  '@context': ['https://schema.org', {
-    seeAlso: { '@id': 'http://www.w3.org/2000/01/rdf-schema#seeAlso', '@type': '@id' },
-  }],
-  '@graph': graph,
-};
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -196,6 +220,7 @@ const jsonLd = {
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline set:html={criticalCss}></style>
     <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
     <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin media="(min-width: 48rem)" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -210,7 +235,8 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={author} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1'} />
 
     <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
@@ -219,10 +245,12 @@ const jsonLd = {
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="melanocortin.com" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {xAccount && <meta name="twitter:site" content={xAccount} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -241,6 +269,7 @@ const jsonLd = {
     </main>
     <Footer />
     <EvidenceTip />
+    <script src="../scripts/site.ts"></script>
     {/* Static routes need no client router or SDK bootstrap. Keep the
         existing same-origin Vercel endpoints explicit for byte accounting. */}
     {import.meta.env.PROD && <>

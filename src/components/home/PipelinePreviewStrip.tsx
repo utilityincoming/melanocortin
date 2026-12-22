@@ -13,7 +13,7 @@ const catalog = [
   { name: 'PL-9643', modality: 'Local', targets: ['MC1R', 'MC3R', 'MC4R', 'MC5R'] },
 ] satisfies { name: string; modality: string; targets: ReceptorId[] }[];
 
-const programs = catalog.flatMap(program => {
+export const programs = catalog.flatMap(program => {
   const entry = pipeline.find(row => row.name === program.name || row.name.startsWith(`${program.name} (`));
   return entry ? [{ ...entry, ...program, indication: entry.indication.split(' · ')[0] }] : [];
 });

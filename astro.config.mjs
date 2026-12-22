@@ -5,8 +5,9 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
-import { lastmod } from './src/lib/pagedates.mjs';
+import { recordedLastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
+import toolPreload from './src/integrations/tool-preload.mjs';
 import feed from './src/integrations/feed.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -29,7 +30,10 @@ function flatSitemap() {
           .filter(inSitemap)
           .sort();
         const body = urls
-          .map((loc) => `<url><loc>${loc}</loc><lastmod>${lastmod(new URL(loc).pathname)}</lastmod></url>`)
+          .map((loc) => {
+            const date = recordedLastmod(new URL(loc).pathname);
+            return `<url><loc>${loc}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+          })
           .join('');
         writeFileSync(
           new URL('sitemap.xml', dir),
@@ -71,6 +75,32 @@ function slashedRedirects() {
   };
 }
 
+// One file per tool. The bundler would move a helper that two tools share
+// (src/lib/study.ts, tool-url.ts) into a third chunk, a further request on
+// every page that uses it. Resolving each tool's imports under its own query
+// gives the tool a private copy; no page loads two tools, so nothing repeats.
+/** @returns {import('vite').Plugin} */
+function toolBundles() {
+  return {
+    name: 'tool-bundles',
+    apply: 'build',
+    enforce: 'pre',
+    async resolveId(source, importer) {
+      const tool = importer?.match(/\/src\/scripts\/([\w-]+)\.ts$/)?.[1] ?? importer?.match(/\?tool=([\w-]+)$/)?.[1];
+      if (!tool || tool === 'site') return null;
+      const found = await this.resolve(source, importer, { skipSelf: true });
+      return found && !found.external && !found.id.includes('?') ? { ...found, id: `${found.id}?tool=${tool}` } : found;
+    },
+    // Vite wraps import() in a helper that preloads the chunk's dependencies.
+    // Tools are single files, so there are none: keep the import, drop the helper.
+    transform: {
+      order: 'pre',
+      filter: { id: /vite\/preload-helper/ },
+      handler: () => ({ code: 'export const __vitePreload = (load) => load();', map: null }),
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
@@ -97,41 +127,47 @@ export default defineConfig({
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  // "always": most visits are a single page from search, so an external
-  // stylesheet costs a render-blocking request on the visit that matters
-  // and saves only ~9 KB (brotli) on later pages. Measured in .metrics/.
-  build: { inlineStylesheets: 'always' },
+  // Styles ship as cached files: the shared sheet is /_astro/site.[hash].css
+  // and each page links the small sheets of the components it uses. Only
+  // src/styles/critical.css is inlined, by BaseLayout.
+  build: { inlineStylesheets: 'never' },
   adapter: vercel(),
   integrations: [
     mdx(),
     react(),
     sitemap({
       filter: inSitemap,
-      // Emit a real <lastmod> per URL from each page's last git commit date.
+      // Emit a real <lastmod> per URL from each page's last git commit date,
+      // and none for a page without a recorded one.
       // Reader-facing bylines stay year-only by editorial policy; this is a
       // machine-only freshness signal for crawlers.
       serialize(item) {
-        try {
-          item.lastmod = lastmod(new URL(item.url).pathname);
-        } catch {
-          /* leave lastmod unset rather than break the build */
-        }
-        return item;
+        const date = recordedLastmod(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
       },
     }),
     flatSitemap(),
     slashedRedirects(),
     literatureExcerpts(),
+    toolPreload(),
     feed(),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    environments: { client: { build: { modulePreload: false } } },
+    plugins: [tailwindcss(), toolBundles()],
     build: {
       // Never inline processed <script> chunks: external, hashed modules are
       // cached across pages and leave the CSP with a fixed set of inline
       // hashes. Everything else (small CSS chunks included) keeps Vite's
       // default 4 KB rule.
       assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
+      rolldownOptions: {
+        output: {
+          // global.css arrives through BaseLayout; name it for what it is.
+          assetFileNames: ({ names }) =>
+            names.includes('BaseLayout.css') ? '_astro/site.[hash][extname]' : '_astro/[name].[hash][extname]',
+        },
+      },
     },
   },
 });

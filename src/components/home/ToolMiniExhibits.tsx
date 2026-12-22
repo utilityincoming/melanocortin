@@ -1,4 +1,5 @@
-import { releaseCurve, y, threshold, lowerWindow } from './release';
+import type { CSSProperties } from 'react';
+import { releaseCurve, round, y, threshold, lowerWindow } from './release';
 import { missingRecord } from '../../lib/record-labels';
 import { assayNote, bindingRefs, bindingRows, concentration, measurementLabel, measurementType, receptorSpecies } from '../../data/binding';
 import { ACTION_LABEL, ligands, receptorIds, type Action } from '../../data/ligands';
@@ -14,6 +15,11 @@ const sign: Record<Exclude<Action, null>, string> = {
   agonist: '+', partial: '±', antagonist: '⊥', inverse: '−',
 };
 
+// The dials' geometry, shared by the drawing and the buttons laid over it.
+const dial = { width: 320, height: 79, y: 30, r: 24, x: (i: number) => 32 + i * 64 };
+const percent = (n: number, of: number) => `calc(${n} / ${of} * 100%)`;
+const dialBox = { '--dial-top': percent(dial.y - dial.r, dial.height), '--dial-width': percent(2 * dial.r, dial.width), '--dial-height': percent(2 * dial.r, dial.height) } as CSSProperties;
+
 function Explorer() {
   return <>
     <div className="preview-controls" role="group" aria-label="Select a ligand">
@@ -24,15 +30,13 @@ function Explorer() {
     {explorerLigands.map((ligand, selected) => {
       const titleId = 'dials-' + selected;
       return <div data-panel="" key={ligand.name} hidden={selected !== 0}>
-    <svg viewBox="0 0 320 79" role="group" aria-labelledby={titleId}>
+    <div className="dials" style={dialBox}>
+    <svg viewBox={`0 0 ${dial.width} ${dial.height}`} role="img" aria-labelledby={titleId}>
       <title id={titleId}>{`Five receptor dials for ${ligand.name}`}</title>
       <path className="preview-axis" d="M32 30h256" />
       {receptorIds.map((id, i) => {
         const state = ligand.actions[id];
-        return <g key={id} className={colors[i]} transform={`translate(${32 + i * 64} 0)`}
-          role="button" tabIndex={-1} aria-pressed={!i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : missingRecord}`}
-        >
-          <circle className="dial-hit" cy="30" r="24" />
+        return <g key={id} className={colors[i]} transform={`translate(${dial.x(i)} 0)`}>
           <path className="preview-stroke" d="M-14 17l-3-3m17-3V7m14 10 3-3" />
           <circle className={state ? 'preview-node' : 'preview-empty'} cy="30" r="15" />
           <text className="preview-sign" y="36" textAnchor="middle">{state ? sign[state] : '·'}</text>
@@ -40,6 +44,14 @@ function Explorer() {
         </g>;
       })}
     </svg>
+    <div className="dial-targets" role="group" aria-label={`Receptors for ${ligand.name}`}>
+      {receptorIds.map((id, i) => {
+        const state = ligand.actions[id];
+        return <button key={id} type="button" disabled aria-pressed={!i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : missingRecord}`}
+          style={{ '--dial-left': percent(dial.x(i) - dial.r, dial.width) } as CSSProperties} />;
+      })}
+    </div>
+    </div>
     <p className="preview-note" aria-live="polite">
       {receptorIds.map((rid, i) => {
         const action = ligand.actions[rid];
@@ -71,7 +83,7 @@ function Gap({ selected }: { selected: string }) {
   const titleId = 'gap-' + selected;
   const ligand = gaps.find(({ id }) => id === selected);
   const gap = ligand?.window ? ligand : undefined;
-  const x = (fold: number) => 19 + 281 * Math.log10(fold) / 2;
+  const x = (fold: number) => round(19 + 281 * Math.log10(fold) / 2);
   const affinities = gap && [gap.primary, gap.secondRid].map(id => {
     const row = gap.rows.find(row => row.rid === id);
     return row ? `${id} ${row.nm}` : id;
@@ -79,7 +91,7 @@ function Gap({ selected }: { selected: string }) {
   return <>
     <svg viewBox="0 0 320 83" role="img" aria-labelledby={titleId}>
       <title id={titleId}>{gap ? `${gap.name}, ${gap.windowDisplay} affinity gap` : `${ligand?.name ?? 'Atumelnant'}: no matched affinity comparison in this matrix`}</title>
-      <rect className="selectivity-band" x="19" y="17" width={x(3) - 19} height="27" rx="3" />
+      <rect className="selectivity-band" x="19" y="17" width={round(x(3) - 19)} height="27" rx="3" />
       <path className="preview-axis" d="M19 44h281" />
       {gap && <g className="mc4">
         <path className="preview-stroke" d={`M19 29H${x(gap.window)}`} />
@@ -120,11 +132,14 @@ function Matrix() {
         <g key={label} role="button" tabIndex={-1} aria-label={label} aria-pressed="false" className={colors[column]}>
           <rect className={cell ? 'preview-node' : 'preview-empty'} x={111 + column * 41}
             y={20 + Math.floor(i / 5) * 26} width="36" height="22" rx="3"
-            fillOpacity={cell ? 0.24 + 0.76 * widthPct(cell.p) / 100 : 1} />
+            fillOpacity={cell ? round(0.24 + 0.76 * widthPct(cell.p) / 100) : 1} />
         </g>
       ))}
     </svg>
-    <div aria-live="polite">
+    {/* Announces the selected cell only. The notes below also follow the
+        pointer and focus, so they stay silent. */}
+    <p className="sr-only" aria-live="polite" />
+    <div data-cell-notes="">
       <p className="preview-note">Select a cell for its nM value. Darker cells indicate higher −log molar values in the cited assays.</p>
       {matrixCells.map(({label,cell}) => <p key={label} className="preview-note" hidden>
         {label}{cell && <> · {assayNote(cell)}{' '}
@@ -148,7 +163,7 @@ function Dose() {
     <div className="release-endpoints"><span>Bolus</span><span>Sustained release</span></div>
     <svg viewBox="0 0 320 116" role="img" aria-labelledby={titleId}>
       <title id={titleId}>Illustrative relative concentration over 12 hours</title>
-      <rect className="dose-window mc4" x="19" y={y(threshold)} height={y(lowerWindow) - y(threshold)} width="281" />
+      <rect className="dose-window mc4" x="19" y={y(threshold)} height={round(y(lowerWindow) - y(threshold))} width="281" />
       <path className="preview-axis" d="M19 13v78h281" />
       <path className="preview-axis nausea-line" d={`M19 ${y(threshold)}h281`} />
       <polyline className={`preview-stroke ${curve.color}`} points={curve.points} />

@@ -1,4 +1,4 @@
-import { releaseCurve } from './release';
+import { releaseCurve } from '../components/home/release';
 
 // All measurements, descriptions and sources are present at build time.
 function group<T extends Element = HTMLElement>(root: Element, selector: string) {
@@ -35,12 +35,12 @@ function graphic(root: Element, click: (i: number) => void) {
 
 for (const root of group(document.body, '.sequence-preview, [data-tool=selectivity], [data-tool=explorer]')) {
   const panels = group(root, '[data-panel]');
-  const buttons = controls(root, 'button', i => {
+  const buttons = controls(root, '.preview-controls button', i => {
     select(buttons, i);
     show(panels, i);
   });
   for (const panel of panels) {
-    const dials = graphic(panel, i => {
+    const dials = controls(panel, '.dial-targets button', i => {
       select(dials, i);
       show(group(panel, '[data-dial]'), i);
     });
@@ -48,7 +48,8 @@ for (const root of group(document.body, '.sequence-preview, [data-tool=selectivi
 }
 
 function matrix(root: Element) {
-  const notes = group(root, '[aria-live] p');
+  const notes = group(root, '[data-cell-notes] p');
+  const summary = root.querySelector('[aria-live]')!;
   let pinned = -1;
   function highlight(index: number) {
     show(notes, index + 1);
@@ -57,6 +58,7 @@ function matrix(root: Element) {
   const cells = graphic(root, i => {
     pinned = pinned === i ? -1 : i;
     select(cells, pinned);
+    summary.textContent = cells[pinned]?.getAttribute('aria-label') ?? '';
     highlight(i);
   });
   cells.forEach((cell, i) => {

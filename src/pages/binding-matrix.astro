@@ -138,7 +138,7 @@ const datasetLd = {
   </p>
 
   <div class="bench">
-    <div id="binding-filters" hidden>
+    <div id="binding-filters" data-needs-js>
       <label>Ligand
         <select id="binding-ligand" data-view-param="ligand">
           <option value="">All ligands</option>
@@ -187,7 +187,7 @@ const datasetLd = {
     <StudyControls tool="binding" />
     <div role="status" id="binding-filter-status" class="text-sm font-medium"></div>
   <div class="not-prose my-6 overflow-x-auto" role="region" aria-label="Binding measurements" tabindex="0">
-    <table id="binding-values" class="matrix-table">
+    <table id="binding-values" data-module="binding-matrix" class="matrix-table">
       <caption class="sr-only">The values, with sources</caption>
       <thead>
         <tr>
@@ -342,8 +342,3 @@ const datasetLd = {
   }
   .matrix-table td a.nm, .matrix-table summary { min-height: 24px; }
 </style>
-
-<script>
-  import { assayView } from '../lib/assay-view';
-  assayView(document.querySelector<HTMLTableElement>('#binding-values')!);
-</script>

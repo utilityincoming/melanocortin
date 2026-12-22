@@ -103,8 +103,11 @@ class Page {
 }
 
 // Wide article tables keep their native semantics inside a focusable scroll region.
+// The region takes its name from the table's caption, or from the heading above.
 function wrapTables(page: Page) {
+  let heading = '';
   for (const el of page.nodes) {
+    if (/^h[2-4]$/.test(el.tagName)) heading = words(el);
     const parent = el.parentNode;
     if (
       el.tagName !== 'table' ||
@@ -113,9 +116,11 @@ function wrapTables(page: Page) {
       !attr(parent, 'class')?.includes('article-links')
     )
       continue;
+    const caption = elements(el).find((child) => child.tagName === 'caption');
+    const label = (caption && words(caption).trim()) || heading;
     page.edits.before(
       el,
-      '<div tabindex="0" role="region" aria-label="Data table" class="article-table-scroll">',
+      `<div tabindex="0" role="region" aria-label="${escape(label.trim().replace(/\s+/g, ' ') || 'Data table')}" class="article-table-scroll">`,
     );
     page.edits.after(el, '</div>');
   }
@@ -345,7 +350,18 @@ function reviewNote(page: Page, path: string) {
     <small>${status} · <a href="/methodology">Methods</a></small></aside>`);
 }
 
-export function prepareReading(html: string, author: string, year: string, path: string) {
+/** Printed by ScientificFigure.astro wherever its own number belongs. */
+export const FIGURE_NUMBER = '%FIGURE%';
+
+/** One count per page, in document order, so captions always run 1, 2, 3… */
+function numberFigures(html: string) {
+  let n = 0;
+  return html.replace(/<figure\b[^>]*\bscientific-figure\b|%FIGURE%/g, (match) =>
+    match === FIGURE_NUMBER ? String(n) : (n++, match));
+}
+
+export function prepareReading(source: string, author: string, year: string, path: string) {
+  const html = numberFigures(source);
   const page = new Page(html);
   const attribution = escape(author) + ' · Page updated ' + escape(year);
   const refs = page.nodes.filter(
@@ -362,17 +378,17 @@ export function prepareReading(html: string, author: string, year: string, path:
   gradeCitations(page, refs);
 
   return {
-    sources: [...new Set(page.nodes.flatMap(el => {
+    sources: page.nodes.flatMap(el => {
       const link = attr(el, 'href');
       if (!link || el.tagName !== 'a') return [];
       if (attr(el, 'data-study-source') !== undefined ||
           inside(el, parent => ['reference-list', 'figure-sources', 'hero-art-source', 'key-takeaways']
             .some(token => hasClass(parent, token)))) {
         // Record pages on this site are not the cited works themselves.
-        return link.startsWith('#ref-') || link.startsWith('/literature/') ? [] : [link];
+        return link.startsWith('#ref-') || link.startsWith('/literature/') ? [] : [{ href: link, label: words(el) }];
       }
       return [];
-    }))],
+    }),
     html: page.edits.apply(html),
     headings,
     hasCrumbs: page.nodes.some(

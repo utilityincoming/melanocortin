@@ -41,7 +41,7 @@ const cases = [
     ['/binding-matrix', 'The binding matrix reports measured affinities. This table lists intended targets.'],
   ]} />
   <div class="matrix" id="matrix">
-    <form hidden id="program-filter" aria-label="Filter development programs" data-vintage={snapshotYear}>
+    <form data-needs-js id="program-filter" data-module="compare" aria-label="Filter development programs" data-vintage={snapshotYear}>
       <label class="search">Find a program
         <input type="search" name="q" data-view-param="q" placeholder="PT-141, EPP, sponsor…" />
       </label>
@@ -75,7 +75,7 @@ const cases = [
         See the <a href="/pipeline#register">pipeline register</a> for study findings or{' '}
         <a href="/therapeutics#compound-index">compare compound profiles</a>.</p>
     </details>
-    <div class="selection" hidden>
+    <div class="selection" data-needs-js>
       <span>Select 2–3 rows.</span>
       <button id="compare-selected" type="button" aria-pressed="false" data-view-param="compare" disabled>Show selected</button>
     </div>
@@ -89,7 +89,7 @@ const cases = [
           data-stage={p.stage} data-targets={programTargets(p.receptor).join(' ')} data-alias={p.alias}>
           <th role="rowheader" scope="row">
             <div class="identity">
-              <input hidden type="checkbox" aria-label={`Select ${p.compound} for ${p.indication}`} />
+              <input data-needs-js type="checkbox" aria-label={`Select ${p.compound} for ${p.indication}`} />
               <div><a href={p.source ?? p.record}>{p.compound}</a><small>{p.entry.sponsor}</small></div>
             </div>
           </th>
@@ -161,6 +161,3 @@ const cases = [
   @media (scripting:none) { .cases { display:none; } }
   @media print { #program-filter, .selection { display:none; } }
 </style>
-<script>
-  import '../lib/comparison';
-</script>

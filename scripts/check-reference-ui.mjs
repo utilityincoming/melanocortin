@@ -42,7 +42,7 @@ try {
   for (const summary of await collections.locator('summary').all()) await summary.press('Enter');
   assert.equal(await page.locator('.scientific-figure:visible').count(), 11);
   await press('[data-tool=explorer] button:last-child');
-  await press('[data-tool=explorer] [data-panel]:visible g[role=button]:nth-of-type(2)');
+  await press('[data-tool=explorer] [data-panel]:visible .dial-targets button:nth-of-type(2)');
   assert.match(await page.locator('[data-dial]:visible').innerText(), /Atumelnant.*MC2R.*Antagonist/);
   await press('[data-tool=selectivity] button:last-child');
   assert.ok(await page.getByText('Discovery study', { exact: true }).isVisible());

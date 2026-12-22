@@ -17,7 +17,7 @@ const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.name })) : bin
     and exclude one-sided limits. Sorting uses the printed bound for a limit.
     A selectivity window compares receptors within one matched human Kᵢ panel.</p>}
 </details>
-<form id="study" data-tool={tool} hidden>
+<form id="study" data-tool={tool} data-needs-js>
   <fieldset>
     <legend>Compare up to three {dose ? 'delivery profiles' : 'ligands'}</legend>
     {choices.map(c => <label><input type="checkbox" name="compare" value={c.id}/> {c.name}</label>)}

@@ -1,4 +1,6 @@
-export const y = (c: number) => 91 - c * 0.94;
+/** Three decimals are finer than a device pixel at any size these are drawn. */
+export const round = (value: number) => Number(value.toFixed(3));
+export const y = (c: number) => round(91 - c * 0.94);
 export const threshold = 55;
 export const lowerWindow = 18;
 const bolusShape = (t: number) => Math.exp(-0.35 * t) - Math.exp(-2.5 * t);

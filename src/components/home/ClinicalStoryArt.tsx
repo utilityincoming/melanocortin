@@ -14,7 +14,7 @@ export default function ClinicalStoryArt({ receptor }: { receptor: keyof typeof 
       <title id={titleId}>{title}</title>
       <rect className="story-paper" x="0" y="0" width="280" height="144" rx="7" />
       {receptor === 'MC1R' && <>
-        <g className="mc2" style={{ opacity: 0.25 + exposure * 0.0075 }}>
+        <g className="mc2" style={{ opacity: Number((0.25 + exposure * 0.0075).toFixed(3)) }}>
           <circle className="ink-pigment" cx="61" cy="31" r="19" />
           <path className="ink-line" d="M32 28h-8m65 1h9M60 7V2M40 13l-7-6m47 6 7-6M48 49l-9 20m22-17-4 18m16-20 5 18" />
           <path className="ink-wash" d="M81 38 224 81H92L64 51Z" />

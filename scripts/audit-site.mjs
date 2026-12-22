@@ -67,7 +67,7 @@ const pages = htmlFiles.map((file) => {
     description: attr(meta('description') ?? {}, 'content'),
     canonical: attr(all.find((n) => n.nodeName === 'link' && attr(n, 'rel') === 'canonical') ?? {}, 'href'),
     noindex: /noindex/.test(attr(meta('robots') ?? {}, 'content') ?? ''),
-    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
+    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:image:type', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     tw: Object.fromEntries(['twitter:card', 'twitter:title', 'twitter:image'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     ld,
     ids: new Set(all.map((n) => attr(n, 'id')).filter(Boolean)),
@@ -153,7 +153,9 @@ function checkSitemap(name, files) {
     for (const [, loc, date] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
       if (urls.has(loc)) flag(file, 'sitemap', `duplicate URL ${loc}`);
       if (!canonicals.has(loc)) flag(file, 'sitemap', `noncanonical URL ${loc}`);
-      if (!date || Number.isNaN(Date.parse(date))) flag(file, 'sitemap-lastmod', `invalid or missing date for ${loc}`);
+      // A page without a recorded change date has no <lastmod>. One that is
+      // given must be a real day, not in the future (a day of slack for time zones).
+      if (date && !(Date.parse(date) <= Date.now() + 864e5)) flag(file, 'sitemap-lastmod', `invalid date ${date} for ${loc}`);
       urls.add(loc);
     }
   }
@@ -191,6 +193,8 @@ for (const p of content) {
   for (const [key, value] of Object.entries({ title: p.title, description: p.description, url: p.canonical })) {
     if (p.og[`og:${key}`] !== value) flag(p.route, 'social', `og:${key} differs from page metadata`);
   }
+  if (!/<meta name="author" content="[^"]+"/.test(p.html)) flag(p.route, 'meta', 'author missing');
+  if (!/<meta name="robots" content="(?:noindex, follow|max-image-preview:large, max-snippet:-1)"/.test(p.html)) flag(p.route, 'meta', 'robots missing');
   const img = p.og['og:image'];
   if (img && !assets.has(new URL(img).pathname)) flag(p.route, 'social', `og:image ${img} not emitted`);
 }
@@ -198,6 +202,12 @@ for (const [, rs] of descSeen) if (rs.length > 1) for (const r of rs) flag(r, 'd
 const titleSeen = new Map();
 for (const p of content) titleSeen.set(p.title, [...(titleSeen.get(p.title) ?? []), p.route]);
 for (const [, rs] of titleSeen) if (rs.length > 1) for (const r of rs) flag(r, 'title', `duplicate with ${rs.filter((x) => x !== r).join(', ')}`);
+
+// Figure captions count up from 1 in document order.
+for (const p of content) {
+  const numbers = [...p.html.matchAll(/<strong>Figure (\S+?)\.<\/strong>/g)].map((m) => m[1]);
+  if (numbers.some((n, i) => n !== String(i + 1)) || p.html.includes('%FIGURE%')) flag(p.route, 'figures', `captions run ${numbers.join(', ')}`);
+}
 
 // Structured data
 const types = (p) => p.ld.flatMap((b) => (b['@graph'] ?? [b])).map((x) => x['@type']).flat();
@@ -208,7 +218,11 @@ for (const p of content) {
   const ts = types(p);
   for (const t of ts) typeCounts[t] = (typeCounts[t] ?? 0) + 1;
   const isArticle = ts.includes('MedicalWebPage');
-  if (isArticle && !ts.includes('Article')) flag(p.route, 'jsonld', 'MedicalWebPage without Article');
+  for (const b of p.ld) if (b['@context'] !== 'https://schema.org') flag(p.route, 'jsonld', '@context is not the plain schema.org string');
+  if (p.route === '/') {
+    const [home] = nodesOf(p, 'MedicalWebPage');
+    for (const k of ['about', 'specialty', 'audience', 'citation']) if (!home?.[k]) flag(p.route, 'jsonld', `MedicalWebPage.${k} missing`);
+  } else if (isArticle && !ts.includes('Article')) flag(p.route, 'jsonld', 'MedicalWebPage without Article');
   if (p.route !== '/' && !ts.includes('BreadcrumbList')) flag(p.route, 'jsonld', 'no BreadcrumbList');
   if (p.hasFaq !== ts.includes('FAQPage')) flag(p.route, 'jsonld', p.hasFaq ? 'FAQ on page but no FAQPage' : 'FAQPage without visible FAQ');
   if (ts.filter((t) => t === 'FAQPage').length > 1) flag(p.route, 'jsonld', 'more than one FAQPage');
