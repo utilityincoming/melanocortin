@@ -6,6 +6,10 @@ import { attr, pages } from './rendered-html.mjs';
 // Count executable bytes before compression, once per URL. Include imported
 // chunks and inline modules. JSON-LD and embedded records are data.
 const origin = 'https://melanocortin.com';
+// Largest page 17206 bytes (/binding-matrix) once processed scripts went
+// external and Speed Insights was dropped (was 37658 against 40000). The
+// ceiling keeps ~16% headroom so a regression of that size fails the build.
+const BUDGET = 20000;
 // Same-origin scripts served by Vercel. Reserve their decoded sizes in
 // offline builds. Re-measure with --live when checking a deployment.
 const hosted = new Map([
@@ -50,7 +54,7 @@ for await (const { path, nodes } of pages()) {
     else await count(el.childNodes.map(node => node.value).join(''), page);
   }
   sizes.push({ path, total });
-  assert.ok(total < 40000, path + ' ships ' + total + ' bytes of JavaScript');
+  assert.ok(total < BUDGET, path + ' ships ' + total + ' bytes of JavaScript (budget ' + BUDGET + ')');
 }
 const max = sizes.sort((a,b) => b.total - a.total)[0];
-console.log(`JavaScript including hosted assets on ${sizes.length} pages. Largest ${max.path} at ${max.total} bytes before compression.`);
+console.log(`JavaScript including hosted assets on ${sizes.length} pages. Largest ${max.path} at ${max.total} bytes before compression, ${BUDGET - max.total} under the ${BUDGET}-byte budget.`);
