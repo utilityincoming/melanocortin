@@ -13,7 +13,7 @@ import '../components/home/previews.css';
 import '../components/home/editorial.css';
 import ToolMiniExhibits from '../components/home/ToolMiniExhibits';
 import PomcSequenceMap from '../components/home/PomcSequenceMap';
-import PipelinePreviewStrip from '../components/home/PipelinePreviewStrip';
+import PipelinePreviewStrip, { programs } from '../components/home/PipelinePreviewStrip';
 import { pipeline, stageLabel } from '../data/pipeline';
 import { siteGroups } from '../data/siteindex';
 
@@ -80,6 +80,7 @@ const tools = [
   },
 ];
 
+const spelled = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 ---
 
@@ -171,7 +172,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
         </div>
         <div class="py-5">
           <ScientificFigure id="fig-clinical-pipeline" number={6} title="Selected melanocortin clinical programs"
-            caption="Furthest clinical stage reached for nine selected programs." sources={[figureSources.pipeline]}>
+            caption={`Furthest clinical stage reached for ${spelled[programs.length] ?? programs.length} selected programs.`} sources={[figureSources.pipeline]}>
             <PipelinePreviewStrip />
           </ScientificFigure>
         </div>
