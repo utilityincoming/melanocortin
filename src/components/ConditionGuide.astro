@@ -29,7 +29,7 @@ const receptors = item.receptor.match(/MC[1-5]R/g) ?? [];
     </div>
     <a href={records[item.record]}>{item.record}</a>
   </div>
-  <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.status}{' '}<a href="#section-references">Sources</a></p>
+  <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.status}{' '}<a href="#sources">Sources</a></p>
   <nav class="mt-4 border-y border-[var(--border)] py-2" aria-label="Questions in this article">
     {questions.map(([label, href]) => <a href={href}>{label}</a>)}
   </nav>

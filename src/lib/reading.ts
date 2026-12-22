@@ -175,9 +175,7 @@ function bylineCount(page: Page, refs: Element[]) {
   if (!byline || !refs.length) return;
   page.edits.before(
     byline,
-    '<a class="page-source-count" href="#' +
-      escape(attr(refs[0], 'id')!) +
-      '">' +
+    '<a class="page-source-count" href="#sources">' +
       refs.length +
       ' page sources</a>',
   );
@@ -185,13 +183,12 @@ function bylineCount(page: Page, refs: Element[]) {
 
 function takeawayBadges(page: Page, refs: Element[], attribution: string) {
   if (!refs.length) return;
-  const href = '#' + attr(refs[0], 'id');
   for (const group of page.nodes.filter((el) =>
     hasClass(el, 'key-takeaways'),
   )) {
     page.edits.append(
       group,
-      `<div class="source-badge"><span>${attribution}</span> <a href="${escape(href)}">${sourceLabel(refs.length)} on this page</a></div>`,
+      `<div class="source-badge"><span>${attribution}</span> <a href="#sources">${sourceLabel(refs.length)} on this page</a></div>`,
     );
   }
 }
@@ -239,11 +236,7 @@ function figureBadges(page: Page, refs: Element[], attribution: string) {
     if (inside(el, (parent) => visuals.has(parent))) continue;
     const children = elements(el);
     const caption = children.find((child) => child.tagName === 'figcaption');
-    const sourceLine = children.find((child) =>
-      /(?:^| )(?:fig-source|figure-sources|hero-art-source)(?: |$)/.test(
-        attr(child, 'class') ?? '',
-      ),
-    );
+    const sourceLine = children.find(isSourceLine);
     const id = page.anchor(
       el,
       'figure-' + (figureSlug(words(caption ?? el).trim()) || 'graphic'),
@@ -255,7 +248,7 @@ function figureBadges(page: Page, refs: Element[], attribution: string) {
       '<div class="source-badge"><span>' +
       attribution +
       '</span> ' +
-      figureSource(page, el, id, sourceLine, refs) +
+      figureSource(el, sourceLine, refs) +
       (children.some(
         (child) => child.tagName === 'a' && attr(child, 'href') === '#' + id,
       )
@@ -266,11 +259,9 @@ function figureBadges(page: Page, refs: Element[], attribution: string) {
   }
 }
 
-/** The badge's source link: a linked record, the figure's own source line, or the page's references. */
+/** The badge's source link: a linked record, or the page's #sources list. */
 function figureSource(
-  page: Page,
   el: Element,
-  id: string,
   sourceLine: Element | undefined,
   refs: Element[],
 ) {
@@ -279,28 +270,39 @@ function figureSource(
     const linkedCount = Number(attr(el, 'data-source-count'));
     return `<a href="${escape(linkedRecord)}">${linkedCount ? sourceLabel(linkedCount) : 'Model note'}</a>`;
   }
-  const target = sourceLine ?? refs[0];
-  if (!target) return '';
-  let label: string;
-  if (sourceLine) {
-    const declared = attr(sourceLine, 'data-source-count');
-    const count = declared
-      ? Number(declared)
-      : new Set(
-          elements(sourceLine)
-            .filter(
-              (link) =>
-                link.tagName === 'a' && !attr(link, 'href')?.startsWith('#'),
-            )
-            .map((link) => attr(link, 'href')),
-        ).size;
-    label = count ? sourceLabel(count) : 'Source note';
-  } else {
-    label = sourceLabel(refs.length) + ' on this page';
+  if (!sourceLine && !refs.length) return '';
+  const declared = sourceLine && attr(sourceLine, 'data-source-count');
+  const count = declared ? Number(declared) : new Set(sourceLine && sourceLinks(sourceLine)).size;
+  return `<a href="#sources">${count ? sourceLabel(count) : sourceLabel(refs.length) + ' on this page'}</a>`;
+}
+
+/** Addresses cited in a figure's source line, leaving out links within the page. */
+const sourceLinks = (line: Element) => elements(line)
+  .filter(el => el.tagName === 'a')
+  .map(el => attr(el, 'href') ?? '')
+  .filter(href => !href.startsWith('#'));
+
+const isSourceLine = (el: Element) => /(?:^| )(?:fig-source|figure-sources|hero-art-source)(?: |$)/.test(attr(el, 'class') ?? '');
+
+// Every figure source must appear in the page's #sources list. A page without
+// numbered references lists its figures' sources instead, and each entry
+// there links back to the figures that use it.
+function figureSourceList(page: Page, refs: Element[], path: string) {
+  const list = page.nodes.find(el => attr(el, 'id') === 'sources');
+  const entries = new Map((list ? elements(list) : []).filter(el => el.tagName === 'li')
+    .flatMap(li => elements(li).filter(el => el.tagName === 'a').map(el => [attr(el, 'href') ?? '', li] as const)));
+  const used = new Map<Element, string[]>();
+  for (const line of page.nodes.filter(isSourceLine)) {
+    const figure = page.nodes.find(el => el.tagName === 'figure' && elements(el).includes(line));
+    const number = figure && words(figure).match(/Figure (\d+)\./)?.[1];
+    for (const href of sourceLinks(line)) {
+      const entry = entries.get(href);
+      if (!entry) throw new Error(`${path}: a figure cites ${href}, which is missing from #sources`);
+      if (number) used.set(entry, [...used.get(entry) ?? [], `<a href="#${attr(figure!, 'id')}">Figure ${number}</a>`]);
+    }
   }
-  return (
-    '<a href="#' + escape(page.anchor(target, id + '-source')) + '">' + label + '</a>'
-  );
+  if (refs.length) return;
+  for (const [entry, figures] of used) page.edits.append(entry, ` <span class="source-figures">${figures.join(', ')}</span>`);
 }
 
 function badge(grade: Grade) {
@@ -375,6 +377,7 @@ export function prepareReading(source: string, author: string, year: string, pat
   bylineCount(page, refs);
   takeawayBadges(page, refs, attribution);
   figureBadges(page, refs, attribution);
+  figureSourceList(page, refs, path);
   gradeCitations(page, refs);
 
   return {

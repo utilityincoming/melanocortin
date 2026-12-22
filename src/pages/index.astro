@@ -51,7 +51,7 @@ const tools = [
     preview: 'explorer' as const,
     href: '/explorer',
     caption: 'Receptor activity across three compound profiles.',
-    sources: [{ label: 'Compound evidence', url: '/explorer' }, figureSources.adrenal],
+    sources: [figureSources.explorer, figureSources.adrenal],
     title: 'Compound explorer',
   },
   {
@@ -75,7 +75,7 @@ const tools = [
     preview: 'dose-curve' as const,
     href: '/dose-curve',
     caption: 'Illustrative concentration curves as drug release slows.',
-    sources: [{ label: 'Model assumptions', url: '/dose-curve' }, figureSources.pk],
+    sources: [figureSources.model, figureSources.pk],
     title: 'Dose & side-effect model',
   },
 ];
@@ -192,6 +192,13 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
           ))}
         </div>
       </details>
+    </section>
+
+    <section id="sources" class="chapter" aria-labelledby="sources-title">
+      <h2 class="label" id="sources-title">Figure sources</h2>
+      <ol class="mt-4 grid list-decimal gap-x-10 gap-y-2 ps-7 text-sm leading-relaxed md:grid-cols-2">
+        {Object.values(figureSources).map(({ label, url }) => <li><a class="quiet" href={url}>{label}</a></li>)}
+      </ol>
     </section>
 
     <section id="site-index" class="chapter routes flex flex-wrap items-center justify-between gap-5">

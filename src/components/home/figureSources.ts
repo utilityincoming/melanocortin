@@ -7,6 +7,8 @@ export const figureSources = {
   adrenal: { label: 'Srirangalingam et al., Phase 2 abstract (2025)', url: 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490' },
   appetite: { label: 'Clément et al., Lancet Diabetes & Endocrinology (2020)', url: 'https://pubmed.ncbi.nlm.nih.gov/33137293/' },
   binding: { label: 'Binding matrix and assay references', url: '/binding-matrix' },
+  explorer: { label: 'Compound evidence', url: '/explorer' },
   pipeline: { label: 'Pipeline trial and regulatory sources', url: '/pipeline' },
+  model: { label: 'Model assumptions', url: '/dose-curve' },
   pk: { label: 'Vyleesi prescribing information, §12.3', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9' },
 };

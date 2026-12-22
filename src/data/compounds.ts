@@ -60,7 +60,7 @@ export const compounds = Object.entries(profiles).map(([id, profile]) => {
     id, href, studies, target, conditions, name: profile.name, alias: profile.alias, context: profile.context,
     peer: { id: profile.peer, name: profiles[profile.peer].name },
     binding: binding && `/binding-matrix?ligand=${binding.id}#binding-values`,
-    sources: id === 'corticotropin' ? '/therapeutics#ref-9' : href + '#section-references',
+    sources: id === 'corticotropin' ? '/therapeutics#ref-9' : href + '#sources',
   };
 });
 
