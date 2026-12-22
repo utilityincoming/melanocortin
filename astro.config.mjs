@@ -8,6 +8,7 @@ import vercel from '@astrojs/vercel';
 import { recordedLastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
 import toolPreload from './src/integrations/tool-preload.mjs';
+import styleVersion from './src/integrations/style-version.mjs';
 import feed from './src/integrations/feed.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -69,6 +70,34 @@ function slashedRedirects() {
           .filter((r) => r.headers?.Location && [301, 302, 307, 308].includes(r.status ?? 0) && /^\^\/[\w/-]+\$$/.test(r.src ?? ''))
           .map((r) => ({ ...r, src: (r.src ?? '').replace(/\$$/, '/$') }));
         config.routes.splice(strip, 0, ...twins);
+        writeFileSync(file, JSON.stringify(config, null, '\t'));
+      },
+    },
+  };
+}
+
+// Hashed files may be cached for a year, but only once they exist. The adapter
+// sets that header before it looks for the file, so a 404 carried it too. During
+// a deploy a new page can ask the old deployment for its stylesheet; Cloudflare
+// then kept that 404 and served the page unstyled. Set the header on hits, and
+// tell caches not to keep a miss.
+function cacheOnlyFoundAssets() {
+  return {
+    name: 'cache-only-found-assets',
+    hooks: {
+      'astro:build:done': () => {
+        const file = new URL('./.vercel/output/config.json', import.meta.url);
+        if (!existsSync(file)) return;
+        /** @typedef {{ src?: string, handle?: string, status?: number, dest?: string, continue?: boolean, headers?: Record<string, string> }} Route */
+        /** @type {{ routes: Route[] }} */
+        const config = JSON.parse(readFileSync(file, 'utf8'));
+        const { routes } = config;
+        const at = routes.findIndex((r) => r.src?.startsWith('^/_astro') && r.headers?.['cache-control']?.includes('immutable'));
+        const files = routes.findIndex((r) => r.handle === 'filesystem');
+        if (at === -1 || files < at || routes.some((r) => r.handle === 'hit')) throw new Error('cache-only-found-assets: unexpected routes in .vercel/output/config.json');
+        const [immutable] = routes.splice(at, 1);
+        routes.splice(files, 0, { src: immutable.src, dest: '/404.html', status: 404, headers: { 'cache-control': 'no-store' } });
+        routes.push({ handle: 'hit' }, immutable);
         writeFileSync(file, JSON.stringify(config, null, '\t'));
       },
     },
@@ -150,8 +179,10 @@ export default defineConfig({
     }),
     flatSitemap(),
     slashedRedirects(),
+    cacheOnlyFoundAssets(),
     literatureExcerpts(),
     toolPreload(),
+    styleVersion(),
     feed(),
   ],
   vite: {
