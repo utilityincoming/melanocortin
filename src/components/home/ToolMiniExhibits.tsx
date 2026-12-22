@@ -124,7 +124,10 @@ function Matrix() {
         </g>
       ))}
     </svg>
-    <div aria-live="polite">
+    {/* Announces the selected cell only. The notes below also follow the
+        pointer and focus, so they stay silent. */}
+    <p className="sr-only" aria-live="polite" />
+    <div data-cell-notes="">
       <p className="preview-note">Select a cell for its nM value. Darker cells indicate higher −log molar values in the cited assays.</p>
       {matrixCells.map(({label,cell}) => <p key={label} className="preview-note" hidden>
         {label}{cell && <> · {assayNote(cell)}{' '}

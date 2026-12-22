@@ -48,7 +48,8 @@ for (const root of group(document.body, '.sequence-preview, [data-tool=selectivi
 }
 
 function matrix(root: Element) {
-  const notes = group(root, '[aria-live] p');
+  const notes = group(root, '[data-cell-notes] p');
+  const summary = root.querySelector('[aria-live]')!;
   let pinned = -1;
   function highlight(index: number) {
     show(notes, index + 1);
@@ -57,6 +58,7 @@ function matrix(root: Element) {
   const cells = graphic(root, i => {
     pinned = pinned === i ? -1 : i;
     select(cells, pinned);
+    summary.textContent = cells[pinned]?.getAttribute('aria-label') ?? '';
     highlight(i);
   });
   cells.forEach((cell, i) => {
