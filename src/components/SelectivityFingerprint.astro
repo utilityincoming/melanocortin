@@ -51,8 +51,8 @@ const description = l.rows.map((row) => {
       <p>Each Kᵢ is divided by the lowest Kᵢ in this panel ({l.primary}). The next lowest defines the window.</p>
       <div class="ratios">
         {l.rows.filter(r => r.relativeKi).map(r => (
-          <a href={`/binding-matrix#cell-${l.id}-${r.rid}`} aria-label={`${r.rid}, Kᵢ ${r.nm}, ${r.relativeKi} relative to ${l.primary}. View record`}>
-            {r.rid}<strong>{r.primary ? '1×' : r.relativeKi}</strong>
+          <a href={`/binding-matrix#cell-${l.id}-${r.rid}`} aria-label={`${r.rid} ${r.primary ? '1×' : r.relativeKi} relative to ${l.primary}, Kᵢ ${r.nm}. View record`}>
+            {r.rid} <strong>{r.primary ? '1×' : r.relativeKi}</strong>
           </a>
         ))}
       </div>
