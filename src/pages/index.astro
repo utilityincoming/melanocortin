@@ -47,12 +47,12 @@ const clinicalExamples = [
 
 const tools = [
   {
-    question: 'Which receptors does a ligand activate or block?',
+    question: 'Which receptors does a compound activate or block?',
     preview: 'explorer' as const,
     href: '/explorer',
-    caption: 'Receptor activity across three ligand profiles.',
-    sources: [{ label: 'Receptor–ligand evidence', url: '/explorer' }, figureSources.adrenal],
-    title: 'Receptor–ligand explorer',
+    caption: 'Receptor activity across three compound profiles.',
+    sources: [figureSources.explorer, figureSources.adrenal],
+    title: 'Compound explorer',
   },
   {
     question: 'How selective is a compound?',
@@ -60,13 +60,13 @@ const tools = [
     href: '/selectivity',
     caption: 'Log-scale separation between the two strongest measured affinities.',
     sources: [figureSources.binding, figureSources.adrenal],
-    title: 'Selectivity visualizer',
+    title: 'Receptor selectivity',
   },
   {
     question: 'Where was an affinity value measured?',
     preview: 'binding-matrix' as const,
     href: '/binding-matrix',
-    caption: 'Reported assay values for four ligands across five receptors.',
+    caption: 'Reported assay values for four compounds across five receptors.',
     sources: [figureSources.binding],
     title: 'The binding matrix',
   },
@@ -75,7 +75,7 @@ const tools = [
     preview: 'dose-curve' as const,
     href: '/dose-curve',
     caption: 'Illustrative concentration curves as drug release slows.',
-    sources: [{ label: 'Model assumptions', url: '/dose-curve' }, figureSources.pk],
+    sources: [figureSources.model, figureSources.pk],
     title: 'Dose & side-effect model',
   },
 ];
@@ -141,7 +141,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 
     <section class="chapter" aria-labelledby="atlas-title">
       <h2 class="label mb-4" id="atlas-title">Figures and interactive previews</h2>
-      <details data-module-on-open="home" class="collection">
+      <details data-module-on-open="home" data-open-at="(min-width: 64rem)" class="collection">
         <summary>POMC processing and receptor profiles</summary>
         <div class="mx-auto grid max-w-2xl gap-8 py-5">
           <ScientificFigure id="fig-pomc-cleavage" title="An anatomical atlas of POMC cleavage"
@@ -192,6 +192,13 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
           ))}
         </div>
       </details>
+    </section>
+
+    <section id="sources" class="chapter" aria-labelledby="sources-title">
+      <h2 class="label" id="sources-title">Figure sources</h2>
+      <ol class="mt-4 grid list-decimal gap-x-10 gap-y-2 ps-7 text-sm leading-relaxed md:grid-cols-2">
+        {Object.values(figureSources).map(({ label, url }) => <li><a class="quiet" href={url}>{label}</a></li>)}
+      </ol>
     </section>
 
     <section id="site-index" class="chapter routes flex flex-wrap items-center justify-between gap-5">

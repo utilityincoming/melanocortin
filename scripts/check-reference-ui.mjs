@@ -39,6 +39,12 @@ try {
   const press = selector => page.locator(selector).first().press('Enter');
   const collections = page.locator('details.collection');
   assert.equal(await page.locator('.scientific-figure:visible').count(), 0);
+  // Wide screens start with the first collection open.
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await open('/');
+  assert.deepEqual(await collections.evaluateAll(all => all.map(details => details.open)), [true, false, false]);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await open('/');
   for (const summary of await collections.locator('summary').all()) await summary.press('Enter');
   assert.equal(await page.locator('.scientific-figure:visible').count(), 11);
   await press('[data-tool=explorer] button:last-child');

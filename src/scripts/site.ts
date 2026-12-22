@@ -5,7 +5,7 @@
 // A tool's root element names its module in `data-module`. It is imported only
 // on pages that have it, and a build step preloads it there (see
 // src/integrations/tool-preload.mjs). `data-module-on-open` waits until the
-// reader reaches for that <details>.
+// reader reaches for that <details>, or comes near it once it is open.
 import './nav';
 import './theme';
 import './citations';
@@ -41,9 +41,24 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-module]')) {
   });
 }
 
+const loadCollection = (details: Element) => void modules[(details as HTMLElement).dataset.moduleOnOpen!]();
+const near = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    near.unobserve(target);
+    loadCollection(target);
+  }
+}, { rootMargin: '20%' });
+
 for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-module-on-open]')) {
-  const load = () => void modules[details.dataset.moduleOnOpen!]();
-  // Opened before this ran: by the reader, or by a link to a figure inside.
-  if (details.open) load();
-  for (const event of ['pointerover', 'focusin', 'toggle']) details.addEventListener(event, load, { once: true });
+  // Wide screens have room to show the first collection from the start.
+  if (details.dataset.openAt && matchMedia(details.dataset.openAt).matches) {
+    details.open = true;
+    if (!moved) document.querySelector(':target')?.scrollIntoView();
+  }
+  for (const event of ['pointerover', 'focusin']) details.addEventListener(event, () => loadCollection(details), { once: true });
+  // Opened here, or by a link to a figure inside: wait until it is near.
+  const watch = () => near.observe(details);
+  if (details.open) watch();
+  details.addEventListener('toggle', watch, { once: true });
 }

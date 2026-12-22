@@ -3,6 +3,7 @@
 // (#ref-N, #src-N) and markup are fixed by src/data/citations.ts; the guard
 // scripts/check-references.mjs compares every list with the pre-migration
 // snapshot, so a reorder fails the build. Each entry links its record page.
+// Source badges and guides link here as #sources.
 import { cited, citedBy } from '../data/citations';
 
 export interface Reference {
@@ -22,7 +23,7 @@ if (!items?.length) throw new Error(`References: no citations recorded for ${pat
 const pages = (key: string) => citedBy.get(key)!.length;
 ---
 
-<section class="mt-14 border-t border-[var(--border)] pt-8">
+<section id="sources" class="mt-14 border-t border-[var(--border)] pt-8">
   <h2 class="font-serif text-2xl font-semibold tracking-tight">{heading}</h2>
   <slot />
   <ol class="reference-list mt-5 text-sm">

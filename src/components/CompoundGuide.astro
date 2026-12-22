@@ -25,7 +25,7 @@ const compound = compounds.find(c => c.href === Astro.url.pathname.replace(/\/$/
   <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
     <a href={`/therapeutics?first=${compound.id}&second=${compound.peer.id}#compound-index`}>Compare with {compound.peer.name}</a>
     {compound.binding && <a href={compound.binding}>Binding data</a>}
-    <a href="#section-references">Sources</a>
+    <a href="#sources">Sources</a>
   </div>
 </aside>
 <style>

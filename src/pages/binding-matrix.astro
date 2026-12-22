@@ -37,7 +37,7 @@ if (listed.length !== pmidOrder.length) throw new Error('binding-matrix: src/dat
 const faqs = [
   {
     q: 'What does the binding matrix show?',
-    a: 'The matrix gives assay measurements for nine ligands across MC1R–MC5R. Each record identifies its metric, receptor species, and references. Each measurement identifies its −log molar value.',
+    a: 'The matrix gives assay measurements for nine compounds across MC1R–MC5R. Each record identifies its metric, receptor species, and references. Each measurement identifies its −log molar value.',
   },
   {
     q: 'Why does MC2R look almost empty?',
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: 'Can values from different assays be ranked together?',
-    a: 'A comparison requires the same endpoint and comparable assay conditions. For example, a binding Ki and an IC50 from a different assay describe different measurements. The selectivity visualizer calculates fold-gaps only from matched human Ki panels.',
+    a: 'A comparison requires the same endpoint and comparable assay conditions. For example, a binding Ki and an IC50 from a different assay describe different measurements. The receptor selectivity tool calculates fold-gaps only from matched human Ki panels.',
   },
   {
     q: 'Are agonists and antagonists shown the same way?',
@@ -63,7 +63,7 @@ const datasetLd = {
   '@type': 'Dataset',
   '@id': 'https://melanocortin.com/binding-matrix#dataset',
   name: 'Melanocortin receptor binding-affinity matrix (MC1R–MC5R)',
-  description: `Source-linked Ki, Kd, and IC50 records for ${nLigands} ligands across MC1R–MC5R (${nValues} values), audited against the Guide to PHARMACOLOGY and selected primary reports.`,
+  description: `Source-linked Ki, Kd, and IC50 records for ${nLigands} compounds across MC1R–MC5R (${nValues} values), audited against the Guide to PHARMACOLOGY and selected primary reports.`,
   url: 'https://melanocortin.com/binding-matrix',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
@@ -93,8 +93,8 @@ const datasetLd = {
   title="Binding matrix"
   seoTitle="Melanocortin receptor binding matrix | MC1R–MC5R"
   kicker="Assay records · 2026.3.1"
-  description="The binding matrix is a pharmacology table that compares ligand measurements by receptor, assay endpoint and species."
-  seoDescription="Find Ki, Kd and IC50 measurements by ligand and melanocortin receptor, with assay type, receptor species and links to the sources for each record."
+  description="The binding matrix is a pharmacology table that compares compound measurements by receptor, assay endpoint and species."
+  seoDescription="Find Ki, Kd and IC50 measurements by compound and melanocortin receptor, with assay type, receptor species and links to the sources for each record."
   updated="2026"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
@@ -104,7 +104,7 @@ const datasetLd = {
 >
   <nav slot="opening-figure" class="matrix-guide" aria-label="Explore binding evidence">
     <div class="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
-      {nValues} measurements · {nLigands} ligands · {receptorIds.length} receptors
+      {nValues} measurements · {nLigands} compounds · {receptorIds.length} receptors
     </div>
     <a href="#fig-binding-affinity">Scan the full matrix<small>See the endpoint behind each symbol</small></a>
     <a href="#section-the-values-with-sources">Inspect individual measurements<small>Species, assay notes and sources</small></a>
@@ -121,8 +121,8 @@ const datasetLd = {
   <p>
     Disc size represents the reported −log molar value. The table identifies the metric and species
     behind each disc. A −log molar value of 9 corresponds to 1 nM and a value of 6 to 1 µM.
-    Use the{' '}<a href="/selectivity">selectivity visualizer</a>{' '}
-    for matched binding comparisons and the{' '}<a href="/explorer">receptor–ligand explorer</a>{' '}
+    Use the{' '}<a href="/selectivity">receptor selectivity tool</a>{' '}
+    for matched binding comparisons and the{' '}<a href="/explorer">compound explorer</a>{' '}
     for reported functional activity.
   </p>
 
@@ -139,9 +139,9 @@ const datasetLd = {
 
   <div class="bench">
     <div id="binding-filters" data-needs-js>
-      <label>Ligand
+      <label>Compound
         <select id="binding-ligand" data-view-param="ligand">
-          <option value="">All ligands</option>
+          <option value="">All compounds</option>
           {bindingRows.map(row => <option value={row.id}>{row.name}</option>)}
         </select>
       </label>
@@ -191,7 +191,7 @@ const datasetLd = {
       <caption class="sr-only">The values, with sources</caption>
       <thead>
         <tr>
-          <th scope="col" class="lig">Ligand</th>
+          <th scope="col" class="lig">Compound</th>
           {receptorIds.map((rid) => <th scope="col" data-binding-receptor={rid}>{rid}</th>)}
         </tr>
       </thead>

@@ -23,7 +23,7 @@ const { rid, tag, binders, selectiveFor } = view;
 
 const title = `${rid} selectivity — melanocortin assay records`;
 const description = `Cited assay measurements at ${rid} (${tag}), with endpoint, species, and any matched-panel affinity comparisons.`;
-const lead = `The ${rid} profile is an assay index that compares ligand measurements at this receptor.`;
+const lead = `The ${rid} profile is an assay index that compares compound measurements at this receptor.`;
 
 const cited = bindingRows.flatMap(row => {
   const cell = row.cells[rid];
@@ -36,7 +36,7 @@ const cited = bindingRows.flatMap(row => {
   title={title}
   description={description}
   pageType="article"
-  headline={`${rid}: ligand selectivity`}
+  headline={`${rid}: compound selectivity`}
   about={[
     { name: meta.name, type: 'MedicalEntity' },
     { name: 'Binding selectivity', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Binding_selectivity'] },
@@ -47,14 +47,14 @@ const cited = bindingRows.flatMap(row => {
       <a href="/selectivity" class="no-underline hover:text-[var(--accent-strong)]">Selectivity</a> · by receptor
     </p>
     <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
-      {rid}: ligand selectivity
+      {rid}: compound selectivity
     </h1>
     <p class="mt-1 font-mono text-sm text-[var(--text-muted)]">{meta.name} · {tag}</p>
     <p class="page-lede">{lead}</p>
-    <Byline title={`${rid}: ligand selectivity`} updated="2026" />
+    <Byline title={`${rid}: compound selectivity`} updated="2026" />
     <KeyTakeaways items={[
       [`/receptors/${meta.slug}`, `${rid} is associated with ${tag}.`],
-      ['#fig-receptor-measurements', `The index includes ${binders.length} ligand ${binders.length === 1 ? 'record' : 'records'}.`],
+      ['#fig-receptor-measurements', `The index includes ${binders.length} compound ${binders.length === 1 ? 'record' : 'records'}.`],
       [`/binding-matrix#cell-${binders[0].id}-${rid}`, `${binders[0].name} has a reported ${binders[0].metric} of ${binders[0].nm} at the ${binders[0].receptorSpecies} receptor.`],
     ]} />
     <AssayGloss />
@@ -68,7 +68,7 @@ const cited = bindingRows.flatMap(row => {
         selectiveFor.length > 0 ? (
           <>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-              Ligands with their strongest affinity at {rid} within a matched human Kᵢ panel.
+              Compounds with their strongest affinity at {rid} within a matched human Kᵢ panel.
             </p>
             <ul class="rl-list mt-4">
               {selectiveFor.map((b) => (
@@ -94,7 +94,7 @@ const cited = bindingRows.flatMap(row => {
         Curated measurements at {rid}
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Bar lengths represent reported −log molar values. Select a ligand to see its records across the five receptors.
+        Bar lengths represent reported −log molar values. Select a compound to see its records across the five receptors.
       </p>
       <ul class="rl-bars mt-4">
         {
@@ -120,8 +120,8 @@ const cited = bindingRows.flatMap(row => {
         Assay endpoints and species can differ between records. For the receptor’s
         own biology — where it sits, what it controls, and what breaks when it
         fails — see <a href={`/receptors/${meta.slug}`}>the {rid} page</a>. To put
-        any one ligand next to the others, use the{' '}
-        <a href="/selectivity">selectivity visualizer</a>; for every value with its
+        any one compound next to the others, use the{' '}
+        <a href="/selectivity">receptor selectivity tool</a>; for every value with its
         citation, the <a href="/binding-matrix">binding matrix</a>.
       </p>
     </div>
@@ -130,7 +130,7 @@ const cited = bindingRows.flatMap(row => {
       <h2 class="font-serif text-xl font-semibold tracking-tight">Related</h2>
       <ul class="mt-4 flex flex-col gap-2">
         <li><a href={`/receptors/${meta.slug}`} class="rl-link">{rid} — the receptor page →</a></li>
-        <li><a href="/selectivity" class="rl-link">Compare all ligands — the selectivity visualizer →</a></li>
+        <li><a href="/selectivity" class="rl-link">Compare all compounds — receptor selectivity →</a></li>
         <li><a href="/binding-matrix" class="rl-link">The binding matrix — every value, with citations →</a></li>
         <li><a href="/mc1r-selectivity" class="rl-link">Why there's no clean tanning drug →</a></li>
       </ul>

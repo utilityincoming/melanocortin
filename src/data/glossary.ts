@@ -9,7 +9,12 @@ export interface Term {
  *  the page sorts and groups them alphabetically. Definitions are written
  *  to stand alone; the href points to the page that carries the citations. */
 export const terms: Term[] = [
-  // ── Peptides and ligands ──────────────────────────────────────────────
+  // ── Peptides and other compounds ──────────────────────────────────────
+  {
+    term: 'Compound (ligand)',
+    def: 'The name this site uses for any peptide, protein or drug that binds a melanocortin receptor. Pharmacology papers call the same molecule a ligand.',
+    href: '/explorer',
+  },
   {
     term: 'ACTH',
     def: 'Adrenocorticotropic hormone. A 39-amino-acid POMC-derived peptide secreted by the pituitary that drives adrenal cortisol release; the only natural agonist of MC2R, and also active at the other four receptors.',

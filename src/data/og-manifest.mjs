@@ -22,8 +22,8 @@ export const ogPages = [
   { slug: 'hypothalamic-obesity', eyebrow: 'EXPLAINER', title: 'Hypothalamic obesity' },
   { slug: 'glp1-appetite', eyebrow: 'APPETITE · GLP-1', title: 'GLP-1 drugs & the appetite system' },
   { slug: 'pomc', eyebrow: 'INTERACTIVE', title: 'The POMC\ncleavage tree' },
-  { slug: 'selectivity', eyebrow: 'INTERACTIVE', title: 'The selectivity visualizer' },
-  { slug: 'explorer', eyebrow: 'INTERACTIVE', title: 'Receptor–ligand explorer' },
+  { slug: 'selectivity', eyebrow: 'INTERACTIVE', title: 'Receptor selectivity' },
+  { slug: 'explorer', eyebrow: 'INTERACTIVE', title: 'Compound explorer' },
 
   // Per-ligand selectivity pages (/selectivity/<id>). Bespoke social cards whose
   // title carries the headline: primary receptor + selectivity window (the fold

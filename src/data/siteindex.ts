@@ -133,6 +133,6 @@ export const siteGroups = () => [...SITE_INDEX.flatMap(section => {
   return [{ ...section, pages: section.pages.filter(p => !selected.has(p.href)) },
     { title, pages: section.pages.filter(p => selected.has(p.href)) }];
 }),
-  { title: 'Ligand selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
-  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Ligand selectivity' })) }
+  { title: 'Compound selectivity', pages: buildLigands().map(l => ({ href: '/selectivity/' + l.id, title: l.name, blurb: 'Receptor selectivity' })) },
+  { title: 'Receptor selectivity', pages: buildReceptors().map(r => ({ href: '/selectivity/receptor/' + r.rid.toLowerCase(), title: r.rid, blurb: 'Compound selectivity' })) }
 ];

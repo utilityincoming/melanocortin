@@ -10,7 +10,7 @@ export interface PageMeta {
 }
 
 export const PAGES: Record<string, PageMeta> = {
-  compare: { href: '/compare', title: 'Compare compounds', blurb: 'Which receptors, indications and stages are reported for each program?' },
+  compare: { href: '/compare', title: 'Compare programs', blurb: 'Which receptors, indications and stages are reported for each program?' },
   methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
   literature: { href: '/literature', title: 'Literature explorer', blurb: 'Every work cited on this site, one record each, filterable by grade, receptor, compound and condition.' },
   corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
@@ -366,18 +366,18 @@ export const PAGES: Record<string, PageMeta> = {
   },
   explorer: {
     href: '/explorer',
-    title: 'Receptor–ligand explorer',
+    title: 'Compound explorer',
     blurb: 'An interactive map of what binds which receptor, and how.',
   },
   'binding-matrix': {
     href: '/binding-matrix',
     title: 'The binding matrix',
-    blurb: 'How tightly every ligand holds each of the five receptors — the cited numbers behind the words.',
+    blurb: 'How tightly every compound holds each of the five receptors — the cited numbers behind the words.',
   },
   selectivity: {
     href: '/selectivity',
-    title: 'The selectivity visualizer',
-    blurb: 'Pick any ligand to see its binding fingerprint across MC1R–MC5R and its selectivity window — the fold-gap that decides whether a selective drug is possible.',
+    title: 'Receptor selectivity',
+    blurb: 'Pick any compound to see its binding fingerprint across MC1R–MC5R and its selectivity window — the fold-gap that decides whether a selective drug is possible.',
   },
   structures: {
     href: '/structures',
