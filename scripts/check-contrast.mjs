@@ -34,9 +34,18 @@ try {
           ratios[token + '/' + background] = (Math.max(ink, paper) + 0.05) / (Math.min(ink, paper) + 0.05);
         }
       }
+      // Small print (captions, badges, provenance lines) also sits on the tint.
+      const tint = luminance('accent-soft');
+      for (const token of ['text-muted', 'provenance']) {
+        const ink = luminance(token);
+        for (const [name, paper] of [['accent-soft', tint], ['bg', luminance('bg')], ['bg-elevated', luminance('bg-elevated')]]) {
+          ratios[token + '/' + name] = (Math.max(ink, paper) + 0.05) / (Math.min(ink, paper) + 0.05);
+        }
+      }
       element.remove();
       return ratios;
     });
+    if (process.argv.includes('--report')) console.log(colorScheme, results);
     for (const [pair, ratio] of Object.entries(results)) {
       const minimum = pair.startsWith('ui-line/') ? 3 : 4.5;
       assert.ok(ratio >= minimum, colorScheme + ' ' + pair + ' ' + ratio);
