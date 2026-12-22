@@ -67,7 +67,7 @@ const pages = htmlFiles.map((file) => {
     description: attr(meta('description') ?? {}, 'content'),
     canonical: attr(all.find((n) => n.nodeName === 'link' && attr(n, 'rel') === 'canonical') ?? {}, 'href'),
     noindex: /noindex/.test(attr(meta('robots') ?? {}, 'content') ?? ''),
-    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
+    og: Object.fromEntries(['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:image:type', 'og:type'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     tw: Object.fromEntries(['twitter:card', 'twitter:title', 'twitter:image'].map((k) => [k, attr(meta(k) ?? {}, 'content')])),
     ld,
     ids: new Set(all.map((n) => attr(n, 'id')).filter(Boolean)),
@@ -193,6 +193,8 @@ for (const p of content) {
   for (const [key, value] of Object.entries({ title: p.title, description: p.description, url: p.canonical })) {
     if (p.og[`og:${key}`] !== value) flag(p.route, 'social', `og:${key} differs from page metadata`);
   }
+  if (!/<meta name="author" content="[^"]+"/.test(p.html)) flag(p.route, 'meta', 'author missing');
+  if (!/<meta name="robots" content="(?:noindex, follow|max-image-preview:large, max-snippet:-1)"/.test(p.html)) flag(p.route, 'meta', 'robots missing');
   const img = p.og['og:image'];
   if (img && !assets.has(new URL(img).pathname)) flag(p.route, 'social', `og:image ${img} not emitted`);
 }

@@ -14,7 +14,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ogPages } from '../data/og-manifest.mjs';
 import { firstPublished, lastmod } from '../lib/pagedates.mjs';
-import { editorialAuthor, serializeJsonLd } from '../lib/editorial';
+import { editorialAuthor, serializeJsonLd, xAccount } from '../lib/editorial';
 import { breadcrumbs } from '../lib/breadcrumbs';
 import { citedWorks } from '../lib/citation-graph';
 import { compounds } from '../data/compounds';
@@ -235,7 +235,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={author} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1'} />
 
     <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
@@ -244,10 +245,12 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="melanocortin.com" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {xAccount && <meta name="twitter:site" content={xAccount} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
