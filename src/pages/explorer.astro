@@ -28,22 +28,22 @@ const data = {
 ---
 
 <BaseLayout
-  title="Melanocortin receptor–ligand explorer | MC1R–MC5R"
+  title="Melanocortin compound explorer | MC1R–MC5R"
   description="Select a peptide, drug or receptor to map agonist, antagonist and inverse agonist activity across the five melanocortin receptors."
   pageType="article"
-  headline="Receptor–ligand explorer"
+  headline="Compound explorer"
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
     <div class="lg:grid lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-10">
       <div>
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Interactive</p>
         <h1 class="mt-3 text-balance font-serif text-4xl leading-tight font-semibold tracking-tight">
-          Receptor–ligand explorer
+          Compound explorer
         </h1>
         <p class="page-lede">
-          The receptor–ligand explorer maps the actions of endogenous peptides and drugs across MC1R–MC5R.
+          The compound explorer maps the actions of endogenous peptides and drugs across MC1R–MC5R.
         </p>
-        <Byline title="Receptor–ligand explorer" updated="2026" visualization />
+        <Byline title="Compound explorer" updated="2026" visualization />
       </div>
       <KeyTakeaways items={[
         ['/acth', 'ACTH activates the adrenal receptor MC2R.'],
@@ -54,7 +54,7 @@ const data = {
 
     <details class="border-y border-[var(--border)] py-3 text-sm">
       <summary class="cursor-pointer font-medium">How to read the matrix</summary>
-      <p class="mt-3 max-w-[70ch]">Read across for one ligand or down for one receptor. The symbols describe the type of action. They do not rank potency or predict clinical benefit. “Partial / weaker” includes approximate selectivity. A weaker response alone does not establish partial agonism. A dash means the catalog has no entry for this pair.</p>
+      <p class="mt-3 max-w-[70ch]">Read across for one compound or down for one receptor. The symbols describe the type of action. They do not rank potency or predict clinical benefit. “Partial / weaker” includes approximate selectivity. A weaker response alone does not establish partial agonism. A dash means the catalog has no entry for this pair.</p>
       <p class="mt-2">For measured affinities and assay sources, see the <a class="quiet" href="/binding-matrix">binding matrix</a>.</p>
     </details>
 
@@ -69,16 +69,16 @@ const data = {
 
     <!-- Matrix -->
     <p class="ex-interactive mt-3 text-sm text-[var(--text-muted)]">
-      Select a ligand to compare, a receptor to group ligands or a symbol to inspect a pair. Use arrow keys between symbols and Enter to link.{' '}
+      Select a compound to compare, a receptor to group compounds or a symbol to inspect a pair. Use arrow keys between symbols and Enter to link.{' '}
       <a class="quiet" href="#ex-detail">Skip to selection details</a>
     </p>
     <div class="workspace mt-5">
       <div class="min-w-0">
         <table id="fig-receptor-ligand-matrix" class="ex-matrix w-full border-collapse text-sm">
-          <caption class="sr-only">Melanocortin ligands and their action at each receptor, MC1R–MC5R</caption>
+          <caption class="sr-only">Melanocortin compounds and their action at each receptor, MC1R–MC5R</caption>
           <thead>
             <tr>
-              <th class="ex-corner" scope="col"><span class="text-sm font-medium">Ligand</span></th>
+              <th class="ex-corner" scope="col"><span class="text-sm font-medium">Compound</span></th>
               {
                 receptorsLite.map((r) => (
                   <th scope="col">
@@ -126,7 +126,7 @@ const data = {
       <div id="ex-detail" tabindex="-1" role="region" aria-label="Selection details" class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm">
         <div id="pair-note" class="mb-4 empty:hidden"></div>
         <div id="selection">
-          <p class="font-serif text-2xl">Compare two ligands</p>
+          <p class="font-serif text-2xl">Compare two compounds</p>
           <p class="my-3 text-[var(--text-muted)]">Choose a row in the matrix or start with a pair.</p>
           <ul class="space-y-4">
             <li><a class="quiet" href="?ligand=a-msh&compare=agrp#ex-detail">α-MSH and AgRP</a><br />Opposing actions at MC4R</li>
@@ -146,7 +146,7 @@ const data = {
     </div>
 
     <details class="my-6">
-      <summary>All ligand and receptor notes</summary>
+      <summary>All compound and receptor notes</summary>
       <dl>
         {ligands.map(l => <><dt>{l.href ? <a href={l.href}>{l.name}</a> : l.name}</dt><dd>{l.note}</dd></>)}
         {receptorsLite.map(r => <><dt><a href={`/receptors/${r.id.toLowerCase()}`}>{r.id}</a></dt><dd>{r.fn}</dd></>)}
@@ -155,7 +155,7 @@ const data = {
     <script type="application/json" id="ex-data" data-module="explorer" set:html={JSON.stringify(data)} />
     <RelatedPages slug="explorer" heading="Related mechanisms & tools" />
   </section>
-  <WebAppLd name="Receptor–ligand explorer" description="Interactive map of which melanocortin peptides and drugs act on which of the five receptors (MC1R–MC5R), as agonist, antagonist or inverse agonist." />
+  <WebAppLd name="Compound explorer" description="Interactive map of which melanocortin peptides and drugs act on which of the five receptors (MC1R–MC5R), as agonist, antagonist or inverse agonist." />
 </BaseLayout>
 
 <style>

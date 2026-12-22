@@ -32,7 +32,7 @@ const SHORT: Record<string, string> = {
   pomc: 'POMC',
   therapeutics: 'Therapeutics',
   conditions: 'Conditions',
-  selectivity: 'Selectivity visualizer',
+  selectivity: 'Receptor selectivity',
   literature: 'Literature',
 };
 

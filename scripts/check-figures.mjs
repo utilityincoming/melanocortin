@@ -175,7 +175,7 @@ try {
           await page.waitForURL(url => url.hash === '#appetite-circuit');
         }
         if (route === '/selectivity') {
-          const picker = page.getByRole('group', { name: 'Choose a ligand' });
+          const picker = page.getByRole('group', { name: 'Choose a compound' });
           for (const button of await picker.getByRole('button').all()) {
             await button.click();
             const visible = page.locator('svg.affinity-chart:visible');

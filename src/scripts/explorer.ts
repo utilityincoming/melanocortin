@@ -68,7 +68,7 @@ if (el) {
     document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.classList.add('col-sel');
     document.querySelector(`.ex-head[data-receptor="${rid}"]`)?.setAttribute('aria-pressed', 'true');
     const ligandCount = data.ligands.filter((l) => l.actions[rid]).length;
-    announcement = `${r.id} selected. ${ligandCount} ligands listed.`;
+    announcement = `${r.id} selected. ${ligandCount} compounds listed.`;
     document.querySelectorAll(`td[data-receptor="${rid}"]`).forEach((n) => n.classList.add('col-sel'));
     const group = (label: string, test: (a: Action) => boolean) => {
       const names = data.ligands

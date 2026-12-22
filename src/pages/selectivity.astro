@@ -20,7 +20,7 @@ const defaultId = 'bremelanotide'; // a clean, high-window example to open on
 const faqs = [
   {
     q: 'What is a selectivity window?',
-    a: 'It is the affinity fold-gap between the two strongest receptors tested in a matched panel. The visualizer calculates it from comparable human Ki measurements. Clinical selectivity also depends on signaling and exposure.',
+    a: 'It is the affinity fold-gap between the two strongest receptors tested in a matched panel. The tool calculates it from comparable human Ki measurements. Clinical selectivity also depends on signaling and exposure.',
   },
   {
     q: 'Why are some selectivity windows unavailable?',
@@ -36,7 +36,7 @@ const faqs = [
   },
 ];
 
-// The visualizer is a derived view of the binding matrix; describe it as a
+// The tool is a derived view of the binding matrix; describe it as a
 // Dataset that names its source so the two read as one citable data asset.
 const nMatched = matched.length;
 const datasetLd = {
@@ -44,7 +44,7 @@ const datasetLd = {
   '@type': 'Dataset',
   '@id': 'https://melanocortin.com/selectivity#dataset',
   name: 'Melanocortin receptor selectivity windows (MC1R–MC5R)',
-  description: `Per-ligand binding profiles across MC1R–MC5R for ${ligands.length} ligands, with the affinity fold-gap between the two strongest receptors computed for the ${nMatched} ligands that have a matched human pKi panel.`,
+  description: `Per-compound binding profiles across MC1R–MC5R for ${ligands.length} compounds, with the affinity fold-gap between the two strongest receptors computed for the ${nMatched} ligands that have a matched human pKi panel.`,
   url: 'https://melanocortin.com/selectivity',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
@@ -59,10 +59,10 @@ const datasetLd = {
 ---
 
 <BaseLayout
-  title="Melanocortin receptor selectivity visualizer"
-  description="Explore ligand profiles across MC1R–MC5R. Compare the two strongest binding affinities where matched human Ki measurements allow a fold comparison."
+  title="Melanocortin receptor selectivity"
+  description="Explore compound profiles across MC1R–MC5R. Compare the two strongest binding affinities where matched human Ki measurements allow a fold comparison."
   pageType="article"
-  headline="The selectivity visualizer"
+  headline="Receptor selectivity"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
     { name: 'Binding selectivity', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Binding_selectivity'] },
@@ -74,11 +74,11 @@ const datasetLd = {
       Receptor selectivity
     </h1>
     <p class="page-lede">
-      The selectivity visualizer compares binding measurements across five melanocortin receptors.
-      {nMatched} of {ligands.length} ligands have a matched human Kᵢ panel.
+      The receptor selectivity tool compares binding measurements across five melanocortin receptors.
+      {nMatched} of {ligands.length} compounds have a matched human Kᵢ panel.
     </p>
-    <Byline title="The selectivity visualizer" updated="2026" visualization />
-    <div id="sv-picker" role="group" aria-label="Choose a ligand">
+    <Byline title="Receptor selectivity" updated="2026" visualization />
+    <div id="sv-picker" role="group" aria-label="Choose a compound">
       <h2 id="section-the-selectivity-spectrum" class="font-serif text-xl font-semibold">Matched panels</h2>
       <p class="my-2 text-sm">Each window compares the two lowest Kᵢ values within one study. The studies used different assays.</p>
       <noscript>
@@ -119,7 +119,7 @@ const datasetLd = {
     <div tabindex="0" role="region" aria-label="Comparison records" class="overflow-x-auto">
       <table id="selectivity-values" data-module="selectivity" data-default={defaultId} class="w-full text-left text-sm">
         <caption>Filtered records · full profiles follow for context</caption>
-        <thead><tr><th scope="col">Ligand</th>{receptorIds.map(id => <th scope="col">{id}</th>)}</tr></thead>
+        <thead><tr><th scope="col">Compound</th>{receptorIds.map(id => <th scope="col">{id}</th>)}</tr></thead>
         <tbody>{bindingRows.map((row, index) => (
           <tr data-ligand={row.id} data-window={ligands[index].windowDisplay.replace('×', '')} data-reference={ligands[index].primary} data-second={ligands[index].secondRid}>
             <th scope="row" data-value={row.name}>{row.name}</th>
@@ -156,7 +156,7 @@ const datasetLd = {
 
     <p class="not-prose mt-3 text-xs text-[var(--text-muted)]">
       Bar lengths use a fixed −log molar scale across receptors.{' '}
-      <span class="sv-interactive">Use “Cite this visualization” to copy a link to the selected ligand.</span>
+      <span class="sv-interactive">Use “Cite this visualization” to copy a link to the selected compound.</span>
     </p>
 
     <AssayGloss />
@@ -165,7 +165,7 @@ const datasetLd = {
     <div class="not-prose mt-10">
       <h2 id="section-or-start-from-a-receptor" class="font-serif text-xl font-semibold tracking-tight">Browse by receptor</h2>
       <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-        Find every recorded ligand for a receptor and check which panels support a preference.
+        Find every recorded compound for a receptor and check which panels support a preference.
       </p>
       <div class="mt-4 grid gap-2 sm:grid-cols-2">
         {
@@ -185,7 +185,7 @@ const datasetLd = {
       <p class="mt-3 leading-relaxed">
         A fold-gap is specific to the receptors and assay conditions in a panel.
         Clinical responses also depend on receptor signaling and drug exposure.
-        For functional activity, use the{' '}<a href="/explorer">receptor–ligand explorer</a>.
+        For functional activity, use the{' '}<a href="/explorer">compound explorer</a>.
       </p>
     </div>
 

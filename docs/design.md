@@ -10,8 +10,8 @@ Astro 7 prerenders HTML through Vite for Vercel. Tailwind 4 utilities, global CS
 |---|---|---|---|
 | Navigation, FAQ, homepage directory, assay notes | Native links and summary controls, global focus outline | Mobile disclosure, stacking categories | Native controls work |
 | Byline and figure citation tools | Buttons with status feedback | Wrapping actions | Text or source links available |
-| Receptor–ligand explorer | Receptor and ligand buttons | Scrollable table | Matrix visible, selection unavailable |
-| Selectivity visualizer | Ligand buttons with pressed states | Wrapping selector and scaled charts | Prerendered chart and ligand pages |
+| Compound explorer | Receptor and compound buttons | Scrollable table | Matrix visible, selection unavailable |
+| Receptor selectivity | Compound buttons with pressed states | Wrapping selector and scaled charts | Prerendered chart and compound pages |
 | Binding matrix | Filter selects and source links, static SVG discs | Horizontal data table | All records and sources visible |
 | Dose model | Native range, values updated in script | Scaled SVG, potentially clipped results | Empty paths and results |
 | Pipeline tracker | Static linked program rows | Wide stage chart | Stages and text visible |

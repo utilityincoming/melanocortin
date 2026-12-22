@@ -22,7 +22,7 @@ const dialBox = { '--dial-top': percent(dial.y - dial.r, dial.height), '--dial-w
 
 function Explorer() {
   return <>
-    <div className="preview-controls" role="group" aria-label="Select a ligand">
+    <div className="preview-controls" role="group" aria-label="Select a compound">
       {explorerLigands.map(({ name }, i) => (
         <button key={name} type="button" disabled aria-pressed={!i}>{name}</button>
       ))}
@@ -125,7 +125,7 @@ const matrixCells = matrixRows.flatMap(row => receptorIds.map((id, column) => {
 
 function Matrix() {
   return <>
-    <svg viewBox="0 0 320 124" role="group" aria-label="Binding matrix, four ligands across five receptors">
+    <svg viewBox="0 0 320 124" role="group" aria-label="Binding matrix, four compounds across five receptors">
       {receptorIds.map((id, i) => <text key={id} className="tag" x={129 + i * 41} y="13" textAnchor="middle">{id}</text>)}
       {matrixRows.map(({ name, id }, row) => <text key={id} x="1" y={36 + row * 26}>{name}</text>)}
       {matrixCells.map(({ label, cell, column }, i) => (

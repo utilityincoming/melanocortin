@@ -19,7 +19,7 @@ const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.name })) : bin
 </details>
 <form id="study" data-tool={tool} data-needs-js>
   <fieldset>
-    <legend>Compare up to three {dose ? 'delivery profiles' : 'ligands'}</legend>
+    <legend>Compare up to three {dose ? 'delivery profiles' : 'compounds'}</legend>
     {choices.map(c => <label><input type="checkbox" name="compare" value={c.id}/> {c.name}</label>)}
   </fieldset>
   <div class="thresholds">

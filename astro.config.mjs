@@ -107,7 +107,9 @@ export default defineConfig({
   // Canonical URLs are slash-free; keep routing + sitemap consistent with them.
   trailingSlash: 'never',
   redirects: {
+    // /selectivity is the one address for the selectivity tool.
     '/tools/selectivity': '/selectivity',
+    '/selectivity/receptor': '/selectivity',
     // Bare receptor slugs are a common guess; send them to the real pages.
     '/mc1r': '/receptors/mc1r',
     '/mc2r': '/receptors/mc2r',

@@ -25,7 +25,7 @@ const description = `${l.name} across the five melanocortin receptors. Review so
 
 const related = [
   l.href ? { href: l.href, label: `${l.name} — the full page` } : null,
-  { href: '/selectivity', label: 'Compare all ligands — the selectivity visualizer' },
+  { href: '/selectivity', label: 'Compare all compounds — receptor selectivity' },
   { href: '/binding-matrix', label: 'The binding matrix — every value, with citations' },
   { href: '/mc1r-selectivity', label: "Why there's no clean tanning drug" },
 ].filter(Boolean) as { href: string; label: string }[];
@@ -92,8 +92,8 @@ const related = [
       <p class="mt-4 leading-relaxed">
         The <strong>selectivity window</strong> compares the two strongest affinities
         in a matched panel. Receptor signaling and clinical response require separate evidence.
-        To put this ligand next to the others, use the{' '}
-        <a href="/selectivity">selectivity visualizer</a>; for every value with its
+        To put this compound next to the others, use the{' '}
+        <a href="/selectivity">receptor selectivity tool</a>; for every value with its
         citation, the <a href="/binding-matrix">binding matrix</a>.
       </p>
     </div>

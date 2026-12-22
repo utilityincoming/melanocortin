@@ -47,12 +47,12 @@ const clinicalExamples = [
 
 const tools = [
   {
-    question: 'Which receptors does a ligand activate or block?',
+    question: 'Which receptors does a compound activate or block?',
     preview: 'explorer' as const,
     href: '/explorer',
-    caption: 'Receptor activity across three ligand profiles.',
-    sources: [{ label: 'Receptor–ligand evidence', url: '/explorer' }, figureSources.adrenal],
-    title: 'Receptor–ligand explorer',
+    caption: 'Receptor activity across three compound profiles.',
+    sources: [{ label: 'Compound evidence', url: '/explorer' }, figureSources.adrenal],
+    title: 'Compound explorer',
   },
   {
     question: 'How selective is a compound?',
@@ -60,13 +60,13 @@ const tools = [
     href: '/selectivity',
     caption: 'Log-scale separation between the two strongest measured affinities.',
     sources: [figureSources.binding, figureSources.adrenal],
-    title: 'Selectivity visualizer',
+    title: 'Receptor selectivity',
   },
   {
     question: 'Where was an affinity value measured?',
     preview: 'binding-matrix' as const,
     href: '/binding-matrix',
-    caption: 'Reported assay values for four ligands across five receptors.',
+    caption: 'Reported assay values for four compounds across five receptors.',
     sources: [figureSources.binding],
     title: 'The binding matrix',
   },
