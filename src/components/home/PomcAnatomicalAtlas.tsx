@@ -1,4 +1,5 @@
 
+import { round } from './release';
 import { figureSources } from './figureSources';
 const organs = [
   { name: 'Pituitary', tag: 'ACTH', palette: 'mc2', alpha: false, x: 106, y: 162,
@@ -40,7 +41,7 @@ function Anatomy({ index }: { index: number }) {
   </>;
 }
 
-const ribbonX = (residueBoundary: number) => 20 + residueBoundary * 380 / 241;
+const ribbonX = (residueBoundary: number) => round(20 + residueBoundary * 380 / 241);
 const arcPaths = ['M226 96Q191 96 174 123', 'M226 96Q345 91 384 123',
   'M205 96C217 135 207 229 176 252', 'M205 96C225 145 204 218 318 222Q364 222 384 252'];
 
@@ -65,12 +66,12 @@ export default function PomcAnatomicalAtlas() {
           return <g key={enzyme} data-cut="" display={alpha ? 'none' : undefined}>
         <defs><mask id={mask}>
           <rect x="0" y="28" width="420" height="48" fill="white" />
-          <rect x={cutX-2.5} y="28" width="5" height="48" fill="black" />
+          <rect x={round(cutX-2.5)} y="28" width="5" height="48" fill="black" />
         </mask></defs>
         <path className="atlas-ribbon" mask={`url(#${mask})`} d="M20 53Q50 40 80 53T140 53T200 53T260 53T320 53T380 53l20-4" />
-        <rect className={`ribbon-fragment ${alpha ? 'mc1' : 'mc2'}`} x={activeStart} y="39" width={activeEnd-activeStart} height="26" rx="4" />
-        <path className="ink-line" d={`M${activeStart} 69v6h${activeEnd-activeStart}v-6`} />
-        <text className="tag atlas-label" x={(activeStart+activeEnd)/2} y="91" textAnchor="middle">{alpha ? 'α-MSH' : 'ACTH'}</text>
+        <rect className={`ribbon-fragment ${alpha ? 'mc1' : 'mc2'}`} x={activeStart} y="39" width={round(activeEnd-activeStart)} height="26" rx="4" />
+        <path className="ink-line" d={`M${activeStart} 69v6h${round(activeEnd-activeStart)}v-6`} />
+        <text className="tag atlas-label" x={round((activeStart+activeEnd)/2)} y="91" textAnchor="middle">{alpha ? 'α-MSH' : 'ACTH'}</text>
         <line className="cut-guide" x1={cutX} x2={cutX} y1="33" y2="68" />
         <g transform={`translate(${cutX} 39)`}>
           <g className="atlas-scissors" key={enzyme}>

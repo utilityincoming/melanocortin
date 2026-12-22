@@ -1,4 +1,4 @@
-import { releaseCurve, y, threshold, lowerWindow } from './release';
+import { releaseCurve, round, y, threshold, lowerWindow } from './release';
 import { missingRecord } from '../../lib/record-labels';
 import { assayNote, bindingRefs, bindingRows, concentration, measurementLabel, measurementType, receptorSpecies } from '../../data/binding';
 import { ACTION_LABEL, ligands, receptorIds, type Action } from '../../data/ligands';
@@ -71,7 +71,7 @@ function Gap({ selected }: { selected: string }) {
   const titleId = 'gap-' + selected;
   const ligand = gaps.find(({ id }) => id === selected);
   const gap = ligand?.window ? ligand : undefined;
-  const x = (fold: number) => 19 + 281 * Math.log10(fold) / 2;
+  const x = (fold: number) => round(19 + 281 * Math.log10(fold) / 2);
   const affinities = gap && [gap.primary, gap.secondRid].map(id => {
     const row = gap.rows.find(row => row.rid === id);
     return row ? `${id} ${row.nm}` : id;
@@ -79,7 +79,7 @@ function Gap({ selected }: { selected: string }) {
   return <>
     <svg viewBox="0 0 320 83" role="img" aria-labelledby={titleId}>
       <title id={titleId}>{gap ? `${gap.name}, ${gap.windowDisplay} affinity gap` : `${ligand?.name ?? 'Atumelnant'}: no matched affinity comparison in this matrix`}</title>
-      <rect className="selectivity-band" x="19" y="17" width={x(3) - 19} height="27" rx="3" />
+      <rect className="selectivity-band" x="19" y="17" width={round(x(3) - 19)} height="27" rx="3" />
       <path className="preview-axis" d="M19 44h281" />
       {gap && <g className="mc4">
         <path className="preview-stroke" d={`M19 29H${x(gap.window)}`} />
@@ -120,7 +120,7 @@ function Matrix() {
         <g key={label} role="button" tabIndex={-1} aria-label={label} aria-pressed="false" className={colors[column]}>
           <rect className={cell ? 'preview-node' : 'preview-empty'} x={111 + column * 41}
             y={20 + Math.floor(i / 5) * 26} width="36" height="22" rx="3"
-            fillOpacity={cell ? 0.24 + 0.76 * widthPct(cell.p) / 100 : 1} />
+            fillOpacity={cell ? round(0.24 + 0.76 * widthPct(cell.p) / 100) : 1} />
         </g>
       ))}
     </svg>
@@ -148,7 +148,7 @@ function Dose() {
     <div className="release-endpoints"><span>Bolus</span><span>Sustained release</span></div>
     <svg viewBox="0 0 320 116" role="img" aria-labelledby={titleId}>
       <title id={titleId}>Illustrative relative concentration over 12 hours</title>
-      <rect className="dose-window mc4" x="19" y={y(threshold)} height={y(lowerWindow) - y(threshold)} width="281" />
+      <rect className="dose-window mc4" x="19" y={y(threshold)} height={round(y(lowerWindow) - y(threshold))} width="281" />
       <path className="preview-axis" d="M19 13v78h281" />
       <path className="preview-axis nausea-line" d={`M19 ${y(threshold)}h281`} />
       <polyline className={`preview-stroke ${curve.color}`} points={curve.points} />
