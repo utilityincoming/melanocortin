@@ -355,6 +355,7 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 }
 
 .article-table-scroll { overflow: auto; margin-top: 1.5rem; }
+.article-table-scroll:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
 .article-table-scroll table { width: 100%; border-collapse: collapse; }
 .article-table-scroll :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 /* Placeholder heights for the blocks below: median rendered heights at 390px,

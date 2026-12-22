@@ -103,8 +103,11 @@ class Page {
 }
 
 // Wide article tables keep their native semantics inside a focusable scroll region.
+// The region takes its name from the table's caption, or from the heading above.
 function wrapTables(page: Page) {
+  let heading = '';
   for (const el of page.nodes) {
+    if (/^h[2-4]$/.test(el.tagName)) heading = words(el);
     const parent = el.parentNode;
     if (
       el.tagName !== 'table' ||
@@ -113,9 +116,11 @@ function wrapTables(page: Page) {
       !attr(parent, 'class')?.includes('article-links')
     )
       continue;
+    const caption = elements(el).find((child) => child.tagName === 'caption');
+    const label = (caption && words(caption).trim()) || heading;
     page.edits.before(
       el,
-      '<div tabindex="0" role="region" aria-label="Data table" class="article-table-scroll">',
+      `<div tabindex="0" role="region" aria-label="${escape(label.trim().replace(/\s+/g, ' ') || 'Data table')}" class="article-table-scroll">`,
     );
     page.edits.after(el, '</div>');
   }
