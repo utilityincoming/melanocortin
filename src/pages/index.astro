@@ -144,17 +144,17 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <details data-module-on-open="home" class="collection">
         <summary>POMC processing and receptor profiles</summary>
         <div class="mx-auto grid max-w-2xl gap-8 py-5">
-          <ScientificFigure id="fig-pomc-cleavage" number={1} title="An anatomical atlas of POMC cleavage"
+          <ScientificFigure id="fig-pomc-cleavage" title="An anatomical atlas of POMC cleavage"
             caption="Tissue-specific POMC processing routes ACTH to the adrenal cortex and α-MSH to skin and hypothalamic receptors."
             sources={[figureSources.processing, figureSources.harno, figureSources.sequence]}>
             <PomcAnatomicalAtlas />
           </ScientificFigure>
-          <ScientificFigure id="fig-receptor-profiles" number={2} title="From broad receptor engagement to targeted drugs"
+          <ScientificFigure id="fig-receptor-profiles" title="From broad receptor engagement to targeted drugs"
             caption="Qualitative comparison of early broad-acting peptides and modern receptor-focused drugs."
             sources={[figureSources.binding, figureSources.adrenal]}>
             <ScaffoldProfiles />
           </ScientificFigure>
-          <ScientificFigure id="fig-pomc-sequence" number={7} title="POMC sequence and cleavage sites"
+          <ScientificFigure id="fig-pomc-sequence" title="POMC sequence and cleavage sites"
             caption="Selected peptides and cleavage sites on the 241-residue chain after signal peptide removal."
             sources={[figureSources.sequence, figureSources.processing]}>
             <PomcSequenceMap />
@@ -164,14 +164,14 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <details data-module-on-open="home" class="collection" id="section-from-basic-endocrinology-to-a-clinical-drug-class">
         <summary>Clinical mechanisms and drug development</summary>
         <div class="grid gap-6 py-5 md:grid-cols-3">
-          {clinicalExamples.map((example, index) => (
-            <ScientificFigure {...example.figure} number={index + 3} title={example.title}>
+          {clinicalExamples.map(example => (
+            <ScientificFigure {...example.figure} title={example.title}>
               <ClinicalStoryArt receptor={example.receptor} />
             </ScientificFigure>
           ))}
         </div>
         <div class="py-5">
-          <ScientificFigure id="fig-clinical-pipeline" number={6} title="Selected melanocortin clinical programs"
+          <ScientificFigure id="fig-clinical-pipeline" title="Selected melanocortin clinical programs"
             caption={`Furthest clinical stage reached for ${spelled[programs.length] ?? programs.length} selected programs.`} sources={[figureSources.pipeline]}>
             <PipelinePreviewStrip />
           </ScientificFigure>
@@ -180,11 +180,11 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <details data-module-on-open="home" class="collection">
         <summary>Binding, selectivity and concentration curves</summary>
         <div class="grid gap-8 py-5 md:grid-cols-2">
-          {tools.map((t, index) => (
+          {tools.map(t => (
             <div class="min-w-0">
               <h3 class="mb-3 font-serif text-xl"><a class="quiet" href={t.href}>{t.title}</a></h3>
               {t.preview === 'binding-matrix' && <AssayGloss />}
-              <ScientificFigure id={`fig-${t.preview}`} number={index + 8} title={t.title}
+              <ScientificFigure id={`fig-${t.preview}`} title={t.title}
                 caption={t.caption} sources={t.sources}>
                 <ToolMiniExhibits tool={t.preview} />
               </ScientificFigure>

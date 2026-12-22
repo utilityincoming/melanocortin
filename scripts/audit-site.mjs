@@ -203,6 +203,12 @@ const titleSeen = new Map();
 for (const p of content) titleSeen.set(p.title, [...(titleSeen.get(p.title) ?? []), p.route]);
 for (const [, rs] of titleSeen) if (rs.length > 1) for (const r of rs) flag(r, 'title', `duplicate with ${rs.filter((x) => x !== r).join(', ')}`);
 
+// Figure captions count up from 1 in document order.
+for (const p of content) {
+  const numbers = [...p.html.matchAll(/<strong>Figure (\S+?)\.<\/strong>/g)].map((m) => m[1]);
+  if (numbers.some((n, i) => n !== String(i + 1)) || p.html.includes('%FIGURE%')) flag(p.route, 'figures', `captions run ${numbers.join(', ')}`);
+}
+
 // Structured data
 const types = (p) => p.ld.flatMap((b) => (b['@graph'] ?? [b])).map((x) => x['@type']).flat();
 const nodesOf = (p, t) => p.ld.flatMap((b) => (b['@graph'] ?? [b])).filter((x) => [x['@type']].flat().includes(t));

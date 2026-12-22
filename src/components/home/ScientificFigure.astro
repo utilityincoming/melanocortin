@@ -1,13 +1,14 @@
 ---
+import { FIGURE_NUMBER as number } from '../../lib/reading';
+
 interface Source { label: string; url: string }
 interface Props {
   id: string;
-  number: number;
   title: string;
   caption: string;
   sources: Source[];
 }
-const { id, number, title, caption, sources } = Astro.props;
+const { id, title, caption, sources } = Astro.props;
 const permalink = new URL(`/#${id}`, Astro.site).href;
 const citation = `Melanocortin Science. ${title}. Figure ${number}. ${permalink} Sources: ${sources.map(({ label, url }) => `${label} (${new URL(url, Astro.site).href})`).join('; ')}.`;
 ---

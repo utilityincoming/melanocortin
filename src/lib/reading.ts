@@ -345,7 +345,18 @@ function reviewNote(page: Page, path: string) {
     <small>${status} · <a href="/methodology">Methods</a></small></aside>`);
 }
 
-export function prepareReading(html: string, author: string, year: string, path: string) {
+/** Printed by ScientificFigure.astro wherever its own number belongs. */
+export const FIGURE_NUMBER = '%FIGURE%';
+
+/** One count per page, in document order, so captions always run 1, 2, 3… */
+function numberFigures(html: string) {
+  let n = 0;
+  return html.replace(/<figure\b[^>]*\bscientific-figure\b|%FIGURE%/g, (match) =>
+    match === FIGURE_NUMBER ? String(n) : (n++, match));
+}
+
+export function prepareReading(source: string, author: string, year: string, path: string) {
+  const html = numberFigures(source);
   const page = new Page(html);
   const attribution = escape(author) + ' · Page updated ' + escape(year);
   const refs = page.nodes.filter(
