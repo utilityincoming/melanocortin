@@ -10,6 +10,8 @@
 @source not '../lib/literature-pages.ts';
 @source not '../lib/sentences.mjs';
 @source not '../integrations';
+/* Compound codes in prose and links read as padding utilities. */
+@source not inline('pl-{7737,8177,9643}');
 @import './critical.css';
 @import './scientific-figures.css';
 
@@ -350,32 +352,32 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .article-table-scroll { overflow: auto; margin-top: 1.5rem; }
 .article-table-scroll table { width: 100%; border-collapse: collapse; }
 .article-table-scroll :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+/* Placeholder heights for the blocks below: median rendered heights at 390px,
+   then at 1280px. */
+:root { --ci-thread: 211px; --ci-table: 1716px; --ci-changelog: 1233px; }
+@media (width >= 48rem) {
+  :root { --ci-thread: 157px; --ci-table: 1102px; --ci-changelog: 900px; }
+}
 @media screen {
   /* Skip offscreen layout only for blocks that hold no fragment target
      (#ref-*, #cite-*, #stage-*, #fig-*, #figure-*, #src-*, .aff-row,
      .variant-record) and whose height a per-width placeholder predicts. A
      placeholder that differs from the real height moves every anchor after
      it, so prose, reference lists, the footer and figures (each its own
-     height, and themselves #figure-* targets) render normally. Placeholder
-     heights are the median rendered heights at 390px (here) and 1280px
-     (below); "auto" then remembers each block's real height once seen.
+     height, and themselves #figure-* targets) render normally. "auto"
+     remembers each block's real height once seen.
      check-anchors.mjs verifies that fragment loads still land. */
   .thread-path, .article-table-scroll, #pipeline-changelog {
     content-visibility: auto;
   }
-  .thread-path { contain-intrinsic-block-size: auto 211px; }
-  .article-table-scroll { contain-intrinsic-block-size: auto 1716px; }
-  #pipeline-changelog { contain-intrinsic-block-size: auto 1233px; }
+  .thread-path { contain-intrinsic-block-size: auto var(--ci-thread); }
+  .article-table-scroll { contain-intrinsic-block-size: auto var(--ci-table); }
+  #pipeline-changelog { contain-intrinsic-block-size: auto var(--ci-changelog); }
   /* If a future target lands inside one of them, render it for real. */
   :is(.thread-path, .article-table-scroll,
     #pipeline-changelog):has(:target) {
     content-visibility: visible;
   }
-}
-@media screen and (width >= 48rem) {
-  .thread-path { contain-intrinsic-block-size: auto 157px; }
-  .article-table-scroll { contain-intrinsic-block-size: auto 1102px; }
-  #pipeline-changelog { contain-intrinsic-block-size: auto 900px; }
 }
 /* Avoid a separate font request on the narrow reading layout. */
 @media screen and (width < 48rem) {
