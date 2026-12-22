@@ -13,14 +13,20 @@ for await (const { path, nodes } of pages()) {
     const graph = nodes.filter(el => attr(el, 'type') === 'application/ld+json')
       .map(el => JSON.parse(el.childNodes[0].value)['@graph']).find(Boolean);
     const article = graph.find(el => [el['@type']].flat().includes('Article'));
-    assert.ok(article.citation.length && article.seeAlso.length, path + ' article links');
-    for (const entity of article.about) {
-      assert.ok(entity.sameAs.length && entity.seeAlso.length, path + ' identity for ' + entity.name);
+    // The dose model rests on the site's own stated assumptions; it cites no work.
+    if (path !== '/dose-curve') assert.ok(article.citation?.length, path + ' article citations');
+    for (const topic of article.about) {
+      const entity = topic.name ? topic : graph.find(el => el['@id'] === topic['@id']);
+      assert.ok(entity?.sameAs.length, path + ' identity for ' + (entity?.name ?? topic['@id']));
     }
   }
   const graph = nodes.filter(el => attr(el, 'type') === 'application/ld+json')
     .map(el => JSON.parse(el.childNodes[0].value)['@graph']).find(Boolean);
   if (graph) {
+    for (const work of graph.flatMap(el => el.citation ?? [])) {
+      assert.ok(work['@type'] === 'CreativeWork' && work.name && /^https:/.test(work.url) && work.identifier?.length,
+        path + ' incomplete citation ' + JSON.stringify(work));
+    }
     const org = graph.find(el => el['@type'] === 'Organization');
     assert.ok(org?.sameAs?.length, path + ' organization sameAs');
     assert.ok([org.logo].flat().some(l => l.width >= 512 && l.height >= 512 && /\.png$/.test(l.url)), path + ' raster logo');

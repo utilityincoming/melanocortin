@@ -208,7 +208,11 @@ for (const p of content) {
   const ts = types(p);
   for (const t of ts) typeCounts[t] = (typeCounts[t] ?? 0) + 1;
   const isArticle = ts.includes('MedicalWebPage');
-  if (isArticle && !ts.includes('Article')) flag(p.route, 'jsonld', 'MedicalWebPage without Article');
+  for (const b of p.ld) if (b['@context'] !== 'https://schema.org') flag(p.route, 'jsonld', '@context is not the plain schema.org string');
+  if (p.route === '/') {
+    const [home] = nodesOf(p, 'MedicalWebPage');
+    for (const k of ['about', 'specialty', 'audience', 'citation']) if (!home?.[k]) flag(p.route, 'jsonld', `MedicalWebPage.${k} missing`);
+  } else if (isArticle && !ts.includes('Article')) flag(p.route, 'jsonld', 'MedicalWebPage without Article');
   if (p.route !== '/' && !ts.includes('BreadcrumbList')) flag(p.route, 'jsonld', 'no BreadcrumbList');
   if (p.hasFaq !== ts.includes('FAQPage')) flag(p.route, 'jsonld', p.hasFaq ? 'FAQ on page but no FAQPage' : 'FAQPage without visible FAQ');
   if (ts.filter((t) => t === 'FAQPage').length > 1) flag(p.route, 'jsonld', 'more than one FAQPage');

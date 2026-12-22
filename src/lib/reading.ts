@@ -362,17 +362,17 @@ export function prepareReading(html: string, author: string, year: string, path:
   gradeCitations(page, refs);
 
   return {
-    sources: [...new Set(page.nodes.flatMap(el => {
+    sources: page.nodes.flatMap(el => {
       const link = attr(el, 'href');
       if (!link || el.tagName !== 'a') return [];
       if (attr(el, 'data-study-source') !== undefined ||
           inside(el, parent => ['reference-list', 'figure-sources', 'hero-art-source', 'key-takeaways']
             .some(token => hasClass(parent, token)))) {
         // Record pages on this site are not the cited works themselves.
-        return link.startsWith('#ref-') || link.startsWith('/literature/') ? [] : [link];
+        return link.startsWith('#ref-') || link.startsWith('/literature/') ? [] : [{ href: link, label: words(el) }];
       }
       return [];
-    }))],
+    }),
     html: page.edits.apply(html),
     headings,
     hasCrumbs: page.nodes.some(
