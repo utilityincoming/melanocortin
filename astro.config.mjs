@@ -97,10 +97,10 @@ export default defineConfig({
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  // "always": most visits are a single page from search, so an external
-  // stylesheet costs a render-blocking request on the visit that matters
-  // and saves only ~9 KB (brotli) on later pages. Measured in .metrics/.
-  build: { inlineStylesheets: 'always' },
+  // Styles ship as cached files: the shared sheet is /_astro/site.[hash].css
+  // and each page links the small sheets of the components it uses. Only
+  // src/styles/critical.css is inlined, by BaseLayout.
+  build: { inlineStylesheets: 'never' },
   adapter: vercel(),
   integrations: [
     mdx(),
@@ -132,6 +132,13 @@ export default defineConfig({
       // hashes. Everything else (small CSS chunks included) keeps Vite's
       // default 4 KB rule.
       assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
+      rolldownOptions: {
+        output: {
+          // global.css arrives through BaseLayout; name it for what it is.
+          assetFileNames: ({ names }) =>
+            names.includes('BaseLayout.css') ? '_astro/site.[hash][extname]' : '_astro/[name].[hash][extname]',
+        },
+      },
     },
   },
 });
