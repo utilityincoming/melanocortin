@@ -14,6 +14,10 @@ const receptors = [
   { id: 'MC5R', n: 5, y: 374, note: 'Exocrine glands & sebum' },
 ];
 
+// Each overlay link covers its band's ring: 70 units tall, centred on the row.
+const ROW_HEIGHT = 70;
+const ofHeight = (units: number) => `calc(${units} / ${H} * 100%)`;
+
 const f = (v: number) => v.toFixed(1);
 // Points along a cubic Bézier, displaced along the normal by a sine wave
 // whose amplitude swells and settles (zero at both ends).
@@ -114,7 +118,7 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
         href={`/receptors/${r.id.toLowerCase()}`}
         class={`resonance-link link-${r.n}`}
         aria-label={`${r.id}: ${r.note}`}
-        style={`--row-top:${+((r.y - 35) / H * 100).toFixed(3)}%`}
+        style={`--row-top:${ofHeight(r.y - ROW_HEIGHT / 2)}`}
       ></a>
     ))}
   </div>
@@ -136,6 +140,8 @@ for (let y = 40; y < H; y += 40) grid.ys.push(y);
     position: absolute;
     inset-inline: 61% 1%;
     top: var(--row-top);
+    /* 70 / 440 is 15.909%. The exact value moves the MC4R focus ring's lower
+       edge by half a pixel at 1440, and the hero's rendering is frozen. */
     height: 15.9%;
     border-radius: 0.375rem;
   }

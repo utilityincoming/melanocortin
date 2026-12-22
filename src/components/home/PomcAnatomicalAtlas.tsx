@@ -1,4 +1,5 @@
 
+import type { CSSProperties } from 'react';
 import { round } from './release';
 import { figureSources } from './figureSources';
 const organs = [
@@ -41,6 +42,21 @@ function Anatomy({ index }: { index: number }) {
   </>;
 }
 
+// The four organ fields, centred on their x and y above. The buttons laid over
+// them take their grid from the same numbers.
+const view = { width: 420, height: 334 };
+const field = { width: 186, height: 102 };
+const xs = organs.map(o => o.x), ys = organs.map(o => o.y);
+const left = Math.min(...xs) - field.width / 2, right = view.width - Math.max(...xs) - field.width / 2;
+const top = Math.min(...ys) - field.height / 2, bottom = view.height - Math.max(...ys) - field.height / 2;
+const percent = (n: number, of: number) => `calc(${n} / ${of} * 100%)`;
+const targetGrid = {
+  '--atlas-inset': [percent(top, view.height), percent(right, view.width), percent(bottom, view.height), percent(left, view.width)].join(' '),
+  // Gaps are percentages of the grid itself, not of the drawing.
+  '--atlas-column-gap': percent(Math.max(...xs) - Math.min(...xs) - field.width, view.width - left - right),
+  '--atlas-row-gap': percent(Math.max(...ys) - Math.min(...ys) - field.height, view.height - top - bottom),
+} as CSSProperties;
+
 const ribbonX = (residueBoundary: number) => round(20 + residueBoundary * 380 / 241);
 const arcPaths = ['M226 96Q191 96 174 123', 'M226 96Q345 91 384 123',
   'M205 96C217 135 207 229 176 252', 'M205 96C225 145 204 218 318 222Q364 222 384 252'];
@@ -54,7 +70,7 @@ export default function PomcAnatomicalAtlas() {
       {(['PC1/3', 'PC2'] as const).map(item => <button key={item} type="button" disabled aria-pressed={item === 'PC1/3'}>{item}</button>)}
     </div>
     <div className="atlas-svg">
-      <svg viewBox="0 0 420 334" role="img" aria-labelledby={titleId}>
+      <svg viewBox={`0 0 ${view.width} ${view.height}`} role="img" aria-labelledby={titleId}>
         <title id={titleId}>Anatomical atlas of POMC, from peptide cleavage to organ signaling</title>
         <text className="tag atlas-label" x="20" y="20">POMC</text>
         <text className="atlas-label" x="400" y="16" textAnchor="end">241 residues after signal peptide removal</text>
@@ -84,7 +100,7 @@ export default function PomcAnatomicalAtlas() {
         {organs.map(({ name, tag, palette, x, y }, i) => <g key={name} className={palette} data-active={i === 0}>
           <path className="signal-arc" d={arcPaths[i]} />
           <g transform={`translate(${x} ${y})`}>
-            <rect className="anatomy-field" x="-93" y="-51" width="186" height="102" rx="9" />
+            <rect className="anatomy-field" x={-field.width / 2} y={-field.height / 2} width={field.width} height={field.height} rx="9" />
             <Anatomy index={i} />
             <circle className="signal-pulse" cx="70" cy="-30" r="8" />
             <circle className="ink-dot" cx="70" cy="-30" r="3.5" />
@@ -93,7 +109,7 @@ export default function PomcAnatomicalAtlas() {
           </g>
         </g>)}
       </svg>
-      <div className="atlas-targets" role="group" aria-label="Trace a signal to an organ">
+      <div className="atlas-targets" style={targetGrid} role="group" aria-label="Trace a signal to an organ">
         {organs.map(({ name, alpha }, i) => <button key={name} type="button" disabled data-enzyme={Number(alpha)} aria-pressed={i === 0}><span className="sr-only">{name}</span></button>)}
       </div>
     </div>

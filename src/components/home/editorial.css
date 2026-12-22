@@ -34,12 +34,12 @@
 .atlas-svg { position: relative; }
 .atlas-targets {
   position: absolute;
-  inset: 33.23% 3.09% 0.3%;
+  inset: var(--atlas-inset);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  column-gap: 5.6%;
-  row-gap: 8.1%;
+  column-gap: var(--atlas-column-gap);
+  row-gap: var(--atlas-row-gap);
   pointer-events: none;
 }
 .atlas-targets button {
