@@ -88,6 +88,13 @@ function toolBundles() {
       const found = await this.resolve(source, importer, { skipSelf: true });
       return found && !found.external && !found.id.includes('?') ? { ...found, id: `${found.id}?tool=${tool}` } : found;
     },
+    // Vite wraps import() in a helper that preloads the chunk's dependencies.
+    // Tools are single files, so there are none: keep the import, drop the helper.
+    transform: {
+      order: 'pre',
+      filter: { id: /vite\/preload-helper/ },
+      handler: () => ({ code: 'export const __vitePreload = (load) => load();', map: null }),
+    },
   };
 }
 

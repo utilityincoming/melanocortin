@@ -23,7 +23,7 @@ function render(pair: string[]) {
 const pair = new URLSearchParams(location.search).get('pair')?.split(',');
 all.checked = pair?.[0] === 'all';
 render(pair?.length === 2 && pair[0] !== pair[1] && pair.every(id => choices.includes(id)) ? pair : ['mc3r', 'mc4r']);
-controls.hidden = false;
+delete controls.dataset.needsJs;
 controls.addEventListener('change', () => {
   const selected = selects.map(select => select.value);
   render(selected);

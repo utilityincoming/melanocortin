@@ -278,6 +278,11 @@ input, select, textarea, button[class*="border"], a[class*="rounded"][class*="bo
 .key-takeaways { background: var(--surface); }
 .fig-source, .figure-sources { color: var(--provenance); font-variant-numeric: tabular-nums; }
 
+/* Controls that need their script. The space is reserved from first paint, so
+   a link into the page still lands on its target once the script reveals them. */
+[data-needs-js] { visibility: hidden; }
+html:not([data-js]) [data-needs-js] { display: none !important; }
+
 .reading-nav { top: 4rem; z-index: 20; border-bottom: 1px solid var(--border); }
 .reading-nav details { max-width: 68ch; margin: auto; padding: .4rem 1.5rem; }
 .reading-nav summary { width: fit-content; cursor: pointer; }

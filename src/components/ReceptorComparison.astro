@@ -66,7 +66,7 @@ const profiles = rows.map(row => {
 <section id="receptor-guide" data-module="receptors">
   <h2 id="section-the-five-at-a-glance">Compare receptors</h2>
   <p class="text-sm text-[var(--text-muted)]">Each receptor links to its profile and sources. A dash means no example is listed.</p>
-  <div hidden class="pickers">
+  <div data-needs-js class="pickers">
     <label class="mt-3 flex min-h-9 items-center gap-2 text-sm">
       <input type="checkbox" class="size-4 accent-[var(--accent-strong)]" /> Show all five receptors
     </label>

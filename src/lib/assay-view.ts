@@ -6,7 +6,7 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
   const selects = [...document.querySelectorAll<HTMLSelectElement>('#binding-filters select')];
   const panels = [...document.querySelectorAll<HTMLElement>('.sv-slot')];
   const keys = ['ligand', 'MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R'];
-  if (filters) filters.hidden = false;
+  if (filters) delete filters.dataset.needsJs;
   for (const select of selects) select.onchange = () => setToolQuery({
     [select.dataset.viewParam!]: select.value || null,
     ...(select.id === 'binding-ligand' ? {compare:null} : {}),

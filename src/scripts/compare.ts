@@ -13,7 +13,7 @@ const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const records = [...body.rows].map(row => {
   const d = row.dataset;
   const box = row.querySelector('input')!;
-  box.hidden = false;
+  delete box.dataset.needsJs;
   const text = normalize([d.compound,d.alias,d.indication,d.receptor,d.stage,
     row.querySelector('small')!.textContent,row.cells[2].textContent].join(' '));
   return {row,box,d,text};
@@ -113,5 +113,6 @@ download.onclick = () => {
 };
 window.addEventListener('popstate',render);
 window.addEventListener('toolchange',render);
-form.hidden = selection.hidden = false;
+delete form.dataset.needsJs;
+delete selection.dataset.needsJs;
 render();

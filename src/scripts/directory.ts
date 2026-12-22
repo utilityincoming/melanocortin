@@ -66,7 +66,7 @@ function search(value: string) {
   update();
   input.focus();
 }
-controls.hidden = false;
+delete controls.dataset.needsJs;
 input.addEventListener('input', update);
 input.addEventListener('keydown', event => {
   if (event.key === 'Escape' && input.value) search('');

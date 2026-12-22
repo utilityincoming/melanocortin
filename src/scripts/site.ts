@@ -29,8 +29,16 @@ const modules: Record<string, () => Promise<unknown>> = {
   therapeutics: () => import('./therapeutics'),
 };
 
+// A tool may resize its part of the page after the browser has jumped to the
+// address's fragment. Land on it again, unless the reader has moved on or the
+// browser restored an earlier position.
+let moved = performance.getEntriesByType('navigation').some(entry => (entry as PerformanceNavigationTiming).type !== 'navigate');
+for (const event of ['wheel', 'touchmove', 'keydown']) addEventListener(event, () => { moved = true; }, { once: true, passive: true });
+
 for (const root of document.querySelectorAll<HTMLElement>('[data-module]')) {
-  void modules[root.dataset.module!]();
+  void modules[root.dataset.module!]().then(() => {
+    if (!moved) document.querySelector(':target')?.scrollIntoView();
+  });
 }
 
 for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-module-on-open]')) {

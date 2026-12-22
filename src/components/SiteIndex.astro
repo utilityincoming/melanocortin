@@ -26,7 +26,7 @@ const groups = siteGroups();
 
 <div class="mt-7 min-w-0 lg:mt-0">
   <div id="page-search">
-    <div hidden data-search-controls>
+    <div data-needs-js data-search-controls>
       <div class="field flex items-center gap-3 px-4">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <circle cx="8" cy="8" r="6" /><path d="m12.5 12.5 5 5" />
@@ -66,9 +66,6 @@ const groups = siteGroups();
 </div>
 
 <style>
-  @media (scripting: enabled) {
-    [data-search-controls][hidden] { display: block; visibility: hidden; }
-  }
   .field { background: var(--surface); border: 1px solid var(--ui-line); border-radius: .35rem; }
   .field:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   .field input:focus { outline: none; }

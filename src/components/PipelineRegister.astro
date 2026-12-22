@@ -6,7 +6,7 @@ const sponsors = [...new Set(register.map(p => p.entry.sponsor))].sort();
 const phases = [...new Set(register.map(p => p.phase))];
 ---
 <div id="register">
-  <form hidden id="pipeline-filters" data-module="pipeline" data-vintage={snapshotYear} aria-label="Filter development programs">
+  <form data-needs-js id="pipeline-filters" data-module="pipeline" data-vintage={snapshotYear} aria-label="Filter development programs">
     <label>Find a program
       <input type="search" data-view-param="q" placeholder="Drug, trial or indication" />
     </label>

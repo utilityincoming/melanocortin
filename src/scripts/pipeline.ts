@@ -81,5 +81,5 @@ download.addEventListener('click', () => {
   }
   downloadCsv(`melanocortin-pipeline-${vintage}.csv`, data);
 });
-form.hidden = false;
+delete form.dataset.needsJs;
 restore();

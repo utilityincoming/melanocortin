@@ -87,7 +87,7 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
-  form.hidden = false;
+  delete form.dataset.needsJs;
   window.addEventListener('toolchange', render);
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);

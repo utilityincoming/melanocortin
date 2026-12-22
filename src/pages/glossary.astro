@@ -95,7 +95,7 @@ const termSetLd = {
     </header>
 
     <div class="mt-5 min-w-0 lg:mt-0">
-      <div id="term-search" data-module="glossary" hidden>
+      <div id="term-search" data-module="glossary" data-needs-js>
         <div class="field flex items-center gap-3 rounded-md border border-[var(--ui-line)] bg-[var(--surface)] px-4">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--accent-strong)" stroke-width="1.5" aria-hidden="true">
             <circle cx="8" cy="8" r="6" /><path d="m12.5 12.5 5 5" />
@@ -168,5 +168,4 @@ const termSetLd = {
   details[open] summary::after { transform: rotate(225deg); }
   details[open] summary, summary:hover { color: var(--accent-strong); }
   dl:target { scroll-margin-top: 4rem; }
-  @media (scripting: enabled) { #term-search[hidden] { display: block; visibility: hidden; } }
 </style>

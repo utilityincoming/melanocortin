@@ -66,5 +66,5 @@ for (const select of selects) select.addEventListener('change', () => {
   restore();
 });
 window.addEventListener('popstate', restore);
-tools.hidden = false;
+delete tools.dataset.needsJs;
 restore();

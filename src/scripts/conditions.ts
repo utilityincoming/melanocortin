@@ -68,7 +68,7 @@ form.addEventListener('submit', event => {
 });
 window.addEventListener('popstate', restore);
 window.addEventListener('hashchange', restore);
-form.hidden = false;
+delete form.dataset.needsJs;
 restore();
 
 export {};
