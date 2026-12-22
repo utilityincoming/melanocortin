@@ -103,9 +103,21 @@
 }
 .story-control input, .release-control input { inline-size: 100%; accent-color: var(--accent-strong); min-block-size: 24px; }
 .nausea-line { stroke: var(--mc1); stroke-dasharray: 4 3; }
-.dial-hit { fill: transparent; stroke: transparent; }
-g[role='button']:focus-visible .dial-hit,
-g[aria-pressed='true'] .dial-hit { stroke: var(--accent-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* As wide as the drawing (.tool-preview svg), so the buttons track the dials. */
+.dials { position: relative; max-inline-size: 23rem; margin-inline: auto; }
+.dial-targets button {
+  position: absolute;
+  inset: var(--dial-top) auto auto var(--dial-left);
+  inline-size: var(--dial-width);
+  block-size: var(--dial-height);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+/* A 1.5px ring centred on the edge; an outline would snap to whole pixels. */
+.dial-targets button[aria-pressed='true'] { box-shadow: 0 0 0 0.75px var(--accent-strong), inset 0 0 0 0.75px var(--accent-strong); }
+.dial-targets button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .selectivity-band { fill: color-mix(in srgb, var(--mc1) 14%, var(--bg-elevated)); }
 .release-endpoints {
   display: flex;

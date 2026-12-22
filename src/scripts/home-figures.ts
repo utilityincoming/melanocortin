@@ -35,12 +35,12 @@ function graphic(root: Element, click: (i: number) => void) {
 
 for (const root of group(document.body, '.sequence-preview, [data-tool=selectivity], [data-tool=explorer]')) {
   const panels = group(root, '[data-panel]');
-  const buttons = controls(root, 'button', i => {
+  const buttons = controls(root, '.preview-controls button', i => {
     select(buttons, i);
     show(panels, i);
   });
   for (const panel of panels) {
-    const dials = graphic(panel, i => {
+    const dials = controls(panel, '.dial-targets button', i => {
       select(dials, i);
       show(group(panel, '[data-dial]'), i);
     });

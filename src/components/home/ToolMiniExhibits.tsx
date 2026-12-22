@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { releaseCurve, round, y, threshold, lowerWindow } from './release';
 import { missingRecord } from '../../lib/record-labels';
 import { assayNote, bindingRefs, bindingRows, concentration, measurementLabel, measurementType, receptorSpecies } from '../../data/binding';
@@ -14,6 +15,11 @@ const sign: Record<Exclude<Action, null>, string> = {
   agonist: '+', partial: '±', antagonist: '⊥', inverse: '−',
 };
 
+// The dials' geometry, shared by the drawing and the buttons laid over it.
+const dial = { width: 320, height: 79, y: 30, r: 24, x: (i: number) => 32 + i * 64 };
+const percent = (n: number, of: number) => `calc(${n} / ${of} * 100%)`;
+const dialBox = { '--dial-top': percent(dial.y - dial.r, dial.height), '--dial-width': percent(2 * dial.r, dial.width), '--dial-height': percent(2 * dial.r, dial.height) } as CSSProperties;
+
 function Explorer() {
   return <>
     <div className="preview-controls" role="group" aria-label="Select a ligand">
@@ -24,15 +30,13 @@ function Explorer() {
     {explorerLigands.map((ligand, selected) => {
       const titleId = 'dials-' + selected;
       return <div data-panel="" key={ligand.name} hidden={selected !== 0}>
-    <svg viewBox="0 0 320 79" role="group" aria-labelledby={titleId}>
+    <div className="dials" style={dialBox}>
+    <svg viewBox={`0 0 ${dial.width} ${dial.height}`} role="img" aria-labelledby={titleId}>
       <title id={titleId}>{`Five receptor dials for ${ligand.name}`}</title>
       <path className="preview-axis" d="M32 30h256" />
       {receptorIds.map((id, i) => {
         const state = ligand.actions[id];
-        return <g key={id} className={colors[i]} transform={`translate(${32 + i * 64} 0)`}
-          role="button" tabIndex={-1} aria-pressed={!i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : missingRecord}`}
-        >
-          <circle className="dial-hit" cy="30" r="24" />
+        return <g key={id} className={colors[i]} transform={`translate(${dial.x(i)} 0)`}>
           <path className="preview-stroke" d="M-14 17l-3-3m17-3V7m14 10 3-3" />
           <circle className={state ? 'preview-node' : 'preview-empty'} cy="30" r="15" />
           <text className="preview-sign" y="36" textAnchor="middle">{state ? sign[state] : '·'}</text>
@@ -40,6 +44,14 @@ function Explorer() {
         </g>;
       })}
     </svg>
+    <div className="dial-targets" role="group" aria-label={`Receptors for ${ligand.name}`}>
+      {receptorIds.map((id, i) => {
+        const state = ligand.actions[id];
+        return <button key={id} type="button" disabled aria-pressed={!i} aria-label={`${id}: ${state ? ACTION_LABEL[state] : missingRecord}`}
+          style={{ '--dial-left': percent(dial.x(i) - dial.r, dial.width) } as CSSProperties} />;
+      })}
+    </div>
+    </div>
     <p className="preview-note" aria-live="polite">
       {receptorIds.map((rid, i) => {
         const action = ligand.actions[rid];
