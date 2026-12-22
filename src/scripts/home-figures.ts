@@ -1,4 +1,4 @@
-import { releaseCurve } from './release';
+import { releaseCurve } from '../components/home/release';
 
 // All measurements, descriptions and sources are present at build time.
 function group<T extends Element = HTMLElement>(root: Element, selector: string) {

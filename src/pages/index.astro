@@ -140,7 +140,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 
     <section class="chapter" aria-labelledby="atlas-title">
       <h2 class="label mb-4" id="atlas-title">Figures and interactive previews</h2>
-      <details class="collection">
+      <details data-module-on-open="home" class="collection">
         <summary>POMC processing and receptor profiles</summary>
         <div class="mx-auto grid max-w-2xl gap-8 py-5">
           <ScientificFigure id="fig-pomc-cleavage" number={1} title="An anatomical atlas of POMC cleavage"
@@ -160,7 +160,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
           </ScientificFigure>
         </div>
       </details>
-      <details class="collection" id="section-from-basic-endocrinology-to-a-clinical-drug-class">
+      <details data-module-on-open="home" class="collection" id="section-from-basic-endocrinology-to-a-clinical-drug-class">
         <summary>Clinical mechanisms and drug development</summary>
         <div class="grid gap-6 py-5 md:grid-cols-3">
           {clinicalExamples.map((example, index) => (
@@ -176,7 +176,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
           </ScientificFigure>
         </div>
       </details>
-      <details class="collection">
+      <details data-module-on-open="home" class="collection">
         <summary>Binding, selectivity and concentration curves</summary>
         <div class="grid gap-8 py-5 md:grid-cols-2">
           {tools.map((t, index) => (
@@ -198,7 +198,6 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
       <a class="text-sm" id="section-reverent-on-the-science-skeptical-on-the-page" href="/about">Editorial standards</a>
     </section>
   </div>
-  <script>import "../components/home/interactions";</script>
 </BaseLayout>
 
 <style>

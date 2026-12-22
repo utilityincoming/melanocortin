@@ -41,7 +41,7 @@ const cases = [
     ['/binding-matrix', 'The binding matrix reports measured affinities. This table lists intended targets.'],
   ]} />
   <div class="matrix" id="matrix">
-    <form hidden id="program-filter" aria-label="Filter development programs" data-vintage={snapshotYear}>
+    <form hidden id="program-filter" data-module="compare" aria-label="Filter development programs" data-vintage={snapshotYear}>
       <label class="search">Find a program
         <input type="search" name="q" data-view-param="q" placeholder="PT-141, EPP, sponsor…" />
       </label>
@@ -161,6 +161,3 @@ const cases = [
   @media (scripting:none) { .cases { display:none; } }
   @media print { #program-filter, .selection { display:none; } }
 </style>
-<script>
-  import '../lib/comparison';
-</script>

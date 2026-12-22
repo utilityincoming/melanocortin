@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { lastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
+import toolPreload from './src/integrations/tool-preload.mjs';
 import feed from './src/integrations/feed.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -71,6 +72,25 @@ function slashedRedirects() {
   };
 }
 
+// One file per tool. The bundler would move a helper that two tools share
+// (src/lib/study.ts, tool-url.ts) into a third chunk, a further request on
+// every page that uses it. Resolving each tool's imports under its own query
+// gives the tool a private copy; no page loads two tools, so nothing repeats.
+/** @returns {import('vite').Plugin} */
+function toolBundles() {
+  return {
+    name: 'tool-bundles',
+    apply: 'build',
+    enforce: 'pre',
+    async resolveId(source, importer) {
+      const tool = importer?.match(/\/src\/scripts\/([\w-]+)\.ts$/)?.[1] ?? importer?.match(/\?tool=([\w-]+)$/)?.[1];
+      if (!tool || tool === 'site') return null;
+      const found = await this.resolve(source, importer, { skipSelf: true });
+      return found && !found.external && !found.id.includes('?') ? { ...found, id: `${found.id}?tool=${tool}` } : found;
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
@@ -122,10 +142,12 @@ export default defineConfig({
     flatSitemap(),
     slashedRedirects(),
     literatureExcerpts(),
+    toolPreload(),
     feed(),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    environments: { client: { build: { modulePreload: false } } },
+    plugins: [tailwindcss(), toolBundles()],
     build: {
       // Never inline processed <script> chunks: external, hashed modules are
       // cached across pages and leave the CSP with a fixed set of inline

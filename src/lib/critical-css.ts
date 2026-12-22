@@ -11,7 +11,7 @@ const theme = new Map(
 );
 
 function resolve(css: string): string {
-  return css.replace(/var\((--(?:color|font)-[\w-]+)\)/g, (use, name) => {
+  return css.replace(/var\((--(?:color|font)-[\w-]+)\)/g, (_, name) => {
     const value = theme.get(name);
     if (!value) throw new Error(`critical.css: ${name} is not declared in global.css @theme`);
     return value;

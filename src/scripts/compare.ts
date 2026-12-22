@@ -1,5 +1,5 @@
-import { setToolQuery } from './tool-url';
-import { downloadCsv } from './download-csv';
+import { setToolQuery } from '../lib/tool-url';
+import { downloadCsv } from '../lib/download-csv';
 
 const form = document.querySelector<HTMLFormElement>('#program-filter')!;
 const table = document.querySelector<HTMLTableElement>('#programs')!;
