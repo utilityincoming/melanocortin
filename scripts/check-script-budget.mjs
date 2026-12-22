@@ -24,7 +24,7 @@ if (process.argv.includes('--live')) {
 }
 // Same-origin requests at load, Web Analytics aside: the shared entry, plus the
 // page's tool if it has one. The homepage fetches its tool only when a reader
-// reaches for a figure collection, so it starts with one.
+// nears an open figure collection or reaches for a closed one, so it starts with one.
 const MAX_REQUESTS = 2;
 const cache = new Map();
 const sizes = [];

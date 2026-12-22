@@ -141,7 +141,7 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
 
     <section class="chapter" aria-labelledby="atlas-title">
       <h2 class="label mb-4" id="atlas-title">Figures and interactive previews</h2>
-      <details data-module-on-open="home" class="collection">
+      <details data-module-on-open="home" data-open-at="(min-width: 64rem)" class="collection">
         <summary>POMC processing and receptor profiles</summary>
         <div class="mx-auto grid max-w-2xl gap-8 py-5">
           <ScientificFigure id="fig-pomc-cleavage" title="An anatomical atlas of POMC cleavage"
