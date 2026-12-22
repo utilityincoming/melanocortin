@@ -38,7 +38,7 @@ for (const file of files) {
     if (end > VIEWPORT_BY) problems.push(`${file}: viewport meta ends at byte ${end} (limit ${VIEWPORT_BY})`);
   }
   const head = html.slice(0, html.indexOf('</head>'));
-  if (!/<link rel="stylesheet" href="\/_astro\/site\.[\w-]+\.css">/.test(head)) problems.push(`${file}: shared stylesheet is not linked`);
+  if (!/<link rel="stylesheet" href="\/_astro\/site\.[\w-]+\.css(\?dpl=[\w-]+)?">/.test(head)) problems.push(`${file}: shared stylesheet is not linked`);
   const inlined = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].reduce((n, [, css]) => n + Buffer.byteLength(css), 0);
   if (!inlined || inlined > CRITICAL_BY) problems.push(`${file}: ${inlined} bytes of inline CSS in <head> (expected 1 to ${CRITICAL_BY})`);
   for (const s of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
