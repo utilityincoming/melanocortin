@@ -107,26 +107,26 @@
  "/agrp": [
   {
    "n": 1,
-   "authors": "Frontiers in Endocrinology.",
+   "authors": "Cansell C, Denis RG, Joly-Amado A, et al.",
    "title": "Arcuate AgRP neurons and the regulation of energy balance.",
-   "source": "Review of AgRP-neuron circuitry and its role in feeding.",
+   "source": "Front Endocrinol (Lausanne).",
    "year": "2012",
-   "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2012.00169/full",
+   "url": "https://doi.org/10.3389/fendo.2012.00169",
    "key": "doi-fendo-2012-00169-9161bd"
   },
   {
    "n": 2,
-   "authors": "Open-access review (PMC).",
-   "title": "AgRP neurons: regulators of feeding, energy expenditure, and behavior.",
-   "source": "Review of arcuate AgRP-neuron function and energy balance.",
+   "authors": "Deem JD, Faber CL, Morton GJ.",
+   "title": "AgRP neurons: Regulators of feeding, energy expenditure, and behavior.",
+   "source": "FEBS J. 289(8):2362–2381.",
    "year": "2022",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9040143/",
-   "key": "src-pmc9040143"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34469623/",
+   "key": "pmid-34469623"
   },
   {
    "n": 3,
    "authors": "Tolle V, Low MJ.",
-   "title": "In vivo evidence for inverse agonism of agouti-related peptide in the central nervous system of POMC-deficient mice.",
+   "title": "In vivo evidence for inverse agonism of Agouti-related peptide in the central nervous system of proopiomelanocortin-deficient mice.",
    "source": "Diabetes. 57(1):86–94.",
    "year": "2008",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17909095/",
@@ -149,35 +149,62 @@
    "year": "1999",
    "url": "https://pubmed.ncbi.nlm.nih.gov/10567855/",
    "key": "pmid-10567855"
+  },
+  {
+   "n": 6,
+   "authors": "Bordeaux J, Welsh A, Agarwal S, et al.",
+   "title": "Antibody validation.",
+   "source": "Biotechniques. 48(3):197–209.",
+   "year": "2010",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20359301/",
+   "key": "pmid-20359301"
+  },
+  {
+   "n": 7,
+   "authors": "Krashes MJ, Shah BP, Koda S, Lowell BB.",
+   "title": "Rapid versus delayed stimulation of feeding by the endogenously released AgRP neuron mediators GABA, NPY, and AgRP.",
+   "source": "Cell Metab. 18(4):588–595.",
+   "year": "2013",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24093681/",
+   "key": "pmid-24093681"
+  },
+  {
+   "n": 8,
+   "authors": "Chai BX, Neubig RR, Millhauser GL, et al.",
+   "title": "Inverse agonist activity of agouti and agouti-related protein.",
+   "source": "Peptides. 24(4):603–609.",
+   "year": "2003",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12860205/",
+   "key": "pmid-12860205"
   }
  ],
  "/alpha-msh": [
   {
    "n": 1,
-   "authors": "Journal of Molecular Medicine.",
+   "authors": "D'Agostino G, Diano S.",
    "title": "α-Melanocyte-stimulating hormone: production and degradation.",
-   "source": "Review of α-MSH synthesis from POMC and its rapid enzymatic turnover.",
+   "source": "J Mol Med (Berl).",
    "year": "2010",
-   "url": "https://link.springer.com/article/10.1007/s00109-010-0651-0",
+   "url": "https://doi.org/10.1007/s00109-010-0651-0",
    "key": "doi-s00109-010-0651-0-45d65a"
   },
   {
    "n": 2,
-   "authors": "Open-access review (PMC).",
+   "authors": "Dall'Olmo L, Papa N, Surdo NC, et al.",
    "title": "Alpha-melanocyte stimulating hormone (α-MSH): biology, clinical relevance and implication in melanoma.",
-   "source": "Comprehensive review of α-MSH biology, receptor targets, and pigment signaling.",
+   "source": "J Transl Med. 21(1):562.",
    "year": "2023",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463388/",
-   "key": "src-pmc10463388"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37608347/",
+   "key": "pmid-37608347"
   },
   {
    "n": 3,
-   "authors": "Neuroendocrinology (Karger).",
-   "title": "Alpha-Melanocyte-Stimulating Hormone–Mediated Appetite Regulation in the Central Nervous System.",
-   "source": "Review of the arcuate POMC → α-MSH → MC4R satiety pathway.",
+   "authors": "Wu Q, Chen J, Hua T, Cai J.",
+   "title": "Alpha-Melanocyte-Stimulating Hormone-Mediated Appetite Regulation in the Central Nervous System.",
+   "source": "Neuroendocrinology. 113(9):885–904.",
    "year": "2023",
-   "url": "https://karger.com/nen/article/113/9/885/836595/Alpha-Melanocyte-Stimulating-Hormone-Mediated",
-   "key": "src-alpha-melanocyte-stimulating-hormone-mediated-appetite-2023"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37094550/",
+   "key": "pmid-37094550"
   },
   {
    "n": 4,
@@ -196,6 +223,78 @@
    "year": "2006",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
    "key": "pmid-17077189"
+  },
+  {
+   "n": 6,
+   "authors": "Abdel-Malek Z, Swope VB, Suzuki I, et al.",
+   "title": "Mitogenic and melanogenic stimulation of normal human melanocytes by melanotropic peptides.",
+   "source": "Proc Natl Acad Sci U S A. 92(5):1789–1793.",
+   "year": "1995",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7878059/",
+   "key": "pmid-7878059"
+  },
+  {
+   "n": 7,
+   "authors": "Farooqi IS, et al.",
+   "title": "Clinical spectrum of obesity and mutations in the melanocortin 4 receptor gene.",
+   "source": "N Engl J Med.",
+   "year": "2003",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12646665/",
+   "key": "pmid-12646665"
+  },
+  {
+   "n": 8,
+   "authors": "Chen W, Kelly MA, Opitz-Araya X, et al.",
+   "title": "Exocrine gland dysfunction in MC5-R-deficient mice: evidence for coordinated regulation of exocrine gland function by melanocortin peptides.",
+   "source": "Cell. 91(6):789–98.",
+   "year": "1997",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9413988/",
+   "key": "pmid-9413988"
+  },
+  {
+   "n": 9,
+   "authors": "Genedani S, Bernardi M, Baldini MG, Bertolini A.",
+   "title": "Influence of CRF and alpha-MSH on the migration of human monocytes in vitro.",
+   "source": "Neuropeptides. 23(2):99–102.",
+   "year": "1992",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/1333575/",
+   "key": "pmid-1333575"
+  },
+  {
+   "n": 10,
+   "authors": "Sawyer TK, et al.",
+   "title": "4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity.",
+   "source": "Proc Natl Acad Sci U S A.",
+   "year": "1980",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/6777774/",
+   "key": "pmid-6777774"
+  },
+  {
+   "n": 11,
+   "authors": "Srirangalingam U, Bruera D, Ayala A, et al.",
+   "title": "Once-daily oral atumelnant (CRN04894) induces rapid, substantial, and sustained reductions of androstenedione and 17-hydroxyprogesterone in adults with classical congenital adrenal hyperplasia: interim results from a 12-week, phase 2, open-label study.",
+   "source": "J Endocr Soc. 9(Suppl 1):bvaf149.272 (OR07-06).",
+   "year": "2025",
+   "url": "https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490",
+   "key": "src-once-daily-oral-atumelnant-crn04894-induces-2025"
+  },
+  {
+   "n": 12,
+   "authors": "Bordeaux J, Welsh A, Agarwal S, et al.",
+   "title": "Antibody validation.",
+   "source": "Biotechniques. 48(3):197–209.",
+   "year": "2010",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20359301/",
+   "key": "pmid-20359301"
+  },
+  {
+   "n": 13,
+   "authors": "US FDA.",
+   "title": "SCENESSE (afamelanotide) implant — prescribing information.",
+   "source": "FDA label (NDA 210797).",
+   "year": "2019",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+   "key": "src-scenesse-afamelanotide-implant-prescribing-information-2019"
   }
  ],
  "/asip": [
@@ -368,11 +467,11 @@
   {
    "n": 1,
    "authors": "Haqq AM, Chung WK, Dollfus H, et al.",
-   "title": "Efficacy and safety of setmelanotide, a melanocortin-4 receptor agonist, in patients with Bardet-Biedl syndrome and Alström syndrome: a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial.",
-   "source": "Lancet Diabetes Endocrinol. 10(12):859–868 — the pivotal BBS trial. PMID 36370713.",
+   "title": "Efficacy and safety of setmelanotide, a melanocortin-4 receptor agonist, in patients with Bardet-Biedl syndrome and Alström syndrome: a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial with an open-label period.",
+   "source": "Lancet Diabetes Endocrinol. 10(12):859–868.",
    "year": "2022",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/36370713/",
-   "key": "pmid-36370713"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36356613/",
+   "key": "pmid-36356613"
   },
   {
    "n": 2,
@@ -489,11 +588,11 @@
   {
    "n": 3,
    "authors": "Spana C, Jordan R, Fischkoff S.",
-   "title": "Effect of bremelanotide on body weight of obese women: data from two phase 1 randomized controlled trials.",
+   "title": "Effect of bremelanotide on body weight of obese women: Data from two phase 1 randomized controlled trials.",
    "source": "Diabetes Obes Metab. 24(6):1084–1093.",
    "year": "2022",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/35137517/",
-   "key": "pmid-35137517"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35170192/",
+   "key": "pmid-35170192"
   }
  ],
  "/binding-matrix": [
@@ -639,10 +738,10 @@
   {
    "n": 3,
    "authors": "ClinicalTrials.gov.",
-   "title": "A study of LB54640 in patients with acquired hypothalamic obesity (SIGNAL).",
-   "source": "Trial registry — NCT06046443.",
-   "year": "2025",
-   "url": "https://clinicaltrials.gov/study/NCT06046443",
+   "title": "A study of LB54640 in patients with acquired hypothalamic obesity (SIGNAL). Results posted 30 October 2026.",
+   "source": "ClinicalTrials.gov.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT06046443?tab=results",
    "key": "src-nct06046443"
   },
   {
@@ -707,6 +806,15 @@
    "year": "2026",
    "url": "https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-and-lg-chem-enter-amendment-bivamelagon",
    "key": "src-amendment-bivamelagon-exclusive-license-agreement-2026"
+  },
+  {
+   "n": 11,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study of Bivamelagon in Participants With Acquired Hypothalamic Obesity (BEACON).",
+   "source": "Trial registry — NCT07989774.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07989774",
+   "key": "src-nct07989774"
   }
  ],
  "/bremelanotide": [
@@ -1799,12 +1907,12 @@
   },
   {
    "n": 12,
-   "authors": "Bomback AS, Canetta PA, Beck LH Jr, Radhakrishnan J, Appel GB.",
-   "title": "Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel.",
-   "source": "Nephrol Dial Transplant. — clinical context for ACTH/corticotropin in membranous and related nephropathies.",
-   "year": "2011",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/21292815/",
-   "key": "pmid-21292815"
+   "authors": "Bomback AS, Canetta PA, Beck LH, et al.",
+   "title": "Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel: a prospective trial.",
+   "source": "Am J Nephrol. 36(1):58–67.",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22722778/",
+   "key": "pmid-22722778"
   }
  ],
  "/mc1r-pain": [
@@ -2110,6 +2218,15 @@
    "year": "2026",
    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf",
    "key": "src-setmelanotide-acquired-hypothalamic-obesity-2026"
+  },
+  {
+   "n": 10,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study of Bivamelagon in Participants With Acquired Hypothalamic Obesity (BEACON).",
+   "source": "Trial registry — NCT07989774.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07989774",
+   "key": "src-nct07989774"
   }
  ],
  "/melanocortin-antagonists": [
@@ -2142,12 +2259,12 @@
   },
   {
    "n": 4,
-   "authors": "Zhu X, et al.",
-   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease–associated cachexia.",
-   "source": "J Clin Invest. 130(9):4921–34.",
+   "authors": "Zhu X, Callahan MF, Gruber KA, et al.",
+   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease-associated cachexia.",
+   "source": "J Clin Invest. 130(9):4921–4934.",
    "year": "2020",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/32544094/",
-   "key": "pmid-32544094"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32544087/",
+   "key": "pmid-32544087"
   },
   {
    "n": 5,
@@ -2434,12 +2551,12 @@
   },
   {
    "n": 3,
-   "authors": "Bomback AS, Canetta PA, Beck LH Jr, Radhakrishnan J, Appel GB.",
-   "title": "Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel.",
-   "source": "Nephrol Dial Transplant. — clinical context for ACTH/corticotropin in membranous and related nephropathies.",
-   "year": "2011",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/21292815/",
-   "key": "pmid-21292815"
+   "authors": "Bomback AS, Canetta PA, Beck LH, et al.",
+   "title": "Treatment of resistant glomerular diseases with adrenocorticotropic hormone gel: a prospective trial.",
+   "source": "Am J Nephrol. 36(1):58–67.",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22722778/",
+   "key": "pmid-22722778"
   },
   {
    "n": 4,
@@ -2682,6 +2799,15 @@
    "year": "2026",
    "url": "https://pubmed.ncbi.nlm.nih.gov/42508632/",
    "key": "pmid-42508632"
+  },
+  {
+   "n": 13,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study of Bivamelagon in Participants With Acquired Hypothalamic Obesity (BEACON).",
+   "source": "Trial registry — NCT07989774.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07989774",
+   "key": "src-nct07989774"
   }
  ],
  "/pl-8177": [
@@ -2985,12 +3111,12 @@
   },
   {
    "n": 4,
-   "authors": "Antibody validation (review).",
-   "title": "Negative controls and the case for genetic knockouts in antibody validation.",
-   "source": "Why disappearance of staining after peptide blocking is not sufficient, and knockout cells provide the best negative control.",
-   "year": "2014",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3891910/",
-   "key": "src-pmc3891910"
+   "authors": "Bordeaux J, Welsh A, Agarwal S, et al.",
+   "title": "Antibody validation.",
+   "source": "Biotechniques. 48(3):197–209.",
+   "year": "2010",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20359301/",
+   "key": "pmid-20359301"
   }
  ],
  "/receptors": [
@@ -4015,7 +4141,7 @@
   {
    "n": 13,
    "authors": "Tolle V, Low MJ.",
-   "title": "In vivo evidence for inverse agonism of agouti-related peptide in the central nervous system of POMC-deficient mice.",
+   "title": "In vivo evidence for inverse agonism of Agouti-related peptide in the central nervous system of proopiomelanocortin-deficient mice.",
    "source": "Diabetes. 57(1):86–94.",
    "year": "2008",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17909095/",
@@ -4227,12 +4353,12 @@
   },
   {
    "n": 14,
-   "authors": "Zhu X, et al.",
-   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease–associated cachexia.",
-   "source": "J Clin Invest. 130(9):4921–34.",
+   "authors": "Zhu X, Callahan MF, Gruber KA, et al.",
+   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease-associated cachexia.",
+   "source": "J Clin Invest. 130(9):4921–4934.",
    "year": "2020",
-   "url": "https://www.jci.org/articles/view/138392",
-   "key": "pmid-32544094"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32544087/",
+   "key": "pmid-32544087"
   },
   {
    "n": 15,
@@ -4321,10 +4447,10 @@
    "n": 5,
    "authors": "Spry ML, Vanover JC, Scott T, et al.",
    "title": "Prolonged treatment of fair-skinned mice with topical forskolin causes persistent tanning and UV protection.",
-   "source": "Pigment Cell Melanoma Res. 22(2):219–29.",
+   "source": "Pigment Cell Melanoma Res. 22(2):219–229.",
    "year": "2009",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/19040670/",
-   "key": "pmid-19040670"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19087231/",
+   "key": "pmid-19087231"
   },
   {
    "n": 6,
@@ -4339,10 +4465,10 @@
    "n": 7,
    "authors": "Jung K, Seifert M, Herrling T, Fuchs J.",
    "title": "UV-generated free radicals (FR) in skin: their prevention by sunscreens and their induction by self-tanning agents.",
-   "source": "Spectrochim Acta A Mol Biomol Spectrosc. 69(5):1423–8.",
+   "source": "Spectrochim Acta A Mol Biomol Spectrosc. 69(5):1423–1428.",
    "year": "2008",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/18024215/",
-   "key": "pmid-18024215"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18024196/",
+   "key": "pmid-18024196"
   },
   {
    "n": 8,

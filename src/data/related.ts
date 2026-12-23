@@ -62,7 +62,7 @@ export const PAGES: Record<string, PageMeta> = {
   'alpha-msh': {
     href: '/alpha-msh',
     title: 'α-MSH — the prototype signal',
-    blurb: 'The peptide cut from POMC that activates four of the five receptors, and the template every melanocortin drug copies.',
+    blurb: 'How a peptide derived from POMC influences skin pigmentation and appetite through different receptors.',
   },
   acth: {
     href: '/acth',
@@ -112,7 +112,7 @@ export const PAGES: Record<string, PageMeta> = {
   bivamelagon: {
     href: '/bivamelagon',
     title: 'Bivamelagon — the oral MC4R agonist',
-    blurb: 'An investigational oral MC4R agonist pursuing what injected setmelanotide does; positive Phase 2 results in hypothalamic obesity.',
+    blurb: 'What the SIGNAL trial found in acquired hypothalamic obesity and what the longer BEACON study aims to test.',
   },
   'receptors/mc1r': {
     href: '/receptors/mc1r',

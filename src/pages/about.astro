@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'How do I know a claim is accurate?',
-    a: 'Follow the numbered citation. Every substantive claim links to a reference at the foot of the page — a PubMed-indexed paper, a regulatory record or, for trial status, a dated company disclosure labeled as such. Reference identifiers are checked against PubMed before a page ships. If a citation does not support the sentence it is attached to, that is a correctable error; please report it.',
+    a: 'Follow the numbered citation. Every substantive claim links to a reference at the foot of the page — a PubMed-indexed paper, a regulatory record or, for trial status, a dated company disclosure labeled as such. We check indexed bibliography records against Europe PMC and Crossref. If a citation does not support the sentence it is attached to, that is a correctable error; please report it.',
   },
   {
     q: 'Why are dates shown only to the year?',
@@ -119,11 +119,12 @@ const faqs = [
   </p>
   <p>
     Drafting is assisted by AI writing tools, and the repository's commit history
-    records that openly. What the tools do not do is decide what is true. Every
-    reference is resolved against PubMed by its identifier and checked against the
-    title, journal and year it is cited as; every claim about a trial is checked
-    against the trial's own publication or disclosure; and a human editor reviews
-    and merges every change before it is published. A citation that does not
+    records that openly. When the bibliography changes, an automated check compares
+    records carrying a PMID, PMCID or DOI with Europe PMC or Crossref for identifier,
+    title, journal and year. This checks the identity of the paper. Whether its findings
+    support the claim requires editorial judgment. Trial registries, regulatory documents
+    and company disclosures need separate checks. A human editor reviews and merges
+    changes before publication. A citation that does not
     support its sentence is a defect we want to hear about, whatever produced it.
   </p>
 

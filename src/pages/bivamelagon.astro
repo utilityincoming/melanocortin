@@ -14,15 +14,15 @@ const faqs = [
   },
   {
     q: 'How is bivamelagon different from setmelanotide?',
-    a: 'Both are MC4R agonists that aim to repair the same broken "I am full" signal, but they differ in form. Setmelanotide (Imcivree) is a peptide given as a daily subcutaneous injection; bivamelagon is a non-peptide small molecule taken as a once-daily pill — potentially the oral version of the same idea.',
+    a: 'Both activate MC4R. Setmelanotide is an injected peptide and bivamelagon is an investigational oral small molecule. SIGNAL compared bivamelagon with placebo. It cannot establish whether the two medicines work equally well.',
   },
   {
     q: 'What did the Phase 2 trial show?',
-    a: 'In a placebo-controlled Phase 2 trial in acquired hypothalamic obesity, the top 600 mg dose of bivamelagon reduced BMI by 9.3% at 14 weeks while placebo rose 2.2%, with the two higher doses statistically significant. Rhythm described the reductions as consistent with those seen with setmelanotide in similar patients. In the open-label extension, 26 of 28 patients reached a year: mean BMI change was −16.6% in those who stayed on 600 mg.',
+    a: 'SIGNAL randomized 28 people with acquired hypothalamic obesity. At week 14 the registry reports an adjusted mean BMI change of −9.98% in the 600 mg group and +2.52% with placebo. Longer follow-up was open-label, so the placebo comparison ends at week 14.',
   },
   {
     q: 'Is bivamelagon approved?',
-    a: 'No. It is investigational and not approved for any use. Rhythm expects to start a pivotal Phase 3 in acquired hypothalamic obesity by the end of 2026, and has said a Prader-Willi hyperphagia study is planned for 2027, pending FDA alignment. A separate Phase 2 in genetic (POMC, PCSK1, LEPR) obesity is also underway.',
+    a: 'Bivamelagon remains investigational. The December 2026 registry entry for the Phase 3 BEACON trial listed it as not yet recruiting, with an estimated January 2027 start.',
   },
 ];
 ---
@@ -46,132 +46,111 @@ const faqs = [
   ]} />
   <KeyTakeaways items={[
     [1, 'Bivamelagon is an investigational oral MC4R agonist.'],
-    [3, 'A registered study evaluated it in acquired hypothalamic obesity.'],
+    [3, 'SIGNAL compared three doses with placebo in 28 people over 14 weeks.'],
     [8, 'The sponsor reported longer follow-up in a Phase 2 extension.'],
   ]} />
 
   <p>
-    Every approved melanocortin peptide so far is <a href="/oral-peptides">injected</a>, because
-    the gut dismantles peptides before they can work. Bivamelagon is one of the first serious
-    attempts to get around that for the appetite receptor. It is an investigational{' '}
-    <strong>oral, once-daily MC4R agonist</strong> — a non-peptide small molecule — and its
-    ambition is simple to state: do by pill what <a href="/setmelanotide">setmelanotide</a> does
-    by daily needle.<Cite n={1} /> Rhythm Pharmaceuticals acquired global rights to the compound
-    (then known only as LB54640) from LG Chem in early 2024, paying about $100 million upfront
-    with up to roughly $205 million in milestones on top.<Cite n={2} /> In November 2026 Rhythm amended that license: another $350 million in fixed payments over four years, in exchange for cutting the royalty on its whole MC4R portfolio — setmelanotide included — to 1%.<Cite n={10} />
+    Bivamelagon (LB54640) is an investigational oral drug that activates the{' '}
+    <a href="/receptors/mc4r">melanocortin-4 receptor</a>. Researchers are studying
+    whether it can reduce hunger and weight gain after damage to the hypothalamus,
+    a condition called <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>.<Cite n={3} />
   </p>
 
   <h2>Same target, different route</h2>
   <p>
-    Bivamelagon and setmelanotide aim at the identical break in the wiring: a{' '}
-    <a href="/receptors/mc4r">melanocortin-4 receptor</a> that has stopped receiving its
-    "you are full" signal, so hunger runs without a brake. Both are agonists that switch MC4R
-    back on. The difference is entirely in the delivery — setmelanotide is a peptide given as a
-    subcutaneous injection every day, while bivamelagon is a small molecule stable enough to
-    survive the gut and be taken as a tablet.<Cite n={1} /> For a condition that is lifelong,
-    swapping a daily injection for a daily pill is not a small thing; it is often the difference
-    between a therapy people start and one they stay on.
+    <a href="/setmelanotide">Setmelanotide</a> is a peptide given by injection.
+    Bivamelagon is a small molecule taken by mouth. Both activate MC4R, but the
+    comparison with setmelanotide in Rhythm’s announcement drew on earlier studies.
+    SIGNAL compared bivamelagon with placebo. It cannot tell us which drug works
+    better or which patients would stay on longer.<Cite n={1} /><Cite n={3} />
   </p>
 
   <h2>The Phase 2 result</h2>
   <p>
-    Bivamelagon’s lead indication is <a href="/hypothalamic-obesity">acquired hypothalamic
-    obesity</a> — the severe, hunger-driven weight gain that follows injury to the hypothalamus,
-    for example after surgery for a brain tumor, where the appetite brake is physically severed.
-    Its placebo-controlled Phase 2 trial (SIGNAL) tested three doses over 14 weeks, and the top
-    two beat placebo decisively on the primary measure, change in BMI:<Cite n={1} /><Cite n={3} />
+    SIGNAL randomly assigned 28 participants to four groups. The primary outcome
+    was the percentage change in body mass index (BMI) from baseline to week 14.
+    The sponsor announced results in July 2025. The trial registry posted a more
+    detailed analysis on 30 October 2026.<Cite n={1} /><Cite n={3} />
   </p>
-
   <div class="overflow-x-auto">
     <table>
-      <caption class="sr-only">The Phase 2 result</caption>
+      <caption>Change in BMI at week 14 in the same 28 participants</caption>
       <thead>
         <tr>
-          <th scope="col">Arm</th>
-          <th scope="col">Change in BMI at 14 weeks</th>
-          <th scope="col">vs placebo</th>
+          <th scope="col">Trial group</th>
+          <th scope="col">Participants</th>
+          <th scope="col">Sponsor release<Cite n={1} /></th>
+          <th scope="col">Adjusted registry mean<Cite n={3} /></th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Bivamelagon 600 mg</td>
-          <td>−9.3%</td>
-          <td>p = 0.0004</td>
-        </tr>
-        <tr>
-          <td>Bivamelagon 400 mg</td>
-          <td>−7.7%</td>
-          <td>p = 0.0002</td>
-        </tr>
-        <tr>
-          <td>Bivamelagon 200 mg</td>
-          <td>−2.7%</td>
-          <td>p = 0.018</td>
-        </tr>
-        <tr>
-          <td>Placebo</td>
-          <td>+2.2%</td>
-          <td>—</td>
-        </tr>
+        <tr><th scope="row">600 mg</th><td>8</td><td>−9.3%</td><td>−9.98%</td></tr>
+        <tr><th scope="row">400 mg</th><td>7</td><td>−7.7%</td><td>−8.39%</td></tr>
+        <tr><th scope="row">200 mg</th><td>6</td><td>−2.7%</td><td>−2.62%</td></tr>
+        <tr><th scope="row">Placebo</th><td>7</td><td>+2.2%</td><td>+2.52%</td></tr>
       </tbody>
     </table>
   </div>
-
   <p>
-    The higher-dose groups also reported meaningfully less hunger, and Rhythm framed the BMI
-    reductions as consistent with what setmelanotide achieves in similar patients — an important
-    bar for an oral drug to clear against the injectable it hopes to replace.<Cite n={1} /> The
-    trial was small (roughly two dozen patients across four arms), so these are early,
-    company-reported results rather than a definitive read — the caveat that applies to every
-    Phase 2 topline.
+    <strong>Why are there two sets of numbers?</strong> The registry reports
+    least-squares means adjusted for starting BMI and age group. The announcement
+    gives too little detail to attribute the difference to a particular method.
+    Both reports describe the same trial. In the registry analysis, the 600 mg group
+    had a BMI change <strong>12.59 percentage points lower</strong> than placebo
+    (90% confidence interval, 8.87 to 16.32 points lower). This is a difference
+    between group averages. Individual responses varied.<Cite n={1} /><Cite n={3} />
   </p>
-
+  <h2>What changed after week 14?</h2>
   <p>
-    The same patients were followed for a year, 14 double-blind weeks and then an open-label
-    extension. Of the 28 who enrolled, 26 reached at least 52 weeks. Mean BMI change from
-    baseline was −16.6% in the seven who took 600 mg throughout, −10.8% in those who stepped
-    up from 400 mg, −6.7% from 200 mg, and −8.7% in those who switched from placebo to
-    600 mg.<Cite n={8} /> Hunger scores fell across the cohorts. These are still
-    company-reported extension numbers, not a pivotal result.
+    The placebo group switched to active treatment. Rhythm reported that 26 of the
+    original 28 reached at least 52 weeks. The seven who stayed on 600 mg throughout
+    had a mean BMI change of −16.6% from baseline. That figure describes seven of
+    the original eight in that group, with no continuing placebo comparison.<Cite n={8} />
+  </p>
+  <p>
+    During the first 14 weeks, the registry recorded serious adverse events in
+    one of seven participants on 400 mg and one of seven on placebo. None were
+    reported in the 200 mg or 600 mg groups during that period. These counts
+    do not establish causality, and groups this small cannot reliably measure
+    uncommon harms.<Cite n={3} />
   </p>
 
   <h2>Also aimed at genetic obesity</h2>
   <p>
-    Acquired hypothalamic obesity is the lead, but not the whole plan. Bivamelagon is also in a
-    Phase 2 trial (ROUTE) for <strong>genetic</strong> obesity caused by defects in the
-    melanocortin pathway itself — variants in POMC, PCSK1, or the leptin receptor (LEPR).<Cite n={4} />{' '}
-    These are the same rare conditions where setmelanotide is already approved, so the two drugs
-    are being lined up across an overlapping franchise: the established injection and the oral
-    challenger, aimed at the same biology from different angles. For the genetics behind those
-    conditions, see the <a href="/genetics">genetics pillar</a>.
+    The Phase 2 ROUTE study was registered to evaluate bivamelagon in genetic
+    obesity associated with variants in POMC, PCSK1 or the leptin receptor (LEPR).
+    ClinicalTrials.gov listed its status as unknown in December 2026.<Cite n={4} />{' '}
+    The genetic study asks a separate question. A result after hypothalamic injury
+    cannot establish benefit in people with an inherited signaling defect.
+    See <a href="/genetics">genetics of melanocortin signaling</a>.
   </p>
 
   <h2>What about the tan?</h2>
   <p id="rm-718">
-    Melanocortin agonists tend to come with a bundled side effect — skin{' '}
-    <a href="/effects">hyperpigmentation</a> — because hitting the appetite receptor often means
-    brushing the pigment receptor MC1R as well. Bivamelagon is not fully clean on this: some
-    hyperpigmentation was reported in its Phase 2, though the numbers were small and one case was
-    even in the placebo group.<Cite n={1} /> Tellingly, Rhythm is also developing a separate,
-    next-generation agonist, <strong>RM-718</strong>, engineered to be <em>MC1R-sparing</em> —
-    a once-weekly MC4R-specific molecule designed precisely to deliver the appetite effect
-    without the tan.<Cite n={6} /> That two-track approach is a good tell for where the field is
-    heading: not just oral, but selective enough to peel the wanted effect away from the
-    unwanted one.
+    Skin hyperpigmentation was reported in one participant on 400 mg and one
+    on placebo through week 14. The registry lists tongue pigmentation separately,
+    in one participant each on 400 mg and 600 mg.<Cite n={3} /> Pigment changes
+    matter because <a href="/receptors/mc1r">MC1R</a> regulates skin pigmentation.
+    Rhythm is also studying a separate compound, <strong>RM-718</strong>, designed
+    to limit MC1R activation.<Cite n={6} />
   </p>
 
   <h2>Where it is headed</h2>
   <p>
-    Bivamelagon is one of several drugs converging on the same prize — a pill for MC4R-pathway
-    obesity. Palatin is developing its own oral MC4R agonist, <strong>PL-7737</strong>, though it
-    sits earlier in development.<Cite n={7} /> Bivamelagon is currently in front: on the strength
-    of the one-year extension and a positive end-of-Phase-2 meeting with the FDA, Rhythm
-    expects to start a pivotal <strong>Phase 3</strong> trial in acquired hypothalamic
-    obesity by the end of 2026.<Cite n={5} /><Cite n={9} /> It has also said a Prader-Willi
-    hyperphagia study is planned for 2027, pending FDA alignment.<Cite n={9} /> Nothing here is approved, and a Phase 3 can still fail — but the
-    trajectory, from an in-licensed molecule to a planned pivotal trial in about two years, is a
-    fair snapshot of how fast the melanocortin field is now moving. Track it on the{' '}
-    <a href="/pipeline">pipeline page</a>.
+    The Phase 3 BEACON trial first appeared on ClinicalTrials.gov on 11 December 2026. The registry
+    listed it as <strong>not yet recruiting</strong>, with an estimated January
+    2027 start. The plan calls for 150 participants and a placebo comparison
+    of percentage change in BMI over 55 weeks.<Cite n={11} /> The longer
+    comparison could tell us how much of the change persists relative to
+    placebo after a year, a question the open-label extension left unanswered.
+  </p>
+  <p>
+    Rhythm licensed bivamelagon from LG Chem in 2024 and amended the agreement
+    in 2026.<Cite n={2} /><Cite n={10} /> Earlier sponsor updates projected a
+    2026 pivotal trial start and discussed a possible Prader-Willi study in
+    2027.<Cite n={5} /><Cite n={9} /> The <a href="/pipeline">pipeline</a> also
+    tracks other approaches, including Palatin’s oral MC4R program PL-7737.<Cite n={7} />
   </p>
 
   <div class="aside-note not-prose">

@@ -30,6 +30,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify changed bibliography against Europe PMC and Crossref
+        timeout-minutes: 5
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git diff --quiet "$BASE" HEAD -- src/data/references.ts src/data/citations.ts scripts/verify-bibliography.mjs; then
+            npm run verify:bibliography
+          fi
       - name: Page-date manifest is current
         # Vercel builds from a ~10-commit clone and falls back to
         # src/data/pagedates.json for older changes. Pages changed in the last

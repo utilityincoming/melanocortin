@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {"source":"/literature/pmid-36370713","destination":"/literature/pmid-36356613","permanent":true},
+    {"source":"/literature/pmid-35137517","destination":"/literature/pmid-35170192","permanent":true},
+    {"source":"/literature/pmid-32544094","destination":"/literature/pmid-32544087","permanent":true},
+    {"source":"/literature/pmid-21292815","destination":"/literature/pmid-22722778","permanent":true},
+    {"source":"/literature/pmid-18024215","destination":"/literature/pmid-18024196","permanent":true},
+    {"source":"/literature/pmid-19040670","destination":"/literature/pmid-19087231","permanent":true},
+    {"source":"/literature/src-pmc3891910","destination":"/literature/pmid-20359301","permanent":true},
+    {"source":"/literature/src-alpha-melanocyte-stimulating-hormone-mediated-appetite-2023","destination":"/literature/pmid-37094550","permanent":true},
+    {"source":"/literature/src-pmc10463388","destination":"/literature/pmid-37608347","permanent":true},
+    {"source":"/literature/src-pmc9040143","destination":"/literature/pmid-34469623","permanent":true}
+  ],
   "headers": [
     {
       "source": "/(.*)",

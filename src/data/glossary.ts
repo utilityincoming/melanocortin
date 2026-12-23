@@ -491,7 +491,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Bivamelagon',
-    def: 'LB54640. An oral small-molecule MC4R agonist from Rhythm. Phase 2 cut BMI 16.6% at one year on 600 mg; a pivotal Phase 3 in acquired hypothalamic obesity is expected by year-end 2026.',
+    def: 'LB54640. An oral small-molecule MC4R agonist from Rhythm. The Phase 3 BEACON trial was registered in December 2026 to study BMI changes over 55 weeks in acquired hypothalamic obesity.',
     href: '/bivamelagon',
   },
   {
