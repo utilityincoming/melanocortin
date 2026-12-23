@@ -13,7 +13,10 @@ try {
   assert.equal(await nav.locator('form, input').count(), 0);
   assert.equal((await toggle.innerText()).trim(), 'Menu');
   await toggle.press('Enter');
-  assert.equal(await nav.locator('li a:visible').count(), 6);
+  const destinations = ['/explorer', '/receptors', '/conditions', '/compare', '/literature', '/directory'];
+  for (const href of destinations) {
+    assert.ok(await nav.locator(`details a[href="${href}"]`).isVisible());
+  }
   assert.ok(await nav.locator('a[href="/receptors/mc2r"]').isVisible());
   assert.equal(await indexLink.getAttribute('href'), '/directory');
   await indexLink.press('Escape');
@@ -593,7 +596,7 @@ try {
   await plain.goto(new URL('/dose-curve', base).href);
   await plain.setViewportSize({ width: 320, height: 568 });
   await plain.locator('.site-nav summary').click();
-  for (const href of ['/explorer', '/receptors', '/conditions', '/compare', '/directory']) {
+  for (const href of destinations) {
     assert.ok(await plain.locator(`.site-nav details a[href="${href}"]`).isVisible());
   }
   assert.equal(await plain.locator('.site-nav form, .site-nav input').count(), 0);
