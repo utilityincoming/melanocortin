@@ -58,6 +58,12 @@ const cited = bindingRows.flatMap(row => {
       [`/binding-matrix#cell-${binders[0].id}-${rid}`, `${binders[0].name} has a reported ${binders[0].metric} of ${binders[0].nm} at the ${binders[0].receptorSpecies} receptor.`],
     ]} />
     <AssayGloss />
+    <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
+      These measurements describe how compounds interact with {rid}.
+      For evidence about detecting the receptor protein, see the{' '}
+      <a href={rid === 'MC4R' ? '/receptor-antibodies#mc4r-antibody' : '/receptor-antibodies#receptor-evidence'}>{rid} antibody</a>{' '}
+      and <a href="/receptor-antibodies#elisa">ELISA validation guide</a>.
+    </p>
 
     <!-- Most selective for this receptor -->
     <div class="not-prose mt-9">

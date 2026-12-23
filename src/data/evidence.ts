@@ -24,6 +24,10 @@ export type Grade = keyof typeof evidence;
 // Use stable identifiers. A revised URL or an uncatalogued reference requires review.
 const sources: Record<string, Grade> = {
   'https://clinicaltrials.gov/study/NCT07989774': 'registry',
+  '27595404': 'review',
+  '39777448': 'mechanism',
+  '22592759': 'mechanism',
+  '26347708': 'review',
   '24093681': 'mechanism',
   '1333575': 'mechanism',
   '7878059': 'mechanism',
