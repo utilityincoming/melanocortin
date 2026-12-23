@@ -51,8 +51,10 @@ const near = new IntersectionObserver(entries => {
 }, { rootMargin: '20%' });
 
 for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-module-on-open]')) {
-  // Wide screens have room to show the first collection from the start.
-  if (details.dataset.openAt && matchMedia(details.dataset.openAt).matches) {
+  // Wide screens have room to show the first collection from the start. Leave it
+  // closed if it is already in view, where opening it would move the page.
+  const { top, bottom } = details.getBoundingClientRect();
+  if (details.dataset.openAt && matchMedia(details.dataset.openAt).matches && (top >= innerHeight || bottom <= 0)) {
     details.open = true;
     if (!moved) document.querySelector(':target')?.scrollIntoView();
   }
