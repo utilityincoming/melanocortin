@@ -9,20 +9,28 @@ try {
   await open('/acth');
   const nav = page.locator('.site-nav');
   const toggle = nav.locator('summary');
-  const query = nav.getByRole('searchbox');
+  const indexLink = page.locator('footer').getByRole('link', { name: 'Site index', exact: true });
+  assert.equal(await nav.locator('form, input, a[href^="/directory"]').count(), 0);
+  assert.equal((await toggle.innerText()).trim(), 'Menu');
   await toggle.press('Enter');
-  assert.equal(await nav.locator('li a:visible').count(), 6);
+  const destinations = ['/explorer', '/receptors', '/conditions', '/compare', '/literature'];
+  for (const href of destinations) {
+    assert.ok(await nav.locator(`details a[href="${href}"]`).isVisible());
+  }
   assert.ok(await nav.locator('a[href="/receptors/mc2r"]').isVisible());
-  await query.press('Escape');
+  assert.equal(await indexLink.getAttribute('href'), '/directory');
+  await nav.locator('a[href="/receptors/mc2r"]').press('Escape');
   assert.ok(await toggle.evaluate(el => document.activeElement === el));
-  assert.equal(await query.isVisible(), false);
+  assert.equal(await nav.locator('details[open]').count(), 0);
   await page.setViewportSize({ width: 1024, height: 800 });
-  await toggle.click();
-  await nav.locator('input:focus').waitFor({ timeout: 3000 });
-  await query.fill('agrp');
-  await query.press('Enter');
-  await page.waitForURL(url => url.searchParams.get('q') === 'agrp' && url.hash === '#page-search');
-  assert.equal(await page.locator('#page-search input').inputValue(), 'agrp');
+  assert.equal(await toggle.isVisible(), false);
+  for (const href of destinations) {
+    assert.ok(await nav.locator(`nav > ul a[href="${href}"]`).isVisible());
+  }
+  await indexLink.click();
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/directory');
+  assert.equal(await indexLink.getAttribute('aria-current'), 'page');
+  await page.locator('#page-search input').waitFor({ state: 'visible' });
   await page.setViewportSize({ width: 360, height: 800 });
   await open('/directory#page-search');
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
@@ -591,10 +599,10 @@ try {
   await plain.goto(new URL('/dose-curve', base).href);
   await plain.setViewportSize({ width: 320, height: 568 });
   await plain.locator('.site-nav summary').click();
-  for (const href of ['/explorer', '/receptors', '/conditions', '/compare', '/directory']) {
+  for (const href of destinations) {
     assert.ok(await plain.locator(`.site-nav details a[href="${href}"]`).isVisible());
   }
-  assert.equal(await plain.locator('.site-nav form').isVisible(), false);
+  assert.equal(await plain.locator('.site-nav form, .site-nav input, .site-nav a[href^="/directory"]').count(), 0);
   await plain.locator('.site-nav summary').click();
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.locator('#peak-bolus').scrollIntoViewIfNeeded();
