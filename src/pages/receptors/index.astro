@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Which melanocortin receptors are drug targets?',
-    a: 'Two are targeted by approved drugs today: MC1R (afamelanotide, for a rare light-sensitivity disorder) and MC4R (setmelanotide for rare obesity, and bremelanotide for low sexual desire). MC3R and MC5R are studied but have no approved drug, and MC2R is targeted only indirectly through the ACTH stress axis.',
+    a: 'Examples include <a href="/afamelanotide">afamelanotide</a>, which acts at MC1R, and <a href="/setmelanotide">setmelanotide</a>, which activates MC4R. <a href="/bremelanotide">Bremelanotide</a> activates several receptor subtypes. Researchers have also studied <a href="/atumelnant">atumelnant</a> as a direct MC2R antagonist.',
   },
   {
     q: 'Why does one hormone control such different things?',
@@ -30,22 +30,26 @@ const faqs = [
 
 <PageLayout
   title="Melanocortin receptors"
-  seoTitle="Melanocortin receptors MC1R–MC5R compared"
+  seoTitle="Melanocortin receptors MC1R–MC5R, ligands and pathways"
   kicker="Receptor index"
-  description="MC1R–MC5R are five G protein-coupled receptors that translate signals from POMC-derived hormones into tissue-specific responses."
+  description="The same peptide, α-MSH, can affect skin pigmentation and appetite. Trace each signal through MC1R–MC5R and compare the ligands that activate or inhibit each receptor."
   seoDescription="Compare the five melanocortin receptors by tissue, ligand and function, from MC1R in pigment cells to MC2R in the adrenal cortex and MC4R in the brain."
   updated="2026"
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
 >
-  <div slot="opening-figure">
+  <div slot="opening-figure" id="receptor-map">
     <ReceptorOverview />
+    <p class="mt-3 text-center text-sm">
+      <a class="quiet" href="/asip">ASIP</a> opposes MC1R in skin.{' '}
+      <a class="quiet" href="/agrp">AgRP</a> opposes MC3R and MC4R in the brain.
+    </p>
     <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Compare two receptors</a></p>
   </div>
   <KeyTakeaways items={[
     [1, 'The family comprises five G protein-coupled receptors, MC1R through MC5R.'],
-    [3, 'Processing of POMC supplies several receptor agonists.'],
+    [3, 'ACTH activates all five receptors and is the only natural agonist of MC2R.'],
     [2, 'MC2R depends on an accessory protein, MRAP, for functional expression.'],
   ]} />
 
@@ -54,11 +58,13 @@ const faqs = [
   <h2>What the five have in common</h2>
   <p>
     The five receptors belong to the class A family of G protein-coupled receptors.<Cite n={1} />{' '}
-    Three features help explain how their responses vary.
+    <a href="/literature/pmid-17077189">Cone’s review of melanocortin physiology</a>{' '}
+    describes how the same family of signals can affect pigmentation, adrenal function
+    and feeding. Three features help explain these differences.
   </p>
   <ul>
     <li>
-      <strong>Peptide recognition.</strong> POMC-derived melanocortins share the{' '}
+      <strong>Peptide recognition.</strong> <a href="/pomc">POMC</a>-derived melanocortins share the{' '}
       <a href="/glossary#his-phe-arg-trp">His-Phe-Arg-Trp motif</a>.
       MC2R also recognizes ACTH-specific residues.<Cite n={1} />
     </li>
@@ -73,8 +79,8 @@ const faqs = [
     </li>
   </ul>
   <p>
-    Endogenous antagonists also shape the response. ASIP inhibits MC1R.
-    AgRP opposes MC3R and MC4R signaling and can reduce basal MC4R activity.<Cite n={1} />{' '}
+    AgRP can also lower MC4R activity even when no agonist is present.
+    This is called <a href="/agrp">inverse agonism</a>.<Cite n={1} />{' '}
     The <a href="/explorer">compound explorer</a> groups these interactions by compound.
   </p>
 

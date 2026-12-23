@@ -1,4 +1,5 @@
 ---
+import ReceptorLigands from './ReceptorLigands.astro';
 import type { Receptor } from '../data/receptors';
 interface Props {
   receptor: Receptor;
@@ -6,7 +7,7 @@ interface Props {
 const { receptor } = Astro.props;
 const facts = [
   { label: 'Tissue', value: receptor.tissue },
-  { label: 'Key ligands', value: receptor.ligands },
+  { label: 'Endogenous ligands' },
   ...(receptor.signaling ? [{ label: 'Signaling', value: receptor.signaling }] : []),
   ...(receptor.accessory ? [{ label: 'Accessory protein', value: receptor.accessory }] : []),
   ...(receptor.gene ? [{ label: 'Gene', value: receptor.gene }] : []),
@@ -23,7 +24,8 @@ const facts = [
           {f.label}
         </dt>
         <dd class="text-sm leading-relaxed">
-          {f.label === 'Gene' ? <a class="quiet" href={receptor.hgnc}>{f.value} · HGNC</a> : f.value}
+          {f.label === 'Endogenous ligands' ? <ReceptorLigands receptor={receptor.id} /> :
+              f.label === 'Gene' ? <a class="quiet" href={receptor.hgnc}>{f.value} · HGNC</a> : f.value}
         </dd>
       </div>
     ))

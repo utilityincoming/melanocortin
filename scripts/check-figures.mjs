@@ -146,9 +146,16 @@ try {
           assert.equal(await page.locator('.hero-art svg[role="img"]:visible').count(), 1, context);
         } else if (route === '/receptors') {
           const family = page.getByRole('navigation', { name: 'Receptor profiles' });
-          assert.equal(await family.locator('a:visible').count(), 5, context);
+          assert.equal(await family.locator('a.profile:visible').count(), 5, context);
+          for (const slug of ['alpha-msh', 'beta-msh', 'gamma-msh', 'acth', 'asip', 'agrp']) {
+            assert.ok(await page.locator(`#receptor-map a[href="/${slug}"]:visible`).count(), context);
+          }
+          const inputs = ['alpha-msh', 'acth', 'gamma-msh', 'alpha-msh', 'alpha-msh'];
           for (let i = 1; i <= 5; i++) {
-            const row = family.locator(`a[href="/receptors/mc${i}r"]`);
+            const branch = family.locator(`#map-mc${i}r`);
+            assert.equal(await branch.locator(`a[href="/system#path-mc${i}r"]:visible`).count(), 1, context);
+            assert.equal(await branch.locator(`.inputs a[href="/${inputs[i - 1]}"]:visible`).count(), 1, context);
+            const row = branch.locator(`a[href="/receptors/mc${i}r"]`);
             assert.equal(await row.locator('svg circle').count(), 7, context);
             assert.ok(await row.evaluate(el => el.scrollWidth <= el.clientWidth), context);
           }

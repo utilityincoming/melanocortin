@@ -1,0 +1,16 @@
+---
+import { ACTION_LABEL, ligands, type ReceptorId } from '../data/ligands';
+
+interface Props { receptor: ReceptorId }
+const { receptor } = Astro.props;
+const signals = ligands.filter(l => l.kind === 'endogenous' && l.actions[receptor]);
+---
+{signals.map(({ name, href, actions, id }) => (
+  <span class="block">
+    <a class="quiet underline" href={href}>{name}</a>{' '}
+    <span class="text-sm text-[var(--text-muted)]">
+      {actions[receptor] === 'partial' ? 'Weaker agonist' : ACTION_LABEL[actions[receptor]!]}
+      {id === 'asip' && receptor === 'MC4R' && ' (ectopic expression)'}
+    </span>
+  </span>
+))}
