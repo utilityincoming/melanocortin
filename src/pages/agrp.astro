@@ -14,11 +14,11 @@ const faqs = [
   },
   {
     q: 'How does AgRP differ from α-MSH?',
-    a: 'They are opposites at the same receptors. α-MSH activates MC4R to signal fullness; AgRP does the reverse — it is an antagonist and an inverse agonist, meaning it both blocks α-MSH and pushes the receptor below its resting activity. Appetite tone is the tug-of-war between these two signals.',
+    a: 'α-MSH activates MC4R. AgRP can block that response and lower baseline MC4R activity in laboratory assays. AgRP-producing neurons also release other signals that affect feeding.',
   },
   {
     q: 'What does "inverse agonist" mean for AgRP?',
-    a: 'A plain antagonist just blocks the natural activator. An inverse agonist goes further: it lowers the receptor’s baseline signaling even when no activator is present. AgRP does both at MC4R, which is why it is such a powerful driver of hunger — it not only silences the fullness signal but actively turns the dial the other way.',
+    a: 'An inverse agonist lowers baseline receptor activity even without an activating ligand. Researchers observed this effect for AgRP at MC4R in receptor assays. A change in food intake alone cannot identify that mechanism.',
   },
   {
     q: 'Is AgRP related to the agouti coat-color protein?',
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: 'What is an AgRP antibody?',
-    a: 'A research reagent that binds agouti-related peptide so the peptide can be seen in tissue. It is not a medicine, and it is not an antibody against the MC4R receptor. A published stain found AgRP in NPY terminals of the paraventricular hypothalamus, marking them as coming from the arcuate nucleus. A stain is not, by itself, proof the reagent is specific, and this site does not compare or recommend clones.',
+    a: 'An AgRP antibody recognizes agouti-related peptide. In mouse brain sections, researchers found AgRP and neuropeptide Y in many of the same nerve endings. Staining locates the target under the conditions tested. It cannot show how much peptide was released or whether a person is hungry.',
   },
 ];
 ---
@@ -51,57 +51,62 @@ const faqs = [
   ]} />
 
   <p>
-    If <a href="/alpha-msh">α-MSH</a> is the melanocortin system's "stop eating" signal,
-    AgRP is its "keep eating" signal — and the two are locked in a permanent tug-of-war.
-    Agouti-related peptide is the body's built-in orexigenic, or appetite-stimulating,
-    peptide, and understanding it is the other half of understanding how this system
-    controls body weight.<Cite n={1} />
+    Agouti-related peptide (AgRP) is a signal made by neurons in the arcuate
+    nucleus of the hypothalamus. It opposes <a href="/alpha-msh">α-MSH</a> at{' '}
+    <a href="/receptors/mc3r">MC3R</a> and <a href="/receptors/mc4r">MC4R</a>.
+    To understand its role in hunger, it helps to separate three questions.
+    Where is the peptide found? What does it do at a receptor? What happens
+    when the neurons that produce it become active?<Cite n={1} /><Cite n={4} />
   </p>
 
   <h2>What an AgRP antibody is</h2>
   <p>
-    An AgRP antibody is a research reagent that binds agouti-related peptide so the peptide
-    can be seen in tissue. It is not a drug, and it is not an antibody against{' '}
-    <a href="/receptors/mc4r">MC4R</a>. In the mouse paraventricular hypothalamus, NPY-immunoreactive
-    terminals co-stained for AgRP, which marked them as coming from the arcuate nucleus — a map of
-    the hunger circuit, not a treatment.<Cite n={5} />
+    An AgRP antibody is a research reagent that recognizes the peptide.
+    An antibody against MC4R targets the receptor that receives the signal.
+    The two stains answer different anatomical questions.<Cite n={5} /><Cite n={6} />
   </p>
   <p>
-    What the stain shows is only as trustworthy as the reagent. AgRP is a secreted peptide, not
-    one of the five receptors, so this is a different problem from a{' '}
-    <a href="/receptor-antibodies">melanocortin-receptor antibody</a>. It is still a reagent, not
-    a fact. This page does not compare vendors or recommend a clone.
+    In 1999, Broberger and colleagues examined the paraventricular nucleus of the
+    mouse hypothalamus. Nerve endings that stained for neuropeptide Y (NPY)
+    also stained for AgRP, especially in the medial parvocellular region. The
+    overlap helped the authors trace those fibers back to neurons in the arcuate
+    nucleus.<Cite n={5} />
+  </p>
+  <p>
+    <strong>What can a stain establish?</strong> The image shows where the
+    antibody bound in a tissue section. It cannot tell us when the neurons fired,
+    how much AgRP they released or how hungry the animal was. To judge specificity,
+    look for evidence that the signal disappears in tissue lacking the target.
+    A result in mouse brain sections alone cannot validate a human blood assay.
+    See <a href="/receptor-antibodies">how to read antibody validation evidence</a>.<Cite n={6} />
   </p>
 
-  <h2>A dedicated hunger circuit</h2>
+  <h2 id="section-a-dedicated-hunger-circuit">Why feeding can start before AgRP takes effect</h2>
   <p>
-    AgRP is made by a specific set of neurons in the <strong>arcuate nucleus</strong> of
-    the hypothalamus, sitting right alongside the POMC neurons that make α-MSH.<Cite n={1} />{' '}
-    These two populations are the yin and yang of appetite: POMC neurons fire when the
-    body is fed and release α-MSH to signal fullness, while AgRP neurons fire when the
-    body is hungry and release AgRP to override that signal. Activating AgRP neurons
-    is one of the most powerful ways known to drive an animal to eat; silencing them
-    can suppress feeding to the point of starvation.<Cite n={2} />
+    AgRP neurons also release NPY and the neurotransmitter GABA.<Cite n={2} />{' '}
+    In a mouse study, Krashes and colleagues separated the effects of these
+    signals. Rapid feeding after neuron activation required either NPY or GABA.
+    AgRP acting through MC4R was sufficient for a slower response that lasted
+    longer.<Cite n={7} /> This timing explains why activating an AgRP neuron
+    can produce a different response from studying the peptide alone.
   </p>
 
   <h2>Antagonist and inverse agonist</h2>
   <p>
-    AgRP works at the same receptors as α-MSH — <a href="/receptors/mc4r">MC4R</a> and{' '}
-    <a href="/receptors/mc3r">MC3R</a> — but in the opposite direction, and it does so
-    in two ways.<Cite n={3} /> First, it is a <strong>competitive antagonist</strong>: it
-    occupies the receptor and blocks α-MSH from delivering its fullness message. Second,
-    and more unusually, it is an <strong>inverse agonist</strong> at MC4R — it drives
-    the receptor <em>below</em> its baseline activity even when no α-MSH is around.<Cite n={3} />{' '}
-    Compare <a href="/selectivity/agrp">AgRP binding measurements</a> or follow the{' '}
-    <a href="/receptors#map-mc4r">MC4R appetite pathway</a>.
+    With α-MSH present, AgRP can block its effect. Researchers call this{' '}
+    <strong>antagonism</strong>.<Cite n={4} /> MC4R also has some activity in
+    the absence of an activating ligand. In receptor assays, AgRP reduced
+    that baseline activity, a property called <strong>inverse agonism</strong>.<Cite n={8} />{' '}
+    A <a href="/selectivity/agrp">binding measurement</a> alone cannot tell
+    the two actions apart.
   </p>
   <p>
-    That distinction matters. A plain blocker would simply mute the "full" signal; an
-    inverse agonist turns the dial the other way. This dual action is why AgRP is such an
-    effective hunger driver, and why the MC4R circuit behaves like a two-directional
-    rheostat rather than a simple on/off switch. In humans, plasma AgRP levels track with
-    body mass, and disruptions of MC4R signaling cause severe obesity — the clinical
-    counterpart to this biology.<Cite n={2} />
+    In mice lacking central POMC peptides but with pituitary function restored,
+    AgRP produced a delayed increase in food intake even without the usual
+    melanocortin signal to block. The authors considered inverse agonism one
+    explanation and action at another receptor an alternative.<Cite n={3} />{' '}
+    The <a href="/receptors#map-mc4r">MC4R pathway</a> explains how the signals
+    converge.
   </p>
 
   <h2>Not the same as the agouti coat protein</h2>
@@ -117,12 +122,11 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on AgRP?</h2>
   <p>
-    AgRP completes the picture of melanocortin appetite control. You cannot understand
-    why <a href="/setmelanotide">setmelanotide</a> works, or why MC4R is called the
-    appetite rheostat, without the peptide on the other side of the balance. α-MSH says
-    full; AgRP says hungry; body weight settles wherever their tug-of-war comes to rest.
-    Drugs that target this system are, in effect, trying to lean on one end of that
-    rope.
+    The strongest evidence depends on the question. Mouse tissue maps the
+    circuit, receptor assays show how AgRP changes signaling, and feeding
+    studies reveal the timing of several signals acting together. None of
+    these observations turns an antibody stain into a measure of appetite
+    in people.<Cite n={5} /><Cite n={7} /><Cite n={8} />
   </p>
 
   <div class="aside-note not-prose">

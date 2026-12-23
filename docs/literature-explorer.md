@@ -78,6 +78,10 @@ trial registry record or PubMed Central article.
 2. Append `{ key, ...citation text }` to `cited['/your-page']` in `citations.ts`. Never insert in the middle: positions are the page's `[N]`.
 3. Run `npm run build`. The guard fails until the record, the page and the snapshot agree. When a page's list legitimately changes, regenerate the snapshot from the new build and review the diff of `scripts/references-baseline.json` in the pull request.
 
+4. Run `npm run verify:bibliography` with network access. On bibliography changes CI checks all records carrying a PMID, PMCID or DOI against Europe PMC, with Crossref as a fallback for DOI-only works. The check retries transient failures and stops on unresolved or mismatched records. Rerun after an outage. The static build remains offline.
+
+Compare the returned title, journal and publication year with the paper before changing metadata. Document any indexing exception next to the check. If a key changes, redirect the former literature URL in `vercel.json` and record material corrections in `src/pages/corrections.astro`. Review the claim and study design separately. Sponsor disclosures and trial registries require manual checks.
+
 ## Index policy
 
 | URL | Indexed | Canonical |
