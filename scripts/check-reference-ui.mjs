@@ -9,20 +9,22 @@ try {
   await open('/acth');
   const nav = page.locator('.site-nav');
   const toggle = nav.locator('summary');
-  const query = nav.getByRole('searchbox');
+  const indexLink = nav.getByRole('link', { name: 'Site index', exact: true });
+  assert.equal(await nav.locator('form, input').count(), 0);
+  assert.equal((await toggle.innerText()).trim(), 'Menu');
   await toggle.press('Enter');
   assert.equal(await nav.locator('li a:visible').count(), 6);
   assert.ok(await nav.locator('a[href="/receptors/mc2r"]').isVisible());
-  await query.press('Escape');
+  assert.equal(await indexLink.getAttribute('href'), '/directory');
+  await indexLink.press('Escape');
   assert.ok(await toggle.evaluate(el => document.activeElement === el));
-  assert.equal(await query.isVisible(), false);
+  assert.equal(await indexLink.count(), 0);
   await page.setViewportSize({ width: 1024, height: 800 });
-  await toggle.click();
-  await nav.locator('input:focus').waitFor({ timeout: 3000 });
-  await query.fill('agrp');
-  await query.press('Enter');
-  await page.waitForURL(url => url.searchParams.get('q') === 'agrp' && url.hash === '#page-search');
-  assert.equal(await page.locator('#page-search input').inputValue(), 'agrp');
+  assert.equal(await toggle.isVisible(), false);
+  await indexLink.click();
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === '/directory');
+  assert.equal(await indexLink.getAttribute('aria-current'), 'page');
+  await page.locator('#page-search input').waitFor({ state: 'visible' });
   await page.setViewportSize({ width: 360, height: 800 });
   await open('/directory#page-search');
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
@@ -594,7 +596,7 @@ try {
   for (const href of ['/explorer', '/receptors', '/conditions', '/compare', '/directory']) {
     assert.ok(await plain.locator(`.site-nav details a[href="${href}"]`).isVisible());
   }
-  assert.equal(await plain.locator('.site-nav form').isVisible(), false);
+  assert.equal(await plain.locator('.site-nav form, .site-nav input').count(), 0);
   await plain.locator('.site-nav summary').click();
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.locator('#peak-bolus').scrollIntoViewIfNeeded();
