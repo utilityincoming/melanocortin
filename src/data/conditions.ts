@@ -207,7 +207,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'late',
     receptor: 'MC1R / MC3R / MC4R / MC5R',
     approach: 'PL-9643, a melanocortin agonist eye drop',
-    status: 'MELODY-1 met the ocular pain endpoint and missed the conjunctival staining endpoint.',
+    status: 'MELODY-1 found a significant pain difference only after adjustment. Staining did not differ significantly.',
     topic: 'immune', record: 'PL-9643', related: '/ulcerative-colitis',
     href: '/dry-eye-disease',
     dedicated: true,

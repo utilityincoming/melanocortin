@@ -232,7 +232,7 @@ export const PAGES: Record<string, PageMeta> = {
   'pl-9643': {
     href: '/pl-9643',
     title: 'PL-9643 — a melanocortin eye drop',
-    blurb: 'Palatin’s investigational dry-eye eye drop; met its co-primary symptom endpoint in Phase 3.',
+    blurb: 'How the analysis affected the pain result in a Phase 3 trial of this investigational dry eye treatment.',
   },
   tcmcb07: {
     href: '/tcmcb07',

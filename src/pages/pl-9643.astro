@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'What did the Phase 3 trial show?',
-    a: 'In the pivotal Phase 3 MELODY-1 trial (575 patients), PL-9643 met its co-primary symptom endpoint of ocular pain and several secondary symptom endpoints, with improvement emerging by week 2 and a favorable safety profile — fewer ocular adverse events than the vehicle. It did not, however, meet its other co-primary endpoint, an objective sign of disease (conjunctival staining). Two further trials, MELODY-2 and MELODY-3, are designed to evaluate both signs and symptoms.',
+    a: 'In MELODY-1, neither pain nor conjunctival staining differed significantly from vehicle in the planned unadjusted analyses. Palatin reported a significant pain difference after adjusting for age and sex. Staining remained inconclusive.',
   },
   {
     q: 'Who is developing PL-9643 now?',
@@ -38,7 +38,7 @@ const faqs = [
   seoTitle="PL-9643: a melanocortin eye drop for dry eye disease"
   kicker="Investigational · Ophthalmology"
   description="PL-9643 is an investigational eye drop that activates multiple melanocortin receptors and has been studied in dry eye disease."
-  seoDescription="PL-9643 is a melanocortin pan-agonist eye drop for dry eye disease. Its Phase 3 MELODY-1 trial hit its symptom endpoint but missed its sign endpoint."
+  seoDescription="What the PL-9643 dry eye trial found for pain and conjunctival staining, and why the result for pain depends on the statistical analysis."
   updated="2026"
   about={[
     { name: 'PL-9643', type: 'Drug' },
@@ -69,8 +69,8 @@ const faqs = [
   </p>
 
   <Figure
-    caption="Signs and symptoms. Dry-eye trials are judged on two kinds of endpoint at once — what the patient feels and what the clinician measures. MELODY-1 cleared the first column and not the second, which is why two further trials must show both."
-    source="Schematic, after Palatin's MELODY-1 topline (2024) and ARVO 2025 analyses."
+    caption="MELODY-1 compared PL-9643 with its vehicle. Only the adjusted analysis found a statistically significant difference in ocular pain."
+    source="Palatin’s February 2024 MELODY-1 results announcement."
   >
     <SignsAndSymptoms />
   </Figure>
@@ -122,32 +122,35 @@ const faqs = [
 
   <h2>What did the Phase 3 trial show for PL-9643?</h2>
   <p>
-    PL-9643's pivotal trial, <strong>MELODY-1</strong>, enrolled 575 patients with
-    moderate-to-severe dry eye at US sites, with a four-week run-in followed by twelve
-    weeks of treatment. It met its co-primary <em>symptom</em> endpoint of ocular pain
-    (P&lt;0.025) along with several secondary symptom endpoints, with symptom relief
-    emerging by week 2 and continuing to build through 12 weeks — and it did so with{' '}
-    <em>fewer</em> ocular adverse events than the vehicle control (5.6% against 6.3%)
-    and fewer discontinuations.<Cite n={2} /> It did <em>not</em>, however, meet the
-    other co-primary endpoint — a <em>sign</em> of disease (conjunctival lissamine green
-    staining), the objective, physician-graded measure that dry-eye drugs have long found
-    hardest to move; secondary sign endpoints trended in the right direction without
-    reaching significance.<Cite n={2} /> Updated analyses presented in 2025 found six of
-    thirteen symptom endpoints statistically significant, and a responder analysis in
-    which a share of patients reached complete resolution of symptoms, a result the
-    company has stressed no approved dry-eye therapy has shown.<Cite n={3} />{' '}
-    Independent coverage framed it as a promising, potentially first-in-class
-    approach.<Cite n={5} />
+    MELODY-1 assigned 575 people with dry eye to PL-9643 or its vehicle, the
+    same formulation without the active drug. At day 85, researchers assessed
+    changes across a controlled environmental challenge. Participants rated
+    eye pain and clinicians scored conjunctival staining, a sign of damage
+    to the eye surface.<Cite n={10} />
   </p>
   <p>
-    Why signs are hard matters for reading the result. Dry-eye regulators in the United
-    States have historically wanted a drug to improve both what the patient feels and
-    what the clinician measures, and the two often move independently: staining scores
-    are variable, fluctuate with the weather and the examiner, and have sunk many drugs
-    that patients said helped. The FDA has since confirmed that the design and endpoints
-    of the remaining two trials, <strong>MELODY-2</strong> and <strong>MELODY-3</strong>,
-    are acceptable; each is built to evaluate both the signs and the symptoms of the
-    disease — the fuller bar a dry-eye drug must clear.<Cite n={4} />
+    <strong>Neither co-primary endpoint reached statistical significance in
+    the planned unadjusted analyses.</strong> Palatin reported a difference in
+    pain after adjusting for age and sex (p &lt; 0.025). Staining still fell
+    short. The announcement does not establish whether the adjusted analysis
+    was specified before the researchers saw the results.<Cite n={2} />
+  </p>
+  <p>
+    Palatin described a reduction of more than 10 points from baseline on a
+    visual analog scale. That is a change from a starting score. The vehicle
+    group could improve too.<Cite n={2} />{' '}
+    Assessing the size and precision of the benefit requires the difference
+    in pain scores between groups and its confidence interval. The later
+    analysis of patients reporting complete symptom relief asks a separate
+    question from the original comparison of pain scores.<Cite n={2} /><Cite n={3} /><Cite n={5} />
+  </p>
+  <p>
+    Palatin reported treatment-related ocular adverse events in 16 of 288
+    participants receiving PL-9643 (5.6%) and 18 of 287 receiving vehicle
+    (6.3%). Overall, 20 and 32 participants respectively discontinued the
+    study. These counts alone cannot establish a safety advantage.<Cite n={2} />{' '}
+    Two further studies, MELODY-2 and MELODY-3, were designed to evaluate
+    both symptoms and signs.<Cite n={4} />
   </p>
 
   <h2>Where the program stands</h2>
@@ -162,11 +165,9 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on PL-9643?</h2>
   <p>
-    PL-9643 is investigational, and a single positive symptom trial is a milestone, not an
-    approval — the remaining MELODY studies still have to deliver, and on signs as well as
-    symptoms. But it is a striking demonstration of the melanocortin system's reach: the
-    same anti-inflammatory signaling behind pigment biology and gut disease, formulated
-    as an eye drop and aimed at a tissue the system already helps keep quiet. For the
+    PL-9643 remains investigational. The pain result depends on how the data
+    were analyzed. Whether patients experience meaningful relief alongside
+    improvement in the ocular surface remains uncertain.<Cite n={2} /> For the
     underlying biology, see <a href="/alpha-msh">α-MSH</a> and{' '}
     <a href="/inflammation">the anti-inflammatory arm</a>; for the wider landscape, see
     the <a href="/pipeline">melanocortin pipeline</a>.
