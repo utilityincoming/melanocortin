@@ -28,6 +28,7 @@ const beta = ligands.find(l => l.id === 'b-msh')!;
         <a href={ligand.href}>{ligand.name}</a>
         {receptor === 'MC4R' && <a href={beta.href}>{beta.name}</a>}
       </div>}
+      {!current && <span class="arrow" aria-hidden="true">→</span>}
       <a class="profile" href={`/receptors/${slug}`} aria-current={current === slug ? 'page' : undefined}>
         <svg class="helix-mark" viewBox="0 0 36 36" aria-hidden="true">
           {helixRing(18, 18, 12).map(({cx, cy}) =>
@@ -35,6 +36,7 @@ const beta = ligands.find(l => l.id === 'b-msh')!;
         </svg>
         <strong>{receptor}</strong>
       </a>
+      {!current && <span class="arrow" aria-hidden="true">→</span>}
       {!current && <a class="path" href={`/system#${id}`}>
         {label}
         <small>{context[receptor]}</small>
@@ -57,25 +59,21 @@ const beta = ligands.find(l => l.id === 'b-msh')!;
   .map { container-type: inline-size; }
   .head, .map .branch {
     display: grid;
-    grid-template-columns: 22% 36% 42%;
+    grid-template-columns: 22% 8% 20% 8% 42%;
     align-items: center;
   }
   .head { padding-bottom: .6rem; border-bottom: 1px solid var(--ui-line); font: 500 .75rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
-  .head span:nth-child(2) { text-align: center; }
+  .head span:nth-child(2) { grid-column: 2 / 5; text-align: center; }
   .map .branch { min-height: 5rem; padding-block: .4rem; }
   .branch:is(:target, :hover, :focus-within) { background: color-mix(in srgb, var(--ink) 6%, transparent); }
   .inputs { display: grid; justify-items: start; }
   .inputs a { padding-block: .3rem; font-weight: 500; color: var(--accent-strong); }
-  .map .profile { position: relative; justify-self: center; padding: .4rem .2rem; }
-  .map .profile::before, .map .profile::after {
-    position: absolute; color: var(--ink); content: '→'; font-size: 1.15rem;
-  }
-  .map .profile::before { right: calc(100% + .25rem); }
-  .map .profile::after { left: calc(100% + .25rem); }
+  .map .profile { padding-block: .4rem; }
+  .arrow { color: var(--ink); text-align: center; font-size: 1.15rem; }
   .path, .head span:last-child { margin-left: 12%; }
   .path { padding-block: .35rem; font: 1.2rem/1.2 var(--font-serif); }
   small { display: block; margin-top: .25rem; color: var(--text-muted); font: .875rem/1.35 var(--font-sans); }
-  @container (width < 26rem) {
+  @container (width < 28rem) {
     .map .profile { flex-direction: column; gap: .2rem; }
     .head { font-size: .68rem; letter-spacing: .03em; }
     .path { font-size: 1rem; }
