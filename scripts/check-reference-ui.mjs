@@ -43,6 +43,10 @@ try {
   await page.setViewportSize({ width: 1024, height: 800 });
   await open('/');
   assert.deepEqual(await collections.evaluateAll(all => all.map(details => details.open)), [true, false, false]);
+  // A window tall enough to show it on arrival keeps it closed, so nothing moves.
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await open('/');
+  assert.deepEqual(await collections.evaluateAll(all => all.map(details => details.open)), [false, false, false]);
   await page.setViewportSize({ width: 360, height: 800 });
   await open('/');
   for (const summary of await collections.locator('summary').all()) await summary.press('Enter');
