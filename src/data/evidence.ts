@@ -23,6 +23,9 @@ export type Grade = keyof typeof evidence;
 
 // Use stable identifiers. A revised URL or an uncatalogued reference requires review.
 const sources: Record<string, Grade> = {
+  'https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf': 'sponsor',
+  'https://clinicaltrials.gov/study/NCT05907291?tab=results': 'registry',
+  'https://clinicaltrials.gov/study/NCT05201170': 'registry',
   'https://clinicaltrials.gov/study/NCT07989774': 'registry',
   '27595404': 'review',
   '39777448': 'mechanism',

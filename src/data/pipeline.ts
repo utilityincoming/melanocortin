@@ -111,7 +111,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Palatin → Altanispac',
     stage: 3,
     status: 'active',
-    note: 'MELODY-1 met the ocular pain endpoint and missed the conjunctival staining endpoint.',
+    note: 'MELODY-1 found a significant pain difference only after adjustment. Staining did not differ significantly.',
     href: '/pl-9643',
   },
   {

@@ -1066,6 +1066,24 @@
    "year": "2025",
    "url": "https://web.archive.org/web/20260815093426/https://crinetics.com/press-releases/crinetics-announces-first-patient-dosed-in-pivotal-adult-trial-of-atumelnant-in-congenital-adrenal-hyperplasia-cah/",
    "key": "src-crinetics-announces-first-patient-dosed-pivotal-2025"
+  },
+  {
+   "n": 9,
+   "authors": "ClinicalTrials.gov.",
+   "title": "Evaluate the Safety, Efficacy, and Pharmacokinetics of CRN04894 in Participants With Congenital Adrenal Hyperplasia (TouCAHn).",
+   "source": "Trial registry · NCT05907291.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT05907291?tab=results",
+   "key": "src-nct05907291"
+  },
+  {
+   "n": 10,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study to Evaluate Atumelnant in Adults With Congenital Adrenal Hyperplasia.",
+   "source": "Trial registry · NCT07144163.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07144163",
+   "key": "src-nct07144163"
   }
  ],
  "/cushings-disease": [
@@ -1882,7 +1900,7 @@
    "n": 9,
    "authors": "SynAct Pharma (ACR Convergence).",
    "title": "Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.",
-   "source": "Conference abstract — Phase 2b RA (missed primary endpoint; subgroup signal).",
+   "source": "Conference abstract on EXPAND. See the sponsor interim report for full-group and subgroup rates.",
    "year": "2023",
    "url": "https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/",
    "key": "src-efficacy-safety-biased-melanocortin-receptor-agonist-2023"
@@ -1913,6 +1931,15 @@
    "year": "2012",
    "url": "https://pubmed.ncbi.nlm.nih.gov/22722778/",
    "key": "pmid-22722778"
+  },
+  {
+   "n": 13,
+   "authors": "SynAct Pharma.",
+   "title": "Interim report, January–June 2026.",
+   "source": "Sponsor report on ADVANCE and EXPAND.",
+   "year": "2026",
+   "url": "https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf",
+   "key": "src-synact-interim-report-june-2026"
   }
  ],
  "/mc1r-pain": [
@@ -2965,6 +2992,15 @@
    "year": "2023",
    "url": "https://pubmed.ncbi.nlm.nih.gov/37000701/",
    "key": "pmid-37000701"
+  },
+  {
+   "n": 10,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Phase 3, Multi-Center Study Evaluating PL9643 in Patients with Dry Eye.",
+   "source": "Trial registry · NCT05201170.",
+   "year": "2024",
+   "url": "https://clinicaltrials.gov/study/NCT05201170",
+   "key": "src-nct05201170"
   }
  ],
  "/pomc-deficiency": [
@@ -3705,7 +3741,7 @@
    "n": 4,
    "authors": "SynAct Pharma (ACR Convergence).",
    "title": "Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.",
-   "source": "Conference abstract — 82% ACR20 (resomelagon + MTX, n=28) vs 52% (placebo + MTX, n=27).",
+   "source": "Conference abstract on EXPAND. See the sponsor interim report for full-group and subgroup rates.",
    "year": "2024",
    "url": "https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/",
    "key": "src-efficacy-safety-biased-melanocortin-receptor-agonist-2023"
@@ -3713,8 +3749,8 @@
   {
    "n": 5,
    "authors": "SynAct Pharma.",
-   "title": "Phase 2b ADVANCE study of resomelagon in rheumatoid arthritis — topline results.",
-   "source": "Company report — primary DAS28-CRP endpoint not met amid a high placebo response; 40 mg ACR20 76.4% vs 60.8% placebo; significant effect in the ACR/EULAR class II–III subgroup.",
+   "title": "SynAct Pharma publishes Q2 2026 interim results.",
+   "source": "Company announcement accompanying the interim report.",
    "year": "2026",
    "url": "https://www.synactpharma.com/en/synact-pharma-publishes-q2-2026-interim-results/",
    "key": "src-phase-2b-advance-study-resomelagon-rheumatoid-2026"
@@ -3727,6 +3763,15 @@
    "year": "2026",
    "url": "https://www.edisongroup.com/research/advance-data-support-continued-development/",
    "key": "src-synact-pharma-advance-data-support-continued-2026"
+  },
+  {
+   "n": 7,
+   "authors": "SynAct Pharma.",
+   "title": "Interim report, January–June 2026.",
+   "source": "Sponsor report on ADVANCE and EXPAND.",
+   "year": "2026",
+   "url": "https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf",
+   "key": "src-synact-interim-report-june-2026"
   }
  ],
  "/rheumatoid-arthritis": [
@@ -3752,7 +3797,7 @@
    "n": 3,
    "authors": "SynAct Pharma (ACR Convergence).",
    "title": "Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.",
-   "source": "Conference abstract — 82% ACR20 (resomelagon + MTX, n=28) vs 52% (placebo + MTX, n=27).",
+   "source": "Conference abstract on EXPAND. See the sponsor interim report for full-group and subgroup rates.",
    "year": "2024",
    "url": "https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/",
    "key": "src-efficacy-safety-biased-melanocortin-receptor-agonist-2023"
@@ -3760,8 +3805,8 @@
   {
    "n": 4,
    "authors": "SynAct Pharma.",
-   "title": "Phase 2b ADVANCE study of resomelagon in rheumatoid arthritis — topline results.",
-   "source": "Company report — an interested-party source. Primary DAS28-CRP endpoint not met amid a high placebo response.",
+   "title": "SynAct Pharma publishes Q2 2026 interim results.",
+   "source": "Company announcement accompanying the interim report.",
    "year": "2026",
    "url": "https://www.synactpharma.com/en/synact-pharma-publishes-q2-2026-interim-results/",
    "key": "src-phase-2b-advance-study-resomelagon-rheumatoid-2026"
@@ -3774,6 +3819,15 @@
    "year": "2026",
    "url": "https://www.edisongroup.com/research/advance-data-support-continued-development/",
    "key": "src-synact-pharma-advance-data-support-continued-2026"
+  },
+  {
+   "n": 6,
+   "authors": "SynAct Pharma.",
+   "title": "Interim report, January–June 2026.",
+   "source": "Sponsor report on ADVANCE and EXPAND.",
+   "year": "2026",
+   "url": "https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf",
+   "key": "src-synact-interim-report-june-2026"
   }
  ],
  "/sarcoidosis": [

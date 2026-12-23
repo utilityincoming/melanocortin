@@ -434,7 +434,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Dry eye disease',
-    def: 'A chronic, partly inflammatory disorder of the ocular surface. The indication for PL-9643, a melanocortin pan-agonist eye drop that met its symptom but not its sign endpoint in Phase 3.',
+    def: 'A chronic, partly inflammatory disorder of the ocular surface. Researchers studied the investigational melanocortin eye drop PL-9643 for this condition.',
     href: '/dry-eye-disease',
   },
   {
@@ -511,7 +511,7 @@ export const terms: Term[] = [
   },
   {
     term: 'PL-9643',
-    def: 'A melanocortin pan-agonist eye drop for dry eye disease, now sublicensed to Altanispac. Phase 3 MELODY-1 met its symptom endpoint but not its sign endpoint.',
+    def: 'A melanocortin pan-agonist eye drop for dry eye disease, now sublicensed to Altanispac. In MELODY-1 the pain result reached significance only after adjustment.',
     href: '/pl-9643',
   },
   {
