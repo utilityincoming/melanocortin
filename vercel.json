@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {"source":"/literature/src-pmc12130704","destination":"/literature/pmid-39777448","permanent":true},
+    {"source":"/literature/src-proposal-validation-antibodies-2016","destination":"/literature/pmid-27595404","permanent":true},
     {"source":"/literature/pmid-36370713","destination":"/literature/pmid-36356613","permanent":true},
     {"source":"/literature/pmid-35137517","destination":"/literature/pmid-35170192","permanent":true},
     {"source":"/literature/pmid-32544094","destination":"/literature/pmid-32544087","permanent":true},

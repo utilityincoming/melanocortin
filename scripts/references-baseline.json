@@ -3093,21 +3093,21 @@
   },
   {
    "n": 2,
-   "authors": "Uhlén M, Bandrowski A, Carr S, et al. (International Working Group for Antibody Validation).",
+   "authors": "Uhlen M, Bandrowski A, Carr S, et al.",
    "title": "A proposal for validation of antibodies.",
-   "source": "Nat Methods 13(10):823–7 — the five “conceptual pillars” of antibody validation (genetic/knockout, orthogonal, independent antibody, tagged expression, immunocapture–MS).",
+   "source": "Nat Methods. 13(10):823–827.",
    "year": "2016",
-   "url": "https://v16.proteinatlas.org/blog/2016-09-05/proposed-guidelines-for-antibody-validation",
-   "key": "src-proposal-validation-antibodies-2016"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27595404/",
+   "key": "pmid-27595404"
   },
   {
    "n": 3,
-   "authors": "Herrera M, et al.",
+   "authors": "Li B, Zhang X, Sun F, et al.",
    "title": "Validation of six commercially available angiotensin II type 1 receptor antibodies.",
-   "source": "A modern knockout test of a peptide-GPCR reagent — most of the commercial antibodies failed to behave specifically in knockout or knockdown tissue.",
+   "source": "Acta Biochim Biophys Sin (Shanghai). 57(5):851–855.",
    "year": "2025",
-   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12130704/",
-   "key": "src-pmc12130704"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39777448/",
+   "key": "pmid-39777448"
   },
   {
    "n": 4,
@@ -3117,6 +3117,60 @@
    "year": "2010",
    "url": "https://pubmed.ncbi.nlm.nih.gov/20359301/",
    "key": "pmid-20359301"
+  },
+  {
+   "n": 5,
+   "authors": "Valverde P, Healy E, Jackson I, Rees JL, Thody AJ.",
+   "title": "Variants of the melanocyte-stimulating hormone receptor gene are associated with red hair and fair skin in humans.",
+   "source": "Nat Genet. 11(3):328–330.",
+   "year": "1995",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7581459/",
+   "key": "pmid-7581459"
+  },
+  {
+   "n": 6,
+   "authors": "Metherell LA, Chapple JP, Cooray S, et al.",
+   "title": "Mutations in MRAP, encoding a new interacting partner of the ACTH receptor, cause familial glucocorticoid deficiency type 2.",
+   "source": "Nat Genet. 37(2):166–170.",
+   "year": "2005",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15654338/",
+   "key": "pmid-15654338"
+  },
+  {
+   "n": 7,
+   "authors": "Renquist BJ, Murphy JG, Larson EA, et al.",
+   "title": "Melanocortin-3 receptor regulates the normal fasting response.",
+   "source": "Proc Natl Acad Sci U S A. 109(23):E1489–E1498.",
+   "year": "2012",
+   "url": "https://www.pnas.org/doi/10.1073/pnas.1201994109",
+   "key": "doi-pnas-1201994109-d82e2c"
+  },
+  {
+   "n": 8,
+   "authors": "Gautron L, Lee CE, Lee S, Elmquist JK.",
+   "title": "Melanocortin-4 receptor expression in different classes of spinal and vagal primary afferent neurons in the mouse.",
+   "source": "J Comp Neurol. 520(17):3933–3948.",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22592759/",
+   "key": "pmid-22592759"
+  },
+  {
+   "n": 9,
+   "authors": "Chen W, Kelly MA, Opitz-Araya X, et al.",
+   "title": "Exocrine gland dysfunction in MC5-R-deficient mice: evidence for coordinated regulation of exocrine gland function by melanocortin peptides.",
+   "source": "Cell. 91(6):789–98.",
+   "year": "1997",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9413988/",
+   "key": "pmid-9413988"
+  },
+  {
+   "n": 10,
+   "authors": "Andreasson U, Perret-Liaudet A, van Waalwijk van Doorn LJ, et al.",
+   "title": "A Practical Guide to Immunoassay Method Validation.",
+   "source": "Front Neurol. 6:179.",
+   "year": "2015",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26347708/",
+   "key": "pmid-26347708"
   }
  ],
  "/receptors": [

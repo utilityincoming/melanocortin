@@ -387,7 +387,7 @@ export const PAGES: Record<string, PageMeta> = {
   'receptor-antibodies': {
     href: '/receptor-antibodies',
     title: 'Specificity of melanocortin receptor antibodies',
-    blurb: 'Why melanocortin-receptor antibodies so often fail to be specific — and the controls used to validate receptor-specific reagents.',
+    blurb: 'How to interpret receptor staining, reporter studies and ELISA measurements across MC1R through MC5R.',
   },
 };
 
