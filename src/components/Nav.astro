@@ -23,14 +23,11 @@ const suggestions = related.length ? related.slice(0, 2) : [PAGES.system, PAGES.
       <img src="/favicon.svg" alt="" width="16" height="16" />
       melanocortin
     </a>
-    <ul class="hidden gap-4 text-sm md:flex lg:gap-7">
+    <ul class="hidden gap-6 text-sm md:flex lg:gap-10">
       {links.map(({ href, label }) => (
         <li><a href={href} aria-current={current(href)}>{label}</a></li>
       ))}
     </ul>
-
-    <a class="hidden min-h-11 items-center text-sm font-medium text-[var(--accent-strong)] md:flex"
-      href="/directory" aria-current={current('/directory')}>Site index</a>
 
     <details class="md:hidden">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-[var(--accent-strong)]">
@@ -56,7 +53,6 @@ const suggestions = related.length ? related.slice(0, 2) : [PAGES.system, PAGES.
         <ul class="text-sm">
           {suggestions.map(page => <li><a class="flex min-h-11 items-center" href={page.href}>{page.title}</a></li>)}
         </ul>
-        <a class="mt-2 flex min-h-11 items-center border-t border-[var(--border)] pt-2 text-sm font-medium text-[var(--accent-strong)]" href="/directory" aria-current={current('/directory')}>Site index</a>
       </div>
     </details>
   </nav>
