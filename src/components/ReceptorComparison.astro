@@ -1,4 +1,5 @@
 ---
+import ReceptorLigands from './ReceptorLigands.astro';
 import { receptors } from '../data/receptors';
 
 // At-a-glance comparison rows. Kept explicit (not derived from the data file)
@@ -9,7 +10,6 @@ const rows = [
     slug: 'mc1r',
     where: 'Skin & hair (melanocytes); immune cells',
     job: 'Balance of eumelanin and pheomelanin',
-    ligands: 'α-MSH, ACTH; ASIP (antagonist)',
     fails: 'Red hair, fair skin, ↑ melanoma risk',
     drug: 'Afamelanotide',
   },
@@ -18,7 +18,6 @@ const rows = [
     slug: 'mc2r',
     where: 'Adrenal cortex',
     job: 'Cortisol output at the bottom of the stress axis',
-    ligands: 'ACTH only',
     fails: 'Familial glucocorticoid deficiency',
     drug: '—',
   },
@@ -27,7 +26,6 @@ const rows = [
     slug: 'mc3r',
     where: 'Hypothalamus; gut, heart, immune cells',
     job: 'Energy partitioning; timing of growth & puberty',
-    ligands: 'α-, β-, γ-MSH, ACTH; AgRP (antagonist)',
     fails: 'Later puberty, reduced lean mass',
     drug: '—',
   },
@@ -36,7 +34,6 @@ const rows = [
     slug: 'mc4r',
     where: 'Hypothalamus & wider CNS',
     job: 'Appetite and body weight',
-    ligands: 'α-MSH; AgRP is an inverse agonist',
     fails: 'Loss of function can cause severe early-onset obesity',
     drug: 'Setmelanotide, bremelanotide',
   },
@@ -45,15 +42,14 @@ const rows = [
     slug: 'mc5r',
     where: 'Exocrine glands (sebaceous, lacrimal); immune cells',
     job: 'Exocrine secretion — sebum and lipids',
-    ligands: 'α-MSH, ACTH',
     fails: 'Reduced sebum in mice. Human effects remain uncertain.',
     drug: '—',
   },
-];
+] as const;
 
 const fields = [
-  ['Tissue', 'where'], ['Function', 'job'], ['Selected ligands', 'ligands'],
-  ['Accessory protein', 'accessory'], ['Gene locus', 'gene'],
+  ['Tissue', 'where'], ['Function', 'job'], ['Endogenous ligands', 'ligands'], ['Assay evidence', 'assays'],
+  ['Signaling', 'signaling'], ['Accessory protein', 'accessory'], ['Gene locus', 'gene'],
   ['Loss of function', 'fails'], ['Approved drug examples', 'drug'],
 ] as const;
 const profiles = rows.map(row => {
@@ -89,7 +85,9 @@ const profiles = rows.map(row => {
           <tr><th scope="rowgroup" colspan={profiles.length}><span>{label}</span></th></tr>
           <tr>{profiles.map(r => (
             <td data-slug={r.slug}>
-              {key === 'gene' ? <a href={r.hgnc}>{r.gene} · HGNC<span class="sr-only"> for {r.id}</span></a> : r[key]}
+              {key === 'ligands' ? <ReceptorLigands receptor={r.id} /> :
+               key === 'assays' ? <a href={`/selectivity/receptor/${r.slug}`}>{r.id} measurements</a> :
+               key === 'gene' ? <a href={r.hgnc}>{r.gene} · HGNC<span class="sr-only"> for {r.id}</span></a> : r[key]}
             </td>
           ))}</tr>
         </tbody>

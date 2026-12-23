@@ -62,7 +62,7 @@ const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor)
         <div class="path-head">
           <h3 id={id + '-title'}><a href={'#' + id}>{label}</a></h3>
           <div class="steps">
-            <a href={`/pomc#peptide-${ligand.id}`} aria-label={`Trace ${ligand.name} from POMC`}>{ligand.name}</a>
+            <a href={ligand.href}>{ligand.name}</a>
             <span aria-hidden="true">→</span>
             <a href={`/receptors/${slug}`}>{receptor}</a>
           </div>
@@ -82,23 +82,23 @@ const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor)
           </>}
           {receptor === 'MC3R' && <>
             <p>In mice, disrupting γ-MSH signaling through MC3R led to high blood pressure on a high-salt diet.<Cite n={7} /></p>
-            <p>Human genetic studies address a different question. Reduced MC3R function was associated with slower growth and later puberty.<Cite n={8} /></p>
+            <p>Human genetic studies address a different question. Reduced MC3R function was associated with <a href="/receptors/mc3r#section-how-does-mc3r-time-growth-and-puberty">slower growth and later puberty</a>.<Cite n={8} /></p>
           </>}
           {receptor === 'MC4R' && <>
-            <p>In the brain, α-MSH activates MC4R in circuits that reduce food intake. <a href="/agrp">AgRP</a> opposes that signal.<Cite n={1} /></p>
+            <p>In the brain, α-MSH activates MC4R in <a href="/receptors/mc4r#appetite-circuit">circuits that reduce food intake</a>. <a href="/agrp">AgRP</a> opposes that signal.<Cite n={1} /></p>
             <p>Single-arm trials studied the MC4R agonist <a href="/setmelanotide">setmelanotide</a> in people with severe obesity due to{' '}
               <a href="/pomc-deficiency">POMC deficiency</a> or LEPR deficiency. Those trials do not establish efficacy for obesity in general.<Cite n={9} /></p>
           </>}
           {receptor === 'MC5R' && <>
             <p>α-MSH can activate MC5R.<Cite n={3} />{' '}Mice lacking MC5R produced fewer sebaceous lipids and showed impaired water repellency.<Cite n={10} /></p>
-            <p>Researchers identified MC5R in differentiating human sebocytes. Receptor expression alone cannot establish how much it controls human sebum output.<Cite n={11} /></p>
+            <p>Researchers identified MC5R in <a href="/receptors/mc5r#section-a-marker-of-the-maturing-sebocyte">differentiating human sebocytes</a>. Receptor expression alone cannot establish how much it controls human sebum output.<Cite n={11} /></p>
           </>}
         </div>
       </section>
     ))}
     <nav aria-label="Explore the system">
       <a class="quiet" href="#system-map">↑ Back to the map</a>
-      <a class="quiet" href="/receptors#receptor-guide">Compare two receptors →</a>
+      <a class="quiet" href="/receptors#receptor-map">Map ligands by receptor →</a>
     </nav>
   </div>
 

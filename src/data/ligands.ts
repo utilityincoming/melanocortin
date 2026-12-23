@@ -1,8 +1,6 @@
-import type { Receptor } from './receptors';
+import type { Receptor, ReceptorId } from './receptors';
 
 export type Action = 'agonist' | 'partial' | 'antagonist' | 'inverse' | null;
-
-export type ReceptorId = 'MC1R' | 'MC2R' | 'MC3R' | 'MC4R' | 'MC5R';
 
 export interface Ligand {
   id: string;
@@ -131,4 +129,4 @@ export const receptorTag: Record<ReceptorId, string> = {
   MC5R: 'exocrine glands',
 };
 
-export type { Receptor };
+export type { Receptor, ReceptorId };

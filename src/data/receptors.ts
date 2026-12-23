@@ -1,9 +1,10 @@
+export type ReceptorId = 'MC1R' | 'MC2R' | 'MC3R' | 'MC4R' | 'MC5R';
+
 export interface Receptor {
-  id: string;
+  id: ReceptorId;
   slug: string;
   name: string;
   tissue: string;
-  ligands: string;
   function: string;
   whenItFails: string;
   /** Second-messenger coupling (reference-grade fact for the facts box). */
@@ -25,7 +26,6 @@ export const receptors: Receptor[] = [
     hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6929',
     name: 'Melanocortin 1 receptor',
     tissue: 'Melanocytes (skin & hair); immune cells',
-    ligands: 'α-MSH, ACTH (agonists); agouti signaling protein (antagonist)',
     signaling: 'Gs → cAMP → PKA, driving the pigment regulator MITF toward eumelanin',
     accessory: 'None obligatory',
     gene: '16q24.3',
@@ -41,7 +41,6 @@ export const receptors: Receptor[] = [
     hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6930',
     name: 'Melanocortin 2 receptor',
     tissue: 'Adrenal cortex',
-    ligands: 'ACTH only (uniquely selective)',
     signaling: 'Gs → cAMP → PKA, driving adrenal steroidogenesis',
     accessory: 'MRAP — required to reach the cell surface',
     gene: '18p11.21',
@@ -57,7 +56,6 @@ export const receptors: Receptor[] = [
     hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6931',
     name: 'Melanocortin 3 receptor',
     tissue: 'Hypothalamus; gut, heart, immune cells',
-    ligands: 'α-, β-, γ-MSH, ACTH; AgRP (antagonist)',
     signaling: 'Gs → cAMP',
     accessory: 'MRAP2 (modulatory)',
     gene: '20q13.2',
@@ -73,7 +71,6 @@ export const receptors: Receptor[] = [
     hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6932',
     name: 'Melanocortin 4 receptor',
     tissue: 'Hypothalamus & wider CNS',
-    ligands: 'α-MSH (agonist); AgRP (inverse agonist)',
     signaling: 'Gs → cAMP; also gates the Kir7.1 K⁺ channel independently of G-protein',
     accessory: 'MRAP2 (modulatory)',
     gene: '18q21.32',
@@ -89,7 +86,6 @@ export const receptors: Receptor[] = [
     hgnc: 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:6933',
     name: 'Melanocortin 5 receptor',
     tissue: 'Exocrine glands (sebaceous, lacrimal); immune cells',
-    ligands: 'α-MSH, ACTH',
     signaling: 'Gs → cAMP',
     accessory: 'MRAP / MRAP2 can modulate',
     gene: '18p11.21',
