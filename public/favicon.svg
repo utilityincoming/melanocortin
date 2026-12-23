@@ -1,20 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <style>
-    .highlight { stop-color: #efbb7b; }
-    .midtone { stop-color: #c47632; }
-    .shadow { stop-color: #8c471e; }
     @media (prefers-color-scheme: dark) {
-      .highlight { stop-color: #f7ca91; }
-      .midtone { stop-color: #db8c46; }
-      .shadow { stop-color: #ad5f2c; }
+      circle { fill: #ebb073; }
     }
   </style>
-  <defs>
-    <radialGradient id="amber" cx=".34" cy=".29" r=".76">
-      <stop class="highlight" offset="0"/>
-      <stop class="midtone" offset=".59"/>
-      <stop class="shadow" offset="1"/>
-    </radialGradient>
-  </defs>
-  <circle cx="8" cy="8" r="7" fill="url(#amber)"/>
+  <circle cx="8" cy="8" r="6.5" fill="#994718"/>
 </svg>

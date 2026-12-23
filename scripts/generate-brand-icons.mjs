@@ -25,7 +25,7 @@ await writeFile(new URL('favicon.ico', publicDir), Buffer.concat([directory, ...
 
 for (const [name, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]) {
   const mark = await rasterize(Math.round(size * 0.74));
-  await sharp({ create: { width: size, height: size, channels: 3, background: '#1c1812' } })
+  await sharp({ create: { width: size, height: size, channels: 3, background: '#faf6ee' } })
     .composite([{ input: mark, gravity: 'center' }])
     .png()
     .toFile(new URL(name, publicDir).pathname);
