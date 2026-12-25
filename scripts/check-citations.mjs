@@ -40,6 +40,25 @@ for await (const { path, nodes } of pages()) {
       assert.ok(nodes.some(el => attr(el, 'data-citation-format') === format), path + ' ' + format);
     }
   }
+  const record = path.match(/^\/literature\/((?:pmid|doi|src)-[a-z0-9-]+)$/);
+  if (record) {
+    const groups = nodes.filter(el => attr(el, 'data-page-citation') !== undefined);
+    const textOf = (group, format) => descendants(group).find(el => attr(el, 'data-citation-format') === format)
+      ?.childNodes.map(n => n.value ?? '').join('') ?? '';
+    const paperBib = textOf(groups[0], 'bibtex');
+    const paperPlain = textOf(groups[0], 'plain');
+    assert.ok(groups.length >= 1, path + ' default citation');
+    assert.doesNotMatch(paperBib, /melanocortin\.com editorial/, path + ' default BibTeX attributes the study to the site');
+    assert.doesNotMatch(paperPlain, /melanocortin\.com editorial/, path + ' default citation attributes the study to the site');
+    assert.doesNotMatch(paperPlain, /et al\.\./, path + ' doubled period after et al.');
+    assert.doesNotMatch(paperBib, /author = \{US, FDA/, path + ' organization split as a personal name');
+    const graph = nodes.filter(el => attr(el, 'type') === 'application/ld+json')
+      .map(el => JSON.parse(el.childNodes[0].value)['@graph']).find(Boolean);
+    const article = graph.find(el => [el['@type']].flat().includes('Article'));
+    const authors = [article.author].flat();
+    assert.ok(authors.length && authors.every(a => a.name && a.name !== 'melanocortin.com editorial'),
+      path + ' Article author is the cited work');
+  }
   const ids = new Map();
   for (const el of nodes) {
     const id = attr(el, 'id');

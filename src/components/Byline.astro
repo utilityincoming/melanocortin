@@ -6,24 +6,41 @@ interface Props {
   author?: string;
   updated?: string;
   visualization?: boolean;
+  /** Override the generated page citation. Literature records pass the cited work. */
+  citation?: string;
+  bibtex?: string;
+  citeLabel?: string;
+  permalink?: string;
+  /** When set, a second control cites this record page under a title that is not the paper's. */
+  recordTitle?: string;
 }
-const { title, author = editorialAuthor, updated, visualization } = Astro.props;
+const { title, author = editorialAuthor, updated, visualization, citation: citationProp, bibtex: bibtexProp, citeLabel, permalink, recordTitle } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://melanocortin.com');
 const year = updated?.match(/\b\d{4}\b/)?.[0] ?? '2026';
 const key = canonical.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 const escapeBib = (value: string) => value.replace(/[\\{}&%$#_]/g, character =>
   character === '\\' ? '\\textbackslash{}' : `\\${character}`);
-const bibAuthor = author === editorialAuthor ? `{${escapeBib(author)}}` : escapeBib(author);
-const citation = `${title.replace(/\.$/, '')}. melanocortin.com, ${year}. ${canonical.href}`;
-const bibtex = [
-  `@misc{melanocortin-${key}-${year},`,
-  `  author = {${bibAuthor}},`,
-  `  title = {{${escapeBib(title)}}},`,
-  `  year = {${year}},`,
-  `  howpublished = {melanocortin.com},`,
-  `  url = {${canonical.href}}`,
-  '}',
-].join('\n');
+const pageCitation = (citeTitle: string, citeKey: string) => {
+  const bibAuthor = author === editorialAuthor ? `{${escapeBib(author)}}` : escapeBib(author);
+  return {
+    citation: `${citeTitle.replace(/\.$/, '')}. melanocortin.com, ${year}. ${canonical.href}`,
+    bibtex: [
+      `@misc{melanocortin-${citeKey}-${year},`,
+      `  author = {${bibAuthor}},`,
+      `  title = {{${escapeBib(citeTitle)}}},`,
+      `  year = {${year}},`,
+      `  howpublished = {melanocortin.com},`,
+      `  url = {${canonical.href}}`,
+      '}',
+    ].join('\n'),
+  };
+};
+const generated = pageCitation(title, key);
+const citation = citationProp ?? generated.citation;
+const bibtex = bibtexProp ?? generated.bibtex;
+const citeHref = permalink ?? canonical.href;
+const record = recordTitle ? pageCitation(recordTitle, key + '-record') : undefined;
+const summary = citeLabel ?? (visualization ? 'Cite this visualization' : 'Cite this page');
 ---
 
 <div class="ui-sans mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs tracking-wide text-[var(--text-muted)]">
@@ -36,8 +53,8 @@ const bibtex = [
   </>}
   <span class="text-[var(--accent)]" aria-hidden="true">·</span>
   <details data-page-citation class="basis-auto">
-    <summary class="cursor-pointer text-[var(--accent-strong)]">{visualization ? 'Cite this visualization' : 'Cite this page'}</summary>
-    <a class="mt-2 block break-all underline" href={canonical.href}>Permalink · {canonical.href}</a>
+    <summary class="cursor-pointer text-[var(--accent-strong)]">{summary}</summary>
+    <a class="mt-2 block break-all underline" href={citeHref}>Permalink · {citeHref}</a>
     <div class="mt-2 flex flex-wrap gap-3 [&_button]:min-h-7 [&_button]:underline">
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="plain">Copy citation</button>
       <button hidden type="button" class="quiet cursor-pointer" data-citation-target="bibtex">Copy BibTeX</button>
@@ -48,4 +65,18 @@ const bibtex = [
     <textarea readonly data-citation-format="bibtex" aria-label="BibTeX citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{bibtex}</textarea>
     <p role="status" class="mt-1"></p>
   </details>
+  {record && <>
+    <span class="text-[var(--accent)]" aria-hidden="true">·</span>
+    <details data-page-citation class="basis-auto">
+      <summary class="cursor-pointer text-[var(--accent-strong)]">Cite this record</summary>
+      <a class="mt-2 block break-all underline" href={canonical.href}>Permalink · {canonical.href}</a>
+      <div class="mt-2 flex flex-wrap gap-3 [&_button]:min-h-7 [&_button]:underline">
+        <button hidden type="button" class="quiet cursor-pointer" data-citation-target="plain">Copy citation</button>
+        <button hidden type="button" class="quiet cursor-pointer" data-citation-target="bibtex">Copy BibTeX</button>
+      </div>
+      <textarea readonly data-citation-format="plain" aria-label="Record citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{record.citation}</textarea>
+      <textarea readonly data-citation-format="bibtex" aria-label="Record BibTeX citation" class="mt-2 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">{record.bibtex}</textarea>
+      <p role="status" class="mt-1"></p>
+    </details>
+  </>}
 </div>
