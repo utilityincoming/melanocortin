@@ -55,6 +55,8 @@ const MASS_EDITS = {
     '#198/#199 rewrote descriptions and removed key-takeaway blocks on about 80 pages.',
   '17f494feadb68f18302af156af72024647e2c1e2':
     '#208 rewrote titles and descriptions and added question guides on 24 condition articles.',
+  e71f4af389fa658c6411335252a02ce7f7251552:
+    '#235 changed the default citation, its "Cite this paper" / "Cite this record" labels and the citation note on every literature record page (304 URLs).',
 };
 const COLLAPSE_SHARE = 0.4;
 const COMMIT_SHARE = 0.05;
