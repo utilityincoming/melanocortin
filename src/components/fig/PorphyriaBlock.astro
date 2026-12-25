@@ -11,7 +11,7 @@ import { direction, chevron } from '../../lib/figure';
 ---
 
 <svg
-  class="figure-diagram pb-fig"
+  class="figure-diagram pb-fig pb-wide"
   viewBox="0 0 640 372"
   role="img"
   aria-labelledby="pb-t pb-d"
@@ -97,6 +97,75 @@ import { direction, chevron } from '../../lib/figure';
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram pb-fig pb-narrow"
+  viewBox="0 0 320 784"
+  role="img"
+  aria-labelledby="pb-t-n pb-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="pb-t-n">Heme production and light sensitivity in EPP</title>
+  <desc id="pb-d-n"
+    >Reduced ferrochelatase activity slows the conversion of protoporphyrin IX
+    (PPIX) to heme. PPIX accumulates in the skin, where it absorbs light and
+    transfers energy to oxygen. Reactive oxygen can damage tissue and cause
+    burning pain. MC1R activation increases eumelanin, which absorbs some of
+    the light before it reaches PPIX.</desc
+  >
+  <text x="12" y="26" class="act">1. Reduced enzyme activity slows</text>
+  <text x="12" y="44" class="act">the final step</text>
+  <rect class="card" x="40" y="58" width="240" height="58" rx="10" />
+  <text x="160" y="82" text-anchor="middle" class="card-t">Heme synthesis</text>
+  <text x="160" y="102" text-anchor="middle" class="sub">glycine → · · · →</text>
+  <path class="flow" d="M160 116 V142" marker-end="url(#pb-arr-n)" />
+  <rect class="card hot" x="40" y="144" width="240" height="76" rx="10" />
+  <text x="160" y="170" text-anchor="middle" class="rec hot-t">Protoporphyrin IX</text>
+  <text x="160" y="190" text-anchor="middle" class="sub">(PPIX)</text>
+  <text x="160" y="208" text-anchor="middle" class="sub">accumulates</text>
+  <path class="flow weak" d="M160 220 V276" marker-end="url(#pb-arr-weak-n)" />
+  <text x="174" y="244" class="enz">ferrochelatase</text>
+  <text x="174" y="262" class="enz-sub">+ iron</text>
+  <rect class="card dim" x="40" y="278" width="240" height="48" rx="10" />
+  <text x="160" y="308" text-anchor="middle" class="rec dim-t">Heme</text>
+
+  <text x="12" y="362" class="act">2. Light triggers a reaction in</text>
+  <text x="12" y="380" class="act">the skin</text>
+  <rect class="card hot" x="40" y="394" width="240" height="58" rx="10" />
+  <text x="160" y="418" text-anchor="middle" class="card-t hot-t">PPIX in skin</text>
+  <text x="160" y="438" text-anchor="middle" class="sub">dermal capillaries</text>
+  <path class="flow" d="M160 452 V478" marker-end="url(#pb-arr-n)" />
+  <rect class="card" x="40" y="480" width="240" height="58" rx="10" />
+  <text x="160" y="504" text-anchor="middle" class="card-t">Visible light</text>
+  <text x="160" y="524" text-anchor="middle" class="sub">+ oxygen</text>
+  <path class="flow" d="M160 538 V564" marker-end="url(#pb-arr-n)" />
+  <rect class="card hot" x="40" y="566" width="240" height="58" rx="10" />
+  <text x="160" y="590" text-anchor="middle" class="rec hot-t">Reactive oxygen</text>
+  <text x="160" y="610" text-anchor="middle" class="sub">burning pain</text>
+
+  <rect class="shield" x="12" y="652" width="296" height="120" rx="12" />
+  <text x="28" y="678" class="act accent">3. How skin pigment can help</text>
+  <text x="28" y="700" class="shield-line">MC1R activation → more eumelanin →</text>
+  <text x="28" y="718" class="shield-line">less light reaches PPIX</text>
+  <text x="28" y="740" class="shield-sub">Ferrochelatase activity remains</text>
+  <text x="28" y="757" class="shield-sub">reduced.</text>
+  <!-- up the left edge to the light step it intercepts -->
+  <path class="intercept" d="M24 652 V509 H32" marker-end="url(#pb-arr-accent-n)" />
+
+  <defs>
+    <marker id="pb-arr-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--border-strong, var(--text-muted))" />
+    </marker>
+    <marker id="pb-arr-weak-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--text-muted)" opacity="0.5" />
+    </marker>
+    <marker id="pb-arr-accent-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .pb-fig {
     overflow: visible;
@@ -121,4 +190,18 @@ import { direction, chevron } from '../../lib/figure';
   .shield-line { font-size: 12px; fill: var(--text); }
   .shield-sub { font-size: 10.5px; fill: var(--text-muted); }
   .intercept { fill: none; stroke: var(--accent); stroke-width: 1.75; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .pb-narrow .act { font-size: 14px; }
+  .pb-narrow .rec { font-size: 16px; }
+  .pb-narrow .card-t { font-size: 15px; }
+  .pb-narrow .sub,
+  .pb-narrow .enz,
+  .pb-narrow .enz-sub,
+  .pb-narrow .shield-line,
+  .pb-narrow .shield-sub { font-size: 13px; }
+  .pb-narrow { display: none; }
+  @media (width < 48rem) {
+    .pb-wide { display: none; }
+    .pb-narrow { display: block; }
+  }
 </style>
