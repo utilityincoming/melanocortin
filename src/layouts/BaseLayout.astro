@@ -32,6 +32,8 @@ interface Props {
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
   /** Missing pages should not be indexed. */
   noindex?: boolean;
+  /** Article authors when they differ from the page byline, as on literature records. */
+  articleAuthors?: Array<{ '@type': 'Person' | 'Organization'; name: string }>;
 }
 
 const {
@@ -42,6 +44,7 @@ const {
   headline = title,
   about = [],
   noindex = false,
+  articleAuthors,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://melanocortin.com');
@@ -166,7 +169,7 @@ if (isArticle) {
     image: ogImage.href,
     datePublished: precisePublished,
     dateModified: preciseModified,
-    author: authorEntity,
+    author: articleAuthors?.length ? articleAuthors : authorEntity,
     publisher: { '@id': orgId },
     about: medicalTopics,
   });

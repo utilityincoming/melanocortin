@@ -107,7 +107,10 @@ const bibEscape = (value: string) =>
   value.replace(/[\\{}&%$#_^~]/g, (c) =>
     c === '\\' ? '\\textbackslash{}' : c === '^' ? '\\^{}' : c === '~' ? '\\~{}' : '\\' + c);
 
-const isPerson = (name: string) => /^[\p{Lu}][\p{L}'’ -]*\s[\p{Lu}]{1,4}$/u.test(name);
+/** Store names are "Surname INITIALS". A leading all-caps token such as "US FDA" is an organization. */
+export const isPerson = (name: string) =>
+  /^[\p{Lu}][\p{L}'’ -]*\s[\p{Lu}]{1,4}$/u.test(name) &&
+  !name.split(/\s+/).slice(0, -1).some((part) => part.length >= 2 && part === part.toLocaleUpperCase());
 
 /** One BibTeX entry. Organizations are braced so they are not split into names. */
 export function toBibtex(row: ExportRow, recordUrl: string): string {

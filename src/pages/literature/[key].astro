@@ -11,7 +11,7 @@ import { evidence } from '../../data/evidence';
 import { serializeJsonLd } from '../../lib/editorial';
 import {
   citationsOf, compoundChip, conditionChip, receptorChip, recordTitles, recordUrl,
-  kindName, plainCitation, bibtexOf, SITE,
+  kindName, plainCitation, bibtexOf, schemaAuthors, SITE,
 } from '../../lib/literature-pages';
 
 export function getStaticPaths() {
@@ -44,7 +44,7 @@ const work = {
   '@id': recordUrl(r.key) + '#work',
   name: title,
   headline: title.length > 110 ? title.slice(0, 109) + '…' : title,
-  author: r.authors.filter((a) => a !== 'et al.').slice(0, 12).map((name) => ({ '@type': /\s[A-Z]{1,4}$/.test(name) ? 'Person' : 'Organization', name })),
+  author: schemaAuthors(r.authors),
   datePublished: String(r.year),
   isPartOf: { '@type': 'Periodical', name: r.source },
   ...(r.volume ? { volumeNumber: r.volume } : {}),
@@ -67,6 +67,12 @@ const work = {
   description={description}
   updated={r.verified.slice(0, 4)}
   about={[{ name: title, type: 'ScholarlyArticle', sameAs }]}
+  citation={plainCitation(r)}
+  bibtex={bibtexOf(r)}
+  citeLabel="Cite this paper"
+  permalink={r.url}
+  recordTitle={`Literature record: ${title}`}
+  articleAuthors={schemaAuthors(r.authors)}
 >
   <Takeaways items={[
     [`/methodology#${r.grade}`, 'How grades work', `Graded ${gradeShort}: ${gradeLimits}`],
@@ -99,7 +105,7 @@ const work = {
   </ol>
 
   <h2>Cite this paper</h2>
-  <p>Plain text and BibTeX for the cited work. To cite this record page instead, use “Cite this page” above.</p>
+  <p>Plain text and BibTeX for the cited work. The same citation is the default under the title. To cite this record page, use “Cite this record”.</p>
   <label class="lit-cite-label" for="cite-plain">Plain citation</label>
   <textarea id="cite-plain" readonly rows="4" data-citation-format="plain">{plainCitation(r)}</textarea>
   <label class="lit-cite-label" for="cite-bibtex">BibTeX</label>

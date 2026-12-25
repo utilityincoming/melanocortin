@@ -45,6 +45,7 @@ type ReferenceRecord = {
 - `kind` follows from `grade` (`KIND_OF_GRADE` in `src/lib/literature.ts`); the guard checks they agree.
 - `url` is the record's canonical link. Pages keep linking to whatever they linked before.
 - `verified` means identity and metadata were checked against the pages that cite the work, not that anyone re-reviewed the source. Record pages say so.
+- The default citation on a record page is the cited work. “Cite this record” cites the melanocortin.com page under a title that names it as a record.
 - `CompoundId` and `ConditionId` are declared in `references.ts` because the repo had no such unions; they list the ids in `compounds.ts` and the dedicated condition pages.
 - Tags come from the citing pages (a work cited on `/receptors/mc4r` gets `MC4R`) plus receptor and compound names in the title. A broad review cited on every receptor page carries all five.
 
@@ -88,7 +89,7 @@ Compare the returned title, journal and publication year with the paper before c
 | --- | --- | --- |
 | `/literature` | yes | itself |
 | `/literature?...` (any filter parameter) | no: `X-Robots-Tag: noindex, follow` from `vercel.json` | `/literature` |
-| `/literature/<key>` | yes, `ScholarlyArticle` JSON-LD | itself |
+| `/literature/<key>` | yes, `ScholarlyArticle` JSON-LD for the work; the page `Article` uses the work's authors | itself |
 | `/literature/letter/<a-z>` | yes | itself |
 | `/literature/view/<slug>` | yes | itself |
 | `*.csv`, `*.bib` | not in the sitemap | served as `text/csv` and `application/x-bibtex` |

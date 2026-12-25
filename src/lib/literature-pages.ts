@@ -7,7 +7,7 @@ import { CONDITIONS } from '../data/conditions';
 import { receptors } from '../data/receptors';
 import { PAGES } from '../data/related';
 import { evidence } from '../data/evidence';
-import { KIND_LABEL, toBibtex, toCsv, type ExportRow } from './literature';
+import { KIND_LABEL, isPerson, toBibtex, toCsv, type ExportRow } from './literature';
 import { byStrength } from './literature-filter';
 
 export const SITE = 'https://melanocortin.com';
@@ -61,9 +61,17 @@ export const plainCitation = (r: ReferenceRecord) => {
   const authors = r.authors.length > 3 && !r.authors.includes('et al.') ? r.authors.slice(0, 3).join(', ') + ', et al.' : r.authors.join(', ');
   const where = [r.source, r.year + (r.volume ? ';' + r.volume : '') + (r.pages ? ':' + r.pages : '')].join('. ');
   const ids = [r.doi && 'doi:' + r.doi, r.pmid && 'PMID: ' + r.pmid, r.pmcid && r.pmcid].filter(Boolean).join('. ');
-  return `${authors}. ${trim(r.title)}. ${where}.${ids ? ' ' + ids + '.' : ''} ${r.url}`;
+  return `${authors.replace(/\.$/, '')}. ${trim(r.title)}. ${where}.${ids ? ' ' + ids + '.' : ''} ${r.url}`;
 };
 export const bibtexOf = (r: ReferenceRecord) => toBibtex(r, recordUrl(r.key));
+
+/** Named authors for JSON-LD. "et al." is a citation convention, not a person. */
+export function schemaAuthors(authors: string[]) {
+  return authors
+    .filter((a) => a !== 'et al.')
+    .slice(0, 12)
+    .map((name) => ({ '@type': isPerson(name) ? 'Person' as const : 'Organization' as const, name }));
+}
 
 export function bibtexFile(records: ReferenceRecord[], title: string): string {
   return `% ${title}\n% melanocortin.com literature export. Content CC BY 4.0. Generated at build.\n% ${records.length} records. Record pages: ${SITE}/literature\n\n` +
