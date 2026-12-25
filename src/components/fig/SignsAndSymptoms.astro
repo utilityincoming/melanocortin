@@ -1,5 +1,5 @@
 <svg
-  class="figure-diagram sas-fig"
+  class="figure-diagram sas-fig sas-wide"
   viewBox="0 0 640 300"
   role="img"
   aria-labelledby="sas-t sas-d"
@@ -41,6 +41,55 @@
   <text x="20" y="278" class="line hot-t">The planned unadjusted analyses found no significant difference on either endpoint.</text>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram sas-fig sas-narrow"
+  viewBox="0 0 320 618"
+  role="img"
+  aria-labelledby="sas-t-n sas-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="sas-t-n">Signs and symptoms: what the Phase 3 MELODY-1 trial of PL-9643 did and did not show</title>
+  <desc id="sas-d-n"
+    >Neither pain nor staining reached significance in the planned unadjusted analyses. After adjustment for age and sex, only pain reached significance.</desc
+  >
+  <text x="12" y="26" class="row">MELODY-1 · 575 patients · 12 weeks</text>
+  <rect class="card hot" x="12" y="40" width="296" height="186" rx="12" />
+  <text x="160" y="66" text-anchor="middle" class="head hot-t">SYMPTOMS</text>
+  <text x="160" y="86" text-anchor="middle" class="sub">what the patient feels</text>
+  <circle class="dot ok" cx="32" cy="110" r="6" />
+  <text x="46" y="114" class="line">ocular pain · co-primary outcome</text>
+  <circle class="dot no" cx="32" cy="136" r="6" />
+  <text x="46" y="140" class="line">unadjusted · not significant</text>
+  <circle class="dot ok" cx="32" cy="162" r="6" />
+  <text x="46" y="166" class="line">adjusted for age and sex ·</text>
+  <text x="46" y="183" class="line">p &lt; 0.025</text>
+  <text x="160" y="212" text-anchor="middle" class="tag">result depends on adjustment</text>
+
+  <rect class="card" x="12" y="242" width="296" height="220" rx="12" />
+  <text x="160" y="268" text-anchor="middle" class="head">SIGNS</text>
+  <text x="160" y="288" text-anchor="middle" class="sub">what the clinician measures</text>
+  <circle class="dot no" cx="32" cy="312" r="6" />
+  <text x="46" y="316" class="line">conjunctival staining · co-primary ·</text>
+  <text x="46" y="333" class="line"><tspan class="no-t">not met</tspan></text>
+  <circle class="dot no" cx="32" cy="355" r="6" />
+  <text x="46" y="359" class="line">secondary signs · trended, not</text>
+  <text x="46" y="376" class="line">significant</text>
+  <circle class="dot open" cx="32" cy="398" r="6" />
+  <text x="46" y="402" class="line">adjustment did not change the</text>
+  <text x="46" y="419" class="line">conclusion</text>
+  <text x="160" y="448" text-anchor="middle" class="tag">no significant difference</text>
+
+  <line class="divider" x1="12" y1="480" x2="308" y2="480" />
+  <text x="12" y="504" class="line">Treatment-related ocular adverse</text>
+  <text x="12" y="522" class="line">events · 16/288 on PL-9643 and 18/287</text>
+  <text x="12" y="540" class="line">on vehicle.</text>
+  <text x="12" y="568" class="line hot-t">The planned unadjusted analyses</text>
+  <text x="12" y="586" class="line hot-t">found no significant difference on</text>
+  <text x="12" y="604" class="line hot-t">either endpoint.</text>
+</svg>
+
 <style>
   .sas-fig {
     overflow: visible;
@@ -61,4 +110,15 @@
   .dot.no { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
   .dot.open { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 2 2; }
   .divider { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .sas-narrow .head { font-size: 15px; }
+  .sas-narrow .row,
+  .sas-narrow .line,
+  .sas-narrow .sub,
+  .sas-narrow .tag { font-size: 13px; }
+  .sas-narrow { display: none; }
+  @media (width < 48rem) {
+    .sas-wide { display: none; }
+    .sas-narrow { display: block; }
+  }
 </style>

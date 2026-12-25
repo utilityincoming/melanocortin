@@ -85,6 +85,57 @@ async function checkTissueControls(page) {
   assert.notEqual(after, before.trim(), 'The tissue note should change with the selection');
 }
 
+// A figure drawn wide for desktop may carry a phone layout: a second SVG
+// classed <prefix>-narrow beside the <prefix>-wide one, shown below 48rem.
+// At 320px the phone layout must be the one showing, carry the same words,
+// keep every label inside or clear of each box and circle, and render no
+// label under PHONE_MIN_PX on screen.
+const PHONE_MIN_PX = 10.5;
+async function checkPhoneLayout(svg) {
+  return svg.evaluate((narrow, min) => {
+    const issues = [];
+    const prefix = [...narrow.classList].find((c) => c.endsWith('-narrow')).slice(0, -'-narrow'.length);
+    const wide = narrow.ownerDocument.querySelector(`svg.${prefix}-wide`);
+    if (!wide) return [`${prefix}-narrow has no ${prefix}-wide counterpart`];
+    if (wide.checkVisibility()) issues.push(`${prefix}-wide still showing beside its phone layout`);
+    const words = (figure) => [...figure.querySelectorAll('text')].map((t) => t.textContent).join(' ')
+      .replace(/·/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+    if (words(wide) !== words(narrow)) issues.push(`${prefix}-narrow words differ from ${prefix}-wide`);
+    const scale = narrow.getBoundingClientRect().width / narrow.viewBox.baseVal.width;
+    // The drawing area is the box minus padding: text past it spills out of
+    // the viewBox, which overflow: visible hides from the clipping check.
+    const box = narrow.getBoundingClientRect();
+    const pad = getComputedStyle(narrow);
+    const area = {
+      left: box.left + parseFloat(pad.paddingLeft), right: box.right - parseFloat(pad.paddingRight),
+      top: box.top + parseFloat(pad.paddingTop), bottom: box.bottom - parseFloat(pad.paddingBottom),
+    };
+    const shapes = [...narrow.querySelectorAll('rect, circle')].map((el) => ({ el, box: el.getBoundingClientRect() }));
+    for (const { el, box: b } of shapes) {
+      if (b.left < area.left - 0.5 || b.right > area.right + 0.5 || b.top < area.top - 0.5 || b.bottom > area.bottom + 0.5) {
+        issues.push(`${el.tagName}.${el.getAttribute('class')} falls outside the drawing area`);
+      }
+    }
+    for (const text of narrow.querySelectorAll('text')) {
+      const t = text.getBoundingClientRect();
+      const px = parseFloat(getComputedStyle(text).fontSize) * scale;
+      if (px < min) issues.push(`"${text.textContent}" renders at ${px.toFixed(1)}px`);
+      if (t.left < area.left - 0.5 || t.right > area.right + 0.5 || t.top < area.top - 0.5 || t.bottom > area.bottom + 0.5) {
+        issues.push(`"${text.textContent}" falls outside the drawing area`);
+      }
+      for (const { el, box } of shapes) {
+        const across = Math.min(t.right, box.right) - Math.max(t.left, box.left);
+        const down = Math.min(t.bottom, box.bottom) - Math.max(t.top, box.top);
+        if (across <= 0.5 || down <= 0.5) continue;
+        const inside = t.left >= box.left + 1 && t.right <= box.right - 1 && t.top >= box.top && t.bottom <= box.bottom;
+        const markOnText = box.width < t.width && box.height < t.height;
+        if (!inside && !markOnText) issues.push(`"${text.textContent}" crosses the edge of ${el.tagName}.${el.getAttribute('class')}`);
+      }
+    }
+    return issues.map((issue) => `${prefix} phone layout: ${issue}`);
+  }, PHONE_MIN_PX);
+}
+
 async function underFloor(svg) {
   return svg.evaluate((figure, floor) => Array.from(figure.querySelectorAll('text'))
     .filter((element) => element.textContent.trim())
@@ -97,6 +148,7 @@ async function checkSiteLabels() {
   const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {};
   const found = {};
   const failures = [];
+  let phoneLayouts = 0;
   const page = await browser.newPage({ viewport: { width: 320, height: 850 }, reducedMotion: 'reduce' });
   for (const route of labelRoutes) {
     const response = await page.goto(new URL(route, baseURL).href);
@@ -104,6 +156,10 @@ async function checkSiteLabels() {
     await page.evaluate(() => document.fonts.ready);
     for (const svg of await page.locator('svg:visible').all()) {
       for (const issue of await checkLabels(svg)) failures.push(`${route} at 320px: ${issue}`);
+      if (await svg.evaluate((el) => [...el.classList].some((c) => c.endsWith('-narrow')))) {
+        phoneLayouts++;
+        for (const issue of await checkPhoneLayout(svg)) failures.push(`${route} at 320px: ${issue}`);
+      }
       for (const [text, size] of await underFloor(svg)) {
         const key = `${route} ${text}`;
         found[key] = Math.min(found[key] ?? Infinity, size);
@@ -111,6 +167,16 @@ async function checkSiteLabels() {
     }
   }
   await page.close();
+  // On desktop the wide drawing shows and the phone layout stays hidden.
+  const desktop = await browser.newPage({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
+  for (const route of labelRoutes) {
+    const file = new URL(`../dist${route.replace(/\/?$/, '/')}index.html`, import.meta.url);
+    if (!/-narrow[\s"]/.test(readFileSync(file, 'utf8'))) continue;
+    await desktop.goto(new URL(route, baseURL).href);
+    const showing = await desktop.locator('svg[class*="-narrow"]:visible').count();
+    if (showing) failures.push(`${route} at 1280px: ${showing} phone layout(s) showing`);
+  }
+  await desktop.close();
   const sorted = Object.fromEntries(Object.entries(found).sort(([a], [b]) => a.localeCompare(b)));
   if (updateBaseline) {
     writeFileSync(BASELINE, JSON.stringify(sorted, null, 2) + '\n');
@@ -121,7 +187,7 @@ async function checkSiteLabels() {
     }
   }
   const pages = new Set(Object.keys(sorted).map((key) => key.split(' ')[0]));
-  console.log(`Labels: ${labelRoutes.length} pages with SVG text checked at 320px; ` +
+  console.log(`Labels: ${labelRoutes.length} pages with SVG text checked at 320px, ${phoneLayouts} phone layouts; ` +
     `${Object.keys(sorted).length} distinct labels on ${pages.size} pages below ${LABEL_FLOOR} viewBox units ` +
     `(${Object.keys(baseline).length} recorded${updateBaseline ? ', rewritten' : ''}); ${failures.length} failures.`);
   assert.deepEqual(failures, [], 'Figure labels');

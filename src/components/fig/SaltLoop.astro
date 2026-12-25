@@ -10,7 +10,7 @@
 ---
 
 <svg
-  class="figure-diagram salt-fig"
+  class="figure-diagram salt-fig salt-wide"
   viewBox="0 0 640 300"
   role="img"
   aria-labelledby="salt-t salt-d"
@@ -83,6 +83,73 @@
   <text x="20" y="292" class="line">Separately: γ-MSH injected into the brain raises blood pressure — via an amiloride-sensitive channel, not MC3R.</text>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram salt-fig salt-narrow"
+  viewBox="0 0 320 772"
+  role="img"
+  aria-labelledby="salt-t-n salt-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="salt-t-n">The salt loop: how γ-MSH and MC3R defend blood pressure on a high-sodium diet</title>
+  <desc id="salt-d-n"
+    >A four-step loop. A high-sodium diet raises pituitary γ-MSH production;
+    γ-MSH rises in the blood; it acts through MC3R, by a route that appears to
+    run through the nervous system rather than the kidney itself; sodium
+    excretion rises, and blood pressure stays normal. Beneath the loop, three
+    ways of breaking it — deleting MC3R, deleting the enzyme PC2 that makes
+    γ-MSH, or blocking MC3R with an antagonist — all produce salt-sensitive
+    hypertension in rodents. A side panel notes that γ-MSH injected into the
+    brain raises blood pressure through an amiloride-sensitive sodium channel,
+    independent of MC3R.</desc
+  >
+  <rect class="card" x="12" y="12" width="252" height="58" rx="12" />
+  <text x="138" y="36" text-anchor="middle" class="head">High-sodium diet</text>
+  <text x="138" y="56" text-anchor="middle" class="sub">the challenge</text>
+  <path class="branch hot" d="M138 70 L138 100" />
+  <polygon class="arrow" points="133,92 143,92 138,100" />
+  <rect class="card hot" x="12" y="100" width="252" height="58" rx="12" />
+  <text x="138" y="124" text-anchor="middle" class="head hot-t">Pituitary γ-MSH ↑</text>
+  <text x="138" y="144" text-anchor="middle" class="sub">POMC → PC2 → γ-MSH</text>
+  <path class="branch hot" d="M138 158 L138 188" />
+  <polygon class="arrow" points="133,180 143,180 138,188" />
+  <rect class="card hot" x="12" y="188" width="252" height="58" rx="12" />
+  <text x="138" y="212" text-anchor="middle" class="head hot-t">MC3R</text>
+  <text x="138" y="232" text-anchor="middle" class="sub">likely via neural routes</text>
+  <path class="branch hot" d="M138 246 L138 276" />
+  <polygon class="arrow" points="133,268 143,268 138,276" />
+  <rect class="card" x="12" y="276" width="252" height="58" rx="12" />
+  <text x="138" y="300" text-anchor="middle" class="head">Na⁺ out</text>
+  <text x="138" y="320" text-anchor="middle" class="sub">natriuresis</text>
+  <!-- return: Na out → blood pressure steady → back to the start -->
+  <path class="branch" d="M264 305 H294 V41 H272" />
+  <polygon class="arrow dimfill" points="272,36 272,46 264,41" />
+  <text x="12" y="358" class="tag">blood pressure stays normal —</text>
+  <text x="12" y="375" class="tag">the loop closes</text>
+
+  <text x="12" y="412" class="head">Break any link and the same diet</text>
+  <text x="12" y="430" class="head">raises blood pressure</text>
+  <rect class="card dim" x="12" y="444" width="296" height="50" rx="10" />
+  <text x="160" y="465" text-anchor="middle" class="line">no MC3R</text>
+  <text x="160" y="484" text-anchor="middle" class="mini">Mc3r-knockout mouse</text>
+  <rect class="card dim" x="12" y="504" width="296" height="50" rx="10" />
+  <text x="160" y="525" text-anchor="middle" class="line">no γ-MSH</text>
+  <text x="160" y="544" text-anchor="middle" class="mini">PC2-knockout mouse</text>
+  <rect class="card dim" x="12" y="564" width="296" height="50" rx="10" />
+  <text x="160" y="585" text-anchor="middle" class="line">MC3R blocked</text>
+  <text x="160" y="604" text-anchor="middle" class="mini">antagonist-treated rat</text>
+  <path class="branch" d="M160 614 L160 640" />
+  <polygon class="arrow dimfill" points="155,632 165,632 160,640" />
+  <rect class="card warn" x="12" y="640" width="296" height="36" rx="10" />
+  <text x="160" y="663" text-anchor="middle" class="head">salt-sensitive hypertension</text>
+
+  <text x="12" y="704" class="line">Separately: γ-MSH injected into the</text>
+  <text x="12" y="722" class="line">brain raises blood pressure — via an</text>
+  <text x="12" y="740" class="line">amiloride-sensitive channel, not</text>
+  <text x="12" y="758" class="line">MC3R.</text>
+</svg>
+
 <style>
   .salt-fig {
     overflow: visible;
@@ -102,4 +169,15 @@
   .branch.hot { stroke: var(--accent); stroke-width: 2; opacity: 0.6; }
   .arrow { fill: var(--accent); opacity: 0.6; }
   .arrow.dimfill { fill: var(--border); opacity: 1; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .salt-narrow .head { font-size: 15px; }
+  .salt-narrow .line,
+  .salt-narrow .sub,
+  .salt-narrow .mini,
+  .salt-narrow .tag { font-size: 13px; }
+  .salt-narrow { display: none; }
+  @media (width < 48rem) {
+    .salt-wide { display: none; }
+    .salt-narrow { display: block; }
+  }
 </style>

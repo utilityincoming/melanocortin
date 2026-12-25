@@ -7,7 +7,7 @@
 ---
 
 <svg
-  class="figure-diagram osj-fig"
+  class="figure-diagram osj-fig osj-wide"
   viewBox="0 0 640 300"
   role="img"
   aria-labelledby="osj-t osj-d"
@@ -47,6 +47,45 @@
   <text x="420" y="266" class="line">meal timing</text>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram osj-fig osj-narrow"
+  viewBox="0 0 320 370"
+  role="img"
+  aria-labelledby="osj-t-n osj-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="osj-t-n">One melanocortin signal, two receptors, two jobs</title>
+  <desc id="osj-d-n"
+    >A single melanocortin signal — alpha-MSH released from POMC neurons and
+    opposed by AgRP — reaches the hypothalamus and divides between two receptors.
+    MC4R sets how much energy the body acquires, controlling appetite and intake.
+    MC3R governs how that energy is spent: energy partitioning, the tempo of
+    growth and puberty, and the timing of meals.</desc
+  >
+  <rect class="card src" x="12" y="12" width="296" height="84" rx="12" />
+  <text x="160" y="40" text-anchor="middle" class="card-t">The melanocortin signal</text>
+  <text x="160" y="62" text-anchor="middle" class="sub">α-MSH from POMC</text>
+  <text x="160" y="80" text-anchor="middle" class="sub">AgRP opposes it</text>
+
+  <!-- branches run down the left edge to each receptor -->
+  <path class="branch hot" d="M28 96 V294 H52" />
+  <path class="branch" d="M40 96 V166 H52" />
+
+  <rect class="card" x="52" y="124" width="256" height="84" rx="12" />
+  <text x="68" y="150" class="rec">MC4R</text>
+  <text x="68" y="172" class="head">How much to acquire</text>
+  <text x="68" y="193" class="line">appetite · food intake</text>
+
+  <rect class="card hot" x="52" y="232" width="256" height="124" rx="12" />
+  <text x="68" y="258" class="rec hot-t">MC3R</text>
+  <text x="68" y="280" class="head hot-t">How to spend it</text>
+  <text x="68" y="301" class="line">energy partitioning</text>
+  <text x="68" y="319" class="line">growth &amp; puberty tempo</text>
+  <text x="68" y="337" class="line">meal timing</text>
+</svg>
+
 <style>
   .osj-fig {
     overflow: visible;
@@ -64,4 +103,15 @@
   .sub { font-size: 10.5px; fill: var(--text-muted); }
   .branch { fill: none; stroke: var(--border); stroke-width: 2; }
   .branch.hot { stroke: var(--accent); stroke-width: 2; opacity: 0.6; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .osj-narrow .card-t { font-size: 15px; }
+  .osj-narrow .rec { font-size: 18px; }
+  .osj-narrow .head { font-size: 14px; }
+  .osj-narrow .line,
+  .osj-narrow .sub { font-size: 13px; }
+  .osj-narrow { display: none; }
+  @media (width < 48rem) {
+    .osj-wide { display: none; }
+    .osj-narrow { display: block; }
+  }
 </style>

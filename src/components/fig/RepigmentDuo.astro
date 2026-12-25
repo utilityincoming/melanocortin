@@ -11,7 +11,7 @@ import { direction, chevron } from '../../lib/figure';
 ---
 
 <svg
-  class="figure-diagram rd-fig"
+  class="figure-diagram rd-fig rd-wide"
   viewBox="0 0 640 262"
   role="img"
   aria-labelledby="rd-t rd-d"
@@ -66,6 +66,57 @@ import { direction, chevron } from '../../lib/figure';
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram rd-fig rd-narrow"
+  viewBox="0 0 320 504"
+  role="img"
+  aria-labelledby="rd-t-n rd-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="rd-t-n">Why vitiligo repigmentation needs two steps together</title>
+  <desc id="rd-d-n"
+    >Repigmenting a vitiligo patch takes two steps in sequence. First, narrowband
+    UVB phototherapy mobilizes melanocyte precursor cells out of their reservoir
+    in the hair follicle and prompts them to migrate into the depigmented skin.
+    Second, afamelanotide, an MC1R agonist, drives those melanocytes to multiply
+    and make pigment. One step supplies the cells; the other switches them on, so
+    the two are used together rather than one instead of the other.</desc
+  >
+  <rect class="card miss" x="12" y="12" width="296" height="78" rx="11" />
+  <text x="160" y="40" text-anchor="middle" class="card-t miss-t">White patch</text>
+  <text x="160" y="60" text-anchor="middle" class="sub">melanocytes lost —</text>
+  <text x="160" y="78" text-anchor="middle" class="sub">no pigment cells</text>
+  <path class="flow" d="M160 90 V118" marker-end="url(#rd-arr-n)" />
+  <rect class="card" x="12" y="120" width="296" height="114" rx="11" />
+  <text x="160" y="146" text-anchor="middle" class="card-t">Step 1 · NB-UVB</text>
+  <text x="160" y="168" text-anchor="middle" class="sub">mobilizes melanocyte</text>
+  <text x="160" y="186" text-anchor="middle" class="sub">precursors from the</text>
+  <text x="160" y="204" text-anchor="middle" class="sub">hair-follicle reservoir</text>
+  <text x="160" y="224" text-anchor="middle" class="tag">supplies the cells</text>
+  <path class="flow accent-flow" d="M160 234 V262" marker-end="url(#rd-arr-a-n)" />
+  <rect class="card accent" x="12" y="264" width="296" height="114" rx="11" />
+  <text x="160" y="290" text-anchor="middle" class="card-t accent-t">Step 2 · afamelanotide</text>
+  <text x="160" y="312" text-anchor="middle" class="sub">MC1R agonist drives</text>
+  <text x="160" y="330" text-anchor="middle" class="sub">them to multiply</text>
+  <text x="160" y="348" text-anchor="middle" class="sub">and make pigment</text>
+  <text x="160" y="368" text-anchor="middle" class="tag accent-t">switches them on</text>
+  <rect class="band" x="12" y="398" width="296" height="94" rx="12" />
+  <text x="28" y="422" class="band-t">Neither step repigments alone: NB-UVB</text>
+  <text x="28" y="440" class="band-t">brings the cells, the MC1R agonist</text>
+  <text x="28" y="458" class="band-t">lights them up. That is why the two</text>
+  <text x="28" y="476" class="band-t">are given together.</text>
+  <defs>
+    <marker id="rd-arr-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--text-muted)" />
+    </marker>
+    <marker id="rd-arr-a-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .rd-fig {
     overflow: visible;
@@ -84,4 +135,14 @@ import { direction, chevron } from '../../lib/figure';
   .flow.accent-flow { stroke: var(--accent); }
   .band { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
   .band-t { font-size: 11px; fill: var(--text); }
+  /* Phone layout: larger type in the 320-unit column. */
+  .rd-narrow .card-t { font-size: 16px; }
+  .rd-narrow .sub,
+  .rd-narrow .tag,
+  .rd-narrow .band-t { font-size: 13px; }
+  .rd-narrow { display: none; }
+  @media (width < 48rem) {
+    .rd-wide { display: none; }
+    .rd-narrow { display: block; }
+  }
 </style>

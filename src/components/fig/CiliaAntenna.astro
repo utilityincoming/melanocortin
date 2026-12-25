@@ -11,7 +11,7 @@ import { direction, chevron } from '../../lib/figure';
 ---
 
 <svg
-  class="figure-diagram ca-fig"
+  class="figure-diagram ca-fig ca-wide"
   viewBox="0 0 640 300"
   role="img"
   aria-labelledby="ca-t ca-d"
@@ -74,6 +74,64 @@ import { direction, chevron } from '../../lib/figure';
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram ca-fig ca-narrow"
+  viewBox="0 0 320 632"
+  role="img"
+  aria-labelledby="ca-t-n ca-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="ca-t-n">Why Bardet–Biedl syndrome is a melanocortin disease</title>
+  <desc id="ca-d-n"
+    >Hypothalamic appetite neurons sense leptin and melanocortin signals through
+    receptors that must be positioned on the primary cilium, an antenna-like
+    projection. The BBSome complex delivers those receptors to the cilium. In a
+    healthy neuron the receptors reach the antenna and the signal is heard. In
+    Bardet-Biedl syndrome the BBSome is faulty, the receptors never reach the
+    cilium, and the leptin-melanocortin appetite signal is lost, so hunger runs
+    unchecked.</desc
+  >
+  <!-- healthy neuron -->
+  <text x="160" y="30" text-anchor="middle" class="col-h accent-t">Healthy</text>
+  <circle class="cell" cx="110" cy="190" r="66" />
+  <rect class="cilium accent-s" x="102" y="70" width="16" height="70" rx="8" />
+  <text x="140" y="92" class="anno">primary cilium</text>
+  <text x="140" y="110" class="anno-s">(the antenna)</text>
+  <circle class="rec accent-f" cx="110" cy="78" r="8" />
+  <circle class="rec accent-f" cx="110" cy="98" r="8" />
+  <text x="110" y="196" text-anchor="middle" class="cell-t">neuron</text>
+  <text x="110" y="216" text-anchor="middle" class="cell-s">signal heard</text>
+  <path class="ferry accent-st" d="M110 150 V120" marker-end="url(#ca-arr-a-n)" />
+  <text x="160" y="280" text-anchor="middle" class="foot accent-t">BBSome ferries MC4R + leptin</text>
+  <text x="160" y="298" text-anchor="middle" class="foot accent-t">receptors to the antenna</text>
+
+  <line class="div" x1="20" y1="318" x2="300" y2="318" />
+
+  <!-- Bardet–Biedl neuron -->
+  <text x="160" y="350" text-anchor="middle" class="col-h">Bardet–Biedl</text>
+  <circle class="cell" cx="110" cy="510" r="66" />
+  <rect class="cilium" x="102" y="390" width="16" height="70" rx="8" />
+  <text x="140" y="412" class="anno">antenna is bare</text>
+  <circle class="rec stuck" cx="90" cy="516" r="8" />
+  <circle class="rec stuck" cx="120" cy="524" r="8" />
+  <circle class="rec stuck" cx="106" cy="496" r="8" />
+  <text x="110" y="548" text-anchor="middle" class="cell-s">receptors</text>
+  <text x="110" y="564" text-anchor="middle" class="cell-s">stranded</text>
+  <path class="ferry broken" d="M110 470 V444" />
+  <line class="xmark" x1="102" y1="454" x2="118" y2="470" />
+  <line class="xmark" x1="118" y1="454" x2="102" y2="470" />
+  <text x="160" y="600" text-anchor="middle" class="foot">BBSome faulty → signal lost →</text>
+  <text x="160" y="618" text-anchor="middle" class="foot">hunger runs unchecked</text>
+
+  <defs>
+    <marker id="ca-arr-a-n" {...direction}>
+      <path class="figure-diagram-chevron" d={chevron} stroke="var(--accent)" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .ca-fig {
     overflow: visible;
@@ -98,4 +156,16 @@ import { direction, chevron } from '../../lib/figure';
   .ferry.broken { stroke: var(--text-muted); stroke-dasharray: 3 3; opacity: 0.6; }
   .xmark { stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
   .div { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 4; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .ca-narrow .col-h { font-size: 16px; }
+  .ca-narrow .cell-t { font-size: 15px; }
+  .ca-narrow .cell-s,
+  .ca-narrow .anno,
+  .ca-narrow .anno-s,
+  .ca-narrow .foot { font-size: 13px; }
+  .ca-narrow { display: none; }
+  @media (width < 48rem) {
+    .ca-wide { display: none; }
+    .ca-narrow { display: block; }
+  }
 </style>
