@@ -1,8 +1,6 @@
 /* First-paint rules: design tokens, body, skip link, site header and the hero
- * frame. This is the only copy. global.css imports it into the site
- * stylesheet, and src/lib/critical-css.ts inlines it in <head>, resolving the
- * @theme values it refers to. The build fails if the inlined block passes 3 KB,
- * so add only what the first screen needs. */
+ * frame. This is the only copy; global.css imports it, and every page carries
+ * the result inline (inlineStylesheets: 'always' in astro.config.mjs). */
 :root {
   --bg: light-dark(var(--color-ink-50), var(--color-ink-950));
   --bg-elevated: light-dark(#fffdf8, var(--color-ink-900));
