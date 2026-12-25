@@ -158,10 +158,12 @@ export default defineConfig({
   // Nothing here renders at request time, so static wins on TTFB, crawl
   // reliability, and cost. Web Analytics is loaded by BaseLayout, so the adapter needs no options.
   output: 'static',
-  // Styles ship as cached files: the shared sheet is /_astro/site.[hash].css
-  // and each page links the small sheets of the components it uses. Only
-  // src/styles/critical.css is inlined, by BaseLayout.
-  build: { inlineStylesheets: 'never' },
+  // Every page carries its CSS inline. Linked sheets block first paint on a
+  // cold visit: on check:performance's slow-4G profile three sheets put LCP at
+  // 1597-1920 ms against a 1500 ms budget; inline, the same pages measured
+  // 790-1000 ms. The cost is 8-11 KB (brotli) per later page that a cached
+  // sheet would have saved.
+  build: { inlineStylesheets: 'always' },
   adapter: vercel(),
   integrations: [
     mdx(),

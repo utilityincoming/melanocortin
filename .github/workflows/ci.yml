@@ -58,6 +58,13 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: npm run check:anchors
+      - name: Mobile performance budget (LCP and CLS on slow 4G)
+        # Lighthouse on four sample pages, devtools throttling. Linked
+        # stylesheets once pushed LCP past the 1500 ms budget unnoticed,
+        # because this check ran only by hand.
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run check:performance
       - name: Accessibility (axe-core + keyboard checks, every page, light and dark)
         # Uses the runner's preinstalled Chrome; no browser download.
         env:

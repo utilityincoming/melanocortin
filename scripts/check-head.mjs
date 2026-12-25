@@ -14,15 +14,15 @@
 //     differ from the inline scripts the build produced, so editing an inline
 //     script without updating the header fails here, not in readers' consoles.
 //
-//   - a page does not link /_astro/site.[hash].css, or carries the shared sheet
-//     inline. Only src/styles/critical.css belongs in <head> (3 KB at most).
+//   - a page links a stylesheet from /_astro/ or carries no inline CSS. Styles
+//     ship inline (inlineStylesheets: 'always'): a linked sheet blocks first
+//     paint on a cold visit, which put LCP over check:performance's budget.
 
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const DIR = 'dist';
 const VIEWPORT_BY = 2048;
-const CRITICAL_BY = 3072;
 // The theme bootstrap in BaseLayout and the is:inline module on /literature.
 const MAX_INLINE_SCRIPTS = 2;
 
@@ -38,9 +38,9 @@ for (const file of files) {
     if (end > VIEWPORT_BY) problems.push(`${file}: viewport meta ends at byte ${end} (limit ${VIEWPORT_BY})`);
   }
   const head = html.slice(0, html.indexOf('</head>'));
-  if (!/<link rel="stylesheet" href="\/_astro\/site\.[\w-]+\.css(\?dpl=[\w-]+)?">/.test(head)) problems.push(`${file}: shared stylesheet is not linked`);
-  const inlined = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].reduce((n, [, css]) => n + Buffer.byteLength(css), 0);
-  if (!inlined || inlined > CRITICAL_BY) problems.push(`${file}: ${inlined} bytes of inline CSS in <head> (expected 1 to ${CRITICAL_BY})`);
+  const linked = head.match(/<link\b[^>]*rel="stylesheet"[^>]*href="\/_astro\/[^"]+"/i);
+  if (linked) problems.push(`${file}: links a render-blocking stylesheet (${linked[0].match(/href="([^"]+)"/)[1]})`);
+  if (!/<style\b[^>]*>[^<]/i.test(head)) problems.push(`${file}: no inline CSS in <head>`);
   for (const s of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const [, attrs, body] = s;
     if (/\ssrc=/i.test(attrs) || /type=["']?application\/(ld\+)?json/i.test(attrs)) continue;
