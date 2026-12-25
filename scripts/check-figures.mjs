@@ -102,11 +102,27 @@ async function checkPhoneLayout(svg) {
       .replace(/·/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
     if (words(wide) !== words(narrow)) issues.push(`${prefix}-narrow words differ from ${prefix}-wide`);
     const scale = narrow.getBoundingClientRect().width / narrow.viewBox.baseVal.width;
+    // The drawing area is the box minus padding: text past it spills out of
+    // the viewBox, which overflow: visible hides from the clipping check.
+    const box = narrow.getBoundingClientRect();
+    const pad = getComputedStyle(narrow);
+    const area = {
+      left: box.left + parseFloat(pad.paddingLeft), right: box.right - parseFloat(pad.paddingRight),
+      top: box.top + parseFloat(pad.paddingTop), bottom: box.bottom - parseFloat(pad.paddingBottom),
+    };
     const shapes = [...narrow.querySelectorAll('rect, circle')].map((el) => ({ el, box: el.getBoundingClientRect() }));
+    for (const { el, box: b } of shapes) {
+      if (b.left < area.left - 0.5 || b.right > area.right + 0.5 || b.top < area.top - 0.5 || b.bottom > area.bottom + 0.5) {
+        issues.push(`${el.tagName}.${el.getAttribute('class')} falls outside the drawing area`);
+      }
+    }
     for (const text of narrow.querySelectorAll('text')) {
       const t = text.getBoundingClientRect();
       const px = parseFloat(getComputedStyle(text).fontSize) * scale;
       if (px < min) issues.push(`"${text.textContent}" renders at ${px.toFixed(1)}px`);
+      if (t.left < area.left - 0.5 || t.right > area.right + 0.5 || t.top < area.top - 0.5 || t.bottom > area.bottom + 0.5) {
+        issues.push(`"${text.textContent}" falls outside the drawing area`);
+      }
       for (const { el, box } of shapes) {
         const across = Math.min(t.right, box.right) - Math.max(t.left, box.left);
         const down = Math.min(t.bottom, box.bottom) - Math.max(t.top, box.top);
