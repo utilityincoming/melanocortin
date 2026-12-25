@@ -88,7 +88,7 @@ async function checkTissueControls(page) {
 // A figure drawn wide for desktop may carry a phone layout: a second SVG
 // classed <prefix>-narrow beside the <prefix>-wide one, shown below 48rem.
 // At 320px the phone layout must be the one showing, carry the same words,
-// keep every label inside or clear of each box and circle, and render no
+// keep every label inside or clear of each box, circle and ellipse, and render no
 // label under PHONE_MIN_PX on screen.
 const PHONE_MIN_PX = 10.5;
 async function checkPhoneLayout(svg) {
@@ -110,7 +110,7 @@ async function checkPhoneLayout(svg) {
       left: box.left + parseFloat(pad.paddingLeft), right: box.right - parseFloat(pad.paddingRight),
       top: box.top + parseFloat(pad.paddingTop), bottom: box.bottom - parseFloat(pad.paddingBottom),
     };
-    const shapes = [...narrow.querySelectorAll('rect, circle')].map((el) => ({ el, box: el.getBoundingClientRect() }));
+    const shapes = [...narrow.querySelectorAll('rect, circle, ellipse')].map((el) => ({ el, box: el.getBoundingClientRect() }));
     for (const { el, box: b } of shapes) {
       if (b.left < area.left - 0.5 || b.right > area.right + 0.5 || b.top < area.top - 0.5 || b.bottom > area.bottom + 0.5) {
         issues.push(`${el.tagName}.${el.getAttribute('class')} falls outside the drawing area`);
