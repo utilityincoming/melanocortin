@@ -14,7 +14,7 @@ const beads = Array.from({ length: 13 }, (_, i) => {
 const cyc = (c: number) => beads[c - 1].x;
 ---
 
-<svg class="figure-diagram syn-fig" viewBox="0 0 860 300" role="img" aria-labelledby="syn-t syn-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram syn-fig syn-wide" viewBox="0 0 860 300" role="img" aria-labelledby="syn-t syn-d" xmlns="http://www.w3.org/2000/svg">
   <title id="syn-t">Solid-phase synthesis of afamelanotide</title>
   <desc id="syn-d"
     >One identical cycle — remove the protecting group, couple the next residue —
@@ -69,6 +69,68 @@ const cyc = (c: number) => beads[c - 1].x;
 
   <defs>
     <marker id="syn-ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" class="arrowhead" />
+    </marker>
+  </defs>
+</svg>
+
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram syn-fig syn-narrow"
+  viewBox="0 0 320 504"
+  role="img"
+  aria-labelledby="syn-t-n syn-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="syn-t-n">Solid-phase synthesis of afamelanotide</title>
+  <desc id="syn-d-n"
+    >One identical cycle — remove the protecting group, couple the next residue —
+    is repeated thirteen times. The chain is built from the C-terminus, so
+    residue 13 is added first and residue 1 last. The engineered residues enter
+    at cycle 7 (D-phenylalanine) and cycle 10 (norleucine).</desc
+  >
+  <text x="160" y="18" text-anchor="middle" class="kicker">ONE REPEATING CYCLE</text>
+  <path class="loop-ring" d="M123 72 A56 56 0 0 0 123 156 M197 72 A56 56 0 0 1 197 156" />
+  <path class="loop-arrow" d="M202 78 Q246 114 202 150" marker-end="url(#syn-ah-n)" />
+  <path class="loop-arrow" d="M118 150 Q74 114 118 78" marker-end="url(#syn-ah-n)" />
+  <rect class="node" x="110" y="44" width="100" height="28" rx="8" />
+  <text x="160" y="63" text-anchor="middle" class="node-t">deprotect</text>
+  <rect class="node" x="76" y="156" width="168" height="28" rx="8" />
+  <text x="160" y="175" text-anchor="middle" class="node-t">couple next residue</text>
+  <text x="160" y="107" text-anchor="middle" class="loop-c1">repeat</text>
+  <text x="160" y="133" text-anchor="middle" class="loop-c2">× 13</text>
+
+  <text x="160" y="216" text-anchor="middle" class="kicker">THIRTEEN TIMES · BUILT BACKWARDS</text>
+  <text x="160" y="236" text-anchor="middle" class="axis">cycle number →</text>
+  <line class="chain" x1="32" y1="270" x2="296" y2="270" />
+  <circle class="resin" cx="24" cy="270" r="7" />
+  <text x="24" y="256" text-anchor="middle" class="tiny">resin</text>
+  {beads.map((b) => (
+    <g>
+      <circle class={b.diff ? 'bead bead-d' : 'bead'} cx={52 + (b.cycle - 1) * 20} cy="270" r="8" />
+      <text x={52 + (b.cycle - 1) * 20} y="256" text-anchor="middle" class="num">{b.cycle}</text>
+    </g>
+  ))}
+
+  <line class="lead" x1="172" y1="279" x2="172" y2="300" />
+  <rect class="card" x="8" y="300" width="296" height="58" rx="10" />
+  <circle class="dot" cx="24" cy="320" r="5" />
+  <text x="36" y="324" class="ctitle">cycle 7 — add D-Phe</text>
+  <text x="20" y="346" class="cline">a different bottle, same cycle</text>
+
+  <path class="lead" d="M232 279 V288 H314 V400 H304" fill="none" />
+  <rect class="card" x="8" y="372" width="296" height="58" rx="10" />
+  <circle class="dot" cx="24" cy="392" r="5" />
+  <text x="36" y="396" class="ctitle">cycle 10 — add Nle</text>
+  <text x="20" y="418" class="cline">a different bottle, same cycle</text>
+
+  <text x="160" y="458" text-anchor="middle" class="note">Written N→C (Ser 1 … Val 13);</text>
+  <text x="160" y="476" text-anchor="middle" class="note">built the reverse — residue 13 on first,</text>
+  <text x="160" y="494" text-anchor="middle" class="note">residue 1 last.</text>
+
+  <defs>
+    <marker id="syn-ah-n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0 0 L6 3 L0 6 Z" class="arrowhead" />
     </marker>
   </defs>
@@ -174,4 +236,20 @@ const cyc = (c: number) => beads[c - 1].x;
     fill: var(--text-muted);
   }
   .bead-d { opacity: 1; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .syn-narrow .kicker { font-size: 12.5px; }
+  .syn-narrow .node-t,
+  .syn-narrow .ctitle { font-size: 13.5px; }
+  .syn-narrow .loop-c1,
+  .syn-narrow .tiny,
+  .syn-narrow .num,
+  .syn-narrow .axis,
+  .syn-narrow .cline,
+  .syn-narrow .note { font-size: 12.5px; }
+  .syn-narrow .loop-c2 { font-size: 18px; }
+  .syn-narrow { display: none; }
+  @media (width < 48rem) {
+    .syn-wide { display: none; }
+    .syn-narrow { display: block; }
+  }
 </style>

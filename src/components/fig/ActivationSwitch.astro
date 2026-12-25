@@ -7,7 +7,7 @@
 // Schematic; the two states are shown side by side. SVG-only; wrap in <Figure>.
 ---
 
-<svg class="figure-diagram act-fig" viewBox="0 0 720 452" role="img" aria-labelledby="act-t act-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram act-fig act-wide" viewBox="0 0 720 452" role="img" aria-labelledby="act-t act-d" xmlns="http://www.w3.org/2000/svg">
   <title id="act-t">How agonist binding flips the receptor on</title>
   <desc id="act-d"
     >Two states of a melanocortin receptor. On the left, with no agonist bound,
@@ -82,6 +82,85 @@
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram act-fig act-narrow"
+  viewBox="0 0 320 770"
+  role="img"
+  aria-labelledby="act-t-n act-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="act-t-n">How agonist binding flips the receptor on</title>
+  <desc id="act-d-n"
+    >Two states of a melanocortin receptor. On the left, with no agonist bound,
+    transmembrane helix 6 is packed against the bundle and the intracellular
+    cavity is closed, so no signal passes. On the right, an agonist sits in the
+    pocket, TM6 swings outward, the cavity opens, and the Gs protein couples to
+    make cyclic AMP.</desc
+  >
+  <rect class="frame figure-diagram-panel" x="4" y="8" width="312" height="322" />
+  <g transform="translate(-24 -58)">
+    <text x="184" y="92" text-anchor="middle" class="state figure-diagram-heading">INACTIVE</text>
+    <text x="184" y="111" text-anchor="middle" class="state-s">no agonist bound</text>
+    <rect class="membrane" x="44" y="172" width="280" height="92" />
+    <line class="mem-edge" x1="44" y1="172" x2="324" y2="172" />
+    <line class="mem-edge" x1="44" y1="264" x2="324" y2="264" />
+    <ellipse class="pocket" cx="150" cy="196" rx="70" ry="20" />
+    <g class="helix">
+      <rect x="83" y="128" width="26" height="180" rx="13" />
+      <rect x="119" y="128" width="26" height="180" rx="13" />
+      <rect x="155" y="128" width="26" height="180" rx="13" />
+      <rect class="tm6" x="201" y="128" width="26" height="180" rx="13" />
+    </g>
+    <text x="214" y="325" text-anchor="middle" class="tm6-l">TM6</text>
+    <text x="150" y="356" text-anchor="middle" class="off">✕ cavity closed — no cAMP</text>
+  </g>
+
+  <path class="figure-diagram-connector" d="M160 336 V368" marker-end="url(#act-ah-n)" />
+  <text x="176" y="349" class="arrow-l">agonist</text>
+  <text x="176" y="365" class="arrow-l">binds</text>
+
+  <rect class="frame figure-diagram-panel" x="4" y="374" width="312" height="322" />
+  <g transform="translate(-376 308)">
+    <text x="536" y="92" text-anchor="middle" class="state on">ACTIVE</text>
+    <text x="536" y="111" text-anchor="middle" class="state-s">agonist bound</text>
+    <rect class="membrane" x="396" y="172" width="280" height="92" />
+    <line class="mem-edge" x1="396" y1="172" x2="676" y2="172" />
+    <line class="mem-edge" x1="396" y1="264" x2="676" y2="264" />
+    <ellipse class="pocket on" cx="502" cy="196" rx="70" ry="20" />
+    <g class="agonist">
+      <circle cx="486" cy="190" r="6" /><circle cx="500" cy="185" r="6" />
+      <circle cx="514" cy="190" r="6" /><circle cx="500" cy="200" r="6" />
+    </g>
+    <g class="helix">
+      <rect x="435" y="128" width="26" height="180" rx="13" />
+      <rect x="471" y="128" width="26" height="180" rx="13" />
+      <rect x="507" y="128" width="26" height="180" rx="13" />
+      <g transform="rotate(22 566 140)">
+        <rect class="tm6" x="553" y="128" width="26" height="180" rx="13" />
+      </g>
+    </g>
+    <text x="684" y="302" text-anchor="end" class="tm6-l on">TM6 swings out</text>
+    <ellipse class="gprot" cx="540" cy="336" rx="50" ry="22" />
+    <text x="540" y="341" text-anchor="middle" class="gp-l">Gs</text>
+    <g class="camp">
+      <circle cx="524" cy="360" r="4" /><circle cx="540" cy="360" r="4" /><circle cx="556" cy="360" r="4" />
+    </g>
+    <text x="540" y="384" text-anchor="middle" class="on-l">→ cAMP</text>
+  </g>
+
+  <text x="160" y="724" text-anchor="middle" class="foot">An antagonist like SHU9119 binds the same</text>
+  <text x="160" y="742" text-anchor="middle" class="foot">pocket — but its bulky side chain jams the</text>
+  <text x="160" y="760" text-anchor="middle" class="foot">TM6 hinge, so the switch can't move.</text>
+
+  <defs>
+    <marker id="act-ah-n" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M1 0.75 L6 3 L1 5.25" class="figure-diagram-arrowhead" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .act-fig {
     overflow: visible;
@@ -112,4 +191,18 @@
   .camp circle { fill: var(--accent-strong); opacity: 0; }
   .foot { font-size: 10.5px; font-style: italic; fill: var(--text-muted); }
   .camp circle { opacity: 0.9; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .act-narrow .state { font-size: 15px; font-weight: 600; }
+  .act-narrow .state-s,
+  .act-narrow .tm6-l,
+  .act-narrow .arrow-l,
+  .act-narrow .off,
+  .act-narrow .gp-l,
+  .act-narrow .on-l { font-size: 13px; }
+  .act-narrow .foot { font-size: 12.5px; }
+  .act-narrow { display: none; }
+  @media (width < 48rem) {
+    .act-wide { display: none; }
+    .act-narrow { display: block; }
+  }
 </style>
