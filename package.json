@@ -63,7 +63,8 @@
   "overrides": {
     "path-to-regexp": "6.3.0",
     "svgo@4.1.0": {
-      "css-what": "^8.1.0"
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
     },
     "@vercel/nft": {
       "@mapbox/node-pre-gyp@2.0.3": {
