@@ -74,3 +74,9 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: npm run check:contrast
+      - name: Interactive UI (search, shared views, matrix keys, dose readout, no-JS fallbacks)
+        # Ran only by hand until now, and four assertions had gone stale
+        # unnoticed: it stopped at the first and never reached the rest.
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run check:ui

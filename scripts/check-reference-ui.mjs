@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { localBuild } from './performance-fixture.mjs';
 
-const base = process.env.FIGURE_CHECK_URL ?? 'http://localhost:4321';
+const base = process.env.FIGURE_CHECK_URL || await localBuild();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
@@ -176,6 +177,8 @@ try {
   await open('/system?utm_source=test');
   const systemMap = page.locator('#system-map');
   assert.equal(await systemMap.locator('.branch').count(), 5);
+  // Each path links its ligand's own page (since #229), not the POMC diagram.
+  const ligandPage = { 'a-msh': '/alpha-msh', acth: '/acth', 'g-msh': '/gamma-msh' };
   for (const [receptor, peptide, refs] of [
     ['MC1R', 'a-msh', [1, 5]], ['MC2R', 'acth', [3, 6]], ['MC3R', 'g-msh', [7, 8]],
     ['MC4R', 'a-msh', [1, 9]], ['MC5R', 'a-msh', [3, 10, 11]],
@@ -184,7 +187,7 @@ try {
     const target = '#path-' + slug;
     const section = page.locator(target);
     assert.ok(await systemMap.locator(`a[href="${target}"]`).isVisible());
-    assert.ok(await section.locator(`a[href="/pomc#peptide-${peptide}"]`).isVisible());
+    assert.ok(await section.locator(`a[href="${ligandPage[peptide]}"]`).isVisible());
     assert.ok(await section.locator(`a[href="/receptors/${slug}"]`).isVisible());
     assert.ok(await section.locator(`a[href="/explorer#pair-${peptide}-${receptor}"]`).isVisible());
     for (const ref of refs) assert.ok(await section.locator(`sup a[href="#ref-${ref}"]`).isVisible());
@@ -244,7 +247,7 @@ try {
     new Set(links.map(a => a.closest('.program').id)).size), 22);
   await filters.locator('input').fill('MELODY-1');
   assert.equal(await programs.count(), 1);
-  assert.match(await programs.innerText(), /missed the conjunctival staining/);
+  assert.match(await programs.innerText(), /Staining did not differ significantly/);
   await filters.locator('input').fill('');
   await filters.locator('[data-view-param=status]').selectOption('discontinued');
   assert.equal(await programs.count(), 3);
@@ -568,13 +571,13 @@ try {
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
-  await plain.goto(new URL('/receptors/#receptor-guide', base).href);
+  await plain.goto(new URL('/receptors#receptor-guide', base).href);
   assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
   assert.equal(await plain.locator('#receptor-guide select:visible').count(), 0);
-  await plain.goto(new URL('/glossary/#message-address', base).href);
+  await plain.goto(new URL('/glossary#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
-  await plain.goto(new URL('/directory/#section-the-peptides', base).href);
+  await plain.goto(new URL('/directory#section-the-peptides', base).href);
   await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#page-search input').isVisible(), false);
   await plain.goto(new URL('/genetics', base).href);
@@ -585,8 +588,8 @@ try {
   assert.equal(await plain.locator('.system-path:visible').count(), 5);
   await plain.locator('#system-map a[href="#path-mc5r"]').click();
   await plain.locator('#path-mc5r:target').waitFor({ state: 'visible' });
-  await plain.locator('#path-mc5r a[href="/pomc#peptide-a-msh"]').click();
-  await plain.locator('#peptide-a-msh:target').waitFor({ state: 'visible' });
+  await plain.locator('#path-mc5r .steps a[href="/alpha-msh"]').click();
+  await plain.waitForURL(url => url.pathname === '/alpha-msh');
   await plain.goto(new URL('/pomc', base).href);
   assert.equal(await plain.locator('#pomc-detail article:visible').count(), 11);
   assert.equal(await plain.locator('[data-context]:visible').count(), 2);
