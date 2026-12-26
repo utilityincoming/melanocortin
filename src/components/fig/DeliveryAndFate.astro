@@ -6,7 +6,7 @@
 // Schematic, not to anatomical scale. SVG-only; wrap in <Figure>.
 ---
 
-<svg class="figure-diagram fate-fig" viewBox="0 0 860 452" role="img" aria-labelledby="fate-t fate-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram fate-fig fate-wide" viewBox="0 0 860 452" role="img" aria-labelledby="fate-t fate-d" xmlns="http://www.w3.org/2000/svg">
   <title id="fate-t">Delivery and fate of the afamelanotide implant</title>
   <desc id="fate-d"
     >The implant sits in the subcutaneous fat, below the dermis and epidermis.
@@ -121,6 +121,109 @@
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram fate-fig fate-narrow"
+  viewBox="0 0 320 888"
+  role="img"
+  aria-labelledby="fate-t-n fate-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="fate-t-n">Delivery and fate of the afamelanotide implant</title>
+  <desc id="fate-d-n"
+    >The implant sits in the subcutaneous fat, below the dermis and epidermis.
+    The peptide migrates up to the melanocyte at the base of the epidermis and
+    binds MC1R on its outer surface without entering; cyclic AMP carries the
+    signal inside. The polymer matrix is hydrolysed to lactate and glycolate,
+    and the peptide is broken down separately into amino acids.</desc
+  >
+  <rect class="panel" x="8" y="8" width="304" height="258" rx="10" />
+  <rect class="epidermis" x="9" y="9" width="302" height="60" />
+  <rect class="dermis" x="9" y="69" width="302" height="105" />
+  <rect class="subcutis" x="9" y="174" width="302" height="91" />
+  <line class="layer-div" x1="9" y1="69" x2="311" y2="69" />
+  <line class="layer-div" x1="9" y1="174" x2="311" y2="174" />
+  <text x="304" y="36" text-anchor="end" class="layer-l">epidermis</text>
+  <text x="304" y="124" text-anchor="end" class="layer-l">dermis</text>
+  <text x="304" y="226" text-anchor="end" class="layer-l">subcutis · fat</text>
+  <line class="route" x1="100" y1="211" x2="100" y2="90" marker-end="url(#fate-ah-n)" />
+  <g class="peptide-dots">
+    <circle cx="100" cy="211" r="4" /><circle cx="100" cy="211" r="4" />
+    <circle cx="100" cy="211" r="4" /><circle cx="100" cy="211" r="4" />
+  </g>
+  <text x="146" y="142" class="route-l">peptide</text>
+  <text x="146" y="158" class="route-l">migrates up</text>
+  <g class="melano" transform="translate(100 62) scale(0.66) translate(-470 -62)">
+    <path class="cell" d="M470 33 l14 -14 l-4 20 l22 -8 l-12 18 l20 6 l-20 8 l12 16 l-20 -8 l3 20 l-14 -14
+      l-14 14 l3 -20 l-20 8 l12 -16 l-20 -8 l20 -6 l-12 -18 l22 8 l-4 -20 z" />
+    <circle class="nucleus" cx="470" cy="55" r="10" />
+  </g>
+  <text x="100" y="26" text-anchor="middle" class="node-l">melanocyte</text>
+  <g transform="rotate(-8 100 220)">
+    <rect class="implant" x="54" y="212" width="92" height="16" rx="8" />
+  </g>
+  <text x="100" y="252" text-anchor="middle" class="node-l">PLGA implant</text>
+  <path class="zoomline" d="M122 56 H316 V282" fill="none" />
+
+  <rect class="panel" x="8" y="282" width="304" height="294" rx="10" />
+  <text x="160" y="306" text-anchor="middle" class="detail-t">detail · the melanocyte surface</text>
+  <text x="20" y="346" class="side-l">outside the cell</text>
+  <rect class="membrane" x="20" y="400" width="280" height="24" rx="4" />
+  <line class="membrane-mid" x1="20" y1="412" x2="300" y2="412" />
+  <text x="296" y="396" text-anchor="end" class="tiny">cell membrane</text>
+  <circle class="rec-glow" cx="110" cy="412" r="30" />
+  <rect class="receptor" x="88" y="380" width="44" height="64" rx="14" />
+  <text x="110" y="416" text-anchor="middle" class="rec-t">MC1R</text>
+  <g class="pep">
+    <circle cx="103" cy="372" r="4" /><circle cx="110" cy="369" r="4" /><circle cx="117" cy="372" r="4" />
+  </g>
+  <line class="leader" x1="124" y1="370" x2="160" y2="356" />
+  <text x="164" y="346" class="lead-t">afamelanotide</text>
+  <text x="164" y="363" class="lead-s">binds outside —</text>
+  <text x="164" y="380" class="lead-s">never enters</text>
+  <path class="msg-arrow" d="M110 444 V456" marker-end="url(#fate-ah2-n)" />
+  <rect class="camp" x="86" y="456" width="48" height="22" rx="6" />
+  <text x="110" y="471" text-anchor="middle" class="camp-t">cAMP</text>
+  <path class="msg-arrow" d="M110 478 V496" marker-end="url(#fate-ah2-n)" />
+  <line class="leader" x1="136" y1="467" x2="160" y2="462" />
+  <text x="164" y="459" class="lead-s">second messenger</text>
+  <text x="164" y="477" class="lead-s">carries the signal in</text>
+  <text x="20" y="520" class="side-l">inside the cell</text>
+  <text x="160" y="546" text-anchor="middle" class="detail-note">the drug gives the instruction; the cell</text>
+  <text x="160" y="563" text-anchor="middle" class="detail-note">already owns the machinery</text>
+
+  <text x="160" y="604" text-anchor="middle" class="strip-h">Then both disappear —</text>
+  <text x="160" y="622" text-anchor="middle" class="strip-h">by two separate routes</text>
+  <rect class="card" x="8" y="636" width="304" height="116" rx="10" />
+  <text x="22" y="660" class="ctitle">the polymer</text>
+  <rect class="tok" x="22" y="672" width="116" height="30" rx="7" />
+  <text x="80" y="692" text-anchor="middle" class="tok-t">PLGA + water</text>
+  <path class="flow" d="M142 687 H170" marker-end="url(#fate-ah-n)" />
+  <rect class="tok tok-out" x="174" y="672" width="132" height="30" rx="7" />
+  <text x="240" y="692" text-anchor="middle" class="tok-t">lactate + glycolate</text>
+  <text x="22" y="722" class="csub">small acids the body already runs on —</text>
+  <text x="22" y="739" class="csub">nothing left behind</text>
+  <rect class="card" x="8" y="766" width="304" height="116" rx="10" />
+  <text x="22" y="790" class="ctitle">the peptide</text>
+  <rect class="tok" x="22" y="802" width="146" height="30" rx="7" />
+  <text x="95" y="822" text-anchor="middle" class="tok-t">peptide + proteases</text>
+  <path class="flow" d="M172 817 H194" marker-end="url(#fate-ah-n)" />
+  <rect class="tok tok-out" x="198" y="802" width="106" height="30" rx="7" />
+  <text x="251" y="822" text-anchor="middle" class="tok-t">amino acids</text>
+  <text x="22" y="852" class="csub">reabsorbed; the engineered residues slow</text>
+  <text x="22" y="869" class="csub">this — they don't stop it</text>
+
+  <defs>
+    <marker id="fate-ah-n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" class="arrowhead" />
+    </marker>
+    <marker id="fate-ah2-n" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" class="arrowhead2" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .fate-fig {
     overflow: visible;
@@ -176,4 +279,25 @@
   .csub { font-size: 10.5px; fill: var(--text-muted); }
   .peptide-dots circle { opacity: 0; }
   .rec-glow { opacity: 0.4; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .fate-narrow .detail-t,
+  .fate-narrow .strip-h,
+  .fate-narrow .ctitle { font-size: 13.5px; }
+  .fate-narrow .node-l,
+  .fate-narrow .lead-t { font-size: 13px; }
+  .fate-narrow .layer-l,
+  .fate-narrow .route-l,
+  .fate-narrow .side-l,
+  .fate-narrow .tiny,
+  .fate-narrow .rec-t,
+  .fate-narrow .lead-s,
+  .fate-narrow .camp-t,
+  .fate-narrow .detail-note,
+  .fate-narrow .tok-t,
+  .fate-narrow .csub { font-size: 12.5px; }
+  .fate-narrow { display: none; }
+  @media (width < 48rem) {
+    .fate-wide { display: none; }
+    .fate-narrow { display: block; }
+  }
 </style>

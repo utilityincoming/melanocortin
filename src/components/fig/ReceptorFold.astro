@@ -7,7 +7,7 @@
 // Schematic topology cartoon, not a real atomic structure. SVG-only; wrap in <Figure>.
 ---
 
-<svg class="figure-diagram fold-fig" viewBox="0 0 720 476" role="img" aria-labelledby="fold-t fold-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram fold-fig fold-wide" viewBox="0 0 720 476" role="img" aria-labelledby="fold-t fold-d" xmlns="http://www.w3.org/2000/svg">
   <title id="fold-t">The seven-helix fold of a melanocortin receptor</title>
   <desc id="fold-d"
     >A melanocortin receptor is a class-A GPCR: seven transmembrane helices
@@ -82,6 +82,76 @@
   <text x="345" y="446" text-anchor="middle" class="foot">one fold, five receptors — MC1R through MC5R share this architecture</text>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram fold-fig fold-narrow"
+  viewBox="0 0 320 560"
+  role="img"
+  aria-labelledby="fold-t-n fold-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="fold-t-n">The seven-helix fold of a melanocortin receptor</title>
+  <desc id="fold-d-n"
+    >A melanocortin receptor is a class-A GPCR: seven transmembrane helices
+    cross the cell membrane as a bundle. A shallow orthosteric pocket sits in
+    the extracellular half of the bundle, where the ligand binds; on the
+    intracellular face a G protein couples and cyclic AMP carries the signal
+    inward. Transmembrane helix 6 is highlighted as the helix that moves on
+    activation.</desc
+  >
+  <text x="8" y="18" class="zone">OUTSIDE THE CELL</text>
+  <text x="8" y="48" class="lead-t">the orthosteric pocket</text>
+  <text x="8" y="66" class="lead-s">where the ligand binds</text>
+  <line class="leader" x1="177" y1="56" x2="177" y2="200" />
+
+  <rect class="membrane" x="4" y="186" width="312" height="120" />
+  <line class="mem-edge" x1="4" y1="186" x2="316" y2="186" />
+  <line class="mem-edge" x1="4" y1="306" x2="316" y2="306" />
+  <text x="10" y="210" class="mem-l">lipid</text>
+  <text x="10" y="226" class="mem-l">membrane</text>
+
+  <g class="loops">
+    <path d="M126 150 Q143 124 160 150" />
+    <path d="M194 150 Q211 124 228 150" />
+    <path d="M262 150 Q279 124 296 150" />
+    <path d="M92 340 Q109 366 126 340" />
+    <path d="M160 340 Q177 366 194 340" />
+    <path d="M228 340 Q245 366 262 340" />
+    <path d="M92 150 Q78 136 66 140" />
+    <path d="M296 340 Q300 362 286 366" />
+  </g>
+  <text x="60" y="145" text-anchor="end" class="term">N</text>
+  <text x="280" y="378" text-anchor="end" class="term">C</text>
+
+  <ellipse class="pocket" cx="194" cy="222" rx="80" ry="26" />
+  <g class="helices">
+    <rect x="80" y="150" width="24" height="190" rx="12" /><text x="92" y="176" class="hn">1</text>
+    <rect x="114" y="150" width="24" height="190" rx="12" /><text x="126" y="176" class="hn">2</text>
+    <rect x="148" y="150" width="24" height="190" rx="12" /><text x="160" y="176" class="hn">3</text>
+    <rect x="182" y="150" width="24" height="190" rx="12" /><text x="194" y="176" class="hn">4</text>
+    <rect x="216" y="150" width="24" height="190" rx="12" /><text x="228" y="176" class="hn">5</text>
+    <rect class="tm6" x="250" y="150" width="24" height="190" rx="12" /><text x="262" y="176" class="hn hn6">6</text>
+    <rect x="284" y="150" width="24" height="190" rx="12" /><text x="296" y="176" class="hn">7</text>
+  </g>
+
+  <ellipse class="gprot" cx="160" cy="372" rx="58" ry="24" />
+  <text x="160" y="377" text-anchor="middle" class="gp-l">G protein</text>
+
+  <line class="leader" x1="264" y1="344" x2="292" y2="386" />
+  <text x="314" y="402" text-anchor="end" class="lead-t">TM6</text>
+  <text x="314" y="420" text-anchor="end" class="lead-s">swings out to</text>
+  <text x="314" y="437" text-anchor="end" class="lead-s">switch the receptor on</text>
+
+  <line class="leader" x1="122" y1="394" x2="70" y2="440" />
+  <text x="8" y="458" class="lead-t">couples here → cAMP</text>
+  <text x="8" y="476" class="lead-s">the signal carried inward</text>
+
+  <text x="8" y="506" class="zone">INSIDE THE CELL</text>
+  <text x="160" y="534" text-anchor="middle" class="foot">one fold, five receptors — MC1R through</text>
+  <text x="160" y="552" text-anchor="middle" class="foot">MC5R share this architecture</text>
+</svg>
+
 <style>
   .fold-fig {
     overflow: visible;
@@ -109,4 +179,18 @@
   .lead-t { font-size: 12px; font-weight: 600; fill: var(--text); }
   .lead-s { font-size: 10.5px; fill: var(--text-muted); }
   .foot { font-size: 10.5px; font-style: italic; fill: var(--text-muted); }
+  /* Phone layout: larger type in the 320-unit column. */
+  .fold-narrow .zone,
+  .fold-narrow .mem-l,
+  .fold-narrow .lead-s,
+  .fold-narrow .foot { font-size: 12.5px; }
+  .fold-narrow .term,
+  .fold-narrow .gp-l,
+  .fold-narrow .hn { font-size: 13px; }
+  .fold-narrow .lead-t { font-size: 13.5px; }
+  .fold-narrow { display: none; }
+  @media (width < 48rem) {
+    .fold-wide { display: none; }
+    .fold-narrow { display: block; }
+  }
 </style>

@@ -7,7 +7,7 @@
 // SVG-only; wrap in <Figure>.
 ---
 
-<svg class="figure-diagram ca-fig" viewBox="0 0 720 452" role="img" aria-labelledby="ca-t ca-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram ca-fig cap-wide" viewBox="0 0 720 452" role="img" aria-labelledby="ca-t ca-d" xmlns="http://www.w3.org/2000/svg">
   <title id="ca-t">Calcium bridges the ligand to the receptor pocket</title>
   <desc id="ca-d"
     >The conserved His-Phe-Arg-Trp core of the melanocortin ligand descends into
@@ -73,6 +73,72 @@
   <text x="546" y="335" class="note-s">trim — it's part of the switch.</text>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram ca-fig cap-narrow"
+  viewBox="0 0 320 612"
+  role="img"
+  aria-labelledby="ca-t-n ca-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="ca-t-n">Calcium bridges the ligand to the receptor pocket</title>
+  <desc id="ca-d-n"
+    >The conserved His-Phe-Arg-Trp core of the melanocortin ligand descends into
+    the orthosteric pocket. A calcium ion sits between the ligand and acidic
+    residues on the pocket wall, coordinating both — a cofactor for high-affinity
+    agonist binding. Antagonists do not require it.</desc
+  >
+  <text x="160" y="20" text-anchor="middle" class="head">Inside the pocket</text>
+  <text x="118" y="50" text-anchor="middle" class="core-l">α-MSH core</text>
+  <text x="118" y="68" text-anchor="middle" class="core-s">His · Phe · Arg · Trp</text>
+
+  <rect class="wall" x="12" y="86" width="36" height="252" rx="16" />
+  <rect class="wall" x="272" y="86" width="36" height="252" rx="16" />
+  <text x="8" y="362" class="wall-l">TM2 / TM3</text>
+  <text x="312" y="362" text-anchor="end" class="wall-l">TM6 / TM7</text>
+  <path class="floor" d="M48 330 Q160 364 272 330" />
+
+  <g class="bonds">
+    <line x1="118" y1="120" x2="140" y2="166" />
+    <line x1="140" y1="166" x2="169" y2="208" />
+    <line x1="169" y1="208" x2="157" y2="258" />
+  </g>
+  <g class="core">
+    <circle cx="118" cy="120" r="17" /><text x="118" y="125" class="res">H</text>
+    <circle cx="140" cy="166" r="17" /><text x="140" y="171" class="res">F</text>
+    <circle cx="169" cy="208" r="17" /><text x="169" y="213" class="res">R</text>
+    <circle cx="157" cy="258" r="17" /><text x="157" y="263" class="res">W</text>
+  </g>
+
+  <g class="acid">
+    <path d="M272 250 l-16 -7 l0 14 z" /><text x="252" y="238" text-anchor="end" class="acid-l">Glu</text>
+    <path d="M272 292 l-16 -7 l0 14 z" /><text x="252" y="312" text-anchor="end" class="acid-l">Asp</text>
+    <path d="M157 333 l-7 -16 l14 0 z" /><text x="157" y="364" text-anchor="middle" class="acid-l">Asp</text>
+  </g>
+  <g class="coord">
+    <line x1="215" y1="270" x2="254" y2="250" />
+    <line x1="215" y1="278" x2="254" y2="292" />
+    <line x1="198" y1="286" x2="161" y2="320" />
+    <line class="bridge" x1="198" y1="260" x2="174" y2="222" />
+  </g>
+  <circle class="ca-glow" cx="204" cy="272" r="26" />
+  <circle class="ca" cx="204" cy="272" r="16" />
+  <text x="204" y="277" text-anchor="middle" class="ca-t">Ca²⁺</text>
+
+  <line class="divider" x1="8" y1="388" x2="312" y2="388" />
+  <text x="8" y="414" class="note-h">The calcium test</text>
+  <text x="8" y="438" class="note">Take the Ca²⁺ away and</text>
+  <text x="8" y="456" class="note-em">agonist binding collapses</text>
+  <text x="8" y="474" class="note">(affinity falls roughly</text>
+  <text x="8" y="492" class="note">ten- to a hundred-fold).</text>
+  <text x="8" y="520" class="note">Antagonists like SHU9119</text>
+  <text x="8" y="538" class="note">bind the same pocket but</text>
+  <text x="8" y="556" class="note-em">don't need the calcium.</text>
+  <text x="8" y="584" class="note-s">So the ion isn't structural</text>
+  <text x="8" y="602" class="note-s">trim — it's part of the switch.</text>
+</svg>
+
 <style>
   .ca-fig {
     overflow: visible;
@@ -104,4 +170,21 @@
   .note-em { font-size: 11.5px; font-weight: 700; fill: var(--text); }
   .note-s { font-size: 10.5px; font-style: italic; fill: var(--text-muted); }
   .ca-glow { opacity: 0.16; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .cap-narrow .head,
+  .cap-narrow .note-h { font-size: 14px; }
+  .cap-narrow .res { font-size: 14px; }
+  .cap-narrow .core-l { font-size: 13.5px; }
+  .cap-narrow .core-s,
+  .cap-narrow .wall-l,
+  .cap-narrow .acid-l,
+  .cap-narrow .ca-t,
+  .cap-narrow .note-s { font-size: 12.5px; }
+  .cap-narrow .note,
+  .cap-narrow .note-em { font-size: 13px; }
+  .cap-narrow { display: none; }
+  @media (width < 48rem) {
+    .cap-wide { display: none; }
+    .cap-narrow { display: block; }
+  }
 </style>
