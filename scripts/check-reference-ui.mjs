@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { localBuild } from './performance-fixture.mjs';
 
-const base = process.env.FIGURE_CHECK_URL ?? 'http://localhost:4321';
+const base = process.env.FIGURE_CHECK_URL || await localBuild();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
