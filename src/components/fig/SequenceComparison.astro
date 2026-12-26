@@ -26,9 +26,11 @@ const residues = [
 ];
 const cx = (n: number) => x0 + (n - 1) * pitch + w / 2;
 const lastRight = x0 + 12 * pitch + w;
+// Phone layout: residues run top to bottom, one 36-unit row each.
+const nRow = (n: number) => 74 + (n - 1) * 36;
 ---
 
-<svg class="figure-diagram seq-fig" viewBox="0 0 860 340" role="img" aria-labelledby="seq-t seq-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram seq-fig seq-wide" viewBox="0 0 860 340" role="img" aria-labelledby="seq-t seq-d" xmlns="http://www.w3.org/2000/svg">
   <title id="seq-t">Sequence comparison of α-MSH and afamelanotide</title>
   <desc id="seq-d"
     >Both are thirteen-residue peptides, acetylated at the N-terminus and
@@ -89,6 +91,71 @@ const lastRight = x0 + 12 * pitch + w;
 
   <!-- footnote -->
   <text x="430" y="326" text-anchor="middle" class="note">Both termini are blocked too (Ac–, –NH₂): no free ends for the enzymes that trim peptides.</text>
+</svg>
+
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram seq-fig seq-narrow"
+  viewBox="0 0 320 906"
+  role="img"
+  aria-labelledby="seq-t-n seq-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="seq-t-n">Sequence comparison of α-MSH and afamelanotide</title>
+  <desc id="seq-d-n"
+    >Both are thirteen-residue peptides, acetylated at the N-terminus and
+    amidated at the C-terminus. The sequences are identical except at position 4,
+    where methionine becomes norleucine, and position 7, where L-phenylalanine
+    becomes D-phenylalanine.</desc
+  >
+  {residues.filter((r) => r.diff).map((r) => (
+    <rect class="hl-band" x="24" y={nRow(r.n) - 3} width="256" height="36" rx="6" />
+  ))}
+  <text x="130" y="18" text-anchor="middle" class="rsub">the hormone</text>
+  <text x="130" y="38" text-anchor="middle" class="rlabel">α-MSH</text>
+  <text x="230" y="18" text-anchor="middle" class="rsub">the drug</text>
+  <text x="230" y="38" text-anchor="middle" class="rlabel">afamelanotide</text>
+
+  <text x="130" y="62" text-anchor="middle" class="cap-end">Ac</text>
+  <text x="230" y="62" text-anchor="middle" class="cap-end">Ac</text>
+  <line class="bond" x1="130" y1="66" x2="130" y2="74" />
+  <line class="bond" x1="230" y1="66" x2="230" y2="74" />
+  {residues.map((r) => (
+    <g>
+      <text x="44" y={nRow(r.n) + 20} text-anchor="middle" class="num">{r.n}</text>
+      <rect class={r.diff ? 'box box-d' : 'box'} x="94" y={nRow(r.n)} width="72" height="30" rx="7" />
+      <text x="130" y={nRow(r.n) + 20} text-anchor="middle" class={r.diff ? 'res res-d' : 'res'}>{r.a}</text>
+      <rect class={r.diff ? 'box box-d' : 'box'} x="194" y={nRow(r.n)} width="72" height="30" rx="7" />
+      <text x="230" y={nRow(r.n) + 20} text-anchor="middle" class={r.diff ? 'res res-d' : 'res'}>{r.b}</text>
+    </g>
+  ))}
+  <line class="bond" x1="130" y1="536" x2="130" y2="546" />
+  <line class="bond" x1="230" y1="536" x2="230" y2="546" />
+  <text x="130" y="562" text-anchor="middle" class="cap-end">NH₂</text>
+  <text x="230" y="562" text-anchor="middle" class="cap-end">NH₂</text>
+
+  <path class="lead" d={`M280 ${nRow(4) + 15} H306 V600 H298`} fill="none" />
+  <rect class="card" x="20" y="580" width="276" height="118" rx="10" />
+  <circle class="dot" cx="36" cy="604" r="5" />
+  <text x="48" y="608" class="ctitle">Position 4</text>
+  <text x="48" y="626" class="ctitle">methionine → norleucine</text>
+  <text x="34" y="652" class="cline">The sulfur side-chain is simply gone —</text>
+  <text x="34" y="669" class="cline">a plain hydrocarbon with nothing left</text>
+  <text x="34" y="686" class="cline">to oxidise.</text>
+
+  <path class="lead" d={`M24 ${nRow(7) + 15} H10 V740 H18`} fill="none" />
+  <rect class="card" x="20" y="714" width="276" height="118" rx="10" />
+  <circle class="dot" cx="36" cy="738" r="5" />
+  <text x="48" y="742" class="ctitle">Position 7</text>
+  <text x="48" y="760" class="ctitle">L-Phe → D-Phe</text>
+  <text x="34" y="786" class="cline">The mirror image of the residue —</text>
+  <text x="34" y="803" class="cline">a bond human proteases are not shaped</text>
+  <text x="34" y="820" class="cline">to cut.</text>
+
+  <text x="160" y="860" text-anchor="middle" class="note">Both termini are blocked too (Ac–, –NH₂):</text>
+  <text x="160" y="878" text-anchor="middle" class="note">no free ends for the enzymes that trim</text>
+  <text x="160" y="896" text-anchor="middle" class="note">peptides.</text>
 </svg>
 
 <style>
@@ -171,4 +238,19 @@ const lastRight = x0 + 12 * pitch + w;
     opacity: 0.13;
   }
   .hl-band { opacity: 0.15; }
+  /* Phone layout: larger type in the 320-unit column. */
+  .seq-narrow .num,
+  .seq-narrow .rsub,
+  .seq-narrow .cap-end,
+  .seq-narrow .cline,
+  .seq-narrow .note { font-size: 12.5px; }
+  .seq-narrow .res,
+  .seq-narrow .res-d { font-size: 13px; }
+  .seq-narrow .rlabel { font-size: 14px; }
+  .seq-narrow .ctitle { font-size: 13.5px; }
+  .seq-narrow { display: none; }
+  @media (width < 48rem) {
+    .seq-wide { display: none; }
+    .seq-narrow { display: block; }
+  }
 </style>

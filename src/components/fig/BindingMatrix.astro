@@ -18,9 +18,18 @@ const rad = (p: number) => 6 + ((clamp(p) - 5) / 5) * 12;
 const op = (p: number) => 0.32 + ((clamp(p) - 5) / 5) * 0.5;
 const gridRight = colX + receptorIds.length * colW; // 702
 const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
+// Phone layout: the same five columns at 60 units, each ligand's name above
+// its row and each value on two lines.
+const nColX = 10;
+const nColW = 60;
+const ncx = (j: number) => nColX + j * nColW + nColW / 2;
+const nRow0 = 62;
+const nRowH = 98;
+const nTop = (i: number) => nRow0 + i * nRowH;
+const nBottom = nRow0 + bindingRows.length * nRowH;
 ---
 
-<svg class="figure-diagram bind-fig" viewBox="0 0 720 600" role="group" aria-labelledby="bind-t bind-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram bind-fig bind-wide" viewBox="0 0 720 600" role="group" aria-labelledby="bind-t bind-d" xmlns="http://www.w3.org/2000/svg">
   <title id="bind-t">The melanocortin receptor binding matrix</title>
   <desc id="bind-d"
     >Reported assay measurements for melanocortin compounds at MC1R through MC5R.
@@ -104,6 +113,96 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
     <text x="16" y="40" class="leg-s">Sources include IUPHAR/BPS GtoPdb and primary reports. Blank cells have no cataloged measurement.</text>
   </g>
 </svg>
+
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram bind-fig bind-narrow"
+  viewBox={`0 0 320 ${nBottom + 146}`}
+  role="group"
+  aria-labelledby="bind-t-n bind-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="bind-t-n">The melanocortin receptor binding matrix</title>
+  <desc id="bind-d-n"
+    >Reported assay measurements for melanocortin compounds at MC1R through MC5R.
+    Disc size encodes the reported −log molar value. Filled discs indicate
+    agonists that activate the receptor, rings are antagonists that block it, and
+    blank cells have no cataloged measurement. See the table for species and assay endpoints.</desc
+  >
+  {bindingRows.map((_, i) => i % 2 === 1 && (
+    <rect class="zebra" x="4" y={nTop(i)} width="312" height={nRowH} />
+  ))}
+
+  {receptorIds.map((rid, j) => (
+    <g>
+      <text x={ncx(j)} y="20" text-anchor="middle" class="col-h">{rid}</text>
+      <text x={ncx(j)} y="37" text-anchor="middle" class="col-tag">
+        {receptorTag[rid].replace(' · ', ' ').split(' ').map((w, k) => <>{k > 0 && ' '}<tspan x={ncx(j)} dy={k === 0 ? 0 : 14}>{w}</tspan></>)}
+      </text>
+    </g>
+  ))}
+
+  {bindingRows.map((r, i) => (
+    <g>
+      <text x="10" y={nTop(i) + 20} class="row-name">{r.name}</text>
+      <text x="310" y={nTop(i) + 20} text-anchor="end" class="row-role">{r.role}</text>
+      {receptorIds.map((_, j) => j > 0 && (
+        <line class="sep" x1={nColX + j * nColW} y1={nTop(i) + 28} x2={nColX + j * nColW} y2={nTop(i) + nRowH - 4} />
+      ))}
+      {receptorIds.map((rid, j) => {
+        const c = r.cells[rid];
+        if (!c) return <text x={ncx(j)} y={nTop(i) + 50} text-anchor="middle" class="blank">·</text>;
+        const x = ncx(j);
+        const y = nTop(i) + 46;
+        const rr = rad(c.p) * 0.72;
+        return (
+          <g>
+            {c.action === 'agonist' ? (
+              <circle cx={x} cy={y} r={rr} class="ago" style={`fill-opacity:${op(c.p).toFixed(2)}`} />
+            ) : (
+              <g class="anta">
+                <circle cx={x} cy={y} r={rr} class="anta-ring" />
+                <line x1={x - rr * 0.66} y1={y} x2={x + rr * 0.66} y2={y} class="anta-bar" />
+              </g>
+            )}
+            <text x={x} y={nTop(i) + 76} text-anchor="middle" class={c.action === 'agonist' ? 'val' : 'val val-x'}>
+              <tspan x={x}>{c.param}</tspan>{' '}<tspan x={x} dy="15">{c.display}{speciesMarker[c.species ?? 'human']}</tspan>
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  ))}
+
+  {bindingRows.map((row, i) => receptorIds.map((rid, j) => {
+    const c = row.cells[rid];
+    const value = c ? [c.param + ' ' + c.display, concentration(c), receptorSpecies(c), assayNote(c)].filter(Boolean).join(' · ') : missingRecord;
+    const label = row.name + ' · ' + rid + ' · ' + value;
+    return <a href={'#cell-' + row.id + '-' + rid} class="matrix-hit" aria-label={label}
+      data-row={i} data-col={j} data-pmid={c?.pmid} data-sources={c && sourceIds(c).join(' ')}>
+      <title>{label}</title>
+      <rect x={nColX + j * nColW} y={nTop(i) + 26} width={nColW} height={nRowH - 26} />
+    </a>;
+  }))}
+
+  <g transform={`translate(0 ${nBottom + 18})`}>
+    <circle class="ago" cx="18" cy="10" r="5" style="fill-opacity:0.4" />
+    <circle class="ago" cx="40" cy="10" r="8" style="fill-opacity:0.6" />
+    <circle class="ago" cx="68" cy="10" r="12" style="fill-opacity:0.8" />
+    <text x="88" y="15" class="leg">= −log molar (5–10)</text>
+    <circle class="ago" cx="18" cy="44" r="7" style="fill-opacity:0.7" />
+    <text x="32" y="49" class="leg">agonist</text>
+    <g>
+      <circle class="anta-ring" cx="118" cy="44" r="7" />
+      <line class="anta-bar" x1="113" y1="44" x2="123" y2="44" />
+    </g>
+    <text x="132" y="49" class="leg">antagonist</text>
+    <text x="10" y="80" class="leg-s">Sources include IUPHAR/BPS GtoPdb and</text>
+    <text x="10" y="97" class="leg-s">primary reports. Blank cells have no</text>
+    <text x="10" y="114" class="leg-s">cataloged measurement.</text>
+  </g>
+</svg>
 <p class="matrix-hint">{speciesKey} Larger discs indicate higher pKi, pKd or pIC50 (−log₁₀ M). Agonist discs also darken. The scale spans 5 to 10 and uses the midpoint for ranges. Focus or hover over a cell for details. Use arrow keys to move and Enter to reach the table record.</p>
 <div class="matrix-reading" hidden>
   <span role="status"></span> <span data-sources-list></span> <a data-cell>Cell link</a>
@@ -133,5 +232,18 @@ const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
   .blank { font-size: 13px; fill: var(--text-muted); }
   .leg { font-size: 11px; fill: var(--text-muted); }
   .leg-s { font-size: 10px; fill: var(--text-muted); }
-
+  /* Phone layout: larger type in the 320-unit column. */
+  .bind-narrow .col-h { font-size: 13.5px; }
+  .bind-narrow .col-tag,
+  .bind-narrow .row-role,
+  .bind-narrow .val,
+  .bind-narrow .leg,
+  .bind-narrow .leg-s { font-size: 12.5px; }
+  .bind-narrow .row-name { font-size: 14px; }
+  .bind-narrow .blank { font-size: 14px; }
+  .bind-narrow { display: none; }
+  @media (width < 48rem) {
+    .bind-wide { display: none; }
+    .bind-narrow { display: block; }
+  }
 </style>

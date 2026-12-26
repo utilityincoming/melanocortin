@@ -431,7 +431,7 @@ try {
   await page.goBack();
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
   await open('/binding-matrix');
-  await page.locator('.matrix-hit[href="#cell-afamelanotide-MC4R"]').focus();
+  await page.locator('.matrix-hit[href="#cell-afamelanotide-MC4R"]:visible').focus();
   assert.equal(await page.locator('.matrix-reading a[href*="pubmed"]').count(), 3);
   const measurements = page.locator('#binding-values td[data-metric]:not(.filtered-out):visible');
   await page.selectOption('#binding-filters [data-view-param="species"]', 'mixed');
@@ -473,7 +473,7 @@ try {
   assert.match(await page.locator('#cell-acth-MC2R').innerText(), /0\.84 nM[\s\S]*Mouse receptor/);
   await checkShare('/binding-matrix', '?ligand=acth&receptor=MC2R');
   await open('/binding-matrix');
-  const first = page.locator('.matrix-hit').first();
+  const first = page.locator('.matrix-hit:visible').first();
   await first.focus();
   await page.keyboard.press('Control+ArrowDown');
   assert.equal(await page.locator(':focus').getAttribute('data-row'), '0');

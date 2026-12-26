@@ -5,7 +5,7 @@ import {writeFile} from 'node:fs/promises';
 const out=new URL('../docs/evidence/lighthouse-mobile.json', import.meta.url);
 const results=[];
 const base = process.env.FIGURE_CHECK_URL || await localBuild();
-for(const [route,selector] of [['/','.site-nav summary'],['/glp1-and-melanocortin/','.reading-nav summary'],['/binding-matrix/','.matrix-hit'],['/pipeline/','a[href="#stage-setmelanotide"]']]){
+for(const [route,selector] of [['/','.site-nav summary'],['/glp1-and-melanocortin/','.reading-nav summary'],['/binding-matrix/','.bind-narrow .matrix-hit'],['/pipeline/','a[href="#stage-setmelanotide"]']]){
  const browser=await puppeteer.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try {
  const page=await browser.newPage();
