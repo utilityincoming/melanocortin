@@ -6,7 +6,7 @@
 // small and non-peptidic, takes the other route. SVG-only; wrap in <Figure>.
 ---
 
-<svg class="figure-diagram sr-fig" viewBox="0 0 860 400" role="img" aria-labelledby="sr-t sr-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="figure-diagram sr-fig sr-wide" viewBox="0 0 860 400" role="img" aria-labelledby="sr-t sr-d" xmlns="http://www.w3.org/2000/svg">
   <title id="sr-t">Why afamelanotide is delivered by implant, not by mouth</title>
   <desc id="sr-d"
     >Afamelanotide is about three times the mass of a typical oral drug but only
@@ -84,6 +84,79 @@
   </defs>
 </svg>
 
+<!-- Phone layout (below 48rem): the same labels in a 320-unit column, so they
+     render near their unit size instead of a third of it. -->
+<svg
+  class="figure-diagram sr-fig sr-narrow"
+  viewBox="0 0 320 694"
+  role="img"
+  aria-labelledby="sr-t-n sr-d-n"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="sr-t-n">Why afamelanotide is delivered by implant, not by mouth</title>
+  <desc id="sr-d-n"
+    >Afamelanotide is about three times the mass of a typical oral drug but only
+    about one and a half times across as an equivalent sphere. The deciding
+    barrier is polarity: of two molecules of identical size, only the polar,
+    charged one is stopped at the membrane. Dersimelagon, a small non-peptidic
+    molecule, crosses and is taken by mouth.</desc
+  >
+  <rect class="panel" x="8" y="8" width="304" height="208" rx="10" />
+  <text x="160" y="32" text-anchor="middle" class="panel-t">the size picture — real, but modest</text>
+  <circle class="bead-small" cx="90" cy="84" r="16" />
+  <circle class="bead-big" cx="230" cy="84" r="24" />
+  <text x="90" y="134" text-anchor="middle" class="lab">typical oral drug</text>
+  <text x="90" y="151" text-anchor="middle" class="sub">≤ 500 Da</text>
+  <text x="230" y="134" text-anchor="middle" class="lab-a">afamelanotide</text>
+  <text x="230" y="151" text-anchor="middle" class="sub">≈ 1647 Da</text>
+  <text x="160" y="182" text-anchor="middle" class="note">far heavier — but only ≈ 1.5× across</text>
+  <text x="160" y="200" text-anchor="middle" class="note-s">(equivalent sphere estimated from mass)</text>
+
+  <rect class="panel" x="8" y="230" width="304" height="256" rx="10" />
+  <text x="160" y="254" text-anchor="middle" class="panel-t">the real decider — polarity</text>
+  <text x="96" y="280" text-anchor="middle" class="lab-a">afamelanotide</text>
+  <g class="water">
+    <circle cx="74" cy="312" r="3" /><circle cx="78" cy="330" r="3" />
+    <circle cx="96" cy="338" r="3" /><circle cx="114" cy="330" r="3" /><circle cx="118" cy="312" r="3" />
+  </g>
+  <circle class="bead-big" cx="96" cy="316" r="22" />
+  <text x="85" y="316" class="plus">+</text>
+  <text x="96" y="311" class="plus">+</text>
+  <text x="107" y="316" class="plus">+</text>
+  <line class="leader" x1="126" y1="322" x2="150" y2="316" />
+  <text x="154" y="312" class="lead-s">drags a</text>
+  <text x="154" y="328" class="lead-s">water shell</text>
+  <circle class="bead-ghost" cx="264" cy="316" r="22" />
+  <text x="306" y="280" text-anchor="end" class="lab">same size, no charge</text>
+
+  <text x="18" y="354" class="side-l">outside</text>
+  <rect class="membrane" x="18" y="366" width="284" height="22" rx="4" />
+  <line class="membrane-mid" x1="18" y1="377" x2="302" y2="377" />
+  <line class="arr-stop" x1="96" y1="343" x2="96" y2="363" />
+  <text x="96" y="383" text-anchor="middle" class="mark-stop">✕</text>
+  <line class="arr-go" x1="264" y1="343" x2="264" y2="422" marker-end="url(#sr-ah-n)" />
+  <text x="282" y="408" class="mark-go">✓</text>
+  <text x="18" y="420" class="side-l">inside</text>
+  <text x="264" y="446" text-anchor="middle" class="sub">slips across</text>
+  <text x="160" y="472" text-anchor="middle" class="note">identical size — only the polar one is stopped</text>
+
+  <text x="160" y="514" text-anchor="middle" class="strip-h">Two molecules, one receptor, two routes</text>
+  <rect class="card" x="8" y="528" width="304" height="72" rx="10" />
+  <text x="22" y="552" class="ctitle">afamelanotide</text>
+  <text x="22" y="572" class="csub">a peptide — pays at the border,</text>
+  <text x="22" y="589" class="csub">takes the implant</text>
+  <rect class="card" x="8" y="614" width="304" height="72" rx="10" />
+  <text x="22" y="638" class="ctitle">dersimelagon</text>
+  <text x="22" y="658" class="csub">a non-peptidic small molecule —</text>
+  <text x="22" y="675" class="csub">taken by mouth</text>
+
+  <defs>
+    <marker id="sr-ah-n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" class="arrowhead-go" />
+    </marker>
+  </defs>
+</svg>
+
 <style>
   .sr-fig {
     --stop: light-dark(#c0392b, #e05a4a);
@@ -121,4 +194,24 @@
   .card { fill: none; stroke: var(--border); stroke-width: 1; }
   .ctitle { font-size: 12px; font-weight: 600; fill: var(--accent-strong); }
   .csub { font-size: 10.5px; fill: var(--text-muted); }
+  /* Phone layout: larger type in the 320-unit column. */
+  .sr-narrow .panel-t,
+  .sr-narrow .strip-h,
+  .sr-narrow .ctitle { font-size: 13.5px; }
+  .sr-narrow .lab,
+  .sr-narrow .lab-a { font-size: 13px; }
+  .sr-narrow .sub,
+  .sr-narrow .note,
+  .sr-narrow .note-s,
+  .sr-narrow .side-l,
+  .sr-narrow .plus,
+  .sr-narrow .lead-s,
+  .sr-narrow .csub { font-size: 12.5px; }
+  .sr-narrow .mark-stop { font-size: 16px; }
+  .sr-narrow .mark-go { font-size: 15px; }
+  .sr-narrow { display: none; }
+  @media (width < 48rem) {
+    .sr-wide { display: none; }
+    .sr-narrow { display: block; }
+  }
 </style>
