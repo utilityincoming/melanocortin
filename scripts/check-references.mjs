@@ -119,6 +119,10 @@ if (pagesWithLines !== contentLists) fail(`"Cited by" lines on ${pagesWithLines}
 
 // ---- saved views and exports ---------------------------------------------------------
 for (const view of views) {
+  for (const path of view.articles) {
+    if (!cited[path] || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/literature/view/${view.slug}"`))
+      fail(`${path}: missing collection link to ${view.slug}`);
+  }
   for (const key of Object.keys(view.filter)) if (!VIEW_FILTER_KEYS.includes(key)) fail(`view ${view.slug}: unknown filter key ${key}`);
   if (!references.some((r) => matchesView(r, view.filter))) fail(`view ${view.slug} matches no records`);
   for (const ext of ['csv', 'bib']) if (!existsSync(`dist/literature/view/${view.slug}.${ext}`)) fail(`missing export /literature/view/${view.slug}.${ext}`);

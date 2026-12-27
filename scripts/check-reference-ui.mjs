@@ -570,7 +570,23 @@ try {
     await page.locator('#study button[type=reset]').click();
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
+  await open('/literature');
+  for (const [query, key] of [
+    ['PMID 17077189', 'pmid-17077189'],
+    ['PMC3891910', 'pmid-20359301'],
+    ['NCT05201170', 'src-nct05201170'],
+    ['10.1056/NEJMoa2512275', 'pmid-42418774'],
+  ]) {
+    await page.fill('#lit-q', query);
+    await page.press('#lit-q', 'Enter');
+    assert.equal(await page.locator('#lit-rows tr:visible th a').getAttribute('href'), '/literature/' + key);
+  }
+
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/literature', base).href);
+  await plain.locator('a[href="/literature/view/mc4r"]').first().click();
+  await plain.locator('.key-takeaways a[href="/literature/pmid-17077189"]').click();
+  assert.equal(await plain.locator('main a[href="/literature/view/mc4r"]').count(), 1);
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
   assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
   assert.equal(await plain.locator('#receptor-guide select:visible').count(), 0);

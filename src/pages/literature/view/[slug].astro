@@ -14,20 +14,29 @@ export function getStaticPaths() {
 interface Props { view: SavedView }
 const { view } = Astro.props;
 const records = sortedRecords().filter((r) => matchesView(r, view.filter));
+const reading = view.reading.map(({ key, label, note }): [string, string, string, string] => {
+  const record = records.find(r => r.key === key);
+  if (!record) throw new Error(`Missing featured record ${key} in ${view.slug}`);
+  return [`/literature/${key}`, label, note, record.url];
+});
 const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k, String(v)])).toString();
 ---
 
 <PageLayout
   title={view.title}
-  kicker="Literature explorer · Saved view"
+  kicker="Literature collection"
   description={`${view.description} ${records.length} of ${references.length} records.`}
   updated={view.created.slice(0, 4)}
 >
-  <Takeaways items={[
-    [`/literature?${query}`, 'Open in the explorer', `${records.length} of ${references.length} cited works match this view.`],
-    [`/literature/view/${view.slug}.csv`, 'CSV', 'This view downloads as CSV and BibTeX with the same rows.'],
-    ['/methodology#section-literature-records', 'Methodology', 'A view selects records. It does not weigh or combine their findings.'],
-  ]} />
-  <p>Defined <time datetime={view.created}>{view.created}</time>. Download: <a href={`/literature/view/${view.slug}.csv`} download>CSV</a> · <a href={`/literature/view/${view.slug}.bib`} download>BibTeX</a></p>
+  <Takeaways heading="Where to start" items={reading} />
+  <p>
+    <a href="/literature">All collections</a> · <a href={`/literature?${query}`}>Refine these results</a> ·{' '}
+    <a href="/methodology#section-literature-records">Selection criteria</a>
+  </p>
+  {view.filter.kind === 'label' && <p>For warnings and public announcements, browse{' '}
+    <a href="/literature?kind=notice">agency notices</a>.</p>}
+  <h2>All {records.length} records</h2>
+  <p>Download <a href={`/literature/view/${view.slug}.csv`} download>CSV</a> or{' '}
+    <a href={`/literature/view/${view.slug}.bib`} download>BibTeX</a>.</p>
   <RecordTable records={records} caption={view.title} />
 </PageLayout>

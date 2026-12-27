@@ -21,9 +21,14 @@ export const VIEW_FILTER_KEYS = ['q', 'receptor', 'compound', 'indication', 'gra
 
 export const synonyms = buildSynonyms(compounds);
 
+export function identifiers(r: ReferenceRecord): string {
+  return [r.pmid && 'PMID ' + r.pmid, r.pmcid, r.doi && 'DOI ' + r.doi,
+    r.url.match(/NCT\d{8}/i)?.[0]].filter(Boolean).join(' · ');
+}
+
 /** The folded, alias-normalised text a query is matched against. */
 export function haystack(r: ReferenceRecord): string {
-  return canonicalize([r.title, r.authors.join(' '), r.source, ...(r.receptors ?? []), ...(r.compounds ?? [])].join(' '), synonyms);
+  return canonicalize([r.title, identifiers(r), r.authors.join(' '), r.source, ...(r.receptors ?? []), ...(r.compounds ?? [])].join(' '), synonyms);
 }
 
 export function matchesView(r: ReferenceRecord, f: LiteratureFilter): boolean {
