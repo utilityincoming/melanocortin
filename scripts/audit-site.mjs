@@ -11,6 +11,7 @@
 
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { cspHeaders } from './performance-fixture.mjs';
 import { join, relative, extname, dirname } from 'node:path';
 import { parse, parseFragment } from 'parse5';
 
@@ -285,12 +286,15 @@ for (const p of content) {
 const axe = {};
 if (wantAxe) {
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain' };
+  // Every response carries vercel.json's CSP, so a script the policy would
+  // block in production is blocked here too, and flagged below.
+  const csp = cspHeaders();
   const server = createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const cands = [p, p + '.html', join(p, 'index.html')];
     const hit = cands.map((c) => join(DIR, c)).find((f) => existsSync(f) && statSync(f).isFile());
-    if (!hit) { res.writeHead(404, { 'content-type': 'text/html' }); return res.end(readFileSync(join(DIR, '404.html'))); }
-    res.writeHead(200, { 'content-type': mime[extname(hit)] ?? 'application/octet-stream' });
+    if (!hit) { res.writeHead(404, { ...csp, 'content-type': 'text/html' }); return res.end(readFileSync(join(DIR, '404.html'))); }
+    res.writeHead(200, { ...csp, 'content-type': mime[extname(hit)] ?? 'application/octet-stream' });
     res.end(readFileSync(hit));
   }).listen(0);
   const port = server.address().port;
@@ -304,10 +308,19 @@ if (wantAxe) {
   const axeSrc = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
   for (const theme of ['light', 'dark']) {
     const ctx = await browser.newContext({ colorScheme: theme });
+    // Record CSP violations from the first byte. Init scripts and evaluate()
+    // run over the devtools protocol, which the page's CSP does not govern.
+    await ctx.addInitScript(() => {
+      window.__cspViolations = [];
+      document.addEventListener('securitypolicyviolation', (e) => window.__cspViolations.push(
+        `${e.effectiveDirective} blocked ${e.blockedURI || 'inline'}${e.sample ? ` "${e.sample.slice(0, 40)}"` : ''}`));
+    });
     const queue = [...axePages];
     const worker = async () => {
      for (let route; (route = queue.shift()); ) {
       const page = await ctx.newPage();
+      const pageErrors = [];
+      page.on('pageerror', (e) => pageErrors.push(String(e.message ?? e).split('\n')[0]));
       try {
       await page.goto(`http://localhost:${port}${route}`, { waitUntil: 'load' });
       // Drive the interactive components into their open/selected states so
@@ -387,7 +400,10 @@ if (wantAxe) {
       }));
       // Include offscreen figures and records deferred by content-visibility.
       await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
-      await page.addScriptTag({ content: axeSrc });
+      for (const v of new Set(await page.evaluate(() => window.__cspViolations))) flag(route, 'csp', `[${theme}] ${v}`);
+      for (const m of new Set(pageErrors)) flag(route, 'script-error', `[${theme}] ${m}`);
+      // Not addScriptTag: an inline <script> is what the CSP exists to block.
+      await page.evaluate(axeSrc);
       const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })));
       axe[`${route} (${theme})`] = r;
       for (const v of r) flag(route, 'axe', `[${theme}] ${v.id} (${v.impact}) ×${v.nodes} e.g. ${v.sample}`);

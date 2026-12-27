@@ -10,9 +10,10 @@
 //     MAX_INLINE_SCRIPTS. Processed scripts ship as external modules
 //     (assetsInlineLimit in astro.config.mjs), which keeps a script-src CSP
 //     to a fixed set of hashes. The hashes are printed for that header; or
-//   - the script-src hashes in vercel.json's Content-Security-Policy-Report-Only
-//     differ from the inline scripts the build produced, so editing an inline
-//     script without updating the header fails here, not in readers' consoles.
+//   - the script-src hashes in vercel.json's Content-Security-Policy differ
+//     from the inline scripts the build produced, or script-src allows
+//     'unsafe-inline'. The policy is enforced: an inline script edited without
+//     updating its hash would be refused in readers' browsers, so it fails here.
 //
 //   - a page links a stylesheet from /_astro/ or carries no inline CSS. Styles
 //     ship inline (inlineStylesheets: 'always'): a linked sheet blocks first
@@ -54,18 +55,19 @@ if (inline.size > MAX_INLINE_SCRIPTS) {
   for (const [hash, pages] of inline) problems.push(`  '${hash}' on ${pages.length} page(s), e.g. ${pages[0]}`);
 }
 
-const ro = JSON.parse(readFileSync('vercel.json', 'utf8'))
+const csp = JSON.parse(readFileSync('vercel.json', 'utf8'))
   .headers.flatMap((h) => h.headers)
-  .find((h) => h.key === 'Content-Security-Policy-Report-Only');
-const scriptSrc = ro?.value.match(/script-src([^;]*)/)?.[1] ?? '';
+  .find((h) => h.key === 'Content-Security-Policy');
+const scriptSrc = csp?.value.match(/script-src([^;]*)/)?.[1] ?? '';
 const listed = new Set([...scriptSrc.matchAll(/'(sha256-[^']+)'/g)].map((m) => m[1]));
-if (!ro) problems.push('vercel.json: no Content-Security-Policy-Report-Only header');
-for (const h of inline.keys()) if (!listed.has(h)) problems.push(`vercel.json CSP report-only script-src lacks '${h}' (${inline.get(h)[0]})`);
-for (const h of listed) if (!inline.has(h)) problems.push(`vercel.json CSP report-only script-src lists '${h}', which no built page uses`);
+if (!csp) problems.push('vercel.json: no Content-Security-Policy header');
+if (/'unsafe-inline'/.test(scriptSrc)) problems.push("vercel.json CSP script-src allows 'unsafe-inline'; list the inline script hashes instead");
+for (const h of inline.keys()) if (!listed.has(h)) problems.push(`vercel.json CSP script-src lacks '${h}' (${inline.get(h)[0]}); browsers will refuse to run it`);
+for (const h of listed) if (!inline.has(h)) problems.push(`vercel.json CSP script-src lists '${h}', which no built page uses`);
 
 if (problems.length) {
   for (const p of problems) console.error('  ' + p);
   console.error(`check-head: ${problems.length} problem${problems.length === 1 ? '' : 's'} on ${files.length} pages.`);
   process.exit(1);
 }
-console.log(`check-head: ${files.length} pages, viewport within ${VIEWPORT_BY} bytes everywhere, ${inline.size} inline script hashes, matching the report-only CSP: ${[...inline.keys()].map((h) => `'${h}'`).join(' ')}`);
+console.log(`check-head: ${files.length} pages, viewport within ${VIEWPORT_BY} bytes everywhere, ${inline.size} inline script hashes, matching the enforced CSP: ${[...inline.keys()].map((h) => `'${h}'`).join(' ')}`);
