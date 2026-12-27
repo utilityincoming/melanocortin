@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { localBuild } from './performance-fixture.mjs';
 
@@ -23,8 +24,11 @@ const labelRoutes = existsSync(sitemap)
   : [];
 
 const baseURL = process.env.FIGURE_CHECK_URL || await localBuild();
+// Measure labels in the wide fallback font CI renders (see figure-fonts.conf),
+// not whatever this machine's default sans happens to be.
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
+  env: { ...process.env, FONTCONFIG_FILE: process.env.FONTCONFIG_FILE || fileURLToPath(new URL('figure-fonts.conf', import.meta.url)) },
 });
 const pillarRoutes = ['/', '/system', '/pomc', '/receptors', '/receptors/mc2r', '/receptors/mc4r'];
 const routes = [
