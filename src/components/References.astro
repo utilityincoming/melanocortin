@@ -4,6 +4,7 @@
 // scripts/check-references.mjs compares every list with the pre-migration
 // snapshot, so a reorder fails the build. Each entry links its record page.
 // Source badges and guides link here as #sources.
+import { views } from '../data/views';
 import { cited, citedBy } from '../data/citations';
 
 export interface Reference {
@@ -18,6 +19,7 @@ interface Props {
 }
 const { heading = "References" } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const collections = views.filter(view => view.articles.includes(path));
 const items = cited[path];
 if (!items?.length) throw new Error(`References: no citations recorded for ${path} in src/data/citations.ts`);
 const pages = (key: string) => citedBy.get(key)!.length;
@@ -26,6 +28,11 @@ const pages = (key: string) => citedBy.get(key)!.length;
 <section id="sources" class="mt-14 border-t border-[var(--border)] pt-8">
   <h2 class="font-serif text-2xl font-semibold tracking-tight">{heading}</h2>
   <slot />
+  {collections.length > 0 && <p class="text-sm">
+    Browse related research · {collections.map((v, i) => (
+      <>{i > 0 && ' · '}<a href={`/literature/view/${v.slug}`}>{v.title}</a></>
+    ))}
+  </p>}
   <ol class="reference-list mt-5 text-sm">
     {
       items.map((r, i) => (

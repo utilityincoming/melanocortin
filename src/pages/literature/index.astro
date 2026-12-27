@@ -12,7 +12,7 @@ import { references } from '../../data/references';
 import { cited } from '../../data/citations';
 import { evidence } from '../../data/evidence';
 import { GRADE_ORDER, KIND_LABEL } from '../../lib/literature';
-import { synonyms, views } from '../../lib/literature-filter';
+import { synonyms, views, matchesView } from '../../lib/literature-filter';
 import { sortedRecords, receptorChip, compoundChip, conditionChip } from '../../lib/literature-pages';
 
 const records = sortedRecords();
@@ -53,12 +53,26 @@ const unresolved = references.filter((r) => r.unresolved).length;
     ['/methodology#section-literature-records', 'Identifier rules', `${unresolved} records have no PMID or DOI in their citation. Each one says why on its record page.`],
   ]} />
 
+  <section aria-labelledby="lit-collections">
+    <h2 id="lit-collections">Browse by topic</h2>
+    <ul class="lit-collections">
+      {views.map((v) => (
+        <li><a href={`/literature/view/${v.slug}`}>{v.title}</a> · {records.filter(r => matchesView(r, v.filter)).length} records</li>
+      ))}
+    </ul>
+    <p>New to the field? Start with{' '}
+      <a href="/literature/pmid-17077189">Cone’s review of melanocortin physiology</a>.</p>
+  </section>
+
+  <h2>Browse by first author</h2>
+  <LetterNav />
+
   <h2 id="lit-filter-heading">Filter the records</h2>
   <form id="lit-form" class="lit-form" method="get" action="/literature" aria-labelledby="lit-filter-heading">
     <div class="lit-field lit-search">
-      <label for="lit-q">Title, author or journal</label>
+      <label for="lit-q">Title, author, journal or identifier</label>
       <input id="lit-q" name="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="lit-q-hint" />
-      <small id="lit-q-hint">Ignores case and accents. Receptor and drug aliases match, for example “melanocortin 4 receptor” finds MC4R and “PT-141” finds bremelanotide.</small>
+      <small id="lit-q-hint">Try a PMID, DOI, trial number or drug alias such as PT-141.</small>
     </div>
     {facets.map((f) => (
       <div class="lit-field">
@@ -81,21 +95,13 @@ const unresolved = references.filter((r) => r.unresolved).length;
       <a href="/literature">Clear</a>
     </div>
   </form>
-  <noscript><p class="lit-note">Filtering runs in your browser. Without JavaScript every record is listed below; the letter index and saved views give fixed subsets.</p></noscript>
+  <noscript><p class="lit-note">Filtering runs in your browser. Without JavaScript every record is listed below; the letter index and collections give fixed subsets.</p></noscript>
 
   <h2 id="lit-results">Records</h2>
   <p id="lit-count" class="lit-count" role="status" aria-live="polite">Showing all {references.length} records.</p>
   <p class="lit-downloads">Download: <a href="/literature/library.csv" download>CSV</a> · <a href="/literature/library.bib" download>BibTeX</a></p>
   <RecordTable records={records} caption="Cited works, strongest evidence class first, then newest" id="lit-rows" />
   <p id="lit-empty" class="lit-note" hidden>No records match these filters. <a href="/literature">Clear the filters</a>.</p>
-
-  <h2>Browse by first author</h2>
-  <LetterNav />
-
-  <h2>Saved views</h2>
-  <ul>
-    {views.map((v) => <li><a href={`/literature/view/${v.slug}`}>{v.title}</a>: {v.description}</li>)}
-  </ul>
 
   <h2>What is included</h2>
   <p>
@@ -129,6 +135,9 @@ if(location.search)apply(new URLSearchParams(location.search));
 </PageLayout>
 
 <style>
+  .lit-collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; list-style: none; padding: 0 !important; }
+  .lit-collections li { margin: 0 !important; font-size: .85rem; color: var(--text-muted); }
+  .lit-collections a { font-weight: 600; }
   .lit-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem 1.25rem; margin-top: 1rem; align-items: end; }
   .lit-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; margin: 0; border: 0; padding: 0; }
   .lit-field label, .lit-field legend { font-weight: 600; font-size: 0.875rem; }
