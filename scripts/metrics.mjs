@@ -113,7 +113,7 @@ if (browser) {
       const page = await b.newPage();
       await page.setViewport({ width: 390, height: 844 });
       await page.goto(url, { waitUntil: 'load' });
-      await page.addScriptTag({ content: axeSrc });
+      await page.evaluate(axeSrc); // not an inline tag: localBuild sends the site's CSP
       const violations = await page.evaluate(async (tags) => (await window.axe.run(document, { runOnly: tags })).violations.map((v) => v.id), AXE_TAGS);
       pages[route].axe = { violations: violations.length, ids: violations };
     } finally {
