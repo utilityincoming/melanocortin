@@ -87,3 +87,9 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: npm run check:figures
+      - name: Reference design (no sideways scroll, axe on key pages, search and breadcrumb coverage, theme, print, fragments)
+        # Ran only by hand and had drifted: it opened trailing-slash URLs, which
+        # are 404s, and screenshotted the error pages into docs/evidence.
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run check:design
