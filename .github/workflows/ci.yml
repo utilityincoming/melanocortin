@@ -80,3 +80,16 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: npm run check:ui
+      - name: Figures (phone layouts, label floor, overlap and bounds at 320px)
+        # Guards the 27 phone layouts: same words as the desktop drawing, no
+        # text crossing shapes, labels at least 10.5px, nothing past the edge,
+        # and no phone drawing visible on desktop. Ran only by hand until now.
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run check:figures
+      - name: Reference design (no sideways scroll, axe on key pages, search and breadcrumb coverage, theme, print, fragments)
+        # Ran only by hand and had drifted: it opened trailing-slash URLs, which
+        # are 404s, and screenshotted the error pages into docs/evidence.
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm run check:design

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
+import { localBuild } from './performance-fixture.mjs';
 
 // Site-wide label pass: every indexable page whose SVGs carry <text> is
 // checked at 320px for clipped or colliding labels (a label hidden at
@@ -21,7 +22,7 @@ const labelRoutes = existsSync(sitemap)
     })
   : [];
 
-const baseURL = process.env.FIGURE_CHECK_URL ?? 'http://localhost:4321';
+const baseURL = process.env.FIGURE_CHECK_URL || await localBuild();
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
 });
