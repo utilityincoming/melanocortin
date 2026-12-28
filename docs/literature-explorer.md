@@ -67,6 +67,10 @@ Keys: `pmid-<id>` when there is a PMID; otherwise `doi-<slug>-<sha1-6>` from the
 lowercased DOI; otherwise `src-` plus the PMCID, NCT or NBK number, or the
 first six title words and the year. A key never changes once published.
 
+When adding a verified PMID to an existing src- record, retain the original key and URL. The 38 published key-to-PMID pairs in `src/data/identifier-updates.mjs` preserve the URLs independently of the current bibliography. Keep their original update date when documenting later batches. The guard rejects duplicate PMIDs, PMCIDs and case-insensitive DOIs, and checks that each enriched record still links to its original source and every identifier.
+
+Look up journals by PMCID or title in Europe PMC, compare title, first author, journal and year, then add confirmed identifiers and remove the unresolved reason. For StatPearls, match the NCBI Bookshelf accession against the core MED record, including its indexed title, authors and year. Export these chapters as BibTeX incollection entries.
+
 Unresolved records (no PMID or DOI) ship with a reason, never with invented
 identifiers. The reason names the kind of source: regulatory document,
 publisher page, press release, archived press release, sponsor material,
@@ -116,7 +120,7 @@ than two sentences.
 
 `postbuild` runs `scripts/check-references.mjs`, which fails the build on:
 
-- duplicate keys, malformed keys, or a key that does not match the record's PMID or DOI;
+- duplicate identifiers or keys, malformed keys, or a PMID inconsistent with the published key or its pinned mapping;
 - a record with neither PMID, DOI nor `unresolved` reason;
 - an unknown grade, a kind that does not follow from the grade, or an unknown tag id;
 - orphan records (cited nowhere) and citations naming no record;

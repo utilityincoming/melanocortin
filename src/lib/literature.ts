@@ -114,14 +114,16 @@ export const isPerson = (name: string) =>
 
 /** One BibTeX entry. Organizations are braced so they are not split into names. */
 export function toBibtex(row: ExportRow, recordUrl: string): string {
-  const article = ['paper', 'review', 'clinical', 'case'].includes(row.kind) && (row.pmid || row.doi || row.volume);
+  const chapter = row.key.startsWith('src-nbk');
+  const article = !chapter && ['paper', 'review', 'clinical', 'case'].includes(row.kind) && (row.pmid || row.doi || row.volume);
   const authors = row.authors.map((a) =>
     /^et al\.?$/i.test(a) ? 'others' : isPerson(a) ? bibEscape(a.replace(/ (\p{Lu}+)$/u, ', $1')) : '{' + bibEscape(a) + '}');
   const volume = row.volume?.match(/^([^()]+)(?:\(([^)]+)\))?$/);
   const fields: [string, string | undefined][] = [
     ['author', authors.length ? authors.join(' and ') : undefined],
     ['title', '{' + bibEscape(row.title.replace(/\.$/, '')) + '}'],
-    [article ? 'journal' : 'howpublished', bibEscape(row.source)],
+    [chapter ? 'booktitle' : article ? 'journal' : 'howpublished', chapter ? 'StatPearls' : bibEscape(row.source)],
+    ['publisher', chapter ? 'StatPearls Publishing' : undefined],
     ['year', String(row.year)],
     ['volume', volume?.[1] && bibEscape(volume[1].trim())],
     ['number', volume?.[2] && bibEscape(volume[2])],
@@ -132,7 +134,7 @@ export function toBibtex(row: ExportRow, recordUrl: string): string {
     ['url', row.url],
     ['note', bibEscape(['Evidence grade: ' + row.grade, row.unresolved && 'Unresolved: ' + row.unresolved, 'Record: ' + recordUrl].filter(Boolean).join('. '))],
   ];
-  return '@' + (article ? 'article' : 'misc') + '{' + row.key + ',\n' +
+  return '@' + (chapter ? 'incollection' : article ? 'article' : 'misc') + '{' + row.key + ',\n' +
     fields.filter(([, v]) => v).map(([k, v]) => '  ' + k + ' = {' + v + '}').join(',\n') + '\n}\n';
 }
 

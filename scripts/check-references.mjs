@@ -12,6 +12,7 @@
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
 import { clinicalLandmarks } from '../src/data/clinical-landmarks.mjs';
+import { publishedSourcePmids } from '../src/data/identifier-updates.mjs';
 import { landmarks } from '../src/data/landmarks.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
@@ -34,11 +35,19 @@ const wrongIdentifiers = new Set(Object.values(resolutions).flatMap((r) => r.wro
 
 // ---- store -------------------------------------------------------------------
 const byKey = new Map();
+const identifiers = new Map();
 for (const r of references) {
   if (byKey.has(r.key)) fail(`duplicate key ${r.key}`);
   byKey.set(r.key, r);
   if (!r.pmid && !r.doi && !r.unresolved) fail(`${r.key}: no PMID, DOI or unresolved reason`);
-  if (r.pmid && r.key !== 'pmid-' + r.pmid) fail(`${r.key}: key does not match PMID ${r.pmid}`);
+  if ((r.pmid || r.doi) && r.unresolved) fail(`${r.key}: resolved record has an unresolved reason`);
+  for (const field of ['pmid', 'doi', 'pmcid']) {
+    if (!r[field]) continue;
+    const id = field + ':' + r[field].toLowerCase();
+    if (identifiers.has(id)) fail(`${r.key}: shares ${id} with ${identifiers.get(id)}`);
+    identifiers.set(id, r.key);
+  }
+  if (r.pmid && r.key !== 'pmid-' + r.pmid && publishedSourcePmids.get(r.key) !== r.pmid) fail(`${r.key}: key does not match PMID ${r.pmid}`);
   if (!r.pmid && r.doi && !r.key.startsWith('doi-')) fail(`${r.key}: DOI-only record needs a doi- key`);
   if (!r.pmid && !r.doi && !r.key.startsWith('src-')) fail(`${r.key}: unresolved record needs a src- key`);
   if (!/^(?:pmid-\d+|doi-[a-z0-9-]+-[0-9a-f]{6}|src-[a-z0-9-]+)$/.test(r.key)) fail(`${r.key}: malformed key`);
@@ -51,6 +60,9 @@ for (const r of references) {
   for (const id of r.compounds ?? []) if (!compounds.some((c) => c.id === id)) fail(`${r.key}: unknown compound ${id}`);
   for (const id of r.indications ?? []) if (!CONDITIONS.some((c) => c.dedicated && c.href === '/' + id)) fail(`${r.key}: unknown indication ${id}`);
   if (!citedBy.get(r.key)?.length) fail(`orphan record ${r.key}: no page cites it`);
+}
+for (const [key, pmid] of publishedSourcePmids) {
+  if (byKey.get(key)?.pmid !== pmid) fail(`${key}: published URL must still resolve to PMID ${pmid}`);
 }
 let citationCount = 0;
 for (const [path, list] of Object.entries(cited)) {
@@ -100,6 +112,13 @@ for (const r of references) {
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
   const file = `dist/literature/${r.key}/index.html`;
   if (statSync(file).size >= 90 * 1024) fail(`${file} is ${statSync(file).size} bytes (cap 90 KB)`);
+  if (publishedSourcePmids.has(r.key)) {
+    const links = new Set(nodes.map(el => attr(el, 'href')));
+    for (const url of [r.url, `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
+      r.doi && 'https://doi.org/' + r.doi, r.pmcid && `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/`]) {
+      if (url && !links.has(url)) fail(`${r.key}: missing source link ${url}`);
+    }
+  }
   const related = nodes.filter(el => attr(el, 'data-related-record') !== undefined)
     .map(el => (attr(el, 'href') ?? '').replace(/^\/literature\//, ''));
   const expected = relatedResearch(r.key).map(item => item.record.key);
