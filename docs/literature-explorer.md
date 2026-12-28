@@ -176,3 +176,11 @@ The clinical index draws from `src/data/clinical-landmarks.mjs`. The first 15 en
 For each addition, check the published abstract by PMID or PMCID against the record. Separate the randomized comparison from any open-label follow-up, identify the patient population and outcome, and distinguish prespecified primary results from subgroup findings. Include relevant harms and uncertainty. A record's evidence grade applies to the source and must remain independent of its editorial selection.
 
 Each clinical question links to the original record from the library and from every matching collection. The build checks coverage, collection membership and the next reading link. Use a unique key across the clinical and receptor lists.
+
+## ClinicalTrials.gov cross-links
+
+`src/data/trial-disclosures.json` holds the 28 December 2026 registry snapshot for the 15 clinical notes. Thirteen publications match 16 registrations. PMID 19092146 and PMID 35170192 have no confirmed match in this review. An empty list means the registration is unverified. It does not establish that no registration exists.
+
+Match each NCT number to the paper or its Europe PMC metadata, then confirm the study population, intervention and comparison on ClinicalTrials.gov. For the two corticotropin papers with PMIDs 28353116 and 34984839 the NCT numbers appear in the full text. The RECONNECT, genetic deficiency and afamelanotide protoporphyria publications each describe two trials. Keep each registry's enrollment separate from randomized, treated and analyzed counts reported by the authors.
+
+Run `node --use-env-proxy scripts/verify-trials.mjs` to compare the snapshot with the live ClinicalTrials.gov API. This is optional and the build stays offline. Review the version history when the posting date changes. Compare the primary outcome summaries manually, including the time windows. Check funding against the publication, separately from the registry sponsor. Where the abstract leaves funding unclear, state the limit. For PMID 19092146 the panel identifies indexed grants only. Update the methodology check date and affected clinical note dates after substantive changes.
