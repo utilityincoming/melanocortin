@@ -245,6 +245,22 @@ try {
   assert.equal(await programs.count(), 22);
   assert.equal(await programs.locator('[data-study-source]').evaluateAll(links =>
     new Set(links.map(a => a.closest('.program').id)).size), 22);
+  const sourceType = filters.locator('[data-view-param=evidence]');
+  const citations = page.locator('#fig-development-stages [data-source-type]');
+  assert.equal(await citations.count(), await programs.locator('[data-study-source]').count());
+  assert.ok(await citations.evaluateAll(items => items.every(item =>
+    item.querySelector('.evidence-grade')?.getAttribute('href') === '/methodology#' + item.getAttribute('data-source-type'))));
+  await sourceType.selectOption('registry');
+  await page.reload();
+  assert.equal(await programs.count(), 4);
+  assert.equal(await programs.locator('[data-match]').count(), 4);
+  await filters.locator('[data-view-param=receptor]').selectOption('MC2R');
+  assert.equal(await programs.count(), 1);
+  assert.ok(await programs.locator('[data-source-type=abstract]').isVisible());
+  await sourceType.selectOption('label');
+  assert.ok(await page.locator('#no-programs').isVisible());
+  await filters.locator('[type=reset]').click();
+  assert.equal(await programs.locator('[data-match]').count(), 0);
   const groups = page.locator('#fig-development-stages .stage-group:visible');
   assert.equal(await groups.count(), 5);
   await filters.locator('input').fill('NCT05907291');
@@ -283,6 +299,8 @@ try {
   assert.equal(pipelineCSV.split('\r\n').length, 4);
   assert.match(pipelineCSV, /"2026","\d{4}-\d\d-\d\dT/);
   assert.match(pipelineCSV, /NCT07086664/);
+  assert.match(pipelineCSV, /Trial registry or protocol/);
+  assert.match(pipelineCSV, /Controlled trial \| Primary label or regulatory decision/);
   assert.ok(!pipelineCSV.includes('atumelnant'));
   await open('/pipeline?status=discontinued#stage-setmelanotide');
   assert.ok(await page.locator('#stage-setmelanotide').isVisible());
