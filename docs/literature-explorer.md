@@ -185,6 +185,12 @@ Match each NCT number to the paper or its Europe PMC metadata, then confirm the 
 
 Run `node --use-env-proxy scripts/verify-trials.mjs` to compare the snapshot with the live ClinicalTrials.gov API. This is optional and the build stays offline. Review the version history when the posting date changes. Compare the primary outcome summaries manually, including the time windows. Check funding against the publication, separately from the registry sponsor. Where the abstract leaves funding unclear, state the limit. For PMID 19092146 the panel identifies indexed grants only. Update the methodology check date and affected clinical note dates after substantive changes.
 
+## Pathway collections
+
+Select papers by the question each study addresses in `src/data/pathway-collections.ts`. For example, the human POMC deficiency study belongs to both pigmentation and energy homeostasis. A paper on pain can involve MC1R without measuring pigmentation. Keep stable record keys and avoid automatically including all papers about a receptor.
+
+Each pathway has a corresponding view in `src/data/views.ts`, a system map anchor, a reading guide and links from the relevant article bibliographies. The pathway filter can be combined with another field, for example `/literature?pathway=energy-homeostasis&ligand=beta-msh`. Run the build and UI checks to compare the static collection, exports and interactive results.
+
 ## Ligand collections
 
 Use the stable record keys in `src/data/ligand-collections.ts` for the selected ligand and precursor reading lists. A reference on a drug page can provide general background, so a compound tag alone does not establish membership. Keep endogenous α-MSH distinct from its synthetic analogues and distinguish ACTH physiology from trials of repository corticotropin. The setmelanotide view retains its original compound membership.
