@@ -10,7 +10,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
 import { cited } from '../data/citations';
-import { missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import { panelLabels, missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
 // Keep published reference anchors stable when replacing a measurement.
@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -61,12 +61,12 @@ const datasetLd = {
   '@type': 'Dataset',
   '@id': 'https://melanocortin.com/binding-matrix#dataset',
   name: 'Melanocortin receptor binding-affinity matrix (MC1R–MC5R)',
-  description: `Source-linked Ki, Kd, and IC50 records for ${nLigands} compounds across MC1R–MC5R (${nValues} values), audited against the Guide to PHARMACOLOGY and selected primary reports.`,
+  description: `Source-linked Ki, Kd, and IC50 records for ${nLigands} compounds across MC1R–MC5R (${nValues} values), audited against the Guide to PHARMACOLOGY and selected research papers and reviews.`,
   url: 'https://melanocortin.com/binding-matrix',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
   creator: { '@type': 'Organization', name: 'melanocortin.com', url: 'https://melanocortin.com' },
-  isBasedOn: 'https://www.guidetopharmacology.org/',
+  isBasedOn: ['https://www.guidetopharmacology.org/', ...pmidOrder.map(id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/')],
   citation:
     'Harding SD, et al. The IUPHAR/BPS Guide to PHARMACOLOGY in 2024. Nucleic Acids Res. 2024;52:D1438–D1449.',
   measurementTechnique: ['Radioligand binding and displacement assays', 'IC50 records with assay context where identified'],
@@ -107,7 +107,7 @@ const datasetLd = {
     <a href="#fig-binding-affinity">Scan the full matrix<small>See the endpoint behind each symbol</small></a>
     <a href="#section-the-values-with-sources">Inspect individual measurements<small>Species, assay notes and sources</small></a>
     <a class="preset" href="?panel=kumar-2009#section-the-values-with-sources">Compare receptors in one study<small>Setmelanotide · human Kᵢ · Kumar et al.</small></a>
-    <a class="preset" href="?form=range#section-the-values-with-sources">Examine reported ranges<small>Mixed and unresolved receptor species</small></a>
+    <a class="preset" href="?form=range#section-the-values-with-sources">Examine reported ranges<small>Rat and human MC4R studies</small></a>
   </nav>
   <KeyTakeaways items={[
     ['#binding-values', 'Each record retains its assay endpoint, species and source.'],
@@ -190,8 +190,7 @@ const datasetLd = {
       <label>Matched human Kᵢ panel
         <select data-view-param="panel">
           <option value="">All records</option>
-          <option value="kumar-2009">Kumar · 2009</option>
-          <option value="conde-frieboes-2012">Conde-Frieboes · 2012</option>
+          {Object.entries(panelLabels).map(([key, label]) => <option value={key}>{label}</option>)}
         </select>
       </label>
     </div>
@@ -235,7 +234,7 @@ const datasetLd = {
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
                   <span class="nm">{verification}</span>
-                  {c.panel && <span class="nm">{c.panel === 'kumar-2009' ? 'Kumar · 2009' : 'Conde-Frieboes · 2012'}</span>}
+                  {c.panel && <span class="nm">{panelLabels[c.panel]}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
@@ -267,12 +266,27 @@ const datasetLd = {
     and 14 nM at human MC4R in HEK-293 cell membranes. The species and cell systems
     differ, so these estimates stay outside the human selectivity calculation.
   </p>
+  <h3 id="alpha-msh-evidence">How strongly does α-MSH bind each receptor?</h3>
   <p>
-    <strong>α-MSH.</strong> Even at the same receptor, assay conditions matter.
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4604100/#Tab1">Møller and colleagues’ Table 1</a>{' '}
+    reports competition with the same labeled tracer at four human receptors.
+    The lowest mean Kᵢ was 1.5 nM at MC1R, followed by 10.16 nM at MC4R.
+    That gives a <a href="/selectivity/a-msh">6.8-fold preference for MC1R</a>{' '}
+    in this experiment.<Cite n={refNum(26459134)} />{' '}
+    The researchers used a different buffer for each receptor. The assay notes
+    give the standard error and number of experiments for each estimate.
+  </p>
+  <p>
+    Binding and signaling answer different questions. In a separate CHO-K1 cell
+    study summarized in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6572030/#molecules-24-01892-t002">Sharma and colleagues’ Table 2</a>,{' '}
+    α-MSH had a binding Kᵢ of 41.4 nM at human MC4R. The concentration that produced
+    half the maximal cAMP response (EC₅₀) was 4.7 nM.<Cite n={refNum(31100979)} />
+  </p>
+  <p>
     In a separate competition experiment at wild-type human MC4R,{' '}
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7567314/#F4">Yu et al. (Figure 4D)</a>{' '}
     found that adding 10 µM calcium lowered the α-MSH Kᵢ from 64 to 1.7 nM.
-    The matrix range summarizes earlier studies and excludes this calcium comparison.
+    Only the four Møller measurements enter the α-MSH selectivity calculation.
   </p>
 
   <p>

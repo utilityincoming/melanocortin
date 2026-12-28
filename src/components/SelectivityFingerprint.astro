@@ -3,7 +3,7 @@ import { missingRecord } from '../lib/record-labels';
 // The selectivity fingerprint for a single ligand: the readout (primary target,
 // window, verdict) and the MC1R–MC5R affinity bars. Shared by the /selectivity
 // hub (one per ligand) and the per-ligand pages at /selectivity/<id>.
-import { assayNote, bindingRows, speciesKey, speciesMarker } from '../data/binding';
+import { panelAssays, bindingRows, speciesKey, speciesMarker } from '../data/binding';
 import type { LigandView } from '../data/selectivity';
 
 interface Props {
@@ -56,7 +56,7 @@ const description = l.rows.map((row) => {
           </a>
         ))}
       </div>
-      <p>{assayNote(reference)}{' '}
+      <p>{reference.panel && panelAssays[reference.panel]}{' '}
         <a class="quiet" href={`https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/`}>PMID {reference.pmid}</a>
       </p>
       {l.id === 'bremelanotide' && (

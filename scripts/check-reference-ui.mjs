@@ -342,7 +342,7 @@ try {
     await open(path);
     const guide = page.locator('.compound-guide');
     const anchors = guide.locator('a[href^="#"]');
-    assert.equal(await anchors.count(), 3, path);
+    assert.equal(await anchors.count(), path === '/bremelanotide' ? 4 : 3, path);
     assert.ok(await anchors.evaluateAll(items => items.every(a => document.getElementById(a.hash.slice(1)))), path);
     await guide.locator('a[href*="second="]').click();
     await tx.locator('.result .name').first().waitFor();
@@ -460,13 +460,13 @@ try {
   await page.locator('#pair-agrp-MC3R a[tabindex="0"]').waitFor();
   assert.equal(await page.locator('.record-dot[tabindex="0"]').count(), 1);
   await open('/selectivity');
-  await page.getByRole('link', { name: 'Inspect both studies' }).click();
+  await page.getByRole('link', { name: 'Inspect all matched studies' }).click();
   await page.locator('#study input:checked').first().waitFor();
-  assert.equal(await page.locator('.sv-slot:visible').count(), 2);
+  assert.equal(await page.locator('.sv-slot:visible').count(), 3);
   const ratios = page.locator('.sv-slot:visible .ratios a');
-  assert.equal(await ratios.count(), 8);
+  assert.equal(await ratios.count(), 12);
   assert.equal(await ratios.locator('strong').allTextContents().then(values => values.join(' ')),
-    '26× 212× 1× 68× 1.9× 4.8× 1× 205×');
+    '1× 31× 6.8× 100× 26× 212× 1× 68× 1.9× 4.8× 1× 205×');
   assert.equal(await ratios.last().getAttribute('href'), '/binding-matrix#cell-setmelanotide-MC5R');
   const [panelsFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const panelCsv = await (await import('node:fs/promises')).readFile(await panelsFile.path(), 'utf8');
@@ -474,7 +474,7 @@ try {
   assert.ok(panelCsv.includes('"MC4R","MC1R","26","Radioligand displacement'));
   assert.ok(panelCsv.includes('"MC4R","MC1R","212","Radioligand displacement'));
   assert.ok(panelCsv.includes('https://www.ebi.ac.uk/chembl/api/data/activity/10992074.json'));
-  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 2);
+  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 3);
   await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
   assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
@@ -494,13 +494,13 @@ try {
   await page.selectOption('#binding-filters [data-view-param="species"]', 'mixed');
   await page.selectOption('#binding-filters [data-view-param="form"]', 'range');
   await page.reload();
-  assert.equal(await measurements.count(), 3);
+  assert.equal(await measurements.count(), 2);
   assert.equal(await page.locator('#binding-values thead th:visible').count(), 2);
   await checkShare('/binding-matrix', '?species=mixed&form=range');
   const [ranges] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const rangeCsv = await (await import('node:fs/promises')).readFile(await ranges.path(), 'utf8');
-  assert.equal(rangeCsv.split('\r\n').length, 5);
-  for (const field of ['7.4–8.0', '10493100', '11101306', 'Curated range', 'ligandId=1320']) {
+  assert.equal(rangeCsv.split('\r\n').length, 4);
+  for (const field of ['8.5–8.8', '10493100', '11101306', 'Curated range', 'ligandId=1324']) {
     assert.ok(rangeCsv.includes(field), field);
   }
   await page.locator('#study [type="reset"]').click();
@@ -542,8 +542,15 @@ try {
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 9);
+  assert.equal(await measurements.count(), 13);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
+  await open('/binding-matrix?panel=moller-2015');
+  assert.equal(await measurements.count(), 4);
+  for (const [rid, nm, sem, n] of [['MC1R', 1.5, 0.4, 18], ['MC3R', 46, 5, 9], ['MC4R', 10.16, 3.4, 3], ['MC5R', 150, 30, 7]]) {
+    const line = csv.split('\r\n').find(row => row.startsWith(`"α-MSH","${rid}",`));
+    assert.ok(line.includes(`"pKi","${(9 - Math.log10(nm)).toFixed(2)}","Human receptor","agonist","${nm} nM","moller-2015"`));
+    for (const field of ['26459134', 'primary', `${nm} ± ${sem} nM (${n} independent experiments)`]) assert.ok(line.includes(field), field);
+  }
   await open('/binding-matrix?panel=kumar-2009');
   assert.equal(await measurements.count(), 4);
   await open('/binding-matrix?form=limit');
