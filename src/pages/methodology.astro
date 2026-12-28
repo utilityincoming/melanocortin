@@ -1,6 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { corrections, screenedOn } from '../data/publication-notices.mjs';
+import { references } from '../data/references';
 import { evidence } from '../data/evidence';
+const affected = references.filter(r => corrections.some(c => c.key === r.key));
 ---
 <PageLayout title="How we assess evidence" kicker="Methodology" updated="2026"
   description="The evidence grade identifies the kind of source behind a statement and the limits of the conclusion it can support.">
@@ -39,6 +42,20 @@ import { evidence } from '../data/evidence';
     we check the chapter ID, authors, title and indexed year. We add verified identifiers
     to the existing record and keep its address and citation number. Records without a
     PMID or DOI explain why.</p>
+  <h3 id="publication-notices">Journal corrections and retractions</h3>
+  <p>On <time datetime={screenedOn}>27 December 2026</time> we checked 237 of 304 records
+    in <a href="https://europepmc.org/">Europe PMC</a> for linked corrections, retractions and
+    expressions of concern. We matched records by PMID, PubMed Central ID or DOI.
+    One DOI had no match and 66 sources lacked these identifiers.</p>
+  <p>We found {corrections.length} correction notices across {affected.length} records.
+    The index returned no retraction or expression of concern for the records screened.
+    Indexes can miss notices. A correction alone does not tell us whether a conclusion changed.
+    We link to the correction when it has a PMID and otherwise give the journal citation
+    alongside the original record.</p>
+  <details>
+    <summary class="cursor-pointer">Papers with indexed corrections</summary>
+    <ul>{affected.map(r => <li><a href={`/literature/${r.key}#publication-notices`}>{r.title}</a></li>)}</ul>
+  </details>
   <h3 id="trial-records">Trial records and funding</h3>
   <p>For selected clinical papers we match the registration number in the paper or its
     bibliographic record to ClinicalTrials.gov. We check the intervention and population,

@@ -25,6 +25,7 @@ const { trials } = await import('../src/data/trial-tracker.ts');
 const { trialCases } = await import('../src/data/negative-trials.ts');
 const { evidenceGaps } = await import('../src/data/evidence-gaps.ts');
 const { receptorTimelines } = await import('../src/data/receptor-timelines.ts');
+const { corrections } = await import('../src/data/publication-notices.mjs');
 const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
@@ -136,6 +137,18 @@ for (const r of references) {
   const nodes = recordPages.get(r.key);
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
   const file = `dist/literature/${r.key}/index.html`;
+  const notices = corrections.filter(c => c.key === r.key);
+  const panel = nodes.find(el => attr(el, 'id') === 'publication-notices');
+  if (!!panel !== !!notices.length) fail(r.key + ': unexpected or missing journal notices');
+  if (panel) {
+    const elements = descendants(panel);
+    const text = elements.filter(n => n.nodeName === '#text').map(n => n.value).join('');
+    for (const c of notices) {
+      const url = 'https://pubmed.ncbi.nlm.nih.gov/' + (c.pmid || r.pmid) + '/';
+      if (!text.includes(c.citation) || !elements.some(el => attr(el, 'href') === url))
+        fail(r.key + ': missing correction citation or source');
+    }
+  }
   if (statSync(file).size >= 90 * 1024) fail(`${file} is ${statSync(file).size} bytes (cap 90 KB)`);
   if (publishedSourceDois.has(r.key) || publishedSourcePmids.has(r.key)) {
     const links = new Set(nodes.map(el => attr(el, 'href')));
@@ -182,6 +195,7 @@ for (const r of references) {
     if (sentences.length > 2) fail(`/literature/${r.key}: excerpt for ${attr(el, 'data-excerpt')} has ${sentences.length} sentences`);
   }
 }
+for (const c of corrections) if (!byKey.has(c.key)) fail('Unknown corrected paper ' + c.key);
 for (const key of recordPages.keys()) if (!byKey.has(key)) fail(`record page /literature/${key} has no record`);
 for (const { path, el } of citedLines) {
   const href = attr(el, 'href') ?? '';
