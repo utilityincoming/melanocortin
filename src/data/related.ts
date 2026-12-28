@@ -13,6 +13,7 @@ export const PAGES: Record<string, PageMeta> = {
   compare: { href: '/compare', title: 'Compare programs', blurb: 'Which receptors, indications and stages are reported for each program?' },
   methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
   literature: { href: '/literature', title: 'Literature explorer', blurb: 'Every work cited on this site, one record each, filterable by grade, receptor, compound and condition.' },
+  "literature/timeline": { href: "/literature/timeline", title: "Research timeline", blurb: "Trace melanocortin discoveries, human genetics, clinical trials and regulatory decisions." },
   corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
   conditions: {
     href: '/conditions',
@@ -393,7 +394,8 @@ export const PAGES: Record<string, PageMeta> = {
 
 export const RELATED: Record<string, string[]> = {
   methodology: ['literature', 'corrections', 'about'],
-  literature: ['methodology', 'binding-matrix', 'pipeline', 'corrections', 'glossary'],
+  'literature/timeline': ['literature', 'methodology', 'pipeline'],
+  literature: ['literature/timeline', 'methodology', 'binding-matrix', 'pipeline', 'corrections', 'glossary'],
   corrections: ['methodology', 'about'],
   'rheumatoid-arthritis': ['resomelagon', 'inflammation', 'ulcerative-colitis', 'membranous-nephropathy', 'receptors/mc1r', 'receptors/mc3r', 'conditions'],
   'congenital-adrenal-hyperplasia': ['atumelnant', 'cushings-disease', 'addisons-disease', 'acth', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],

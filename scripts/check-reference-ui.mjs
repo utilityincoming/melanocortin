@@ -580,6 +580,18 @@ try {
     const filteredKeys = await page.locator('#lit-rows tr:visible th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.deepEqual(filteredKeys, collectionKeys);
   }
+  await open('/literature/timeline');
+  const visibleEvents = page.locator('.history li:visible');
+  const total = await visibleEvents.count();
+  assert.ok(total >= 26);
+  for (const track of ['Discovery', 'Human genetics', 'Regulatory decision', 'Clinical trial']) {
+    await page.selectOption('#track', track);
+    assert.ok(await visibleEvents.count() > 0);
+    assert.equal(await page.locator(`.history li[data-track="${track}"]:visible`).count(), await visibleEvents.count());
+  }
+  await page.locator('.key-takeaways a[href="#pmid-6777774"]').click();
+  await page.locator('#pmid-6777774').waitFor();
+  assert.equal(await visibleEvents.count(), total);
   await open('/literature');
   for (const [query, key] of [
     ['PMID 17077189', 'pmid-17077189'],
@@ -598,6 +610,11 @@ try {
   }
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/literature/timeline', base).href);
+  assert.equal(await plain.locator('.history li:visible [data-study-source]').count(), total);
+  await plain.locator('#pmid-6777774 a[href="/literature/pmid-6777774"]').click();
+  await plain.locator('a[href="/literature/timeline#pmid-6777774"]').click();
+  await plain.locator('#pmid-6777774:target').waitFor();
   await plain.goto(new URL('/literature', base).href);
   await plain.locator('a[href="/literature/view/mc4r"]').first().click();
   await plain.locator('.key-takeaways a[href="/literature/pmid-17077189"]').click();
