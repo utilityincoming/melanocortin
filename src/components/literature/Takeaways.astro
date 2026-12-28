@@ -1,5 +1,7 @@
 ---
 import { milestones } from '../../data/research-timeline';
+import { receptorTimelines } from '../../data/receptor-timelines';
+import { receptors } from '../../data/receptors';
 import LandmarkNote from './LandmarkNote.astro';
 import { references } from '../../data/references';
 import { views, matchesView } from '../../lib/literature-filter';
@@ -7,6 +9,7 @@ import { views, matchesView } from '../../lib/literature-filter';
 // Only record pages have a key. Keep related navigation separate from the
 // citation and evidence summary, including on records in multiple collections.
 const record = Astro.params.key && references.find(r => r.key === Astro.params.key);
+const histories = record ? receptors.filter(r => receptorTimelines[r.id].events.some(m => m.key === record.key)) : [];
 const collections = record ? views.filter(v => matchesView(record, v.filter)) : [];
 
 // Same markup and classes as KeyTakeaways, with descriptive link text.
@@ -43,6 +46,12 @@ const { items, heading = "TL;DR" } = Astro.props;
 
 {record && milestones.some(m => m.key === record.key) && (
   <p><a href={`/literature/timeline#${record.key}`}>See this milestone on the research timeline</a></p>
+)}
+
+{record && histories.length > 0 && (
+  <nav aria-label="Receptor timelines" class="my-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    {histories.map(r => <a href={`/literature/view/${r.slug}#${record.key}`}>{r.id} research timeline</a>)}
+  </nav>
 )}
 
 {record && <LandmarkNote record={record} />}

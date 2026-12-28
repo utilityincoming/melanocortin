@@ -46,6 +46,7 @@ const { peer, questions } = guides[receptor.slug];
   <a href={`/receptors?pair=${receptor.slug},${peer}#receptor-guide`}>Compare with {peer.toUpperCase()}</a>
   <a href={`/receptors#map-${receptor.slug}`}>{receptor.id} on the pathway map</a>
   <a href={`/selectivity/receptor/${receptor.slug}`}>Selectivity data</a>
+  <a href={`/literature/view/${receptor.slug}#timeline`}>{receptor.id} research timeline</a>
   <a href="#sources">Sources</a>
 </div>
 <style>
