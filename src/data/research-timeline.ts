@@ -65,9 +65,14 @@ const entries: Entry[] = [
 // Use the graded citation URL, which can differ from the record’s DOI link.
 const sources = Object.values(cited).flat();
 
-export const milestones = entries.map(([key, track, title, summary]) => {
-  const record = referenceByKey.get(key);
-  const source = sources.find(c => c.key === key);
-  if (!record || !source) throw new Error(`Missing timeline source for ${key}`);
-  return { key, track, title, summary, year: record.year, url: source.url };
-}).sort((a, b) => a.year - b.year);
+export function buildTimeline(items: readonly [key: string, track: string, title: string, summary: string][]) {
+  if (new Set(items.map(([key]) => key)).size !== items.length) throw new Error('Duplicate timeline source');
+  return items.map(([key, track, title, summary]) => {
+    const record = referenceByKey.get(key);
+    const source = sources.find(c => c.key === key);
+    if (!record || !source) throw new Error(`Missing timeline source for ${key}`);
+    return { key, track, title, summary, year: record.year, url: source.url };
+  }).sort((a, b) => a.year - b.year);
+}
+
+export const milestones = buildTimeline(entries);
