@@ -490,6 +490,15 @@
    "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
+  },
+  {
+   "n": 4,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
   }
  ],
  "/beta-msh": [
@@ -838,11 +847,11 @@
   },
   {
    "n": 3,
-   "authors": "US FDA / DailyMed.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "NDA 210557. February revision, sections 1, 2, 4–6, 12 and 14.",
-   "year": "2021",
-   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -941,11 +950,11 @@
   },
   {
    "n": 4,
-   "authors": "US FDA.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -1284,11 +1293,11 @@
  "/effects": [
   {
    "n": 1,
-   "authors": "US FDA.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -1772,6 +1781,15 @@
    "year": "2025",
    "url": "https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/",
    "key": "src-palatin-announces-mc4r-agonist-bremelanotide-co-2025"
+  },
+  {
+   "n": 6,
+   "authors": "Secher A, Jelsing J, Baquero AF, et al.",
+   "title": "The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight loss.",
+   "source": "J Clin Invest. 124(10):4473–4488.",
+   "year": "2014",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25202980/",
+   "key": "pmid-25202980"
   }
  ],
  "/hypothalamic-obesity": [
@@ -2160,6 +2178,15 @@
    "year": "2026",
    "url": "https://pubmed.ncbi.nlm.nih.gov/41401696/",
    "key": "pmid-41401696"
+  },
+  {
+   "n": 14,
+   "authors": "Garrido-Mesa J, Thomas BL, Dodd J, Spana C, Perretti M, Montero-Melendez T.",
+   "title": "Pro-resolving and anti-arthritic properties of the MC1 selective agonist PL8177.",
+   "source": "Front Immunol. 13:1078678.",
+   "year": "2022",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36505403/",
+   "key": "pmid-36505403"
   }
  ],
  "/mc3r-physiology": [
@@ -2239,11 +2266,11 @@
   },
   {
    "n": 5,
-   "authors": "US FDA / DailyMed.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -3127,11 +3154,11 @@
   },
   {
    "n": 2,
-   "authors": "US FDA / DailyMed.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -3328,6 +3355,15 @@
    "year": "2003",
    "url": "https://pubmed.ncbi.nlm.nih.gov/12663858/",
    "key": "pmid-12663858"
+  },
+  {
+   "n": 7,
+   "authors": "Gudbjartsson DF, et al.",
+   "title": "ASIP and TYR pigmentation variants associate with cutaneous melanoma and basal cell carcinoma.",
+   "source": "Nat Genet",
+   "year": "2008",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18488027/",
+   "key": "pmid-18488027"
   }
  ],
  "/receptors/mc2r": [
@@ -3595,6 +3631,15 @@
    "year": "2026",
    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf",
    "key": "src-setmelanotide-acquired-hypothalamic-obesity-2026"
+  },
+  {
+   "n": 11,
+   "authors": "ClinicalTrials.gov (sponsor: Pfizer).",
+   "title": "A study to learn about PF-07258669 in older adults including those at risk of malnutrition (NCT07086664) — terminated; \"prematurely discontinued due to a business decision,\" not a safety concern.",
+   "source": "Phase 1 trial record.",
+   "year": "2025",
+   "url": "https://clinicaltrials.gov/study/NCT07086664",
+   "key": "src-nct07086664"
   }
  ],
  "/receptors/mc5r": [
@@ -3743,6 +3788,33 @@
    "year": "2015",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4299862/",
    "key": "pmid-25155575"
+  },
+  {
+   "n": 5,
+   "authors": "Liem EB, Lin CM, Suleman MI, et al.",
+   "title": "Anesthetic requirement is increased in redheads.",
+   "source": "Anesthesiology. 101(2):279–283.",
+   "year": "2004",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15277908/",
+   "key": "pmid-15277908"
+  },
+  {
+   "n": 6,
+   "authors": "Liem EB, Joiner TV, Tsueda K, Sessler DI.",
+   "title": "Increased sensitivity to thermal pain and reduced subcutaneous lidocaine efficacy in redheads.",
+   "source": "Anesthesiology. 102(3):509–514.",
+   "year": "2005",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15731586/",
+   "key": "pmid-15731586"
+  },
+  {
+   "n": 7,
+   "authors": "Augustinsson A, Franze E, Almqvist M, et al.",
+   "title": "Red-haired people’s altered responsiveness to pain, analgesics, and hypnotics: myth or fact? — a narrative review.",
+   "source": "J Pers Med. 14(6):583.",
+   "year": "2024",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38929804/",
+   "key": "pmid-38929804"
   }
  ],
  "/resomelagon": [
@@ -4017,11 +4089,11 @@
   },
   {
    "n": 3,
-   "authors": "US FDA / DailyMed.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "NDA 210557. February revision, sections 1, 2, 4–6, 12 and 14.",
-   "year": "2021",
-   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {
@@ -4320,11 +4392,11 @@
   },
   {
    "n": 15,
-   "authors": "US FDA.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   }
  ],
@@ -4434,11 +4506,11 @@
   },
   {
    "n": 5,
-   "authors": "US FDA.",
+   "authors": "Cosette Pharmaceuticals.",
    "title": "VYLEESI (bremelanotide injection) prescribing information.",
-   "source": "Label, NDA 210557.",
-   "year": "2019",
-   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+   "source": "DailyMed, NDA 210557, revised March 2024.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
    "key": "src-vyleesi-bremelanotide-injection-prescribing-information-2019"
   },
   {

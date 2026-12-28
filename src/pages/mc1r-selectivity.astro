@@ -11,15 +11,15 @@ import OneKeyManyLocks from '../components/fig/OneKeyManyLocks.astro';
 const faqs = [
   {
     q: 'Is there a selective MC1R agonist?',
-    a: 'As a laboratory tool, yes — BMS-470539 is a small molecule that activates MC1R and largely leaves the other four receptors alone. But it was built to study inflammation, not to make pigment, and no selective MC1R agonist has been developed as an approved drug. The MC1R agonists people actually use or buy — afamelanotide, dersimelagon, the gray-market Melanotan II — are all broad, hitting several melanocortin receptors at once.',
+    a: 'Yes. Researchers have used BMS-470539 and PL-8177 to study selective MC1R activation in experimental models of inflammation. A receptor assay cannot establish safety or benefit in people.',
   },
   {
     q: 'Why is there no clean, selective tanning drug?',
-    a: 'Two reasons stack up. First, the five melanocortin receptors are so alike that a molecule shaped to switch on the pigment receptor MC1R easily touches the others, so selectivity has to be painstakingly engineered. Second, there is no approved medical reason to build one: the single approved MC1R agonist, afamelanotide, treats a rare light-sensitivity disease, and cosmetic tanning is not a pathway regulators license drugs down — so the work has never been funded.',
+    a: 'Receptor selectivity is only one part of the question. Researchers would also need clinical evidence on the effects of a specific formulation. The US indication for afamelanotide concerns a painful light sensitivity disorder, not cosmetic tanning.',
   },
   {
     q: 'Can you get the tan without the side effects?',
-    a: 'Not reliably with today’s broad agonists. Because the same His-Phe-Arg-Trp core that opens MC1R also opens MC4R, a systemic melanocortin that darkens skin tends to bring nausea, flushing and other MC4R effects with it — they are the same molecule acting at different receptors, not separable dial settings.',
+    a: 'A preference for MC1R in a laboratory assay cannot predict all the effects a person might experience. Safety depends on the drug, the exposure and the patient population.',
   },
   {
     q: 'What does “selective” mean for a receptor drug?',
@@ -33,12 +33,11 @@ const faqs = [
 ---
 
 <PageLayout
-  title="Potent, but not precise"
-  seoTitle="MC1R selectivity: why potent agonists aren’t precise"
+  title="How selective are MC1R agonists?"
+  seoTitle="MC1R selectivity, potency and clinical evidence"
   kicker="The selectivity problem"
   description="MC1R selectivity is a ligand’s relative preference for MC1R over other melanocortin receptors in a specified assay."
-  seoDescription="No melanocortin drug in human use activates MC1R alone: afamelanotide, dersimelagon and Melanotan II build pigment, but all five receptors share one key."
-  thread="The body never cut a key for one door. It wrote a single word — protect, feed, calm — and trusted each tissue to listen for its own. Our drugs are still learning that economy."
+  seoDescription="How receptor assays measure MC1R selectivity, what BMS-470539 and PL-8177 studies tested and which use the FDA approved for afamelanotide."
   updated="2026"
   about={[
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
@@ -54,13 +53,12 @@ const faqs = [
   ]} />
 
   <p>
-    Ask why there is no clean tanning drug — a peptide that safely, precisely turns
-    the skin’s pigment switch and nothing else — and the honest answer begins by
-    correcting the question. The potent part is solved. What is missing is
-    precision, and precision turns out to be the harder thing to buy.
+    Potency describes the concentration needed to produce a particular response.
+    Selectivity asks how that concentration compares across receptors measured
+    under similar conditions.
   </p>
 
-  <h2>Potent is solved. Selective is not.</h2>
+  <h2 id="section-potent-is-solved-selective-is-not">What does a pigmentation response tell us?</h2>
   <p>
     There is already an approved drug that switches on the pigment receptor{' '}
     <a href="/receptors/mc1r">MC1R</a> and reliably darkens skin:{' '}
@@ -71,14 +69,8 @@ const faqs = [
     gray-market tanning peptide <a href="/melanotan">Melanotan II</a> is another
     potent one, a cyclic analogue designed in the 1980s to be more stable and more
     active than α-MSH;<Cite n={3} /> the investigational pill{' '}
-    <a href="/dersimelagon">dersimelagon</a> is a third. Potency — making the
-    receptor fire hard — was never the obstacle.
-  </p>
-  <p>
-    The obstacle is that not one of these hits MC1R <em>alone</em>. Every one of
-    them also switches on the other melanocortin receptors, and that is why the
-    tan never comes by itself. To see why, you have to look at what these molecules
-    are actually recognizing.
+    <a href="/dersimelagon">dersimelagon</a> is a third.
+    A change in skin color alone cannot tell us which other receptors a drug activates.
   </p>
 
   <h2>One key, five locks</h2>
@@ -88,8 +80,8 @@ const faqs = [
     That short sequence is the working end of the signal, and all five receptors
     evolved to read it.<Cite n={1} /> A small peptide built around that core is,
     in effect, a key cut to a shape that four of the five locks accept. α-MSH
-    itself is completely non-selective — it activates MC1R, MC3R, MC4R and MC5R at
-    broadly similar strengths.<Cite n={1} /><Cite n={2} />
+    itself activates MC1R, MC3R, MC4R and MC5R. Relative potency depends on
+    the assay.<Cite n={1} /><Cite n={2} />
   </p>
 
   <Figure
@@ -110,83 +102,46 @@ const faqs = [
     single molecule reads them all.
   </p>
 
-  <h2>The body never needed a selective one</h2>
+  <h2 id="section-the-body-never-needed-a-selective-one">How does the tissue shape the response?</h2>
   <p>
-    This looks like an oversight until you notice how the system actually achieves
-    precision. Evolution never made a MC1R-only ligand because it never had to:
-    specificity comes from <em>where</em> a peptide is released and{' '}
-    <em>which</em> receptor is switched on in that tissue, not from the molecule
-    telling the receptors apart.<Cite n={1} /> MC1R sits on pigment cells and
-    immune cells; MC4R sits in the appetite circuits of the brain; MC2R sits on the
-    adrenal gland. The same broad signal means very different things in each place,
-    and the body keeps them straight by geography. There was no selection pressure
-    for a molecularly selective key — so there is no natural template for one to
-    copy.
+    The same peptide can produce different effects depending on where cells
+    release it and which receptors nearby cells express. For example, MC1R
+    contributes to pigmentation in skin, while MC4R helps regulate appetite
+    in the brain.<Cite n={1} />
   </p>
 
-  <h2>Potency and selectivity are different knobs</h2>
+  <h2 id="section-potency-and-selectivity-are-different-knobs">How do we compare potency across receptors?</h2>
   <p>
-    Here is the part that defeats the intuition that a “better” drug would be a
-    cleaner one. The classic tricks that make an α-MSH copy powerful — the
-    substitutions behind NDP-α-MSH and the cyclic Melanotan analogues — raise
-    activity at <em>all</em> the receptors at once, because they strengthen the
-    grip on the shared core, not on any one pocket.<Cite n={4} /><Cite n={2} /> So
-    afamelanotide is potent <em>and</em> broad; Melanotan II is potent{' '}
-    <em>and</em> broad. Turning the dial up does not turn precision on. You can
-    watch this spill the other way too: <a href="/setmelanotide">setmelanotide</a>,
-    engineered for the appetite receptor MC4R, still grips the pigment receptor
-    MC1R almost as tightly, so skin darkening is one of its most common
-    effects.<Cite n={7} /> The <a href="/binding-matrix">binding matrix</a> lays out
-    those receptor-by-receptor numbers, and the{' '}
-    <a href="/selectivity">receptor selectivity tool</a> turns them into a per-compound
-    fingerprint — so you can watch a molecule's bars stay high across every
-    receptor while its selectivity window barely opens.
+    A structure can show how a ligand fits into a receptor pocket.<Cite n={4} />{' '}
+    To test selectivity, researchers compare responses to the same ligand
+    across receptor subtypes.<Cite n={2} /> The{' '}
+    <a href="/binding-matrix">binding matrix</a> and{' '}
+    <a href="/selectivity">receptor selectivity tool</a> show how those measurements vary.
+    Clinical outcomes require separate evidence. For example, trials of the MC4R
+    agonist <a href="/setmelanotide">setmelanotide</a> recorded skin
+    hyperpigmentation.<Cite n={7} />
   </p>
   <p>
-    Selectivity <em>can</em> be coaxed out of these molecules — but the margins are
-    exquisite. Take the potent tanning peptide, change a single residue at position
-    seven to a bulky unnatural one, and it stops activating MC3R and MC4R and starts{' '}
-    <em>blocking</em> them — while still switching MC1R on. That is exactly what the
-    research compound <a href="/shu9119">SHU9119</a> does.<Cite n={8} /> One atom’s
-    worth of change flips the molecule from agonist to antagonist at some receptors
-    and not others. It proves subtype discrimination is chemically possible; it also
-    shows how narrow the ledge is, and how easily a change aimed at one receptor lands
-    on another.
+    The research compound <a href="/shu9119">SHU9119</a> illustrates how a
+    substitution at one position can change the type of response. It acts as
+    an agonist at MC1R and as an antagonist at MC3R and MC4R.<Cite n={8} />
   </p>
 
-  <h2>A selective one exists — for the other reason</h2>
+  <h2 id="section-a-selective-one-exists-for-the-other-reason">How have researchers tested selective agonists?</h2>
   <p>
-    In fact the clean molecule already exists. <strong>BMS-470539</strong> is a
-    small-molecule agonist that switches on MC1R and largely spares the rest of the
-    family.<Cite n={9} /> But read what it was built for: it was developed to test
-    whether firing MC1R could calm inflammation — it was dosed to block cytokine
-    release and stop white cells flooding inflamed tissue in mice, and it lives in
-    the literature as an <a href="/inflammation">anti-inflammatory</a> tool. Nobody
-    took it toward pigmentation. The selectivity that a “clean tanning drug” would
-    need is not a chemistry that can’t be done. It is a chemistry that was pointed
-    somewhere else, because that is where the medicine was.
+    Researchers used <strong>BMS-470539</strong> to study how activating MC1R
+    affects cytokine release and white blood cell recruitment in mice.<Cite n={9} />{' '}
+    In another study, the investigational peptide <a href="/pl-8177">PL-8177</a>{' '}
+    reduced paw swelling in a mouse model of arthritis.<Cite n={14} />{' '}
+    Neither experiment tested cosmetic tanning in people.
   </p>
 
-  <h2>There is no medical reason to build it</h2>
+  <h2 id="section-there-is-no-medical-reason-to-build-it">Which use has the FDA approved?</h2>
   <p>
-    Follow the incentive and the gap explains itself. MC1R agonism for pigment has
-    exactly one approved use — <a href="/afamelanotide">erythropoietic
-    protoporphyria</a>, a rare disease in which sunlight causes agonizing pain — and
-    afamelanotide already serves it, delivered as an implant where broad activity is
-    tolerated because the photoprotection is worth it.<Cite n={6} /> The enormous
-    market is cosmetic tanning, and that is not a road drugs are approved down; the
-    gray-market history of <a href="/melanotan">Melanotan II</a> — contaminated
-    vials, case reports of changing moles — is a large part of why no serious
-    developer wants to plant a flag there.
-  </p>
-  <p>
-    Where the hard medicinal chemistry of melanocortin selectivity <em>is</em> being
-    done, MC1R is usually the receptor to <em>avoid</em>. The money is in{' '}
-    <a href="/receptors/mc4r">MC4R</a> for obesity, and for those drugs the tan is an
-    unwanted side effect — so the newest agents are engineered to <em>spare</em> MC1R,
-    not to hit it. The field is spending its selectivity budget teaching drugs to miss
-    the pigment receptor. The full landscape of who is building what sits on the{' '}
-    <a href="/melanocortin-agonists">melanocortin agonists</a> page.
+    The FDA approved <a href="/afamelanotide">afamelanotide</a> to increase
+    pain-free light exposure in adults with erythropoietic protoporphyria and
+    a history of phototoxic reactions.<Cite n={6} /> That decision concerns
+    a specific disease. It does not establish safety for cosmetic tanning.
   </p>
 
   <h2>Even a perfect one would meet a ceiling</h2>
@@ -215,17 +170,16 @@ const faqs = [
     structural story is on the <a href="/structures">receptor structures</a> page.
   </p>
   <p>
-    That is the honest state of it. A selective MC1R agonist is no longer a chemistry
-    problem the way it was a decade ago — the pictures are in hand and the design methods
-    work. What is missing is not the key. It is a reason to cut it: an indication, a
-    market, a medicine worth making. Until one appears, “potent” will keep arriving
-    without “precise,” and the tan will keep coming with everything else attached.
+    When comparing candidates, check which receptors the researchers tested,
+    how they measured the response and whether the clinical study examined the
+    outcome you care about. The <a href="/binding-matrix">binding matrix</a>{' '}
+    provides a starting point for comparing receptor measurements.
   </p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
     <p class="mt-2 text-[var(--text)]">
-      This page explains why a selective MC1R drug does not exist. It is not medical
+      This page explains how scientists measure MC1R selectivity. It is not medical
       advice, not a how-to, and not an endorsement of unapproved use of any melanocortin
       peptide. The known risks of the gray-market ones are covered on the{' '}
       <a href="/melanotan">Melanotan</a> page; see also the{' '}

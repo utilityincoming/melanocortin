@@ -10,5 +10,5 @@ export const figureSources = {
   explorer: { label: 'Compound evidence', url: '/explorer' },
   pipeline: { label: 'Pipeline trial and regulatory sources', url: '/pipeline' },
   model: { label: 'Model assumptions', url: '/dose-curve' },
-  pk: { label: 'Vyleesi prescribing information, §12.3', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9' },
+  pk: { label: 'Vyleesi prescribing information, §12.3', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf' },
 };
