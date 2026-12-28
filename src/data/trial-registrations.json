@@ -1,0 +1,146 @@
+{
+  "src-nct04402489": {
+    "registrations": [
+      {
+        "id": "NCT04402489",
+        "label": "Sunlight exposure study",
+        "phase": 3,
+        "enrollment": 184,
+        "estimated": false,
+        "sponsor": "Tanabe Pharma America, Inc.",
+        "status": "COMPLETED",
+        "updated": "2025-12-30",
+        "endpoint": "Change in average daily sunlight exposure before the first warning symptom at week 26.",
+        "posted": true
+      }
+    ]
+  },
+  "src-nct04440592": {
+    "registrations": [
+      {
+        "id": "NCT04440592",
+        "label": "Systemic sclerosis study",
+        "phase": 2,
+        "enrollment": 76,
+        "estimated": false,
+        "sponsor": "Tanabe Pharma America, Inc.",
+        "status": "COMPLETED",
+        "updated": "2025-12-30",
+        "endpoint": "ACR CRISS composite measure of improvement at week 52.",
+        "posted": true
+      }
+    ]
+  },
+  "src-nct05201170": {
+    "registrations": [
+      {
+        "id": "NCT05201170",
+        "label": "MELODY-1",
+        "phase": 3,
+        "enrollment": 575,
+        "estimated": false,
+        "sponsor": "Palatin Technologies, Inc",
+        "status": "COMPLETED",
+        "updated": "2024-10-17",
+        "endpoint": "Conjunctival staining and eye pain.",
+        "posted": false
+      }
+    ]
+  },
+  "src-nct05907291": {
+    "registrations": [
+      {
+        "id": "NCT05907291",
+        "label": "TouCAHn",
+        "phase": 2,
+        "enrollment": 38,
+        "estimated": false,
+        "sponsor": "Crinetics Pharmaceuticals Inc.",
+        "status": "COMPLETED",
+        "updated": "2026-09-10",
+        "endpoint": "Change in morning androstenedione at week 12 by dosing schedule and adverse events during treatment.",
+        "posted": true
+      }
+    ]
+  },
+  "src-nct06041841": {
+    "registrations": [
+      {
+        "id": "NCT06041841",
+        "label": "ROUTE",
+        "phase": 2,
+        "enrollment": 4,
+        "estimated": true,
+        "sponsor": "LG Chem",
+        "status": "UNKNOWN",
+        "updated": "2023-11-02",
+        "endpoint": "Change in body mass index (BMI) by week 16.",
+        "posted": false
+      }
+    ]
+  },
+  "src-nct06046443": {
+    "registrations": [
+      {
+        "id": "NCT06046443",
+        "label": "SIGNAL",
+        "phase": 2,
+        "enrollment": 28,
+        "estimated": false,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "COMPLETED",
+        "updated": "2026-10-30",
+        "endpoint": "Mean percentage change in BMI at week 14.",
+        "posted": true
+      }
+    ]
+  },
+  "src-nct07086664": {
+    "registrations": [
+      {
+        "id": "NCT07086664",
+        "label": "Older adults including those at risk of malnutrition",
+        "phase": 1,
+        "enrollment": 7,
+        "estimated": false,
+        "sponsor": "Pfizer",
+        "status": "TERMINATED",
+        "updated": "2026-02-06",
+        "endpoint": "Participants with adverse events that emerged during treatment.",
+        "posted": false
+      }
+    ]
+  },
+  "src-nct07144163": {
+    "registrations": [
+      {
+        "id": "NCT07144163",
+        "label": "CALM-CAH",
+        "phase": 3,
+        "enrollment": 150,
+        "estimated": true,
+        "sponsor": "Crinetics Pharmaceuticals Inc.",
+        "status": "RECRUITING",
+        "updated": "2026-11-10",
+        "endpoint": "Proportion on physiologic glucocorticoid replacement with morning androstenedione at or below the upper limit of normal after dosing at week 32.",
+        "posted": false
+      }
+    ]
+  },
+  "src-nct07989774": {
+    "registrations": [
+      {
+        "id": "NCT07989774",
+        "label": "BEACON",
+        "phase": 3,
+        "enrollment": 150,
+        "estimated": true,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "NOT_YET_RECRUITING",
+        "updated": "2026-12-11",
+        "endpoint": "Mean percentage change in BMI over 55 weeks.",
+        "posted": false
+      }
+    ]
+  }
+}

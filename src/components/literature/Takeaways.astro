@@ -1,4 +1,5 @@
 ---
+import { trials } from '../../data/trial-tracker';
 import { trialCases } from '../../data/negative-trials';
 import { evidenceGaps } from '../../data/evidence-gaps';
 import { milestones } from '../../data/research-timeline';
@@ -11,6 +12,7 @@ import { views, matchesView } from '../../lib/literature-filter';
 // Only record pages have a key. Keep related navigation separate from the
 // citation and evidence summary, including on records in multiple collections.
 const record = Astro.params.key && references.find(r => r.key === Astro.params.key);
+const tracked = record ? trials.filter(t => t.key === record.key) : [];
 const histories = record ? receptors.filter(r => receptorTimelines[r.id].events.some(m => m.key === record.key)) : [];
 const collections = record ? views.filter(v => matchesView(record, v.filter)) : [];
 
@@ -63,5 +65,12 @@ const { items, heading = "TL;DR" } = Astro.props;
 {record && trialCases.filter(item => item.sources.some(s => s.key === record.key)).map(item => (
   <p>Interpreting the trial · <a href={`/literature/negative-trials#${item.slug}`}>{item.question}</a></p>
 ))}
+
+{tracked.length > 0 && (
+  <nav aria-label="Clinical trial tracker" class="my-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    <strong>Trial tracker</strong>{' '}
+    {tracked.map(t => <a href={`/literature/trials#${t.id}`}>{t.id}</a>)}
+  </nav>
+)}
 
 {record && <LandmarkNote record={record} />}

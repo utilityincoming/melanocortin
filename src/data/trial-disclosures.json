@@ -14,7 +14,8 @@
         "sponsor": "Rhythm Pharmaceuticals, Inc.",
         "status": "COMPLETED",
         "updated": "2023-09-21",
-        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52."
+        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52.",
+        "posted": true
       },
       {
         "id": "NCT03287960",
@@ -25,7 +26,8 @@
         "sponsor": "Rhythm Pharmaceuticals, Inc.",
         "status": "COMPLETED",
         "updated": "2023-05-23",
-        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52."
+        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52.",
+        "posted": true
       }
     ]
   },
@@ -44,7 +46,8 @@
         "sponsor": "Rhythm Pharmaceuticals, Inc.",
         "status": "COMPLETED",
         "updated": "2023-12-01",
-        "endpoint": "Proportion of the pivotal cohort aged 12 or older losing at least 10% of body weight after 52 weeks of treatment."
+        "endpoint": "Proportion of the pivotal cohort aged 12 or older losing at least 10% of body weight after 52 weeks of treatment.",
+        "posted": true
       }
     ]
   },
@@ -63,7 +66,8 @@
         "sponsor": "Rhythm Pharmaceuticals, Inc.",
         "status": "ACTIVE_NOT_RECRUITING",
         "updated": "2026-08-10",
-        "endpoint": "Mean percentage change in BMI in the pivotal cohort after 52 weeks on the therapeutic regimen."
+        "endpoint": "Mean percentage change in BMI in the pivotal cohort after 52 weeks on the therapeutic regimen.",
+        "posted": true
       }
     ]
   },
@@ -96,7 +100,8 @@
         "sponsor": "Clinuvel Pharmaceuticals Limited",
         "status": "COMPLETED",
         "updated": "2013-03-22",
-        "endpoint": "Changes in pigmentation across the body and by region at six months, assessed with VASI and VETF scores."
+        "endpoint": "Changes in pigmentation across the body and by region at six months, assessed with VASI and VETF scores.",
+        "posted": false
       }
     ]
   },
@@ -115,7 +120,8 @@
         "sponsor": "Clinuvel Pharmaceuticals Limited",
         "status": "COMPLETED",
         "updated": "2021-10-12",
-        "endpoint": "Direct sunlight exposure from 10 am to 3 pm on pain-free days through day 270."
+        "endpoint": "Direct sunlight exposure from 10 am to 3 pm on pain-free days through day 270.",
+        "posted": true
       },
       {
         "id": "NCT01605136",
@@ -126,7 +132,8 @@
         "sponsor": "Clinuvel Pharmaceuticals Limited",
         "status": "COMPLETED",
         "updated": "2019-09-19",
-        "endpoint": "Direct sunlight exposure from 10 am to 6 pm on pain-free days over six months."
+        "endpoint": "Direct sunlight exposure from 10 am to 6 pm on pain-free days over six months.",
+        "posted": true
       }
     ]
   },
@@ -145,7 +152,8 @@
         "sponsor": "Tanabe Pharma Corporation",
         "status": "COMPLETED",
         "updated": "2017-07-25",
-        "endpoint": "Safety and tolerability assessed through adverse events, vital signs, physical exams, laboratory tests and electrocardiograms."
+        "endpoint": "Safety and tolerability assessed through adverse events, vital signs, physical exams, laboratory tests and electrocardiograms.",
+        "posted": false
       }
     ]
   },
@@ -164,7 +172,8 @@
         "sponsor": "Tanabe Pharma America, Inc.",
         "status": "COMPLETED",
         "updated": "2025-12-31",
-        "endpoint": "Change at week 16 in daily time to the first warning symptom and duration of symptom-free sunlight exposure."
+        "endpoint": "Change at week 16 in daily time to the first warning symptom and duration of symptom-free sunlight exposure.",
+        "posted": true
       }
     ]
   },
@@ -183,7 +192,8 @@
         "sponsor": "ORA, Inc.",
         "status": "COMPLETED",
         "updated": "2020-11-13",
-        "endpoint": "Lower corneal fluorescein staining and ocular discomfort at day 85."
+        "endpoint": "Lower corneal fluorescein staining and ocular discomfort at day 85.",
+        "posted": false
       }
     ]
   },
@@ -202,7 +212,8 @@
         "sponsor": "Neurocrine Biosciences",
         "status": "ACTIVE_NOT_RECRUITING",
         "updated": "2026-05-11",
-        "endpoint": "Percentage change in daily glucocorticoid dose at week 24, accounting for androstenedione control."
+        "endpoint": "Percentage change in daily glucocorticoid dose at week 24, accounting for androstenedione control.",
+        "posted": true
       }
     ]
   },
@@ -221,7 +232,8 @@
         "sponsor": "University of Cincinnati",
         "status": "UNKNOWN",
         "updated": "2015-12-08",
-        "endpoint": "Steroid toxicity at 24 weeks."
+        "endpoint": "Steroid toxicity at 24 weeks.",
+        "posted": false
       }
     ]
   },
@@ -240,7 +252,8 @@
         "sponsor": "Mallinckrodt",
         "status": "COMPLETED",
         "updated": "2023-02-27",
-        "endpoint": "Lung volume and gas transfer, CT imaging, general health, fatigue and steroid tapering at week 24 and during the extension at week 48."
+        "endpoint": "Lung volume and gas transfer, CT imaging, general health, fatigue and steroid tapering at week 24 and during the extension at week 48.",
+        "posted": true
       }
     ]
   },
@@ -259,7 +272,8 @@
         "sponsor": "Mallinckrodt ARD LLC",
         "status": "TERMINATED",
         "updated": "2021-07-12",
-        "endpoint": "Expanded Disability Status Scale scores at baseline and day 42."
+        "endpoint": "Expanded Disability Status Scale scores at baseline and day 42.",
+        "posted": true
       }
     ]
   },
@@ -278,7 +292,8 @@
         "sponsor": "Palatin Technologies, Inc",
         "status": "COMPLETED",
         "updated": "2021-04-09",
-        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13."
+        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13.",
+        "posted": true
       },
       {
         "id": "NCT02338960",
@@ -289,7 +304,8 @@
         "sponsor": "Palatin Technologies, Inc",
         "status": "COMPLETED",
         "updated": "2021-01-28",
-        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13."
+        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13.",
+        "posted": true
       }
     ]
   }
