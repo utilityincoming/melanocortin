@@ -10,7 +10,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'What do melanocortins have to do with rheumatoid arthritis?',
-    a: 'Two of the melanocortin receptors, MC1R and MC3R, sit on immune cells, where activating them is broadly anti-inflammatory and promotes the active shutdown of inflammation known as resolution. Rheumatoid arthritis is a disease of joint inflammation that fails to resolve, which makes it a natural place to test that biology.',
+    a: 'Researchers are studying how MC1R and MC3R influence immune cells that clear inflamed tissue. Whether activating these receptors improves arthritis outcomes remains uncertain.',
   },
   {
     q: 'Is there a melanocortin drug for rheumatoid arthritis?',
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'What does "resolving" inflammation mean, as opposed to suppressing it?',
-    a: 'Most arthritis drugs block a signal that drives inflammation. Resolution is the body’s own program for ending an inflammatory response: stopping the recruitment of new immune cells and clearing the dead ones. A pro-resolving drug aims to switch that program on instead of blocking the attack.',
+    a: 'Resolution includes limiting the arrival of new inflammatory cells and clearing dying cells. Researchers are studying whether melanocortin signaling can promote these processes.',
   },
   {
     q: 'Why would a melanocortin drug for arthritis not darken the skin?',
@@ -69,32 +69,20 @@ const faqs = [
     effective treatment the damage is cumulative.<Cite n={1} />
   </p>
   <p>
-    Modern treatment is one of medicine's quieter triumphs: start a disease-modifying drug
-    early, measure disease activity, and adjust until it is low or gone. Methotrexate is the
-    usual anchor, with biologic and targeted agents behind it.<Cite n={1} /> Nearly all of
-    those drugs work the same way in principle. They find a signal that drives the
-    inflammation and block it. That works for many people, not all, and it means dampening
-    part of the immune system for as long as the drug is taken.
+    Clinicians follow disease activity over time to assess treatment response.
+    Methotrexate is a common first treatment.<Cite n={1} /> Both resomelagon
+    trials included methotrexate in the comparison arm.<Cite n={3} /><Cite n={6} />
   </p>
 
-  <h2>The other way to stop a fire</h2>
+  <h2 id="section-the-other-way-to-stop-a-fire">How inflammation resolves</h2>
   <p>
-    A healthy inflammatory response does not just fade. It is ended, on purpose, by a
-    program called resolution: the flow of new immune cells is halted, and the spent ones
-    are cleared away by macrophages so the tissue can return to normal. This is where the
-    melanocortin system comes in. <a href="/receptors/mc1r">MC1R</a> and{' '}
-    <a href="/receptors/mc3r">MC3R</a> are found on immune cells, and activating them pushes
-    those cells toward exactly that stand-down behavior — the fourth job of the system,
-    alongside pigment, stress and appetite, laid out on the{' '}
-    <a href="/inflammation">inflammation</a> page.<Cite n={2} />
-  </p>
-  <p>
-    In mouse macrophages, resomelagon increased the clearance of dying cells.<Cite n={2} />{' '}
-    This laboratory observation gave researchers a reason to investigate the drug.
-    The trials asked a different question about disease activity in people.
+    During <a href="/inflammation">resolution</a>, macrophages clear dying cells.
+    Researchers studied <a href="/receptors/mc1r">MC1R</a> and{' '}
+    <a href="/receptors/mc3r">MC3R</a> signaling and observed greater clearance
+    in mouse macrophages exposed to resomelagon.<Cite n={2} />
   </p>
 
-  <h2>Biased on purpose</h2>
+  <h2 id="section-biased-on-purpose">Receptor signaling in the laboratory</h2>
   <p>
     <a href="/resomelagon">Resomelagon</a> activated ERK signaling without
     a detectable increase in cyclic AMP in cells expressing MC1R or MC3R.
@@ -103,15 +91,23 @@ const faqs = [
   </p>
 
   <h2>What the trials showed</h2>
+  <h3 id="measuring-response">ACR20 and DAS28-CRP measure different outcomes</h3>
+  <p>
+    ACR20 counts people who reach a response threshold. It requires at least
+    20% improvement in both tender and swollen joint counts plus improvement
+    in other measures. DAS28-CRP combines findings from 28 joints with a blood
+    marker of inflammation and a patient assessment. Researchers compare the
+    change in that score between treatment groups.<Cite n={3} /><Cite n={6} />{' '}
+    <a href="/resomelagon#section-the-rheumatoid-arthritis-story">Compare the primary outcomes</a>.
+  </p>
   <p>
     In EXPAND, researchers compared resomelagon with placebo alongside
     methotrexate. At week 12 the proportions meeting the ACR20 response
-    threshold were similar, 54.7% and 55.7% respectively. The frequently
-    cited 82% versus 52% result came from 55 people diagnosed within six
+    threshold were similar, 54.7% and 55.7% respectively. The 82% versus 52% result came from 55 people diagnosed within six
     months who had elevated high-sensitivity C-reactive protein at entry.<Cite n={3} /><Cite n={6} />
   </p>
   <p>
-    ADVANCE missed its primary disease activity endpoint. A secondary
+    ADVANCE missed its primary disease activity endpoint. A secondary per-protocol
     comparison at 40 mg showed ACR20 responses of 76.4% versus 60.8%
     (p = 0.06). Further research would need to establish whether the
     apparent benefit in selected patients is reproducible.<Cite n={4} /><Cite n={5} /><Cite n={6} />
@@ -120,7 +116,7 @@ const faqs = [
   <h2>Bottom line: where does the evidence stand on melanocortins in rheumatoid arthritis?</h2>
   <p>
     The EXPAND subgroup result and the secondary ADVANCE analysis cannot establish
-    that <a href="/resomelagon">resomelagon</a> improves outcomes in the wider
+    that <a href="/resomelagon#advance">resomelagon</a> improves outcomes in the wider
     population studied.<Cite n={3} /><Cite n={6} /> Compare the evidence for{' '}
     <a href="/ulcerative-colitis">ulcerative colitis</a> and{' '}
     <a href="/membranous-nephropathy">membranous nephropathy</a> on the{' '}

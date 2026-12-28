@@ -9,78 +9,171 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+
+const expand = 'https://clinicaltrials.gov/study/NCT05516979';
+const advance = 'https://clinicaltrials.gov/study/NCT06671054';
+const expandReport = 'https://www.synactpharma.com/en/synact-pharma-announces-top-line-data-from-the-12-week-expand-p2b-clinical-trial-in-severely-active-newly-diagnosed-rheumatoid-arthritis-patients/';
+const advanceReport = 'https://www.synactpharma.com/en/phase-2b-advance-study-demonstrates-positive-effects-of-resomelagon-in-rheumatoid-arthritis-supports-phase-3-design-regulatory-interactions-and-partnering/';
+const laterAnalysis = 'https://www.synactpharma.com/en/further-analysis-of-the-phase-2b-advance-study-reinforces-phase-2b-expand-results-and-supports-phase-3-development-fda-discussions-on-trial-design-planned-for-q4-2026/';
+
+const responseGroups = [
+  { label: 'Overall trial', rates: [54.7, 55.7] },
+  { label: 'Exploratory subgroup', rates: [82, 52] },
+];
+const milestones = [
+  { date: '2015', label: 'Receptor signaling', href: 'https://pubmed.ncbi.nlm.nih.gov/25725103/',
+    source: 'Journal article', note: 'Cell experiments linked AP1189 to ERK1/2 activation and increased clearance of dying cells.' },
+  { date: '2023', label: 'EXPAND results', href: expandReport,
+    source: 'Sponsor announcement', note: 'The two groups had similar ACR20 response rates at the end of the study.' },
+  { date: 'Jun 2026', label: 'ADVANCE results', href: advanceReport,
+    source: 'Sponsor announcement', note: 'The primary disease activity comparison fell short of statistical significance.' },
+  { date: 'Sep 2026', label: 'Post hoc analysis', href: laterAnalysis,
+    source: 'Sponsor analysis', note: 'SynAct revisited the same trial data, grouping participants by the stability of their inflammatory marker at entry.' },
+];
+
 const faqs = [
   {
     q: 'What is resomelagon (AP1189)?',
-    a: 'Resomelagon — development code AP1189 — is SynAct Pharma’s investigational oral, once-daily melanocortin agonist. It is a biased agonist selective for the MC1R and MC3R receptors on immune cells, developed to resolve inflammation rather than broadly suppress the immune system. Its lead indication is rheumatoid arthritis.',
+    a: 'Resomelagon is an investigational oral drug developed by SynAct Pharma. It activates the melanocortin receptors MC1R and MC3R. AP1189 is its development code.',
   },
   {
-    q: 'What does "biased agonist" mean here?',
-    a: 'In laboratory studies, resomelagon favored ERK1/2 signaling over the cAMP pathway at MC1R and MC3R. This pattern is called biased agonism. Clinical studies are needed to determine its effects in patients.',
+    q: 'Did resomelagon improve rheumatoid arthritis outcomes?',
+    a: 'EXPAND and ADVANCE both missed their primary endpoints. Subgroup findings leave open the possibility of benefit in selected patients, but that possibility needs confirmation in a new trial.',
   },
   {
-    q: 'Did resomelagon work in rheumatoid arthritis?',
-    a: 'Both EXPAND and ADVANCE missed their primary endpoints. EXPAND showed a higher response rate in a subgroup with recent diagnosis and elevated inflammation. The overall response rates were similar. Further trials would need to confirm whether a particular group benefits.',
+    q: 'Why do reports give different ACR20 results?',
+    a: 'Some reports describe the whole trial and others focus on a selected subgroup. ACR20 was the primary measure in EXPAND and a secondary measure in ADVANCE.',
   },
   {
-    q: 'Is resomelagon approved or available?',
-    a: 'Resomelagon remains investigational. The two rheumatoid arthritis trials discussed here missed their primary endpoints.',
+    q: 'What does biased agonism mean here?',
+    a: 'In cell experiments, AP1189 activated ERK1/2 without a detectable rise in cyclic AMP. These observations describe receptor signaling. They cannot establish a clinical benefit.',
+  },
+  {
+    q: 'Is resomelagon approved for rheumatoid arthritis?',
+    a: 'Resomelagon remains investigational. Plans for a larger trial do not establish regulatory approval.',
   },
 ];
 ---
 
 <PageLayout
   title="Resomelagon"
-  seoTitle="Resomelagon (AP1189): the pro-resolution agonist"
-  kicker="AP1189"
-  description="Resomelagon is an investigational oral agonist of MC1R and MC3R studied for its effects on inflammatory signaling."
-  seoDescription="Resomelagon (AP1189) is SynAct’s investigational oral biased MC1R/MC3R agonist, designed to resolve inflammation. Lead indication: rheumatoid arthritis."
-  updated="2026"
+  seoTitle="Resomelagon (AP1189) for Rheumatoid Arthritis | Phase 2 Trials"
+  kicker="Rheumatology · Investigational"
+  description="Resomelagon is an oral melanocortin agonist studied alongside methotrexate. Neither of its two Phase 2b rheumatoid arthritis trials met its primary endpoint."
+  seoDescription="Compare the EXPAND and ADVANCE results for resomelagon (AP1189), including ACR20, DAS28-CRP and what subgroup findings mean for rheumatoid arthritis research."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Resomelagon', type: 'Drug', sameAs: ['https://www.synactpharma.com/en/development-program/resomelagon/'] },
+    { name: 'EXPAND', type: 'MedicalTrial', sameAs: [expand] },
+    { name: 'ADVANCE', type: 'MedicalTrial', sameAs: [advance] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
     { name: 'Rheumatoid arthritis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Rheumatoid_arthritis'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
-    ['What does biased agonism mean here?', '#section-biased-by-design'],
-    ['Did ADVANCE meet its primary endpoint?', '#section-the-rheumatoid-arthritis-story'],
-  ]} />
-  <KeyTakeaways items={[
-    [1, 'Resomelagon is the compound developed as AP1189.'],
-    [2, 'Experimental work examined biased signaling at melanocortin receptors.'],
-    [7, 'EXPAND and ADVANCE both missed their primary endpoints in rheumatoid arthritis.'],
+    ['Compare the trial results', '#section-the-rheumatoid-arthritis-story'],
+    ['Explore receptor signaling', '#section-biased-by-design'],
+  ]}>
+    <dl class="profile">
+      <dt>Study code</dt><dd>AP1189</dd>
+      <dt>Targets</dt><dd><a href="/receptors/mc1r">MC1R</a> and <a href="/receptors/mc3r">MC3R</a></dd>
+      <dt>Mechanism</dt><dd>Biased agonism</dd>
+      <dt>Indication studied</dt><dd><a href="/rheumatoid-arthritis">Rheumatoid arthritis</a></dd>
+      <dt>Trial stage</dt><dd>Phase 2b</dd>
+      <dt>Developer</dt><dd>SynAct Pharma</dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [4, 'In EXPAND, similar proportions of participants met the ACR20 response criteria on resomelagon and placebo.'],
+    [7, 'In ADVANCE, the reduction in disease activity did not differ significantly between groups.'],
+    [7, 'The larger response difference in a subset of EXPAND participants remains exploratory.'],
   ]} />
 
+  <h2 id="section-the-rheumatoid-arthritis-story">EXPAND and ADVANCE at week 12</h2>
+  <p>Both studies compared resomelagon with placebo. Participants in both arms
+    also received methotrexate. The trials asked different questions about how
+    much the added drug helped.<Cite n={4} /><Cite n={5} /><Cite n={7} /></p>
+  <table id="ra-trials">
+    <caption>Primary endpoints · Sponsor-reported results</caption>
+    <thead><tr><th scope="col">Study</th><th scope="col"><a href="#expand">EXPAND</a></th><th scope="col"><a href="#advance">ADVANCE</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Randomized</th><td>127</td><td>246 across all arms</td></tr>
+      <tr><th scope="row">Measure</th><td>ACR20 response</td><td>DAS28-CRP reduction</td></tr>
+      <tr><th scope="row">Resomelagon</th><td>{responseGroups[0].rates[0]}%</td><td>1.98 points</td></tr>
+      <tr><th scope="row">Placebo</th><td>{responseGroups[0].rates[1]}%</td><td>1.79 points</td></tr>
+      <tr><th scope="row">Difference</th><td>−1.0 percentage point</td><td>0.19 points (p = 0.168)</td></tr>
+      <tr><th scope="row">Source</th><td><a href={expandReport}>EXPAND report</a></td><td><a href={advanceReport}>ADVANCE report</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">The ADVANCE column shows the sponsor’s per-protocol comparison
+    of the 40 mg arm with placebo. The enrollment total includes other arms.
+    The two columns use different units and cannot be ranked against each other.</p>
+  <p><a href="/rheumatoid-arthritis#measuring-response">How do ACR20 and DAS28-CRP differ?</a></p>
+
+  <h3 id="expand">EXPAND · Overall response and subgroup findings</h3>
+  <p>The primary outcome in <a href={expand}>EXPAND (NCT05516979)</a> was the
+    proportion meeting ACR20. The response rates were nearly identical overall.<Cite n={4} />{' '}
+    SynAct also described 55 participants diagnosed within six months of enrollment
+    whose high-sensitivity C-reactive protein exceeded 3 mg/L. This subgroup included
+    28 participants on resomelagon and 27 on placebo.<Cite n={7} /></p>
+
+  <figure id="expand-response">
+    <figcaption>ACR20 response at week 12 · Scale from 0% to 100%</figcaption>
+    {responseGroups.map(group => (
+      <div class="cohort">
+        <strong>{group.label}</strong>
+        {group.rates.map((rate, i) => (
+          <div class="rate">
+            <span>{i === 0 ? 'Resomelagon' : 'Placebo'}</span>
+            <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="100" height="8" fill="var(--border)" />
+              <rect width={rate} height="8" fill={i === 0 ? 'var(--accent-strong)' : 'var(--text-muted)'} />
+            </svg>
+            <b>{rate}%</b>
+          </div>
+        ))}
+      </div>
+    ))}
+    <p>The subgroup comes from the same trial. Its higher response rate needs
+      confirmation in an independent study.<Cite n={4} /><Cite n={7} /></p>
+  </figure>
+  <p><a href="/literature/negative-trials#resomelagon">How should readers weigh subgroup findings after a missed endpoint?</a></p>
+
+  <h3 id="advance">ADVANCE · Disease activity and response</h3>
+  <p><a href={advance}>ADVANCE (NCT06671054)</a> used change in DAS28-CRP as
+    its primary endpoint. Both groups improved. The adjusted mean reductions
+    shown above did not differ significantly.<Cite n={7} /></p>
+  <p><strong>Secondary outcome.</strong> In the <a href={advanceReport}>June report</a>,
+    42 of 55 participants in the 40 mg group and 31 of 51 on placebo met ACR20
+    in the per-protocol analysis (76.4% versus 60.8%, p = 0.06). This difference
+    fell short of the 5% significance threshold.<Cite n={6} /><Cite n={7} /></p>
+  <p><strong>Post hoc analysis.</strong> In September, SynAct reported ACR20
+    responses of 79% versus 55% among participants with more stable inflammatory
+    marker levels at entry. The <a href={laterAnalysis}>later analysis</a> selected
+    patients after the trial. It does not independently confirm a treatment effect.</p>
   <p>
-    <a href="https://www.synactpharma.com">SynAct Pharma</a> is studying
-    resomelagon (AP1189), an investigational oral melanocortin agonist.<Cite n={1} /><Cite n={3} />{' '}
-    In rheumatoid arthritis, the main results of two trials differed from
-    some of the subgroup findings highlighted by the sponsor.<Cite n={7} />
+    <strong>What about safety?</strong> In EXPAND, five participants taking
+    resomelagon and one taking placebo discontinued because of adverse events.
+    Each group had one serious event, both judged unrelated to treatment.
+    In ADVANCE, SynAct described similar numbers and severity of events at
+    40 mg and on placebo. These short comparisons leave longer-term risks
+    uncertain.<Cite n={7} />
   </p>
 
-  <h2>Biased by design</h2>
-  <p>
-    Resomelagon aims at <a href="/receptors/mc1r">MC1R</a> and <a href="/receptors/mc3r">MC3R</a>,
-    the two melanocortin receptors most involved in calming <a href="/inflammation">inflammation</a>.
-    What makes it unusual is that it is a <strong><a href="/effects">biased</a> agonist</strong>.
-    A receptor is not a simple on/off switch; it can route its signal down more than one pathway,
-    and a biased drug is one that deliberately favors some of those pathways over others.<Cite n={2} />
-  </p>
-  <p>
-    In resomelagon’s case the split is the entire point. In the defining laboratory work, AP1189
-    switched on MC1R and MC3R but did <strong>not</strong> drive the classic cAMP second-messenger
-    pathway — and instead drove <strong>ERK1/2</strong> phosphorylation, the arm tied to
-    pro-resolving behavior in immune cells.<Cite n={2} /> The researchers also observed no
-    melanin production in their experimental model. That finding alone
-    cannot predict pigmentation changes in people.<Cite n={2} />
-  </p>
+  <h2 id="section-biased-by-design">How AP1189 signals through MC1R and MC3R</h2>
+  <p>SynAct developed resomelagon under the code AP1189.<Cite n={1} /><Cite n={3} />{' '}
+    In cells expressing either receptor, researchers observed ERK1/2 phosphorylation
+    without a detectable increase in cyclic AMP. This preference for one signaling
+    pathway is an example of <a href="/biased-agonism">biased agonism</a>.<Cite n={2} /></p>
+  <p>The experimental model showed no increase in melanin production.
+    That result cannot predict <a href="/effects">pigmentation changes in people</a>.<Cite n={2} /></p>
 
   <Figure
     caption="Experimental studies of resomelagon found ERK1/2 activation with little cAMP response. The clinical consequences of this signaling pattern remain under study."
     sourceCount={2}
-    source="Mechanism per Montero-Meléndez et al., J Immunol 2015 (AP1189 drives ERK1/2 without cAMP; no melanogenesis) and SynAct Pharma’s resomelagon program description."
+    source="Montero-Meléndez et al., Journal of Immunology (2015) and SynAct Pharma’s development program."
   >
     <BiasedAgonism />
   </Figure>
@@ -94,57 +187,20 @@ const faqs = [
     disease.<Cite n={4} /><Cite n={7} />
   </p>
 
-  <h2>The rheumatoid arthritis story</h2>
-  <p>
-    Two studies tested resomelagon alongside methotrexate in{' '}
-    <a href="/rheumatoid-arthritis">rheumatoid arthritis</a>. In each study
-    the comparison group received placebo alongside methotrexate. Neither
-    trial met its primary endpoint.<Cite n={4} /><Cite n={5} /><Cite n={7} />
-  </p>
-  <div class="overflow-x-auto">
-    <table>
-      <caption>Primary outcomes and other findings at 12 weeks</caption>
-      <thead><tr><th scope="col">Study</th><th scope="col">Primary outcome</th><th scope="col">Other findings</th></tr></thead>
-      <tbody>
-        <tr>
-          <th scope="row">EXPAND</th>
-          <td>ACR20 response in 54.7% on resomelagon and 55.7% on placebo.</td>
-          <td>In a subgroup of 55 people, 82% responded versus 52%.<Cite n={7} /></td>
-        </tr>
-        <tr>
-          <th scope="row">ADVANCE</th>
-          <td>No statistically significant advantage in reduction of DAS28-CRP, a joint disease activity score.</td>
-          <td>At 40 mg, ACR20 response was 76.4% versus 60.8% on placebo (p = 0.06).<Cite n={6} /><Cite n={7} /></td>
-        </tr>
-      </tbody>
-    </table>
+  <h2 id="development">Development history</h2>
+  <div id="ra-history">
+    {milestones.map(event => (
+      <details>
+        <summary><span>{event.date}</span> {event.label}</summary>
+        <p>{event.note}</p>
+        <a href={event.href}>{event.source} · {event.date}</a>
+      </details>
+    ))}
   </div>
-  <p>
-    <strong>Who was in the EXPAND subgroup?</strong> SynAct reported the
-    higher response among people diagnosed within six months of enrollment
-    whose high-sensitivity C-reactive protein exceeded 3 mg/L. There were
-    28 participants on resomelagon and 27 on placebo. This subgroup suggests
-    a population to study further. It cannot establish benefit for everyone
-    with early arthritis.<Cite n={7} />
-  </p>
-  <p>
-    ACR20 counts participants meeting a response threshold that includes
-    at least 20% improvement in tender and swollen joint counts. ADVANCE
-    instead made the change in disease activity its primary question.
-    The secondary ACR20 difference of 15.6 percentage points at 40 mg fell
-    short of statistical significance at the 5% level. SynAct suggested
-    that the placebo group’s response may have narrowed the difference.<Cite n={6} /><Cite n={7} />
-  </p>
-  <p>
-    <strong>What about safety?</strong> In EXPAND, five participants taking
-    resomelagon and one taking placebo discontinued because of adverse events.
-    Each group had one serious event, both judged unrelated to treatment.
-    In ADVANCE, SynAct described similar numbers and severity of events at
-    40 mg and on placebo. These short comparisons leave longer-term risks
-    uncertain.<Cite n={7} />
-  </p>
-
-  <p><a href="/literature/negative-trials#resomelagon">How should readers weigh the EXPAND subgroup against the primary results?</a></p>
+  <p>SynAct described Phase 3 planning in its{' '}
+    <a href="https://www.synactpharma.com/en/?p=27627">third-quarter update</a>.
+    Planning alone does not establish that enrollment has begun.
+    <a href="/pipeline#stage-resomelagon-ap1189">View the pipeline entry</a>.</p>
 
   <h2>Beyond arthritis</h2>
   <p>
@@ -157,7 +213,7 @@ const faqs = [
   <h2>How does resomelagon compare with other anti-inflammatory melanocortin drugs?</h2>
   <p>
     The EXPAND and ADVANCE trials measured arthritis responses.<Cite n={7} />{' '}
-    Palatin reported remission at eight weeks with <a href="/pl-8177">PL-8177</a>{' '}
+    Palatin reported remission at eight weeks with <a href="/pl-8177#section-the-ulcerative-colitis-signal">PL-8177</a>{' '}
     in <a href="/ulcerative-colitis">ulcerative colitis</a>.<Cite n={8} />{' '}
     The <a href="/dersimelagon">dersimelagon</a> trial in <a href="/systemic-sclerosis">systemic sclerosis</a>{' '}
     measured a composite score at week 52.<Cite n={9} /> The different diseases
@@ -174,9 +230,40 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="resomelagon" />
 </PageLayout>
+
+<style>
+  .profile { display:grid; grid-template-columns:1fr 1.2fr; font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .note { color:var(--text-muted); }
+  .profile a, #ra-history a { color:var(--accent-strong); text-decoration:underline; }
+  #ra-trials { table-layout:fixed; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #ra-trials caption, #expand-response figcaption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #ra-trials th:first-child { width:30%; }
+  .note, #expand-response { font-size:.92rem; }
+  #expand-response { margin:1.5rem 0; }
+  .cohort { padding:.85rem 0; border-bottom:1px solid var(--border); }
+  .rate { display:grid; align-items:center; gap:.5rem; grid-template-columns:7rem 1fr 3.5rem; margin-top:.4rem; }
+  .rate svg { width:100%; height:.7rem; }
+  .rate b { text-align:right; font-variant-numeric:tabular-nums; }
+  #ra-history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:5.5rem; color:var(--accent-strong); font:.85rem var(--font-mono); }
+  #ra-history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    #ra-trials :is(th,td) { padding:.6rem .2rem; }
+    #ra-trials th:first-child { width:35%; }
+    summary span { display:block; }
+  }
+  @media screen {
+    :global(.article-links:has(> #ra-trials) .key-takeaways .source-badge),
+    :global(.article-links:has(> #ra-trials) figure + .source-badge > span),
+    :global(.article-links:has(> #ra-trials) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+</style>
