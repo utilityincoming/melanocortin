@@ -28,6 +28,15 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
   description={`${view.description} ${records.length} of ${references.length} records.`}
   updated={view.created.slice(0, 4)}
 >
+  {view.filter.receptor && (
+    <nav aria-label="Receptor research" class="text-sm">
+      <a href={`/receptors/${view.slug}`}>{view.filter.receptor} receptor guide</a>
+      <span> · Other collections </span>
+      {views.filter(v => v.filter.receptor && v.slug !== view.slug).map((v, i) => (
+        <>{i > 0 && ' · '}<a href={`/literature/view/${v.slug}`}>{v.filter.receptor}</a></>
+      ))}
+    </nav>
+  )}
   <Takeaways heading="Where to start" items={reading} />
   <p>
     <a href="/literature">All collections</a> · <a href={`/literature?${query}`}>Refine these results</a> ·{' '}
