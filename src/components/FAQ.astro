@@ -8,6 +8,7 @@ export interface QA {
 }
 interface Props {
   items: QA[];
+  heading?: string;
 }
 const { items } = Astro.props;
 
@@ -23,7 +24,7 @@ const faqLd = {
 ---
 
 {items.length > 0 && <section aria-labelledby="common-questions" class="not-prose mt-14 border-t border-[var(--border)] pt-8">
-  <h2 id="common-questions" class="font-serif text-2xl font-semibold tracking-tight">Common questions</h2>
+  <h2 id="common-questions" class="font-serif text-2xl font-semibold tracking-tight">{Astro.props.heading ?? 'Common questions'}</h2>
   <div class="mt-4 divide-y divide-[var(--border)] border-y border-[var(--border)]" data-faq>
     {
       items.map((it, i) => (

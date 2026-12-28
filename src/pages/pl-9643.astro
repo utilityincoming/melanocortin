@@ -9,12 +9,39 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import SignsAndSymptoms from '../components/fig/SignsAndSymptoms.astro';
 
+import OcularSurface from '../components/fig/OcularSurface.astro';
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+
+const sources = cited['/pl-9643'];
+const poster = 'https://palatin.com/wp-content/uploads/2025/05/Poster-PL9643_MELODY_DED_ARVO-2025-050825.pdf';
+const milestones = [
+  ['2023', 'Phase 2 publication', 'Journal article', sources[0].url,
+    'The overall trial missed both primary endpoints. A subgroup raised a question about more severe disease.'],
+  ['Feb 2024', 'MELODY-1 results', 'Sponsor release', sources[1].url,
+    'Palatin reported the planned analyses and a separate adjustment for age and sex.'],
+  ['Apr 2024', 'ASCRS presentation', 'Sponsor release',
+    'https://palatin.com/press_releases/palatin-announces-phase-3-pl9643-melody-1-dry-eye-disease-ded-clinical-data-results-presented-at-american-society-of-cataract-and-refractive-surgery-ascrs-2024/',
+    'Investigators presented additional symptom findings from the same Phase 3 trial.'],
+  ['May 2025', 'ARVO responder analysis', 'Conference poster', poster,
+    'Researchers examined how many participants reported complete relief of individual symptoms.'],
+  ['Jan 2026', 'Exclusive sublicense', 'SEC filing',
+    'https://www.sec.gov/Archives/edgar/data/911216/000149315226052443/form10-q.htm',
+    'On January 8, Palatin granted Altanispac Labs an exclusive license for PL9643 in dry eye disease.'],
+];
+
 const faqs = [
   {
-    q: 'What is PL-9643?',
-    a: 'PL-9643 is an investigational eye drop originally developed by Palatin Technologies — a melanocortin receptor pan-agonist, active at every melanocortin receptor except the adrenal MC2R, being developed for dry eye disease. It applies the melanocortin system’s anti-inflammatory, tissue-calming biology directly to the surface of the eye.',
+    q: 'Is PL-9643 FDA approved for dry eye?',
+    a: 'No. PL-9643 (PL9643) is an investigational eye drop. Phase 3 describes the development stage reached. It does not establish approval or clinical benefit.',
   },
   {
+    q: 'How might PL-9643 work?',
+    a: 'PL-9643 activates MC1R, MC3R, MC4R and MC5R. Researchers are studying whether these signals can reduce inflammation on the surface of the eye.',
+  },
+  {
+    q: 'Did PL-9643 outperform vehicle in MELODY-1?',
+    a: 'Neither pain nor conjunctival staining differed significantly in the planned unadjusted analyses. Palatin reported a significant pain difference after adjusting for age and sex. Staining remained inconclusive.',
     q: 'How does PL-9643 work for dry eye?',
     a: 'Researchers are studying whether melanocortin signaling can reduce ocular surface inflammation. Trials assess symptoms such as pain and clinical signs such as surface staining separately.',
   },
@@ -23,39 +50,63 @@ const faqs = [
     a: 'Neither primary endpoint differed significantly from vehicle in the full Phase 2 population. Some signs improved in a subgroup with moderate-to-severe disease. These results need confirmation.',
   },
   {
-    q: 'What did the Phase 3 trial show?',
-    a: 'In MELODY-1, neither pain nor conjunctival staining differed significantly from vehicle in the planned unadjusted analyses. Palatin reported a significant pain difference after adjusting for age and sex. Staining remained inconclusive.',
-  },
-  {
-    q: 'Who is developing PL-9643 now?',
-    a: 'In early 2026 Palatin sublicensed the dry-eye program to Altanispac Labs, which is now responsible for the remaining Phase 3 trials. The FDA has accepted the design and endpoints of MELODY-2 and MELODY-3; their start depends on funding.',
+    q: 'Who holds the dry eye license?',
+    a: 'Palatin Technologies granted Altanispac Labs an exclusive sublicense in January 2026. The agreement alone does not establish when another trial will start.',
   },
 ];
 ---
 
 <PageLayout
   title="PL-9643"
-  seoTitle="PL-9643: a melanocortin eye drop for dry eye disease"
-  kicker="Investigational · Ophthalmology"
-  description="PL-9643 is an investigational eye drop that activates multiple melanocortin receptors and has been studied in dry eye disease."
-  seoDescription="What the PL-9643 dry eye trial found for pain and conjunctival staining, and why the result for pain depends on the statistical analysis."
-  updated="2026"
+  seoTitle="PL-9643 (PL9643) Eye Drops for Dry Eye | Phase 3 Results"
+  kicker="Ophthalmology · Investigational"
+  description="An investigational melanocortin receptor agonist studied as an eye drop for dry eye disease."
+  seoDescription="Explore PL-9643 (PL9643) eye drops for dry eye disease, the proposed mechanism, MELODY-1 Phase 3 pain and staining results, and current licensing status."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'PL-9643', type: 'Drug' },
+    { name: 'MELODY-1', type: 'MedicalTrial', sameAs: [sources[9].url] },
+    { name: 'PL9643 Phase 2 dry eye trial', type: 'MedicalTrial', sameAs: [sources[0].url] },
     { name: 'Dry eye syndrome', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Dry_eye_syndrome'] },
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
-    ['Did pain and staining improve together?', '#section-what-did-the-phase-3-trial-show-for-pl-9643'],
-    ['Where does the program stand?', '#section-where-the-program-stands'],
-  ]} />
-  <KeyTakeaways items={[
-    [1, 'PL-9643 is an investigational topical melanocortin agonist for dry eye disease.'],
-    [2, 'MELODY-1 assessed symptoms and ocular signs separately.'],
-    [4, 'The sponsor subsequently reported discussions with the FDA about trial endpoints.'],
+    ['Compare the two trials', '#trials'],
+    ['Follow the development history', '#development'],
+  ]}>
+    <dl class="profile">
+      <dt>Also called</dt><dd>PL9643</dd>
+      <dt>Mechanism</dt><dd>Melanocortin pan-agonist</dd>
+      <dt>Route</dt><dd>Topical ophthalmic</dd>
+      <dt>Indication</dt><dd><a href="/dry-eye-disease">Dry eye disease</a></dd>
+      <dt>Highest phase reached</dt><dd>Phase 3</dd>
+      <dt>Developer</dt><dd>Palatin Technologies</dd>
+      <dt>Licensee</dt><dd>Altanispac Labs</dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [2, 'In MELODY-1, neither pain nor conjunctival staining differed significantly from vehicle in the planned unadjusted analyses.'],
+    [2, 'After adjustment for age and sex, Palatin reported a significant difference in pain alone.'],
+    [1, 'The earlier Phase 2 study missed both primary endpoints in the full study population.'],
   ]} />
 
+  <h2 id="trials">PL-9643 clinical trials</h2>
+  <p>Both trials compared the eye drop with its vehicle, the formulation without
+    the active drug. The trials measured different symptoms and stained different
+    parts of the eye.<Cite n={1} /><Cite n={10} /></p>
+  <table class="trials">
+    <caption>Primary outcomes after 12 weeks</caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col"><a href="#phase-2">Phase 2</a></th><th scope="col"><a href="#melody-1">Phase 3 · MELODY-1</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Participants</th><td>160</td><td>575</td></tr>
+      <tr><th scope="row">Symptom</th><td>Ocular discomfort</td><td>Eye pain</td></tr>
+      <tr><th scope="row">Sign</th><td>Inferior corneal staining</td><td>Conjunctival staining</td></tr>
+      <tr><th scope="row">Primary findings</th><td>Neither endpoint met overall</td><td>Neither met in planned unadjusted analyses</td></tr>
+      <tr><th scope="row">Further analysis</th><td>Subgroup of 53</td><td>Pain significant after adjustment</td></tr>
+      <tr><th scope="row">Results source</th><td>Peer-reviewed trial<Cite n={1} /></td><td>Sponsor report<Cite n={2} /></td></tr>
+    </tbody>
+  </table>
   <p>
     PL-9643 takes the melanocortin system somewhere unexpected: the eye. It began as one of
     Palatin Technologies' investigational melanocortin agonists — this one an eye drop for{' '}
@@ -85,40 +136,18 @@ const faqs = [
     pain relief from changes in signs of <a href="/inflammation">inflammation</a>.
   </p>
 
-  <h2>Why the eye is a natural home for this biology</h2>
-  <p>
-    The eye is one of the body's immune-privileged sites, and α-MSH is part of how it
-    stays that way: the peptide is present in the fluid inside the eye, where it helps
-    keep immune cells from mounting the kind of response that would damage the retina. In
-    a mouse model of autoimmune uveitis, α-MSH and a melanocortin pan-agonist suppressed
-    the disease and preserved the retina, an MC1R-only agonist did so only temporarily,
-    and agonists lacking MC5R activity did not — which is why the receptor that matters
-    for ocular inflammation appears to be MC1R and MC5R together, and why a pan-agonist
-    rather than a selective one was chosen for the eye.<Cite n={7} /> On the ocular
-    surface itself, α-MSH protects corneal epithelial cells in a rat model of dry eye and
-    in human cells under the hyperosmolar stress that characterizes the
-    disease,<Cite n={8} /> and in people with dry eye the levels of α-MSH and other
-    neuropeptides in tears are altered and track with the severity of their
-    symptoms.<Cite n={9} /> The pieces were in place before the drug was.
-  </p>
+  <div id="section-the-phase-2-lesson"></div>
+  <h2 id="phase-2">Phase 2 clinical evidence</h2>
+  <p>Among 53 participants with moderate or severe disease, researchers saw possible
+    improvements in staining and tear break-up time. They tested multiple outcomes
+    without correcting for multiple comparisons, so some apparent improvements
+    may reflect chance. The study reported no drug-related adverse events or
+    drug-related discontinuations.<Cite n={1} /></p>
 
-  <h2>The Phase 2 lesson</h2>
+  <div id="section-what-did-the-phase-3-trial-show-for-pl-9643"></div>
+  <h2 id="melody-1">MELODY-1 Phase 3 results</h2>
   <p>
-    PL-9643's Phase 2 trial is worth knowing about because it shaped everything after
-    it. In a 12-week, placebo-controlled study of 160 patients dosed three times a day,
-    the drop did not beat vehicle on its two primary endpoints — corneal staining and
-    ocular discomfort — in the overall population. But in the 53 patients with
-    moderate-to-severe disease it improved several objective signs, including corneal
-    and conjunctival staining and tear break-up time, and it produced no drug-related
-    adverse events or discontinuations.<Cite n={1} /> The subgroup provided a hypothesis for further
-    testing. Examining multiple outcomes without adjusting for the number of comparisons
-    increases the chance of finding an apparent benefit. See how the{' '}
-    <a href="/literature/negative-trials#pl-9643">phase 2 and phase 3 results compare</a>.
-  </p>
-
-  <h2>What did the Phase 3 trial show for PL-9643?</h2>
-  <p>
-    MELODY-1 assigned 575 people with dry eye to PL-9643 or its vehicle, the
+    MELODY-1 (<a href={sources[9].url}>NCT05201170</a>) assigned 575 people with dry eye to PL-9643 or its vehicle, the
     same formulation without the active drug. At day 85, researchers assessed
     changes across a controlled environmental challenge. Participants rated
     eye pain and clinicians scored conjunctival staining, a sign of damage
@@ -127,8 +156,7 @@ const faqs = [
   <p>
     <strong>Neither co-primary endpoint reached statistical significance in
     the planned unadjusted analyses.</strong> Palatin reported a difference in
-    pain after adjusting for age and sex (p &lt; 0.025). Staining still fell
-    short. The announcement does not establish whether the adjusted analysis
+    pain after adjusting for age and sex (p &lt; 0.025). Staining remained inconclusive.<Cite n={5} /> The announcement does not establish whether the adjusted analysis
     was specified before the researchers saw the results.<Cite n={2} />
   </p>
   <p>
@@ -138,7 +166,7 @@ const faqs = [
     Assessing the size and precision of the benefit requires the difference
     in pain scores between groups and its confidence interval. The later
     analysis of patients reporting complete symptom relief asks a separate
-    question from the original comparison of pain scores.<Cite n={2} /><Cite n={3} /><Cite n={5} />
+    question from the original comparison of pain scores.<Cite n={3} />
   </p>
   <p>
     Palatin reported treatment-related ocular adverse events in 16 of 288
@@ -149,25 +177,81 @@ const faqs = [
     both symptoms and signs.<Cite n={4} />
   </p>
 
-  <h2>Where the program stands</h2>
-  <p>
-    The program has changed hands. Palatin, refocusing on its melanocortin obesity
-    assets, sublicensed PL-9643 for dry eye to Altanispac Labs in early 2026, which is
-    now responsible for the remaining Phase 3 trials; their start depends on
-    funding.<Cite n={6} /> The <a href="/pipeline">pipeline</a> page tracks it as a
-    Phase 3 asset, which is accurate for the stage reached, with the honest caveat that
-    the next trial has not yet begun.
-  </p>
+  <h3>Why can pain and staining diverge?</h3>
+  <p>Pain records what a participant feels. Staining shows where dye collects
+    on the eye surface. Relief can occur without a corresponding change in the
+    dye score. Read about <a href="/dry-eye-disease#signs-and-symptoms">signs and symptoms in dry eye</a>{' '}
+    or see <a href="/literature/negative-trials#pl-9643">how to interpret missed endpoints</a>.</p>
+  <Figure
+    caption="MELODY-1 compared PL-9643 with its vehicle. Only the adjusted analysis found a statistically significant difference in ocular pain."
+    source="Palatin’s February 2024 MELODY-1 results announcement."
+  >
+    <SignsAndSymptoms />
+  </Figure>
 
-  <h2>Bottom line: where does the evidence stand on PL-9643?</h2>
-  <p>
-    PL-9643 remains investigational. The pain result depends on how the data
-    were analyzed. Whether patients experience meaningful relief alongside
-    improvement in the ocular surface remains uncertain.<Cite n={2} /> For the
-    underlying biology, see <a href="/alpha-msh">α-MSH</a> and{' '}
-    <a href="/inflammation">the anti-inflammatory arm</a>; for the wider landscape, see
-    the <a href="/pipeline">melanocortin pipeline</a>.
-  </p>
+  <div id="section-calming-the-surface-not-just-wetting-it"></div>
+  <h2 id="mechanism">Proposed mechanism of action</h2>
+  <p>Researchers are testing whether stimulating melanocortin receptors on
+    the ocular surface can help resolve <a href="/inflammation">inflammation</a>.
+    PL-9643 activates four receptor subtypes. The <a href={poster}>ARVO poster</a>{' '}
+    describes this profile.<Cite n={1} /></p>
+  <Figure
+    caption="The tear film covers the corneal epithelium. The inset enlarges the surface where an eye drop first meets the tears."
+    source="Original schematic. Layer thicknesses are exaggerated for clarity."
+  >
+    <OcularSurface />
+  </Figure>
+  <div class="signal">
+    <strong>PL-9643</strong>
+    <span>Receptor activity</span>
+  </div>
+  <div class="targets" role="group" aria-label="PL-9643 receptor activity">
+    {[1, 2, 3, 4, 5].map(n => (
+      <a href={`/receptors/mc${n}r`} data-active={n !== 2}>
+        MC{n}R<small>{n === 2 ? 'Inactive' : 'Agonist'}</small>
+      </a>
+    ))}
+  </div>
+  <div class="signal hypothesis">
+    <span>Proposed effect</span>
+    <strong>Reduced ocular surface inflammation</strong>
+  </div>
+  <p>The profile shows which receptors respond. It cannot establish relative
+    potency or identify which receptor affects symptoms. PL-9643 acts across four receptors, while{' '}
+    <a href="/pl-8177">PL-8177</a> selectively activates MC1R.<Cite n={7} /></p>
+
+  <div id="section-why-the-eye-is-a-natural-home-for-this-biology"></div>
+  <h2 id="ocular-immunity">Melanocortin signaling in ocular immunity</h2>
+  <p>Studies of <a href="/alpha-msh">α-MSH</a>, a naturally occurring peptide,
+    provide a starting point. Researchers observed protective effects in rats
+    and cultured human <a href="/dry-eye-disease#corneal-research">corneal epithelial cells</a>.<Cite n={8} />{' '}
+    In people, concentrations of neuropeptides in tears correlated with measures
+    of dry eye severity.<Cite n={9} /></p>
+  <p>A separate <a href="/dry-eye-disease#uveitis">mouse study of autoimmune uveitis</a>{' '}
+    suggests that both MC1R and MC5R may contribute to control of inflammation
+    inside the eye.<Cite n={7} /> How these findings translate to a human
+    eye drop remains uncertain.</p>
+
+  <div id="section-where-the-program-stands"></div>
+  <h2 id="development">Development and licensing history</h2>
+  <p>Palatin sublicensed the dry eye program to Altanispac Labs in January 2026.<Cite n={6} />{' '}
+    The <a href="/pipeline">pipeline</a> shows the highest phase reached.
+    A license agreement alone does not confirm that another trial has begun.</p>
+  <div class="history">
+    {milestones.map(([date, label, kind, url, note]) => (
+      <details>
+        <summary><span>{date}</span> {label}</summary>
+        <p>{note}</p>
+        <a href={url}>{kind} · {date}</a>
+      </details>
+    ))}
+  </div>
+
+  <div id="section-bottom-line-where-does-the-evidence-stand-on-pl-9643"></div>
+  <h2 id="limitations">Evidence assessment and limitations</h2>
+  <p>Whether PL-9643 offers meaningful relief beyond vehicle remains uncertain.
+    A confirmatory trial could clarify the size of the difference in pain scores
+    and whether surface damage also improves.<Cite n={2} /></p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
@@ -179,9 +263,46 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="pl-9643" />
 </PageLayout>
+
+<style>
+  /* Keep attribution in the byline and on printed excerpts. Retain figure permalinks. */
+  @media screen {
+    :global(.article-links:has(> #melody-1) .key-takeaways .source-badge),
+    :global(.article-links:has(> #melody-1) figure + .source-badge > span),
+    :global(.article-links:has(> #melody-1) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+  .signal { display:grid; justify-items:center; text-align:center; gap:.25rem; }
+  .signal span { font: .8rem/1.5 var(--font-mono); color:var(--text-muted); }
+  .signal:not(.hypothesis)::after, .hypothesis::before {
+    content:''; height:1.5rem; border-left:2px solid var(--accent);
+  }
+  .hypothesis::before { border-left-style:dashed; }
+  .hypothesis strong { font:1.16rem/1.4 var(--font-serif); }
+  .profile { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .targets small { color:var(--text-muted); }
+  .profile a, .history a { color:var(--accent-strong); text-decoration:underline; }
+  .trials { table-layout:fixed; overflow-wrap:anywhere; }
+  caption { text-align:left; padding:.65rem; background:var(--accent-soft); font-weight:600; }
+  .trials thead th:first-child { width:27%; }
+  .targets { display:grid; grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); gap:.4rem; }
+  .targets a { text-align:center; border-top:3px solid var(--border); padding:.6rem 0; }
+  .targets a[data-active="true"] { background:var(--accent-soft); border-color:var(--accent); }
+  .targets small { display:block; }
+  .history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:6rem; color:var(--accent-strong); font: .85rem var(--font-mono); }
+  .history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    .trials :is(th,td) { padding:.55rem .25rem !important; }
+    .trials thead th:first-child { width:31%; }
+    summary span { display:block; }
+  }
+</style>

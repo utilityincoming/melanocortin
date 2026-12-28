@@ -758,6 +758,18 @@ try {
   assert.equal(await plain.locator('#peak-bolus').innerText(), initialPeak);
   assert.ok((await plain.locator('#curve-bolus').getAttribute('d')).includes('L'));
   assert.ok(await plain.locator('#dose').isDisabled());
+  // The endpoint comparison and milestone sources must work without hydration.
+  await plain.setViewportSize({ width: 320, height: 640 });
+  await plain.goto(new URL('/pl-9643', base).href);
+  assert.deepEqual(await plain.locator('.trials tbody tr:first-child td').allTextContents(), ['160', '575']);
+  assert.equal(await plain.locator('.targets a').count(), 5);
+  assert.ok(await plain.locator('svg[aria-labelledby~="ocular-title"]').isVisible());
+  const milestones = plain.locator('.history details');
+  assert.equal(await milestones.count(), 5);
+  await milestones.last().locator('summary').click();
+  assert.ok(await milestones.last().locator('a[href^="https://www.sec.gov/"]').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
   assert.ok(await plain.locator('#binding-values tbody tr').count() > 1);

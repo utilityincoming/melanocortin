@@ -20,7 +20,7 @@ const profiles: Record<string, Profile> = {
   corticotropin: { name: 'Repository corticotropin', alias: 'Acthar Gel · ACTH', peer: 'atumelnant', programs: ['Repository corticotropin'] },
   dersimelagon: { name: 'Dersimelagon', alias: 'MT-7117', peer: 'afamelanotide', programs: ['Dersimelagon', 'Dersimelagon (immunology)'] },
   atumelnant: { name: 'Atumelnant', alias: 'CRN04894', peer: 'corticotropin', programs: ['Atumelnant (CRN04894)'] },
-  'pl-9643': { name: 'PL-9643', alias: '', peer: 'pl-8177', programs: ['PL-9643'] },
+  'pl-9643': { name: 'PL-9643', alias: 'PL9643', peer: 'pl-8177', programs: ['PL-9643'] },
   bivamelagon: { name: 'Bivamelagon', alias: 'LB54640', peer: 'setmelanotide', programs: ['Bivamelagon (LB54640)'] },
   resomelagon: { name: 'Resomelagon', alias: 'AP1189', peer: 'pl-8177', programs: ['Resomelagon (AP1189)'] },
   'pl-8177': { name: 'PL-8177', alias: '', peer: 'pl-9643', programs: ['PL-8177'] },
