@@ -67,7 +67,7 @@ Keys: `pmid-<id>` when there is a PMID; otherwise `doi-<slug>-<sha1-6>` from the
 lowercased DOI; otherwise `src-` plus the PMCID, NCT or NBK number, or the
 first six title words and the year. A key never changes once published.
 
-When adding a verified PMID to an existing src- record, retain the original key and URL. The 38 published key-to-PMID pairs in `src/data/identifier-updates.mjs` preserve the URLs independently of the current bibliography. Keep their original update date when documenting later batches. The guard rejects duplicate PMIDs, PMCIDs and case-insensitive DOIs, and checks that each enriched record still links to its original source and every identifier.
+When adding a verified PMID or DOI to an existing src- record, retain the original key and URL. The 38 published key-to-PMID pairs in `src/data/identifier-updates.mjs` preserve the URLs independently of the current bibliography. Pin DOI-only matches in `publishedSourceDois` after confirming the full record and title. Keep the original update date for each batch when documenting later batches. The guard rejects duplicate PMIDs, PMCIDs and case-insensitive DOIs, and checks that each enriched record still links to its original source and every identifier.
 
 Look up journals by PMCID or title in Europe PMC, compare title, first author, journal and year, then add confirmed identifiers and remove the unresolved reason. For StatPearls, match the NCBI Bookshelf accession against the core MED record, including its indexed title, authors and year. Export these chapters as BibTeX incollection entries.
 

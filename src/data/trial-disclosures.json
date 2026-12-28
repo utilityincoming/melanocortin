@@ -218,7 +218,7 @@
     ]
   },
   "src-pmc5437201": {
-    "cohort": "16 participants completed 24 weeks. The registry lists a planned enrollment, and the publication reports the number who finished.",
+    "cohort": "The registry planned for 20 people. The paper reports 18 enrolled and 16 who completed 24 weeks.",
     "funding": "Mallinckrodt Pharmaceuticals and a Center for Clinical and Translational Science and Training grant provided partial support.",
     "context": "/sarcoidosis",
     "pmcid": "PMC5437201",
@@ -232,7 +232,7 @@
         "sponsor": "University of Cincinnati",
         "status": "UNKNOWN",
         "updated": "2015-12-08",
-        "endpoint": "Steroid toxicity at 24 weeks.",
+        "endpoint": "Steroid toxicity assessed by questionnaire over 24 weeks.",
         "posted": false
       }
     ]

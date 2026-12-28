@@ -1,6 +1,11 @@
 // Published source URLs retained when Europe PMC supplied a PMID.
 // Pin the mapping independently of the mutable bibliography.
 export const identifierUpdateDate = '2026-12-27';
+// Preserve the published URL after confirming the DOI in the full abstract.
+export const doiUpdateDate = '2026-12-28';
+export const publishedSourceDois = new Map([
+  ['src-once-daily-oral-atumelnant-crn04894-induces-2025', '10.1210/jendso/bvaf149.272'],
+]);
 export const publishedSourcePmids = new Map([
   ['src-altered-cell-surface-expression-human-mc1r-2005', '15972726'],
   ['src-co-occurrence-two-partially-inactivating-polymorphisms-2005', '16123355'],

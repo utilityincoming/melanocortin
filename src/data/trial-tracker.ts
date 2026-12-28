@@ -1,3 +1,4 @@
+import { reportingNotes } from './trial-reporting';
 import { register } from './pipeline-register';
 import { cited } from './citations';
 import disclosures from './trial-disclosures.json' with { type: 'json' };
@@ -47,6 +48,6 @@ export const trials = Object.entries({ ...disclosures, ...registrations }).flatM
     const row = register.find(p => p.id === 'stage-' + program);
     if (program && !row) throw new Error(`Missing pipeline program ${program}`);
     return { ...t, key, drug, population, program: row, statusLabel: labels[t.status],
-      source: source.url, paper: trialDisclosure(key) };
+      reporting: reportingNotes.get(t.id), source: source.url, paper: trialDisclosure(key) };
   })
 ).sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));

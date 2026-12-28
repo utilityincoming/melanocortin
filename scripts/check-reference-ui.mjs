@@ -595,6 +595,12 @@ try {
     assert.equal(await tracked.locator('a[href$="#landmark"]').count(), value === 'paper-only' ? visible : 0);
     assert.equal(await tracked.locator('a[href$="?tab=results"]').count(), value === 'results-only' ? visible : 0);
   }
+  await page.selectOption('#trial-filter [name=evidence]', 'comparison');
+  assert.equal(await tracked.locator('.comparison').count(), await tracked.count());
+  await page.reload();
+  assert.equal(await page.inputValue('#trial-filter [name=evidence]'), 'comparison');
+  await page.locator('#NCT02188017 summary').click();
+  assert.match(await page.locator('#NCT02188017 .comparison').innerText(), /prednisone reduction/);
   await page.locator('.example a').click();
   await page.locator('#NCT05774756:target details[open]').waitFor();
   await open('/literature/trials');
@@ -655,6 +661,9 @@ try {
   assert.equal(await plain.locator('#trial-filter').isVisible(), false);
   await plain.locator('#NCT07086664 summary').click();
   assert.match(await plain.locator('#NCT07086664').innerText(), /Pfizer/);
+  await plain.locator('#NCT05907291 summary').click();
+  await plain.locator('#NCT05907291 .comparison a').click();
+  assert.equal(await plain.locator('a[href="https://doi.org/10.1210/jendso/bvaf149.272"]').count() > 0, true);
   await plain.goto(new URL('/literature/negative-trials', base).href);
   await plain.locator('.key-takeaways a[href="#sarcoidosis"]').click();
   await plain.locator('#sarcoidosis:target').waitFor();
