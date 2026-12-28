@@ -843,6 +843,17 @@ try {
   await plain.locator('#ra-history summary').last().click();
   assert.ok(await plain.locator('#ra-history details[open] a').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/dersimelagon', base).href);
+  assert.deepEqual(await plain.locator('#sunlight-results tbody strong').allTextContents(), ['23.19', '29.64']);
+  assert.equal(await plain.locator('#endeavor-estimates .interval').count(), 2);
+  assert.equal(await plain.locator('#mt-history details').count(), 4);
+  await plain.locator('#mt-history summary').last().click();
+  assert.ok(await plain.locator('#mt-history details[open] a').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/systemic-sclerosis', base).href);
+  assert.deepEqual(await plain.locator('#criss-coverage tbody td').allTextContents(),
+    ['38', '38', '25', '33', '13', '5', '0.854', '0.850']);
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));

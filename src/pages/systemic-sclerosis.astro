@@ -83,12 +83,22 @@ const faqs = [
     thickness, lung function, disability and patient and clinician assessments.
     Higher scores indicate a greater predicted probability of improvement.<Cite n={2} />
   </p>
+  <h3 id="week-52-data">Who had a week 52 score?</h3>
+  <table id="criss-coverage">
+    <caption>ACR CRISS data available at week 52</caption>
+    <thead><tr><th scope="col">Participants</th><th scope="col">Dersimelagon</th><th scope="col">Placebo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Assigned</th><td>38</td><td>38</td></tr>
+      <tr><th scope="row">With score</th><td>25</td><td>33</td></tr>
+      <tr><th scope="row">Missing score</th><td>13</td><td>5</td></tr>
+      <tr><th scope="row">Median score</th><td>0.854</td><td>0.850</td></tr>
+    </tbody>
+  </table>
   <p>
-    At week 52, median scores were 0.854 for dersimelagon and 0.850 for placebo.
-    The analysis included 25 of 38 people assigned to dersimelagon and 33 of 38
-    assigned to placebo. More participants lacked scores in the treatment group.
-    The similar medians among those assessed cannot establish that the treatments
-    were equivalent.<Cite n={2} /> See the{' '}
+    Missing counts equal the number assigned minus the number assessed.
+    The two medians describe only those with scores. If people missing an
+    assessment had different outcomes, the comparison could change. The results
+    cannot establish equivalence.<Cite n={2} /> See the{' '}
     <a href="/literature/src-nct04440592">trial record and analysis notes</a>.
   </p>
   <p>
@@ -97,14 +107,14 @@ const faqs = [
     spots.<Cite n={3} /> The sponsor’s INSPIRE announcement concerns sunlight
     exposure in <a href="/epp">EPP</a> and <a href="/x-linked-protoporphyria">XLP</a>.<Cite n={4} />{' '}
     The systemic sclerosis study appears separately in the{' '}
-    <a href="/pipeline">pipeline</a> under “Dersimelagon (immunology)”.
+    <a href="/pipeline#stage-dersimelagon-immunology">pipeline</a> under “Dersimelagon (immunology)”.
   </p>
 
   <h2>Bottom line: where does the evidence stand on melanocortins in systemic sclerosis?</h2>
   <p>
     The changes in inflammation and scarring described here come from
     preclinical models.<Cite n={1} /> The available week 52 scores leave
-    clinical benefit uncertain.<Cite n={2} /> For the drug see <a href="/dersimelagon">dersimelagon</a>; for
+    clinical benefit uncertain.<Cite n={2} /> For the drug see <a href="/dersimelagon#section-a-second-life-in-fibrosis">dersimelagon</a>. For
     neighboring resolution programs see <a href="/resomelagon">resomelagon</a>,{' '}
     <a href="/ulcerative-colitis">ulcerative colitis</a>, and{' '}
     <a href="/membranous-nephropathy">membranous nephropathy</a>.
@@ -125,3 +135,10 @@ const faqs = [
 
   <RelatedPages slug="systemic-sclerosis" />
 </PageLayout>
+
+<style>
+  #criss-coverage { table-layout:fixed; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #criss-coverage caption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #criss-coverage th:nth-child(2) { width:40%; }
+  @media (max-width:32rem) { #criss-coverage :is(th,td) { padding:.6rem .2rem; } }
+</style>
