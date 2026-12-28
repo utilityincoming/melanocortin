@@ -504,7 +504,14 @@ try {
     assert.ok(rangeCsv.includes(field), field);
   }
   await page.locator('#study [type="reset"]').click();
-  assert.equal(await measurements.count(), 33);
+  assert.equal(await measurements.count(), 32);
+  const gap = page.locator('#cell-asip-MC5R');
+  assert.equal(await gap.getAttribute('data-metric'), null);
+  assert.equal(await gap.locator('a').getAttribute('href'), '#asip-evidence');
+  const [audit] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const csv = await (await import('node:fs/promises')).readFile(await audit.path(), 'utf8');
+  assert.match(csv, /"Agouti \(ASIP\)","MC5R","","Not cataloged".*No verified mouse MC5R/);
+  assert.match(csv, /"γ-MSH","MC3R","pIC50","7.04".*37524700.*primary.*Table S6/);
   for (const [rid, activity] of Object.entries({ MC1R: 10992017, MC3R: 10992036, MC4R: 10992074, MC5R: 10992055 })) {
     const cell = page.locator('#cell-bremelanotide-' + rid);
     assert.equal(await cell.getAttribute('data-provenance'), 'curated');
@@ -513,7 +520,8 @@ try {
   }
   assert.match(await page.locator('#cell-agrp-MC5R').getAttribute('data-note'), /87–132/);
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 5);
+  assert.equal(await measurements.count(), 6);
+  assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=kumar-2009');
   assert.equal(await measurements.count(), 4);
   await open('/binding-matrix?form=limit');

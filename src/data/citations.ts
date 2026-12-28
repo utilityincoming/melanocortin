@@ -130,6 +130,7 @@ export const cited: Record<string, readonly Citation[]> = {
     {"key":"pmid-9892020","citation":"Yang YK et al. Characterization of Agouti-related protein binding to melanocortin receptors. Mol Endocrinol (1999).","pmid":9892020,"url":"https://pubmed.ncbi.nlm.nih.gov/9892020/"},
     {"key":"pmid-7935841","citation":"Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).","pmid":7935841,"url":"https://pubmed.ncbi.nlm.nih.gov/7935841/"},
     {"key":"pmid-9454589","citation":"Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).","pmid":9454589,"url":"https://pubmed.ncbi.nlm.nih.gov/9454589/"},
+    {"key":"pmid-37524700","citation":"Feng W et al. Structural insights into ligand recognition and subtype selectivity of the human melanocortin-3 and melanocortin-5 receptors. Cell Discov (2023).","pmid":37524700,"url":"https://pubmed.ncbi.nlm.nih.gov/37524700/"},
   ],
   "/bivamelagon": [
     {"key":"src-oral-mc4r-agonist-bivamelagon-achieved-statistically-2025","authors":"Rhythm Pharmaceuticals.","title":"Oral MC4R agonist bivamelagon achieved statistically significant, clinically meaningful BMI reductions in a placebo-controlled Phase 2 trial in acquired hypothalamic obesity.","source":"Press release — SIGNAL Phase 2 topline.","year":"2025","url":"https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-oral-mc4r-agonist-bivamelagon"},

@@ -1,7 +1,7 @@
 ---
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import StudyControls from '../components/StudyControls.astro';
-import { bindingRows, recordAttributes } from '../data/binding';
+import { bindingRows, missingAttributes, recordAttributes } from '../data/binding';
 import AssayGloss from '../components/AssayGloss.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Byline from '../components/Byline.astro';
@@ -125,7 +125,7 @@ const datasetLd = {
             <th scope="row" data-value={row.name}>{row.name}</th>
             {receptorIds.map((rid, column) => {
               const c = row.cells[rid];
-              return <td data-relative={ligands[index].rows[column].relativeKi?.replace('×', '')} {...c ? recordAttributes(c) : {}}>
+              return <td data-relative={ligands[index].rows[column].relativeKi?.replace('×', '')} {...c ? recordAttributes(c) : missingAttributes(row.id, rid)}>
                 <div class="measurement">{c ? <a class="quiet" href={`/binding-matrix#cell-${row.id}-${rid}`}>
                   {c.param} {c.display} · {c.species ?? 'human'}</a> : 'Not cataloged'}</div>
               </td>;
