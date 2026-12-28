@@ -187,7 +187,7 @@ export const CONDITIONS: Condition[] = [
     tier: 'late',
     receptor: 'MC1R',
     approach: 'Afamelanotide added to narrowband UVB phototherapy',
-    status: 'Phase 3 enrollment complete. The study combines afamelanotide with narrowband UVB.',
+    status: 'Phase 3 CUV105 found no significant added repigmentation benefit over narrowband UVB alone.',
     topic: 'skin', record: 'Afamelanotide', related: '/epp',
     href: '/vitiligo',
     dedicated: true,

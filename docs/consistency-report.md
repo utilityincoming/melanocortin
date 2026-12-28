@@ -67,6 +67,12 @@ The [published analysis](https://melanocortin.com/setmelanotide#ref-7) reports 1
 - **2025** · [/congenital-adrenal-hyperplasia#ref-8](https://melanocortin.com/congenital-adrenal-hyperplasia#ref-8) — Crinetics Pharmaceuticals. Crinetics announces first patient dosed in pivotal adult trial of atumelnant in congenital adrenal hyperplasia (CAH). Company announcement of the CALM-CAH Phase 3 trial — an interested-party source. 2025. link ↗ Cited by 3 pages Release
 - **2025** · [/pipeline#ref-6](https://melanocortin.com/pipeline#ref-6) — Crinetics Pharmaceuticals. Crinetics announces first patient dosed in pivotal adult trial of atumelnant in congenital adrenal hyperplasia (CAH). Company announcement of the CALM-CAH Phase 3 trial. 2025. link ↗ Cited by 3 pages Release
 
+### CUV105 · reported date
+
+- **2025** · [/conditions#ref-6](https://melanocortin.com/conditions#ref-6), [/pipeline#ref-10](https://melanocortin.com/pipeline#ref-10) — The existing Dermatology Times reference documents enrollment completion.
+- **December 16, 2026** · [/vitiligo#section-what-the-trial-actually-showed](https://melanocortin.com/vitiligo#section-what-the-trial-actually-showed) — [Clinuvel reported preliminary results](https://www.clinuvel.com/wp-content/uploads/2026/12/20261216-scenesse-in-vitiligo-cuv105-topline-results.pdf) for the two repigmentation measures.
+- **January 2027** · [/pipeline#section-what-to-watch-next](https://melanocortin.com/pipeline#section-what-to-watch-next) — The same announcement gives the expected month for a program decision following independent review. The decision remains pending.
+
 ### dersimelagon · approval-context year
 
 - **2019** · [/conditions#condition-list](https://melanocortin.com/conditions#condition-list) — Erythropoietic protoporphyria (EPP)MC1RAfamelanotide implant builds protective pigment without sunlightAfamelanotide was approved in 2019. Dersimelagon is investigational.
