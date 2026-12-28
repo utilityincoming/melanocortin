@@ -11,10 +11,10 @@
   },
   {
    "n": 2,
-   "authors": "StatPearls.",
+   "authors": "Kaur J, Gandhi J, Sharma S. / StatPearls.",
    "title": "Physiology, Cortisol.",
    "source": "NCBI Bookshelf (NBK538239) — the adrenal hormone ACTH controls.",
-   "year": "2023",
+   "year": "2025",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
    "key": "src-nbk538239"
   },
@@ -41,7 +41,7 @@
   {
    "n": 2,
    "authors": "Munir S, Quintanilla Rodriguez BS, Waseem M. / StatPearls.",
-   "title": "Addison Disease.",
+   "title": "Addison Disease (Archived).",
    "source": "NCBI Bookshelf (NBK441994) — primary adrenal insufficiency, hyperpigmentation, and management.",
    "year": "2024",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK441994/",
@@ -484,10 +484,10 @@
   },
   {
    "n": 3,
-   "authors": "Markham A. / StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641) — mechanism and the Bardet–Biedl syndrome indication.",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   }
@@ -914,10 +914,10 @@
  "/conditions": [
   {
    "n": 1,
-   "authors": "StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641) — indications and approval history.",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   },
@@ -1748,10 +1748,10 @@
   },
   {
    "n": 4,
-   "authors": "StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641).",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   }
@@ -3024,10 +3024,10 @@
   },
   {
    "n": 3,
-   "authors": "Markham A. / StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641) — mechanism, genetic-obesity indications, and adverse effects.",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   }
@@ -3490,7 +3490,7 @@
   },
   {
    "n": 3,
-   "authors": "Collet T-H, et al.",
+   "authors": "Ayers KL, Glicksberg BS, Garfield AS, et al.",
    "title": "Melanocortin 4 receptor pathway dysfunction in obesity: patient stratification aimed at MC4R agonist treatment.",
    "source": "J Clin Endocrinol Metab. 103(7):2601–12.",
    "year": "2018",
@@ -3499,10 +3499,10 @@
   },
   {
    "n": 4,
-   "authors": "StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641).",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   },
@@ -3880,10 +3880,10 @@
   },
   {
    "n": 2,
-   "authors": "Markham A. / StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641) — mechanism, indications, adverse effects.",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   },
@@ -4344,10 +4344,10 @@
  "/therapeutics": [
   {
    "n": 1,
-   "authors": "StatPearls.",
+   "authors": "Hussain A, Farzam K. / StatPearls.",
    "title": "Setmelanotide.",
    "source": "NCBI Bookshelf (NBK589641).",
-   "year": "2024",
+   "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
   },

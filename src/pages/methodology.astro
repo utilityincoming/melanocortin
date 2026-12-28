@@ -33,9 +33,11 @@ import { evidence } from '../data/evidence';
     agree with it. The exclusions above still apply, so sales material, testimonials and
     aggregated topic summaries have no records.</p>
   <p>Records are matched by PMID, then DOI, then PubMed Central ID, address, and title with
-    year. Where a citation carries no PMID or DOI, the record says so and why; we do not
-    supply identifiers the citation lacks. Each page keeps its own wording for a source, and
-    its numbering does not change when another page cites the same work.</p>
+    year. When a citation lacks a PMID or DOI, we check Europe PMC for a matching title,
+    journal and year. We also check any PubMed Central ID. For NCBI Bookshelf chapters
+    we check the chapter ID, authors, title and indexed year. We add verified identifiers
+    to the existing record and keep its address and citation number. Records without a
+    PMID or DOI explain why.</p>
   <p>To propose a source, <a href="https://github.com/utilityincoming/melanocortin/issues">open
     an issue on GitHub</a> with the claim it supports and the page it belongs on. A source is
     added only when a page cites it.</p>

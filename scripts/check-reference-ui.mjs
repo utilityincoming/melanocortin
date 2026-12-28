@@ -573,6 +573,9 @@ try {
   await open('/literature');
   for (const [query, key] of [
     ['PMID 17077189', 'pmid-17077189'],
+    ['PMID 34732894', 'src-mc3r-links-nutritional-state-childhood-growth-2021'],
+    ['10.1097/AOG.0000000000003500', 'src-pmc6819021'],
+    ['PMID 36943959', 'src-nbk589641'],
     ['PMC3891910', 'pmid-20359301'],
     ['NCT05201170', 'src-nct05201170'],
     ['10.1056/NEJMoa2512275', 'pmid-42418774'],

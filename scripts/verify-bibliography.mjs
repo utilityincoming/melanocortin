@@ -1,7 +1,8 @@
 // Independent of the rendered-text snapshot. Only public identifiers leave the build.
 import { references } from '../src/data/references.ts';
 
-const records = references.filter(r => r.pmid || r.pmcid || r.doi);
+const books = references.filter(r => r.key.startsWith('src-nbk') && r.pmid);
+const records = references.filter(r => (r.pmid || r.pmcid || r.doi) && !books.includes(r));
 const normalize = s => s.toLowerCase().replace(/<[^>]+>/g, '')
   .replaceAll('α', 'alpha').replaceAll('β', 'beta').replaceAll('γ', 'gamma')
   .normalize('NFKD').replace(/[^a-z0-9]/g, '');
@@ -31,6 +32,12 @@ function check(r, hit) {
   // Gong was published online in 2011 and in the February 2012 issue.
   if (r.year !== Number(hit.pubYear) && !(r.pmid === '22143333' && r.year === 2012 && hit.pubYear === '2011'))
     fail('year', hit.pubYear);
+  if (r.key.startsWith('src-nbk')) {
+    if (hit.bookid !== r.key.slice(4).toUpperCase() || !r.url.endsWith('/' + hit.bookid + '/'))
+      fail('Bookshelf ID', hit.bookid);
+    if (normalize(hit.authorString ?? '') !== normalize(r.authors.join(' '))) fail('authors', hit.authorString);
+    return;
+  }
   const journal = normalize(hit.journalTitle ?? '');
   const source = normalize(r.source.split('. ')[0]);
   if (!journal || source !== journal) fail('journal', hit.journalTitle);
@@ -53,5 +60,12 @@ for (let i = 0; i < records.length; i += 20) {
     check(r, hit);
   }
 }
+// Core results include the NCBI Bookshelf accession, absent in journal summaries.
+if (books.length) {
+  const query = books.map(r => `(SRC:MED AND EXT_ID:${r.pmid})`).join(' OR ');
+  const params = new URLSearchParams({query, format: 'json', resultType: 'core'});
+  const {resultList} = await read('https://www.ebi.ac.uk/europepmc/webservices/rest/search?' + params);
+  for (const r of books) check(r, resultList.result.find(x => x.id === r.pmid));
+}
 if (errors.length) throw new Error(errors.join('\n'));
-console.log(`Verified identifiers, titles, journals and years for ${records.length} records.`);
+console.log(`Verified identifiers, titles, journals and years for ${records.length} journal records and verified ${books.length} Bookshelf chapters.`);
