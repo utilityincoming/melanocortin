@@ -26,8 +26,8 @@ function refNum(pmid: number) {
   if (index < 0) throw new Error(`binding-matrix: missing PMID ${pmid}`);
   return index + 1;
 }
-// Lu et al. support the historical ASIP interpretation below.
-const used = new Set([7935841, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+// Historical reports discussed below are separate from the numerical records.
+const used = new Set([7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -283,6 +283,25 @@ const datasetLd = {
     The earlier pKᴅ of 8.5 could not be verified for native γ-MSH in the cited
     study of modified peptides.<Cite n={refNum(10358030)} />{' '}
     These endpoints cannot be converted into each other from these numbers alone.
+  </p>
+  <p id="agrp-evidence">
+    <strong>AgRP at MC3R and MC4R.</strong> Rosenfeld studied two lengths of recombinant
+    AgRP, and Fong used recombinant human AgRP called ART.<Cite n={refNum(9819197)} /><Cite n={refNum(9299416)} />{' '}
+    Their abstracts do not establish the earlier 20 nM and 0.50 nM estimates.
+    The MC3R entry uses a review that lists 11.2 nM without specifying peptide length
+    or tracer.<Cite n={refNum(36291616)} />
+  </p>
+  <p>
+    At human MC4R, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7951137/#T1">Ericson’s Table 1</a>{' '}
+    reports an IC₅₀ of 12 ± 1 nM for human AgRP(86–132) displacing labeled AgRP.
+    The 2.4 ± 0.5 nM EC₅₀ in the same row measures inverse agonism.<Cite n={refNum(33470098)} />
+  </p>
+  <p>
+    <strong>AgRP at MC5R.</strong> Yang studied human AgRP(87–132) and a longer variant.
+    The authors observed competition between AgRP and NDP-MSH.<Cite n={refNum(9892020)} />{' '}
+    Koerperich reports a different IC₅₀ for each tracer. The matrix shows 310 nM against
+    labeled NDP-MSH. Against labeled AgRP the estimate was 26 nM.<Cite n={refNum(31845801)} />{' '}
+    These values come from separate assays and cannot establish a receptor preference.
   </p>
   <p>
     <strong>ASIP at MC1R.</strong> Lu et al. showed that agouti blocks α-MSH

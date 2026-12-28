@@ -128,9 +128,15 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: { p: 7.7, display: '7.7', param: 'pIC50', action: X, pmid: 9819197, competition: true, note: 'The study tested both nearly full-length and truncated recombinant AgRP. The abstract does not assign this value to either form.' },
-      MC4R: { p: 9.3, display: '9.3', param: 'pIC50', action: X, pmid: 9299416, competition: true, note: 'Recombinant human AgRP (called ART in the paper) inhibited binding of a labeled α-MSH analogue to human MC4R.' },
-      MC5R: { p: 6.5, display: '6.5', param: 'pIC50', action: X, pmid: 9892020, competition: true, note: 'The study demonstrated competitive binding using the human AgRP(87–132) fragment and NDP-MSH.' },
+      MC3R: { p: 9 - Math.log10(11.2), display: '7.95', param: 'pIC50', action: X, pmid: 36291616,
+        nM: 11.2, otherPmids: [9892020], competition: true, secondaryReport: true,
+        note: 'Yuan and Tao, Table 2. Human MC3R binding IC₅₀. The table does not identify the AgRP construct or tracer for this value.' },
+      MC4R: { p: 9 - Math.log10(12), display: '7.92', param: 'pIC50', action: X, pmid: 33470098,
+        nM: 12, competition: true, verifiedPrimary: true,
+        note: 'Ericson et al., Table 1. Human AgRP(86–132) displaced labeled AgRP at human MC4R in HEK293 cells. IC₅₀ 12 ± 1 nM (SEM).' },
+      MC5R: { p: 9 - Math.log10(310), display: '6.51', param: 'pIC50', action: X, pmid: 31845801,
+        nM: 310, otherPmids: [9892020], competition: true, secondaryReport: true, species: 'uncertain',
+        note: 'Koerperich et al. report IC₅₀ of 310 nM against labeled NDP-MSH and 26 nM against labeled AgRP. Yang et al. tested AgRP(87–132) and a longer variant. The summary does not resolve the competitor for each value.' },
     },
   },
   {
@@ -214,6 +220,9 @@ export const bindingRefs: Record<number, string> = {
   2535874: "Al-Obeidi F et al. Design of potent linear alpha-melanotropin 4-10 analogues modified in positions 5 and 10. J Med Chem (1989).",
   9819197: "Rosenfeld RD et al. Biochemical, biophysical, and pharmacological characterization of bacterially expressed human agouti-related protein. Biochemistry (1998).",
   9299416: "Fong TM et al. ART (protein product of agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun (1997).",
+  36291616: "Yuan XC, Tao YX. Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin. Biomolecules (2022).",
+  33470098: "Ericson MD et al. Discovery of Molecular Interactions of the Human Melanocortin-4 Receptor (hMC4R) Asp189 (D189) Amino Acid with the Endogenous G-Protein-Coupled Receptor (GPCR) Antagonist Agouti-Related Protein (AGRP) Provides Insights to AGRP's Inverse Agonist Pharmacology at the hMC4R. ACS Chem Neurosci (2021).",
+  31845801: "Koerperich ZM et al. Incorporation of Agouti-Related Protein (AgRP) Human Single Nucleotide Polymorphisms (SNPs) in the AgRP-Derived Macrocyclic Scaffold c[Pro-Arg-Phe-Phe-Asn-Ala-Phe-dPro] Decreases Melanocortin-4 Receptor Antagonist Potency and Results in the Discovery of Melanocortin-5 Receptor Antagonists. J Med Chem (2020).",
   9892020: "Yang YK et al. Characterization of Agouti-related protein binding to melanocortin receptors. Mol Endocrinol (1999).",
   7935841: "Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).",
   9047307: "Kiefer LL et al. Mutations in the carboxyl terminus of the agouti protein decrease agouti inhibition of ligand binding to the melanocortin receptors. Biochemistry (1997).",

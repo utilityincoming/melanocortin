@@ -523,8 +523,12 @@ try {
   const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
   assert.match(await excerpt.textContent(), /MC1R · Kᵢ 2.6 nM · Receptor species unresolved · Secondary report/);
   await open('/binding-matrix?provenance=secondary');
-  assert.equal(await measurements.count(), 1);
-  assert.equal(await measurements.getAttribute('id'), 'cell-asip-MC1R');
+  assert.equal(await measurements.count(), 3);
+  assert.deepEqual(await measurements.evaluateAll(cells => cells.map(c => c.id).sort()),
+    ['cell-agrp-MC3R', 'cell-agrp-MC5R', 'cell-asip-MC1R']);
+  assert.match(csv, /"AgRP","MC3R","pIC50","7.95".*11.2 nM.*36291616.*secondary.*construct or tracer/);
+  assert.match(csv, /"AgRP","MC4R","pIC50","7.92".*12 nM.*33470098.*primary.*86–132.*12 ± 1/);
+  assert.match(csv, /"AgRP","MC5R","pIC50","6.51","Receptor species unresolved".*31845801.*secondary.*310 nM against labeled NDP-MSH and 26 nM against labeled AgRP/);
   assert.match(csv, /"Agouti \(ASIP\)","MC1R","pKi","8.59".*23790489.*secondary/);
   for (const [rid, value, nm] of [['MC3R', '6.72', '190'], ['MC4R', '7.27', '54']]) {
     const line = csv.split('\r\n').find(row => row.startsWith(`"Agouti (ASIP)","${rid}",`));
@@ -532,7 +536,7 @@ try {
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 8);
+  assert.equal(await measurements.count(), 9);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=kumar-2009');
   assert.equal(await measurements.count(), 4);
