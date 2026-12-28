@@ -245,6 +245,18 @@ try {
   assert.equal(await programs.count(), 22);
   assert.equal(await programs.locator('[data-study-source]').evaluateAll(links =>
     new Set(links.map(a => a.closest('.program').id)).size), 22);
+  const groups = page.locator('#fig-development-stages .stage-group:visible');
+  assert.equal(await groups.count(), 5);
+  await filters.locator('input').fill('NCT05907291');
+  assert.equal(await programs.count(), 1);
+  assert.equal(await groups.count(), 1);
+  assert.match(await programs.innerText(), /Atumelnant/);
+  await filters.locator('input').fill('Pfizer');
+  assert.ok(await programs.count() > 0);
+  await page.locator('#fig-program-distribution a[href="/pipeline#group-phase-3"]').click();
+  await page.waitForURL('**/pipeline#group-phase-3');
+  assert.equal(await page.locator('#group-phase-3:target .program:visible').count(), 4);
+  assert.equal(await programs.count(), 22);
   await filters.locator('input').fill('MELODY-1');
   assert.equal(await programs.count(), 1);
   assert.match(await programs.innerText(), /Staining did not differ significantly/);
