@@ -42,6 +42,12 @@ const faqs = [
   {
     q: 'Did PL-9643 outperform vehicle in MELODY-1?',
     a: 'Neither pain nor conjunctival staining differed significantly in the planned unadjusted analyses. Palatin reported a significant pain difference after adjusting for age and sex. Staining remained inconclusive.',
+    q: 'How does PL-9643 work for dry eye?',
+    a: 'Researchers are studying whether melanocortin signaling can reduce ocular surface inflammation. Trials assess symptoms such as pain and clinical signs such as surface staining separately.',
+  },
+  {
+    q: 'What did the Phase 2 trial show?',
+    a: 'Neither primary endpoint differed significantly from vehicle in the full Phase 2 population. Some signs improved in a subgroup with moderate-to-severe disease. These results need confirmation.',
   },
   {
     q: 'Who holds the dry eye license?',
@@ -101,6 +107,34 @@ const faqs = [
       <tr><th scope="row">Results source</th><td>Peer-reviewed trial<Cite n={1} /></td><td>Sponsor report<Cite n={2} /></td></tr>
     </tbody>
   </table>
+  <p>
+    PL-9643 takes the melanocortin system somewhere unexpected: the eye. It began as one of
+    Palatin Technologies' investigational melanocortin agonists — this one an eye drop for{' '}
+    <strong><a href="/dry-eye-disease">dry eye disease</a></strong>, and like{' '}
+    <a href="/pl-8177">PL-8177</a> in the gut,
+    it is built on the system's anti-inflammatory arm rather than its pigment or appetite
+    roles.<Cite n={1} /> Unlike PL-8177, which is tuned to MC1R alone, PL-9643 is a{' '}
+    <strong>pan-agonist</strong>: it activates every melanocortin receptor except the
+    adrenal <a href="/receptors/mc2r">MC2R</a>, on the reasoning that the eye's
+    anti-inflammatory biology runs through more than one of them.<Cite n={1} /><Cite n={7} />
+  </p>
+
+  <Figure
+    caption="MELODY-1 compared PL-9643 with its vehicle. Only the adjusted analysis found a statistically significant difference in ocular pain."
+    source="Palatin’s February 2024 MELODY-1 results announcement."
+  >
+    <SignsAndSymptoms />
+  </Figure>
+
+  <h2>Calming the surface, not just wetting it</h2>
+  <p>
+    Experiments with <a href="/alpha-msh">α-MSH</a> in rats suggested that
+    melanocortin signaling could affect the corneal surface.<Cite n={8} />{' '}
+    To test whether PL-9643 helps people with dry eye, investigators compared
+    it with the same eye drop formulation without the active drug.<Cite n={1} />{' '}
+    Measuring symptoms and surface damage separately helps distinguish
+    pain relief from changes in signs of <a href="/inflammation">inflammation</a>.
+  </p>
 
   <div id="section-the-phase-2-lesson"></div>
   <h2 id="phase-2">Phase 2 clinical evidence</h2>

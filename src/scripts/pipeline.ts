@@ -8,7 +8,7 @@ const output = form.querySelector('[role=status]')!;
 const download = form.querySelector<HTMLButtonElement>('#download-programs')!;
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const records = rows.map(row => ({
-  row, text: normalize([...row.querySelectorAll('.drug, .use, .finding, [data-study-source], time')]
+  row, text: normalize((row.dataset.trials ?? '') + ' ' + [...row.querySelectorAll('.drug, .use, .meta, .finding, [data-study-source], time')]
     .map(el => el.textContent).join(' ')),
 }));
 function filter() {
@@ -29,7 +29,7 @@ function filter() {
 }
 function update(replace: boolean, keepHash = false) {
   const url = new URL(location.href);
-  if (!keepHash && url.hash.startsWith('#stage-')) url.hash = '';
+  if (!keepHash && /^#(?:stage|group)-/.test(url.hash)) url.hash = '';
   for (const field of fields) {
     const key = field.dataset.viewParam!;
     if (field.value) url.searchParams.set(key, field.value);

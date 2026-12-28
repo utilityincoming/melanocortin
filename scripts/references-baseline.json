@@ -542,6 +542,42 @@
    "year": "2024",
    "url": "https://pubmed.ncbi.nlm.nih.gov/38828955/",
    "key": "pmid-38828955"
+  },
+  {
+   "n": 7,
+   "authors": "ClinicalTrials.gov.",
+   "title": "Evaluate the Safety, Efficacy, and Pharmacokinetics of CRN04894 in Participants With Congenital Adrenal Hyperplasia (TouCAHn).",
+   "source": "Trial registry · NCT05907291.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT05907291?tab=results",
+   "key": "src-nct05907291"
+  },
+  {
+   "n": 8,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study to Evaluate Atumelnant in Adults With Congenital Adrenal Hyperplasia.",
+   "source": "Trial registry · NCT07144163.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07144163",
+   "key": "src-nct07144163"
+  },
+  {
+   "n": 9,
+   "authors": "Luo P, Feng W, Ma S, et al.",
+   "title": "Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.",
+   "source": "Cell Res. 33(1):46–54.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36588120/",
+   "key": "pmid-36588120"
+  },
+  {
+   "n": 10,
+   "authors": "Crinetics Pharmaceuticals.",
+   "title": "Crinetics announces positive initial findings at ENDO 2024 for atumelnant in two ongoing, open-label studies for the treatment of congenital adrenal hyperplasia (CAH) and ACTH-dependent Cushing’s syndrome (ADCS).",
+   "source": "Company press release — an interested-party source for the first small cohort.",
+   "year": "2024",
+   "url": "https://www.biospace.com/crinetics-announces-positive-initial-findings-at-endo-2024-for-atumelnant-in-two-ongoing-open-label-studies-for-the-treatment-of-congenital-adrenal-hyperplasia-cah-and-acth-dependent-cushing-s-syndrome-adcs",
+   "key": "src-crinetics-announces-positive-initial-findings-at-2024"
   }
  ],
  "/bardet-biedl": [
@@ -4132,6 +4168,24 @@
    "year": "2026",
    "url": "https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf",
    "key": "src-synact-interim-report-june-2026"
+  },
+  {
+   "n": 8,
+   "authors": "Palatin Technologies.",
+   "title": "Palatin announces positive topline results from Phase 2 ulcerative colitis (UC) study of oral melanocortin-1 receptor agonist PL8177.",
+   "source": "Company announcement — clinical remission, response and safety.",
+   "year": "2025",
+   "url": "https://palatin.com/press_releases/palatin-announces-positive-topline-results-from-phase-2-ulcerative-colitis-uc-study-of-oral-melanocortin-1-receptor-agonist-pl8177/",
+   "key": "src-palatin-announces-positive-topline-results-from-2025"
+  },
+  {
+   "n": 9,
+   "authors": "ClinicalTrials.gov.",
+   "title": "Efficacy, safety, and tolerability of MT-7117 in subjects with diffuse cutaneous systemic sclerosis.",
+   "source": "Phase 2 proof-of-concept trial record (NCT04440592) in dcSSc — 76 participants.",
+   "year": "2025",
+   "url": "https://clinicaltrials.gov/study/NCT04440592",
+   "key": "src-nct04440592"
   }
  ],
  "/rheumatoid-arthritis": [

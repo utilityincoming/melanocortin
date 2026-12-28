@@ -12,7 +12,7 @@ import StaysWhereItLands from '../components/fig/StaysWhereItLands.astro';
 const faqs = [
   {
     q: 'What is PL-8177?',
-    a: 'PL-8177 is an investigational oral melanocortin drug from Palatin Technologies — a synthetic cyclic heptapeptide that is a potent, selective MC1R agonist, being developed for inflammatory bowel disease, starting with ulcerative colitis. It works by turning on the melanocortin system’s natural anti-inflammatory and pro-resolving signaling in the gut.',
+    a: 'PL-8177 is an investigational MC1R agonist. Palatin tested a formulation designed to release the peptide in the colon in a small trial of ulcerative colitis.',
   },
   {
     q: 'How can PL-8177 be oral if it is a peptide?',
@@ -20,11 +20,11 @@ const faqs = [
   },
   {
     q: 'Does PL-8177 work in ulcerative colitis?',
-    a: 'A Phase 2 study in active ulcerative colitis reported clinical remission in 33% of patients on PL-8177 versus none on placebo after eight weeks, and clinical response in 78% versus 33%. But the trial was cut short — 12 patients rather than the planned 28 — as Palatin redirected resources toward its obesity programs, so it was not powered to prove its result. The signal is encouraging but preliminary.',
+    a: 'Palatin reported clinical remission at eight weeks in three of nine participants on PL-8177 and none of three on placebo. Enrollment ended early. The sample was too small to establish efficacy or characterize uncommon harms.',
   },
   {
     q: 'Why MC1R for inflammation?',
-    a: 'Because MC1R is the receptor through which α-MSH does much of its anti-inflammatory work. On macrophages, activating it reduces the release of inflammatory cytokines and increases efferocytosis — the clearing of dead cells that lets inflamed tissue return to normal. A selective MC1R agonist can do this without touching the appetite receptor MC4R or the adrenal MC2R.',
+    a: 'Experimental studies linked MC1R activation to changes in inflammatory signals and clearance of dying cells. Whether these changes improve symptoms in people with ulcerative colitis requires clinical testing.',
   },
   {
     q: 'Is PL-8177 being developed for anything else?',
@@ -78,11 +78,7 @@ const faqs = [
 
   <h2>Why MC1R, and what "resolution" means</h2>
   <p>
-    The receptor choice is deliberate. MC1R is the melanocortin receptor through which
-    α-MSH does much of its anti-inflammatory work on immune cells, and a selective agonist
-    can engage it without touching the appetite receptor{' '}
-    <a href="/receptors/mc4r">MC4R</a> or the adrenal <a href="/receptors/mc2r">MC2R</a>.
-    In the laboratory PL-8177 activates mouse and human MC1R at picomolar-to-nanomolar
+    In laboratory assays, PL-8177 activates mouse and human MC1R at picomolar-to-nanomolar
     concentrations, and on macrophages it does two distinct things: it reduces the
     release of the inflammatory cytokines IL-1β, IL-6, TNF-α and CCL2, and it increases{' '}
     <strong>efferocytosis</strong>, the clearing of dead cells that lets inflamed tissue
@@ -124,46 +120,34 @@ const faqs = [
 
   <h2>The ulcerative colitis signal</h2>
   <p>
-    PL-8177's lead program is in{' '}
-    <strong><a href="/ulcerative-colitis">ulcerative colitis</a></strong>, an inflammatory
-    disease of the colon. A randomized, double-blind, placebo-controlled Phase 2 study
-    gave once-daily oral PL-8177 for eight weeks to patients with active disease. The
-    topline, reported in 2025, was clinical remission in 33% of treated patients (three
-    of nine) against none on placebo, clinical response in 78% against 33%, and
-    symptomatic remission in 56% against 33%; among patients with moderate disease, most
-    showed improvement across all three segments of the colon examined. No adverse
-    events were attributed to the drug.<Cite n={3} /> The honest caveat matters, though:
-    Palatin stopped enrollment at 12 patients — nine on drug, three on placebo — rather
-    than the 28 planned, as it redirected resources toward its melanocortin obesity
-    programs and out-licensing discussions.<Cite n={4} /> With those numbers the study
-    was not powered to demonstrate statistical significance, so the result is an
-    encouraging signal rather than proof. The developer's own framing is that the
-    program is now available for partnering, which is where it stands in
-    2026.<Cite n={7} />
+    Palatin reported results from a randomized Phase 2 trial in active{' '}
+    <a href="/ulcerative-colitis">ulcerative colitis</a>. At eight weeks,
+    three of nine participants receiving PL-8177 and none of three receiving
+    placebo met the criteria for clinical remission. Clinical response,
+    a separate measure of improvement, was 78% versus 33%.<Cite n={3} />
+  </p>
+  <p>
+    Palatin attributed no adverse events to PL-8177.<Cite n={3} /> Only nine
+    participants received the drug, limiting the chance of detecting uncommon
+    harms. Enrollment ended at 12 of the planned 28 participants.<Cite n={4} />{' '}
+    The company later reported seeking a partner for the program.<Cite n={7} />
   </p>
 
   <h2>Beyond the gut</h2>
   <p>
-    The same gut-restricted idea does not carry to other tissues, but the molecule does.
-    PL-8177 holds an FDA orphan-drug designation for non-infectious uveitis,<Cite n={6} />{' '}
-    and in a mouse model of autoimmune uveitis it suppressed the disease and induced
-    the regulatory immune response that follows — though, unlike α-MSH or a pan-agonist,
-    its effect was temporary, which the authors read as evidence that ocular
-    inflammation needs MC5R as well as MC1R.<Cite n={5} /> It is the finding that
-    explains why Palatin's eye drop, <a href="/pl-9643">PL-9643</a>, is a pan-agonist
-    while its gut drug is MC1R-selective: the receptor profile is chosen per tissue.
+    Palatin reported FDA orphan designation for non-infectious uveitis.<Cite n={6} />{' '}
+    In a mouse model of autoimmune uveitis, the effect of PL-8177 alone was
+    temporary.<Cite n={5} /> Neither designation nor animal data establish
+    benefit in patients. The eye drop <a href="/pl-9643">PL-9643</a> is a
+    separate investigational compound.
   </p>
 
   <h2>Bottom line: where does the evidence stand on PL-8177?</h2>
   <p>
-    PL-8177 is early, and its own developer has shifted focus, so its future depends on a
-    partner. But it is a clean illustration of the melanocortin system's pro-resolving
-    arm being engineered into a drug — with the mechanism shown on cells, in arthritic
-    joints and in inflamed colons before a small, promising human trial — and of a smart
-    way around the oral-peptide problem when the target sits in the gut. For the biology
-    it draws on, see <a href="/alpha-msh">α-MSH</a> and{' '}
-    <a href="/inflammation">the anti-inflammatory arm</a>; for where it sits among
-    everything in development, see the <a href="/pipeline">melanocortin pipeline</a>.
+    The delivery study examined where the peptide went after oral administration.<Cite n={1} />{' '}
+    The small clinical trial leaves the effect on remission uncertain.<Cite n={3} /><Cite n={4} />{' '}
+    Explore <a href="/alpha-msh">α-MSH</a>, <a href="/inflammation">inflammation</a>{' '}
+    and the <a href="/pipeline">clinical pipeline</a>.
   </p>
 
   <div class="aside-note not-prose">

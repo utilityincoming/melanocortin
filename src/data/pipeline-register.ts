@@ -42,3 +42,18 @@ export const register = programs.map(program => {
 
 export const programStatus = { active: 'Investigational', approved: 'Approved', discontinued: 'Discontinued' };
 export const programTargets = (name: string) => name.replace(' (MC1R-sparing)', '').match(/MC[1-5]R/g) ?? ['Other'];
+
+// The snapshot and register share the same mutually exclusive groups.
+export const pipelineGroups = [
+  { id: 'group-approved', label: 'Approved', orders: [4] },
+  { id: 'group-phase-3', label: 'Phase 3', orders: [3] },
+  { id: 'group-phase-2', label: 'Phase 2', orders: [2] },
+  { id: 'group-early', label: 'Early stage', orders: [1, 0] },
+  { id: 'group-discontinued', label: 'Discontinued', orders: [-1] },
+].map(group => ({
+  ...group, records: register.filter(p => group.orders.includes(p.order)),
+})).filter(group => group.records.length);
+if (new Set(pipelineGroups.flatMap(group => group.records)).size !== register.length ||
+    pipelineGroups.reduce((n, group) => n + group.records.length, 0) !== register.length) {
+  throw new Error('Each pipeline record must belong to exactly one group');
+}

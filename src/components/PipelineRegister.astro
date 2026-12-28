@@ -1,16 +1,16 @@
 ---
-import { register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
+import { pipelineGroups, register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
 import { trials } from '../data/trial-tracker';
 import { snapshotYear } from '../data/pipeline';
 
-const programs = register.map(p => ({ ...p, studies: trials.filter(t => t.program?.id === p.id) }));
 const sponsors = [...new Set(register.map(p => p.entry.sponsor))].sort();
 const phases = [...new Set(register.map(p => p.phase))];
 ---
-<div id="register">
+<div id="register" class="mt-8">
+  <h2 class="mb-4 font-serif text-2xl font-semibold tracking-tight">Program register</h2>
   <form data-needs-js id="pipeline-filters" data-module="pipeline" data-vintage={snapshotYear} aria-label="Filter development programs">
     <label>Find a program
-      <input type="search" data-view-param="q" placeholder="Drug, trial or indication" />
+      <input type="search" data-view-param="q" placeholder="Drug, use, sponsor or NCT ID" />
     </label>
     <label>Receptor
       <select data-view-param="receptor">
@@ -48,40 +48,58 @@ const phases = [...new Set(register.map(p => p.phase))];
     <p class="max-w-[70ch] pb-3">Stage is the furthest reported for the listed use. It cannot tell you whether a trial met its endpoint or is enrolling. A discontinued program retains its last stage. Receptor filters follow named targets, including dual targets. Broad or unspecified activity appears under “Other or broad”. Filters apply to this register only.</p>
   </details>
   <div id="fig-development-stages">
-    {programs.map(p => (
-      <div id={p.id} class="program" data-status={p.entry.status} data-stage={p.phase}
-        data-sponsor={p.entry.sponsor} data-receptor={targets(p.receptor).join(' ')}
-        data-event={p.milestone?.date} data-milestone={p.milestone?.milestone} data-approved={p.entry.since}>
-        <div>
-          <a class="drug" href={p.source} data-clinical-link="entry">{p.compound}</a>
-          <p class="use">{p.indication}</p>
-          <p class="meta"><span class="target">{p.receptor}</span> · {p.entry.sponsor}</p>
+    {pipelineGroups.map(group => (
+      <section class="stage-group" id={group.id} aria-labelledby={group.id + '-title'}>
+        <div class="group-title">
+          <h3 id={group.id + '-title'}>{group.label}</h3>
+          <a class="quiet" href="#register">Register ↑</a>
         </div>
-        <div class="phase">
-          <strong>{p.phase}</strong>
-          <span>{p.entry.status === 'approved' ? 'First approval ' + p.entry.since : status[p.entry.status]}</span>
-          {p.studies.length > 0 && (
-            <a class="trial-link" href={p.studies.length === 1
-              ? `/literature/trials#${p.studies[0].id}`
-              : `/literature/trials?program=${p.id}#registrations`}>
-              {p.studies.length === 1 ? '1 linked trial' : `${p.studies.length} linked trials`}
-            </a>
-          )}
-          <a href={'#' + p.id} aria-label={`Stage link for ${p.compound}, ${p.indication}`}>Stage link</a>
-        </div>
-        <div>
-          {p.finding && <p class="finding">{p.finding}</p>}
-          <div class="links">
-            {p.evidence.map(([label, url]) => <a data-study-source href={url}>{label}</a>)}
-            {p.milestone && <a href={'#' + p.milestone.id}><time datetime={p.milestone.date}>{p.milestone.date}</time> · {p.milestone.milestone}</a>}
-          </div>
-        </div>
-      </div>
+        {group.records.map(record => {
+          const p = { ...record, studies: trials.filter(t => t.program?.id === record.id) };
+          return (
+            <div id={p.id} class="program" data-trials={p.studies.map(t => t.id).join(' ')} data-status={p.entry.status} data-stage={p.phase}
+              data-sponsor={p.entry.sponsor} data-receptor={targets(p.receptor).join(' ')}
+              data-event={p.milestone?.date} data-milestone={p.milestone?.milestone} data-approved={p.entry.since}>
+              <div>
+                <a class="drug" href={p.source} data-clinical-link="entry">{p.compound}</a>
+                <p class="use">{p.indication}</p>
+                <p class="meta"><span class="target">{p.receptor}</span> · {p.entry.sponsor}</p>
+              </div>
+              <div class="phase">
+                <strong>{p.phase}</strong>
+                <span>{p.entry.status === 'approved' ? 'First approval ' + p.entry.since : status[p.entry.status]}</span>
+                {p.studies.length > 0 && (
+                  <a class="trial-link" href={p.studies.length === 1
+                    ? `/literature/trials#${p.studies[0].id}`
+                    : `/literature/trials?program=${p.id}#registrations`}>
+                    {p.studies.length === 1 ? '1 linked trial' : `${p.studies.length} linked trials`}
+                  </a>
+                )}
+                <a href={'#' + p.id} aria-label={`Stage link for ${p.compound}, ${p.indication}`}>Stage link</a>
+              </div>
+              <div>
+                {p.finding && <p class="finding">{p.finding}</p>}
+                <div class="links">
+                  {p.evidence.map(([label, url]) => <a data-study-source href={url}>{label}</a>)}
+                  {p.milestone && <a href={'#' + p.milestone.id}><time datetime={p.milestone.date}>{p.milestone.date}</time> · {p.milestone.milestone}</a>}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
     ))}
   </div>
   <p hidden id="no-programs">No matching programs. Clear a filter or try a broader search.</p>
 </div>
 <style>
+  .stage-group { margin-top: 1.5rem; }
+  .stage-group:not(:has(.program:not([hidden]))) { display: none; }
+  .stage-group .group-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 2px solid var(--accent); background: var(--surface); padding: .5rem .75rem; }
+  .stage-group h3 { font: 600 1.2rem/1.4 var(--font-serif); }
+  .stage-group .group-title a { font-size: .84rem; padding-block: .4rem; }
+  .stage-group:target .group-title, .program:target { box-shadow: inset 3px 0 var(--accent); }
+  .program:target { padding-inline: .75rem; }
   form:not([hidden]) { display: grid; grid-template-columns: 1.65fr 1fr 1fr 1fr 1.3fr; gap: .8rem; }
   label { font-size: .84rem; min-width: 0; }
   input, select { display: block; margin-top: .35rem; width: 100%; height: 2.8rem; border: 1px solid var(--text-muted); border-radius: .3rem; padding-inline: .6rem; background: var(--surface); color: var(--text); font-size: 1rem; }
@@ -114,5 +132,5 @@ const phases = [...new Set(register.map(p => p.phase))];
     label:nth-child(n+4) { grid-column: 1/-1; }
     select { padding-inline: .25rem; }
   }
-  @media print { form:not([hidden]) { display: none; } .program { break-inside: avoid; } }
+  @media print { form:not([hidden]), .stage-group .group-title a { display: none; } .program { break-inside: avoid; } }
 </style>
