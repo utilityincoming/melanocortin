@@ -20,7 +20,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'sha256-RsqPUPPjc/APFXQFjq/cpOg9YRgAdZOek/cbMPYeAic=' 'sha256-h5Q0ZozyVGXrcI1qdOKcU5xX7wQXobQlN2qjb4uQCu0=' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com; manifest-src 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'sha256-RsqPUPPjc/APFXQFjq/cpOg9YRgAdZOek/cbMPYeAic=' 'sha256-ogIDjjhVoazNW5GCGdl0uwFCYVFa7ojM8ddeG2ZlQD0=' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com; manifest-src 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",

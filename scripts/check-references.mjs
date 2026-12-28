@@ -30,6 +30,7 @@ const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
 const { KIND_OF_GRADE } = await import('../src/lib/literature.ts');
+const { pathwayCollections } = await import('../src/data/pathway-collections.ts');
 const { ligandCollections, selectedLigandRecords } = await import('../src/data/ligand-collections.ts');
 const { receptorIds } = await import('../src/data/ligands.ts');
 const { compounds } = await import('../src/data/compounds.ts');
@@ -227,6 +228,22 @@ for (const [key, note] of landmarks) {
   const html = readFileSync(`dist/literature/${key}/index.html`, 'utf8');
   if (!html.includes('id="landmark"') || !html.includes(`href="/literature/${note.next}#landmark"`))
     fail(`${key}: missing rendered note or next paper`);
+}
+const systemPage = readFileSync('dist/system/index.html', 'utf8');
+for (const { id, anchor, keys } of pathwayCollections) {
+  const view = views.find(v => v.slug === id);
+  const path = '/literature/view/' + id;
+  if (view?.filter.pathway !== id || new Set(view.reading.map(r => r.key)).size < 3)
+    fail(id + ': missing pathway collection or reading guide');
+  if (new Set(keys).size !== keys.length) fail(id + ': duplicate pathway record');
+  for (const key of keys) {
+    if (!recordPages.get(key)?.some(n => attr(n, 'href') === path))
+      fail(id + ': missing record or collection backlink for ' + key);
+  }
+  if (![hub, systemPage].every(html => html.includes('href="' + path + '"')) ||
+      !sitemap.includes('<loc>https://melanocortin.com' + path + '</loc>') ||
+      !readFileSync('dist' + path + '/index.html', 'utf8').includes('href="/system#' + anchor + '"'))
+    fail(id + ': missing pathway link or sitemap entry');
 }
 for (const slug of ligandCollections) {
   const view = views.find(v => v.slug === slug);

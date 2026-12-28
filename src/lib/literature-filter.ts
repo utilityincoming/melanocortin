@@ -6,12 +6,14 @@ import type { ReferenceKind } from './literature';
 import { GRADE_ORDER, buildSynonyms, canonicalize } from './literature';
 import { compounds } from '../data/compounds';
 import { trialDisclosure } from './trial-disclosures';
+import { pathwaysFor, type PathwayId } from '../data/pathway-collections';
 import { inLigandCollection, ligandsFor, type LigandCollection } from '../data/ligand-collections';
 import { views } from '../data/views';
 
 export interface LiteratureFilter {
   q?: string;
   receptor?: ReceptorId;
+  pathway?: PathwayId;
   ligand?: LigandCollection;
   compound?: CompoundId;
   indication?: ConditionId;
@@ -20,7 +22,7 @@ export interface LiteratureFilter {
   from?: number;
   to?: number;
 }
-export const VIEW_FILTER_KEYS = ['q', 'ligand', 'receptor', 'compound', 'indication', 'grade', 'kind', 'from', 'to'];
+export const VIEW_FILTER_KEYS = ['q', 'pathway', 'ligand', 'receptor', 'compound', 'indication', 'grade', 'kind', 'from', 'to'];
 
 export const synonyms = buildSynonyms(compounds);
 
@@ -31,10 +33,11 @@ export function identifiers(r: ReferenceRecord): string {
 
 /** The folded, alias-normalised text a query is matched against. */
 export function haystack(r: ReferenceRecord): string {
-  return canonicalize([r.title, identifiers(r), r.authors.join(' '), r.source, ...(r.receptors ?? []), ...(r.compounds ?? []), ...ligandsFor(r)].join(' '), synonyms);
+  return canonicalize([r.title, identifiers(r), r.authors.join(' '), r.source, ...(r.receptors ?? []), ...(r.compounds ?? []), ...ligandsFor(r), ...pathwaysFor(r)].join(' '), synonyms);
 }
 
 export function matchesView(r: ReferenceRecord, f: LiteratureFilter): boolean {
+  if (f.pathway && !pathwaysFor(r).includes(f.pathway)) return false;
   if (f.ligand && !inLigandCollection(r, f.ligand)) return false;
   if (f.receptor && !r.receptors?.includes(f.receptor)) return false;
   if (f.compound && !r.compounds?.includes(f.compound)) return false;

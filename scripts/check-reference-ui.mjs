@@ -570,16 +570,21 @@ try {
     await page.locator('#study button[type=reset]').click();
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
-  for (const slug of ['alpha-msh', 'beta-msh', 'gamma-msh', 'asip', 'pomc', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
+  const pathwaySlugs = ['pigmentation', 'energy-homeostasis'];
+  for (const slug of [...pathwaySlugs, 'alpha-msh', 'beta-msh', 'gamma-msh', 'asip', 'pomc', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
+    const facet = pathwaySlugs.includes(slug) ? 'pathway' : 'ligand';
     await open('/literature/view/' + slug);
     const collectionKeys = await page.locator('.lit-table tbody th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.ok(collectionKeys.length >= 3);
     await page.getByRole('link', {name: 'Refine these results'}).click();
-    await page.waitForURL(url => url.searchParams.get('ligand') === slug);
-    assert.equal(await page.inputValue('#lit-ligand'), slug);
+    await page.waitForURL(url => url.searchParams.get(facet) === slug);
+    assert.equal(await page.inputValue('#lit-' + facet), slug);
     const filteredKeys = await page.locator('#lit-rows tr:visible th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.deepEqual(filteredKeys, collectionKeys);
   }
+  await open('/literature?pathway=energy-homeostasis&ligand=beta-msh');
+  assert.ok(await page.locator('#lit-rows tr:visible a[href="/literature/pmid-38446876"]').count());
+  assert.equal(await page.locator('#lit-rows tr:visible a[href="/literature/pmid-9620771"]').count(), 0);
   await open('/pipeline#stage-setmelanotide');
   await page.locator('#stage-setmelanotide .trial-link').click();
   const tracked = page.locator('#trial-list section:visible');

@@ -10,6 +10,7 @@ import RecordTable from '../../components/literature/RecordTable.astro';
 import LetterNav from '../../components/literature/LetterNav.astro';
 import { clinicalLandmarks } from '../../data/clinical-landmarks.mjs';
 import { receptorLandmarks as landmarks } from '../../data/landmarks.mjs';
+import { pathwayCollections } from '../../data/pathway-collections';
 import { ligandCollections, ligandNames, ligandsFor } from '../../data/ligand-collections';
 import { references } from '../../data/references';
 import { cited } from '../../data/citations';
@@ -31,11 +32,13 @@ const gradeCounts = count(references.map((r) => r.grade));
 const kindCounts = count(references.map((r) => r.kind));
 const ligandCounts = count(records.flatMap(ligandsFor));
 const groups = [
+  ['Pathways', views.filter(v => v.filter.pathway)],
   ['Receptors', views.filter(v => v.filter.receptor)],
   ['Ligands and precursor', views.filter(v => v.filter.ligand)],
-  ['Trials and regulatory decisions', views.filter(v => !v.filter.receptor && !v.filter.ligand)],
+  ['Trials and regulatory decisions', views.filter(v => !v.filter.pathway && !v.filter.receptor && !v.filter.ligand)],
 ] as const;
 const facets = [
+  { name: 'pathway', label: 'Pathway', options: pathwayCollections.map(p => [p.id, p.name, p.keys.length]) },
   { name: 'ligand', label: 'Ligand or precursor', options: ligandCollections.map(id => [id, ligandNames[id], ligandCounts.get(id)]) },
   { name: 'receptor', label: 'Receptor', options: [...receptorCounts].sort().map(([id, n]) => [id, receptorChip(id).label, n]) },
   { name: 'compound', label: 'Compound', options: [...compoundCounts].map(([id, n]) => [id, compoundChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
@@ -54,7 +57,7 @@ const unresolved = references.filter((r) => r.unresolved).length;
   seoTitle="Literature explorer: every source cited on melanocortin.com"
   kicker="Data & tools · Evidence"
   description={`All ${references.length} works cited across ${pageCount} pages, one record each, with evidence grades, identifiers and the pages that cite them.`}
-  seoDescription={`Search ${references.length} cited papers, labels, trials and releases by receptor, compound, condition, evidence grade and year. Export CSV or BibTeX.`}
+  seoDescription={`Search ${references.length} cited papers, labels, trials and releases by pathway, receptor, compound, condition, evidence grade and year. Export CSV or BibTeX.`}
   updated="2026"
 >
   <Takeaways items={[
@@ -172,7 +175,7 @@ function apply(q){
   const t=canon(q.get('q')??'').split(' ').filter(Boolean),from=+q.get('from')||0,to=+q.get('to')||1e4;
   let n=0;
   for(const r of rows){const d=r.dataset,y=+d.y;
-    d.s??=canon(r.cells[0].textContent+' '+d.r+' '+d.c+' '+d.l);const ok=has(d.l,q.get('ligand'))&&t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
+    d.s??=canon(r.cells[0].textContent+' '+d.r+' '+d.c+' '+d.l+' '+d.p);const ok=has(d.p,q.get('pathway'))&&has(d.l,q.get('ligand'))&&t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
     r.hidden=!ok;n+=ok}
   none.hidden=n>0;
   out.textContent=n===total?`Showing all ${total} records.`:`Showing ${n} of ${total} records.`;

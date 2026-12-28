@@ -1,4 +1,5 @@
 ---
+import { pathwayCollections } from '../data/pathway-collections';
 import { pathways } from '../data/system-pathways';
 import SystemOverview from '../components/fig/SystemOverview.astro';
 import PageLayout from '../layouts/PageLayout.astro';
@@ -93,6 +94,9 @@ const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor)
             <p>α-MSH can activate MC5R.<Cite n={3} />{' '}Mice lacking MC5R produced fewer sebaceous lipids and showed impaired water repellency.<Cite n={10} /></p>
             <p>Researchers identified MC5R in <a href="/receptors/mc5r#section-a-marker-of-the-maturing-sebocyte">differentiating human sebocytes</a>. Receptor expression alone cannot establish how much it controls human sebum output.<Cite n={11} /></p>
           </>}
+          {pathwayCollections.filter(p => p.anchor === id).map(p =>
+            <p class="text-sm"><a href={`/literature/view/${p.id}`}>{p.name} research →</a></p>
+          )}
         </div>
       </section>
     ))}
