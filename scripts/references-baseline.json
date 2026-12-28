@@ -44,6 +44,33 @@
    "year": "2023",
    "url": "https://pubmed.ncbi.nlm.nih.gov/36588120/",
    "key": "pmid-36588120"
+  },
+  {
+   "n": 6,
+   "authors": "Bornstein SR, Allolio B, Arlt W, et al.",
+   "title": "Diagnosis and treatment of primary adrenal insufficiency: an Endocrine Society clinical practice guideline.",
+   "source": "J Clin Endocrinol Metab. 101(2):364–89.",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26760044/",
+   "key": "pmid-26760044"
+  },
+  {
+   "n": 7,
+   "authors": "Gettig J, Cummings JP, Matuszewski K.",
+   "title": "H.P. Acthar Gel and cosyntropin review: clinical and financial implications.",
+   "source": "P T. 34(5):250–257.",
+   "year": "2009",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2697107/",
+   "key": "src-pmc2697107"
+  },
+  {
+   "n": 8,
+   "authors": "US FDA / DailyMed.",
+   "title": "ACTHAR (repository corticotropin injection) prescribing information.",
+   "source": "Label.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30",
+   "key": "src-acthar-repository-corticotropin-injection-prescribing-information-2024"
   }
  ],
  "/addisons-disease": [
