@@ -164,3 +164,11 @@ Each record ends with up to three ordinary links rendered at build time. A pair 
 The ranking in `src/lib/related-research.ts` favors specific topic matches and shorter shared bibliographies. Less common words in both titles can raise a match. Papers and reviews get preference over sponsor material and announcements. These choices are navigation heuristics, independent of evidence grades. A landmark’s editorial next paper is reserved for its own link.
 
 Run `npm run build` to check each rendered list against the store. If a new record has no eligible neighbor, check its tags and article citations before adding a suggestion. Keep all tags supported by the source or its citing pages.
+
+### Clinical study notes
+
+The clinical index draws from `src/data/clinical-landmarks.mjs`. The first 15 entries cover the 11 publications in the randomized trials collection and four additional human studies on setmelanotide, MC4R and blood pressure, dersimelagon, and corticotropin. Counts refer to publications. Some report multiple trials.
+
+For each addition, check the published abstract by PMID or PMCID against the record. Separate the randomized comparison from any open-label follow-up, identify the patient population and outcome, and distinguish prespecified primary results from subgroup findings. Include relevant harms and uncertainty. A record's evidence grade applies to the source and must remain independent of its editorial selection.
+
+Each clinical question links to the original record from the library and from every matching collection. The build checks coverage, collection membership and the next reading link. Use a unique key across the clinical and receptor lists.
