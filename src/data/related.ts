@@ -13,6 +13,7 @@ export const PAGES: Record<string, PageMeta> = {
   compare: { href: '/compare', title: 'Compare programs', blurb: 'Which receptors, indications and stages are reported for each program?' },
   methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
   literature: { href: '/literature', title: 'Literature explorer', blurb: 'Every work cited on this site, one record each, filterable by grade, receptor, compound and condition.' },
+  'literature/negative-trials': { href: '/literature/negative-trials', title: 'Negative and discontinued trials', blurb: 'Why seven trials missed endpoints, stopped early or left clinical questions open.' },
   'literature/evidence-gaps': { href: '/literature/evidence-gaps', title: 'Evidence gaps and scientific controversies', blurb: 'Compare findings across five receptors and see what could resolve each question.' },
   "literature/timeline": { href: "/literature/timeline", title: "Research timeline", blurb: "Trace melanocortin discoveries, human genetics, clinical trials and regulatory decisions." },
   corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
@@ -395,7 +396,8 @@ export const PAGES: Record<string, PageMeta> = {
 
 export const RELATED: Record<string, string[]> = {
   methodology: ['literature', 'corrections', 'about'],
-  'literature/evidence-gaps': ['literature', 'literature/timeline', 'methodology', 'mc1r-pain', 'pipeline'],
+  'literature/negative-trials': ['literature/evidence-gaps', 'pipeline', 'methodology', 'literature'],
+  'literature/evidence-gaps': ['literature/negative-trials', 'literature', 'literature/timeline', 'methodology', 'mc1r-pain', 'pipeline'],
   'literature/timeline': ['literature/evidence-gaps', 'literature', 'methodology', 'pipeline'],
   literature: ['literature/timeline', 'methodology', 'binding-matrix', 'pipeline', 'corrections', 'glossary'],
   corrections: ['methodology', 'about'],

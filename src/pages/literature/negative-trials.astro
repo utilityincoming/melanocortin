@@ -1,0 +1,88 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Takeaways from '../../components/literature/Takeaways.astro';
+import { trialCases } from '../../data/negative-trials';
+import { cited } from '../../data/citations';
+import { registryUrl, trialDisclosure } from '../../lib/trial-disclosures';
+
+const citations = Object.values(cited).flat();
+const cases = trialCases.map(item => ({
+  ...item,
+  sources: item.sources.map(source => {
+    const citation = citations.find(c => c.key === source.key);
+    if (!citation) throw new Error(`Missing trial source ${source.key}`);
+    return { ...source, url: citation.url, registrations: trialDisclosure(source.key)?.registrations ?? [] };
+  }),
+}));
+---
+
+<PageLayout
+  title="Negative and discontinued melanocortin trials"
+  kicker="Literature · Clinical research"
+  description="Seven trials show how missed endpoints, recruitment problems and business decisions affect what we can conclude about melanocortin treatments."
+  updated="2026"
+>
+  <Takeaways heading="Explore the trials" items={cases.map(item =>
+    [`#${item.slug}`, item.title, item.question]
+  )} />
+  <p>A primary endpoint is the outcome a trial sets out to test. A trial can finish and miss that
+    endpoint, or stop before it can answer the question. Either way, the result alone tells us
+    little about whether the sponsor continued developing the drug.</p>
+  <p>These selected cases draw on the <a href="/literature">literature library</a>.
+    Follow each source to check its <a href="/methodology#section-how-to-read-a-grade">evidence grade</a>.
+    The interpretation in each case is our editorial assessment.</p>
+
+  {cases.map(item => (
+    <section aria-labelledby={item.slug}>
+      <h2 id={item.slug}>{item.title}</h2>
+      <p class="outcome">{item.outcome}</p>
+      {item.findings.map(finding => <p>{finding}</p>)}
+      <aside>
+        <h3>{item.question}</h3>
+        <p>{item.interpretation}</p>
+      </aside>
+      <ul class="sources" aria-label={`Sources for ${item.title}`}>
+        {item.sources.map(s => (
+          <li>
+            <a href={`/literature/${s.key}`}>{s.label}</a>
+            <span><a data-study-source href={s.url} aria-label={`Original source for ${s.label}`}>Original source</a></span>
+            {s.registrations.map(r => <a href={registryUrl(r.id)}>{r.id}</a>)}
+          </li>
+        ))}
+      </ul>
+      <a href={`/${item.slug}`}>Read the {item.title} guide</a>
+    </section>
+  ))}
+  <p>Explore <a href="/literature/evidence-gaps">other evidence gaps</a> or
+    check current program stages in the <a href="/pipeline">clinical pipeline</a>.</p>
+</PageLayout>
+
+<style>
+  section { margin-block: 3rem; }
+  section h2 { margin-bottom: .5rem; }
+  .outcome {
+    margin-top: 0;
+    font: 600 .8rem/1.5 monospace;
+    color: var(--accent-strong);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  aside {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: .25rem;
+  }
+  aside h3 { margin: 0; font-size: 1.15rem; }
+  aside p { margin: .5rem 0 0; }
+  .sources { padding: 0; margin: 1.25rem 0; font-size: .9rem; }
+  .sources li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 0;
+  }
+  .sources a { text-decoration: underline; text-underline-offset: .2em; }
+</style>
