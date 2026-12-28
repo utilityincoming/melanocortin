@@ -30,6 +30,7 @@ const members = {
     'pmid-34252414', 'pmid-37094550', 'pmid-32327598',
   ],
   acth: [
+    'pmid-7774675', 'pmid-8884876', 'pmid-33684608', 'pmid-36291616',
     'src-nbk500031', 'src-nbk538239', 'pmid-8094489', 'pmid-15654338', 'pmid-36588120',
     'src-pmc5292628', 'src-pmc2635546', 'pmid-8754753', 'pmid-16303835', 'pmid-19456331',
     'pmid-22143333', 'pmid-22722778', 'src-pmc5437201', 'src-pmc10113127', 'src-pmc8841301',
