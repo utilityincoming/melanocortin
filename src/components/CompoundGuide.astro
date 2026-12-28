@@ -12,8 +12,8 @@ const compound = compounds.find(c => c.href === Astro.url.pathname.replace(/\/$/
     <span class="text-[var(--text-muted)]">{compound.context ? 'Pharmacology' : `Selected programs · ${snapshotYear}`}</span>
     <a href="/therapeutics#compound-index">All compounds</a>
   </div>
-  <CompoundRecord compound={compound} />
-  {compound.conditions.length > 0 && (
+  <slot><CompoundRecord compound={compound} /></slot>
+  {!Astro.slots.has("default") && compound.conditions.length > 0 && (
     <details class="border-t border-[var(--border)] pt-3 text-sm">
       <summary class="cursor-pointer text-[var(--accent-strong)]">Related conditions ({compound.conditions.length})</summary>
       {compound.conditions.map(c => <a class="mt-2 block underline" href={c.href}>{c.name}</a>)}

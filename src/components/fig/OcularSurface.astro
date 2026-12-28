@@ -1,0 +1,50 @@
+<svg viewBox="0 0 360 304" role="img" aria-labelledby="ocular-title ocular-desc"
+  xmlns="http://www.w3.org/2000/svg" width="360" height="304">
+  <title id="ocular-title">A closer look at the corneal surface</title>
+  <desc id="ocular-desc">Side view of the eye with the cornea at left. A magnified section shows a thin outer lipid film over water and mucins, above the layers of corneal epithelial cells.</desc>
+  <defs>
+    <radialGradient id="vitreous" cx=".32" cy=".36" r=".72">
+      <stop stop-color="#fffefa"/><stop offset="1" stop-color="#c9e1e3"/>
+    </radialGradient>
+    <linearGradient id="tears" x2="0" y2="1">
+      <stop stop-color="#88c9d6"/><stop offset="1" stop-color="#e2f3ef"/>
+    </linearGradient>
+    <pattern id="cells" width="42" height="26" patternUnits="userSpaceOnUse">
+      <rect width="42" height="26" rx="8" fill="#cde5df" stroke="#47777a"/>
+      <ellipse cx="21" cy="13" rx="7" ry="4" fill="#56868b"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="304" fill="#faf8f1" rx="6"/>
+  <g stroke="#23495b" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M163 99Q185 100 206 118L200 128Q183 113 160 114" fill="#edcca1"/>
+    <circle cx="111" cy="87" r="68" fill="#faf8f1"/>
+    <circle cx="111" cy="87" r="62" fill="url(#vitreous)" stroke="#ae7853" stroke-width="4"/>
+    <path d="M66 36Q7 87 66 138L84 113V61Z" fill="#d9eef0" stroke="none"/>
+    <path d="M65 36Q7 87 65 138L69 133Q20 87 69 41Z" fill="#8ac6d0"/>
+    <path d="M62 35Q2 87 62 139" fill="none" stroke="#087873" stroke-width="2.5"/>
+    <path d="M59 49L67 74H72L72 52L85 39ZM59 125L67 100H72L72 122L85 135Z" fill="#286365"/>
+    <ellipse cx="86" cy="87" rx="14" ry="33" fill="#fffef7"/>
+    <path d="M71 74V100" stroke-width="2"/>
+    <g fill="none" stroke="#347579">
+      <path d="M45 65L92 10H200L214 35H225M87 87H225M32 90V183M45 90L162 183" stroke-dasharray="3 3"/>
+      <circle cx="38" cy="87" r="12"/>
+    </g>
+    <path d="M26 183H174V190H26Z" fill="#e3ae59"/>
+    <path d="M26 190H174V228H26Z" fill="url(#tears)"/>
+    <path d="M26 228H174V286H26Z" fill="url(#cells)"/>
+    <path d="M26 228H174V239H26Z" fill="#9ccdc4"/>
+    {[44, 81, 118, 155].map(x => <ellipse cx={x} cy="233" rx="7" ry="2" fill="#345c68" />)}
+    <path d="M174 186H196M174 208H196M174 259H196" fill="none"/>
+  </g>
+  <g fill="#153747" font-family="system-ui, sans-serif" font-size="14">
+    <text x="231" y="40">Cornea</text>
+    <text x="231" y="92">Lens</text>
+    <text x="203" y="190">Lipid layer</text>
+    <text x="203" y="213">Water and mucins</text>
+    <text x="203" y="255">Corneal</text>
+    <text x="203" y="273">epithelium</text>
+  </g>
+</svg>
+<style>
+  svg { display:block; width:100%; max-width:30rem; height:auto; margin:auto; }
+</style>
