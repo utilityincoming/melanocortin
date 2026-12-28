@@ -7,10 +7,23 @@ import FAQ from '../components/FAQ.astro';
 import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { residues } from '../data/alpha-msh-sequence';
+import { bindingRows } from '../data/binding';
+
+const cells = bindingRows.find(row => row.id === 'a-msh')!.cells;
+const panel = (['MC1R', 'MC3R', 'MC4R', 'MC5R'] as const).map(id => {
+  const cell = cells[id];
+  if (cell?.panel !== 'moller-2015' || cell.nM == null || cell.pmid !== 26459134) {
+    throw new Error('Check the α-MSH receptor panel and citation for ' + id);
+  }
+  return { id, mean: cell.nM, note: cell.note };
+});
+
 const faqs = [
   {
     q: 'What is α-MSH?',
-    a: 'Alpha-melanocyte-stimulating hormone (α-MSH) is a short 13-amino-acid peptide cut from the larger precursor protein POMC. It is the prototypical melanocortin — the body’s natural agonist for four of the five melanocortin receptors — and it drives skin pigmentation, satiety, energy balance, and anti-inflammatory signaling depending on where it is released.',
+    a: 'Alpha-melanocyte-stimulating hormone (α-MSH) is a short 13-amino-acid peptide cut from the larger precursor protein POMC. It activates four melanocortin receptors. Its effects depend on the receptor and the tissue.',
   },
   {
     q: 'What does α-MSH do?',
@@ -18,97 +31,120 @@ const faqs = [
   },
   {
     q: 'Is α-MSH the same as ACTH?',
-    a: 'They are cousins from the same parent protein. Both α-MSH and ACTH are carved out of POMC, and α-MSH’s core sequence is actually contained within ACTH. The key difference: ACTH is the only natural activator of MC2R (the adrenal cortisol receptor), while α-MSH does not act on MC2R at all.',
+    a: 'The first 13 amino acids of ACTH form the sequence of α-MSH. ACTH also contains additional residues needed to activate MC2R in the adrenal cortex.',
   },
   {
     q: 'Which drugs mimic α-MSH?',
-    a: 'Some drugs preserve the parts of α-MSH that activate melanocortin receptors. Afamelanotide is a longer-lasting analogue. Other approaches include blocking a receptor, as with investigational atumelnant at MC2R.',
+    a: 'Afamelanotide is a longer-acting analogue of α-MSH. It has two substitutions, at positions 4 and 7.',
   },
   {
     q: 'What opposes α-MSH?',
-    a: 'At the appetite receptors MC3R and MC4R, α-MSH is countered by AgRP, the "hunger peptide," which acts as an antagonist and inverse agonist. In the skin, the agouti protein (ASIP) blocks α-MSH at MC1R, switching pigment production from dark eumelanin toward red-yellow pheomelanin. Melanocortin tone is always this push–pull between an activator and its brake.',
+    a: 'AgRP can oppose α-MSH at MC3R and MC4R. In skin, agouti signaling protein can reduce α-MSH signaling at MC1R.',
   },
 ];
 ---
 
 <PageLayout
   title="α-MSH"
-  seoTitle="α-MSH (alpha-MSH): the broad-spectrum melanocortin"
+  seoTitle="α-MSH (Alpha-MSH) | Sequence, Receptors and Function"
   kicker="Endogenous ligand · Pigmentation and satiety"
   description="Alpha-melanocyte-stimulating hormone (α-MSH) is a POMC-derived peptide that activates four melanocortin receptors and regulates pigmentation and satiety."
-  seoDescription="How α-MSH affects pigmentation and appetite, what cell and animal studies show, and how the hormone differs from ACTH, analogues and supplements."
-  updated="2026"
+  seoDescription="Explore the 13 amino acids of alpha-MSH, compare binding at four human receptors and see how α-MSH differs from ACTH and afamelanotide."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
-    { name: 'Alpha-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Alpha-melanocyte-stimulating_hormone'] },
+    { name: 'Alpha-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://pubchem.ncbi.nlm.nih.gov/compound/16133793'] },
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
   ]}
 >
   <PeptideGuide slot="opening-figure" id="a-msh" />
-  <KeyTakeaways items={[
+  <KeyTakeaways heading="Peptide and pathways" items={[
     [1, 'α-MSH is a 13-amino-acid peptide derived from POMC.'],
     [2, 'MC1R activation promotes eumelanin production.'],
     [5, 'Central melanocortin signaling through MC4R contributes to satiety.'],
   ]} />
 
-  <p>
-    Alpha-melanocyte-stimulating hormone (α-MSH) is a peptide just 13 amino acids
-    long. It can activate four of the <a href="/receptors">five melanocortin receptors</a>.
-    The receptor and the tissue help determine what happens next, from pigment
-    production in skin to changes in appetite.<Cite n={1} /><Cite n={5} />
-  </p>
+  <nav class="alpha-guide" aria-label="α-MSH topics">
+    <a href="#alpha-sequence">Peptide sequence</a>
+    <a href="#alpha-binding">Human binding data</a>
+    <a href="#alpha-pathways">Evidence by receptor</a>
+  </nav>
 
   <h2 id="section-one-cut-from-a-bigger-protein">How does α-MSH differ from ACTH?</h2>
   <p>
-    Both come from <a href="/system">proopiomelanocortin (POMC)</a>. The first
-    13 amino acids of <a href="/acth">ACTH</a> supply the sequence for α-MSH.
+    Both come from <a href="/pomc">proopiomelanocortin (POMC)</a>. The first
+    13 amino acids of <a href="/acth#acth-sequences">ACTH</a> supply the sequence for α-MSH.
     Which products a cell makes depends on its processing enzymes. In the
     hypothalamus, POMC neurons produce α-MSH as part of the system that
     regulates food intake.<Cite n={1} /><Cite n={3} />
   </p>
+  <figure id="alpha-sequence">
+    <figcaption>α-MSH sequence · Positions 1 through 13</figcaption>
+    <ol aria-label="Amino acids in sequence order">
+      {residues.map(({ n, a }) => (
+        <li class:list={{ core: n >= 6 && n <= 9 }}><small>{n}</small> <strong>{a}</strong></li>
+      ))}
+    </ol>
+    <p>Positions 6–9 form the <a href="/glossary#his-phe-arg-trp">His–Phe–Arg–Trp (HFRW)</a>{' '}
+      sequence involved in receptor recognition. Mature α-MSH has an acetyl group
+      at the start and an amide at the end. Neither adds another amino acid.<Cite n={1} /><Cite n={5} /></p>
+  </figure>
   <p>
-    The shared sequence has limits. ACTH can activate the adrenal receptor{' '}
+    ACTH can activate the adrenal receptor{' '}
     <a href="/receptors/mc2r">MC2R</a> and stimulate cortisol production.
     α-MSH lacks the extra sequence needed to activate MC2R.<Cite n={5} />
   </p>
 
   <h2>Which receptors does α-MSH activate, and what does each do?</h2>
-  <p>
-    The <a href="/selectivity/a-msh">binding measurements</a> describe how
-    strongly α-MSH binds to each receptor. The{' '}
-    <a href="/binding-matrix?panel=moller-2015#alpha-msh-evidence">human receptor study</a>{' '}
-    measured binding separately from downstream effects. To test a cellular response,
-    researchers measured how much melanin human melanocytes produced after
-    exposure to α-MSH.<Cite n={6} />
-  </p>
+  <p>α-MSH activates four of the <a href="/receptors">five melanocortin receptors</a>.
+    Møller and colleagues tested how strongly it bound to each of those four
+    human receptors using the same labeled competitor. A lower Kᵢ indicates
+    tighter binding under these assay conditions.<Cite n={14} /></p>
+  <table id="alpha-binding">
+    <caption>Human receptors · Mean binding affinity</caption>
+    <thead><tr><th scope="col">Receptor</th><th scope="col">Kᵢ (nM)</th></tr></thead>
+    <tbody>
+      {panel.map(({ id, mean }) => (
+        <tr><th scope="row"><a href={'/receptors/' + id.toLowerCase()}>{id}</a></th><td>{mean}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <details id="alpha-assay">
+    <summary>How precise are the four estimates?</summary>
+    <p>The authors report the mean plus or minus the standard error of the mean
+      (SEM). The counts refer to independent laboratory experiments.<Cite n={14} /></p>
+    <ul>{panel.map(({ id, note }) => <li><strong>{id}</strong> · {note}</li>)}</ul>
+    <p>The buffer differed by receptor. Compare the{' '}
+      <a href="/selectivity/a-msh">binding ratios</a> or review the{' '}
+      <a href="/binding-matrix?panel=moller-2015#alpha-msh-evidence">assay conditions and signaling data</a>.</p>
+  </details>
+  <p>MC1R had the lowest mean Kᵢ in this panel. This result cannot tell us
+    whether pigmentation changes more than appetite. Answering those questions
+    requires measuring responses in cells, animals or people.<Cite n={14} /><Cite n={6} /><Cite n={7} /></p>
   <div class="overflow-x-auto">
-    <table>
-      <caption>Evidence for the four pathways</caption>
-      <thead><tr><th scope="col">Receptor</th><th scope="col">Evidence</th><th scope="col">What it tells us</th></tr></thead>
+    <table id="alpha-pathways">
+      <caption>What researchers measured in each pathway</caption>
+      <thead><tr><th scope="col">Receptor</th><th scope="col">Evidence and interpretation</th></tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="/receptors/mc1r">MC1R</a></th>
-          <td>Human pigment cells in culture</td>
-          <td>α-MSH increased melanin production. This is a direct response in cells.
+          <td><strong>Human pigment cells in culture.</strong> α-MSH increased melanin production. This is a direct response in cells.
             Sunburn protection in people requires separate evidence.<Cite n={2} /><Cite n={6} /></td>
         </tr>
         <tr>
           <th scope="row"><a href="/receptors/mc3r">MC3R</a></th>
-          <td>Animal studies of energy balance</td>
-          <td>Changes in MC3R signaling affect how energy is stored.
+          <td><strong>Animal studies of energy balance.</strong> Changes in MC3R signaling affect how energy is stored.
             The size of α-MSH’s individual contribution in humans remains uncertain.<Cite n={5} /></td>
         </tr>
         <tr>
           <th scope="row"><a href="/receptors/mc4r">MC4R</a></th>
-          <td>Human genetics and appetite studies</td>
-          <td>Researchers found MC4R mutations in 29 of 500 people selected for
+          <td><strong>Human genetics and appetite studies.</strong> Researchers found MC4R mutations in 29 of 500 people selected for
             severe childhood obesity. The study links impaired receptor signaling
             to excessive hunger. It did not measure α-MSH deficiency.<Cite n={3} /><Cite n={7} /></td>
         </tr>
         <tr>
           <th scope="row"><a href="/receptors/mc5r">MC5R</a></th>
-          <td>Mice lacking MC5R</td>
-          <td>Reduced sebaceous lipids left the coat less water repellent.
+          <td><strong>Mice lacking MC5R.</strong> Reduced sebaceous lipids left the coat less water repellent.
             Several melanocortins can activate this receptor, so the experiment
             cannot isolate α-MSH’s role.<Cite n={8} /></td>
         </tr>
@@ -130,22 +166,21 @@ const faqs = [
     taking α-MSH treats an inflammatory disease.
   </p>
 
-  <h2>The off switches</h2>
-  <p>
-    A signal is only useful if it can be turned off, and α-MSH has two kinds of brake.
-    The first is built into the molecule: natural α-MSH is short-lived, broken down by
-    enzymes within minutes of release, so its effect is inherently self-limiting.<Cite n={1} />{' '}
-    The second is active opposition. At MC3R and MC4R, the hunger peptide{' '}
-    <strong>AgRP</strong> works against α-MSH as an antagonist and inverse agonist,
-    creating a push–pull that sets appetite tone. In the skin, the{' '}
-    <strong>agouti protein (ASIP)</strong> blocks α-MSH at MC1R, flipping pigment
-    production back toward pheomelanin — the same mechanism that patterns animal coats.
-  </p>
+  <h2 id="section-the-off-switches">What limits the α-MSH signal?</h2>
+  <p><strong>Peptide breakdown.</strong> Enzymes can shorten the peptide.
+    In studies of appetite regulation, the enzyme prolylcarboxypeptidase
+    (PRCP) removes the last amino acid, valine. That leaves a shorter
+    fragment with reduced biological activity.<Cite n={1} /></p>
+  <p><strong>Receptor competition.</strong> Even when α-MSH is present,{' '}
+    <a href="/agrp">AgRP</a> can oppose its action at MC3R and MC4R.
+    In skin, <a href="/asip">agouti signaling protein</a> can oppose MC1R
+    activation and shift pigment production toward pheomelanin.<Cite n={5} /><Cite n={2} /></p>
 
   <h2 id="section-why-every-melanocortin-drug-is-an-msh-impersonator">Which drugs mimic α-MSH?</h2>
   <p>
-    Researchers modified two positions in the α-MSH sequence to produce a
-    longer-acting analogue.<Cite n={10} /> That analogue,{' '}
+    Researchers replaced methionine at position 4 with norleucine and
+    L-phenylalanine at position 7 with D-phenylalanine. These changes
+    produced a <a href="/afamelanotide#section-what-sturdier-actually-means">longer-acting analogue</a>.<Cite n={10} /> That analogue,{' '}
     <a href="/afamelanotide">afamelanotide</a>, is an implant approved in the
     United States to increase pain-free light exposure in adults with a history
     of phototoxic reactions from erythropoietic protoporphyria.<Cite n={13} />{' '}
@@ -181,16 +216,38 @@ const faqs = [
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not medical advice</p>
     <p class="mt-2 text-[var(--text)]">
-      This page explains the biology of a natural signaling peptide. It is not a
-      description of any product, protocol, or treatment, and injectable α-MSH analogues
-      sold outside a pharmacy are unapproved. See the{' '}
+      This guide explains a natural hormone and the evidence for its effects.
+      For questions about a diagnosis or treatment, consult a clinician. See the{' '}
       <a href="/about">editorial standards</a>.
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="alpha-msh" />
 </PageLayout>
+
+<style>
+  .alpha-guide { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; margin-block:1.4rem; font-size:.93rem; }
+  #alpha-sequence { margin:1.5rem 0; }
+  #alpha-sequence figcaption, #alpha-binding caption, #alpha-pathways caption {
+    padding:.8rem; text-align:left; font-weight:600; background:var(--accent-soft);
+  }
+  #alpha-sequence ol { display:grid; grid-template-columns:repeat(13,1fr); padding:0; gap:.25rem; list-style:none; }
+  #alpha-sequence li { padding:.45rem 0; text-align:center; border-bottom:2px solid var(--border); font: .85rem var(--font-mono); }
+  #alpha-sequence small { display:block; margin-bottom:.4rem; }
+  #alpha-sequence .core { background:var(--accent-soft); color:var(--accent-strong); border-color:currentColor; }
+  #alpha-binding, #alpha-pathways { width:100%; table-layout:fixed; }
+  #alpha-binding tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  #alpha-pathways th:first-child { width:6rem; vertical-align:top; }
+  #alpha-assay { padding:.8rem 0; border-block:1px solid var(--border); overflow-wrap:anywhere; }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:40rem) {
+    #alpha-sequence ol { grid-template-columns:repeat(5,1fr); }
+    #alpha-sequence li:nth-child(10) { grid-column:1; }
+    #alpha-pathways :is(th,td) { padding:.6rem .25rem; overflow-wrap:anywhere; }
+    #alpha-pathways th:first-child { width:5rem; }
+  }
+</style>

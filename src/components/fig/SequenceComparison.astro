@@ -9,21 +9,7 @@ const topY = 90;
 const botY = 150;
 const h = 34;
 
-const residues = [
-  { n: 1, a: 'Ser', b: 'Ser' },
-  { n: 2, a: 'Tyr', b: 'Tyr' },
-  { n: 3, a: 'Ser', b: 'Ser' },
-  { n: 4, a: 'Met', b: 'Nle', diff: true },
-  { n: 5, a: 'Glu', b: 'Glu' },
-  { n: 6, a: 'His', b: 'His' },
-  { n: 7, a: 'Phe', b: 'D-Phe', diff: true },
-  { n: 8, a: 'Arg', b: 'Arg' },
-  { n: 9, a: 'Trp', b: 'Trp' },
-  { n: 10, a: 'Gly', b: 'Gly' },
-  { n: 11, a: 'Lys', b: 'Lys' },
-  { n: 12, a: 'Pro', b: 'Pro' },
-  { n: 13, a: 'Val', b: 'Val' },
-];
+import { residues } from '../../data/alpha-msh-sequence';
 const cx = (n: number) => x0 + (n - 1) * pitch + w / 2;
 const lastRight = x0 + 12 * pitch + w;
 // Phone layout: residues run top to bottom, one 36-unit row each.

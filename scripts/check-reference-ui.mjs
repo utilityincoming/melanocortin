@@ -913,6 +913,14 @@ try {
   await plain.locator('#acth-tests summary').last().click();
   assert.ok(await plain.locator('#acth-tests details[open] p').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/alpha-msh', base).href);
+  assert.equal(await plain.locator('#alpha-sequence li').count(), 13);
+  assert.deepEqual(await plain.locator('#alpha-sequence .core strong').allTextContents(), ['His', 'Phe', 'Arg', 'Trp']);
+  assert.deepEqual(await plain.locator('#alpha-binding tbody th').allTextContents(), ['MC1R', 'MC3R', 'MC4R', 'MC5R']);
+  assert.deepEqual(await plain.locator('#alpha-binding tbody td').allTextContents(), ['1.5', '46', '10.16', '150']);
+  await plain.locator('#alpha-assay summary').click();
+  assert.equal(await plain.locator('#alpha-assay[open] li').count(), 4);
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
