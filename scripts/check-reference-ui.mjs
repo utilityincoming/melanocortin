@@ -462,19 +462,20 @@ try {
   await open('/selectivity');
   await page.getByRole('link', { name: 'Inspect all matched studies' }).click();
   await page.locator('#study input:checked').first().waitFor();
-  assert.equal(await page.locator('.sv-slot:visible').count(), 4);
+  assert.equal(await page.locator('.sv-slot:visible').count(), 3);
   const ratios = page.locator('.sv-slot:visible .ratios a');
-  assert.equal(await ratios.count(), 16);
+  assert.equal(await ratios.count(), 12);
   assert.equal(await ratios.locator('strong').allTextContents().then(values => values.join(' ')),
-    '1× 31× 6.8× 100× 1× 6.1× 7.1× 7.5× 26× 212× 1× 68× 1.9× 4.8× 1× 205×');
+    '1× 31× 6.8× 100× 1× 6.1× 7.1× 7.5× 1.9× 4.8× 1× 205×');
   assert.equal(await ratios.last().getAttribute('href'), '/binding-matrix#cell-setmelanotide-MC5R');
   const [panelsFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const panelCsv = await (await import('node:fs/promises')).readFile(await panelsFile.path(), 'utf8');
   assert.ok(panelCsv.includes('"MC4R","MC1R","205","Radioligand binding'));
-  assert.ok(panelCsv.includes('"MC4R","MC1R","26","Radioligand displacement'));
-  assert.ok(panelCsv.includes('"MC4R","MC1R","212","Radioligand displacement'));
-  assert.ok(panelCsv.includes('https://www.ebi.ac.uk/chembl/api/data/activity/10992074.json'));
-  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 4);
+  assert.doesNotMatch(panelCsv, /Bremelanotide|10992074/);
+  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 3);
+  await open('/selectivity?ligand=bremelanotide');
+  assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
+  assert.match(await page.locator('.sv-slot:visible .panel-report').textContent(), /endpoints differ/);
   await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
   assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
@@ -516,12 +517,21 @@ try {
   }
   assert.match(csv, /"Agouti \(ASIP\)","MC5R","","Not cataloged".*No verified mouse MC5R/);
   assert.match(csv, /"γ-MSH","MC3R","pIC50","7.04".*37524700.*primary.*Table S6/);
-  for (const [rid, activity] of Object.entries({ MC1R: 10992017, MC3R: 10992036, MC4R: 10992074, MC5R: 10992055 })) {
+  await open('/binding-matrix?panel=conde-frieboes-2012');
+  await checkShare('/binding-matrix', '?ligand=bremelanotide');
+  assert.equal(await measurements.count(), 4);
+  for (const [rid, metric, p, error, activity] of [
+    ['MC1R', 'pKi', '8.72', '0.07', 18227612], ['MC3R', 'pKi', '6.72', '0.04', 18227903],
+    ['MC4R', 'pKi', '7.61', '0.10', 18227651], ['MC5R', 'pIC50', '6.71', '0.03', 18227672],
+  ]) {
     const cell = page.locator('#cell-bremelanotide-' + rid);
-    assert.equal(await cell.getAttribute('data-provenance'), 'curated');
-    assert.equal(await cell.locator('a[href*="chembl"]').getAttribute('href'),
-      `https://www.ebi.ac.uk/chembl/api/data/activity/${activity}.json`);
+    assert.equal(await cell.getAttribute('data-panel'), null);
+    assert.equal(await cell.getAttribute('data-provenance'), 'primary');
+    const line = csv.split('\r\n').find(row => row.startsWith('"Bremelanotide","' + rid + '",'));
+    for (const field of [metric, p + ' ± ' + error, 'Human receptor', '29605997', 'primary', activity + '.json']) assert.ok(line.includes(field), field);
+    assert.doesNotMatch(line, /22335602|conde-frieboes/);
   }
+  await open('/binding-matrix');
   assert.match(await page.locator('#cell-agrp-MC5R').getAttribute('data-note'), /87–132/);
   await open('/literature/pmid-23790489');
   const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
@@ -546,7 +556,7 @@ try {
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 21);
+  assert.equal(await measurements.count(), 25);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=moller-2015');
   assert.equal(await measurements.count(), 4);
@@ -665,7 +675,11 @@ try {
       const area = points.slice(1).reduce((sum, row, i) => sum + (Number(row[3]) + Number(points[i][3])) / 20, 0);
       assert.equal(area.toFixed(1), points[0][8]);
     }
-    assert.equal(csv.split('\r\n').length, dose ? 244 : 10);
+    if (!dose) {
+      assert.match(csv, /"Bremelanotide","MC4R","pKi","7.61"/);
+      assert.doesNotMatch(csv, /"Bremelanotide","MC5R"/);
+    }
+    assert.equal(csv.split('\r\n').length, dose ? 244 : 9);
     await page.locator('#study input[name=min]').fill('999');
     await page.locator('#study input[name=min]').press('Tab');
     assert.equal(await page.locator(table + ' tbody tr:visible').count(), 0);

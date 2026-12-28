@@ -26,7 +26,7 @@ export interface Cell {
   panel?: keyof typeof panelLabels; // comparable human Ki assay panels only
   note?: string;
   competition?: boolean; // IC50 of radioligand displacement where identified
-  chemblActivity?: number; // secondary cross-check of the curated measurement
+  chemblActivity?: number; // secondary cross-check of a reported measurement
   secondaryReport?: boolean; // numerical result quoted by another paper
   apparent?: boolean; // apparent inhibition constant
   verifiedPrimary?: boolean; // measurement verified in the primary report
@@ -45,11 +45,14 @@ export interface BindingRow {
 const A = 'agonist' as const;
 const X = 'antagonist' as const;
 
-// Retain the recorded concentrations for ratios. Only round for display.
-function bremelanotideKi(nM: number, chemblActivity: number): Cell {
-  const p = 9 - Math.log10(nM);
-  return { p, display: p.toFixed(2), nM, param: 'pKi', action: A, pmid: 22335602,
-    chemblActivity, panel: 'conde-frieboes-2012' };
+// Durek et al., Table 1, BreMT. Only MC1R, MC3R and MC4R have a reported pKᵢ.
+function bremelanotideBinding(param: 'pKi' | 'pIC50', p: number, error: number, chemblActivity: number): Cell {
+  const competition = param === 'pIC50';
+  const endpoint = competition ? 'pIC₅₀' : 'pKᵢ';
+  return { p, display: p.toFixed(2), param, action: A, pmid: 29605997,
+    chemblActivity, verifiedPrimary: true, competition,
+    note: `BreMT, Table 1. Competition with 100 pM labeled NDP-α-MSH. Mean ${endpoint} ${p} ± ${error.toFixed(2)} (SE, at least three experiments).` +
+      (competition ? ' The authors did not calculate Kᵢ for MC5R.' : '') };
 }
 
 // Preserve the evidence trail for a withdrawn estimate without creating a sortable value.
@@ -137,12 +140,12 @@ export const bindingRows: BindingRow[] = [
     },
   },
   {
-    id: 'bremelanotide', name: 'Bremelanotide', kind: 'approved', role: 'MC4R first in this panel', href: '/bremelanotide',
+    id: 'bremelanotide', name: 'Bremelanotide', kind: 'approved', role: 'MC5R measured as IC₅₀', href: '/bremelanotide',
     cells: {
-      MC1R: bremelanotideKi(6.4, 10992017),
-      MC3R: bremelanotideKi(53, 10992036),
-      MC4R: bremelanotideKi(0.25, 10992074),
-      MC5R: bremelanotideKi(17, 10992055),
+      MC1R: bremelanotideBinding('pKi', 8.72, 0.07, 18227612),
+      MC3R: bremelanotideBinding('pKi', 6.72, 0.04, 18227903),
+      MC4R: bremelanotideBinding('pKi', 7.61, 0.10, 18227651),
+      MC5R: bremelanotideBinding('pIC50', 6.71, 0.03, 18227672),
     },
   },
   {
@@ -208,7 +211,6 @@ export const ligandEvidenceUrl = (id: string) =>
 
 export const panelLabels = {
   'kumar-2009': 'Kumar · 2009',
-  'conde-frieboes-2012': 'Conde-Frieboes · 2012',
   'suzuki-2022': 'Suzuki · 2022',
   'moller-2015': 'Møller · 2015',
 };
@@ -216,7 +218,6 @@ export const panelAssays: Record<keyof typeof panelLabels, string> = {
   'suzuki-2022': 'Afamelanotide (NDP-α-MSH) competed with radiolabeled NDP-α-MSH at recombinant human receptors (Table 1).',
   'moller-2015': 'Competition with labeled NDP-α-MSH in BHK570 membranes expressing human receptors, with receptor-specific buffers (Table 1).',
   'kumar-2009': 'Radioligand binding in CHO-K1 cells expressing human receptors (Table 1).',
-  'conde-frieboes-2012': 'Radioligand displacement at human receptors. ChEMBL corroborates the curated values. Incubation times differed across receptors.',
 };
 
 export const activityUrl = (id: number) => `https://www.ebi.ac.uk/chembl/api/data/activity/${id}.json`;
@@ -253,6 +254,7 @@ export const bindingRefs: Record<number, string> = {
   8754753: "Kapas S et al. Agonist and receptor binding properties of adrenocorticotropin peptides using the cloned mouse adrenocorticotropin receptor expressed in a stably transfected HeLa cell line. Endocrinology (1996).",
   8884876: "Schiöth HB et al. Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol (1996).",
   19646498: "Kumar KG et al. Analysis of the therapeutic functions of novel melanocortin receptor agonists in MC3R- and MC4R-deficient C57BL/6J mice. Peptides (2009).",
+  29605997: "Durek T et al. Development of Novel Melanocortin Receptor Agonists Based on the Cyclic Peptide Framework of Sunflower Trypsin Inhibitor-1. J Med Chem (2018).",
   22335602: "Conde-Frieboes K et al. Identification and in vivo and in vitro characterization of long acting and melanocortin 4 receptor (MC4-R) selective α-melanocyte-stimulating hormone (α-MSH) analogues. J Med Chem (2012).",
   2535874: "Al-Obeidi F et al. Design of potent linear alpha-melanotropin 4-10 analogues modified in positions 5 and 10. J Med Chem (1989).",
   9819197: "Rosenfeld RD et al. Biochemical, biophysical, and pharmacological characterization of bacterially expressed human agouti-related protein. Biochemistry (1998).",

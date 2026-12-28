@@ -105,7 +105,9 @@ function Gap({ selected }: { selected: string }) {
     </svg>
     <p className="preview-note" aria-live="polite">
       {gap ? <><strong>{gap.windowDisplay}</strong> · {affinities} ·{' '}
-          <a href={`https://pubmed.ncbi.nlm.nih.gov/${gap.id === 'setmelanotide' ? 19646498 : 22335602}/`}>Human Kᵢ panel</a></> :
+          <a href="https://pubmed.ncbi.nlm.nih.gov/19646498/">Human Kᵢ panel</a></> :
+        selected === 'bremelanotide'
+          ? <a href="/binding-matrix#bremelanotide-evidence">Bremelanotide has Kᵢ estimates for three human receptors and an IC₅₀ for MC5R.</a> :
         selected === 'melanotan-2'
           ? 'Melanotan II has displacement IC₅₀ measurements. No matched affinity fold-gap is shown.'
           : <>Atumelnant: human MC2R Kᵦ 0.34 nM (functional antagonism).{' '}
