@@ -7,123 +7,197 @@ import FAQ from '../components/FAQ.astro';
 import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+
+const sequences = [
+  { name: 'Pituitary ACTH', length: 39 },
+  { name: 'Cosyntropin', length: 24 },
+  { name: 'α-MSH', length: 13 },
+];
 const faqs = [
   {
     q: 'What is ACTH?',
-    a: 'Adrenocorticotropic hormone (ACTH) is a 39-amino-acid peptide released by the anterior pituitary and cut from the same precursor protein, POMC, that produces the MSH peptides. Its main job is to travel to the adrenal glands and trigger the release of the stress hormone cortisol.',
+    a: 'ACTH stands for adrenocorticotropic hormone, also called corticotropin. The anterior pituitary releases this 39-amino-acid peptide into the blood. It signals the adrenal cortex to make cortisol.',
   },
   {
-    q: 'Is ACTH a melanocortin?',
-    a: 'Yes. ACTH is a member of the melanocortin family — it shares POMC as its parent and even contains α-MSH’s active core sequence within it. What makes ACTH unique is that it is the only natural peptide that activates MC2R, the melanocortin receptor found almost exclusively in the adrenal cortex.',
+    q: 'Is an ACTH blood test the same as an ACTH stimulation test?',
+    a: 'No. A blood ACTH measurement shows how much hormone is circulating at the time of sampling. A stimulation test measures how cortisol changes after a clinician gives synthetic ACTH.',
   },
   {
-    q: 'Why does high ACTH cause skin darkening?',
-    a: 'Because ACTH is a melanocortin, at high levels it can also activate MC1R, the skin’s pigment receptor. This is why conditions with very high ACTH — such as Addison’s disease — produce a characteristic bronzing of the skin. The pigment effect is a reminder of ACTH’s shared ancestry with the MSH peptides.',
+    q: 'Why can ACTH be high when cortisol is low?',
+    a: 'When the adrenal cortex cannot make enough cortisol, less feedback reaches the pituitary. The pituitary can release more ACTH even as cortisol stays low. Clinicians interpret the two measurements together.',
   },
   {
-    q: 'How does ACTH make cortisol?',
-    a: 'ACTH binds MC2R on adrenal cortical cells, but MC2R only works when paired with a helper protein called MRAP. Together they activate the Gs → cAMP signaling pathway, which switches on the enzymes that manufacture cortisol. It is the final step of the hypothalamic–pituitary–adrenal (HPA) stress axis.',
+    q: 'Why can high ACTH darken the skin?',
+    a: 'ACTH belongs to the melanocortin family. At high concentrations it can activate MC1R in pigment cells, increasing melanin production. Skin color alone cannot identify the cause.',
+  },
+  {
+    q: 'Is cosyntropin the same as Acthar Gel?',
+    a: 'No. Cosyntropin reproduces the first 24 amino acids of ACTH and is used in adrenal testing. Acthar Gel is a therapeutic mixture of ACTH analogues and other pituitary peptides.',
   },
 ];
 ---
 
 <PageLayout
   title="ACTH"
-  seoTitle="ACTH: the melanocortin that runs the stress axis"
-  kicker="Endogenous ligand · Adrenal function"
-  description="Adrenocorticotropic hormone (ACTH) is a POMC-derived peptide that stimulates cortisol production through MC2R in the adrenal cortex."
-  seoDescription="ACTH is the one POMC peptide with its own receptor. It drives cortisol through MC2R — and still darkens skin like the melanocortin it is when levels run high."
-  updated="2026"
+  seoTitle="ACTH (Corticotropin) | Cortisol, MC2R and Adrenal Testing"
+  kicker="Endogenous peptide · Adrenal function"
+  description="Adrenocorticotropic hormone (ACTH) carries a signal from the pituitary to the adrenal cortex. The adrenal response depends on both the signal and the gland’s ability to make cortisol."
+  seoDescription="Explore how ACTH regulates cortisol through MC2R and MRAP. Compare blood ACTH measurement, cosyntropin stimulation testing and repository corticotropin."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Adrenocorticotropic hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Adrenocorticotropic_hormone'] },
     { name: 'Melanocortin 2 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_2_receptor'] },
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
+    { name: 'Corticotropin stimulation test', type: 'MedicalTest', sameAs: ['https://en.wikipedia.org/wiki/ACTH_stimulation_test'] },
+    { name: 'Acthar Gel', type: 'Drug', sameAs: [cited['/acth'][7].url] },
   ]}
 >
   <PeptideGuide slot="opening-figure" id="acth" />
-  <KeyTakeaways items={[
-    [1, 'ACTH is a 39-amino-acid peptide derived from POMC.'],
-    [1, 'Pituitary ACTH stimulates cortisol production in the adrenal cortex.'],
-    [3, 'ACTH acts through the melanocortin receptor MC2R.'],
+  <KeyTakeaways heading="ACTH and cortisol" items={[
+    [1, 'The pituitary releases ACTH. The adrenal cortex responds by making cortisol.'],
+    [6, 'An ACTH blood test measures the signal. A stimulation test measures the cortisol response.'],
+    [8, 'Repository corticotropin is a prescription treatment containing a mixture of peptides.'],
   ]} />
 
-  <p>
-    ACTH — adrenocorticotropic hormone — is the melanocortin that got its own job.
-    Every other peptide in this family is a broad-spectrum signal read by several
-    receptors, but ACTH is the one with a dedicated receptor and a single headline
-    role: it runs the body's stress-hormone axis. It is still, unmistakably, a
-    melanocortin — cut from the same <a href="/system">POMC</a> precursor and
-    containing α-MSH's core sequence — but its day job is cortisol, not pigment.<Cite n={1} />
-  </p>
+  <h2 id="acth-comparison">What does ACTH mean in a clinical record?</h2>
+  <table id="acth-roles">
+    <caption>Three uses of the term corticotropin</caption>
+    <thead><tr><th scope="col">Term</th><th scope="col">What it describes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="#adrenal-testing">Plasma ACTH</a></th><td>A measurement of the body’s own hormone, usually interpreted alongside cortisol.<Cite n={6} /></td></tr>
+      <tr><th scope="row"><a href="#adrenal-testing">Cosyntropin</a></th><td>A synthetic ACTH fragment used to test adrenal function.<Cite n={7} /></td></tr>
+      <tr><th scope="row"><a href="#repository-corticotropin">Repository corticotropin</a></th><td>A longer-acting preparation used to treat specific conditions.<Cite n={8} /></td></tr>
+    </tbody>
+  </table>
 
-  <h2>One precursor, a specialized product</h2>
-  <p>
-    Like <a href="/alpha-msh">α-MSH</a>, ACTH is carved out of POMC by processing
-    enzymes; it is a 39-amino-acid peptide released mainly by the anterior pituitary.<Cite n={1} />{' '}
-    Its sequence actually <em>contains</em> the α-MSH fragment, which is why the two
-    behave like close relatives. The difference is targeting: where α-MSH ignores{' '}
-    <a href="/receptors/mc2r">MC2R</a>, ACTH is the only natural key that fits it.
-  </p>
+  <h2 id="section-one-precursor-a-specialized-product">Which parts of ACTH do other peptides share?</h2>
+  <p>The anterior pituitary produces ACTH by cutting a larger protein called{' '}
+    <a href="/pomc">proopiomelanocortin (POMC)</a>.<Cite n={1} />{' '}
+    In tissues that process ACTH further, the first 13 amino acids can give
+    rise to <a href="/alpha-msh">α-MSH</a> after chemical modifications.<Cite n={3} /></p>
+  <figure id="acth-sequences">
+    <figcaption>Peptide lengths aligned from the first amino acid of ACTH</figcaption>
+    {sequences.map(({ name, length }) => (
+      <div class="sequence">
+        <strong>{name}</strong><span>{length} amino acids</span>
+        <svg viewBox="0 0 390 15" aria-hidden="true">
+          {Array.from({ length: 39 }, (_, index) => (
+            <rect x={index * 10} width="8" height="15" rx="1"
+              fill={index < length ? 'var(--accent-strong)' : 'var(--border)'} />
+          ))}
+        </svg>
+      </div>
+    ))}
+    <p>Each filled block represents one amino acid. Cosyntropin reproduces
+      positions 1–24 of ACTH. The diagram shows sequence length only, omitting
+      the modifications at the ends of α-MSH.<Cite n={7} /><Cite n={3} /></p>
+  </figure>
 
-  <h2>The only ligand for MC2R</h2>
-  <p>
-    MC2R is the odd one out among the five receptors — it lives almost exclusively in
-    the adrenal cortex and responds to ACTH alone.<Cite n={1} /> It is also uniquely
-    dependent on a partner protein called{' '}
-    <a href="/glossary#mrap">MRAP</a> (MC2R accessory protein). MRAP helps the receptor reach the cell surface<Cite n={4} /> and stabilizes ACTH binding.<Cite n={5} /> Once ACTH binds the MC2R–MRAP
-    complex, the receptor activates the Gs → cAMP pathway, which switches on the
-    steroidogenic enzymes that manufacture <strong>cortisol</strong>.<Cite n={1} />{' '}
-    Trace the <a href="/receptors#map-mc2r">adrenal pathway</a> or compare{' '}
-    <a href="/selectivity/acth">ACTH binding across the five receptors</a>.
-  </p>
-  <p>
-    This is the final handoff of the <strong>hypothalamic–pituitary–adrenal (HPA)
-    axis</strong>: stress signals in the brain drive the pituitary to release ACTH,
-    ACTH drives the adrenal to release cortisol, and cortisol raises blood glucose,
-    mobilizes energy, and dampens inflammation as part of the stress response.<Cite n={2} />
-  </p>
+  <h2 id="section-the-only-ligand-for-mc2r">How does ACTH trigger cortisol production?</h2>
+  <p>Among the natural melanocortins, only ACTH activates{' '}
+    <a href="/receptors/mc2r">MC2R</a>.<Cite n={3} /> An accessory protein called{' '}
+    <a href="/glossary#mrap">MRAP</a> helps MC2R reach the cell surface and
+    holds ACTH in place when it binds.<Cite n={4} /><Cite n={5} />{' '}
+    The receptor activates Gs, which raises cyclic AMP inside the cell.
+    This signal stimulates cortisol synthesis in the adrenal cortex.<Cite n={1} /></p>
+  <p>Trace the <a href="/receptors#map-mc2r">adrenal pathway</a> or compare{' '}
+    <a href="/selectivity/acth">ACTH binding across the five receptors</a>.</p>
 
-  <h2>When the melanocortin roots show</h2>
-  <p>
-    ACTH's family resemblance becomes visible when its levels run high. Because it is a
-    melanocortin, excess ACTH spills over onto <a href="/receptors/mc1r">MC1R</a>, the
-    skin's pigment receptor, and darkens the skin.<Cite n={3} /> The classic example is{' '}
-    <a href="/addisons-disease"><strong>Addison's disease</strong></a>, where failing adrenals remove cortisol's brake
-    on the pituitary; ACTH climbs, and the skin takes on a characteristic bronze tone.
-    The same unbraked signal, for different reasons, is the engine of{' '}
-    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a> and
-    ACTH-dependent <a href="/cushings-disease">Cushing's</a>, and the target of the
-    investigational MC2R blocker <a href="/atumelnant">atumelnant</a>.
-    It is a clean demonstration that ACTH never stopped being a melanocortin — it just
-    usually keeps that side of itself in the background.
-  </p>
+  <figure id="acth-feedback">
+    <figcaption>How cortisol regulates the hypothalamic–pituitary–adrenal axis</figcaption>
+    <ol>
+      <li><strong>Hypothalamus</strong> Releases corticotropin-releasing hormone (CRH)</li>
+      <li><strong>Anterior pituitary</strong> Responds to CRH by releasing ACTH</li>
+      <li><strong>Adrenal cortex</strong> Responds to ACTH by producing cortisol</li>
+    </ol>
+    <p><strong>Negative feedback.</strong> Rising cortisol reduces CRH and ACTH
+      release. When cortisol falls, that inhibition weakens.<Cite n={1} /><Cite n={2} /></p>
+  </figure>
+
+  <h2 id="adrenal-testing">How do the two ACTH tests differ?</h2>
+  <p>Clinicians can measure a patient’s own ACTH in the blood before giving
+    cosyntropin. They then follow cortisol to see how the adrenal glands
+    respond to the synthetic signal.<Cite n={6} /><Cite n={7} /></p>
+  <div id="acth-tests">
+    <details>
+      <summary>What does a paired ACTH and cortisol sample show?</summary>
+      <p>Once clinicians confirm cortisol deficiency, a markedly elevated
+        ACTH level supports a problem in the adrenal glands themselves.
+        Clinicians can pair ACTH with morning cortisol or collect it at the
+        start of a stimulation test.<Cite n={6} /></p>
+    </details>
+    <details>
+      <summary>Why can the cortisol cutoff vary?</summary>
+      <p>The Endocrine Society guideline for primary adrenal insufficiency
+        describes measuring cortisol 30 or 60 minutes after stimulation.
+        The threshold depends on the laboratory method. A result needs
+        the sampling time and the appropriate assay cutoff for interpretation.<Cite n={6} /></p>
+    </details>
+  </div>
+
+  <h2 id="section-when-the-melanocortin-roots-show">Why can high ACTH darken the skin?</h2>
+  <p>In <a href="/addisons-disease">Addison’s disease</a>, damaged adrenal
+    glands can produce too little cortisol despite a strong pituitary signal.
+    As negative feedback weakens, ACTH can rise enough to stimulate{' '}
+    <a href="/receptors/mc1r">MC1R</a> in pigment cells and darken the skin.<Cite n={1} /><Cite n={3} /><Cite n={6} /></p>
+  <p>For other disorders involving ACTH, compare{' '}
+    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a>{' '}
+    and <a href="/cushings-disease">Cushing’s disease</a>. The{' '}
+    <a href="/atumelnant">atumelnant monograph</a> covers research into blocking MC2R.</p>
 
   <p>
     <a href="/binding-matrix?ligand=acth#acth-evidence">Compare ACTH binding across the five receptors</a>{' '}
     and see how peptide breakdown affects the MC1R measurement.
   </p>
 
-  <h2>Bottom line: where does the evidence stand on ACTH?</h2>
-  <p>
-    In the adrenal cortex, ACTH binds the <a href="/receptors/mc2r">MC2R</a>{' '}
-    complex with help from MRAP and stimulates cortisol production.<Cite n={5} /><Cite n={1} />{' '}
-    ACTH can also activate other melanocortin receptors. At high concentrations
-    it can stimulate MC1R in skin, contributing to hyperpigmentation.<Cite n={3} />
-  </p>
+  <h2 id="repository-corticotropin">What is repository corticotropin?</h2>
+  <p>Acthar Gel contains a mixture of modified ACTH and other peptides derived
+    from porcine pituitary tissue. Its US label includes treatment of{' '}
+    <a href="/infantile-spasms">infantile spasms</a> as a single therapy in
+    children under two and treatment of acute{' '}
+    <a href="/multiple-sclerosis-relapse">multiple sclerosis relapses</a> in adults.<Cite n={8} /></p>
+  <p>The label warns about increased susceptibility to infection and suppression
+    of the body’s own adrenal hormone system. These warnings concern treatment
+    with this product. They do not apply to collecting a blood sample for ACTH.<Cite n={8} /></p>
+
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-acth">What can an ACTH result tell you?</h2>
+  <p>Plasma ACTH helps identify where a problem may arise in the hormone
+    pathway. The cortisol response to cosyntropin tells clinicians how well
+    the adrenal cortex responds to stimulation. The two results answer
+    different questions and can complement each other.<Cite n={6} /></p>
 
   <div class="aside-note not-prose">
-    <p class="font-medium text-[var(--text)]">Education, not medical advice</p>
-    <p class="mt-2 text-[var(--text)]">
-      This page explains the biology of a natural hormone. It is not a description of
-      any product or treatment, and it is not medical advice. Conditions involving ACTH
-      or cortisol are diagnosed and managed by clinicians. See the{' '}
-      <a href="/about">editorial standards</a>.
-    </p>
+    <p>This guide is educational. A clinician can interpret hormone results
+      in context and discuss treatment decisions. See the{' '}
+      <a href="/about">editorial standards</a>.</p>
   </div>
-
-  <FAQ items={faqs} />
-
+  <FAQ heading="Frequently asked questions" items={faqs} />
   <References />
-
   <RelatedPages slug="acth" />
 </PageLayout>
+
+<style>
+  #acth-roles { width:100%; table-layout:fixed; }
+  #acth-roles th:first-child { width:37%; }
+  #acth-roles :is(th,td) { overflow-wrap:anywhere; vertical-align:top; }
+  #acth-roles caption, figcaption { padding:.8rem; font-weight:600; text-align:left; background:var(--accent-soft); }
+  figure { margin:1.6rem 0; font-size:.94rem; }
+  .sequence { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; margin:1rem 0; }
+  .sequence span { color:var(--text-muted); font-variant-numeric:tabular-nums; }
+  .sequence svg { display:block; width:100%; }
+  #acth-feedback ol { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  #acth-feedback li { position:relative; padding:.6rem 0; }
+  #acth-feedback li strong { display:block; margin-bottom:.4rem; color:var(--accent-strong); }
+  #acth-feedback li + li::before { content:'→'; position:absolute; left:-1.35rem; color:var(--text-muted); }
+  #acth-feedback p { border-left:3px solid var(--accent-strong); padding-left:.9rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:48rem) {
+    #acth-feedback ol { grid-template-columns:1fr; gap:.9rem; }
+    #acth-feedback li + li::before { content:'↓'; left:0; top:-1rem; }
+    #acth-roles :is(th,td) { padding:.6rem .25rem; font-size:.9rem; }
+    #acth-roles th:first-child { width:43%; }
+  }
+</style>
