@@ -63,7 +63,7 @@ export const receptorTimelines = {
       ['pmid-12646665', 'Human genetics', 'Residual activity matters',
         'In a cohort of 500 people with severe childhood-onset obesity, 29 carried MC4R mutations. Those whose receptors retained some function generally had milder features.'],
       ['pmid-33137293', 'Clinical trials', 'Activating MC4R downstream of a genetic defect',
-        'Small open-label trials studied setmelanotide in POMC or LEPR deficiency. These defects disrupt signals upstream of MC4R, so the results cannot be generalized to people who lack functional MC4R.'],
+        'Small open-label trials studied setmelanotide in POMC, PCSK1 or LEPR deficiency. These defects disrupt signals upstream of MC4R, so the results cannot be generalized to people who lack functional MC4R.'],
       ['pmid-36356613', 'Clinical trial', 'Two syndromes yield different levels of evidence',
         'A trial that began with a 14-week placebo comparison supported weight loss in Bardet–Biedl syndrome. Too few people with Alström syndrome participated to draw a firm conclusion for that group.'],
       ['pmid-42418774', 'Clinical trial', 'The question extends to hypothalamic injury',
