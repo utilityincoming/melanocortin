@@ -197,6 +197,12 @@ Each ligand view in `src/data/views.ts` links to the corresponding guide and fea
 
 ## Journal notices
 
-Run `npm run verify:notices` on Node 24. The read-only Publication notices workflow runs every Monday and can be dispatched manually. It sends public identifiers to Europe PMC and checks core results against the reviewed list in `src/data/publication-notices.mjs`. It skips sources without identifiers and allows one documented unmatched DOI. For a changed or missing link, a retraction or concern, an unexpected match count or a failed lookup, inspect the failed run. A failed lookup alone says nothing about the paper.
+Run `npm run verify:notices` on Node 24. The read-only Publication notices workflow runs on the first of each month at 09:23 UTC and can be dispatched manually. It sends public identifiers to Europe PMC and checks core results against the reviewed list in `src/data/publication-notices.mjs`. It skips sources without identifiers and allows one documented unmatched DOI. Read the run summary for coverage and affected record keys.
+
+- **Scientific alert** (exit 10) covers new or changed notices, including a previously reviewed correction missing from a matched record. Check the original publication and the citing pages.
+- **Technical failure** (exit 20) covers an outage, incomplete response or ambiguous or missing record. Rerun the workflow and investigate persistent failures. An unavailable record cannot establish that a notice disappeared.
+- **Both** (exit 30) preserves findings on screened records even when another lookup failed. Review the findings and rerun for complete coverage.
+
+Both alert types fail the run under separately named steps. A clean run exits 0. Run `node --test scripts/verify-notices.test.mjs` for offline classification tests.
 
 Before publishing, confirm the direction of each link on the original indexed record and check the journal notice. Review any affected claims, evidence notes and citations. Keep separate errata even when they share an original PMID. Use an empty notice PMID only when the index supplies a citation alone. A retraction or concern requires its own explicit warning and editorial review, never an entry in the corrections list. Recheck coverage and the dated methodology statement when updating the snapshot. Scheduled runs cannot change the site.
