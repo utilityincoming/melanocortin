@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'How is CAH treated today?',
-    a: 'With lifelong hormone replacement managed by an endocrinologist: a glucocorticoid to replace cortisol, and often a mineralocorticoid as well. The difficulty is that quieting ACTH usually takes more glucocorticoid than simple replacement would, and long-term excess steroid carries its own harms. This page describes the biology and is not treatment advice.',
+    a: 'Classic 21-hydroxylase deficiency requires glucocorticoid replacement. Salt-wasting disease also requires mineralocorticoid replacement. Treatment for nonclassic disease depends on symptoms and clinical circumstances.',
   },
   {
     q: 'What newer treatments target the ACTH signal itself?',
@@ -55,12 +55,10 @@ const faqs = [
   ]} />
 
   <p>
-    Most of the conditions on this site are about a melanocortin signal that is missing.{' '}
-    <strong>Congenital adrenal hyperplasia</strong> is the opposite case, and one of the most
-    instructive: the signal is intact, the receptor is intact, and the disease comes from
-    the signal never being told to stop. If you want to understand why{' '}
-    <a href="/acth">ACTH</a> belongs in the melanocortin family at all, and what happens when
-    it runs without a brake, this is the condition to study.
+    In classic <strong>congenital adrenal hyperplasia</strong> due to
+    21-hydroxylase deficiency, the adrenal glands make too little cortisol.
+    The pituitary responds by releasing more <a href="/acth">ACTH</a>, which
+    stimulates excess adrenal androgen production.<Cite n={1} /><Cite n={2} />
   </p>
 
   <h2>One missing enzyme</h2>
@@ -137,7 +135,7 @@ const faqs = [
       <thead><tr><th scope="col">Approach</th><th scope="col">Target</th><th scope="col">Clinical role in the US</th></tr></thead>
       <tbody>
         <tr><th scope="row">Glucocorticoids</th><td>Replace cortisol and reduce ACTH through feedback.</td><td>Standard replacement therapy.<Cite n={1} /></td></tr>
-        <tr><th scope="row">Crinecerfont</th><td>Blocks CRF1 in the pituitary to reduce ACTH release.</td><td>FDA-approved adjunct for androgen control from age four.<Cite n={5} /><Cite n={6} /></td></tr>
+        <tr><th scope="row">Crinecerfont</th><td>Blocks CRF1 in the pituitary to reduce ACTH release.</td><td>FDA-approved alongside glucocorticoid replacement for androgen control in classic CAH from age four.<Cite n={5} /><Cite n={6} /></td></tr>
         <tr><th scope="row"><a href="/atumelnant">Atumelnant</a></th><td>Blocks ACTH signaling at adrenal MC2R.</td><td>Investigational. The adult Phase 3 trial is testing hormone control during replacement therapy.<Cite n={8} /><Cite n={10} /></td></tr>
       </tbody>
     </table>
@@ -172,15 +170,12 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on treating CAH through MC2R?</h2>
   <p>
-    CAH earns its place here for the same reason Addison's disease does: it is melanocortin
-    physiology made visible. A gland is not overactive because it is diseased; it is
-    overactive because a faithful receptor is following a signal that has lost its brake. The
-    older treatment works around that. The newer ones go at it directly, one approved and one
-    still to prove itself in a controlled trial. For the hormone, see{' '}
-    <a href="/acth">ACTH</a>; for the receptor and its unusual biology,{' '}
-    <a href="/receptors/mc2r">MC2R</a>; for the sister condition driven by too much ACTH from a
-    tumor, <a href="/cushings-disease">Cushing's disease</a>; and for where this sits among
-    everything else the system treats, the <a href="/conditions">conditions map</a>.
+    In classic CAH, crinecerfont can help control excess androgens alongside
+    glucocorticoid replacement.<Cite n={6} /> Atumelnant targets the adrenal{' '}
+    <a href="/acth">ACTH</a> receptor <a href="/receptors/mc2r">MC2R</a> directly
+    and remains investigational.<Cite n={10} /> Compare the cause of excess ACTH in{' '}
+    <a href="/cushings-disease">Cushing’s disease</a> or explore the{' '}
+    <a href="/conditions">conditions map</a>.
   </p>
 
   <div class="aside-note not-prose">

@@ -12,7 +12,7 @@ import BronzingLoop from '../components/fig/BronzingLoop.astro';
 const faqs = [
   {
     q: 'Why does Addison’s disease darken the skin?',
-    a: 'Because the same signal that tries to rescue the failing adrenal gland also tells the skin to make pigment. In primary adrenal failure the pituitary floods the body with ACTH to drive the adrenal, and ACTH’s first thirteen amino acids are identical to α-MSH, the pigment hormone. So a surge of ACTH is also a surge of melanocortin signal at MC1R in the skin, which responds by making dark eumelanin.',
+    a: 'Low cortisol reduces feedback to the pituitary, so ACTH rises. High ACTH can activate MC1R on pigment cells and increase skin pigmentation.',
   },
   {
     q: 'Where does the darkening show up?',
@@ -53,36 +53,28 @@ const faqs = [
   ]} />
 
   <p>
-    Of all the places the melanocortin system surfaces, few are as clinically beautiful as
-    this one. <strong>Addison’s disease</strong> — primary adrenal insufficiency — is a
-    disorder of a missing hormone, cortisol. Yet its most famous sign is written on the skin:
-    a deepening, bronze pigmentation. The connection between a failing adrenal gland and a
-    darkening skin looks mysterious until you know the melanocortin system, at which point it
-    becomes almost inevitable.<Cite n={2} />
+    <strong>Addison’s disease</strong> is a form of primary adrenal insufficiency.
+    When the adrenal cortex produces too little cortisol, the pituitary releases
+    more ACTH. Darkening of the skin or gums can be a clue to this hormonal
+    change.<Cite n={2} /><Cite n={4} />
   </p>
 
   <h2>A rescue signal overheard by the skin</h2>
   <p>
-    The adrenal glands sit under the control of the pituitary, which drives them with{" "}
-    <a href="/acth">ACTH</a>. Normally cortisol feeds back to the pituitary and tells it when
-    to ease off — a thermostat. In Addison’s disease the adrenal cortex is damaged and
-    cannot make cortisol, so that feedback signal never arrives. The pituitary, sensing no
-    cortisol, does the only thing it can: it pushes harder, manufacturing ever more{" "}
-    <a href="/system">POMC</a> and releasing ever more ACTH in a bid to flog a gland that
-    cannot respond.<Cite n={1} />
+    The pituitary releases <a href="/acth">ACTH</a>, a peptide derived from{' '}
+    <a href="/system">POMC</a>. Cortisol normally limits further ACTH release.
+    When adrenal damage reduces cortisol production, this feedback weakens
+    and ACTH levels can rise.<Cite n={1} /><Cite n={4} />
   </p>
   <p>
-    ACTH can activate MC1R on pigment cells as well as MC2R in the adrenal gland.<Cite n={3} /> Its first
-    thirteen amino acids are <em>identical</em> to <a href="/alpha-msh">α-MSH</a>, the
-    melanocortin that drives pigmentation. ACTH is, in effect, α-MSH with a tail. So when the
-    pituitary floods the body with ACTH, it is also flooding it with melanocortin signal — and
-    the <a href="/receptors/mc1r">MC1R</a> receptors on the skin’s pigment cells read that
-    signal exactly as they would read a tan command, and make dark eumelanin.<Cite n={1} /> The
-    rescue signal aimed at the adrenal is overheard by the skin.
+    ACTH shares its first thirteen amino acids with <a href="/alpha-msh">α-MSH</a>.<Cite n={1} />{' '}
+    High ACTH levels can stimulate <a href="/receptors/mc1r">MC1R</a> on pigment
+    cells as well as MC2R on adrenal cells. This helps explain how adrenal
+    insufficiency can cause darkening of the skin.<Cite n={3} /><Cite n={4} />
   </p>
 
   <Figure
-    caption="The bronzing explained: the adrenal can't make cortisol, so the pituitary loses its brake and pours out ACTH. Because ACTH's first 13 residues are α-MSH, that surge is also a melanocortin surge at MC1R — and the skin answers with pigment. The missing cortisol and the dark skin are the same loop read at two ends."
+    caption="Reduced cortisol feedback allows ACTH to rise. Elevated ACTH can stimulate pigment production through MC1R in the skin."
     sourceCount={2}
     source="POMC/ACTH structure and the HPA axis per StatPearls NBK500031; clinical hyperpigmentation per StatPearls Addison Disease NBK441994. Schematic."
   >
@@ -115,18 +107,15 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on Addison’s bronzing?</h2>
   <p>
-    Addison’s disease is not treated through the melanocortin system — its care is cortisol
-    (and usually aldosterone) replacement, and the adrenal insufficiency itself is serious and
-    can be life-threatening in a crisis. But the disease earns its place here because its signature
-    sign is one of the clearest readouts of melanocortin physiology in all of medicine: restore the
-    cortisol, the pituitary’s brake returns, ACTH falls, and the excess pigment signal fades. For
-    the hormone at the center of it, see <a href="/acth">ACTH</a>; for the receptor that reads it in
-    the skin, see <a href="/receptors/mc1r">MC1R</a>; for the adrenal receptor ACTH is actually aimed
-    at, see <a href="/receptors/mc2r">MC2R</a>. Two sister conditions run on the same excess
-    of ACTH for different reasons:{' '}
-    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a> and{' '}
-    <a href="/cushings-disease">Cushing's disease</a>. The drug built to block that
-    signal at the adrenal is <a href="/atumelnant">atumelnant</a>.
+    Glucocorticoid replacement compensates for low cortisol. People with
+    confirmed aldosterone deficiency also need mineralocorticoid replacement.
+    Adrenal crisis is a medical emergency.<Cite n={4} /> Skin pigmentation can
+    fade with treatment, but clinicians assess symptoms and physical signs
+    together when monitoring replacement.<Cite n={2} /><Cite n={4} />{' '}
+    Compare how <a href="/acth">ACTH</a> acts at <a href="/receptors/mc1r">MC1R</a>{' '}
+    in skin and <a href="/receptors/mc2r">MC2R</a> in the adrenal gland in{' '}
+    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a>{' '}
+    and <a href="/cushings-disease">Cushing’s disease</a>.
   </p>
 
   <div class="aside-note not-prose">
