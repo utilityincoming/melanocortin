@@ -884,6 +884,14 @@ try {
   await plain.locator('#mc4r-history summary').last().click();
   assert.ok(await plain.locator('#mc4r-history details[open] a').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/bremelanotide', base).href);
+  assert.deepEqual(await plain.locator('#reconnect-results tbody td').allTextContents(),
+    ['+0.30', '−0.37', '+0.42', '−0.29', '+0.35', '−0.33']);
+  assert.deepEqual(await plain.locator('#vyleesi-reactions .rate span:last-child').allTextContents(),
+    ['40%', '1.3%', '20.3%', '0.3%', '13.2%', '8.4%', '11.3%', '1.9%']);
+  await plain.locator('#reconnect-methods summary').last().click();
+  assert.equal(await plain.locator('#reconnect-methods details[open] a[href*="clinicaltrials.gov"]').count(), 2);
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
