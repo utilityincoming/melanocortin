@@ -67,11 +67,13 @@ const unresolved = references.filter((r) => r.unresolved).length;
     <h2 id="lit-collections">Browse by topic</h2>
     <p>Follow discoveries from receptor cloning to clinical trials in the <a href="/literature/timeline">research timeline</a>.
       Compare findings in <a href="/literature/evidence-gaps">evidence gaps and scientific controversies</a>.</p>
-    <p>Search the <a href="/literature/trials">clinical trial tracker</a> by treatment, condition, sponsor or NCT number.</p>
     <p>See how to interpret <a href="/literature/negative-trials">negative and discontinued clinical trials</a>.</p>
     {groups.map(([heading, group]) => (
       <section>
         <h3>{heading}</h3>
+        {heading === 'Trials and regulatory decisions' && (
+          <p><a href="/literature/trials">Compare trial registrations with published findings</a> and check which studies have posted results.</p>
+        )}
         <ul class="lit-collections">
           {group.map(v => (
             <li><a href={`/literature/view/${v.slug}`}>{v.title}</a> · {records.filter(r => matchesView(r, v.filter)).length} records</li>

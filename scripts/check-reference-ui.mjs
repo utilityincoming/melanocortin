@@ -580,8 +580,24 @@ try {
     const filteredKeys = await page.locator('#lit-rows tr:visible th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.deepEqual(filteredKeys, collectionKeys);
   }
-  await open('/literature/trials');
+  await open('/pipeline#stage-setmelanotide');
+  await page.locator('#stage-setmelanotide .trial-link').click();
   const tracked = page.locator('#trial-list section:visible');
+  assert.equal(await page.inputValue('#trial-filter [name=program]'), 'stage-setmelanotide');
+  assert.equal(await tracked.count(), 4);
+  await page.reload();
+  assert.ok((await tracked.allTextContents()).every(text => text.includes('Setmelanotide')));
+  await page.locator('#trial-filter button[type=reset]').click();
+  for (const value of ['paper-only', 'results-only']) {
+    await page.selectOption('#trial-filter [name=evidence]', value);
+    const visible = await tracked.count();
+    assert.ok(visible > 0);
+    assert.equal(await tracked.locator('a[href$="#landmark"]').count(), value === 'paper-only' ? visible : 0);
+    assert.equal(await tracked.locator('a[href$="?tab=results"]').count(), value === 'results-only' ? visible : 0);
+  }
+  await page.locator('.example a').click();
+  await page.locator('#NCT05774756:target details[open]').waitFor();
+  await open('/literature/trials');
   const trialCount = await tracked.count();
   assert.ok(trialCount >= 25);
   await page.fill('#trial-filter input', 'Rhythm');
@@ -725,6 +741,8 @@ try {
   assert.equal(await plain.locator('#pipeline-filters').isVisible(), false);
   assert.equal(await plain.locator('#fig-development-stages .program').count(), 22);
   assert.ok(await plain.locator('#stage-setmelanotide:target').isVisible());
+  await plain.locator('#stage-pf-07258669 .trial-link').click();
+  await plain.locator('#NCT07086664:target').waitFor();
   await plain.goto(new URL('/therapeutics', base).href);
   assert.equal(await plain.locator('#compound-index input').isVisible(), false);
   await plain.locator('#catalog summary').nth(1).click();

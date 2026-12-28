@@ -7,28 +7,48 @@ import { referenceByKey } from '../../data/references';
 
 const published = trials.filter(t => t.paper);
 const posted = trials.filter(t => t.posted);
+const programs = [...new Map(trials.flatMap(t => t.program ? [[t.program.id, t.program.compound] as const] : []))]
+  .sort((a, b) => a[1].localeCompare(b[1]));
+const coverage = (trial: typeof trials[number]) => trial.paper
+  ? (trial.posted ? 'both' : 'paper-only')
+  : (trial.posted ? 'results-only' : 'neither');
+const groups = [
+  ['both', 'Paper and posted results'],
+  ['paper-only', 'Paper only'],
+  ['results-only', 'Posted results only'],
+  ['neither', 'Neither linked'],
+] as const;
 const phases = [...new Set(trials.map(t => t.phase))].sort();
 const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort();
 ---
-<PageLayout title="Melanocortin clinical trial tracker" kicker="Literature · Clinical research"
-  description={`Search ${trials.length} selected trial registrations by treatment, condition, sponsor or NCT number. Compare enrollment, funding, published findings and registry results.`}
+<PageLayout title="Melanocortin clinical trial evidence" kicker="Literature · Clinical research"
+  description={`Compare registered outcomes and enrollment with published findings across ${trials.length} selected trials. Check which results are available on ClinicalTrials.gov.`}
   updated="2026">
   <p>Registry snapshot checked 28 December 2026 · <a href="/literature/trials.csv" download>Download all {trials.length} trials (CSV)</a></p>
+  <p class="example">Which sample size should you cite? <a href="#NCT05774756">TRANSCEND</a> enrolled 143 people.
+    The primary BMI analysis covered 120. Use the smaller figure when describing that result.</p>
   <details class="guide">
     <summary>How to read enrollment, funding and results</summary>
     <p>Enrollment covers the full registration. Expand a trial to see the reported cohort, primary outcomes and sponsor.
-      A sponsor manages a trial and may differ from the funder. “Registry only” refers to this library’s coverage.</p>
-  <Takeaways heading="Coverage and evidence" items={[
-    ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
-    ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
-    ['/pipeline#register', 'Pipeline', 'Trial status describes one study. Program stage covers the listed use and may differ from the phase of a planned trial.'],
-  ]} />
+      A sponsor manages a trial and may differ from the funder. “Posted results only” means the registry has results and our library has no matched paper. “Paper only” means we link a paper and the registry has no posted results. Check the registry for current recruitment information.</p>
+    <Takeaways heading="Coverage and evidence" items={[
+      ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
+      ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
+      ['/pipeline#register', 'Pipeline', 'Trial status describes one study. Program stage covers the listed use and may differ from the phase of a planned trial.'],
+    ]} />
   </details>
   <h2 id="registrations">Trials by latest registry update</h2>
   <form id="trial-filter" hidden role="search" aria-label="Clinical trials">
-    <label>Search trials
-      <input type="search" name="q" placeholder="Drug, condition or NCT ID" />
-    </label>
+    <div class="filters">
+      <label>Search trials
+        <input type="search" name="q" placeholder="Drug, condition or NCT ID" />
+      </label>
+      <label>Pipeline program
+        <select name="program"><option value="">All programs</option>
+          {programs.map(([id, name]) => <option value={id}>{name}</option>)}
+        </select>
+      </label>
+    </div>
     <div class="filters">
       <label>Phase
         <select name="phase"><option value="">All phases</option>
@@ -42,6 +62,11 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
       </label>
       <label>Evidence
         <select name="evidence"><option value="">All evidence</option>
+          <optgroup label="Compare sources across all trials">
+            {groups.map(([value, label]) => (
+              <option value={value}>{label} ({trials.filter(t => coverage(t) === value).length})</option>
+            ))}
+          </optgroup>
           <option value="published">Linked publication</option>
           <option value="registry">Registry only in library</option>
           <option value="posted">Results posted</option>
@@ -53,8 +78,8 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   </form>
   <div id="trial-list">
     {trials.map(t => (
-      <section id={t.id} data-phase={t.phase} data-status={t.status}
-        data-evidence={`${t.paper ? 'published' : 'registry'} ${t.posted ? 'posted' : 'unposted'}`}
+      <section id={t.id} data-program={t.program?.id} data-phase={t.phase} data-status={t.status}
+        data-evidence={`${t.paper ? 'published' : 'registry'} ${t.posted ? 'posted' : 'unposted'} ${coverage(t)}`}
         data-title={referenceByKey.get(t.key)?.title}>
         <div class="line meta">
           <a href={`#${t.id}`}>{t.id}</a>
@@ -99,12 +124,13 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   function apply() {
     const data = new FormData(form);
     const terms = normalize(String(data.get('q'))).trim().split(/\s+/);
+    const program = data.get('program');
     const phase = data.get('phase');
     const status = data.get('status');
     const evidence = String(data.get('evidence'));
     let count = 0;
     rows.forEach((row, i) => {
-      row.hidden = !!((phase && row.dataset.phase !== phase) || (status && row.dataset.status !== status) ||
+      row.hidden = !!((program && row.dataset.program !== program) || (phase && row.dataset.phase !== phase) || (status && row.dataset.status !== status) ||
         (evidence && !row.dataset.evidence?.split(' ').includes(evidence)) || !terms.every(term => search[i].includes(term)));
       if (!row.hidden) count++;
     });
@@ -129,8 +155,9 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
     }
     apply();
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.hidden && rows.includes(target)) {
-      form.reset();
+    if (target && rows.includes(target)) {
+      if (target.hidden) form.reset();
+      target.querySelector('details')!.open = true;
       target.scrollIntoView();
     }
   }
@@ -153,6 +180,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
 <style>
   #trial-list { scroll-margin-top: 8rem; }
   .back { display: inline-block; margin-top: .75rem; font-size: .82rem; }
+  .example { font-size: .96rem; }
   .guide { margin-block: 1rem; }
   form, section { border: 1px solid var(--border); padding: clamp(.9rem, 3vw, 1.4rem); border-radius: .6rem; }
   form, section:target { background: var(--accent-soft); }
@@ -162,6 +190,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
     border: 1px solid var(--ui-line); border-radius: .3rem; background: var(--bg); color: var(--text);
     font-size: 1rem; font-weight: normal;
   }
+  @media (min-width: 48rem) { .filters + .filters { grid-template-columns: 1fr 1.6fr 2fr; } }
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; margin: .9rem 0; }
   .filters label { min-width: 0; }
   .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; font-size: .9rem; }
