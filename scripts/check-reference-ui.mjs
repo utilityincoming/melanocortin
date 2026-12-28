@@ -921,6 +921,15 @@ try {
   await plain.locator('#alpha-assay summary').click();
   assert.equal(await plain.locator('#alpha-assay[open] li').count(), 4);
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/beta-msh', base).href);
+  assert.equal((await plain.locator('#beta-sequence li strong').allTextContents()).join(''), 'DEGPYRMEHFRWGSPPKD');
+  assert.match(await plain.locator('#beta-sequence .variant').textContent(), /Y.*221/);
+  assert.equal((await plain.locator('#beta-sequence .core strong').allTextContents()).join(''), 'HFRW');
+  assert.equal(await plain.locator('#beta-genetics tbody tr').count(), 3);
+  await plain.locator('#beta-numbering summary').click();
+  assert.ok(await plain.locator('#beta-numbering[open] p').isVisible());
+  assert.equal(await plain.locator('#beta-models details').count(), 3);
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
