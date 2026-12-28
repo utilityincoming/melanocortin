@@ -257,6 +257,21 @@ try {
   await page.waitForURL('**/pipeline#group-phase-3');
   assert.equal(await page.locator('#group-phase-3:target .program:visible').count(), 4);
   assert.equal(await programs.count(), 22);
+  const pipelineMatrix = page.locator('#pipeline-matrix');
+  assert.equal(await pipelineMatrix.locator('td').count(), 25);
+  assert.equal(await pipelineMatrix.locator('td a').evaluateAll(links =>
+    links.reduce((sum, link) => sum + Number(link.textContent), 0)), 25);
+  await pipelineMatrix.getByRole('link', { name: '1 record, MC2R, Early stage' }).click();
+  await page.waitForURL(url => url.hash === '#register' && url.searchParams.get('stage') === 'Early stage');
+  await programs.first().waitFor();
+  assert.equal(await programs.count(), 1);
+  assert.match(await programs.innerText(), /Early cohorts/);
+  await pipelineMatrix.getByRole('link', { name: '3 records, MC4R, Phase 2' }).click();
+  await page.waitForURL(url => url.searchParams.get('stage') === 'Phase 2');
+  await programs.first().waitFor();
+  assert.equal(await programs.count(), 3);
+  assert.equal(await page.locator('#group-discontinued').isVisible(), false);
+  await filters.locator('[type=reset]').click();
   await filters.locator('input').fill('MELODY-1');
   assert.equal(await programs.count(), 1);
   assert.match(await programs.innerText(), /Staining did not differ significantly/);

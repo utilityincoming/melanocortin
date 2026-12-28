@@ -57,3 +57,21 @@ if (new Set(pipelineGroups.flatMap(group => group.records)).size !== register.le
     pipelineGroups.reduce((n, group) => n + group.records.length, 0) !== register.length) {
   throw new Error('Each pipeline record must belong to exactly one group');
 }
+
+export const pipelineTargets = ['MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R', 'Other']
+  .filter(target => register.some(p => programTargets(p.receptor).includes(target)));
+
+export const pipelineMatrix = pipelineGroups.map(group => ({
+  ...group,
+  cells: pipelineTargets.map(receptor => {
+    const count = group.records.filter(p => programTargets(p.receptor).includes(receptor)).length;
+    const params = new URLSearchParams({ receptor });
+    if (group.id === 'group-approved') params.set('status', 'approved');
+    else if (group.id === 'group-discontinued') params.set('status', 'discontinued');
+    else {
+      params.set('stage', group.label);
+      params.set('status', 'active');
+    }
+    return { receptor, count, href: '/pipeline?' + params.toString() + '#register' };
+  }),
+}));
