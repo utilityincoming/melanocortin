@@ -26,7 +26,8 @@ function refNum(pmid: number) {
   if (index < 0) throw new Error(`binding-matrix: missing PMID ${pmid}`);
   return index + 1;
 }
-const used = new Set(bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds)));
+// Lu et al. support the historical ASIP interpretation below.
+const used = new Set([7935841, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -142,7 +143,7 @@ const datasetLd = {
   <p>
     Each record shows its endpoint, concentration, receptor species, and references.
     “Curated” identifies values checked against the database export. “Primary measurement”
-    identifies values checked directly in the paper. A shared species and endpoint alone do not
+    identifies values checked directly in the original paper or its abstract. “Secondary report” indicates a value quoted by a later paper. A shared species and endpoint alone do not
     establish comparable assay conditions. Use a single matched panel for within-study comparisons.
   </p>
 
@@ -174,6 +175,7 @@ const datasetLd = {
         <select data-view-param="provenance">
           <option value="">All records</option>
           <option value="primary">Primary measurement</option>
+          <option value="secondary">Secondary report</option>
           <option value="curated">Curated record</option>
         </select>
       </label>
@@ -230,7 +232,7 @@ const datasetLd = {
                   ))}
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
-                  <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
+                  <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : c.secondaryReport ? 'Secondary report' : 'Curated record'}</span>
                   {c.panel && <span class="nm">{c.panel === 'kumar-2009' ? 'Kumar · 2009' : 'Conde-Frieboes · 2012'}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}
@@ -279,6 +281,18 @@ const datasetLd = {
     The earlier pKᴅ of 8.5 could not be verified for native γ-MSH in the cited
     study of modified peptides.<Cite n={refNum(10358030)} />{' '}
     These endpoints cannot be converted into each other from these numbers alone.
+  </p>
+  <p>
+    <strong>ASIP at MC1R.</strong> Lu et al. showed that agouti blocks α-MSH
+    signaling.<Cite n={refNum(7935841)} />{' '}
+    Nix and colleagues quote a Kᵢ of 2.6 nM for unmutated agouti from Kiefer’s study.<Cite n={refNum(23790489)} /><Cite n={refNum(9454589)} />
+  </p>
+  <p>
+    <strong>ASIP at MC3R and MC4R.</strong> Kiefer et al. reported apparent Kᵢ
+    values of 190 ± 74 nM at MC3R and 54 ± 18 nM at MC4R for mouse agouti
+    protein.<Cite n={refNum(9047307)} />{' '}
+    The abstract distinguishes mouse and human agouti without clearly identifying
+    the receptor species. These measurements therefore stay outside the human selectivity panel.
   </p>
   <p id="asip-evidence">
     <strong>ASIP at MC5R.</strong> We removed the mouse pKᴅ of 4.9 because we could

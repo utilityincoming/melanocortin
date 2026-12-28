@@ -478,7 +478,7 @@ try {
   await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
   assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
-  assert.match(await page.locator('.sv-slot:visible .panel-report').textContent(), /endpoints differ/);
+  assert.match(await page.locator('.sv-slot:visible .panel-report').textContent(), /species is unresolved/);
   await checkShare('/selectivity', '?ligand=asip');
   await open('/selectivity?ligand=acth#fig-selectivity-agrp');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
@@ -519,8 +519,17 @@ try {
       `https://www.ebi.ac.uk/chembl/api/data/activity/${activity}.json`);
   }
   assert.match(await page.locator('#cell-agrp-MC5R').getAttribute('data-note'), /87–132/);
+  await open('/binding-matrix?provenance=secondary');
+  assert.equal(await measurements.count(), 1);
+  assert.equal(await measurements.getAttribute('id'), 'cell-asip-MC1R');
+  assert.match(csv, /"Agouti \(ASIP\)","MC1R","pKi","8.59".*23790489.*secondary/);
+  for (const [rid, value, nm] of [['MC3R', '6.72', '190'], ['MC4R', '7.27', '54']]) {
+    const line = csv.split('\r\n').find(row => row.startsWith(`"Agouti (ASIP)","${rid}",`));
+    assert.ok(line.includes(`"pKi","${value}","Receptor species unresolved","antagonist","${nm} nM"`));
+    assert.match(line, /9047307.*primary.*apparent Kᵢ/);
+  }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 6);
+  assert.equal(await measurements.count(), 8);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=kumar-2009');
   assert.equal(await measurements.count(), 4);

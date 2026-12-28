@@ -21,12 +21,14 @@ export interface Cell {
   species?: ReceptorSpecies; // omitted = human in the cited record
   pmid: number;
   otherPmids?: number[]; // additional sources listed for the same curated record
-  nM?: number; // concentration from the primary report or linked ChEMBL record
+  nM?: number; // concentration as reported in the linked source
   lowerLimit?: boolean; // original concentration is reported as greater than this limit
   panel?: 'kumar-2009' | 'conde-frieboes-2012'; // comparable human Ki assay panels only
   note?: string;
   competition?: boolean; // IC50 of radioligand displacement where identified
   chemblActivity?: number; // secondary cross-check of the curated measurement
+  secondaryReport?: boolean; // numerical result quoted by another paper
+  apparent?: boolean; // apparent inhibition constant
   verifiedPrimary?: boolean; // measurement verified in the primary report
 
 }
@@ -134,9 +136,15 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'asip', name: 'Agouti (ASIP)', kind: 'endogenous', role: 'the pigment brake', href: '/asip',
     cells: {
-      MC1R: { p: 8.6, display: '8.6', param: 'pKd', action: X, species: 'mouse', pmid: 7935841, otherPmids: [9454589] },
-      MC3R: { p: 6.7, display: '6.7', param: 'pIC50', action: X, species: 'mouse', pmid: 9454589, competition: true },
-      MC4R: { p: 7.3, display: '7.3', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
+      MC1R: { p: 9 - Math.log10(2.6), display: '8.59', param: 'pKi', action: X, species: 'uncertain',
+        nM: 2.6, pmid: 23790489, otherPmids: [9454589], secondaryReport: true,
+        note: 'Nix et al. quote Kᵢ 2.6 nM for unmutated ASIP from Kiefer et al. (1998). The original table and receptor species remain unverified.' },
+      MC3R: { p: 9 - Math.log10(190), display: '6.72', param: 'pKi', action: X, species: 'uncertain',
+        nM: 190, pmid: 9047307, apparent: true, verifiedPrimary: true,
+        note: 'Mouse agouti protein, apparent Kᵢ 190 ± 74 nM. The abstract does not specify receptor species or the type of uncertainty.' },
+      MC4R: { p: 9 - Math.log10(54), display: '7.27', param: 'pKi', action: X, species: 'uncertain',
+        nM: 54, pmid: 9047307, apparent: true, verifiedPrimary: true,
+        note: 'Mouse agouti protein, apparent Kᵢ 54 ± 18 nM. The abstract does not specify receptor species or the type of uncertainty.' },
     },
   },
 ];
@@ -170,14 +178,14 @@ const panelAssays = {
 
 export const activityUrl = (id: number) => `https://www.ebi.ac.uk/chembl/api/data/activity/${id}.json`;
 export const assayNote = (cell: Cell) => cell.note ?? (cell.panel ? panelAssays[cell.panel] : undefined);
-export const measurementType = (cell: Cell) => cell.param !== 'pIC50' ? 'Binding affinity' :
+export const measurementType = (cell: Cell) => cell.apparent ? 'Apparent inhibition constant' : cell.param !== 'pIC50' ? 'Binding affinity' :
   cell.competition ? 'Binding inhibition' : 'IC₅₀ assay not specified';
 export const receptorSpecies = (cell: Cell) => ({
   human: 'Human receptor', mouse: 'Mouse receptor', rat: 'Rat receptor',
   mixed: 'Mixed receptor species', uncertain: 'Receptor species unresolved',
 })[cell.species ?? 'human'];
 export const measurementLabel = (cell: Cell) => ({
-  pKi: 'Kᵢ', pKd: 'Kᴅ', pIC50: 'IC₅₀',
+  pKi: cell.apparent ? 'Apparent Kᵢ' : 'Kᵢ', pKd: 'Kᴅ', pIC50: 'IC₅₀',
 })[cell.param];
 
 export function concentration(cell: Cell): string {
@@ -208,11 +216,13 @@ export const bindingRefs: Record<number, string> = {
   9299416: "Fong TM et al. ART (protein product of agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun (1997).",
   9892020: "Yang YK et al. Characterization of Agouti-related protein binding to melanocortin receptors. Mol Endocrinol (1999).",
   7935841: "Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).",
+  9047307: "Kiefer LL et al. Mutations in the carboxyl terminus of the agouti protein decrease agouti inhibition of ligand binding to the melanocortin receptors. Biochemistry (1997).",
+  23790489: "Nix MA et al. Molecular and functional analysis of human β-defensin 3 action at melanocortin receptors. Chem Biol (2013).",
   9454589: "Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).",
 };
 
 export const valueForm = (c: Cell) => c.lowerLimit ? 'limit' : c.display.includes('–') ? 'range' : 'point';
-export const provenance = (c: Cell) => c.verifiedPrimary ? 'primary' : 'curated';
+export const provenance = (c: Cell) => c.verifiedPrimary ? 'primary' : c.secondaryReport ? 'secondary' : 'curated';
 export const sourceIds = (c: Cell) => [c.pmid, ...c.otherPmids ?? []];
 
 // Keep the printed range or inequality alongside the sorting key.
