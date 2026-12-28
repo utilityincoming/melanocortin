@@ -1,4 +1,6 @@
 ---
+import { sourceGuides } from '../../data/source-guides.mjs';
+import { recordPath } from '../../lib/literature-pages';
 import { corrections } from '../../data/publication-notices.mjs';
 import { trials } from '../../data/trial-tracker';
 import { trialCases } from '../../data/negative-trials';
@@ -13,6 +15,8 @@ import { views, matchesView } from '../../lib/literature-filter';
 // Only record pages have a key. Keep related navigation separate from the
 // citation and evidence summary, including on records in multiple collections.
 const record = Astro.params.key && references.find(r => r.key === Astro.params.key);
+const guide = record ? sourceGuides.get(record.key) : undefined;
+const companion = guide?.key ? references.find(r => r.key === guide.key) : undefined;
 const notices = record ? corrections.filter(c => c.key === record.key) : [];
 const tracked = record ? trials.filter(t => t.key === record.key) : [];
 const histories = record ? receptors.filter(r => receptorTimelines[r.id].events.some(m => m.key === record.key)) : [];
@@ -69,6 +73,15 @@ const { items, heading = "TL;DR" } = Astro.props;
     ))}
   </ul>
 </aside>
+
+{guide && (
+  <aside aria-label="Check the evidence" class="my-6 border-l-2 border-[var(--accent)] pl-4">
+    <strong>Check the evidence</strong>
+    <p class="!my-2">{guide.note}</p>
+    <a data-source-guide href={guide.url ?? companion?.url}>{guide.label} ↗</a>
+    {companion && <span> · <a href={recordPath(companion.key)}>Library record</a></span>}
+  </aside>
+)}
 
 {collections.length > 0 && (
   <nav aria-label="Related literature collections" class="my-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">

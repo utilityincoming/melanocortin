@@ -12,6 +12,7 @@
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
 import { clinicalLandmarks } from '../src/data/clinical-landmarks.mjs';
+import { sourceGuides } from '../src/data/source-guides.mjs';
 import { publishedSourceDois, publishedSourcePmids } from '../src/data/identifier-updates.mjs';
 import { landmarks } from '../src/data/landmarks.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -69,6 +70,10 @@ for (const r of references) {
   for (const id of r.compounds ?? []) if (!compounds.some((c) => c.id === id)) fail(`${r.key}: unknown compound ${id}`);
   for (const id of r.indications ?? []) if (!CONDITIONS.some((c) => c.dedicated && c.href === '/' + id)) fail(`${r.key}: unknown indication ${id}`);
   if (!citedBy.get(r.key)?.length) fail(`orphan record ${r.key}: no page cites it`);
+}
+for (const [key, guide] of sourceGuides) {
+  if (!byKey.has(key) || (guide.key && (!byKey.has(guide.key) || guide.key === key)))
+    fail(key + ': invalid evidence companion');
 }
 for (const [key, pmid] of publishedSourcePmids) {
   if (byKey.get(key)?.pmid !== pmid) fail(`${key}: published URL must still resolve to PMID ${pmid}`);
@@ -137,6 +142,12 @@ for await (const { path, nodes } of pages('dist')) {
 for (const r of references) {
   const nodes = recordPages.get(r.key);
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
+  const guide = sourceGuides.get(r.key);
+  if (guide) {
+    const url = guide.url ?? byKey.get(guide.key)?.url;
+    if (!url || !nodes.some(el => attr(el, 'data-source-guide') !== undefined && attr(el, 'href') === url))
+      fail(r.key + ': missing evidence companion link');
+  }
   const file = `dist/literature/${r.key}/index.html`;
   const notices = corrections.filter(c => c.key === r.key);
   const panel = nodes.find(el => attr(el, 'id') === 'publication-notices');

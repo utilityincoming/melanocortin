@@ -25,6 +25,7 @@
 
 import { doiUpdateDate, publishedSourceDois, publishedSourcePmids, identifierUpdateDate } from '../data/identifier-updates.mjs';
 import { corrections } from '../data/publication-notices.mjs';
+import { sourceGuides, guideDate } from '../data/source-guides.mjs';
 import { landmarks } from '../data/landmarks.mjs';
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -244,6 +245,7 @@ export function recordedLastmod(pathname) {
   // A note changes one record independently of the shared template.
   if (!key.startsWith('/literature/')) return date;
   const record = key.slice('/literature/'.length);
+  if (sourceGuides.has(record) && (!date || guideDate > date)) date = guideDate;
   if (publishedSourceDois.has(record) && (!date || doiUpdateDate > date)) date = doiUpdateDate;
   if (publishedSourcePmids.has(record) && (!date || identifierUpdateDate > date)) date = identifierUpdateDate;
   if (corrections.some(c => c.key === record) && (!date || date < '2026-12-27')) date = '2026-12-27';
