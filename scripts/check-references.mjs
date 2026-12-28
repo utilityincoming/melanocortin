@@ -18,6 +18,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
 import { attr, descendants, pages } from './rendered-html.mjs';
 
+const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
 const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
@@ -117,6 +118,19 @@ for (const r of references) {
     for (const url of [r.url, `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
       r.doi && 'https://doi.org/' + r.doi, r.pmcid && `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/`]) {
       if (url && !links.has(url)) fail(`${r.key}: missing source link ${url}`);
+    }
+  }
+  if (clinicalLandmarks.has(r.key)) {
+    const study = trialDisclosure(r.key);
+    if (!study?.cohort || !study.funding || !nodes.some(el => attr(el, 'id') === 'trial-details'))
+      fail(`${r.key}: missing trial disclosures`);
+    const ids = new Set();
+    for (const trial of study?.registrations ?? []) {
+      if (!/^NCT\d{8}$/.test(trial.id) || ids.has(trial.id) || !trial.endpoint || !trial.sponsor ||
+          !Number.isInteger(trial.enrollment) || trial.enrollment <= 0 ||
+          !nodes.some(el => attr(el, 'href') === registryUrl(trial.id)))
+        fail(`${r.key}: incomplete or duplicated registration ${trial.id}`);
+      ids.add(trial.id);
     }
   }
   const related = nodes.filter(el => attr(el, 'data-related-record') !== undefined)

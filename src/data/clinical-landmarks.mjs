@@ -8,7 +8,7 @@ const outcomes = 'Symptoms and patient experience';
 export const clinicalLandmarks = new Map([
   ['pmid-33137293', {
     topic: obesity,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Two open-label phase 3 trials with a withdrawal period',
     question: 'How often did people with POMC or LEPR deficiency lose weight on setmelanotide?',
     finding: 'After about a year, 8 of 10 participants with POMC deficiency and 5 of 11 with leptin receptor (LEPR) deficiency lost at least 10% of their starting weight. Injection-site reactions were common in both studies.',
@@ -18,7 +18,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-36356613', {
     topic: obesity,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Phase 3 trial with a blinded comparison and open-label follow-up',
     question: 'What does the one-year setmelanotide result mean in Bardet–Biedl syndrome?',
     finding: 'The trial randomized 38 participants with Bardet–Biedl or Alström syndrome. Among those aged 12 or older with Bardet–Biedl syndrome, 32.3% lost at least 10% of their weight after 52 weeks of setmelanotide. Skin darkening was common.',
@@ -28,7 +28,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-42418774', {
     topic: obesity,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized phase 3 trial with a 52-week placebo comparison',
     question: 'Did setmelanotide change BMI after hypothalamic injury?',
     finding: 'Among 120 participants with acquired hypothalamic obesity, estimated mean BMI fell 16.5% with setmelanotide and rose 3.3% with placebo over 52 weeks. Hunger scores also fell more with treatment. Serious adverse events occurred in 28% and 8% of participants, respectively.',
@@ -38,7 +38,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-35170192', {
     topic: obesity,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Two randomized phase 1 studies',
     question: 'How much can a short bremelanotide study tell us about weight loss?',
     finding: 'In the first study of premenopausal women with obesity, the estimated weight reduction after 16 days was 1.3 kg greater with bremelanotide than with placebo. Participants also consumed about 400 fewer calories per day on average than those receiving placebo.',
@@ -48,7 +48,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-19092146', {
     topic: obesity,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Human genetic comparison and short drug study',
     question: 'Why measure blood pressure in studies of MC4R and appetite?',
     finding: 'Hypertension was less common in people with reduced MC4R function than in controls of similar weight, 24% versus 53%. In a separate study of 28 volunteers, the highest tolerated dose of an MC4R agonist raised systolic pressure by about 9 mm Hg relative to placebo at 24 hours.',
@@ -58,7 +58,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-26132941', {
     topic: skin,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Two randomized, placebo-controlled trials',
     question: 'Did afamelanotide give people with erythropoietic protoporphyria more pain-free sunlight?',
     finding: 'In the US trial, participants recorded a median of 69.4 hours of pain-free sun exposure over six months with afamelanotide and 40.8 hours with placebo. The European trial also favoured afamelanotide over nine months and recorded fewer painful reactions to light.',
@@ -68,7 +68,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-37060458', {
     topic: skin,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'First-in-human, placebo-controlled phase 1 study',
     question: 'What did skin pigmentation reveal about oral dersimelagon?',
     finding: 'In healthy volunteers, investigators detected increased melanin density after repeated exposure at two higher dose levels. They saw no treatment-related change after a single dose. Skin darkening and small pigmented spots were frequent during repeated treatment.',
@@ -78,7 +78,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-37043653', {
     topic: skin,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized phase 2 trial',
     question: 'How much longer did sunlight exposure last before symptoms on dersimelagon?',
     finding: 'Among 102 adults with protoporphyria, the increase in average daily time to the first warning symptom at week 16 exceeded placebo by about 54 minutes in one dersimelagon group and 63 minutes in the other. Common adverse events included nausea, freckles and headache.',
@@ -88,7 +88,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-25230094', {
     topic: skin,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized comparison of combination therapy with phototherapy alone',
     question: 'Did adding afamelanotide speed repigmentation in vitiligo?',
     finding: 'Adults with nonsegmental vitiligo received narrowband UV-B phototherapy with or without afamelanotide. Facial repigmentation appeared earlier in the combination group. At day 168, average repigmentation was about 49% with the combination and 33% with phototherapy alone.',
@@ -98,7 +98,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-38828955', {
     topic: endocrine,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized phase 3 trial in adults',
     question: 'Could adults with congenital adrenal hyperplasia reduce glucocorticoids on crinecerfont?',
     finding: 'In 182 adults with classic congenital adrenal hyperplasia, the estimated mean glucocorticoid dose fell 27.3% with crinecerfont and 10.3% with placebo by week 24 while maintaining control of androstenedione, an adrenal androgen. Fatigue and headache were common in both groups.',
@@ -108,7 +108,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['src-pmc5437201', {
     topic: endocrine,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Prospective comparison of two active treatment groups',
     question: 'Which lung measurements changed during corticotropin treatment for sarcoidosis?',
     finding: 'Sixteen patients with chronic pulmonary sarcoidosis completed 24 weeks. Prednisone use fell, and gas transfer across the lungs and reported fatigue improved. Forced vital capacity, the volume of air a person can forcefully exhale, showed no significant change.',
@@ -118,7 +118,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['src-pmc10113127', {
     topic: endocrine,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized phase 4 trial stopped early',
     question: 'Did a placebo comparison resolve the evidence for corticotropin in pulmonary sarcoidosis?',
     finding: 'Investigators randomized 55 people to repository corticotropin or placebo. At week 24 the average improvement in a composite sarcoidosis score was 1.4 points with corticotropin and 0.7 with placebo. More participants in the treatment group stopped glucocorticoids.',
@@ -128,7 +128,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['src-pmc8841301', {
     topic: endocrine,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized, placebo-controlled relapse study',
     question: 'Did people with an MS relapse notice the same changes that clinicians measured?',
     finding: 'The trial enrolled 35 people whose multiple sclerosis relapse had responded inadequately to high-dose corticosteroids. More people receiving repository corticotropin met the disability-scale response criterion through day 42. The patient-reported MS impact scale showed no meaningful difference between groups.',
@@ -138,7 +138,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['pmid-37677000', {
     topic: outcomes,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Randomized phase 2 dry-eye trial',
     question: 'How should readers interpret the dry-eye subgroup in the PL9643 trial?',
     finding: 'Across 160 participants, PL9643 showed no statistically significant advantage over the vehicle drops on either primary outcome at 12 weeks. These were staining of the lower cornea and eye discomfort. Several measures of eye surface damage favoured PL9643 among 53 participants with moderate or severe disease.',
@@ -148,7 +148,7 @@ export const clinicalLandmarks = new Map([
   }],
   ['src-pmc6819021', {
     topic: outcomes,
-    modified: '2026-12-27',
+    modified: '2026-12-28',
     design: 'Two randomized phase 3 trials',
     question: 'How did the bremelanotide trials measure desire and distress?',
     finding: 'The RECONNECT trials randomized 1,267 premenopausal women with hypoactive sexual desire disorder. Over 24 weeks, both trials found greater improvement with bremelanotide than placebo in reported desire and in distress associated with low desire. Nausea, flushing and headache were more frequent with treatment.',
