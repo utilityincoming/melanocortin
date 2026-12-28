@@ -1,5 +1,5 @@
 ---
-import { pipelineGroups, register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
+import { pipelineTargets, pipelineGroups, register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
 import { trials } from '../data/trial-tracker';
 import { snapshotYear } from '../data/pipeline';
 
@@ -15,13 +15,13 @@ const phases = [...new Set(register.map(p => p.phase))];
     <label>Receptor
       <select data-view-param="receptor">
         <option value="">All targets</option>
-        {['MC1R', 'MC2R', 'MC3R', 'MC4R'].map(id => <option>{id}</option>)}
-        <option value="Other">Other or broad</option>
+        {pipelineTargets.map(id => <option value={id}>{id === 'Other' ? 'Other or broad' : id}</option>)}
       </select>
     </label>
     <label>Stage
       <select data-view-param="stage">
         <option value="">All stages</option>
+        <option value="Early stage">Early stage (all)</option>
         {phases.map(phase => <option>{phase}</option>)}
       </select>
     </label>
@@ -57,7 +57,7 @@ const phases = [...new Set(register.map(p => p.phase))];
         {group.records.map(record => {
           const p = { ...record, studies: trials.filter(t => t.program?.id === record.id) };
           return (
-            <div id={p.id} class="program" data-trials={p.studies.map(t => t.id).join(' ')} data-status={p.entry.status} data-stage={p.phase}
+            <div id={p.id} class="program" data-trials={p.studies.map(t => t.id).join(' ')} data-status={p.entry.status} data-stage={p.phase} data-early={(p.order < 0 ? p.entry.stage : p.order) <= 1 ? "yes" : "no"}
               data-sponsor={p.entry.sponsor} data-receptor={targets(p.receptor).join(' ')}
               data-event={p.milestone?.date} data-milestone={p.milestone?.milestone} data-approved={p.entry.since}>
               <div>

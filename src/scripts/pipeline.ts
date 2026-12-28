@@ -18,6 +18,7 @@ function filter() {
       const key = field.dataset.viewParam!;
       if (!field.value) return true;
       if (key === 'q') return field.value.split(/\s+/).every(word => text.includes(normalize(word)));
+      if (key === 'stage' && field.value === 'Early stage') return row.dataset.early === 'yes';
       if (key === 'receptor') return row.dataset.receptor!.split(' ').includes(field.value);
       return row.dataset[key] === field.value;
     });

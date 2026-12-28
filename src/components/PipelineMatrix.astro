@@ -1,0 +1,62 @@
+---
+import { pipelineMatrix, pipelineTargets, register } from '../data/pipeline-register';
+---
+<table aria-describedby="matrix-key" id="pipeline-matrix">
+  <caption>Programs by receptor <span>{register.length} records</span></caption>
+  <thead>
+    <tr>
+      <th scope="col">Stage · total</th>
+      {pipelineTargets.map(target => <th scope="col">{target}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {pipelineMatrix.map(group => (
+      <tr>
+        <th scope="row">
+          <a href={'/pipeline#' + group.id}>{group.label} <span>{group.records.length}</span></a>
+        </th>
+        {group.cells.map(cell => (
+          <td>
+            {cell.count ? (
+              <a href={cell.href} aria-label={`${cell.count} ${cell.count === 1 ? 'record' : 'records'}, ${cell.receptor}, ${group.label}`}
+                style={`--tint: ${Math.min(8 + cell.count * 4, 20)}%`}>
+                {cell.count}
+              </a>
+            ) : <span>–</span>}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p id="matrix-key">
+  Each stage total counts a record once. Dual targets appear in both columns.
+  Other includes broad or unspecified activity. A dash means no records.
+  Early stage includes preclinical work, Phase 1, Phase 1/2 and early cohorts.
+  Discontinued programs appear separately.
+</p>
+<noscript>Filters require JavaScript. Use the stage links to browse all records in each group.</noscript>
+<style>
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font: 600 1.35rem/1.4 var(--font-serif); margin-bottom: .65rem; }
+  caption span { float: right; font: 500 .8rem/2.3 var(--font-mono); color: var(--text-muted); }
+  tr { border-bottom: 1px solid var(--border); }
+  th, td { text-align: center; padding: 2px; }
+  th:first-child { width: 32%; text-align: left; }
+  thead th { padding-block: .45rem; color: var(--text-muted); font: 500 .78rem/1.4 var(--font-mono); }
+  a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
+  th a { justify-content: space-between; gap: .25rem; padding-right: .5rem; font-weight: 500; color: var(--text); }
+  td { color: var(--text-muted); }
+  td a { background: color-mix(in srgb, var(--accent) var(--tint), transparent); border-radius: .2rem; font-weight: 600; color: var(--text); }
+  td a:is(:hover,:focus-visible) { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+  p { margin-top: .75rem; color: var(--text-muted); font-size: .81rem; line-height: 1.55; }
+  @media (max-width: 27rem) {
+    table { width: calc(100% + 2rem); margin-inline: -1rem; }
+    th, td { padding: 1px; }
+    th:first-child { width: 6.85rem; font-size: .75rem; }
+    th a { padding-right: .2rem; }
+    thead th { font: 600 .68rem/1.5 system-ui, sans-serif; }
+    caption { font-size: 1.1rem; }
+    caption span { font-size: .72rem; }
+  }
+</style>
