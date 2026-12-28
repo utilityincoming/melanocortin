@@ -49,7 +49,12 @@ import { evidence } from '../data/evidence';
     and the standalone ClinicalTrials.gov records in the library. A paper can cover multiple trials.
     The tracker uses one entry per NCT number, so adding enrollment across rows can double-count people.
     “Posted results” means ClinicalTrials.gov has a results submission available to read.
-    A registry-only entry may have publications outside this collection. The CSV includes the full snapshot.</p>
+    A study without a linked paper may have publications outside this collection.</p>
+  <p>For selected <a href="/literature/trials?evidence=comparison#registrations">reporting notes</a>, we compared
+    the registry record with the study report or results tables. We searched Europe PMC by NCT number
+    and checked the population, outcome and time point before linking reports. A conference abstract or
+    sponsor announcement does not count as a primary trial paper. Differences from the current registry
+    record alone cannot establish when or why an endpoint changed. The CSV includes the full snapshot.</p>
   <p>Enrollment covers the registered study. A publication may report only a particular
     cohort, treatment period or analysis group. Funding comes from the paper or identified
     grant records. The lead sponsor manages the trial and may differ from its funders.

@@ -12,7 +12,7 @@
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
 import { clinicalLandmarks } from '../src/data/clinical-landmarks.mjs';
-import { publishedSourcePmids } from '../src/data/identifier-updates.mjs';
+import { publishedSourceDois, publishedSourcePmids } from '../src/data/identifier-updates.mjs';
 import { landmarks } from '../src/data/landmarks.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
@@ -20,6 +20,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { reportingNotes } = await import('../src/data/trial-reporting.ts');
 const { trials } = await import('../src/data/trial-tracker.ts');
 const { trialCases } = await import('../src/data/negative-trials.ts');
 const { evidenceGaps } = await import('../src/data/evidence-gaps.ts');
@@ -54,7 +55,7 @@ for (const r of references) {
     identifiers.set(id, r.key);
   }
   if (r.pmid && r.key !== 'pmid-' + r.pmid && publishedSourcePmids.get(r.key) !== r.pmid) fail(`${r.key}: key does not match PMID ${r.pmid}`);
-  if (!r.pmid && r.doi && !r.key.startsWith('doi-')) fail(`${r.key}: DOI-only record needs a doi- key`);
+  if (!r.pmid && r.doi && !r.key.startsWith('doi-') && publishedSourceDois.get(r.key) !== r.doi) fail(`${r.key}: DOI-only record needs a doi- key`);
   if (!r.pmid && !r.doi && !r.key.startsWith('src-')) fail(`${r.key}: unresolved record needs a src- key`);
   if (!/^(?:pmid-\d+|doi-[a-z0-9-]+-[0-9a-f]{6}|src-[a-z0-9-]+)$/.test(r.key)) fail(`${r.key}: malformed key`);
   if (!(r.grade in evidence)) fail(`${r.key}: grade ${r.grade} is not in the evidence union`);
@@ -69,6 +70,9 @@ for (const r of references) {
 }
 for (const [key, pmid] of publishedSourcePmids) {
   if (byKey.get(key)?.pmid !== pmid) fail(`${key}: published URL must still resolve to PMID ${pmid}`);
+}
+for (const [key, doi] of publishedSourceDois) {
+  if (byKey.get(key)?.doi !== doi) fail(`${key}: published URL must still resolve to DOI ${doi}`);
 }
 let citationCount = 0;
 for (const [path, list] of Object.entries(cited)) {
@@ -133,9 +137,9 @@ for (const r of references) {
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
   const file = `dist/literature/${r.key}/index.html`;
   if (statSync(file).size >= 90 * 1024) fail(`${file} is ${statSync(file).size} bytes (cap 90 KB)`);
-  if (publishedSourcePmids.has(r.key)) {
+  if (publishedSourceDois.has(r.key) || publishedSourcePmids.has(r.key)) {
     const links = new Set(nodes.map(el => attr(el, 'href')));
-    for (const url of [r.url, `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
+    for (const url of [r.url, r.pmid && `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
       r.doi && 'https://doi.org/' + r.doi, r.pmcid && `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/`]) {
       if (url && !links.has(url)) fail(`${r.key}: missing source link ${url}`);
     }
@@ -225,9 +229,15 @@ for (const slug of ligandCollections) {
 const trialCsv = readFileSync('dist/literature/trials.csv', 'utf8').trim().split(/\r?\n/).slice(1);
 if (!hub.includes(`href="${tracker}"`) || !sitemap.includes(`<loc>https://melanocortin.com${tracker}</loc>`) ||
     tracked.size !== trials.length || trialCsv.length !== trials.length) fail('Incomplete trial tracker or CSV');
+for (const id of reportingNotes.keys()) {
+  if (!tracked.has(id)) fail(`${id}: reporting note without a trial`);
+}
 for (const [index, t] of trials.entries()) {
+  if (t.reporting && !trialCsv[index]?.includes(t.reporting.text.replaceAll('"', '""')))
+    fail(`${t.id}: missing reporting note in export`);
   const links = tracked.get(t.id);
   const registry = registryUrl(t.id);
+  if (t.reporting?.report && !links?.has(t.reporting.report.url)) fail(`${t.id}: missing reporting source`);
   if (!trialCsv[index]?.startsWith(t.id + ',') || !links?.has(registry) || !links.has(t.source) ||
       links.has(registry + '?tab=results') !== t.posted ||
       !links.has('/literature/' + t.key + (t.paper ? '#landmark' : '')) ||

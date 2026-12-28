@@ -16,7 +16,7 @@ const groups = [
   ['both', 'Paper and posted results'],
   ['paper-only', 'Paper only'],
   ['results-only', 'Posted results only'],
-  ['neither', 'Neither linked'],
+  ['neither', 'No linked paper or posted results'],
 ] as const;
 const phases = [...new Set(trials.map(t => t.phase))].sort();
 const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort();
@@ -30,7 +30,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   <details class="guide">
     <summary>How to read enrollment, funding and results</summary>
     <p>Enrollment covers the full registration. Expand a trial to see the reported cohort, primary outcomes and sponsor.
-      A sponsor manages a trial and may differ from the funder. “Posted results only” means the registry has results and our library has no matched paper. “Paper only” means we link a paper and the registry has no posted results. Check the registry for current recruitment information.</p>
+      A sponsor manages a trial and may differ from the funder. These categories count primary trial papers and tabulated registry results. We list abstracts and sponsor reports separately. “Posted results only” means the registry has results and our library has no matched paper. “Paper only” means we link a paper and the registry has no posted results. Check the registry for current recruitment information.</p>
     <Takeaways heading="Coverage and evidence" items={[
       ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
       ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
@@ -67,8 +67,9 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
               <option value={value}>{label} ({trials.filter(t => coverage(t) === value).length})</option>
             ))}
           </optgroup>
+          <option value="comparison">With reporting notes</option>
           <option value="published">Linked publication</option>
-          <option value="registry">Registry only in library</option>
+          <option value="registry">No linked trial paper</option>
           <option value="posted">Results posted</option>
           <option value="unposted">No posted results</option>
         </select>
@@ -79,7 +80,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   <div id="trial-list">
     {trials.map(t => (
       <section id={t.id} data-program={t.program?.id} data-phase={t.phase} data-status={t.status}
-        data-evidence={`${t.paper ? 'published' : 'registry'} ${t.posted ? 'posted' : 'unposted'} ${coverage(t)}`}
+        data-evidence={`${t.paper ? 'published' : 'registry'} ${t.posted ? 'posted' : 'unposted'} ${coverage(t)} ${t.reporting ? 'comparison' : ''}`}
         data-title={referenceByKey.get(t.key)?.title}>
         <div class="line meta">
           <a href={`#${t.id}`}>{t.id}</a>
@@ -90,11 +91,17 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
         <h3>{t.drug} · {t.label}</h3>
         <p>{t.population} · {t.enrollment} {t.estimated ? 'planned' : 'enrolled'}</p>
         <details>
-          <summary>Outcomes, sponsor and funding</summary>
+          <summary>{t.reporting?.heading ?? 'Outcomes, sponsor and funding'}</summary>
+          {t.reporting && (
+            <div class="comparison">
+              <p>{t.reporting.text}</p>
+              {t.reporting.report && <a href={t.reporting.report.url}>{t.reporting.report.label}</a>}
+            </div>
+          )}
           <dl>
-            <dt>Primary outcomes</dt><dd>{t.endpoint}</dd>
+            <dt>Registered primary outcomes</dt><dd>{t.endpoint}</dd>
             <dt>Lead sponsor</dt><dd>{t.sponsor}</dd>
-            <dt>Reported funding</dt><dd>{t.paper?.funding ?? 'No linked publication in this collection. Funding cannot be inferred from the sponsor alone.'}</dd>
+            <dt>Reported funding</dt><dd>{t.paper?.funding ?? 'No linked primary trial paper in this collection. Funding cannot be inferred from the sponsor alone.'}</dd>
             {t.paper && <><dt>Published cohort</dt><dd>{t.paper.cohort}</dd></>}
             {t.program && <><dt>Program stage</dt><dd><a href={`/pipeline#${t.program.id}`}>{t.program.stage} · {t.program.indication}</a></dd></>}
           </dl>
@@ -106,7 +113,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
           {t.posted ? (
             <span><a data-study-source={t.source === registryUrl(t.id) + '?tab=results' || undefined}
               href={registryUrl(t.id) + '?tab=results'}>Posted results</a></span>
-          ) : <span>No posted results</span>}
+          ) : <span>No registry results posted</span>}
         </div>
         <a class="back" href="#registrations">Back to trial list</a>
       </section>
@@ -180,6 +187,8 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
 <style>
   #trial-list { scroll-margin-top: 8rem; }
   .back { display: inline-block; margin-top: .75rem; font-size: .82rem; }
+  .comparison { margin-block: .85rem; padding-left: 1rem; border-left: 3px solid var(--accent); }
+  .comparison a { display: inline-block; margin-top: .5rem; }
   .example { font-size: .96rem; }
   .guide { margin-block: 1rem; }
   form, section { border: 1px solid var(--border); padding: clamp(.9rem, 3vw, 1.4rem); border-radius: .6rem; }
