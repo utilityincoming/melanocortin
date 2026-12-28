@@ -23,7 +23,7 @@ export interface Cell {
   otherPmids?: number[]; // additional sources listed for the same curated record
   nM?: number; // concentration as reported in the linked source
   lowerLimit?: boolean; // original concentration is reported as greater than this limit
-  panel?: 'kumar-2009' | 'conde-frieboes-2012'; // comparable human Ki assay panels only
+  panel?: keyof typeof panelLabels; // comparable human Ki assay panels only
   note?: string;
   competition?: boolean; // IC50 of radioligand displacement where identified
   chemblActivity?: number; // secondary cross-check of the curated measurement
@@ -61,14 +61,22 @@ export function missingAttributes(id: string, rid: ReceptorId) {
   };
 }
 
+// Møller et al., Table 1. Calculate ratios from the reported means before rounding.
+function alphaMshKi(nM: number, sem: number, experiments: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return { p, display: p.toFixed(2), nM, param: 'pKi', action: A, pmid: 26459134,
+    panel: 'moller-2015', verifiedPrimary: true,
+    note: `Mean Kᵢ ± SEM: ${nM} ± ${sem} nM (${experiments} independent experiments).` };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
     cells: {
-      MC1R: { p: 8.4, display: '8.4', param: 'pIC50', action: A, pmid: 12007532 },
-      MC3R: { p: 8.2, display: '8.0–8.4', param: 'pKi', action: A, species: 'uncertain', pmid: 10358030, otherPmids: [10493100], note: 'The curated range includes a rat-receptor study; the receptor species for each endpoint could not be resolved.' },
-      MC4R: { p: 7.7, display: '7.4–8.0', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306], note: 'Curated range cites studies using rat and human MC4R.' },
-      MC5R: { p: 6.9, display: '6.9', param: 'pKd', action: A, pmid: 12007532 },
+      MC1R: alphaMshKi(1.5, 0.4, 18),
+      MC3R: alphaMshKi(46, 5, 9),
+      MC4R: alphaMshKi(10.16, 3.4, 3),
+      MC5R: alphaMshKi(150, 30, 7),
     },
   },
   {
@@ -185,13 +193,19 @@ export const bindingExport = 'https://www.guidetopharmacology.org/DATA/interacti
 export const ligandEvidenceUrl = (id: string) =>
   `https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=${ligandIds[id]}`;
 
-const panelAssays = {
+export const panelLabels = {
+  'kumar-2009': 'Kumar · 2009',
+  'conde-frieboes-2012': 'Conde-Frieboes · 2012',
+  'moller-2015': 'Møller · 2015',
+};
+export const panelAssays: Record<keyof typeof panelLabels, string> = {
+  'moller-2015': 'Competition with labeled NDP-α-MSH in BHK570 membranes expressing human receptors, with receptor-specific buffers (Table 1).',
   'kumar-2009': 'Radioligand binding in CHO-K1 cells expressing human receptors (Table 1).',
   'conde-frieboes-2012': 'Radioligand displacement at human receptors. ChEMBL corroborates the curated values. Incubation times differed across receptors.',
 };
 
 export const activityUrl = (id: number) => `https://www.ebi.ac.uk/chembl/api/data/activity/${id}.json`;
-export const assayNote = (cell: Cell) => cell.note ?? (cell.panel ? panelAssays[cell.panel] : undefined);
+export const assayNote = (cell: Cell) => [cell.panel && panelAssays[cell.panel], cell.note].filter(Boolean).join(' ') || undefined;
 export const measurementType = (cell: Cell) => cell.apparent ? 'Apparent inhibition constant' : cell.param !== 'pIC50' ? 'Binding affinity' :
   cell.competition ? 'Binding inhibition' : 'IC₅₀ assay not specified';
 export const receptorSpecies = (cell: Cell) => ({
@@ -228,6 +242,8 @@ export const bindingRefs: Record<number, string> = {
   2535874: "Al-Obeidi F et al. Design of potent linear alpha-melanotropin 4-10 analogues modified in positions 5 and 10. J Med Chem (1989).",
   9819197: "Rosenfeld RD et al. Biochemical, biophysical, and pharmacological characterization of bacterially expressed human agouti-related protein. Biochemistry (1998).",
   9299416: "Fong TM et al. ART (protein product of agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun (1997).",
+  31100979: "Sharma S et al. Current Mechanistic and Pharmacodynamic Understanding of Melanocortin-4 Receptor Activation. Molecules (2019).",
+  26459134: "Møller CL et al. Melanocortin agonists stimulate lipolysis in human adipose tissue explants but not in adipocytes. BMC Res Notes (2015).",
   33684608: "Yeo GSH et al. The melanocortin pathway and energy homeostasis: From discovery to obesity therapy. Mol Metab (2021).",
   36291616: "Yuan XC, Tao YX. Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin. Biomolecules (2022).",
   33470098: "Ericson MD et al. Discovery of Molecular Interactions of the Human Melanocortin-4 Receptor (hMC4R) Asp189 (D189) Amino Acid with the Endogenous G-Protein-Coupled Receptor (GPCR) Antagonist Agouti-Related Protein (AGRP) Provides Insights to AGRP's Inverse Agonist Pharmacology at the hMC4R. ACS Chem Neurosci (2021).",

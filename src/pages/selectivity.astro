@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Where do these numbers come from?',
-    a: 'The binding matrix records data from the IUPHAR/BPS Guide to PHARMACOLOGY and selected primary measurements. It records receptor species, assay metric, and citations for each value.',
+    a: 'The binding matrix records data from the IUPHAR/BPS Guide to PHARMACOLOGY and selected research papers and reviews. It records receptor species, assay metric, and citations for each value.',
   },
 ];
 
@@ -94,7 +94,7 @@ const datasetLd = {
           <strong class="font-mono">{l.windowDisplay}</strong>
         </button>
       ))}
-      <a class="quiet my-3 inline-block text-sm sv-interactive" href={`?compare=${matched.map(l => l.id).join(',')}#assay-records`}>Inspect both studies ↓</a>
+      <a class="quiet my-3 inline-block text-sm sv-interactive" href={`?compare=${matched.map(l => l.id).join(',')}#assay-records`}>Inspect all matched studies ↓</a>
       <h2 class="mt-4 font-serif text-xl font-semibold">Profiles without a matched panel</h2>
       <div class="mt-2 flex flex-wrap gap-2">
         <noscript>
@@ -200,7 +200,7 @@ const datasetLd = {
         The assay records are based on the{' '}
         <strong class="text-[var(--text)]">IUPHAR/BPS Guide to PHARMACOLOGY</strong>{' '}
         (Harding SD, et al. <span class="italic">Nucleic Acids Res.</span>
-        2024;52:D1438–D1449) and selected primary reports. For assay details and citations, see the{' '}
+        2024;52:D1438–D1449) and selected research papers and reviews. For assay details and citations, see the{' '}
         <a href="/binding-matrix" class="quiet">binding matrix</a>.
         This is an educational resource, not medical advice — see the{' '}
         <a href="/about" class="quiet">editorial standards</a>.

@@ -195,6 +195,8 @@ const sources: Record<string, Grade> = {
   '19646498': 'mechanism',
   '9819197': 'mechanism',
   '9299416': 'mechanism',
+  '31100979': 'review',
+  '26459134': 'mechanism',
   '33684608': 'review',
   '36291616': 'review',
   '33470098': 'mechanism',
