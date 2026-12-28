@@ -589,10 +589,10 @@ try {
   assert.equal(await plain.locator('main a[href="/literature/view/mc4r"]').count(), 1);
   const research = plain.getByRole('navigation', { name: 'Related research', exact: true });
   const suggestion = research.getByRole('link').first();
-  const destination = await suggestion.getAttribute('href');
-  assert.match(destination, /^\/literature\/(pmid|src|doi)-/);
+  const relatedDestination = await suggestion.getAttribute('href');
+  assert.match(relatedDestination, /^\/literature\/(pmid|src|doi)-/);
   await suggestion.click();
-  await plain.waitForURL(new URL(destination, base).href);
+  await plain.waitForURL(new URL(relatedDestination, base).href);
   assert.ok(await research.isVisible());
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
   assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
