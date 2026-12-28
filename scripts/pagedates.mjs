@@ -49,6 +49,8 @@ if (shallow === 'true') {
 
 // Reviewed site-wide edits whose shared date is genuine (full SHA → evidence).
 const MASS_EDITS = {
+  ae39f9646c1c70135a7fa4dbf4a72a7c0c235a85:
+    '#271 changed the summaries, citation labels and metadata of 304 literature records.',
   '10c44eca5664f4217af4d98a2694918f9b083623':
     '#266 added reciprocal links between the pathway collections and evidence comparisons.',
   f4378703d90ad6f3172e1ee69ed83b2cc54e8a79:
@@ -211,13 +213,13 @@ async function collapse() {
   for (const r of same) byCommit.set(r.hash, (byCommit.get(r.hash) ?? 0) + 1);
   const big = [...byCommit].filter(([, n]) => n / rows.length >= COMMIT_SHARE).sort((a, b) => b[1] - a[1]);
   // Squash merges rewrite the commit ID. Recognize only this exact template
-  // transition, with no other page edits. All 304 visible ledes changed.
+  // transition, with no other page edits. All 24 collections gained follow-up readings.
   for (const [hash] of big) {
     if (MASS_EDITS[hash] || !/^[0-9a-f]{40}$/.test(hash)) continue;
     const diff = execFileSync('git', ['diff-tree', '--no-commit-id', '--raw', '--no-abbrev', '-r', hash, '--', 'src/pages'],
       { cwd: ROOT, encoding: 'utf8' }).trim();
-    if (diff === ':100644 100644 78f55d0797fba2b912cb8d64c994e89967bc5b41 2e60d6a5993f6bad9adbc5f40fc0fbb330bdb9c5 M\tsrc/pages/literature/[key].astro')
-      MASS_EDITS[hash] = 'Source-specific record summaries, citation labels and metadata.';
+    if (diff === ':100644 100644 18ed3d1a7d4c2e62b14d3feef15c3973b1c09a2a 7550884ad2cf84f92611c32bfe5a20d5c5e7e5c7 M\tsrc/pages/literature/view/[slug].astro')
+      MASS_EDITS[hash] = 'Question-led reading paths across 24 literature collections.';
   }
   const unreviewed = big.filter(([h]) => !MASS_EDITS[h]);
   const label = (h) => (/^[0-9a-f]{40}$/.test(h) ? execSync(`git log -1 --format="%h %s" ${h}`, { cwd: ROOT }).toString().trim() : h);
