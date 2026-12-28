@@ -519,6 +519,9 @@ try {
       `https://www.ebi.ac.uk/chembl/api/data/activity/${activity}.json`);
   }
   assert.match(await page.locator('#cell-agrp-MC5R').getAttribute('data-note'), /87–132/);
+  await open('/literature/pmid-23790489');
+  const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
+  assert.match(await excerpt.textContent(), /MC1R · Kᵢ 2.6 nM · Receptor species unresolved · Secondary report/);
   await open('/binding-matrix?provenance=secondary');
   assert.equal(await measurements.count(), 1);
   assert.equal(await measurements.getAttribute('id'), 'cell-asip-MC1R');

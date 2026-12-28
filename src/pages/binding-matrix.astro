@@ -221,8 +221,10 @@ const datasetLd = {
                   <span class="na measurement">{gap['data-note'] ? <a href="#asip-evidence">No verified Kᴅ</a> : missingRecord}</span>
                 </td>;
               }
+              const verification = c.verifiedPrimary ? 'Primary measurement' : c.secondaryReport ? 'Secondary report' : 'Curated record';
               return (
-                <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}>
+                <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}
+                  data-citation-text={`${row.name} at ${rid} · ${measurementLabel(c)} ${concentration(c)} · ${receptorSpecies(c)} · ${verification}.`}>
                   <div class="measurement">
                   <span class={c.action === 'agonist' ? 'pv' : 'pv antax'}>
                     {c.param} {c.display}
@@ -232,7 +234,7 @@ const datasetLd = {
                   ))}
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
-                  <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : c.secondaryReport ? 'Secondary report' : 'Curated record'}</span>
+                  <span class="nm">{verification}</span>
                   {c.panel && <span class="nm">{c.panel === 'kumar-2009' ? 'Kumar · 2009' : 'Conde-Frieboes · 2012'}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}
