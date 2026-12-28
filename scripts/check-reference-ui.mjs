@@ -675,7 +675,11 @@ try {
       const area = points.slice(1).reduce((sum, row, i) => sum + (Number(row[3]) + Number(points[i][3])) / 20, 0);
       assert.equal(area.toFixed(1), points[0][8]);
     }
-    assert.equal(csv.split('\r\n').length, dose ? 244 : 10);
+    if (!dose) {
+      assert.match(csv, /"Bremelanotide","MC4R","pKi","7.61"/);
+      assert.doesNotMatch(csv, /"Bremelanotide","MC5R"/);
+    }
+    assert.equal(csv.split('\r\n').length, dose ? 244 : 9);
     await page.locator('#study input[name=min]').fill('999');
     await page.locator('#study input[name=min]').press('Tab');
     assert.equal(await page.locator(table + ' tbody tr:visible').count(), 0);
