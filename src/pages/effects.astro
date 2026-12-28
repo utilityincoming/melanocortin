@@ -9,7 +9,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'Why do melanocortin peptides cause nausea?',
-    a: 'Nausea is largely an MC4R effect in the brain — the same receptor that curbs appetite, pushed past the useful range. It is driven by the concentration peak, which is why a fast injection is worse than a slow-release form, and why it tends to ease with repeat dosing.',
+    a: 'Bremelanotide trials documented nausea, especially after the first dose. The trials do not establish whether increased fullness or a peak drug concentration caused it.',
   },
   {
     q: 'Why do melanotan and PT-141 darken your skin?',
@@ -23,10 +23,10 @@ const faqs = [
 ---
 
 <PageLayout
-  title="Why melanocortin agonists make you queasy and tan"
+  title="Nausea and pigmentation with melanocortin agonists"
   kicker="The trade-off"
   description="Melanocortin agonists are drugs that activate one or more receptor subtypes and can produce effects outside the intended tissue."
-  thread="The system's unity, felt as side effects — nausea and tanning are not flaws but one signal reaching more receptors than you aimed at."
+  thread="What can a drug label tell us about a side effect, and where does the explanation remain uncertain?"
   updated="2026"
   about={[
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
@@ -40,35 +40,28 @@ const faqs = [
   ]} />
 
   <p>
-    Nausea and a creeping tan are the two things people notice on almost any
-    melanocortin agonist — the approved agents, and the unapproved "research
-    peptides" alike. They feel like bugs. They are really the system doing exactly
-    what it does, just in tissues you weren't aiming at. Both trace directly to
-    the <a href="/receptors">receptors</a>, and once you see the mechanism, the
-    awkward commercial history of these compounds stops being a mystery.
+    A drug can change skin pigmentation and cause nausea in the same patient.
+    Researchers have traced the pigmentation response to a receptor on skin cells.
+    The evidence for what triggers nausea is less direct.<Cite n={1} /><Cite n={3} />
   </p>
 
-  <h2>The nausea: a central MC4R effect</h2>
+  <h2 id="section-the-nausea-a-central-mc4r-effect">What do the trials tell us about nausea?</h2>
   <p>
-    The <a href="/receptors/mc4r">MC4R</a> in your brain is the appetite brake:
-    when α-MSH switches it on, you feel full and stop eating.<Cite n={2} /> Push that
-    same circuitry harder than a meal ever would, and "full" tips into "queasy."
-    Nausea is, in effect, appetite suppression turned up past the useful range —
-    which is why it is a signature of MC4R-active agents rather than a quirk of any
-    one of them. In bremelanotide's trials, 40% of patients reported nausea, 13%
-    needed anti-emetics, and 8% stopped treatment over it.<Cite n={1} />
+    In phase 3 trials, 40% of participants taking bremelanotide reported nausea,
+    13% received medicine for it and 8% stopped treatment because of it.
+    Nausea was more common after the first dose than after later doses.<Cite n={1} />
   </p>
   <p>
-    Crucially, it is driven by the <em>peak</em>, not just the dose. An agent
-    administered as a single subcutaneous bolus reaches its high-water mark in the
-    blood within about an hour — a steep spike that hits the receptors hard and
-    fast. The body adapts: most patients found the nausea eased by their second
-    dose.<Cite n={1} /> This is also why <em>how</em> a melanocortin is delivered
-    matters as much as how much. Afamelanotide avoids the spike entirely by using
-    a controlled-release implant that meters the peptide out over weeks rather than
-    minutes.<Cite n={4} /> A crude bolus maximizes the peak — and the queasiness;
-    a slow-release vehicle shaves it down. Compare the routes in the{' '}
-    <a href="/dose-curve">interactive dose–peak model</a>.
+    <a href="/receptors/mc4r">MC4R</a> helps regulate appetite.<Cite n={2} />{' '}
+    That role alone cannot tell us whether feeling full and feeling nauseated
+    share a mechanism, or whether peak blood concentrations predict nausea.
+  </p>
+  <p>
+    Even a controlled-release implant produces a peak. In 12 healthy adults,
+    the median time to peak afamelanotide concentration was 36 hours.
+    In nine participants, the last measurable concentration was at 96 hours.<Cite n={5} />{' '}
+    The <a href="/dose-curve">dose–peak model</a> illustrates how delivery can
+    change the concentration curve. It cannot predict who will feel sick.
   </p>
 
   <h2>The tan: an MC1R / eumelanin effect</h2>
@@ -92,25 +85,13 @@ const faqs = [
     unwanted depending entirely on what you were treating.
   </p>
 
-  <h2>Why the field swings between "wildly potent" and "underperforms"</h2>
+  <h2 id="section-why-the-field-swings-between-wildly-potent-and-underperforms">How should we compare the two drugs?</h2>
   <p>
-    Put those two effects together and you have the central problem of melanocortin
-    molecular design: a narrow therapeutic window. The unregulated peptides sold online
-    are <em>wildly potent</em> precisely because they are non-selective and
-    self-dosed — strong effects, and strong nausea and pigmentation to match, with
-    no quality control. The approved agents, dosed conservatively to pass trials,
-    can still carry enough of these effects to <em>underperform</em> in the market:
-    bremelanotide was an injection taken before sex with a 40% nausea rate and a
-    risk of darkening your skin, and it sold accordingly.<Cite n={1} />
-  </p>
-  <p>
-    That tension is also why the science has so much room to grow. The biology is
-    proven and the targets are validated; the unsolved engineering problem is{' '}
-    <strong>precision</strong> — selective agonists that hit one receptor and not
-    the other four, and smarter delivery that widens the window between effect and
-    side effect. That is exactly where the <a href="/therapeutics">therapeutic
-    frontier</a> is moving: receptor-selective and <a href="/biased-agonism">biased agonists</a>, and oral or
-    controlled-release formulations built to lose the spike.
+    The FDA approved afamelanotide for adults with erythropoietic protoporphyria
+    and a history of phototoxic reactions.<Cite n={4} /> Its label lists nausea
+    in 19% of implant recipients and 14% of vehicle recipients through six months.<Cite n={5} />{' '}
+    Comparing these figures with the bremelanotide trials cannot isolate the
+    effect of the delivery method. The drugs and study populations also differed.
   </p>
 
   <div class="aside-note not-prose">

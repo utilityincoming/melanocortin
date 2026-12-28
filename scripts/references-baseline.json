@@ -1317,6 +1317,15 @@
    "year": "2019",
    "url": "https://accp1.org/Members/ACCP1/5Publications_and_News/FDA-Approves-SCENESSE-Implant-Erythropoietic-Protoporphyria.aspx",
    "key": "src-fda-approves-scenesse-implant-erythropoietic-protoporphyria-2019"
+  },
+  {
+   "n": 5,
+   "authors": "US FDA.",
+   "title": "SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.",
+   "source": "FDA label (NDA 210797) — mechanism and indication.",
+   "year": "2019",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+   "key": "src-scenesse-afamelanotide-implant-prescribing-information-2019"
   }
  ],
  "/epp": [
@@ -1754,6 +1763,15 @@
    "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
+  },
+  {
+   "n": 5,
+   "authors": "Palatin Technologies.",
+   "title": "Palatin announces MC4R agonist bremelanotide co-administered with GLP-1/GIP tirzepatide meets primary endpoint in Phase 2 obesity study.",
+   "source": "Company announcement of the BMT-801 topline results.",
+   "year": "2025",
+   "url": "https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/",
+   "key": "src-palatin-announces-mc4r-agonist-bremelanotide-co-2025"
   }
  ],
  "/hypothalamic-obesity": [
@@ -1792,6 +1810,24 @@
    "year": "2026",
    "url": "https://ir.rhythmtx.com/news-releases/news-release-details/rhythm-pharmaceuticals-announces-fda-approval-imcivreer-1",
    "key": "src-fda-approval-imcivree-setmelanotide-acquired-hypothalamic-2026"
+  },
+  {
+   "n": 5,
+   "authors": "US FDA.",
+   "title": "Setmelanotide for acquired hypothalamic obesity.",
+   "source": "Supplement approval letter, NDA 213793/S-009.",
+   "year": "2026",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf",
+   "key": "src-setmelanotide-acquired-hypothalamic-obesity-2026"
+  },
+  {
+   "n": 6,
+   "authors": "TRANSCEND investigators.",
+   "title": "Setmelanotide for the treatment of acquired hypothalamic obesity.",
+   "source": "N Engl J Med — the Phase 3 TRANSCEND trial: −16.5% BMI on setmelanotide vs +3.3% on placebo at 52 weeks (N=120). PMID 42418774.",
+   "year": "2026",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2512275",
+   "key": "pmid-42418774"
   }
  ],
  "/infantile-spasms": [
@@ -3940,6 +3976,24 @@
    "year": "2026",
    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213793Orig1s009ltr.pdf",
    "key": "src-setmelanotide-acquired-hypothalamic-obesity-2026"
+  },
+  {
+   "n": 9,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
+  },
+  {
+   "n": 10,
+   "authors": "Palatin Technologies.",
+   "title": "Palatin announces MC4R agonist bremelanotide co-administered with GLP-1/GIP tirzepatide meets primary endpoint in Phase 2 obesity study.",
+   "source": "Company announcement of the BMT-801 topline results.",
+   "year": "2025",
+   "url": "https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/",
+   "key": "src-palatin-announces-mc4r-agonist-bremelanotide-co-2025"
   }
  ],
  "/sexual-function": [
