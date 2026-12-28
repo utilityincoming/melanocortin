@@ -67,7 +67,7 @@ Keys: `pmid-<id>` when there is a PMID; otherwise `doi-<slug>-<sha1-6>` from the
 lowercased DOI; otherwise `src-` plus the PMCID, NCT or NBK number, or the
 first six title words and the year. A key never changes once published.
 
-When adding a verified PMID or DOI to an existing src- record, retain the original key and URL. The 38 published key-to-PMID pairs in `src/data/identifier-updates.mjs` preserve the URLs independently of the current bibliography. Pin DOI-only matches in `publishedSourceDois` after confirming the full record and title. Keep the original update date for each batch when documenting later batches. The guard rejects duplicate PMIDs, PMCIDs and case-insensitive DOIs, and checks that each enriched record still links to its original source and every identifier.
+When adding a verified PMID or DOI to an existing record, retain the original key and URL. The 38 published key-to-PMID pairs in `src/data/identifier-updates.mjs` preserve the URLs independently of the current bibliography. Pin verified DOI matches in `publishedSourceDois` after confirming the full record and title. Keep the original update date for each batch when documenting later batches. The guard rejects duplicate PMIDs, PMCIDs and case-insensitive DOIs, and checks that each enriched record still links to its original source and every identifier.
 
 Look up journals by PMCID or title in Europe PMC, compare title, first author, journal and year, then add confirmed identifiers and remove the unresolved reason. For StatPearls, match the NCBI Bookshelf accession against the core MED record, including its indexed title, authors and year. Export these chapters as BibTeX incollection entries.
 
@@ -83,7 +83,7 @@ trial registry record or PubMed Central article.
 2. Append `{ key, ...citation text }` to `cited['/your-page']` in `citations.ts`. Never insert in the middle: positions are the page's `[N]`.
 3. Run `npm run build`. The guard fails until the record, the page and the snapshot agree. When a page's list legitimately changes, regenerate the snapshot from the new build and review the diff of `scripts/references-baseline.json` in the pull request.
 
-4. Run `npm run verify:bibliography` with network access. On bibliography changes CI checks all records carrying a PMID, PMCID or DOI against Europe PMC, with Crossref as a fallback for DOI-only works. The check retries transient failures and stops on unresolved or mismatched records. Rerun after an outage. The static build remains offline.
+4. Run `npm run verify:bibliography` with network access. On bibliography changes CI checks all records carrying a PMID, PMCID or DOI against Europe PMC, with Crossref as a fallback for DOI-only works. For abstract OR07-06 (PMC12545094), Europe PMC omits the DOI. The verifier checks the Crossref title including the meeting code and publication year before comparing the DOI. The check retries transient failures and stops on unresolved or mismatched records. Rerun after an outage. The static build remains offline.
 
 Compare the returned title, journal and publication year with the paper before changing metadata. Document any indexing exception next to the check. If a key changes, redirect the former literature URL in `vercel.json` and record material corrections in `src/pages/corrections.astro`. Review the claim and study design separately. Sponsor disclosures and trial registries require manual checks.
 
