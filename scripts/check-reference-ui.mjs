@@ -570,7 +570,7 @@ try {
     await page.locator('#study button[type=reset]').click();
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
-  const pathwaySlugs = ['pigmentation', 'energy-homeostasis'];
+  const pathwaySlugs = ['pigmentation', 'energy-homeostasis', 'adrenal-steroidogenesis', 'inflammation'];
   for (const slug of [...pathwaySlugs, 'alpha-msh', 'beta-msh', 'gamma-msh', 'asip', 'pomc', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
     const facet = pathwaySlugs.includes(slug) ? 'pathway' : 'ligand';
     await open('/literature/view/' + slug);
