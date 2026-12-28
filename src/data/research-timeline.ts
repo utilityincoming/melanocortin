@@ -1,4 +1,5 @@
-import { references } from './references';
+import { referenceByKey } from './references';
+import { cited } from './citations';
 
 export const tracks = ['Discovery', 'Human genetics', 'Clinical trial', 'Regulatory decision'] as const;
 
@@ -61,8 +62,12 @@ const entries: Entry[] = [
     'The US approval extended MC4R-directed treatment to a form of obesity that can follow damage to the hypothalamus, including injury during treatment for a brain tumor.'],
 ];
 
+// Use the graded citation URL, which can differ from the record’s DOI link.
+const sources = Object.values(cited).flat();
+
 export const milestones = entries.map(([key, track, title, summary]) => {
-  const record = references.find(r => r.key === key);
-  if (!record?.url) throw new Error(`Missing timeline source for ${key}`);
-  return { key, track, title, summary, year: record.year, url: record.url };
+  const record = referenceByKey.get(key);
+  const source = sources.find(c => c.key === key);
+  if (!record || !source) throw new Error(`Missing timeline source for ${key}`);
+  return { key, track, title, summary, year: record.year, url: source.url };
 }).sort((a, b) => a.year - b.year);

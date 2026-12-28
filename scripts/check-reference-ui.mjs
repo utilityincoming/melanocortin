@@ -587,7 +587,7 @@ try {
   for (const track of ['Discovery', 'Human genetics', 'Regulatory decision', 'Clinical trial']) {
     await page.selectOption('#track', track);
     assert.ok(await visibleEvents.count() > 0);
-    assert.equal(await visibleEvents.locator(`xpath=self::*[@data-track="${track}"]`).count(), await visibleEvents.count());
+    assert.equal(await page.locator(`.history li[data-track="${track}"]:visible`).count(), await visibleEvents.count());
   }
   await page.locator('.key-takeaways a[href="#pmid-6777774"]').click();
   await page.locator('#pmid-6777774').waitFor();
