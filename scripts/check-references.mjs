@@ -16,6 +16,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
 import { attr, descendants, pages } from './rendered-html.mjs';
 
+const { relatedResearch } = await import('../src/lib/related-research.ts');
 const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
@@ -98,6 +99,22 @@ for (const r of references) {
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
   const file = `dist/literature/${r.key}/index.html`;
   if (statSync(file).size >= 90 * 1024) fail(`${file} is ${statSync(file).size} bytes (cap 90 KB)`);
+  const related = nodes.filter(el => attr(el, 'data-related-record') !== undefined)
+    .map(el => (attr(el, 'href') ?? '').replace(/^\/literature\//, ''));
+  const expected = relatedResearch(r.key).map(item => item.record.key);
+  if (!related.length || related.length > 3 || new Set(related).size !== related.length ||
+      JSON.stringify(related) !== JSON.stringify(expected)) fail(`${r.key}: incorrect related research links`);
+  for (const key of related) {
+    const peer = byKey.get(key);
+    if (!peer || key === r.key || key === landmarks.get(r.key)?.next) {
+      fail(`${r.key}: invalid or repeated suggestion ${key}`);
+      continue;
+    }
+    const tagged = ['receptors', 'compounds', 'indications'].some(field =>
+      r[field]?.some(tag => peer[field]?.includes(tag)));
+    if (!tagged && !citedBy.get(r.key)?.some(path => citations[path].includes(key)))
+      fail(`${r.key}: no shared topic or citing article with ${key}`);
+  }
   const listed = nodes.filter((el) => attr(el, 'data-citing-page') !== undefined).map((el) => attr(el, 'data-citing-page'));
   if (JSON.stringify(listed) !== JSON.stringify(citedBy.get(r.key))) fail(`/literature/${r.key}: "Cited on" lists ${listed.length} pages, store has ${citedBy.get(r.key)?.length}`);
   for (const el of nodes.filter((n) => attr(n, 'data-excerpt') !== undefined)) {

@@ -1,0 +1,23 @@
+---
+import { relatedResearch } from '../../lib/related-research';
+import { kindName, recordPath } from '../../lib/literature-pages';
+
+interface Props { recordKey: string }
+const items = relatedResearch(Astro.props.recordKey);
+---
+
+{items.length > 0 && (
+  <nav aria-labelledby="related-research" class="mt-10 border-t border-[var(--border)]">
+    <h2 id="related-research">Related research</h2>
+    <ul class="!list-none divide-y divide-[var(--border)] !pl-0">
+      {items.map(({record, reason}) => (
+        <li class="py-3 [overflow-wrap:anywhere]">
+          <a data-related-record href={recordPath(record.key)}>{record.title}</a>
+          <span class="mt-1 block text-sm text-[var(--text-muted)]">
+            {kindName(record)} · {record.year} · {reason}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
