@@ -69,9 +69,10 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
       {ligandCollections.filter(id => id !== view.slug).map(id => (
         <a href={`/literature/view/${id}`}>{ligandNames[id]}</a>
       ))}
+      <a href="#records">Jump to records</a>
     </nav>
   )}
-  {!timeline && !pathway && <a class="text-sm" href="#records">Jump to records</a>}
+  {!timeline && !pathway && !view.filter.ligand && <a class="text-sm" href="#records">Jump to records</a>}
   <Takeaways heading="Where to start" items={reading} />
   <section aria-labelledby="next-question" class="my-8 border-l-2 border-[var(--accent)] pl-5">
     <h2 id="next-question" class="!mt-0 !text-xl">{next.question}</h2>
