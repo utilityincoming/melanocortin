@@ -9,7 +9,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'Is there a cream that gives you a real tan without the sun?',
-    a: 'Not yet — not one you can buy. A real tan means your own cells building brown eumelanin, and that has been done topically in the lab: forskolin darkened pale mice, and small-molecule SIK inhibitors darkened human skin samples. But neither has become an approved or marketed product, and no over-the-counter cream has been shown to switch on genuine melanin in human skin. The tanning lotions on shelves today do something completely different.',
+    a: 'Researchers increased pigmentation in mice with forskolin and in human skin samples with SIK inhibitors. These experiments cannot establish that a cream safely increases melanin in people. DHA self-tanners color the outer skin by a chemical reaction.',
   },
   {
     q: 'So how do fake-tan lotions and mousses work, then?',
@@ -17,19 +17,19 @@ const faqs = [
   },
   {
     q: 'Does a DHA fake tan protect me from the sun?',
-    a: 'Treat it as no protection. The brown color sits in dead surface skin and offers at most a trivial, short-lived sun factor — nothing like the DNA-shielding power of real eumelanin — and it does nothing to the living cells where UV damage happens. Some research even suggests the DHA reaction can generate free radicals in skin, more so under UV. Keep using normal sun protection. This page is education, not medical advice.',
+    a: 'Do not rely on the color from DHA for sun protection. Look for a separate sunscreen label and follow its directions.',
   },
   {
     q: 'What is a SIK inhibitor and why does it matter for tanning?',
-    a: 'SIK (salt-inducible kinase) is an enzyme that normally holds back MITF, the master switch for pigment genes. Block SIK and you release that switch, so the cell makes melanin — the same end point UV reaches, but triggered chemically. In 2017 a Harvard/MGH team engineered SIK inhibitors able to penetrate human skin and showed they darkened human skin samples topically. It is the most convincing proof so far that a true topical tan is possible, but it is still a laboratory result.',
+    a: 'Salt-inducible kinases help regulate pigment genes. Inhibiting these enzymes increased pigmentation in human skin samples in the laboratory. The experiment did not measure protection from sunburn in people.',
   },
   {
     q: 'Can I just rub melanotan on my skin instead of injecting it?',
-    a: 'No — a melanotan cream will not tan you. Melanotan is a peptide, a fairly large molecule that does not cross intact skin in any useful amount, which is exactly why the gray-market product is injected or sprayed into the nose to reach the bloodstream. A topical peptide tanner would have to solve the skin-barrier problem the small-molecule approaches were specifically built for.',
+    a: 'The studies reviewed here do not establish a safe or effective way to use topical melanotan. Results for small molecules such as SIK inhibitors cannot be applied to a different compound.',
   },
   {
     q: 'Why does topical tanning work in mice but not yet in a human product?',
-    a: 'Mostly the barrier. Human epidermis is far less permeable than mouse skin, so a compound that darkens a mouse may never reach the pigment cells in a person. That is the wall the forskolin work ran into and the wall the SIK-inhibitor work was designed to climb — getting an active molecule through the stratum corneum at a dose that works, safely and evenly, is the hard part.',
+    a: 'A compound must reach the pigment cells in human skin. Researchers also need to test how consistently a formulation works and whether repeated use causes harm. Mouse studies alone cannot answer those questions.',
   },
 ];
 ---
@@ -54,93 +54,43 @@ const faqs = [
   ]} />
 
   <p>
-    "A tan from a bottle, no sun required" is one of the oldest promises in
-    cosmetics — and it hides a genuine scientific split. There are two entirely
-    different ways to make skin look darker without UV, and they share almost
-    nothing. One <em>stains</em> the dead surface of your skin a browned color.
-    The other actually persuades your living pigment cells to build real melanin —
-    the same thing the sun does, reached chemically instead. The first you can buy
-    today; the second is one of the more interesting frontiers in pigment biology.
-    This page separates them, and explains why the harder one has stayed in the lab.
-    It is education, not medical advice or a product recommendation.
+    A DHA self-tanner colors the outer layer of skin.<Cite n={6} /> In a
+    different approach, researchers stimulated pigment production in human
+    skin samples.<Cite n={2} /> Both can produce visible color. How much
+    protection that color offers against ultraviolet light is a separate question.
   </p>
 
   <h2>Two meanings of "a tan in a cream"</h2>
   <p>
-    A real suntan is pigment cells (melanocytes) responding to a signal — UV light
-    switches on <a href="/receptors/mc1r">MC1R</a>, which raises the messenger
-    cyclic AMP and pushes the cell to make brown-black <em>eumelanin</em>, the
-    pigment that shields DNA.<Cite n={3} /> Any "topical tan" is judged against that.
-    The two routes to a darker look are:
-  </p>
-  <ul>
-    <li>
-      <strong>A stain on dead skin</strong> — self-tan lotions, mousses and sprays.
-      These color the dead, outermost skin layer with a brown dye. No pigment cell
-      is involved, nothing is signaled, and it fades as the surface sheds.
-    </li>
-    <li>
-      <strong>A switch for real pigment</strong> — experimental creams that act on
-      your own melanocytes, turning on genuine eumelanin from the outside. This is
-      the one with real photoprotective potential, and the one that is still
-      experimental.
-    </li>
-  </ul>
-  <p>
-    They look superficially similar in a mirror and could not be more different
-    underneath. Confusing them is where most of the marketing — and most of the
-    misplaced hope about "safe tanning" — comes from.
+    After UV exposure, signals from nearby skin cells can activate{' '}
+    <a href="/receptors/mc1r">MC1R</a> on melanocytes. This raises cyclic AMP
+    inside the cells and promotes production of brown-black eumelanin.<Cite n={3} />{' '}
+    Researchers have explored ways to trigger pigment production downstream
+    of the receptor without UV exposure.<Cite n={1} /><Cite n={2} />
   </p>
 
   <h2>What today's fake tan actually does</h2>
   <p>
-    The self-tanner in every pharmacy works through one ingredient:{' '}
-    <strong>dihydroxyacetone (DHA)</strong>, a small sugar. When you rub it on, it
+    Many self-tanners contain a small sugar called{' '}
+    <strong>dihydroxyacetone (DHA)</strong>. When applied to skin, it
     reacts with amino acids in the proteins of your <em>stratum corneum</em> — the
     dead, flattened cells at the very surface — in a <em>Maillard reaction</em>, the
     same non-enzymatic browning chemistry that colors a seared steak or a slice of
     toast. The products are brown pigments called <em>melanoidins</em>.<Cite n={6} />
   </p>
   <p>
-    Three consequences follow, and they define what a fake tan is and isn't:
-  </p>
-  <ul>
-    <li>
-      <strong>It is on dead cells, not in living ones.</strong> The color lives in
-      the surface layer that is already on its way off your body, so it fades over
-      roughly three to seven days as those cells slough — no melanocyte ever
-      participates.
-    </li>
-    <li>
-      <strong>It is not melanin.</strong> Melanoidins are a different class of
-      molecule, built by a chemical reaction rather than by a cell's pigment
-      machinery, so none of melanin's biology comes with them.
-    </li>
-    <li>
-      <strong>It does not protect you.</strong> A DHA tan offers at best a trivial,
-      short-lived sun factor and nothing resembling eumelanin's DNA protection, and
-      the reaction may even generate free radicals in skin, more so under UV.<Cite n={7} />{' '}
-      The one real safety benefit of self-tanner is indirect: it can replace the
-      urge to bake in UV in the first place. Normal sun protection still applies.
-    </li>
-  </ul>
-  <p>
-    So a fake tan is a cosmetic surface stain — useful, mostly safe, and completely
-    unrelated to the melanocortin pigment system this site is built around. The
-    interesting science is the other route.
+    As surface cells shed, the color fades.<Cite n={6} /> Do not rely on this
+    color for sun protection. Laboratory experiments have also measured free
+    radicals after UV exposure in DHA-treated skin.<Cite n={7} /> Those measurements
+    alone cannot tell us how often users experience skin damage.
   </p>
 
   <h2>The real goal: switching on your own melanin, from the outside</h2>
   <p>
-    The genuinely hard, genuinely valuable idea is a topical agent that reaches your
-    melanocytes and tells them to make eumelanin without any UV. Why bother, when
-    injected <a href="/melanotan">melanotan</a> already does something similar? Two
-    reasons. A cream avoids a needle and an unregulated peptide of unknown quality.
-    And more importantly, the pigment it would build is the <em>protective</em>{' '}
-    kind — the landmark trials of the injected medical analogue showed melanocortin
-    tanning cuts UV-induced DNA damage markers substantially — so a real topical tan
-    is as much a skin-cancer-prevention idea as a cosmetic one.<Cite n={4} /> The
-    biology is sound; the delivery is the wall.
+    A study of <a href="/afamelanotide">afamelanotide</a> found fewer markers
+    of UV damage, including thymine dimers in skin cells, after treatment
+    with the peptide.<Cite n={4} /> The researchers did not test a topical
+    tanning cream or measure whether participants developed fewer skin cancers.
   </p>
 
   <h3>Forskolin: the proof of concept in mice</h3>
@@ -175,67 +125,30 @@ const faqs = [
     specifically to penetrate the human skin barrier. Applied topically, the
     compounds induced pigment in MC1R-deficient mice <em>and</em> darkened intact
     human skin samples, depositing eumelanin near the surface in a pattern
-    resembling a UV tan.<Cite n={2} /> This is the strongest evidence to date that a
-    true topical tan is achievable in human skin. The honest caveat is equally
-    important: these were laboratory and skin-explant studies, not a tested consumer
-    product, and a great deal of safety and efficacy work stands between that result
-    and anything you could put on your face — deliberately switching on the pigment
-    machinery across large areas of real skin is not a step to take lightly.
+    resembling a UV tan.<Cite n={2} /> The human samples were studied outside the body.
+    The experiment leaves open how well the compounds would work with repeated use in people.
   </p>
 
-  <h2>Why "just use a melanotan cream" doesn't work</h2>
+  <h2 id="section-why-just-use-a-melanotan-cream-doesn-t-work">What about topical melanotan?</h2>
   <p>
-    A reasonable question: if injected melanotan tans people, why not formulate it
-    as a lotion and skip the whole barrier problem? Because the barrier <em>is</em>{' '}
-    the problem. Melanotan and the natural hormone α-MSH are <strong>peptides</strong> —
-    relatively large, water-loving molecules that do not cross intact skin in any
-    useful amount. That is precisely why gray-market melanotan is injected or
-    sprayed into the nose: to get into the bloodstream and reach the receptor from
-    the inside.<Cite n={8} /> A peptide rubbed on the skin mostly sits on top of it. The
-    small-molecule approaches above — forskolin, and especially the skin-penetrating
-    SIK inhibitors — exist because the molecule has to be small and lipophilic
-    enough to make the crossing a peptide never will.
+    The SIK inhibitors tested on human skin samples were small molecules.<Cite n={2} />{' '}
+    <a href="/melanotan">Melanotan II</a> is a peptide.<Cite n={8} /> The SIK
+    experiment cannot establish whether a cream containing this peptide would
+    reach melanocytes or be safe to use. The FDA has warned a seller about
+    marketing Melanotan II as an unapproved drug.<Cite n={10} />
   </p>
 
-  <h2>A note on tanning pills — a different thing again</h2>
+  <h2 id="section-a-note-on-tanning-pills-a-different-thing-again">How do tanning pills differ?</h2>
   <p>
-    People searching for topical tanning often land on <em>tanning pills</em>, so
-    it is worth drawing the line clearly: these are <strong>ingested</strong>, not
-    applied to the skin, and they are a separate category from everything above.
-    Two kinds circulate:
-  </p>
-  <ul>
-    <li>
-      <strong>Carotenoid colorants</strong> — high-dose <em>canthaxanthin</em> (and
-      β-carotene) pills that tint the skin orange-brown by depositing pigment in
-      fat and skin, not by making melanin. Canthaxanthin is approved only as a
-      food color in small amounts; its use in tanning pills is <em>not</em>{' '}
-      approved, and at tanning doses it has been linked to crystal deposits in the
-      retina (canthaxanthin retinopathy), among other harms. The route it took is
-      telling — an application to approve it as a tanning agent was withdrawn once
-      the eye findings emerged.<Cite n={9} />
-    </li>
-    <li>
-      <strong>Oral "melanin" supplements</strong> — tablets built on patented
-      melanin extracts (sold under ingredient names such as Melaline®/Melatine®,
-      derived from wool) and marketed to help you tan or slow graying hair. These
-      are food supplements, not medicines; independent clinical evidence for the
-      tanning claim is thin, and the premise is mechanistically doubtful, since
-      eating melanin does not simply route it into your own pigment cells. Their own
-      labels still say to keep using sun protection.
-    </li>
-  </ul>
-  <p>
-    Neither is "topical," neither builds a protective eumelanin tan the way the
-    experimental skin agents aim to, and the carotenoid route carries real
-    documented risk. They are included here only to clear up a common search-box
-    confusion between creams, pills and the injected{' '}
-    <a href="/melanotan">melanotan</a> route.
+    Some tanning pills contain canthaxanthin, a color additive that can
+    accumulate in the skin after ingestion. The FDA has not approved it for
+    tanning. Reported adverse effects include deposits of crystals in the
+    retina, the light-sensitive tissue at the back of the eye.<Cite n={9} />
   </p>
 
   <div tabindex="0" role="region" aria-label="Comparison table" class="not-prose my-8 overflow-x-auto">
     <table class="w-full border-collapse text-sm">
-      <caption class="sr-only">A note on tanning pills — a different thing again</caption>
+      <caption class="sr-only">Evidence for topical tanning approaches</caption>
       <thead>
         <tr class="border-b-2 border-[var(--border)] text-left align-bottom">
           <th scope="col" class="py-2 pr-4 font-semibold text-[var(--text)]">Approach</th>
@@ -251,7 +164,7 @@ const faqs = [
           <td class="py-2 pr-4 text-[var(--text-muted)]">Browns dead surface proteins (Maillard reaction)</td>
           <td class="py-2 pr-4 text-[var(--text-muted)]">No — a surface stain</td>
           <td class="py-2 pr-4 text-[var(--text-muted)]">No (trivial at most)</td>
-          <td class="py-2 text-[var(--text-muted)]">On sale everywhere</td>
+          <td class="py-2 text-[var(--text-muted)]">Cosmetic self-tanner</td>
         </tr>
         <tr class="border-b border-[var(--border)]">
           <td class="py-2 pr-4 text-[var(--text)]">Topical forskolin</td>
@@ -264,15 +177,15 @@ const faqs = [
           <td class="py-2 pr-4 text-[var(--text)]">Topical SIK inhibitor</td>
           <td class="py-2 pr-4 text-[var(--text-muted)]">Releases MITF, the pigment master switch</td>
           <td class="py-2 pr-4 text-[var(--text-muted)]">Yes</td>
-          <td class="py-2 pr-4 text-[var(--text-muted)]">Expected (eumelanin)</td>
-          <td class="py-2 text-[var(--text-muted)]">Human skin samples; not a product</td>
+          <td class="py-2 pr-4 text-[var(--text-muted)]">Unproven in people</td>
+          <td class="py-2 text-[var(--text-muted)]">Human skin samples</td>
         </tr>
         <tr>
           <td class="py-2 pr-4 text-[var(--text)]">Topical melanotan / α-MSH</td>
           <td class="py-2 pr-4 text-[var(--text-muted)]">Peptide agonist of MC1R</td>
-          <td class="py-2 pr-4 text-[var(--text-muted)]">In principle</td>
-          <td class="py-2 pr-4 text-[var(--text-muted)]">In principle</td>
-          <td class="py-2 text-[var(--text-muted)]">Doesn't cross skin — ineffective topically</td>
+          <td class="py-2 pr-4 text-[var(--text-muted)]">Unproven in people</td>
+          <td class="py-2 pr-4 text-[var(--text-muted)]">Unproven in people</td>
+          <td class="py-2 text-[var(--text-muted)]">Topical efficacy unestablished</td>
         </tr>
       </tbody>
     </table>
@@ -280,18 +193,11 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on topical tanning agents?</h2>
   <p>
-    If you want darker skin today without UV, the only real option is a DHA
-    self-tanner — and it is a cosmetic surface stain, not a tan, with no meaningful
-    sun protection and no connection to your pigment cells. The genuine prize, a
-    cream that switches on your own protective eumelanin, is real science and has
-    been demonstrated in human skin samples through the melanocortin/cAMP pathway —
-    but it remains a laboratory result, not a product on a shelf. The gap between
-    the two is almost entirely about the skin barrier and about proving such a
-    thing safe. Until that gap is closed, the elegant truth stands: the switch for a
-    real tan exists in your skin, and we can now reach it from the outside in the
-    lab — but not yet, and not safely, from a bottle. For the injected route and its
-    documented risks, see the <a href="/melanotan">melanotan explainer</a>; for the
-    pigment switch itself, <a href="/receptors/mc1r">MC1R</a>.
+    DHA produces a temporary surface color.<Cite n={6} /> Topical forskolin
+    increased pigmentation and reduced UV injury in mice.<Cite n={1} /> SIK
+    inhibitors increased pigmentation in human skin samples.<Cite n={2} /> Neither
+    experiment established that a topical treatment prevents skin cancer in people.
+    For the underlying biology, see <a href="/receptors/mc1r">MC1R</a>.
   </p>
 
   <div class="aside-note not-prose">

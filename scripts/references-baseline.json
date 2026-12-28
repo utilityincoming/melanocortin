@@ -120,6 +120,51 @@
    "year": "2015",
    "url": "https://pubmed.ncbi.nlm.nih.gov/26132941/",
    "key": "pmid-26132941"
+  },
+  {
+   "n": 6,
+   "authors": "Hadley ME, Dorr RT.",
+   "title": "Melanocortin peptide therapeutics: historical milestones, clinical studies and commercialization.",
+   "source": "Peptides. 27(4):921–30.",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16412534/",
+   "key": "pmid-16412534"
+  },
+  {
+   "n": 7,
+   "authors": "Baral KC, Choi KY.",
+   "title": "Barriers and strategies for oral peptide and protein therapeutics delivery: update on clinical advances.",
+   "source": "Pharmaceutics. 17(4):397.",
+   "year": "2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030352/",
+   "key": "src-pmc12030352"
+  },
+  {
+   "n": 8,
+   "authors": "Ogasawara A, Ogawa K, Ide R, et al.",
+   "title": "Results from a first-in-human study of dersimelagon, an investigational oral selective MC1R agonist.",
+   "source": "Eur J Clin Pharmacol. 79(6):801–13.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37060458/",
+   "key": "pmid-37060458"
+  },
+  {
+   "n": 9,
+   "authors": "US Food & Drug Administration.",
+   "title": "Warning letter: melanopharmacy.com (ref. 610314) — Melanotan II marketed as an unapproved new drug.",
+   "source": "Regulatory action.",
+   "year": "2020",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/melanopharmacycom-610314-09022020",
+   "key": "src-warning-letter-melanopharmacy-com-ref-610314-2020"
+  },
+  {
+   "n": 10,
+   "authors": "Swope VB, Abdel-Malek ZA.",
+   "title": "MC1R: front and center in the bright side of dark eumelanin and DNA repair.",
+   "source": "Int J Mol Sci. 19(9):2667.",
+   "year": "2018",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30205559/",
+   "key": "pmid-30205559"
   }
  ],
  "/agrp": [
@@ -4766,6 +4811,15 @@
    "year": "2024",
    "url": "https://www.fda.gov/cosmetics/cosmetic-products/tanning-pills",
    "key": "src-tanning-pills-canthaxanthin-is-not-approved-2024"
+  },
+  {
+   "n": 10,
+   "authors": "US Food & Drug Administration.",
+   "title": "Warning letter: melanopharmacy.com (ref. 610314) — Melanotan II marketed as an unapproved new drug.",
+   "source": "Regulatory action.",
+   "year": "2020",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/melanopharmacycom-610314-09022020",
+   "key": "src-warning-letter-melanopharmacy-com-ref-610314-2020"
   }
  ],
  "/ulcerative-colitis": [

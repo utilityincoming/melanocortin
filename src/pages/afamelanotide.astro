@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'Is afamelanotide the same as Melanotan?',
-    a: 'It shares the same origin. Afamelanotide began as "Melanotan-I," an α-MSH analogue developed from melanocortin research, and it is the regulated, approved medicine that lineage produced. That makes it the legitimate counterpart to Melanotan II — the unapproved gray-market tanning peptide — rather than the same thing sold two ways.',
+    a: 'Melanotan I is an earlier name for afamelanotide. Melanotan II is a different peptide. The US approval covers the Scenesse implant for adults with a history of phototoxic reactions from EPP.',
   },
 ];
 ---
@@ -57,12 +57,10 @@ const faqs = [
   ]} />
 
   <p>
-    Afamelanotide — sold as <strong>Scenesse</strong> — is the clearest therapeutic use
-    of the melanocortin pigment system: a drug that treats a light-sensitivity disease
-    by building a protective tan on purpose. It is a synthetic, sturdier copy of{' '}
-    <a href="/alpha-msh">α-MSH</a>, and it works by doing deliberately what sunlight
-    normally does by accident — switching on <a href="/receptors/mc1r">MC1R</a> to make
-    dark, shielding pigment.<Cite n={1} />
+    Afamelanotide (<strong>Scenesse</strong>) is an implant that can help adults with
+    EPP spend more time in sunlight without pain.<Cite n={5} /> The peptide mimics{' '}
+    <a href="/alpha-msh">α-MSH</a> and activates <a href="/receptors/mc1r">MC1R</a>,
+    increasing production of the pigment eumelanin.<Cite n={1} />
   </p>
 
   <h2>The disease it treats</h2>
@@ -73,44 +71,24 @@ const faqs = [
     often structure their whole lives around avoiding light.<Cite n={3} />
   </p>
 
-  <h2>What "sturdier" actually means</h2>
+  <h2 id="section-what-sturdier-actually-means">How does afamelanotide differ from α-MSH?</h2>
   <p>
-    Sturdier is not a figure of speech here. It is two amino acids out of thirteen.
-  </p>
-  <p>
-    α-MSH and afamelanotide are both <strong>tridecapeptides</strong> — thirteen-residue
-    chains, acetylated at one end and amidated at the other. Read them side by side and they
-    are the same molecule everywhere except positions 4 and 7.
+    Both peptides contain thirteen amino acids. Afamelanotide has norleucine
+    in place of methionine at position 4 and D-phenylalanine in place of
+    L-phenylalanine at position 7.<Cite n={1} /><Cite n={6} />
   </p>
 
   <Figure
-    caption="Two of thirteen positions differ. Norleucine at position 4 removes the sulfur that oxidises; D-phenylalanine at position 7 changes the spatial arrangement of the peptide."
+    caption="Norleucine lacks the sulfur atom in methionine. At position 7 the two forms of phenylalanine differ in spatial arrangement."
     sourceCount={2}
-    source="Sequences: FDA label NDA 210797; Hruby et al., PMID 2535874. CAS 75921-69-6."
+    source="FDA prescribing information for Scenesse and the review of melanocortin peptide development (references 1 and 6)."
   >
     <SequenceComparison />
   </Figure>
 
-  <p>
-    At position 4, methionine is swapped for <strong>norleucine</strong>. Methionine carries a
-    sulfur atom in its side chain, and sulfur is the peptide's soft spot — it oxidises readily,
-    and an oxidised α-MSH is a weakened one. Norleucine is the same length and very nearly the
-    same shape, with the sulfur simply gone: a plain hydrocarbon side chain that has nothing
-    left to attack.
-  </p>
-  <p>
-    At position 7, L-phenylalanine is replaced by its mirror image,{' '}
-    <strong>D-phenylalanine</strong>. The change can affect how enzymes recognize the
-    peptide. Both α-MSH and afamelanotide also have an acetyl group at one end and
-    an amide at the other.<Cite n={1} />
-  </p>
-  <p>
-    That minimalism is easy to miss, and it matters for a reason that has nothing to do with
-    chemistry.
-  </p>
 
   <Figure
-    caption="The chain is assembled backwards from how it reads, one identical cycle per residue. The two engineered substitutions enter at cycles 10 and 7."
+    caption="Reading from position 13 back to position 1 places the two substitutions at steps 7 and 10 in this schematic."
     sourceCount={1}
     source="Schematic of synthesis structure only — no reagents, conditions or procedure. Sequence per FDA label NDA 210797."
   >
@@ -118,19 +96,10 @@ const faqs = [
   </Figure>
 
   <p>
-    Peptides of this length are built one residue at a time on a solid support, in a repeating
-    cycle that does not change from step to step. The chain grows backwards relative to how the
-    sequence is written, so the residue numbered 13 goes on first and the two substituted
-    positions arrive at cycles 10 and 7. Neither is difficult chemistry. Making a superpotent,
-    protease-resistant α-MSH analogue takes reaching for a different bottle twice in a run of
-    thirteen.
-  </p>
-  <p>
-    This is worth stating plainly, because it explains the shape of the whole field. What
-    separated afamelanotide from the peptides sold alongside it was never synthesis. It was
-    years of clinical trials, a manufacturing standard, and a regulator willing to look at the
-    results — none of which the <a href="/melanotan">gray-market branch of the same lineage</a>{' '}
-    ever attempted.
+    The sequence identifies the peptide. The clinical evidence applies to a
+    particular formulation. Researchers tested an implant against placebo in adults
+    with EPP.<Cite n={5} /> The FDA label describes how the implant releases
+    afamelanotide and which patients it is intended for.<Cite n={1} />
   </p>
 
   <h2>How does afamelanotide work?</h2>
@@ -141,7 +110,9 @@ const faqs = [
   <p>
     In two randomized trials, participants with EPP recorded the time they spent in
     direct sunlight without pain. In both trials, the afamelanotide group reported
-    more pain-free time than the placebo group.<Cite n={5} />
+    more pain-free time than the placebo group. In the US trial, the median
+    cumulative time over six months was 69.4 hours with afamelanotide and
+    40.8 hours with placebo.<Cite n={5} />
   </p>
   <p>
     The FDA approved it on <strong>October 8, 2019</strong> to increase pain-free light
@@ -152,6 +123,14 @@ const faqs = [
     <strong>December 22, 2014</strong>, for the prevention of phototoxicity in adults
     with EPP. It did so under “exceptional circumstances,” because comprehensive data on
     efficacy and safety under normal conditions of use could not be provided.<Cite n={4} />
+  </p>
+
+  <h3>What precautions still apply?</h3>
+  <p>
+    The US prescribing information advises continuing sun and light protection
+    during treatment. Afamelanotide can darken freckles and existing moles.
+    The label recommends a full-body skin examination twice a year to check
+    for new or changing pigmented lesions.<Cite n={1} />
   </p>
 
   <PigmentOnDemand />
@@ -172,12 +151,9 @@ const faqs = [
   </Figure>
 
   <p>
-    <a href="/receptors/mc1r">MC1R</a> is a G-protein-coupled receptor: seven helices threaded
-    through the cell membrane, with its binding pocket facing outward. Afamelanotide docks into
-    that outward-facing pocket and stays there. Nothing about the drug crosses into the cell.
-    What crosses is a message — cyclic AMP, the cell's own second messenger — and everything
-    downstream of it, the kinases, the transcription factors, the pigment enzymes, is machinery
-    the melanocyte already owns. The drug does not do the work. It gives the instruction.
+    When afamelanotide binds <a href="/receptors/mc1r">MC1R</a> on a melanocyte,
+    it activates a signaling pathway that raises cyclic AMP inside the cell.
+    This intracellular signal promotes eumelanin production.<Cite n={1} /><Cite n={10} />
   </p>
   <p>
     The biodegradable implant releases the peptide as the polymer breaks down.
@@ -188,15 +164,13 @@ const faqs = [
 
   <h2>Why not just a pill?</h2>
   <p>
-    The implant is the most-questioned thing about afamelanotide, and the answer is physical
-    rather than commercial. A peptide this size cannot be swallowed to any useful effect. The
-    digestive tract is built to dismantle proteins, and a thirteen-residue chain arriving in the
-    gut is not a drug — it is lunch. Even setting digestion aside, moving from the intestine into
-    the bloodstream means crossing cell membranes, and afamelanotide is poorly equipped for it.
+    The implant delivers afamelanotide under the skin.<Cite n={1} /> An oral
+    formulation would face two barriers. Digestive enzymes can break peptides
+    down, and intact peptides often cross the intestinal lining poorly.<Cite n={7} />
   </p>
 
   <Figure
-    caption="Size is the barrier you can picture. Polarity is the one that actually decides — a molecule of identical size but no charge would cross without trouble."
+    caption="Size, charge and polarity can all influence how readily a molecule crosses a membrane. The arrows illustrate passive diffusion."
     sourceCount={2}
     source="Masses: ChemSpider CAS 75921-69-6; Sato et al., J Med Chem 2024;67:21729. Diameters are equivalent-sphere estimates derived from molar mass, not measurements."
   >
@@ -204,39 +178,25 @@ const faqs = [
   </Figure>
 
   <p>
-    It is tempting to explain this by size alone — a bowling ball will not fit through a keyhole
-    — and size is genuinely part of it. Afamelanotide is roughly two and a half times the mass of
-    a typical oral drug, and stretched into an extended chain it is about as long as a cell
-    membrane is thick. But the size picture is only half right, and the missing half is the more
-    interesting one. A greasy molecule of exactly the same size would slip across without
-    difficulty. What actually stops afamelanotide is <strong>polarity</strong>: a dozen or so
-    backbone N–H groups and a net positive charge, each of them clinging to water. Dragging that
-    shell of water into the oily interior of a membrane costs far more energy than the crossing is
-    worth, so the molecule stays put.
+    Polar groups interact with water. Moving them into the fatty interior of a
+    membrane costs energy, which can limit passive absorption even when a
+    peptide survives digestion.<Cite n={7} /> See the guide to{' '}
+    <a href="/oral-peptides">oral peptide delivery</a>.
   </p>
   <p>
-    Which is exactly why <a href="/dersimelagon">dersimelagon</a> exists. It targets the same
-    receptor and drives the same pigment response, but it is not a peptide at all — it is a small,
-    non-peptidic molecule designed from the outset to survive the gut and cross membranes, and it
-    is taken by mouth. The two drugs are a clean illustration of a trade every peptide therapeutic
-    faces: peptides copy the body's own signals with great precision and pay for it at the border,
-    while small molecules cross freely and have to earn their selectivity the hard way.
-  </p>
-  <p>
-    Afamelanotide got there first, and the implant is the price of arriving as a peptide.
+    Researchers tested a different way to reach MC1R in a first-in-human study
+    of <a href="/dersimelagon">dersimelagon</a>, a small molecule taken by
+    mouth.<Cite n={8} /> The study did not compare it directly with Scenesse.
   </p>
 
   <h2>The Melanotan connection</h2>
   <p>
-    Afamelanotide is also the answer to a common confusion. It began life as{' '}
-    <strong>"Melanotan-I,"</strong> one of the α-MSH analogues that came out of early
-    melanocortin research into synthetic tanning agents. Afamelanotide is the branch of
-    that work that was carried all the way through trials to approval — the regulated
-    medicine the lineage produced. The <a href="/melanotan">gray-market tanning peptide
-    Melanotan II</a> is the other, unapproved branch. They are relatives, not the same
-    product, and the difference between them is exactly the difference between a tested,
-    approved drug and an unregulated one. See <a href="/pt-141-vs-melanotan">PT-141 vs
-    Melanotan</a> for how tangled this family tree gets.
+    <strong>Melanotan I</strong> is an earlier name for afamelanotide.<Cite n={6} />{' '}
+    The FDA approval covers Scenesse for adults with a history of phototoxic
+    reactions from EPP.<Cite n={1} /> The FDA separately warned a seller about
+    marketing <a href="/melanotan">Melanotan II</a>, a different peptide,
+    as an unapproved drug.<Cite n={9} /> See{' '}
+    <a href="/pt-141-vs-melanotan">PT-141 vs Melanotan</a> for the naming history.
   </p>
 
   <h2>Bottom line: where does the evidence stand on afamelanotide?</h2>
