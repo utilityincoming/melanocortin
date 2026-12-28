@@ -3711,6 +3711,15 @@
    "year": "2015",
    "url": "https://pubmed.ncbi.nlm.nih.gov/26347708/",
    "key": "pmid-26347708"
+  },
+  {
+   "n": 11,
+   "authors": "Ollmann MM, Wilson BD, Yang YK, et al.",
+   "title": "Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.",
+   "source": "Science. 278(5335):135–138.",
+   "year": "1997",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9311920/",
+   "key": "pmid-9311920"
   }
  ],
  "/receptors": [
@@ -4256,6 +4265,15 @@
    "year": "2024",
    "url": "https://pubmed.ncbi.nlm.nih.gov/38929804/",
    "key": "pmid-38929804"
+  },
+  {
+   "n": 8,
+   "authors": "Krude H, et al.",
+   "title": "Severe early-onset obesity, adrenal insufficiency and red hair pigmentation caused by POMC mutations.",
+   "source": "Nat Genet",
+   "year": "1998",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9620771/",
+   "key": "pmid-9620771"
   }
  ],
  "/resomelagon": [
@@ -5375,6 +5393,15 @@
    "year": "2019",
    "url": "https://www.drugs.com/history/scenesse.html",
    "key": "src-scenesse-afamelanotide-fda-approval-history-2019"
+  },
+  {
+   "n": 6,
+   "authors": "US Food & Drug Administration.",
+   "title": "Warning letter: melanopharmacy.com (ref. 610314) — Melanotan II marketed as an unapproved new drug.",
+   "source": "Regulatory action.",
+   "year": "2020",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/melanopharmacycom-610314-09022020",
+   "key": "src-warning-letter-melanopharmacy-com-ref-610314-2020"
   }
  ],
  "/x-linked-protoporphyria": [
