@@ -33,6 +33,7 @@
     "check:a11y": "node scripts/audit-site.mjs --axe",
     "check:references": "node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs",
     "verify:bibliography": "node --use-env-proxy --import ./scripts/ts-resolve.mjs scripts/verify-bibliography.mjs",
+    "verify:notices": "node --use-env-proxy scripts/verify-notices.mjs",
     "check:links-external": "node --import ./scripts/ts-resolve.mjs scripts/check-links-external.mjs"
   },
   "dependencies": {

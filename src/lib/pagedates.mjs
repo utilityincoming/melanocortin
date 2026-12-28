@@ -24,6 +24,7 @@
 // Everything is wrapped so a missing git history degrades gracefully.
 
 import { doiUpdateDate, publishedSourceDois, publishedSourcePmids, identifierUpdateDate } from '../data/identifier-updates.mjs';
+import { corrections } from '../data/publication-notices.mjs';
 import { landmarks } from '../data/landmarks.mjs';
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -245,6 +246,7 @@ export function recordedLastmod(pathname) {
   const record = key.slice('/literature/'.length);
   if (publishedSourceDois.has(record) && (!date || doiUpdateDate > date)) date = doiUpdateDate;
   if (publishedSourcePmids.has(record) && (!date || identifierUpdateDate > date)) date = identifierUpdateDate;
+  if (corrections.some(c => c.key === record) && (!date || date < '2026-12-27')) date = '2026-12-27';
   const note = landmarks.get(record);
   return note && (!date || note.modified > date) ? note.modified : date;
 }

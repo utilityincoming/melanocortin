@@ -1,0 +1,39 @@
+name: Publication notices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test notice classification
+        run: node --test scripts/verify-notices.test.mjs
+      - name: Check Europe PMC
+        id: check
+        run: |
+          status=0
+          node scripts/verify-notices.mjs || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Scientific alert
+        if: steps.check.outputs.status == '10' || steps.check.outputs.status == '30'
+        run: |
+          echo "::error title=Scientific alert::Review the notices listed in the run summary."
+          exit 1
+      - name: Technical failure
+        if: "!cancelled() && steps.check.outputs.status != '0' && steps.check.outputs.status != '10'"
+        run: |
+          echo "::error title=Technical failure::Screening incomplete. Check the logs and rerun."
+          exit 1
