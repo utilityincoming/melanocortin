@@ -49,6 +49,8 @@ if (shallow === 'true') {
 
 // Reviewed site-wide edits whose shared date is genuine (full SHA → evidence).
 const MASS_EDITS = {
+  a5af4b6dd6c96fb9b1193154a57089e1a6fbc326:
+    '#275 moved Jump to records into the ligand navigation for accessible target spacing in the shared collection template.',
   ae39f9646c1c70135a7fa4dbf4a72a7c0c235a85:
     '#271 changed the summaries, citation labels and metadata of 304 literature records.',
   '10c44eca5664f4217af4d98a2694918f9b083623':
