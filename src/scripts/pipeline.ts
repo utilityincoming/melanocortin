@@ -8,15 +8,21 @@ const output = form.querySelector('[role=status]')!;
 const download = form.querySelector<HTMLButtonElement>('#download-programs')!;
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const records = rows.map(row => ({
-  row, text: normalize((row.dataset.trials ?? '') + ' ' + [...row.querySelectorAll('.drug, .use, .meta, .finding, [data-study-source], time')]
+  row, citations: [...row.querySelectorAll<HTMLElement>('[data-source-type]')],
+  text: normalize((row.dataset.trials ?? '') + ' ' + [...row.querySelectorAll('.drug, .use, .meta, .finding, [data-study-source], time')]
     .map(el => el.textContent).join(' ')),
 }));
 function filter() {
   let count = 0;
-  for (const { row, text } of records) {
+  const selected = fields.find(field => field.dataset.viewParam === 'evidence')?.value;
+  for (const { row, citations, text } of records) {
+    for (const citation of citations) {
+      citation.toggleAttribute('data-match', !!selected && citation.dataset.sourceType === selected);
+    }
     row.hidden = !fields.every(field => {
       const key = field.dataset.viewParam!;
       if (!field.value) return true;
+      if (key === 'evidence') return citations.some(c => c.dataset.sourceType === field.value);
       if (key === 'q') return field.value.split(/\s+/).every(word => text.includes(normalize(word)));
       if (key === 'stage' && field.value === 'Early stage') return row.dataset.early === 'yes';
       if (key === 'receptor') return row.dataset.receptor!.split(' ').includes(field.value);
@@ -71,14 +77,15 @@ window.addEventListener('hashchange', restore);
 download.addEventListener('click', () => {
   const vintage = form.dataset.vintage!;
   const exported = new Date().toISOString();
-  const data = [['Snapshot', 'Exported UTC', 'Program', 'Indication', 'Target', 'Sponsor', 'Stage', 'Status', 'First approval', 'Finding', 'Event date', 'Event', 'Sources', 'Record']];
+  const data = [['Snapshot', 'Exported UTC', 'Program', 'Indication', 'Target', 'Sponsor', 'Stage', 'Status', 'First approval', 'Finding', 'Event date', 'Event', 'Sources', 'Record', 'Source types (in source order)']];
   for (const row of rows.filter(row => !row.hidden)) {
     const read = (selector: string) => row.querySelector(selector)?.textContent?.trim() ?? '';
     const d = row.dataset;
     const sources = [...row.querySelectorAll<HTMLAnchorElement>('[data-study-source]')].map(a => a.href);
+    const types = [...row.querySelectorAll<HTMLElement>('[data-source-type]')].map(c => c.dataset.sourceName);
     data.push([vintage, exported, read('.drug'), read('.use'), read('.target'), d.sponsor!, d.stage!, d.status!, d.approved ?? '',
       read('.finding'), d.event ?? '', d.milestone ?? '',
-      sources.join(' | '), 'https://melanocortin.com/pipeline#' + row.id]);
+      sources.join(' | '), 'https://melanocortin.com/pipeline#' + row.id, types.join(' | ')]);
   }
   downloadCsv(`melanocortin-pipeline-${vintage}.csv`, data);
 });

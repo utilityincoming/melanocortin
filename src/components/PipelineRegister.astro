@@ -1,7 +1,14 @@
 ---
 import { pipelineTargets, pipelineGroups, register, programStatus as status, programTargets as targets } from '../data/pipeline-register';
+import { evidence, gradeFor } from '../data/evidence';
 import { trials } from '../data/trial-tracker';
 import { snapshotYear } from '../data/pipeline';
+
+const records = register.map(p => new Set(p.evidence.map(([, url]) => gradeFor(url))));
+const types = [...new Set(records.flatMap(set => [...set]))].map(id => ({
+  id, name: evidence[id][0], description: evidence[id][1],
+  count: records.filter(set => set.has(id)).length,
+})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
 const sponsors = [...new Set(register.map(p => p.entry.sponsor))].sort();
 const phases = [...new Set(register.map(p => p.phase))];
@@ -37,12 +44,33 @@ const phases = [...new Set(register.map(p => p.phase))];
         {sponsors.map(name => <option>{name}</option>)}
       </select>
     </label>
+    <label>Source type
+      <select data-view-param="evidence" aria-describedby="source-scope">
+        <option value="">All sources</option>
+        {types.map(({ id, name, count }) => <option value={id}>{name} ({count})</option>)}
+      </select>
+    </label>
     <div class="col-span-full flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
       <span class="mr-auto" role="status"></span>
       <button type="reset">Clear filters</button>
       <button type="button" id="download-programs">Export CSV ↓</button>
     </div>
   </form>
+  <p id="source-scope" class="mt-2 text-sm text-[var(--text-muted)]">
+    Counts show how many records cite each source type across the full register. One record can cite several types.
+  </p>
+  <details class="text-sm text-[var(--text-muted)]">
+    <summary class="cursor-pointer py-2">What each source type means</summary>
+    <p class="max-w-[72ch]">Badges describe individual sources. A label may cover a different use or formulation. A registry can include posted results or just a study plan. The filter covers citations in the register, excluding links to the separate trial tracker.</p>
+    <dl class="source-key">
+      {types.map(({ id, name, description }) => (
+        <div>
+          <dt><a class="underline" href={'/methodology#' + id}>{name}</a> · {description}</dt>
+          <dd>{evidence[id][2]}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
   <details class="mb-3 text-sm text-[var(--text-muted)]">
     <summary class="cursor-pointer py-2">How to read the register</summary>
     <p class="max-w-[70ch] pb-3">Stage is the furthest reported for the listed use. It cannot tell you whether a trial met its endpoint or is enrolling. A discontinued program retains its last stage. Receptor filters follow named targets, including dual targets. Broad or unspecified activity appears under “Other or broad”. Filters apply to this register only.</p>
@@ -80,7 +108,14 @@ const phases = [...new Set(register.map(p => p.phase))];
               <div>
                 {p.finding && <p class="finding">{p.finding}</p>}
                 <div class="links">
-                  {p.evidence.map(([label, url]) => <a data-study-source href={url}>{label}</a>)}
+                  {p.evidence.map(([label, url]) => {
+                    const grade = gradeFor(url);
+                    return (
+                      <span class="source-pair" data-source-type={grade} data-source-name={evidence[grade][1]}>
+                        <a data-study-source href={url}>{label}</a>
+                      </span>
+                    );
+                  })}
                   {p.milestone && <a href={'#' + p.milestone.id}><time datetime={p.milestone.date}>{p.milestone.date}</time> · {p.milestone.milestone}</a>}
                 </div>
               </div>
@@ -100,7 +135,7 @@ const phases = [...new Set(register.map(p => p.phase))];
   .stage-group .group-title a { font-size: .84rem; padding-block: .4rem; }
   .stage-group:target .group-title, .program:target { box-shadow: inset 3px 0 var(--accent); }
   .program:target { padding-inline: .75rem; }
-  form:not([hidden]) { display: grid; grid-template-columns: 1.65fr 1fr 1fr 1fr 1.3fr; gap: .8rem; }
+  form:not([hidden]) { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr 1.25fr; gap: .8rem; }
   label { font-size: .84rem; min-width: 0; }
   input, select { display: block; margin-top: .35rem; width: 100%; height: 2.8rem; border: 1px solid var(--text-muted); border-radius: .3rem; padding-inline: .6rem; background: var(--surface); color: var(--text); font-size: 1rem; }
   button, select { cursor: pointer; }
@@ -117,13 +152,19 @@ const phases = [...new Set(register.map(p => p.phase))];
   .phase strong { font: 600 .85rem/1.7 var(--font-mono); color: var(--text); }
   [data-status=approved] strong { color: var(--success); }
   [data-status=discontinued] .phase span { color: var(--warning); font-weight: 600; }
-  .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  .source-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; padding-block: 1rem; }
+  .source-key dt { color: var(--text); font-weight: 600; }
+  .links { display: grid; gap: .35rem; }
+  .source-pair { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .25rem .5rem; border-inline-start: 3px solid var(--border); }
+  .source-pair :global(.evidence-grade) { flex: none; }
+  .source-pair[data-match] { background: var(--accent-soft); border-color: var(--accent-strong); }
+  .links > a { justify-self: start; }
   .meta, .links, .use, .phase a { margin-top: .4rem; }
   .phase a, .links a { display: inline-block; min-height: 1.55rem; }
   a:is(:hover,:focus-visible), .links a { text-decoration: underline; text-underline-offset: .2em; }
   @media (width < 56rem) {
     form:not([hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    label:first-child { grid-column: 1/-1; }
+    label:first-child, label:last-of-type { grid-column: 1/-1; }
     .program:not([hidden]) { grid-template-columns: minmax(0,1fr) 7rem; gap: .7rem; }
     .program > div:last-child { grid-column: 1/-1; }
     .phase { text-align: right; }
