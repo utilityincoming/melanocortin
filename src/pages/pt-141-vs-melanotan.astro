@@ -9,19 +9,19 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'Are PT-141 and Melanotan the same thing?',
-    a: 'No. They come from the same molecular family and are sold in the same gray market, which is why they get confused — but they are built for opposite jobs. Melanotan II is a tanning peptide (its main target is the pigment receptor MC1R); PT-141 (bremelanotide) was re-engineered from it to drop the tanning effect and keep the effect on sexual desire (MC4R).',
+    a: 'No. PT-141 is the development name for bremelanotide. Melanotan II is a related but distinct cyclic peptide. Both can affect pigmentation.',
   },
   {
     q: 'Which one is FDA approved?',
-    a: 'PT-141 is — as bremelanotide (Vyleesi), for hypoactive sexual desire disorder in premenopausal women. Melanotan II is not approved anywhere. The tanning peptide that did get approved is its cousin Melanotan I (afamelanotide / Scenesse), and only for a rare light-sensitivity disease, not cosmetic tanning.',
+    a: 'The FDA approved Vyleesi for acquired, generalized hypoactive sexual desire disorder in premenopausal women. This approval does not cover Melanotan II or products sold online as research peptides.',
   },
   {
     q: 'Does PT-141 make you tan?',
-    a: 'Much less than Melanotan II, because it was specifically redesigned to minimize MC1R (pigment) activity. But it is not perfectly selective, so repeated use can still cause focal skin and gum darkening — the pigment effect resurfacing.',
+    a: 'The Vyleesi label warns that localized darkening can occur on the face, gums and breasts. It may persist after treatment stops.',
   },
   {
     q: 'Does Melanotan II affect libido?',
-    a: 'Yes — that overlap is exactly where PT-141 came from. Melanotan II users frequently reported spontaneous arousal, and chemists chased that side effect into a separate drug. So both peptides touch both systems; they just differ in which effect they were built to maximize.',
+    a: 'Researchers observed spontaneous erections in an early Melanotan II study. That observation alone cannot establish an effect on sexual desire.',
   },
 ];
 ---
@@ -47,11 +47,11 @@ const faqs = [
   ]} />
 
   <p>
-    Few pairs of peptides get mixed up as often as <strong>PT-141</strong> and{' '}
-    <strong>Melanotan</strong>. They sound related, they're sold on the same sites in
-    the same little vials, and they genuinely do come from the same molecular family.
-    But they were built to do almost opposite things, and only one of them is an
-    approved medicine. Here is the clean version.
+    <strong>PT-141</strong> was the development name for bremelanotide, the
+    active ingredient in Vyleesi.<Cite n={1} /><Cite n={2} /> <strong>Melanotan II</strong>{' '}
+    is a different peptide. Early studies examined its effects on pigmentation
+    and erections.<Cite n={3} /> Products sold for tanning carry additional risks
+    because their contents can be uncertain.<Cite n={4} />
   </p>
 
   <h2>The shared origin — why they're related at all</h2>
@@ -59,12 +59,10 @@ const faqs = [
     Both descend from α-MSH, the natural <a href="/system">melanocortin</a> peptide.{' '}
     <a href="/melanotan">Melanotan II</a> came first, designed as a non-selective
     agonist to drive <a href="/receptors/mc1r">MC1R</a> and produce a sunless tan.<Cite n={3} />{' '}
-    In its early use, one side effect kept showing up: spontaneous sexual arousal.
-    Rather than discard it, chemists re-worked the Melanotan II scaffold to strip out
-    most of the pigment activity while keeping the pro-sexual effect — and the result
-    was <a href="/bremelanotide">PT-141</a>, later approved as bremelanotide.<Cite n={1} />{' '}
-    So PT-141 is, quite literally, one of Melanotan's side effects turned into its own
-    drug.
+    Researchers observed spontaneous erections during a small early study.<Cite n={3} />{' '}
+    Later work on the related molecule <a href="/bremelanotide">PT-141</a> examined
+    sexual function.<Cite n={1} /><Cite n={6} /> An erection is a physical response,
+    while desire is an experience a participant reports.
   </p>
 
   <h2>Same family, opposite jobs</h2>
@@ -85,9 +83,9 @@ const faqs = [
           <td class="py-2 text-[var(--text)]">Sexual desire</td>
         </tr>
         <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--muted)]">Main receptor</td>
-          <td class="py-2 pr-4 text-[var(--text)]">MC1R (pigment)</td>
-          <td class="py-2 text-[var(--text)]">MC4R (central arousal)</td>
+          <td class="py-2 pr-4 font-medium text-[var(--muted)]">Receptor activity</td>
+          <td class="py-2 pr-4 text-[var(--text)]">Multiple receptors including MC1R</td>
+          <td class="py-2 text-[var(--text)]">Multiple receptors including MC1R and MC4R</td>
         </tr>
         <tr class="border-b border-[var(--border)]">
           <td class="py-2 pr-4 font-medium text-[var(--muted)]">FDA approved?</td>
@@ -108,37 +106,28 @@ const faqs = [
     </table>
   </div>
   <p>
-    The table hides one subtlety worth stating plainly: <em>both</em> peptides touch{' '}
-    <em>both</em> systems, because neither is perfectly selective. Melanotan II can
-    stir libido; PT-141 can still darken skin.<Cite n={2} /> The difference is which effect
-    each was engineered to maximize and which to suppress — not that either one is
-    clean.
+    The Vyleesi label describes localized darkening of the skin or gums and
+    warns that it can persist. The mechanism by which bremelanotide improves
+    sexual desire remains unknown.<Cite n={2} />
   </p>
 
   <h2>Don't forget the third name: Melanotan I</h2>
   <p>
-    Part of the confusion is that "Melanotan" itself refers to two different things.{' '}
-    <strong>Melanotan I</strong> is the <em>linear</em> version, and the one that
-    actually became a medicine, as{' '}
-    <a href="/therapeutics#afamelanotide">afamelanotide (Scenesse)</a>, approved for a
-    rare light-sensitivity disorder rather than cosmetic tanning. <strong>Melanotan
-    II</strong> is the <em>cyclic</em>, gray-market tanning peptide. The real
-    difference is structure and development path, not receptor selectivity: both drive
-    pigment because both hit the melanocortin receptors broadly. So the family has one
-    approved medicine that works by driving pigment (Melanotan I, for a rare
-    light-sensitivity disease), one approved desire drug (PT-141), and one unapproved
-    peptide sold for tanning (Melanotan II).
+    <strong>Melanotan I</strong> was the earlier name for the linear peptide{' '}
+    <a href="/afamelanotide">afamelanotide</a>.<Cite n={6} /> The FDA approved the
+    Scenesse implant to increase pain-free light exposure in adults with
+    erythropoietic protoporphyria and prior phototoxic reactions.<Cite n={5} />{' '}
+    That approval does not extend to the cyclic peptide <strong>Melanotan II</strong>{' '}
+    or to cosmetic tanning products.<Cite n={3} /><Cite n={4} />
   </p>
 
   <h2>Bottom line: where does the evidence stand on PT-141 versus Melanotan?</h2>
   <p>
-    If you remember one thing: <strong>PT-141 is the approved desire drug; Melanotan
-    II is the unapproved tanning peptide; they overlap because PT-141 was carved out
-    of Melanotan II.</strong> The approved product (Vyleesi) is a regulated injection
-    of known dose; the "PT-141" and "Melanotan" sold as research peptides are of
-    unverified purity and carry real risks — a blood-pressure signal for PT-141, and
-    for Melanotan II the added, specific concern that driving pigment cells can
-    darken and change moles.<Cite n={4} /> Same family, very different footing.
+    FDA approval applies to <strong>Vyleesi</strong> for acquired, generalized
+    hypoactive sexual desire disorder in premenopausal women. Its label warns
+    about temporary increases in blood pressure.<Cite n={2} /> A vial sold online
+    under a peptide name offers no assurance of the same formulation, dose
+    or purity.<Cite n={4} />
   </p>
 
   <div class="aside-note not-prose">
