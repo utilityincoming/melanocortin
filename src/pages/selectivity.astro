@@ -51,7 +51,7 @@ const datasetLd = {
   creator: { '@type': 'Organization', name: 'melanocortin.com', url: 'https://melanocortin.com' },
   isBasedOn: { '@type': 'Dataset', '@id': 'https://melanocortin.com/binding-matrix#dataset', url: 'https://melanocortin.com/binding-matrix' },
   variableMeasured: [
-    { '@type': 'PropertyValue', name: 'Binding affinity', description: 'pKi, pKd, or pIC50 per receptor, as recorded in the binding matrix.' },
+    { '@type': 'PropertyValue', name: 'Assay measurement', description: 'pKi, pKd, or pIC50 per receptor, as recorded in the binding matrix.' },
     { '@type': 'PropertyValue', name: 'Selectivity window', description: 'Fold-difference in Ki between the two strongest receptors in a matched panel.' },
   ],
   keywords: ['melanocortin', 'receptor selectivity', 'MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R', 'pKi'],
@@ -183,7 +183,10 @@ const datasetLd = {
     <div class="prose-body mt-14">
       <h2 class="font-serif text-2xl font-semibold tracking-tight">Why the window matters</h2>
       <p class="mt-3 leading-relaxed">
-        A fold-gap is specific to the receptors and assay conditions in a panel.
+        Divide the second-lowest Ki by the lowest Ki in the matched human panel.
+        A larger ratio indicates a stronger preference among the receptors tested.
+        An unmeasured receptor could change that ranking. An IC50 depends on the
+        assay conditions and does not enter this calculation.
         Clinical responses also depend on receptor signaling and drug exposure.
         For functional activity, use the{' '}<a href="/explorer">compound explorer</a>.
       </p>

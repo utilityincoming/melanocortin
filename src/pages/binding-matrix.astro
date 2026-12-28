@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'Are agonists and antagonists shown the same way?',
-    a: 'No. Filled discs are agonists that switch the receptor on; rings with a bar are antagonists (or inverse agonists) that block it — AgRP and agouti (ASIP), the system’s natural brakes. Binding strength is shown for both, because a blocker still has to bind to work.',
+    a: 'No. Filled discs are agonists that switch the receptor on; rings with a bar are antagonists (or inverse agonists) that block it — AgRP and agouti (ASIP), the system’s natural brakes. Disc size encodes the reported assay value for either type of ligand.',
   },
 ];
 
@@ -77,7 +77,7 @@ const datasetLd = {
       '@type': 'PropertyValue',
       name: 'Binding affinity / functional potency',
       description:
-        'pKi, pKd, or pIC50: the negative base-10 logarithm of the molar affinity. Compare −log molar values within the same endpoint and assay conditions.',
+        'pKi, pKd, or pIC50: the negative base-10 logarithm of the corresponding molar value. Compare −log molar values within the same endpoint and assay conditions.',
     },
   ],
   keywords: [
@@ -118,6 +118,15 @@ const datasetLd = {
   ]} />
 
   <AssayGloss />
+  <p>
+    <strong>Worked example.</strong> In one human receptor panel, setmelanotide
+    had a Ki of 2.1 nM at MC4R and 3.9 nM at MC1R.<Cite n={refNum(19646498)} />{' '}
+    Dividing 3.9 by 2.1 gives about 1.9 times higher binding affinity at MC4R.
+    This ratio describes binding in that panel. It cannot tell you how much
+    signaling either receptor produces. Compare the{' '}
+    <a href="/selectivity/setmelanotide">setmelanotide profile</a> with the{' '}
+    <a href="/biased-agonism">guide to signaling bias</a>.
+  </p>
   <p>
     Disc size represents the reported −log molar value. The table identifies the metric and species
     behind each disc. A −log molar value of 9 corresponds to 1 nM and a value of 6 to 1 µM.

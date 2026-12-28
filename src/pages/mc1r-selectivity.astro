@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'What does “selective” mean for a receptor drug?',
-    a: 'A selective agonist switches on one receptor subtype far more strongly than the others. The natural signal α-MSH is the opposite — non-selective, activating four of the five melanocortin receptors. Selectivity has to be engineered in, and it is hard here: even setmelanotide, developed for MC4R, grips the pigment receptor MC1R almost as tightly as its intended target.',
+    a: 'Selectivity describes a preference within a specified receptor panel. Researchers can compare binding affinity or the concentrations needed for a functional response. These comparisons can give different rankings.',
   },
   {
     q: 'Is Melanotan II selective for MC1R?',
@@ -53,9 +53,10 @@ const faqs = [
   ]} />
 
   <p>
-    Potency describes the concentration needed to produce a particular response.
-    Selectivity asks how that concentration compares across receptors measured
-    under similar conditions.
+    How much compound does it take to produce half its maximum response?
+    That concentration, the EC50, measures functional potency. Comparing EC50
+    values for the same response across receptors tests functional selectivity.
+    Researchers used this approach to evaluate setmelanotide analogues.<Cite n={13} />
   </p>
 
   <h2 id="section-potent-is-solved-selective-is-not">What does a pigmentation response tell us?</h2>
@@ -161,19 +162,18 @@ const faqs = [
 
   <h2>Why this is finally changing</h2>
   <p>
-    For most of this story the tools did not exist to design a selective melanocortin
-    on purpose. That changed in 2020–21, when cryo-electron microscopy resolved the
-    receptors at atomic detail — including MC1R with α-MSH and afamelanotide in its
-    pocket — and made the near-identical pockets, and the small differences between
-    them, finally visible.<Cite n={10} /> Researchers modified setmelanotide and measured more than
-    100-fold selectivity for MC4R over MC1R in receptor assays.<Cite n={13} /> The full
-    structural story is on the <a href="/structures">receptor structures</a> page.
+    Structures of MC1R bound to different agonists show which parts of the
+    receptor contact each ligand.<Cite n={10} /> Receptor assays address a
+    different question. Researchers developing setmelanotide analogues reported
+    more than 100-fold selectivity for MC4R over MC1R and MC3R after modifying
+    the peptide.<Cite n={13} /> See the <a href="/structures">receptor structures</a> page.
   </p>
   <p>
-    When comparing candidates, check which receptors the researchers tested,
-    how they measured the response and whether the clinical study examined the
-    outcome you care about. The <a href="/binding-matrix">binding matrix</a>{' '}
-    provides a starting point for comparing receptor measurements.
+    Keep the modified peptides separate from the parent drug. The{' '}
+    <a href="/binding-matrix">binding matrix</a> reports binding measurements
+    for setmelanotide. Its clinical trials measured weight and hunger in people
+    with specific genetic forms of obesity.<Cite n={7} /> Neither result measures
+    the clinical effects of the experimental analogues.<Cite n={13} />
   </p>
 
   <div class="aside-note not-prose">
