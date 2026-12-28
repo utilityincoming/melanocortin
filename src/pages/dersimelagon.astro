@@ -10,6 +10,29 @@ import Figure from '../components/Figure.astro';
 import OralTurn from '../components/fig/OralTurn.astro';
 import OneReceptorTwoDiseases from '../components/fig/OneReceptorTwoDiseases.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+
+const sources = cited['/dersimelagon'];
+const endeavor = 'https://clinicaltrials.gov/study/NCT03520036';
+const inspire = 'https://clinicaltrials.gov/study/NCT06144840';
+const aad = 'https://www.tanabe-pharma.com/ja/news/rel_260330/main/0114/teaserItems1/00/linkList/00/link/rel_260330.pdf';
+const review = 'https://us.tanabe-pharma.com/news-and-media/press-releases/2026/tanabe-pharma-announces-fda-acceptance-of-new-drug-application-for-dersimelagon-a-potential-first-in-class-oral-therapy-for-epp-and-xlp-and-the-completion-of-the-transfer-of-dersimelagon-business-ri';
+const estimates = [
+  { arm: '100 mg', mean: 53.8, low: 14.5, high: 93.1 },
+  { arm: '300 mg', mean: 62.5, low: 22.5, high: 102.5 },
+];
+const milestones = [
+  { date: '2023', title: 'Phase 2 publication', href: sources[5].url, kind: 'Journal article',
+    note: 'The ENDEAVOR investigators reported longer times to the first warning symptom in both dose groups compared with placebo.' },
+  { date: 'Jan 2026', title: 'Phase 3 announcement', href: sources[2].url, kind: 'Sponsor announcement',
+    note: 'Tanabe announced that INSPIRE met its primary endpoint for participants with EPP or XLP.' },
+  { date: 'Mar 2026', title: 'Sunlight exposure results', href: aad, kind: 'Sponsor report · Japanese PDF',
+    note: 'Tanabe reported the primary and supplementary analyses presented at the American Academy of Dermatology meeting.' },
+  { date: 'Sep 2026', title: 'Priority review and rights transfer', href: review, kind: 'Sponsor announcement',
+    note: 'Tanabe reported FDA acceptance for priority review and completion of the transfer of global rights to LEO Pharma.' },
+];
+
 const faqs = [
   {
     q: 'What is dersimelagon?',
@@ -18,6 +41,14 @@ const faqs = [
   {
     q: 'What counts as a first symptom in the sunlight trial?',
     a: 'The INSPIRE trial counted early signs such as tingling, itching, stinging or burning. The researchers measured how long participants spent in sunlight before one of these symptoms began. They did not have to wait for severe pain.',
+  },
+  {
+    q: 'How much longer did participants spend in sunlight before symptoms?',
+    a: 'Tanabe reported a 23.19-minute advantage over placebo in the change in average daily exposure before the first warning symptom during weeks 12–16. The estimate combines EPP and XLP and cannot predict an individual’s time in sunlight.',
+  },
+  {
+    q: 'What did the systemic sclerosis trial show?',
+    a: 'Median composite scores were similar among participants assessed at week 52. More scores were missing in the dersimelagon group, leaving the effect on systemic sclerosis uncertain.',
   },
   {
     q: 'Did the trial compare dersimelagon with afamelanotide?',
@@ -32,34 +63,92 @@ const faqs = [
 
 <PageLayout
   title="Dersimelagon"
-  seoTitle="Dersimelagon (MT-7117) trials in EPP and XLP"
-  kicker="MT-7117"
-  description="Dersimelagon is an investigational oral MC1R agonist studied for its effects on light tolerance in protoporphyria."
-  seoDescription="What dersimelagon trials measured in EPP and XLP, how the results differ from afamelanotide studies and what FDA priority review means."
-  updated="2026"
+  seoTitle="Dersimelagon (MT-7117) | EPP, XLP and INSPIRE Results"
+  kicker="Photobiology · Investigational"
+  description="Dersimelagon is an oral MC1R agonist studied for light sensitivity in protoporphyria. A separate trial investigated its effects on systemic sclerosis."
+  seoDescription="Explore dersimelagon (MT-7117) trial results for EPP and XLP, time to first symptoms in sunlight, FDA priority review and the separate systemic sclerosis study."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Dersimelagon', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Dersimelagon'] },
+    { name: 'ENDEAVOR', type: 'MedicalTrial', sameAs: [endeavor] },
+    { name: 'INSPIRE', type: 'MedicalTrial', sameAs: [inspire] },
+    { name: 'MT-7117-G01', type: 'MedicalTrial', sameAs: [sources[3].url] },
+    { name: 'MT-7117 in diffuse cutaneous systemic sclerosis', type: 'MedicalTrial', sameAs: [sources[4].url] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Erythropoietic protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Erythropoietic_protoporphyria'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
     ['What did INSPIRE measure?', '#section-what-did-the-phase-3-trial-show-for-dersimelagon'],
-    ['Why study the same compound in fibrosis?', '#section-a-second-life-in-fibrosis'],
-  ]} />
-  <KeyTakeaways items={[
-    [2, 'Dersimelagon is an investigational oral MC1R agonist.'],
-    [6, 'A controlled trial measured time in sunlight before the first warning symptoms.'],
-    [7, 'A report of FDA acceptance for review establishes a regulatory milestone. Approval remains a separate decision.'],
+    ['What did the fibrosis study find?', '#section-a-second-life-in-fibrosis'],
+  ]}>
+    <dl class="profile">
+      <dt>Study code</dt><dd>MT-7117</dd>
+      <dt>Target</dt><dd>Selective <a href="/receptors/mc1r">MC1R</a> agonist</dd>
+      <dt>Form</dt><dd>Oral small molecule</dd>
+      <dt>Phase 3</dt><dd><a href="/epp">EPP</a> and <a href="/x-linked-protoporphyria">XLP</a></dd>
+      <dt>Phase 2</dt><dd><a href="/systemic-sclerosis">Systemic sclerosis</a></dd>
+      <dt>Global rights</dt><dd>LEO Pharma</dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [3, 'Tanabe reported that INSPIRE met its primary endpoint for time in sunlight before the first warning symptom.'],
+    [5, 'The systemic sclerosis study left benefit uncertain. Only 58 of 76 participants had a week 52 score.'],
+    [7, 'The FDA accepted the protoporphyria application for priority review. Approval requires a separate decision.'],
   ]} />
 
-  <p>
-    For people with <a href="/epp">erythropoietic protoporphyria (EPP)</a> or{' '}
-    <a href="/x-linked-protoporphyria">X-linked protoporphyria (XLP)</a>, the first
-    hint of tingling in sunlight can be a warning that severe pain may follow.
-    That distinction matters when reading the trial results. Researchers counted
-    the time before even an early symptom appeared.<Cite n={3} />
-  </p>
+  <h2 id="section-what-did-the-phase-3-trial-show-for-dersimelagon">INSPIRE and the first warning symptom</h2>
+  <p>In <a href="/epp">erythropoietic protoporphyria (EPP)</a> and{' '}
+    <a href="/x-linked-protoporphyria">X-linked protoporphyria (XLP)</a>, tingling,
+    itching, stinging or burning can precede severe pain. The Phase 3{' '}
+    <a href={inspire}>INSPIRE trial (NCT06144840)</a> followed 165 adults and adolescents.
+    Researchers measured the change from baseline in average daily sunlight exposure
+    before the first of these symptoms.<Cite n={3} /></p>
+  <table id="sunlight-results">
+    <caption>INSPIRE · Adjusted difference in change from baseline versus placebo</caption>
+    <thead><tr><th scope="col">Analysis</th><th scope="col">Time assessed</th><th scope="col">Extra minutes per day</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Primary</th><td>Weeks 12–16</td><td><strong>23.19</strong></td></tr>
+      <tr><th scope="row">Supplementary</th><td>Week 16</td><td><strong>29.64</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><a href={aad}>Tanabe’s March report (Japanese PDF)</a> gives p = 0.004
+    for each estimate. Both analyses use the same trial. The week 16 estimate
+    covers a narrower time window.</p>
+  <p>The combined result cannot tell someone with XLP how much longer they
+    personally could spend outside. The first symptom also differs from the onset
+    of severe pain.<Cite n={3} />{' '}
+    <a href="/epp#section-bottom-line-where-does-the-evidence-stand-on-treating-epp">Compare sunlight endpoints</a>.</p>
+  <p><strong>Separate registry record.</strong> The study{' '}
+    <a href={sources[3].url}>MT-7117-G01 (NCT04402489)</a> lists 184 participants
+    and a week 26 assessment.<Cite n={4} /> Its enrollment and follow-up belong
+    to a different protocol.</p>
+
+  <h2 id="endeavor">ENDEAVOR · Phase 2 estimates</h2>
+  <p><a href={endeavor}>ENDEAVOR (NCT03520036)</a> randomized 93 adults with EPP
+    and nine with XLP. The investigators pooled both conditions when estimating the
+    difference from placebo at week 16.<Cite n={6} /></p>
+  <figure id="endeavor-estimates">
+    <figcaption>Additional minutes to first symptom · Week 16</figcaption>
+    {estimates.map(row => (
+      <div class="interval">
+        <div><strong>{row.arm} group</strong> · {row.mean} minutes</div>
+        <svg viewBox="0 0 110 8" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 4H110" stroke="var(--border)" stroke-width=".7" />
+          <line x1={row.low} x2={row.high} y1="4" y2="4" stroke="var(--accent-strong)" stroke-width="1.2" />
+          <rect x={row.mean - .65} y="1" width="1.3" height="6" fill="var(--text)" />
+        </svg>
+        <small>95% confidence interval · {row.low} to {row.high} minutes</small>
+      </div>
+    ))}
+    <p>Both lines use a scale of 0 to 110 minutes. The vertical marks show adjusted
+      differences from placebo. The horizontal lines show uncertainty around those
+      estimates.<Cite n={6} /></p>
+  </figure>
+  <p>The <a href="/literature/trials#NCT03520036">registry tables</a> describe
+    changes within each group. The estimates above subtract the placebo change.
+    Comparing their size with the Phase 3 result cannot establish which dose
+    would work best for an individual.</p>
 
   <h2 id="section-same-target-different-form">How does dersimelagon differ from afamelanotide?</h2>
   <p>
@@ -80,39 +169,9 @@ const faqs = [
     <OralTurn />
   </Figure>
 
-  <h2 id="section-what-did-the-phase-3-trial-show-for-dersimelagon">What did the sunlight trials measure?</h2>
-  <p>
-    <strong>Phase 2.</strong> ENDEAVOR randomized 93 adults with EPP and nine
-    with XLP. At week 16, the increase in average daily sunlight time before
-    the first warning symptom exceeded placebo by 53.8 minutes in the 100 mg
-    group and 62.5 minutes in the 300 mg group.<Cite n={6} /> These adjusted
-    estimates combine both conditions. The{' '}
-    <a href="/literature/trials#NCT03520036">registry tables</a> show the
-    average change within each group separately.
-  </p>
-  <p>
-    <strong>Phase 3.</strong> The sponsor described INSPIRE as a placebo-controlled
-    trial involving 165 adults and adolescents with EPP or XLP. Researchers
-    compared the start of the study with week 16. They measured the change in
-    average daily sunlight exposure before the first tingling, itching, stinging
-    or burning sensation.<Cite n={3} />
-  </p>
-  <p>
-    In January 2026, Tanabe Pharma America reported that INSPIRE met its primary
-    endpoint. The announcement did not give a separate estimate for people with
-    XLP or say how much extra time any one person could expect.<Cite n={3} />
-  </p>
-  <p>
-    <strong>Reading the trial records.</strong> The registry entry for MT-7117-G01
-    (NCT04402489) lists 184 participants and a week 26 assessment.<Cite n={4} />{' '}
-    The 165-person INSPIRE study described above used a week 16 assessment.<Cite n={3} />
-  </p>
-  <p>
-    The afamelanotide trials measured total time in direct sunlight without
-    pain.<Cite n={9} /> Someone might feel tingling before pain begins, so the
-    two measures can give different answers. Neither set of placebo-controlled
-    trials tells us which drug works better.<Cite n={3} /><Cite n={9} />
-  </p>
+  <p>Afamelanotide trials recorded total time in direct sunlight without pain.<Cite n={9} />{' '}
+    INSPIRE counted time before an early warning symptom. Both programs used
+    placebo controls. Neither compared the drugs directly.<Cite n={3} /><Cite n={9} /></p>
 
   <h2>What adverse events were reported?</h2>
   <p>
@@ -125,10 +184,13 @@ const faqs = [
   <p>
     Researchers observed reduced inflammation and scarring in preclinical
     models of <a href="/systemic-sclerosis">systemic sclerosis</a>.<Cite n={2} />{' '}
-    In the Phase 2 trial, 58 of 76 participants had a week 52 composite score.
-    Median scores were similar, but more people in the dersimelagon group
-    lacked data. These results leave the clinical benefit uncertain.<Cite n={5} />
-  </p>
+    The human <a href={sources[4].url}>Phase 2 trial (NCT04440592)</a> used the
+    ACR CRISS composite score at week 52. This measure incorporates changes in
+    skin, lung function, disability and clinical assessments.<Cite n={5} /></p>
+  <p>Only 58 of 76 participants had a score. Median scores were 0.854 on
+    dersimelagon and 0.850 on placebo. Missing scores were more frequent in
+    the treatment arm, so similar medians cannot establish equivalence.<Cite n={5} />{' '}
+    <a href="/systemic-sclerosis#week-52-data">See the numbers assessed in each arm</a>.</p>
 
   <Figure
     id="figure-one-oral-mc1r-agonist-two-unrelated-diseases-in-erythropoiet"
@@ -139,14 +201,26 @@ const faqs = [
     <OneReceptorTwoDiseases />
   </Figure>
 
-  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-dersimelagon">What does FDA priority review mean?</h2>
-  <p>
-    In September 2026, <em>Dermatology Times</em> reported that the FDA had
-    accepted the application for dersimelagon in EPP and XLP and granted
-    priority review.<Cite n={7} /> Priority review concerns the evaluation of the application.
-    It does not establish approval. See the{' '}
-    <a href="/pipeline">melanocortin pipeline</a> for the dated development summary.
-  </p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-dersimelagon">FDA review and development history</h2>
+  <p>In September 2026, Tanabe reported that the FDA had accepted the application
+    for EPP and XLP and granted priority review.<Cite n={7} />{' '}
+    <a href={review}>Tanabe’s announcement</a> described a transfer of global rights
+    to LEO Pharma. Tanabe retained responsibility for the US application.</p>
+  <p>The sponsor expected an FDA decision by the end of February 2027.
+    This is a projected review date. It does not establish approval or extend
+    the application to systemic sclerosis.</p>
+  <div id="mt-history">
+    {milestones.map(event => (
+      <details>
+        <summary><span>{event.date}</span> {event.title}</summary>
+        <p>{event.note}</p>
+        <a href={event.href}>{event.kind} · {event.date}</a>
+      </details>
+    ))}
+  </div>
+  <p>Follow the separate pipeline entries for{' '}
+    <a href="/pipeline#stage-dersimelagon">protoporphyria</a> and{' '}
+    <a href="/pipeline#stage-dersimelagon-immunology">systemic sclerosis</a>.</p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
@@ -158,9 +232,39 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="dersimelagon" />
 </PageLayout>
+
+<style>
+  .profile { display:grid; grid-template-columns:1fr 1.2fr; font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .note { color:var(--text-muted); }
+  .profile a, #mt-history a { color:var(--accent-strong); text-decoration:underline; }
+  #sunlight-results { table-layout:fixed; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #sunlight-results caption, #endeavor-estimates figcaption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #sunlight-results th:first-child { width:37%; }
+  .note, #endeavor-estimates { font-size:.92rem; }
+  #endeavor-estimates { margin:1.5rem 0; }
+  .interval { padding:.9rem 0; border-bottom:1px solid var(--border); }
+  .interval svg { display:block; width:100%; height:1.5rem; margin:.4rem 0; }
+  .interval small { font-size:.88rem; color:var(--text-muted); }
+  #mt-history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:5.5rem; color:var(--accent-strong); font:.85rem var(--font-mono); }
+  #mt-history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    #sunlight-results :is(th,td) { padding:.6rem .2rem; }
+    #sunlight-results th:first-child { width:39%; }
+    summary span { display:block; }
+  }
+  @media screen {
+    :global(.article-links:has(> #sunlight-results) .key-takeaways .source-badge),
+    :global(.article-links:has(> #sunlight-results) figure + .source-badge > span),
+    :global(.article-links:has(> #sunlight-results) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+</style>
