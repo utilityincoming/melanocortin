@@ -23,7 +23,7 @@ const profiles: Record<string, Profile> = {
   'pl-9643': { name: 'PL-9643', alias: 'PL9643', peer: 'pl-8177', programs: ['PL-9643'] },
   bivamelagon: { name: 'Bivamelagon', alias: 'LB54640', peer: 'setmelanotide', programs: ['Bivamelagon (LB54640)'] },
   resomelagon: { name: 'Resomelagon', alias: 'AP1189', peer: 'pl-8177', programs: ['Resomelagon (AP1189)'] },
-  'pl-8177': { name: 'PL-8177', alias: '', peer: 'pl-9643', programs: ['PL-8177'] },
+  'pl-8177': { name: 'PL-8177', alias: 'PL8177', peer: 'pl-9643', programs: ['PL-8177'] },
   tcmcb07: { name: 'Mifomelatide', alias: 'TCMCB07', peer: 'pf-07258669', programs: ['Mifomelatide (TCMCB07)'] },
   'pf-07258669': { name: 'PF-07258669', alias: '', peer: 'tcmcb07', programs: ['PF-07258669'] },
   shu9119: { name: 'SHU9119', alias: '', peer: 'tcmcb07', programs: [], context: 'Research ligand', target: 'MC3R and MC4R antagonist · MC1R agonist' },
