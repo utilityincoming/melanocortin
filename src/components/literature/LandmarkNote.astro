@@ -1,4 +1,5 @@
 ---
+import TrialDisclosure from './TrialDisclosure.astro';
 import { landmarks } from '../../data/landmarks.mjs';
 import type { ReferenceRecord } from '../../data/references';
 
@@ -15,6 +16,7 @@ const next = note && landmarks.get(note.next);
     <p>{note.finding}</p>
     <p><strong>Why it matters</strong>{' '}{note.meaning}</p>
     <p><strong>Limits</strong>{' '}{note.limit}</p>
+    <TrialDisclosure record={record} />
     <p class="text-sm">Based on the <a href={record.url}>published abstract</a>.{' '}
       Read next · <a href={`/literature/${note.next}#landmark`}>{next.question}</a></p>
   </section>

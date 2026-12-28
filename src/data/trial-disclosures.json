@@ -1,0 +1,296 @@
+{
+  "pmid-33137293": {
+    "cohort": "The pivotal groups included 10 people with POMC deficiency and 11 with LEPR deficiency. The registry totals cover the broader studies.",
+    "funding": "Rhythm Pharmaceuticals.",
+    "context": "/setmelanotide",
+    "pmcid": null,
+    "registrations": [
+      {
+        "id": "NCT02896192",
+        "label": "POMC deficiency",
+        "phase": 3,
+        "enrollment": 15,
+        "estimated": false,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "COMPLETED",
+        "updated": "2023-09-21",
+        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52."
+      },
+      {
+        "id": "NCT03287960",
+        "label": "LEPR deficiency",
+        "phase": 3,
+        "enrollment": 15,
+        "estimated": false,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "COMPLETED",
+        "updated": "2023-05-23",
+        "endpoint": "Proportion of the pivotal cohort losing at least 10% of body weight at week 52."
+      }
+    ]
+  },
+  "pmid-36356613": {
+    "cohort": "38 participants were randomized, including 32 with Bardet–Biedl syndrome and six with Alström syndrome. The primary analysis applied an age threshold.",
+    "funding": "Rhythm Pharmaceuticals.",
+    "context": "/bardet-biedl",
+    "pmcid": "PMC9847480",
+    "registrations": [
+      {
+        "id": "NCT03746522",
+        "label": "Bardet–Biedl and Alström syndromes",
+        "phase": 3,
+        "enrollment": 52,
+        "estimated": false,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "COMPLETED",
+        "updated": "2023-12-01",
+        "endpoint": "Proportion of the pivotal cohort aged 12 or older losing at least 10% of body weight after 52 weeks of treatment."
+      }
+    ]
+  },
+  "pmid-42418774": {
+    "cohort": "120 participants with acquired hypothalamic obesity were randomized, 81 to setmelanotide and 39 to placebo.",
+    "funding": "Rhythm Pharmaceuticals.",
+    "context": "/hypothalamic-obesity",
+    "pmcid": null,
+    "registrations": [
+      {
+        "id": "NCT05774756",
+        "label": "TRANSCEND",
+        "phase": 3,
+        "enrollment": 143,
+        "estimated": false,
+        "sponsor": "Rhythm Pharmaceuticals, Inc.",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "updated": "2026-08-10",
+        "endpoint": "Mean percentage change in BMI in the pivotal cohort after 52 weeks on the therapeutic regimen."
+      }
+    ]
+  },
+  "pmid-19092146": {
+    "cohort": "The drug comparison involved 28 volunteers over seven days. The investigators also compared people with MC4R deficiency with controls of similar weight. They measured blood pressure, heart rate and markers of sympathetic activity.",
+    "funding": "Europe PMC lists grants from the Wellcome Trust and the Medical Research Council. The funding of the drug comparison alone was not verified.",
+    "context": "/receptors/mc4r",
+    "pmcid": null,
+    "registrations": []
+  },
+  "pmid-35170192": {
+    "cohort": "Study A included 58 participants who received treatment and tracked weight change through day 16. Study B enrolled 27 and measured average daily calorie intake over four days in each crossover period.",
+    "funding": "Palatin Technologies.",
+    "context": "/bremelanotide",
+    "pmcid": "PMC9314948",
+    "registrations": []
+  },
+  "pmid-25230094": {
+    "cohort": "The paper reports 55 adults randomized, 28 to combined therapy and 27 to phototherapy alone.",
+    "funding": "The available abstract does not identify the funder.",
+    "context": "/vitiligo",
+    "pmcid": null,
+    "registrations": [
+      {
+        "id": "NCT01430195",
+        "label": "Afamelanotide with UV-B",
+        "phase": 1,
+        "enrollment": 56,
+        "estimated": false,
+        "sponsor": "Clinuvel Pharmaceuticals Limited",
+        "status": "COMPLETED",
+        "updated": "2013-03-22",
+        "endpoint": "Changes in pigmentation across the body and by region at six months, assessed with VASI and VETF scores."
+      }
+    ]
+  },
+  "pmid-26132941": {
+    "cohort": "The publication reports 74 participants in Europe and 94 in the US. The US registry lists 93. The two studies counted sunlight exposure during different hours.",
+    "funding": "Clinuvel Pharmaceuticals and others, according to the paper.",
+    "context": "/afamelanotide",
+    "pmcid": "PMC4780255",
+    "registrations": [
+      {
+        "id": "NCT00979745",
+        "label": "European study",
+        "phase": 3,
+        "enrollment": 74,
+        "estimated": false,
+        "sponsor": "Clinuvel Pharmaceuticals Limited",
+        "status": "COMPLETED",
+        "updated": "2021-10-12",
+        "endpoint": "Direct sunlight exposure from 10 am to 3 pm on pain-free days through day 270."
+      },
+      {
+        "id": "NCT01605136",
+        "label": "US study",
+        "phase": 3,
+        "enrollment": 93,
+        "estimated": false,
+        "sponsor": "Clinuvel Pharmaceuticals Limited",
+        "status": "COMPLETED",
+        "updated": "2019-09-19",
+        "endpoint": "Direct sunlight exposure from 10 am to 6 pm on pain-free days over six months."
+      }
+    ]
+  },
+  "pmid-37060458": {
+    "cohort": "The investigators randomized 144 healthy volunteers. Of these, 143 completed the study. The paper also reports changes in skin pigment.",
+    "funding": "Mitsubishi Tanabe Pharma Corporation sponsored the study.",
+    "context": "/dersimelagon",
+    "pmcid": "PMC10229459",
+    "registrations": [
+      {
+        "id": "NCT02834442",
+        "label": "First-in-human study",
+        "phase": 1,
+        "enrollment": 144,
+        "estimated": false,
+        "sponsor": "Tanabe Pharma Corporation",
+        "status": "COMPLETED",
+        "updated": "2017-07-25",
+        "endpoint": "Safety and tolerability assessed through adverse events, vital signs, physical exams, laboratory tests and electrocardiograms."
+      }
+    ]
+  },
+  "pmid-37043653": {
+    "cohort": "102 adults were randomized, 93 with erythropoietic protoporphyria and nine with X-linked protoporphyria.",
+    "funding": "Mitsubishi Tanabe Pharma.",
+    "context": "/dersimelagon",
+    "pmcid": null,
+    "registrations": [
+      {
+        "id": "NCT03520036",
+        "label": "ENDEAVOR",
+        "phase": 2,
+        "enrollment": 102,
+        "estimated": false,
+        "sponsor": "Tanabe Pharma America, Inc.",
+        "status": "COMPLETED",
+        "updated": "2025-12-31",
+        "endpoint": "Change at week 16 in daily time to the first warning symptom and duration of symptom-free sunlight exposure."
+      }
+    ]
+  },
+  "pmid-37677000": {
+    "cohort": "The main analysis included 160 people. The moderate-to-severe subgroup included 53.",
+    "funding": "Palatin Technologies funded the study and participated in the design, data collection, analysis and reporting.",
+    "context": "/pl-9643",
+    "pmcid": "PMC10654643",
+    "registrations": [
+      {
+        "id": "NCT04268069",
+        "label": "PL9643 phase 2",
+        "phase": 2,
+        "enrollment": 160,
+        "estimated": false,
+        "sponsor": "ORA, Inc.",
+        "status": "COMPLETED",
+        "updated": "2020-11-13",
+        "endpoint": "Lower corneal fluorescein staining and ocular discomfort at day 85."
+      }
+    ]
+  },
+  "pmid-38828955": {
+    "cohort": "182 adults were randomized, 122 to crinecerfont and 60 to placebo. The analysis included all 182, with missing values imputed.",
+    "funding": "Neurocrine Biosciences.",
+    "context": "/congenital-adrenal-hyperplasia",
+    "pmcid": "PMC11309900",
+    "registrations": [
+      {
+        "id": "NCT04490915",
+        "label": "CAHtalyst adult trial",
+        "phase": 3,
+        "enrollment": 182,
+        "estimated": false,
+        "sponsor": "Neurocrine Biosciences",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "updated": "2026-05-11",
+        "endpoint": "Percentage change in daily glucocorticoid dose at week 24, accounting for androstenedione control."
+      }
+    ]
+  },
+  "src-pmc5437201": {
+    "cohort": "16 participants completed 24 weeks. The registry lists a planned enrollment, and the publication reports the number who finished.",
+    "funding": "Mallinckrodt Pharmaceuticals and a Center for Clinical and Translational Science and Training grant provided partial support.",
+    "context": "/sarcoidosis",
+    "pmcid": "PMC5437201",
+    "registrations": [
+      {
+        "id": "NCT02188017",
+        "label": "Chronic pulmonary sarcoidosis",
+        "phase": 4,
+        "enrollment": 20,
+        "estimated": true,
+        "sponsor": "University of Cincinnati",
+        "status": "UNKNOWN",
+        "updated": "2015-12-08",
+        "endpoint": "Steroid toxicity at 24 weeks."
+      }
+    ]
+  },
+  "src-pmc10113127": {
+    "cohort": "55 participants were randomized. The authors report that recruitment ended early even though the registry lists the study as completed.",
+    "funding": "Mallinckrodt Pharmaceuticals funded the study and the journal’s rapid service fee.",
+    "context": "/sarcoidosis",
+    "pmcid": "PMC10113127",
+    "registrations": [
+      {
+        "id": "NCT03320070",
+        "label": "Pulmonary sarcoidosis",
+        "phase": 4,
+        "enrollment": 55,
+        "estimated": false,
+        "sponsor": "Mallinckrodt",
+        "status": "COMPLETED",
+        "updated": "2023-02-27",
+        "endpoint": "Lung volume and gas transfer, CT imaging, general health, fatigue and steroid tapering at week 24 and during the extension at week 48."
+      }
+    ]
+  },
+  "src-pmc8841301": {
+    "cohort": "35 people were randomized, 18 to corticotropin and 17 to placebo. The registry cites recruitment and pandemic disruptions as reasons for stopping.",
+    "funding": "Mallinckrodt Pharmaceuticals.",
+    "context": "/multiple-sclerosis-relapse",
+    "pmcid": "PMC8841301",
+    "registrations": [
+      {
+        "id": "NCT03126760",
+        "label": "Multiple sclerosis relapse",
+        "phase": 4,
+        "enrollment": 35,
+        "estimated": false,
+        "sponsor": "Mallinckrodt ARD LLC",
+        "status": "TERMINATED",
+        "updated": "2021-07-12",
+        "endpoint": "Expanded Disability Status Scale scores at baseline and day 42."
+      }
+    ]
+  },
+  "src-pmc6819021": {
+    "cohort": "Across both studies, 1,267 women were randomized. The safety analysis included 1,247 and the efficacy analysis included 1,202.",
+    "funding": "Palatin Technologies and AMAG Pharmaceuticals.",
+    "context": "/bremelanotide",
+    "pmcid": "PMC6819021",
+    "registrations": [
+      {
+        "id": "NCT02333071",
+        "label": "RECONNECT 301",
+        "phase": 3,
+        "enrollment": 723,
+        "estimated": false,
+        "sponsor": "Palatin Technologies, Inc",
+        "status": "COMPLETED",
+        "updated": "2021-04-09",
+        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13."
+      },
+      {
+        "id": "NCT02338960",
+        "label": "RECONNECT 302",
+        "phase": 3,
+        "enrollment": 714,
+        "estimated": false,
+        "sponsor": "Palatin Technologies, Inc",
+        "status": "COMPLETED",
+        "updated": "2021-01-28",
+        "endpoint": "Sexual desire and distress related to low desire, measured with FSFI questions 1–2 and FSDS-DAO item 13."
+      }
+    ]
+  }
+}

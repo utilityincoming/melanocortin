@@ -5,6 +5,7 @@ import type { ReferenceRecord, EvidenceGrade, CompoundId, ConditionId, ReceptorI
 import type { ReferenceKind } from './literature';
 import { GRADE_ORDER, buildSynonyms, canonicalize } from './literature';
 import { compounds } from '../data/compounds';
+import { trialDisclosure } from './trial-disclosures';
 import { views } from '../data/views';
 
 export interface LiteratureFilter {
@@ -23,7 +24,7 @@ export const synonyms = buildSynonyms(compounds);
 
 export function identifiers(r: ReferenceRecord): string {
   return [r.pmid && 'PMID ' + r.pmid, r.pmcid, r.doi && 'DOI ' + r.doi,
-    r.url.match(/NCT\d{8}/i)?.[0]].filter(Boolean).join(' · ');
+    r.url.match(/NCT\d{8}/i)?.[0], ...(trialDisclosure(r.key)?.registrations.map(t => t.id) ?? [])].filter(Boolean).join(' · ');
 }
 
 /** The folded, alias-normalised text a query is matched against. */
