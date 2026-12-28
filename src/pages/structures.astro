@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Why is calcium important for melanocortin receptors?',
-    a: "The first MC4R structure revealed a calcium ion sitting inside the binding pocket, coordinated by acidic receptor residues and bridging them to the ligand. Calcium sharply raises the affinity of agonists — remove it and agonist binding falls by roughly ten- to a hundred-fold — so it acts as a genuine cofactor of the signal. Antagonists bind the same pocket without needing it.",
+    a: 'Calcium helps some ligands bind MC4R. In one study it increased α-MSH binding affinity about 37-fold and potency in a cyclic AMP assay about 600-fold. Other ligands showed smaller changes in binding.',
   },
   {
     q: 'What is biased agonism at the melanocortin receptors?',
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Why is it hard to make a selective MC4R drug?',
-    a: 'Because all five receptors share almost the same pocket and the same calcium-assisted way of gripping the His-Phe-Arg-Trp core of their ligands. A molecule shaped to switch on MC4R (appetite) easily touches MC1R (skin pigment) or MC2R (the adrenal axis). The structures make that family resemblance visible, and structure-guided redesign is now beginning to prise the subtypes apart.',
+    a: 'Several melanocortin receptors recognize similar parts of a peptide. Researchers compare binding or signaling across receptor subtypes to measure how strongly a compound favors one receptor.',
   },
 ];
 ---
@@ -39,7 +39,7 @@ const faqs = [
   seoTitle="What a melanocortin receptor actually looks like"
   kicker="First light"
   description="Melanocortin receptor structures are molecular models that show how ligands bind and how receptor conformation changes during activation."
-  seoDescription="Between 2020 and 2023, cryo-EM resolved all five melanocortin receptors: the seven-helix fold, the calcium in the pocket, the TM6 swing that switches on."
+  seoDescription="X-ray and cryo-EM structures of all five melanocortin receptors reveal the seven-helix fold, the calcium in the pocket, the TM6 swing that switches on."
   thread="A system this old wrote its instructions in shape long before we could read them; the structures are us learning, at last, to see the letters."
   updated="2026"
   about={[
@@ -121,14 +121,14 @@ const faqs = [
     The first structure held a genuine surprise. Sitting inside the MC4R binding
     pocket, alongside the ligand, was a <strong>calcium ion</strong> – held in
     place by a small set of acidic receptor residues and reaching out to touch
-    the ligand itself.<Cite n={1} /> This was not incidental. Calcium sharply
-    raises how tightly agonists bind: take it away and agonist affinity falls by
-    something like ten- to a hundred-fold. The ion is not packing material. It is
-    part of the recognition.
+    the ligand itself.<Cite n={1} /> In a competition assay, calcium lowered
+    the Ki of α-MSH at MC4R from 64 to 1.7 nM. The authors reported a 37-fold
+    increase in binding affinity. In a separate test of cyclic AMP production,
+    α-MSH potency increased about 600-fold.<Cite n={1} />
   </p>
 
   <Figure
-    caption="The ligand’s His-Phe-Arg-Trp core descends into the pocket; a calcium ion sits between it and acidic residues on the wall, coordinating both. Agonists need the calcium to bind tightly; antagonists that occupy the same pocket do not."
+    caption="Calcium sits between the ligand and acidic residues in the MC4R pocket. Its effect on binding varies with the ligand."
     sourceCount={5}
     source="After Yu 2020 (MC4R, PDB-resolved Ca²⁺ site) and Israeli 2021; the shared calcium site is also seen in MC1R (Ma 2021) and other MC4R structures (Heyder 2021; Zhang 2021)."
   >
@@ -138,11 +138,10 @@ const faqs = [
   <p>
     The same calcium site turned up in structure after structure – MC1R, the
     other MC4R complexes – which told the field it was a family trait, not a
-    quirk of one receptor.<Cite n={3} /><Cite n={5} /> And it drew a sharp line
-    between the two kinds of ligand. Agonists, the molecules that switch the
-    receptor on, lean on the calcium. Antagonists occupy the very same pocket but
-    do not need it.<Cite n={2} /> The distinction the whole system runs on –
-    on versus off – is written partly in whether a single ion is invited to help.
+    quirk of one receptor.<Cite n={3} /><Cite n={5} /> The size of the effect
+    depends on the ligand. Calcium changed the binding of SHU9119, AgRP and
+    NDP-MSH only slightly in the same study.<Cite n={1} /> A later study also
+    examined how calcium affects MC4R activation.<Cite n={2} />
   </p>
 
   <h2>How the switch flips</h2>
@@ -239,15 +238,12 @@ const faqs = [
 
   <h2>Why the pictures matter</h2>
   <p>
-    Structures are not decoration; they change what can be built. They already
-    explain the drugs we have – why setmelanotide switches MC4R on while the
-    almost-identical SHU9119 does not comes straight out of comparing the two in
-    the same pocket,<Cite n={2} /><Cite n={5} /> and why a small non-peptide
-    molecule can be made to fit at all was answered by catching one in the
-    act.<Cite n={4} /> They also explain the field’s central frustration. The
-    shared pocket and the shared calcium trick, so elegant across MC1R–MC5R, are
-    exactly why an MC4R appetite drug spills onto MC1R and darkens the skin, or
-    brushes the adrenal MC2R.<Cite n={6} />
+    Comparing active and inactive structures helps explain how setmelanotide
+    activates MC4R while SHU9119 blocks it.<Cite n={2} /><Cite n={5} /> Other structures
+    show how a small molecule fits into the pocket.<Cite n={4} /> Because several
+    receptors recognize similar peptide features, a compound can bind to more
+    than one subtype.<Cite n={6} /> Compare the{' '}
+    <a href="/binding-matrix">binding measurements</a> for each receptor.
   </p>
   <p>
     The encouraging part is that the pictures are starting to solve the problem

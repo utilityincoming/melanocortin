@@ -524,6 +524,7 @@ export const cited: Record<string, readonly Citation[]> = {
     {"key":"pmid-15277908","authors":"Liem EB, Lin CM, Suleman MI, et al.","title":"Anesthetic requirement is increased in redheads.","source":"Anesthesiology. 101(2):279–83.","year":"2004","url":"https://journals.lww.com/anesthesiology/fulltext/2004/08000/anesthetic_requirement_is_increased_in_redheads.5.aspx"},
     {"key":"pmid-12663858","authors":"Mogil JS, Wilson SG, Chesler EJ, et al.","title":"The melanocortin-1 receptor gene mediates female-specific mechanisms of analgesia in mice and humans.","source":"Proc Natl Acad Sci USA. 100(8):4867–72.","year":"2003","url":"https://pubmed.ncbi.nlm.nih.gov/12663858/"},
     {"key":"pmid-18488027","authors":"Gudbjartsson DF, et al.","title":"ASIP and TYR pigmentation variants associate with cutaneous melanoma and basal cell carcinoma.","source":"Nat Genet","year":"2008","url":"https://pubmed.ncbi.nlm.nih.gov/18488027/"},
+    {"key":"pmid-17616515","authors":"Beaumont KA, et al.","title":"Receptor function, dominant negative activity and phenotype correlations for MC1R variant alleles.","source":"Hum Mol Genet","year":"2007","url":"https://pubmed.ncbi.nlm.nih.gov/17616515/"},
   ],
   "/receptors/mc2r": [
     {"key":"pmid-17077189","authors":"Cone RD.","title":"Studies on the physiological functions of the melanocortin system.","source":"Endocr Rev. 27(7):736–49.","year":"2006","url":"https://pubmed.ncbi.nlm.nih.gov/17077189/"},

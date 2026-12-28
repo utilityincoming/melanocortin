@@ -22,7 +22,7 @@ const { caption = true } = Astro.props;
       >A spectrum of melanocortin-pathway variants by direction of effect.
       Loss-of-function alleles (MC4R R165W; biallelic POMC, LEPR or PCSK1
       deficiency) weaken the satiety brake and raise obesity risk on the left;
-      protective alleles (MC4R V103I and I251L) strengthen it and lower risk on
+      variants associated with lower odds of obesity (MC4R V103I and I251L) appear on
       the right — so MC4R carries variants of both kinds.</desc
     >
 
@@ -36,7 +36,7 @@ const { caption = true } = Astro.props;
     <text x="180" y="52" text-anchor="middle" class="dir">WEAKENS THE BRAKE</text>
     <text x="180" y="70" text-anchor="middle" class="dir-sub">obesity risk ↑</text>
     <text x="420" y="60" text-anchor="middle" class="janus">the same gene, both ways</text>
-    <text x="662" y="52" text-anchor="middle" class="dir">STRENGTHENS THE BRAKE</text>
+    <text x="662" y="52" text-anchor="middle" class="dir">LOWER OBESITY ODDS</text>
     <text x="662" y="70" text-anchor="middle" class="dir-sub">risk ↓</text>
 
     <!-- the spectrum track, arrowed at both ends -->
@@ -66,29 +66,28 @@ const { caption = true } = Astro.props;
     <!-- ===== protective / resilience side (hollow) ===== -->
     <circle cx="556" cy="160" r="7.5" class="protective" />
     <text x="556" y="140" text-anchor="middle" class="name">MC4R V103I</text>
-    <text x="556" y="123" text-anchor="middle" class="effect">lower risk · common</text>
+    <text x="556" y="123" text-anchor="middle" class="effect">odds ratio 0.80</text>
 
     <circle cx="680" cy="160" r="7.5" class="protective" />
     <text x="680" y="184" text-anchor="middle" class="name">MC4R I251L</text>
-    <text x="680" y="201" text-anchor="middle" class="effect">lower BMI · resilience</text>
+    <text x="680" y="201" text-anchor="middle" class="effect">odds ratio 0.52</text>
 
     <!-- legend -->
     <g transform="translate(0 250)">
       <circle cx="300" cy="0" r="6" class="risk" />
       <text x="313" y="4" class="legend">loss of function (raises risk)</text>
       <circle cx="540" cy="0" r="6" class="protective" />
-      <text x="553" y="4" class="legend">protective (lowers risk)</text>
+      <text x="553" y="4" class="legend">lower odds of obesity</text>
     </g>
   </svg>
 
   {
     caption && (
       <figcaption>
-        Variants are not all vulnerabilities. On the body-weight axis the same
-        pathway carries alleles that <strong>weaken</strong> the satiety brake
-        and raise obesity risk and alleles that <strong>strengthen</strong> it
-        and lower risk — <strong>MC4R</strong> sits on both sides at once, the
-        two facets of a &ldquo;Janus&rdquo; gene.
+        The same gene can have variants associated with higher or lower odds of obesity.
+        The figures for V103I and I251L come from the{' '}
+        <a href="https://pubmed.ncbi.nlm.nih.gov/17519222/">Stutzmann meta-analysis</a>.
+        Positions show direction only.
       </figcaption>
     )
   }

@@ -103,6 +103,20 @@ const faqs = [
   </p>
   {metabolic.filter(v => v.axis === 'both').map(v => <VariantCard variant={v} />)}
 
+  <h2 id="allele-frequencies">How common is a variant?</h2>
+  <p>
+    Open a frequency table below to compare the same allele across five{' '}
+    <a href="https://www.internationalgenome.org/category/phase-3/">1000 Genomes Phase 3</a>{' '}
+    panels. Each fraction counts copies of the allele among sampled chromosomes.
+    A person can contribute two copies. The percentages describe these samples,
+    not the chance of developing a trait.
+  </p>
+  <p class="text-sm">
+    <a href="/genetics/alleles.csv" download>Download all 55 panel counts (CSV)</a> ·
+    Ensembl GRCh38, checked 28 December 2026. At sites with multiple alternate
+    alleles, only changes encoding the listed protein substitution count.
+  </p>
+
   <h2>Skin &amp; UV-risk axis</h2>
   <PigmentSwitch />
   <p>
@@ -121,9 +135,17 @@ const faqs = [
     of hormone precursors and lead to obesity.<Cite n={5} />
   </p>
   <p>
-    Some MC4R variants impair signaling and increase obesity risk.<Cite n={3} />{' '}
-    Others are associated with lower risk.<Cite n={7} />{' '}
-    Compare <a href="#variant-mc4r-r165w">R165W</a> and <a href="#variant-mc4r-v103i">V103I</a>.
+    Researchers found MC4R mutations in 29 of 500 people (5.8%) selected for
+    severe childhood obesity. This figure covers multiple mutations and cannot
+    estimate how common <a href="#variant-mc4r-r165w">R165W</a> is in the general
+    population.<Cite n={3} />
+  </p>
+  <p>
+    A separate study examined 16,797 people of European ancestry in nine cohorts.
+    Combining those data with earlier studies, the authors estimated odds ratios
+    for obesity of 0.80 for <a href="#variant-mc4r-v103i">V103I</a> and 0.52 for{' '}
+    <a href="#variant-mc4r-i251l">I251L</a>.<Cite n={7} /> Both estimates indicate
+    lower odds. Neither gives an individual’s probability of developing obesity.
   </p>
   <p>
     <strong>Clinical evidence.</strong> Single-arm trials studied{' '}

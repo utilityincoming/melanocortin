@@ -3814,6 +3814,15 @@
    "year": "2008",
    "url": "https://pubmed.ncbi.nlm.nih.gov/18488027/",
    "key": "pmid-18488027"
+  },
+  {
+   "n": 8,
+   "authors": "Beaumont KA, et al.",
+   "title": "Receptor function, dominant negative activity and phenotype correlations for MC1R variant alleles.",
+   "source": "Hum Mol Genet",
+   "year": "2007",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17616515/",
+   "key": "pmid-17616515"
   }
  ],
  "/receptors/mc2r": [

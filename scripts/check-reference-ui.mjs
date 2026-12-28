@@ -171,6 +171,13 @@ try {
   for (const id of await records.evaluateAll(rows => rows.map(row => row.id))) {
     assert.ok(await page.locator(`#gene-map a[href="#${id}"]`).first().isVisible());
   }
+  const panels = records.locator('details:has(table)');
+  assert.equal(await panels.count(), 11);
+  assert.equal(await panels.locator('tbody tr').count(), 55);
+  const v92m = page.locator('#variant-mc1r-v92m');
+  await v92m.locator('summary').click();
+  assert.match(await v92m.locator('table').innerText(), /291 \/ 1008/);
+  assert.equal(await page.locator('#variant-mc4r-r165w table').count(), 0);
   await page.locator('#gene-map .alleles a[href="#variant-mc4r-r165w"]').press('Enter');
   await page.locator('#variant-mc4r-r165w:target').waitFor({ state: 'visible' });
   await checkShare('/genetics', '#variant-mc4r-r165w');
