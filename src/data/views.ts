@@ -8,6 +8,7 @@ export interface SavedView {
   title: string;
   filter: LiteratureFilter;
   description: string;
+  followUp: { collection: string; key: string; question: string; note: string; label: string };
   articles: string[];
   reading: { key: string; label: string; note: string }[];
   /** YYYY-MM-DD the view was defined. */
@@ -20,6 +21,12 @@ export const views: SavedView[] = [
     title: 'MC1R evidence on pigmentation and skin genetics',
     filter: { receptor: 'MC1R' },
     description: 'How do variants in the melanocortin-1 receptor influence hair colour and tanning? Compare human genetics with studies of pigment cells.',
+    followUp: {
+      collection: 'pigmentation', key: 'pmid-16988713',
+      question: 'Can pigment cells make melanin when MC1R signaling is impaired?',
+      note: 'In a mouse experiment, researchers activated a step downstream of the receptor. Compare that intervention with the effects of inherited MC1R variants.',
+      label: 'Mouse pigmentation experiment',
+    },
     articles: ['/receptors/mc1r', '/red-hair-mc1r', '/mc1r-selectivity', '/asip', '/mc1r-pain'],
     reading: [
       { key: 'pmid-7581459', label: 'Red hair and fair skin', note: 'Valverde and colleagues linked MC1R variants to red hair and poor tanning. The association leaves room for other genes to influence pigmentation.' },
@@ -33,6 +40,12 @@ export const views: SavedView[] = [
     title: 'MC2R evidence on ACTH and adrenal function',
     filter: { receptor: 'MC2R' },
     description: 'Adrenal cells need both the ACTH receptor and its partner MRAP to respond to ACTH. How can defects in either lead to cortisol deficiency?',
+    followUp: {
+      collection: 'adrenal-steroidogenesis', key: 'pmid-38828955',
+      question: 'What changes when the defect lies downstream of MC2R?',
+      note: 'In congenital adrenal hyperplasia, the trial assessed how far steroid doses could fall while androgen levels remained controlled. That endpoint would tell us little about restoring ACTH sensitivity.',
+      label: 'Crinecerfont trial in adults',
+    },
     articles: ['/receptors/mc2r', '/acth', '/familial-glucocorticoid-deficiency', '/atumelnant'],
     reading: [
       { key: 'pmid-8094489', label: 'ACTH resistance in one family', note: 'Investigators traced a change in the ACTH receptor gene through a family affected by glucocorticoid deficiency. A family study cannot tell us how common the variant is.' },
@@ -46,6 +59,12 @@ export const views: SavedView[] = [
     title: 'MC3R evidence on growth, puberty and fasting',
     filter: { receptor: 'MC3R' },
     description: 'How does the melanocortin-3 receptor connect nutrition to growth? Human studies track development over years, while mouse studies examine responses to fasting.',
+    followUp: {
+      collection: 'gamma-msh', key: 'pmid-37524700',
+      question: 'How does γ-MSH fit into MC3R?',
+      note: 'The receptor structure helps explain peptide preference. Identifying the tissue responsible for a change in growth requires a different experiment.',
+      label: 'Structure of the γ-MSH–MC3R complex',
+    },
     articles: ['/receptors/mc3r', '/mc3r-physiology', '/gamma-msh', '/agrp'],
     reading: [
       { key: 'src-mc3r-links-nutritional-state-childhood-growth-2021', label: 'Growth and puberty in people', note: 'Lam and colleagues linked reduced MC3R function to shorter stature and later puberty. The association cannot predict when an individual child will enter puberty.' },
@@ -58,7 +77,13 @@ export const views: SavedView[] = [
     slug: 'mc4r',
     title: 'MC4R evidence on appetite and obesity',
     filter: { receptor: 'MC4R' },
-    description: 'Follow the melanocortin-4 receptor from appetite signaling to human genetics and drug trials.',
+    description: 'How does a change in MC4R affect appetite? Compare human studies of inherited obesity with experiments that show where ligands bind.',
+    followUp: {
+      collection: 'cardiovascular-renal', key: 'pmid-19092146',
+      question: 'Does MC4R affect blood pressure independently of weight?',
+      note: 'Compare people of similar weight who differ in MC4R function, then look at blood pressure during short-term receptor activation.',
+      label: 'Human blood pressure study',
+    },
     articles: ['/alpha-msh', '/agrp', '/bivamelagon', '/hypothalamic-obesity', '/genetics'],
     reading: [
       { key: 'pmid-17077189', label: 'How does MC4R fit into the system?', note: 'Cone’s 2006 review connects appetite regulation to the wider physiology of the five receptors. Use it for the biology, then turn to later trials for treatment outcomes.' },
@@ -72,6 +97,12 @@ export const views: SavedView[] = [
     title: 'MC5R evidence on exocrine glands and sebum',
     filter: { receptor: 'MC5R' },
     description: 'What role does the melanocortin-5 receptor play in skin oil production? Follow the evidence from mouse genetics to human sebaceous glands.',
+    followUp: {
+      collection: 'exocrine-function', key: 'pmid-11286624',
+      question: 'Does finding MC5R in a gland implicate it in disease?',
+      note: 'Researchers examined both receptor staining and inherited variants. The two approaches address where the receptor appears and whether genetic differences track with disease.',
+      label: 'Human skin and sebaceous gland study',
+    },
     articles: ['/receptors/mc5r', '/structures', '/receptor-antibodies'],
     reading: [
       { key: 'pmid-9413988', label: 'Why mouse fur lost water resistance', note: 'Mice lacking MC5R produced fewer sebaceous lipids and had trouble repelling water. The study connects a gland secretion to a measurable change in the animal.' },
@@ -85,6 +116,12 @@ export const views: SavedView[] = [
     title: 'Pigmentation from POMC to skin and hair color',
     filter: { pathway: 'pigmentation' },
     description: 'How do α-MSH and ASIP influence pigment production through MC1R? Follow the signal from cultured melanocytes to human variation in hair color and tanning.',
+    followUp: {
+      collection: 'asip', key: 'pmid-36536132',
+      question: 'What happens when ASIP expression extends beyond skin?',
+      note: 'A rare duplication in a child with severe obesity offers a way to explore how the location of a signal can change its effects.',
+      label: 'ASIP duplication case study',
+    },
     articles: ['/receptors/mc1r', '/alpha-msh', '/asip', '/red-hair-mc1r', '/topical-tanning'],
     reading: [
       { key: 'pmid-9620771', label: 'Why can a change in POMC affect hair color?', note: 'Children with severe POMC deficiency had red hair as well as early-onset obesity. The precursor supplies several hormones, so this observation alone cannot isolate the signal that affects pigment cells.' },
@@ -99,6 +136,12 @@ export const views: SavedView[] = [
     title: 'Energy homeostasis, hunger and body weight',
     filter: { pathway: 'energy-homeostasis' },
     description: 'How do POMC and AgRP signals affect feeding and energy expenditure? Compare MC3R and MC4R research across animal experiments, human genetics and clinical trials.',
+    followUp: {
+      collection: 'beta-msh', key: 'pmid-16459314',
+      question: 'Which peptide could account for a change in hunger?',
+      note: 'The canine deletion affects two POMC products. A human β-MSH variant lets researchers test the altered peptide directly at MC4R.',
+      label: 'Human β-MSH variant study',
+    },
     articles: ['/receptors/mc4r', '/receptors/mc3r', '/agrp', '/pomc-deficiency', '/setmelanotide'],
     reading: [
       { key: 'pmid-24093681', label: 'How quickly does AgRP affect feeding?', note: 'In mice, signals from AgRP neurons acted on different timescales. The AgRP peptide produced a delayed, longer-lasting feeding response through MC4R. Neuron activity alone cannot tell us which signal drove a meal.' },
@@ -113,6 +156,12 @@ export const views: SavedView[] = [
     title: 'Adrenal steroidogenesis from ACTH to cortisol',
     filter: { pathway: 'adrenal-steroidogenesis' },
     description: 'Why can cortisol stay low when ACTH is high? Compare defects in the adrenal response to ACTH with enzyme deficiencies that disrupt steroid production.',
+    followUp: {
+      collection: 'mc2r', key: 'pmid-15654338',
+      question: 'Can ACTH resistance occur with an intact receptor gene?',
+      note: 'A second genetic cause led investigators to MRAP, a protein that helps MC2R reach the cell surface.',
+      label: 'Discovery of MRAP in familial glucocorticoid deficiency',
+    },
     articles: ['/acth', '/receptors/mc2r', '/familial-glucocorticoid-deficiency', '/congenital-adrenal-hyperplasia', '/addisons-disease'],
     reading: [
       { key: 'pmid-8094489', label: 'Where can the ACTH signal fail?', note: 'Two siblings with familial glucocorticoid deficiency shared a mutation in the ACTH receptor. Their family helped researchers trace impaired cortisol production to a problem in how the adrenal gland receives the signal.' },
@@ -127,6 +176,12 @@ export const views: SavedView[] = [
     title: 'Melanocortins in inflammation and its resolution',
     filter: { pathway: 'inflammation' },
     description: 'How do melanocortins influence immune cells as inflammation subsides? Compare receptor studies in mice with drug distribution data and clinical outcomes in people.',
+    followUp: {
+      collection: 'acth', key: 'pmid-36588120',
+      question: 'What can ACTH binding tell us about immune effects?',
+      note: 'The adrenal receptor complex explains how MC2R recognizes ACTH. Clinical responses to corticotropin alone cannot identify which receptor mediated them.',
+      label: 'ACTH receptor complex study',
+    },
     articles: ['/inflammation', '/pl-8177', '/ulcerative-colitis', '/rheumatoid-arthritis', '/sarcoidosis', '/multiple-sclerosis-relapse'],
     reading: [
       { key: 'src-pmc3123798', label: 'How do immune cells clear damaged tissue?', note: 'The peptide AP214 increased the uptake of dying neutrophils by mouse macrophages. Macrophages lacking MC3R lost this response, linking the receptor to a specific step in resolving inflammation.' },
@@ -141,6 +196,12 @@ export const views: SavedView[] = [
     title: 'Cardiovascular and renal regulation of blood pressure',
     filter: { pathway: 'cardiovascular-renal' },
     description: 'Where does γ-MSH act to change sodium excretion? Compare studies of MC3R in the kidney and nervous system with human evidence on MC4R and blood pressure.',
+    followUp: {
+      collection: 'mc3r', key: 'src-mc3r-links-nutritional-state-childhood-growth-2021',
+      question: 'What have human MC3R studies measured directly?',
+      note: 'The human genetics study focused on growth and puberty. Its findings leave the contribution of MC3R to salt sensitivity in people open.',
+      label: 'MC3R and human development',
+    },
     articles: ['/gamma-msh', '/mc3r-physiology', '/receptors/mc3r', '/receptors/mc4r', '/bardet-biedl'],
     reading: [
       { key: 'pmid-12697744', label: 'What does a high-salt diet reveal?', note: 'Mice lacking MC3R developed high blood pressure on a high-salt diet. Removing the receptor throughout the animal leaves open which tissue normally helps control the response to salt.' },
@@ -155,6 +216,12 @@ export const views: SavedView[] = [
     title: 'Exocrine gland function and MC5R biology',
     filter: { pathway: 'exocrine-function' },
     description: 'How does MC5R influence secretion by skin and tear glands? Follow the evidence from mice to human sebaceous glands and the limits of current acne research.',
+    followUp: {
+      collection: 'mc1r', key: 'pmid-17616515',
+      question: 'Why does a drug that blocks two receptors complicate interpretation?',
+      note: 'The sebum experiment also blocked MC1R. Compare how researchers isolate the activity of individual MC1R variants in cell assays.',
+      label: 'MC1R functional assays',
+    },
     articles: ['/receptors/mc5r', '/alpha-msh', '/receptor-antibodies', '/structures'],
     reading: [
       { key: 'pmid-9413988', label: 'What else changed besides the mouse coat?', note: 'Mice lacking MC5R produced fewer oily skin lipids and their coats repelled water poorly. The study also linked MC5R to protein secretion by tear glands, extending the finding beyond skin.' },
@@ -169,6 +236,12 @@ export const views: SavedView[] = [
     title: 'α-MSH in skin, appetite and metabolism',
     filter: { ligand: 'alpha-msh' },
     description: 'How does one POMC-derived peptide influence pigment cells and feeding? Follow α-MSH from its production to responses in different tissues.',
+    followUp: {
+      collection: 'energy-homeostasis', key: 'pmid-24093681',
+      question: 'How quickly can an opposing signal change feeding?',
+      note: 'Mouse experiments separated the delayed effect of AgRP at MC4R from faster signals released by the same neurons.',
+      label: 'Timing of feeding in mice',
+    },
     articles: ['/alpha-msh', '/pomc', '/receptors/mc1r', '/receptors/mc4r'],
     reading: [
       { key: 'doi-s00109-010-0651-0-45d65a', label: 'Where does α-MSH come from?', note: 'Start with the enzymes that release α-MSH from its precursor and those that break it down. Both processes influence how much peptide reaches a receptor.' },
@@ -182,6 +255,12 @@ export const views: SavedView[] = [
     title: 'β-MSH, appetite and energy expenditure',
     filter: { ligand: 'beta-msh' },
     description: 'What can a change in one POMC peptide tell us about hunger? Compare human genetic studies of β-MSH with canine studies in which two peptides are lost.',
+    followUp: {
+      collection: 'pomc', key: 'pmid-9620771',
+      question: 'Why can POMC deficiency affect both appetite and pigmentation?',
+      note: 'Compare a change confined to β-MSH with inherited loss of a precursor that supplies several tissues with different peptides.',
+      label: 'Human POMC deficiency study',
+    },
     articles: ['/beta-msh', '/pomc', '/receptors/mc4r'],
     reading: [
       { key: 'pmid-16459314', label: 'How does a human variant affect MC4R?', note: 'Lee and colleagues found a rare variant in families with severe early-onset obesity. The altered β-MSH peptide bound MC4R less effectively and produced a weaker signal in cells.' },
@@ -195,6 +274,12 @@ export const views: SavedView[] = [
     title: 'γ-MSH, MC3R and salt balance',
     filter: { ligand: 'gamma-msh' },
     description: 'Follow γ-MSH from receptor discovery to experiments on sodium excretion. How far can mouse studies explain salt sensitivity in people?',
+    followUp: {
+      collection: 'cardiovascular-renal', key: 'pmid-21335042',
+      question: 'Does γ-MSH act directly on kidney cells?',
+      note: 'A mouse collecting duct experiment found no change in salt transport. Compare the species and cell preparations before reconciling the kidney studies.',
+      label: 'Collecting duct experiment',
+    },
     articles: ['/gamma-msh', '/mc3r-physiology', '/receptors/mc3r'],
     reading: [
       { key: 'pmid-8415620', label: 'Which receptor responds to γ-MSH?', note: 'The original characterization of MC3R showed that γ-MSH can activate the cloned receptor. Other peptides from POMC also activate it.' },
@@ -207,7 +292,13 @@ export const views: SavedView[] = [
     slug: 'asip',
     title: 'ASIP in pigmentation and appetite',
     filter: { ligand: 'asip' },
-    description: 'Where agouti signaling protein is expressed changes its effects. Compare local pigment regulation with the rare consequences of widespread ASIP expression.',
+    description: 'Why can ASIP affect both coat color and appetite? Compare its local action in pigment cells with a rare case of widespread expression.',
+    followUp: {
+      collection: 'agrp', key: 'pmid-9311920',
+      question: 'Which receptors respond to the related peptide AgRP?',
+      note: 'Receptor assays identified activity at both MC3R and MC4R. This overlap complicates attempts to assign changes in body weight to one receptor.',
+      label: 'AgRP receptor assays',
+    },
     articles: ['/asip', '/receptors/mc1r', '/agrp'],
     reading: [
       { key: 'pmid-7935841', label: 'How does agouti change coat color?', note: 'Early experiments showed that agouti protein antagonizes the receptor for melanocyte-stimulating hormone. This connects the mouse coat-color gene to MC1R signaling.' },
@@ -220,7 +311,13 @@ export const views: SavedView[] = [
     slug: 'pomc',
     title: 'POMC processing and hormone deficiency',
     filter: { ligand: 'pomc' },
-    description: 'POMC is the precursor of ACTH, the melanocyte-stimulating hormones and β-endorphin. Compare tissue-specific processing with genetic changes that affect one or several products.',
+    description: 'How can one gene influence cortisol, pigmentation and hunger? Follow the processing of POMC into ACTH, melanocyte-stimulating hormones and β-endorphin.',
+    followUp: {
+      collection: 'alpha-msh', key: 'pmid-7878059',
+      question: 'What can one POMC product do in isolation?',
+      note: 'Cultured human melanocytes allow investigators to measure pigment production and cell growth separately after exposure to α-MSH.',
+      label: 'Human melanocyte experiment',
+    },
     articles: ['/pomc', '/pomc-deficiency', '/acth', '/beta-msh'],
     reading: [
       { key: 'pmid-30156493', label: 'Why do tissues release different hormones?', note: 'Start with this review of the enzymes that cut POMC into active peptides. Measuring the precursor alone cannot tell us which hormones a tissue releases.' },
@@ -233,7 +330,13 @@ export const views: SavedView[] = [
     slug: 'acth',
     title: 'ACTH, adrenal signaling and corticotropin therapy',
     filter: { ligand: 'acth' },
-    description: 'Trace the pituitary signal that drives cortisol production, then examine studies of repository corticotropin in inflammatory disease.',
+    description: 'How does ACTH stimulate cortisol production? Examine the adrenal receptor complex before interpreting trials of corticotropin in inflammatory disease.',
+    followUp: {
+      collection: 'inflammation', key: 'pmid-36505403',
+      question: 'Can a different melanocortin receptor influence inflammation?',
+      note: 'In a mouse model of arthritis, investigators measured paw swelling after giving an MC1R agonist. A human treatment study would need to assess symptoms and function.',
+      label: 'MC1R agonism in experimental arthritis',
+    },
     articles: ['/acth', '/receptors/mc2r', '/sarcoidosis', '/multiple-sclerosis-relapse', '/membranous-nephropathy'],
     reading: [
       { key: 'src-nbk500031', label: 'Where does ACTH fit in the stress response?', note: 'This physiology chapter connects pituitary ACTH release with adrenal cortisol production and the feedback that regulates both hormones.' },
@@ -246,7 +349,13 @@ export const views: SavedView[] = [
     slug: 'agrp',
     title: 'AgRP, receptor antagonism and hunger',
     filter: { ligand: 'agrp' },
-    description: 'AgRP neurons release several signals. Compare studies of the agouti-related peptide itself with experiments that activate the whole neuron.',
+    description: 'Does activating an AgRP neuron have the same effect as releasing AgRP alone? Compare receptor assays with the timing of feeding in mice.',
+    followUp: {
+      collection: 'mc4r', key: 'pmid-12646665',
+      question: 'What happens when MC4R itself changes?',
+      note: 'Compare experiments that alter the signal reaching MC4R with inherited receptor variants in children selected for severe obesity.',
+      label: 'MC4R genetics in childhood obesity',
+    },
     articles: ['/agrp', '/melanocortin-antagonists', '/receptors/mc3r', '/glp1-appetite'],
     reading: [
       { key: 'pmid-9311920', label: 'Which receptors does AgRP block?', note: 'Ollmann and colleagues identified activity at both MC3R and MC4R. The mouse weight changes alone cannot establish how much each receptor contributed.' },
@@ -259,7 +368,13 @@ export const views: SavedView[] = [
     slug: 'afamelanotide',
     title: 'Afamelanotide and light sensitivity',
     filter: { ligand: 'afamelanotide' },
-    description: 'Compare the outcomes studied with afamelanotide in erythropoietic protoporphyria and vitiligo, then check the indication in regulatory documents.',
+    description: 'What counts as improvement with afamelanotide? Compare pain-free time outdoors in erythropoietic protoporphyria with repigmentation in vitiligo.',
+    followUp: {
+      collection: 'labels-and-agency-notices', key: 'src-scenesse-afamelanotide-implant-prescribing-information-2019',
+      question: 'Which use did the US label cover?',
+      note: 'Compare the indication in the original US prescribing information with the populations studied in the light exposure and vitiligo trials.',
+      label: 'Scenesse prescribing information',
+    },
     articles: ['/afamelanotide', '/epp', '/vitiligo', '/topical-tanning'],
     reading: [
       { key: 'pmid-26132941', label: 'How much time outdoors was pain-free?', note: 'The European and US studies counted direct sunlight during different hours of the day. Compare treatment with placebo within each study before comparing totals across countries.' },
@@ -272,7 +387,13 @@ export const views: SavedView[] = [
     slug: 'bremelanotide',
     title: 'Bremelanotide and PT-141 clinical research',
     filter: { ligand: 'bremelanotide' },
-    description: 'Follow PT-141 from early studies in men to bremelanotide trials in women. The populations, formulations and outcomes changed across the programme.',
+    description: 'How did the outcomes change as PT-141 research moved from men to women? Compare early formulations with the desire and distress measures in RECONNECT.',
+    followUp: {
+      collection: 'labels-and-agency-notices', key: 'src-vyleesi-bremelanotide-injection-prescribing-information-2019',
+      question: 'Who was included in the approved indication?',
+      note: 'Compare eligibility in RECONNECT with the population, limitations of use and contraindications in the US prescribing information.',
+      label: 'Vyleesi prescribing information',
+    },
     articles: ['/bremelanotide', '/sexual-function', '/pt-141-vs-melanotan'],
     reading: [
       { key: 'pmid-14963471', label: 'What did early PT-141 research test?', note: 'Investigators studied erectile responses in men. These measurements answer a different question from questionnaires about desire or distress.' },
@@ -285,7 +406,13 @@ export const views: SavedView[] = [
     slug: 'melanotan',
     title: 'Melanotan research and safety reports',
     filter: { ligand: 'melanotan' },
-    description: 'Examine early Melanotan II research, testing of products sold online and reports of harm. Product identity and the strength of the evidence vary.',
+    description: 'What was in products sold as Melanotan II? Read laboratory analyses alongside case reports to assess how confidently a reaction can be linked to exposure.',
+    followUp: {
+      collection: 'afamelanotide', key: 'pmid-26132941',
+      question: 'How did a controlled study measure light tolerance?',
+      note: 'The afamelanotide trial measured pain-free time outdoors in people with erythropoietic protoporphyria. Its findings cannot establish the safety of products sold online as Melanotan II.',
+      label: 'Afamelanotide trial in EPP',
+    },
     articles: ['/melanotan', '/pt-141-vs-melanotan', '/topical-tanning'],
     reading: [
       { key: 'pmid-24771717', label: 'Did the contents match the label?', note: 'Laboratory testing found that the amount of Melanotan II in sampled products differed from the amount advertised. A product name alone gives little assurance of its contents.' },
@@ -298,7 +425,13 @@ export const views: SavedView[] = [
     slug: 'randomized-trials',
     title: 'Randomized trials in melanocortin research',
     filter: { grade: 'rct' },
-    description: 'Compare what randomized trials measured in dry eye, adrenal disease and obesity.',
+    description: 'What did each trial compare with placebo, and for how long? Examine symptom scores, steroid doses and body weight across three clinical settings.',
+    followUp: {
+      collection: 'setmelanotide', key: 'pmid-33137293',
+      question: 'How does the comparison change in an open-label study?',
+      note: 'Read the weight and hunger outcomes for POMC and LEPR deficiency alongside the placebo-controlled period in the rare syndrome trial. The populations also differ.',
+      label: 'Setmelanotide in POMC and LEPR deficiency',
+    },
     articles: ['/pipeline', '/therapeutics', '/pl-9643', '/congenital-adrenal-hyperplasia', '/dry-eye-disease'],
     reading: [
       { key: 'pmid-37677000', label: 'Dry eye and PL-9643', note: 'This Phase 2 paper reports the comparison with vehicle. Distinguish the full trial population from the subgroup with moderate to severe disease.' },
@@ -309,9 +442,15 @@ export const views: SavedView[] = [
   },
   {
     slug: 'setmelanotide',
-    title: 'Setmelanotide sources',
+    title: 'Setmelanotide trials in genetic and acquired obesity',
     filter: { ligand: 'setmelanotide' },
-    description: 'Compare the populations and study designs behind setmelanotide treatment for obesity.',
+    description: 'Which forms of obesity have been studied with setmelanotide? Compare trials in genetic disorders with research in acquired hypothalamic obesity.',
+    followUp: {
+      collection: 'randomized-trials', key: 'pmid-36356613',
+      question: 'Which outcomes had a placebo comparison?',
+      note: 'In the rare syndrome trial, the placebo comparison lasted 14 weeks. Interpreting the 52-week weight outcome requires accounting for the open-label period.',
+      label: 'Setmelanotide trial in rare syndromes',
+    },
     articles: ['/setmelanotide', '/bardet-biedl', '/pomc-deficiency', '/hypothalamic-obesity', '/receptors/mc4r'],
     reading: [
       { key: 'pmid-33137293', label: 'POMC or LEPR deficiency', note: 'The open-label studies enrolled people with specific genetic diagnoses. Their outcomes cannot predict the response in every form of obesity.' },
@@ -324,7 +463,13 @@ export const views: SavedView[] = [
     slug: 'labels-and-agency-notices',
     title: 'Drug labels and regulatory decisions',
     filter: { kind: 'label' },
-    description: 'Read regulatory decisions and prescribing information by drug and jurisdiction.',
+    description: 'What use did each regulator authorize? Compare US and European documents for afamelanotide, then check the US prescribing information for bremelanotide.',
+    followUp: {
+      collection: 'bremelanotide', key: 'src-pmc6819021',
+      question: 'How did investigators measure benefit before approval?',
+      note: 'The RECONNECT trials measured desire and distress separately. Read both outcomes alongside the adverse events when assessing the evidence behind the indication.',
+      label: 'RECONNECT trials',
+    },
     articles: ['/therapeutics', '/afamelanotide', '/bremelanotide', '/setmelanotide', '/acth'],
     reading: [
       { key: 'src-scenesse-afamelanotide-implant-prescribing-information-2019', label: 'Afamelanotide in the United States', note: 'The US label identifies the patient population and describes the endpoint of pain-free light exposure. Check the revision date before relying on label wording.' },
