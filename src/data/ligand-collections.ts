@@ -5,7 +5,7 @@ import type { ReferenceRecord } from './references';
 const members = {
   'beta-msh': [
     'pmid-7774675', 'pmid-12732337', 'pmid-16459314', 'pmid-16459315',
-    'pmid-27157046', 'pmid-38446876',
+    'pmid-27157046', 'pmid-38446876', 'pmid-30201275', 'pmid-2432601',
   ],
   'gamma-msh': [
     'pmid-8415620', 'pmid-7774675', 'pmid-9227612', 'pmid-12697744',
