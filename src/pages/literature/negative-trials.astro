@@ -50,7 +50,7 @@ const cases = trialCases.map(item => ({
           </li>
         ))}
       </ul>
-      <a href={`/${item.slug}`}>Read the {item.title} guide</a>
+      <a href={`/${item.slug}`}>More on {item.title}</a>
     </section>
   ))}
   <p>Explore <a href="/literature/evidence-gaps">other evidence gaps</a> or
@@ -68,6 +68,7 @@ const cases = trialCases.map(item => ({
     letter-spacing: .08em;
   }
   aside {
+    margin-top: 1.25rem;
     background: var(--accent-soft);
     border-left: 3px solid var(--accent);
     padding: 1rem 1.25rem;
