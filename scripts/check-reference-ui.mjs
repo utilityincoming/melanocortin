@@ -813,6 +813,20 @@ try {
   assert.equal(await plain.locator('#pipeline-filters').isVisible(), false);
   assert.equal(await plain.locator('#fig-development-stages .program').count(), 22);
   assert.ok(await plain.locator('#stage-setmelanotide:target').isVisible());
+  const pipelineEvents = plain.locator('#pipeline-changelog li[data-event-kind]');
+  const eventDates = await pipelineEvents.locator('time').evaluateAll(nodes => nodes.map(node => node.dateTime));
+  assert.deepEqual(eventDates, [...eventDates].sort().reverse());
+  for (const kind of ['results', 'update', 'decision', 'start']) {
+    assert.ok(await pipelineEvents.and(plain.locator(`[data-event-kind="${kind}"]`)).count() > 0);
+  }
+  assert.ok(await pipelineEvents.evaluateAll(items => items.every(item => {
+    const record = item.querySelector('a[href^="#stage-"]')?.getAttribute('href');
+    const source = item.querySelector('[data-study-source]')?.getAttribute('href');
+    const program = record && document.getElementById(record.slice(1));
+    return source && program && item.querySelector('time')?.parentElement?.getAttribute('href') === '#' + item.id &&
+      [...program.querySelectorAll('a')].some(a => a.getAttribute('href') === '#' + item.id) &&
+      [...program.querySelectorAll('[data-study-source]')].some(a => a.getAttribute('href') === source);
+  })));
   await plain.locator('#stage-pf-07258669 .trial-link').click();
   await plain.locator('#NCT07086664:target').waitFor();
   await plain.goto(new URL('/therapeutics', base).href);

@@ -1,6 +1,15 @@
 // Dates mark the documented event, not the date the site added the entry.
 // Keep IDs stable for inbound links. Use the indication from the source record.
+// Event type describes what happened. Source badges describe the cited document.
+export const milestoneTypes = {
+  results: 'Registry results',
+  update: 'Sponsor update',
+  decision: 'Regulatory decision',
+  start: 'Trial start',
+} as const;
+
 interface Milestone {
+  kind: keyof typeof milestoneTypes;
   id: string;
   date: `${number}-${number}-${number}`;
   drug: string;
@@ -31,6 +40,7 @@ export const setmelanotideApproval = {
 export const pipelineChangelog = [
   {
     id: 'bivamelagon-phase-2-results',
+    kind: 'results',
     date: '2026-10-30',
     drug: 'Bivamelagon',
     href: '/bivamelagon',
@@ -42,6 +52,7 @@ export const pipelineChangelog = [
   },
   {
     id: 'rm-718-part-c-update',
+    kind: 'update',
     date: '2026-05-05',
     drug: 'RM-718',
     href: '/bivamelagon#rm-718',
@@ -53,6 +64,7 @@ export const pipelineChangelog = [
   },
   {
     id: 'setmelanotide-hypothalamic-obesity-approval',
+    kind: 'decision',
     date: '2026-03-19',
     drug: 'Setmelanotide',
     href: '/setmelanotide',
@@ -64,6 +76,7 @@ export const pipelineChangelog = [
   },
   {
     id: 'atumelnant-calm-cah-phase-3-start',
+    kind: 'start',
     date: '2025-12-11',
     drug: 'Atumelnant',
     href: '/atumelnant',
