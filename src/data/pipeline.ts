@@ -173,7 +173,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Tanabe',
     stage: 2,
     status: 'active',
-    note: 'The registry describes a proof-of-concept trial in diffuse cutaneous systemic sclerosis.',
+    note: 'Phase 2 completed. Only 58 of 76 participants had week 52 scores. Median scores were similar.',
     href: '/systemic-sclerosis',
   },
   {
