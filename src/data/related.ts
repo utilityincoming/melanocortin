@@ -13,6 +13,7 @@ export const PAGES: Record<string, PageMeta> = {
   compare: { href: '/compare', title: 'Compare programs', blurb: 'Which receptors, indications and stages are reported for each program?' },
   methodology: { href: '/methodology', title: 'Methodology', blurb: 'How to read the evidence grades and check a claim.' },
   literature: { href: '/literature', title: 'Literature explorer', blurb: 'Every work cited on this site, one record each, filterable by grade, receptor, compound and condition.' },
+  "literature/timeline": { href: "/literature/timeline", title: "Research timeline", blurb: "Trace melanocortin discoveries, human genetics, clinical trials and regulatory decisions." },
   corrections: { href: '/corrections', title: 'Corrections', blurb: 'Changes to published statements and the records behind them.' },
   conditions: {
     href: '/conditions',

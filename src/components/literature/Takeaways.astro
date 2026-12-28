@@ -1,4 +1,5 @@
 ---
+import { milestones } from '../../data/research-timeline';
 import LandmarkNote from './LandmarkNote.astro';
 import { references } from '../../data/references';
 import { views, matchesView } from '../../lib/literature-filter';
@@ -38,6 +39,10 @@ const { items, heading = "TL;DR" } = Astro.props;
     <strong>Related collections</strong>{' '}
     {collections.map(v => <span><a href={`/literature/view/${v.slug}`}>{v.title}</a></span>)}
   </nav>
+)}
+
+{record && milestones.some(m => m.key === record.key) && (
+  <p><a href={`/literature/timeline#${record.key}`}>See this milestone on the research timeline</a></p>
 )}
 
 {record && <LandmarkNote record={record} />}
