@@ -21,11 +21,12 @@ export interface Cell {
   species?: ReceptorSpecies; // omitted = human in the cited record
   pmid: number;
   otherPmids?: number[]; // additional sources listed for the same curated record
-  nM?: number; // molar value transcribed from the primary report
+  nM?: number; // concentration from the primary report or linked ChEMBL record
   lowerLimit?: boolean; // original concentration is reported as greater than this limit
   panel?: 'kumar-2009' | 'conde-frieboes-2012'; // comparable human Ki assay panels only
   note?: string;
   competition?: boolean; // IC50 of radioligand displacement where identified
+  chemblActivity?: number; // secondary cross-check of the curated measurement
   verifiedPrimary?: boolean; // measurement verified in the primary report
 
 }
@@ -42,6 +43,13 @@ export interface BindingRow {
 const A = 'agonist' as const;
 const X = 'antagonist' as const;
 
+// Retain the recorded concentrations for ratios. Only round for display.
+function bremelanotideKi(nM: number, chemblActivity: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return { p, display: p.toFixed(2), nM, param: 'pKi', action: A, pmid: 22335602,
+    chemblActivity, panel: 'conde-frieboes-2012' };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
@@ -55,17 +63,17 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'g-msh', name: 'γ-MSH', kind: 'endogenous', role: 'MC3R-preferring', href: '/gamma-msh',
     cells: {
-      MC3R: { p: 8.5, display: '8.5', param: 'pKd', action: A, pmid: 10358030 },
+      MC3R: { p: 8.5, display: '8.5', param: 'pKd', action: A, pmid: 10358030, note: 'The paper examines modified γ₂-MSH peptides and receptor chimeras. Its abstract does not establish this Kᴅ for native γ-MSH.' },
     },
   },
   {
     id: 'acth', name: 'ACTH', kind: 'endogenous', role: 'physiological MC2R agonist', href: '/acth',
     cells: {
-      MC1R: { p: 8.6, display: '8.6', param: 'pKi', action: A, pmid: 7774675 },
+      MC1R: { p: 8.6, display: '8.6', param: 'pKi', action: A, pmid: 7774675, note: 'The researchers used COS cells and found that blocking the breakdown of ACTH(1–39) to α-MSH reduced apparent ACTH affinity.' },
       MC2R: { p: 9 - Math.log10(0.84), display: '9.08', param: 'pKd', action: A, species: 'mouse', pmid: 8754753, nM: 0.84, verifiedPrimary: true, note: 'Full-length ACTH(1–39), radioligand displacement and Scatchard analysis in HeLa cells expressing mouse MC2R.' },
-      MC3R: { p: 7.06, display: '7.06', param: 'pKi', action: A, pmid: 7774675 },
-      MC4R: { p: 6.16, display: '6.16', param: 'pKi', action: A, pmid: 8884876 },
-      MC5R: { p: 5.0, display: '<5.0', param: 'pKi', action: A, pmid: 7774675, lowerLimit: true },
+      MC3R: { p: 7.06, display: '7.06', param: 'pKi', action: A, pmid: 7774675, note: 'The researchers used COS cells and found that blocking the breakdown of ACTH(1–39) to α-MSH reduced apparent ACTH affinity.' },
+      MC4R: { p: 6.16, display: '6.16', param: 'pKi', action: A, pmid: 8884876, note: 'ACTH competed with labeled NDP-MSH at human MC4R in COS cells. The reported Kᴅ of 3.84 nM belongs to the tracer.' },
+      MC5R: { p: 5.0, display: '<5.0', param: 'pKi', action: A, pmid: 7774675, lowerLimit: true, note: 'The researchers used COS cells and found that blocking the breakdown of ACTH(1–39) to α-MSH reduced apparent ACTH affinity.' },
     },
   },
   {
@@ -87,12 +95,12 @@ export const bindingRows: BindingRow[] = [
     },
   },
   {
-    id: 'bremelanotide', name: 'Bremelanotide', kind: 'approved', role: 'MC4R-preferring', href: '/bremelanotide',
+    id: 'bremelanotide', name: 'Bremelanotide', kind: 'approved', role: 'MC4R first in this panel', href: '/bremelanotide',
     cells: {
-      MC1R: { p: 8.19, display: '8.19', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
-      MC3R: { p: 7.28, display: '7.28', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
-      MC4R: { p: 9.60, display: '9.60', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
-      MC5R: { p: 7.77, display: '7.77', param: 'pKi', action: A, pmid: 22335602, panel: 'conde-frieboes-2012' },
+      MC1R: bremelanotideKi(6.4, 10992017),
+      MC3R: bremelanotideKi(53, 10992036),
+      MC4R: bremelanotideKi(0.25, 10992074),
+      MC5R: bremelanotideKi(17, 10992055),
     },
   },
   {
@@ -107,9 +115,9 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: { p: 7.7, display: '7.7', param: 'pIC50', action: X, pmid: 9819197, competition: true },
-      MC4R: { p: 9.3, display: '9.3', param: 'pIC50', action: X, pmid: 9299416, competition: true },
-      MC5R: { p: 6.5, display: '6.5', param: 'pIC50', action: X, pmid: 9892020, competition: true },
+      MC3R: { p: 7.7, display: '7.7', param: 'pIC50', action: X, pmid: 9819197, competition: true, note: 'The study tested both nearly full-length and truncated recombinant AgRP. The abstract does not assign this value to either form.' },
+      MC4R: { p: 9.3, display: '9.3', param: 'pIC50', action: X, pmid: 9299416, competition: true, note: 'Recombinant human AgRP (called ART in the paper) inhibited binding of a labeled α-MSH analogue to human MC4R.' },
+      MC5R: { p: 6.5, display: '6.5', param: 'pIC50', action: X, pmid: 9892020, competition: true, note: 'The study demonstrated competitive binding using the human AgRP(87–132) fragment and NDP-MSH.' },
     },
   },
   {
@@ -118,7 +126,7 @@ export const bindingRows: BindingRow[] = [
       MC1R: { p: 8.6, display: '8.6', param: 'pKd', action: X, species: 'mouse', pmid: 7935841, otherPmids: [9454589] },
       MC3R: { p: 6.7, display: '6.7', param: 'pIC50', action: X, species: 'mouse', pmid: 9454589, competition: true },
       MC4R: { p: 7.3, display: '7.3', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
-      MC5R: { p: 4.9, display: '4.9', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
+      MC5R: { p: 4.9, display: '4.9', param: 'pKd', action: X, species: 'mouse', pmid: 9454589, note: 'The cited abstract discusses MC1R, MC3R and MC4R. The MC5R value remains unconfirmed in the original report.' },
     },
   },
 ];
@@ -147,9 +155,10 @@ export const ligandEvidenceUrl = (id: string) =>
 
 const panelAssays = {
   'kumar-2009': 'Radioligand binding in CHO-K1 cells expressing human receptors (Table 1).',
-  'conde-frieboes-2012': 'Radioligand displacement in BHK570 cell membranes expressing human receptors.',
+  'conde-frieboes-2012': 'Radioligand displacement at human receptors. ChEMBL corroborates the curated values. Incubation times differed across receptors.',
 };
 
+export const activityUrl = (id: number) => `https://www.ebi.ac.uk/chembl/api/data/activity/${id}.json`;
 export const assayNote = (cell: Cell) => cell.note ?? (cell.panel ? panelAssays[cell.panel] : undefined);
 export const measurementType = (cell: Cell) => cell.param !== 'pIC50' ? 'Binding affinity' :
   cell.competition ? 'Binding inhibition' : 'IC₅₀ assay not specified';
@@ -203,7 +212,9 @@ export function recordAttributes(c: Cell) {
     'data-species': receptorSpecies(c), 'data-concentration': concentration(c),
     'data-receptor-species': c.species ?? 'human', 'data-provenance': provenance(c),
     'data-form': valueForm(c), 'data-assay': measurementType(c), 'data-note': assayNote(c),
-    'data-panel': c.panel, 'data-sources': sourceIds(c)
-      .map(id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/').join(' '),
+    'data-panel': c.panel, 'data-sources': [
+      ...sourceIds(c).map(id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/'),
+      ...(c.chemblActivity ? [activityUrl(c.chemblActivity)] : []),
+    ].join(' '),
   };
 }
