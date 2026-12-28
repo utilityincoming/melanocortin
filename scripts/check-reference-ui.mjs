@@ -892,6 +892,14 @@ try {
   await plain.locator('#reconnect-methods summary').last().click();
   assert.equal(await plain.locator('#reconnect-methods details[open] a[href*="clinicaltrials.gov"]').count(), 2);
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/acth', base).href);
+  assert.equal(await plain.locator('#acth-roles tbody tr').count(), 3);
+  assert.deepEqual(await plain.locator('#acth-sequences .sequence').evaluateAll(rows =>
+    rows.map(row => row.querySelectorAll('rect[fill="var(--accent-strong)"]').length)), [39, 24, 13]);
+  assert.equal(await plain.locator('#acth-feedback li').count(), 3);
+  await plain.locator('#acth-tests summary').last().click();
+  assert.ok(await plain.locator('#acth-tests details[open] p').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
