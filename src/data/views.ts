@@ -147,7 +147,7 @@ export const views: SavedView[] = [
       { key: 'pmid-24093681', label: 'How quickly does AgRP affect feeding?', note: 'In mice, signals from AgRP neurons acted on different timescales. The AgRP peptide produced a delayed, longer-lasting feeding response through MC4R. Neuron activity alone cannot tell us which signal drove a meal.' },
       { key: 'pmid-9620771', label: 'Where does POMC enter the circuit?', note: 'Children with POMC mutations developed severe obesity early in life. Their adrenal and pigmentation changes show how the loss of a shared hormone precursor can affect several tissues.' },
       { key: 'pmid-38446876', label: 'Can hunger and energy use change together?', note: 'Dogs with a POMC deletion showed greater hunger and lower resting energy expenditure. The deletion affects both β-MSH and β-endorphin, so their individual contributions remain uncertain.' },
-      { key: 'pmid-33137293', label: 'Who might benefit from activating MC4R?', note: 'Small open-label trials tested setmelanotide in people with POMC or LEPR deficiency. Both conditions impair signals upstream of MC4R. Whether the receptor itself can respond matters when applying these findings to other causes of obesity.' },
+      { key: 'pmid-33137293', label: 'Who might benefit from activating MC4R?', note: 'Small open-label trials tested setmelanotide in people with POMC, PCSK1 or LEPR deficiency. These conditions impair signals upstream of MC4R. Whether the receptor itself can respond matters when applying these findings to other causes of obesity.' },
     ],
     created: '2026-12-27',
   },
@@ -322,7 +322,7 @@ export const views: SavedView[] = [
     reading: [
       { key: 'pmid-30156493', label: 'Why do tissues release different hormones?', note: 'Start with this review of the enzymes that cut POMC into active peptides. Measuring the precursor alone cannot tell us which hormones a tissue releases.' },
       { key: 'pmid-9620771', label: 'What does inherited POMC deficiency reveal?', note: 'The 1998 report linked early obesity, adrenal insufficiency and red hair to mutations in POMC. The combination points to the loss of several signals from one precursor.' },
-      { key: 'pmid-33137293', label: 'Which effects can an MC4R agonist address?', note: 'The open-label trials measured weight and hunger in people with POMC or LEPR deficiency. Read the cohorts separately. Changes in weight cannot tell us whether adrenal hormone production has recovered.' },
+      { key: 'pmid-33137293', label: 'Which effects can an MC4R agonist address?', note: 'The open-label trials measured weight and hunger in people with POMC, PCSK1 or LEPR deficiency. Read the cohorts separately. Changes in weight cannot tell us whether adrenal hormone production has recovered.' },
     ],
     created: '2026-12-27',
   },
@@ -429,8 +429,8 @@ export const views: SavedView[] = [
     followUp: {
       collection: 'setmelanotide', key: 'pmid-33137293',
       question: 'How does the comparison change in an open-label study?',
-      note: 'Read the weight and hunger outcomes for POMC and LEPR deficiency alongside the placebo-controlled period in the rare syndrome trial. The populations also differ.',
-      label: 'Setmelanotide in POMC and LEPR deficiency',
+      note: 'Read the weight and hunger outcomes for POMC, PCSK1 or LEPR deficiency alongside the placebo-controlled period in the rare syndrome trial. The populations also differ.',
+      label: 'Setmelanotide in POMC, PCSK1 or LEPR deficiency',
     },
     articles: ['/pipeline', '/therapeutics', '/pl-9643', '/congenital-adrenal-hyperplasia', '/dry-eye-disease'],
     reading: [
@@ -453,7 +453,7 @@ export const views: SavedView[] = [
     },
     articles: ['/setmelanotide', '/bardet-biedl', '/pomc-deficiency', '/hypothalamic-obesity', '/receptors/mc4r'],
     reading: [
-      { key: 'pmid-33137293', label: 'POMC or LEPR deficiency', note: 'The open-label studies enrolled people with specific genetic diagnoses. Their outcomes cannot predict the response in every form of obesity.' },
+      { key: 'pmid-33137293', label: 'POMC, PCSK1 or LEPR deficiency', note: 'The open-label studies enrolled people with specific genetic diagnoses. Their outcomes cannot predict the response in every form of obesity.' },
       { key: 'pmid-42418774', label: 'Acquired hypothalamic obesity', note: 'TRANSCEND examined obesity following hypothalamic injury. Read the study population and follow-up alongside the reported change in BMI.' },
       { key: 'src-setmelanotide-acquired-hypothalamic-obesity-2026', label: 'US regulatory decision', note: 'The FDA letter documents the change in the approved indication. The trial publication provides the analysis behind the efficacy estimate.' },
     ],

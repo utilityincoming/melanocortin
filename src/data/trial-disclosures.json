@@ -1,13 +1,13 @@
 {
   "pmid-33137293": {
-    "cohort": "The pivotal groups included 10 people with POMC deficiency and 11 with LEPR deficiency. The registry totals cover the broader studies.",
+    "cohort": "The paper calls the first group the POMC trial. Its protocol allowed POMC or PCSK1 deficiency. The pivotal analyses included 10 participants in that trial and 11 in the LEPR trial.",
     "funding": "Rhythm Pharmaceuticals.",
     "context": "/setmelanotide",
     "pmcid": null,
     "registrations": [
       {
         "id": "NCT02896192",
-        "label": "POMC deficiency",
+        "label": "POMC or PCSK1 deficiency",
         "phase": 3,
         "enrollment": 15,
         "estimated": false,
