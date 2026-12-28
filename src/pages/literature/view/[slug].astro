@@ -6,6 +6,7 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 import Takeaways from '../../../components/literature/Takeaways.astro';
 import RecordTable from '../../../components/literature/RecordTable.astro';
 import { clinicalLandmarks } from '../../../data/clinical-landmarks.mjs';
+import { evidenceGaps } from '../../../data/evidence-gaps';
 import { pathwayCollections } from '../../../data/pathway-collections';
 import { ligandCollections, ligandNames } from '../../../data/ligand-collections';
 import { references } from '../../../data/references';
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 interface Props { view: SavedView }
 const { view } = Astro.props;
 const pathway = pathwayCollections.find(p => p.id === view.filter.pathway);
+const gap = evidenceGaps.find(g => g.receptor.toLowerCase() === pathway?.gap);
 const timeline = view.filter.receptor && receptorTimelines[view.filter.receptor];
 const records = sortedRecords().filter((r) => matchesView(r, view.filter));
 const studies = records.filter(r => clinicalLandmarks.has(r.key));
@@ -65,6 +67,7 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
     </nav>
   )}
   <Takeaways heading="Where to start" items={reading} />
+  {gap && <p>Compare the evidence · <a href={`/literature/evidence-gaps#${pathway?.gap}`}>{gap.question}</a></p>}
   <p>
     <a href="/literature">All collections</a> · <a href={`/literature?${query}`}>Refine these results</a> ·{' '}
     <a href="/methodology#section-literature-records">Selection criteria</a>

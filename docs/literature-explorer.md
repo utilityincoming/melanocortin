@@ -189,7 +189,9 @@ Run `node --use-env-proxy scripts/verify-trials.mjs` to compare the snapshot wit
 
 Select papers by the question each study addresses in `src/data/pathway-collections.ts`. For example, the human POMC deficiency study belongs to both pigmentation and energy homeostasis. A paper on pain can involve MC1R without measuring pigmentation. Keep stable record keys and avoid automatically including all papers about a receptor.
 
-Each pathway has a corresponding view in `src/data/views.ts`, a system guide anchor, a reading guide and links from the relevant article bibliographies. The adrenal collection links to MC2R on the map. Inflammation spans several receptors and links to the clinical evidence section. The pathway filter can be combined with another field, for example `/literature?pathway=energy-homeostasis&ligand=beta-msh`. Run the build and UI checks to compare the static collection, exports and interactive results.
+Each pathway has a corresponding view in `src/data/views.ts`, a system guide anchor, a reading guide and links from the relevant article bibliographies. The adrenal collection links to MC2R on the map. Inflammation spans several receptors and links to the clinical evidence section. The cardiovascular and renal collection starts at salt balance (MC3R) and links to the blood pressure comparison (MC4R). The exocrine collection starts at secretion (MC5R) and links to the sebum and acne comparison. Set the optional `gap` field when a collection includes both studies in a comparison. The build checks those studies and links in both directions.
+
+The pathway filter can be combined with another field, for example `/literature?pathway=energy-homeostasis&ligand=beta-msh`. Run the build and UI checks to compare the static collection, exports and interactive results.
 
 ## Ligand collections
 
