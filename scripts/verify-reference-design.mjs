@@ -59,7 +59,8 @@ try {
   // Since #218, literature records are listed in the directory's own
   // "Literature records" section (searched in the literature explorer), and
   // the explorer's A-Z and saved-view pages are linked from /literature, not
-  // the search index.
+  // the search index. Comparison pages such as /literature/timeline are not
+  // records, so they are in the search index instead.
   const listedRecords = new Set(await page.locator('.directory-literature a').evaluateAll(links => links.map(a=>a.pathname)));
   const explorerPages = [];
   let literatureLinks = new Set();
@@ -68,7 +69,7 @@ try {
     if (['/404','/404.html','/'].includes(path)) continue;
     if (path === '/literature') literatureLinks = new Set(nodes.map(n=>attr(n,'href')).filter(Boolean));
     if (/^\/literature\/(letter|view)\//.test(path)) explorerPages.push(path);
-    else if (path.startsWith('/literature/')) assert.ok(listedRecords.has(path), 'Missing from directory literature records ' + path);
+    else if (path.startsWith('/literature/')) assert.ok(listedRecords.has(path) || indexed.has(path), 'Missing from directory literature records and search ' + path);
     else if (path !== '/directory') assert.ok(indexed.has(path), 'Missing from search ' + path);
     assert.ok(nodes.some(n=>attr(n,'href')?.startsWith('/directory')), 'Search entry ' + path);
     const breadcrumb = nodes.find(n=>attr(n,'aria-label') === 'Breadcrumb');

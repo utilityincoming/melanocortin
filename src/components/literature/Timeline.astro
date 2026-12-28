@@ -7,7 +7,7 @@ const { events } = Astro.props;
 <ol class="history not-prose">
   {events.map(m => (
     <li id={m.key} data-track={m.track}>
-      <a class="year" href={`#${m.key}`} aria-label={`Link to ${m.title}`}>{m.year}</a>
+      <a class="year" href={`#${m.key}`} aria-label={`${m.year}: link to ${m.title}`}>{m.year}</a>
       <div>
         <span class="kind">{m.track}</span>
         <h3>{m.title}</h3>
