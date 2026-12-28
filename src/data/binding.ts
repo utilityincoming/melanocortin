@@ -50,6 +50,15 @@ function bremelanotideKi(nM: number, chemblActivity: number): Cell {
     chemblActivity, panel: 'conde-frieboes-2012' };
 }
 
+// Preserve the evidence trail for a withdrawn estimate without creating a sortable value.
+export function missingAttributes(id: string, rid: ReceptorId) {
+  if (id !== 'asip' || rid !== 'MC5R') return {};
+  return {
+    'data-note': 'No verified mouse MC5R Kᴅ. Yang et al. reported inhibition at human MC5R, a different species and endpoint.',
+    'data-sources': 'https://pubmed.ncbi.nlm.nih.gov/9454589/ https://pubmed.ncbi.nlm.nih.gov/9058374/',
+  };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
@@ -63,7 +72,9 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'g-msh', name: 'γ-MSH', kind: 'endogenous', role: 'MC3R-preferring', href: '/gamma-msh',
     cells: {
-      MC3R: { p: 8.5, display: '8.5', param: 'pKd', action: A, pmid: 10358030, note: 'The paper examines modified γ₂-MSH peptides and receptor chimeras. Its abstract does not establish this Kᴅ for native γ-MSH.' },
+      MC3R: { p: 7.04, display: '7.04', param: 'pIC50', action: A, pmid: 37524700,
+        competition: true, verifiedPrimary: true,
+        note: 'Feng et al., Supplementary Table S6. Whole-cell competition with labeled NDP-MSH at wild-type human MC3R in HEK293 cells. Mean pIC₅₀ 7.04 ± 0.07 (SEM).' },
     },
   },
   {
@@ -126,7 +137,6 @@ export const bindingRows: BindingRow[] = [
       MC1R: { p: 8.6, display: '8.6', param: 'pKd', action: X, species: 'mouse', pmid: 7935841, otherPmids: [9454589] },
       MC3R: { p: 6.7, display: '6.7', param: 'pIC50', action: X, species: 'mouse', pmid: 9454589, competition: true },
       MC4R: { p: 7.3, display: '7.3', param: 'pKd', action: X, species: 'mouse', pmid: 9454589 },
-      MC5R: { p: 4.9, display: '4.9', param: 'pKd', action: X, species: 'mouse', pmid: 9454589, note: 'The cited abstract discusses MC1R, MC3R and MC4R. The MC5R value remains unconfirmed in the original report.' },
     },
   },
 ];
@@ -181,6 +191,7 @@ export function concentration(cell: Cell): string {
 
 // References identified by the primary report or listed on the curated record.
 export const bindingRefs: Record<number, string> = {
+  37524700: "Feng W et al. Structural insights into ligand recognition and subtype selectivity of the human melanocortin-3 and melanocortin-5 receptors. Cell Discov (2023).",
   12007532: "MacNeil DJ et al. The role of melanocortins in body weight regulation: opportunities for the treatment of obesity. Eur J Pharmacol (2002). Review.",
   3286233: "Smith AI et al. Proopiomelanocortin processing in the pituitary, central nervous system, and peripheral tissues. Endocr Rev (1988). Review.",
   11101306: "Yang YK et al. Molecular determinants of ligand binding to the human melanocortin-4 receptor. Biochemistry (2000).",

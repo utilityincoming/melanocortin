@@ -10,29 +10,26 @@ import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
 import { cited } from '../data/citations';
-import { activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import { missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
-// Number the primary sources by first appearance, so the table superscripts and
-// the Sources list agree.
-const pmidOrder: number[] = [];
-for (const row of bindingRows)
-  for (const rid of receptorIds) {
-    const c = row.cells[rid];
-    for (const pmid of c ? sourceIds(c) : []) {
-      if (!pmidOrder.includes(pmid)) pmidOrder.push(pmid);
-    }
-  }
-const refNum = (pmid: number) => pmidOrder.indexOf(pmid) + 1;
-// The Sources list is read from src/data/citations.ts; it must keep this order.
+// Keep published reference anchors stable when replacing a measurement.
 const listed = cited['/binding-matrix'];
-pmidOrder.forEach((pmid, i) => {
-  const entry = listed[i];
-  if (!entry || !('pmid' in entry) || entry.pmid !== pmid || entry.citation !== bindingRefs[pmid]) {
-    throw new Error(`binding-matrix: source ${i + 1} (PMID ${pmid}) is out of step with src/data/citations.ts`);
+const pmidOrder = listed.map((entry, i) => {
+  if (!('pmid' in entry) || !entry.pmid || entry.citation !== bindingRefs[entry.pmid]) {
+    throw new Error(`binding-matrix: source ${i + 1} is out of step with src/data/binding.ts`);
   }
+  return entry.pmid;
 });
-if (listed.length !== pmidOrder.length) throw new Error('binding-matrix: src/data/citations.ts lists extra sources');
+function refNum(pmid: number) {
+  const index = pmidOrder.indexOf(pmid);
+  if (index < 0) throw new Error(`binding-matrix: missing PMID ${pmid}`);
+  return index + 1;
+}
+const used = new Set(bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds)));
+if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
+  throw new Error('binding-matrix: check source coverage');
+}
 
 const faqs = [
   {
@@ -216,7 +213,12 @@ const datasetLd = {
             </th>
             {receptorIds.map((rid) => {
               const c = row.cells[rid];
-              if (!c) return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid}><span class="na measurement">{missingRecord}</span></td>;
+              if (!c) {
+                const gap = missingAttributes(row.id, rid);
+                return <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...gap}>
+                  <span class="na measurement">{gap['data-note'] ? <a href="#asip-evidence">No verified Kᴅ</a> : missingRecord}</span>
+                </td>;
+              }
               return (
                 <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}>
                   <div class="measurement">
@@ -267,6 +269,23 @@ const datasetLd = {
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7567314/#F4">Yu et al. (Figure 4D)</a>{' '}
     found that adding 10 µM calcium lowered the α-MSH Kᵢ from 64 to 1.7 nM.
     The matrix range summarizes earlier studies and excludes this calcium comparison.
+  </p>
+
+  <p>
+    <strong>γ-MSH at MC3R.</strong> Feng et al. measured how much γ-MSH displaced
+    half the labeled tracer at wild-type human MC3R.<Cite n={refNum(37524700)} />{' '}
+    <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC10390531.1/41421_2023_586_MOESM1_ESM.pdf#page=12">Supplementary Table S6</a>{' '}
+    reports a mean pIC₅₀ of 7.04 ± 0.07 (SEM), equivalent to about 91 nM at the mean.
+    The earlier pKᴅ of 8.5 could not be verified for native γ-MSH in the cited
+    study of modified peptides.<Cite n={refNum(10358030)} />{' '}
+    These endpoints cannot be converted into each other from these numbers alone.
+  </p>
+  <p id="asip-evidence">
+    <strong>ASIP at MC5R.</strong> We removed the mouse pKᴅ of 4.9 because we could
+    not verify it. The cited abstract describes MC1R, MC3R and MC4R.<Cite n={refNum(9454589)} />{' '}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/9058374/">Yang et al.</a> observed weak
+    inhibition of α-MSH-stimulated cAMP signaling at human MC5R. That result
+    cannot establish a binding constant for mouse MC5R.
   </p>
 
   <FAQ items={faqs} />
