@@ -10,19 +10,19 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'What is an MC4R antagonist?',
-    a: 'A molecule that binds the melanocortin-4 receptor and blocks it instead of switching it on. Because MC4R signaling suppresses appetite, blocking it releases appetite: MC4R antagonists raise food intake and help protect body weight. The body’s own MC4R antagonist is the hunger peptide AgRP; SHU9119 is the classic research antagonist; and TCMCB07 (mifomelatide) is the drug candidate developed to treat wasting.',
+    a: 'An MC4R antagonist blocks activation of the melanocortin-4 receptor. Scientists use antagonists to study how this receptor regulates appetite.',
   },
   {
     q: 'What is TCMCB07 (mifomelatide)?',
-    a: 'TCMCB07, now named mifomelatide, is an investigational peptide that blocks the MC4R melanocortin receptor. By turning that receptor down instead of up, it stimulates appetite and helps preserve body weight — so it is being developed for cachexia, the severe wasting seen in cancer and chronic kidney disease.',
+    a: 'Mifomelatide is an investigational peptide that blocks MC4R. Researchers are studying whether it can help people with cancer cachexia who have lost their appetite.',
   },
   {
     q: 'How is TCMCB07 the opposite of setmelanotide?',
-    a: 'They act on the same receptor, MC4R, in opposite directions for opposite diseases. Setmelanotide is an agonist that switches MC4R on to suppress appetite and treat obesity. TCMCB07 is an antagonist that switches MC4R off to stimulate appetite and treat wasting. One receptor, two mirror-image drugs.',
+    a: 'Setmelanotide activates MC4R and is approved for specific forms of obesity. TCMCB07 blocks MC4R and remains investigational.',
   },
   {
     q: 'What is cachexia, and why target MC4R?',
-    a: 'Cachexia is the relentless loss of weight, fat, and muscle that accompanies advanced cancer, kidney disease, and other serious illnesses, and it is a major cause of suffering and death. Overactive central melanocortin (MC4R) signaling helps drive it, so blocking MC4R — as TCMCB07 does — can restore appetite and preserve lean and fat mass.',
+    a: 'Cancer cachexia involves ongoing muscle loss. Blocking MC4R increased food intake in rat models. Whether that translates into better function for patients remains uncertain.',
   },
 ];
 ---
@@ -51,65 +51,45 @@ const faqs = [
   ]} />
 
   <p>
-    Almost every melanocortin drug on this site switches a receptor <em>on</em>. TCMCB07 —
-    now named <strong>mifomelatide</strong> — is the important exception: it switches one{' '}
-    <em>off</em>. It is an <a href="/receptors/mc4r">MC4R</a> antagonist, and that single
-    reversal turns it into a treatment for the opposite of obesity — the devastating
-    wasting known as <a href="/cachexia">cachexia</a>.<Cite n={1} />
+    <strong>Mifomelatide</strong> (TCMCB07) is an investigational peptide that blocks{' '}
+    <a href="/receptors/mc4r">MC4R</a>. Researchers first tested how it affected
+    eating and body composition in rat models of <a href="/cachexia">cachexia</a>.<Cite n={1} />
   </p>
 
   <h2>Setmelanotide in reverse</h2>
   <p>
-    The cleanest way to understand TCMCB07 is to hold it next to{' '}
-    <a href="/setmelanotide">setmelanotide</a>. Both act on MC4R, the brain's appetite
-    rheostat — but in opposite directions, for opposite problems. Setmelanotide is an{' '}
-    <em>agonist</em>: it turns MC4R on to signal fullness and treat obesity. TCMCB07 is an{' '}
-    <em>antagonist</em>: it turns MC4R off to release appetite and treat weight loss.<Cite n={1} />{' '}
-    One receptor, two mirror-image drugs — perhaps the clearest demonstration anywhere of
-    why MC4R is called the master switch for body weight.
+    <a href="/setmelanotide">Setmelanotide</a> activates MC4R and is approved for
+    specific forms of obesity.<Cite n={5} /> TCMCB07 blocks the same receptor.
+    The idea is to reduce the signal of fullness when illness suppresses appetite.<Cite n={1} />
   </p>
   <p>
-    There is an even neater way to see it. The body already has a molecule that blocks MC4R
-    to drive hunger: the peptide <a href="/agrp">AgRP</a>. In that sense TCMCB07 is a drug
-    built to do AgRP's job — a synthetic hunger signal for people whose illness has stolen
-    their appetite. The classic research version of that reversal is{' '}
-    <a href="/shu9119">SHU9119</a>: the tool antagonist that first proved blocking MC4R drives
-    eating. As a lab reagent it induces obesity, whereas TCMCB07 aims the same mechanism at
-    wasting.
+    The body makes its own antagonist, <a href="/agrp">AgRP</a>, which blocks
+    MC3R and MC4R.<Cite n={4} /> Scientists can also use the synthetic antagonist{' '}
+    <a href="/shu9119">SHU9119</a> to study those receptors.<Cite n={7} />
   </p>
 
   <h2>Why block MC4R to treat wasting</h2>
   <p>
-    <strong>Cachexia</strong> is the relentless loss of weight, fat, and muscle that
-    accompanies advanced cancer, chronic kidney disease, and other serious illnesses. It is
-    not simple undernutrition — it is a driven, metabolic wasting, and it is a major cause
-    of suffering and death in these diseases, with few good treatments. Overactive central
-    melanocortin signaling through MC4R is one of its engines, suppressing appetite and
-    burning through the body's reserves.<Cite n={1} /> By blocking MC4R, TCMCB07 lifts that
-    brake: in models it increased food intake and body weight and preserved both fat and
-    lean mass during cachexia.<Cite n={1} />
+    In cancer cachexia, muscle loss can continue even with nutritional support.<Cite n={6} />{' '}
+    In rat models, TCMCB07 increased food intake and body weight and helped
+    preserve lean mass.<Cite n={1} /> Those experiments leave open whether patients
+    would gain strength or find daily tasks easier.
   </p>
 
   <h2>Design and status</h2>
   <p>
-    TCMCB07 is a cyclic peptide engineered to be orally active and brain-penetrant — able
-    to reach the central MC4R circuits where it needs to act, a non-trivial feat for a
-    peptide.<Cite n={3} /> After the FDA accepted its investigational new drug application, it
-    moved into human trials and on toward Phase 2 testing in cancer cachexia.<Cite n={2} /> Like
-    everything on the frontier, it is unproven in the clinic — promising mechanism and
-    early data, not an established therapy.
+    The developer reported preclinical research on oral delivery of TCMCB07.<Cite n={3} />{' '}
+    It also announced FDA acceptance of an investigational new drug application,
+    allowing clinical testing to begin.<Cite n={2} /> That regulatory step provides
+    no estimate of the benefit patients might experience.
   </p>
 
   <h2>Bottom line: where does the evidence stand on TCMCB07?</h2>
   <p>
-    TCMCB07 matters out of proportion to its stage because of what it represents: the
-    melanocortin appetite switch run backwards, to fight wasting instead of obesity. It
-    completes the picture the rest of the site builds — that MC4R is genuinely
-    bidirectional, and that a receptor can be a drug target from both ends. For the switch
-    itself, see <a href="/receptors/mc4r">MC4R</a>; for the natural peptide it imitates, see{' '}
-    <a href="/agrp">AgRP</a>; for the full off-switch map, the{' '}
-    <a href="/melanocortin-antagonists">antagonists hub</a>; for status across the field, the{' '}
-    <a href="/pipeline">melanocortin pipeline</a>.
+    The clearest evidence for an effect on eating comes from animal studies.<Cite n={1} />{' '}
+    For clinical development status, see the <a href="/pipeline">pipeline</a>.
+    The <a href="/melanocortin-antagonists">antagonists guide</a> compares other
+    compounds that block melanocortin receptors.
   </p>
 
   <div class="aside-note not-prose">

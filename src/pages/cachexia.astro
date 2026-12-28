@@ -16,15 +16,15 @@ const faqs = [
   },
   {
     q: 'What does cachexia have to do with the melanocortin system?',
-    a: 'The melanocortin appetite circuit is the mechanism cachexia hijacks. Inflammatory signals from the illness push the hypothalamic melanocortin tone up, over-activating MC4R — the same receptor that restrains appetite. The dial that should keep hunger balanced gets jammed toward "stop eating and burn fuel", which is precisely the wrong setting for a wasting body.',
+    a: 'Animal research suggests that inflammation may alter MC4R signaling and contribute to appetite loss. Its role in individual patients remains uncertain.',
   },
   {
     q: 'Is blocking MC4R a treatment for cachexia?',
-    a: 'It is the leading melanocortin strategy, still investigational. If over-active MC4R drives the wasting, an MC4R antagonist should ease it — restoring appetite, lowering the raised energy expenditure, and preserving muscle. TCMCB07 and Pfizer’s PF-07258669 are MC4R antagonists developed on exactly this logic. None is yet approved for cachexia.',
+    a: 'Researchers are testing whether blocking MC4R can improve appetite in cachexia. In rat models TCMCB07 increased food intake and helped preserve lean mass. Whether patients retain muscle strength or function remains uncertain. Pfizer stopped a separate Phase 1 study of PF-07258669 for business reasons.',
   },
   {
     q: 'How is this the opposite of obesity treatment?',
-    a: 'Precisely opposite, through the same receptor. In genetic obesity the MC4R pathway is under-driven and setmelanotide, an agonist, turns it back up to restrain appetite. In cachexia the pathway is over-driven and the goal is an antagonist to turn it down and restore appetite. One receptor, two diseases, opposite drugs.',
+    a: 'Setmelanotide activates MC4R in specific forms of obesity. Researchers studying cachexia are investigating whether blocking the same receptor might improve appetite.',
   },
 ];
 ---
@@ -52,41 +52,31 @@ const faqs = [
   ]} />
 
   <p>
-    Almost everything else on this site treats the melanocortin system as something to switch{' '}
-    <em>on</em>. <strong>Cachexia</strong> is the case where the system is already on too hard,
-    and the goal is to turn it down. It is the severe wasting that shadows serious illness —
-    advanced cancer above all, but also chronic kidney disease, heart failure, and COPD — and it
-    is one of the clearest places where the <a href="/receptors/mc4r">MC4R appetite circuit</a>{' '}
-    does real harm by doing its ordinary job at the wrong moment.<Cite n={1} />
+    <strong>Cachexia</strong> is a wasting syndrome that can accompany serious
+    illness. A person with cancer may lose muscle even with nutritional support.<Cite n={2} />{' '}
+    Researchers are studying how inflammation affects the{' '}
+    <a href="/receptors/mc4r">MC4R appetite circuit</a> and whether that helps
+    explain why eating becomes difficult.<Cite n={1} />
   </p>
 
-  <h2>Not starvation — something worse</h2>
+  <h2 id="section-not-starvation-something-worse">Why can muscle loss continue with nutritional support?</h2>
   <p>
-    It is important to separate cachexia from simple undernutrition, because the difference is
-    the whole point. A starving but otherwise healthy body defends itself: it lowers its
-    metabolic rate and burns fat while sparing muscle for as long as it can. Cachexia does the
-    opposite. It is a state of ongoing muscle loss, driven by the illness itself, in which the
-    body keeps burning and breaking down tissue even as intake falls — and crucially, it{' '}
-    <em>cannot</em> be reversed by feeding alone.<Cite n={2} /> That resistance to nutrition is
-    what marks it as an active, signaled process rather than a shortage, and it is why it
-    carries such weight in prognosis.<Cite n={3} />
+    Reduced food intake and changes in metabolism can both contribute to muscle
+    loss. Their relative importance varies between patients.<Cite n={3} /> This is
+    why the consensus definition of cancer cachexia focuses on skeletal muscle
+    loss that conventional nutritional support cannot fully reverse.<Cite n={2} />
   </p>
 
   <h2>How is the melanocortin system involved in cachexia?</h2>
   <p>
-    The signaling that drives cachexia converges on the hypothalamus, and the melanocortin
-    circuit is a central part of the mechanism. Inflammatory cytokines released by the illness
-    push the system toward its appetite-suppressing output: the melanocortin tone rises, and{" "}
-    <a href="/receptors/mc4r">MC4R</a> is over-activated.<Cite n={1} /> Think of the appetite{" "}
-    <a href="/receptors/mc4r">rheostat</a> again — the dial that normally balances hunger against
-    fullness. In cachexia, inflammation leans on that dial and jams it toward "stop eating and
-    burn", so three things happen together: appetite falls, resting energy expenditure rises, and
-    muscle and fat are broken down. The circuit built to prevent obesity is, here, helping to
-    consume the body.<Cite n={1} />
+    In animal models, inflammatory signals can shift activity in the hypothalamus
+    toward pathways that suppress appetite. Blocking <a href="/receptors/mc4r">MC4R</a>{' '}
+    can reduce wasting in these experiments.<Cite n={1} /> How much this mechanism
+    contributes to muscle loss in any one patient remains uncertain.
   </p>
 
   <Figure
-    caption="Cachexia through the melanocortin circuit: illness-driven inflammation pushes hypothalamic melanocortin tone up and over-activates MC4R, jamming the appetite rheostat toward 'stop eating and burn' — anorexia, raised energy expenditure, and muscle/fat breakdown together. An MC4R antagonist blocks the over-active receptor, the opposite of what setmelanotide does in obesity."
+    caption="A proposed mechanism from animal studies. Inflammation may increase MC4R signaling, reducing appetite and increasing energy use. Researchers are testing whether blocking this pathway can limit wasting."
     sourceCount={3}
     source="Melanocortin mechanism per Marks, Ling & Cone, Cancer Res 2001 (PMID 11245447); cachexia definition and mechanisms per Fearon 2011 (PMID 21296615) and Baracos 2018 (PMID 29345251). Schematic."
   >
@@ -95,36 +85,29 @@ const faqs = [
 
   <h2>One receptor, two diseases, opposite drugs</h2>
   <p>
-    This is the cleanest demonstration on the whole site that a receptor is not "good" or "bad" —
-    only set too high or too low. In <a href="/pomc-deficiency">genetic obesity</a> the MC4R
-    pathway is under-driven and the treatment is an agonist, <a href="/setmelanotide">
-    setmelanotide</a>, to turn it back up and restrain a runaway appetite. In cachexia the pathway
-    is over-driven and the treatment logic is the reverse: an <strong>antagonist</strong> to turn
-    it down and give appetite back. The same molecule that proves the circuit exists by blocking
-    it in the lab — <a href="/shu9119">SHU9119</a> — is the template for that idea, and two drugs
-    have carried it toward the clinic: <a href="/tcmcb07">TCMCB07</a>, a brain-penetrant MC4R
-    antagonist peptide, and Pfizer’s small-molecule <a href="/pf-07258669">PF-07258669</a>.<Cite n={1} />
+    In obesity due to <a href="/pomc-deficiency">POMC deficiency</a>, the drug{' '}
+    <a href="/setmelanotide">setmelanotide</a> activates MC4R to reduce hunger.<Cite n={6} />{' '}
+    Researchers studying cachexia have asked whether blocking this receptor can
+    improve appetite. The research antagonist <a href="/shu9119">SHU9119</a> helps
+    scientists study this pathway.<Cite n={1} />
   </p>
 
   <h2>What are the limits of the cachexia evidence?</h2>
   <p>
-    The melanocortin approach to cachexia is promising and unproven. The mechanism is well
-    supported, and MC4R antagonists reverse wasting convincingly in animal models — but turning
-    that into an approved human therapy has not yet happened, and the development path has been
-    uneven (Pfizer shelved PF-07258669 for business reasons despite reaching Phase 1). Cachexia is
-    also multifactorial: the melanocortin circuit is a major lever, not the only one, and real
-    cachexia care is multidisciplinary. What this page describes is a strong and specific
-    rationale, not a finished treatment.<Cite n={3} />
+    In rat models of cachexia, <a href="/tcmcb07">TCMCB07</a> increased food intake
+    and helped preserve lean mass.<Cite n={4} /> A separate Phase 1 study of Pfizer’s{' '}
+    <a href="/pf-07258669">PF-07258669</a> ended for business reasons according to
+    the trial registry.<Cite n={5} /> Neither result establishes that blocking MC4R
+    improves strength or daily function in people with cancer.
   </p>
 
   <h2>Bottom line: where does the evidence stand on cachexia?</h2>
   <p>
-    Cachexia belongs on this site as the dark twin of the appetite pages. It shows the
-    melanocortin rheostat failing in the opposite direction from obesity, through the very same
-    receptor, and it is the entire reason a class of MC4R <em>antagonists</em> exists at all. For
-    the receptor at its center, see <a href="/receptors/mc4r">MC4R</a>; for the drugs built to
-    block it, see <a href="/tcmcb07">TCMCB07</a> and <a href="/pf-07258669">PF-07258669</a>; and
-    for the research antagonist that first proved the circuit, see <a href="/shu9119">SHU9119</a>.
+    Cancer cachexia involves ongoing skeletal muscle loss that conventional
+    nutritional support cannot fully reverse.<Cite n={2} /> That makes appetite
+    only part of the clinical question. Even if a drug acting on{' '}
+    <a href="/receptors/mc4r">MC4R</a> helps people eat more, researchers still
+    need to measure what happens to muscle mass and function.<Cite n={3} />
   </p>
 
   <div class="aside-note not-prose">

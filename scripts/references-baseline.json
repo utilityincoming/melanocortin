@@ -1071,6 +1071,33 @@
    "year": "2018",
    "url": "https://pubmed.ncbi.nlm.nih.gov/29345251/",
    "key": "pmid-29345251"
+  },
+  {
+   "n": 4,
+   "authors": "Endevica Bio.",
+   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease–associated cachexia.",
+   "source": "Summary of preclinical efficacy in cachexia models.",
+   "year": "2022",
+   "url": "https://www.endevicabio.com/melanocortin-4-receptor-antagonist-tcmcb07-ameliorates-cancer-and-chronic-kidney-disease-associated-cachexia/",
+   "key": "src-melanocortin-4-receptor-antagonist-tcmcb07-ameliorates-2022"
+  },
+  {
+   "n": 5,
+   "authors": "ClinicalTrials.gov (sponsor: Pfizer).",
+   "title": "A study to learn about PF-07258669 in older adults including those at risk of malnutrition (NCT07086664) — terminated; \"prematurely discontinued due to a business decision,\" not a safety concern.",
+   "source": "Phase 1 trial record.",
+   "year": "2025",
+   "url": "https://clinicaltrials.gov/study/NCT07086664",
+   "key": "src-nct07086664"
+  },
+  {
+   "n": 6,
+   "authors": "US FDA.",
+   "title": "FDA approves first treatment for weight management for people with certain rare genetic conditions.",
+   "source": "News release.",
+   "year": "2020",
+   "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-weight-management-people-certain-rare-genetic-conditions",
+   "key": "src-fda-approves-first-treatment-weight-management-2020"
   }
  ],
  "/conditions": [
@@ -1905,6 +1932,24 @@
    "year": "2016",
    "url": "https://pubmed.ncbi.nlm.nih.gov/26814590/",
    "key": "pmid-26814590"
+  },
+  {
+   "n": 5,
+   "authors": "Palatin Technologies.",
+   "title": "Palatin announces MC4R agonist bremelanotide co-administered with GLP-1/GIP tirzepatide meets primary endpoint in Phase 2 obesity study.",
+   "source": "Company announcement of the BMT-801 topline results.",
+   "year": "2025",
+   "url": "https://palatin.com/press_releases/palatin-announces-mc4r-agonist-bremelanotide-co-administered-with-glp-1-gip-tirzepatide-meets-primary-endpoint-in-phase-2-obesity-study/",
+   "key": "src-palatin-announces-mc4r-agonist-bremelanotide-co-2025"
+  },
+  {
+   "n": 6,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
   }
  ],
  "/glp1-appetite": [
@@ -2174,6 +2219,24 @@
    "year": "2026",
    "url": "https://storage.mfn.se/111dfd73-357a-4c6d-8cb0-1730a54d46c6/synact-pharma-q2-2026-interim-report.pdf",
    "key": "src-synact-interim-report-june-2026"
+  },
+  {
+   "n": 14,
+   "authors": "Palatin Technologies.",
+   "title": "Palatin announces results of PL9643 MELODY-1 pivotal Phase 3 clinical trial in patients with dry eye disease (DED).",
+   "source": "Company announcement — co-primary endpoints, secondary endpoints and safety.",
+   "year": "2024",
+   "url": "https://palatin.com/press_releases/palatin-announces-results-of-pl9643-melody-1-pivotal-phase-3-clinical-trial-in-patients-with-dry-eye-disease-ded/",
+   "key": "src-palatin-announces-results-pl9643-melody-1-2024"
+  },
+  {
+   "n": 15,
+   "authors": "ClinicalTrials.gov.",
+   "title": "Efficacy, safety, and tolerability of MT-7117 in subjects with diffuse cutaneous systemic sclerosis.",
+   "source": "Phase 2 proof-of-concept trial record (NCT04440592) in dcSSc — 76 participants.",
+   "year": "2025",
+   "url": "https://clinicaltrials.gov/study/NCT04440592",
+   "key": "src-nct04440592"
   }
  ],
  "/mc1r-pain": [
@@ -2515,6 +2578,42 @@
    "year": "2026",
    "url": "https://clinicaltrials.gov/study/NCT07989774",
    "key": "src-nct07989774"
+  },
+  {
+   "n": 11,
+   "authors": "US FDA / DailyMed.",
+   "title": "ACTHAR (repository corticotropin injection) prescribing information.",
+   "source": "Label.",
+   "year": "2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30",
+   "key": "src-acthar-repository-corticotropin-injection-prescribing-information-2024"
+  },
+  {
+   "n": 12,
+   "authors": "Balwani M, Bonkovsky HL, Levy C, et al.",
+   "title": "Dersimelagon in erythropoietic protoporphyrias.",
+   "source": "N Engl J Med. 388(15):1376–1385 — Phase 2 (ENDEAVOR) of the oral MC1R agonist.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37043653/",
+   "key": "pmid-37043653"
+  },
+  {
+   "n": 13,
+   "authors": "US Food & Drug Administration.",
+   "title": "Warning letter: melanopharmacy.com (ref. 610314) — Melanotan II marketed as an unapproved new drug.",
+   "source": "Regulatory action.",
+   "year": "2020",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/melanopharmacycom-610314-09022020",
+   "key": "src-warning-letter-melanopharmacy-com-ref-610314-2020"
+  },
+  {
+   "n": 14,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
   }
  ],
  "/melanocortin-antagonists": [
@@ -2571,6 +2670,33 @@
    "year": "2025",
    "url": "https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490",
    "key": "src-once-daily-oral-atumelnant-crn04894-induces-2025"
+  },
+  {
+   "n": 7,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study to Evaluate Atumelnant in Adults With Congenital Adrenal Hyperplasia.",
+   "source": "Trial registry · NCT07144163.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07144163",
+   "key": "src-nct07144163"
+  },
+  {
+   "n": 8,
+   "authors": "ClinicalTrials.gov (sponsor: Pfizer).",
+   "title": "A study to learn about PF-07258669 in older adults including those at risk of malnutrition (NCT07086664) — terminated; \"prematurely discontinued due to a business decision,\" not a safety concern.",
+   "source": "Phase 1 trial record.",
+   "year": "2025",
+   "url": "https://clinicaltrials.gov/study/NCT07086664",
+   "key": "src-nct07086664"
+  },
+  {
+   "n": 9,
+   "authors": "Lu D, Willard D, Patel IR, et al.",
+   "title": "Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor.",
+   "source": "Nature. 371(6500):799–802.",
+   "year": "1994",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7935841/",
+   "key": "pmid-7935841"
   }
  ],
  "/melanotan": [
@@ -2977,6 +3103,15 @@
    "year": "2025",
    "url": "https://allsci.com/news/pfizer-halts-phase-i-trial-of-mc4r-antagonist-pf-07258669-in-malnutrition-research/",
    "key": "src-pfizer-halts-phase-1-trial-nxera-2025"
+  },
+  {
+   "n": 4,
+   "authors": "Endevica Bio.",
+   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease–associated cachexia.",
+   "source": "Summary of preclinical efficacy in cachexia models.",
+   "year": "2022",
+   "url": "https://www.endevicabio.com/melanocortin-4-receptor-antagonist-tcmcb07-ameliorates-cancer-and-chronic-kidney-disease-associated-cachexia/",
+   "key": "src-melanocortin-4-receptor-antagonist-tcmcb07-ameliorates-2022"
   }
  ],
  "/pipeline": [
@@ -3466,6 +3601,24 @@
    "year": "2017",
    "url": "https://pubmed.ncbi.nlm.nih.gov/28266027/",
    "key": "pmid-28266027"
+  },
+  {
+   "n": 5,
+   "authors": "US FDA.",
+   "title": "SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.",
+   "source": "FDA label (NDA 210797) — mechanism and indication.",
+   "year": "2019",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+   "key": "src-scenesse-afamelanotide-implant-prescribing-information-2019"
+  },
+  {
+   "n": 6,
+   "authors": "Hadley ME, Dorr RT.",
+   "title": "Melanocortin peptide therapeutics: historical milestones, clinical studies and commercialization.",
+   "source": "Peptides. 27(4):921–30.",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16412534/",
+   "key": "pmid-16412534"
   }
  ],
  "/receptor-antibodies": [
@@ -4771,6 +4924,42 @@
    "year": "2022",
    "url": "https://www.businesswire.com/news/home/20220419006190/en/New-Data-on-Endevica-Bios-Lead-Compound-TCMCB07-Published-in-ACS-Pharmacology-Translational-Science-Suggest-a-Platform-Approach-for-Producing-Drug-Like-Peptides",
    "key": "src-new-data-tcmcb07-published-acs-pharmacology-2022"
+  },
+  {
+   "n": 4,
+   "authors": "Ollmann MM, Wilson BD, Yang YK, et al.",
+   "title": "Antagonism of central melanocortin receptors in vitro and in vivo by agouti-related protein.",
+   "source": "Science. 278(5335):135–138.",
+   "year": "1997",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9311920/",
+   "key": "pmid-9311920"
+  },
+  {
+   "n": 5,
+   "authors": "US FDA.",
+   "title": "FDA approves first treatment for weight management for people with certain rare genetic conditions.",
+   "source": "News release.",
+   "year": "2020",
+   "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-treatment-weight-management-people-certain-rare-genetic-conditions",
+   "key": "src-fda-approves-first-treatment-weight-management-2020"
+  },
+  {
+   "n": 6,
+   "authors": "Fearon K, Strasser F, Anker SD, et al.",
+   "title": "Definition and classification of cancer cachexia: an international consensus.",
+   "source": "Lancet Oncol. 12(5):489–495 — the consensus clinical definition. PMID 21296615.",
+   "year": "2011",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21296615/",
+   "key": "pmid-21296615"
+  },
+  {
+   "n": 7,
+   "authors": "Hruby VJ, Lu D, Sharma SD, Castrucci AL, Kesterson RA, al-Obeidi FA, Hadley ME, Cone RD.",
+   "title": "Cyclic lactam α-melanotropin analogues with bulky aromatic amino acids at position 7 show high antagonist potency and selectivity at specific melanocortin receptors.",
+   "source": "J Med Chem. 38(18):3454–61.",
+   "year": "1995",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7658432/",
+   "key": "pmid-7658432"
   }
  ],
  "/therapeutics": [
