@@ -39,8 +39,8 @@ import { milestones, tracks } from '../../data/research-timeline';
           <h3>{m.title}</h3>
           <p>{m.summary}</p>
           <div class="sources">
-            <a href={`/literature/${m.key}`}>Literature record</a>
-            <a href={m.url}>Original source ↗</a>
+            <a href={`/literature/${m.key}`} aria-label={`Literature record for ${m.title}`}>Literature record</a>
+            <a data-study-source href={m.url} aria-label={`Original source for ${m.title}`}>Original source ↗</a>
           </div>
         </div>
       </li>
@@ -58,7 +58,12 @@ import { milestones, tracks } from '../../data/research-timeline';
     picker.querySelector('[role=status]')!.textContent = `${events.filter(item => !item.hidden).length} of ${events.length}`;
   }
   picker.hidden = false;
-  select.addEventListener('change', filter);
+  select.addEventListener('change', () => {
+    filter();
+    if (document.getElementById(location.hash.slice(1))?.hidden) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  });
   filter();
   // A jump from the question list must also work across filters.
   window.addEventListener('hashchange', () => {

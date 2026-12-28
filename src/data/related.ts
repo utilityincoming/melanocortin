@@ -394,7 +394,8 @@ export const PAGES: Record<string, PageMeta> = {
 
 export const RELATED: Record<string, string[]> = {
   methodology: ['literature', 'corrections', 'about'],
-  literature: ['methodology', 'binding-matrix', 'pipeline', 'corrections', 'glossary'],
+  'literature/timeline': ['literature', 'methodology', 'pipeline'],
+  literature: ['literature/timeline', 'methodology', 'binding-matrix', 'pipeline', 'corrections', 'glossary'],
   corrections: ['methodology', 'about'],
   'rheumatoid-arthritis': ['resomelagon', 'inflammation', 'ulcerative-colitis', 'membranous-nephropathy', 'receptors/mc1r', 'receptors/mc3r', 'conditions'],
   'congenital-adrenal-hyperplasia': ['atumelnant', 'cushings-disease', 'addisons-disease', 'acth', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
