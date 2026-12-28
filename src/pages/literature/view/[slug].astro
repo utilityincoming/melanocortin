@@ -46,7 +46,7 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
     </nav>
   )}
   {view.filter.ligand && (
-    <nav aria-label="Ligand research" class="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+    <nav aria-label="Ligand and precursor research" class="flex flex-wrap gap-x-3 gap-y-2 text-sm">
       <a href={`/${view.slug}`}>{ligandNames[view.filter.ligand]} guide</a>
       {ligandCollections.filter(id => id !== view.slug).map(id => (
         <a href={`/literature/view/${id}`}>{ligandNames[id]}</a>

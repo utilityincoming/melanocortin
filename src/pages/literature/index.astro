@@ -32,11 +32,11 @@ const kindCounts = count(references.map((r) => r.kind));
 const ligandCounts = count(records.flatMap(ligandsFor));
 const groups = [
   ['Receptors', views.filter(v => v.filter.receptor)],
-  ['Ligands', views.filter(v => v.filter.ligand)],
+  ['Ligands and precursor', views.filter(v => v.filter.ligand)],
   ['Trials and regulatory decisions', views.filter(v => !v.filter.receptor && !v.filter.ligand)],
 ] as const;
 const facets = [
-  { name: 'ligand', label: 'Ligand collection', options: ligandCollections.map(id => [id, ligandNames[id], ligandCounts.get(id)]) },
+  { name: 'ligand', label: 'Ligand or precursor', options: ligandCollections.map(id => [id, ligandNames[id], ligandCounts.get(id)]) },
   { name: 'receptor', label: 'Receptor', options: [...receptorCounts].sort().map(([id, n]) => [id, receptorChip(id).label, n]) },
   { name: 'compound', label: 'Compound', options: [...compoundCounts].map(([id, n]) => [id, compoundChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
   { name: 'indication', label: 'Condition', options: [...conditionCounts].map(([id, n]) => [id, conditionChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },

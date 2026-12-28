@@ -33,7 +33,7 @@ const { ligandCollections, selectedLigandRecords } = await import('../src/data/l
 const { receptorIds } = await import('../src/data/ligands.ts');
 const { compounds } = await import('../src/data/compounds.ts');
 const { CONDITIONS } = await import('../src/data/conditions.ts');
-const { views, VIEW_FILTER_KEYS, matchesView } = await import('../src/lib/literature-filter.ts');
+const { views, VIEW_FILTER_KEYS, matchesView, byStrength } = await import('../src/lib/literature-filter.ts');
 
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -315,7 +315,14 @@ for (const view of views) {
   }
   for (const key of Object.keys(view.filter)) if (!VIEW_FILTER_KEYS.includes(key)) fail(`view ${view.slug}: unknown filter key ${key}`);
   if (!references.some((r) => matchesView(r, view.filter))) fail(`view ${view.slug} matches no records`);
-  for (const ext of ['csv', 'bib']) if (!existsSync(`dist/literature/view/${view.slug}.${ext}`)) fail(`missing export /literature/view/${view.slug}.${ext}`);
+  const expected = references.filter(r => matchesView(r, view.filter)).sort(byStrength).map(r => r.key);
+  const base = 'dist/literature/view/' + view.slug;
+  const csvKeys = readFileSync(base + '.csv', 'utf8').trim().split(/\r?\n/).slice(1).map(row => row.split(',', 1)[0]);
+  const bibKeys = [...readFileSync(base + '.bib', 'utf8').matchAll(/^@\w+\{([^,]+),$/gm)].map(m => m[1]);
+  for (const [ext, keys] of [['csv', csvKeys], ['bib', bibKeys]]) {
+    if (keys.length !== expected.length || keys.some((key, i) => key !== expected[i]))
+      fail(view.slug + '.' + ext + ': exported records or order differ from the collection');
+  }
 }
 const bib = existsSync('dist/literature/library.bib') ? readFileSync('dist/literature/library.bib', 'utf8') : '';
 const csv = existsSync('dist/literature/library.csv') ? readFileSync('dist/literature/library.csv', 'utf8') : '';
