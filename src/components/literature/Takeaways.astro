@@ -36,6 +36,19 @@ const { items, heading = "TL;DR" } = Astro.props;
           : <a href={`https://pubmed.ncbi.nlm.nih.gov/${record.pmid}/`}>Erratum listed on the original PubMed record ↗</a>}
       </li>)}
     </ul>
+    {record.key === 'pmid-36356613' && <p>The indexed abstract describes the 32.3% result
+      as specific to Bardet–Biedl syndrome. We use the combined population in Table 2 and
+      the registry. See <a href="/corrections#trial-denominator">our denominator correction</a>.</p>}
+    {record.key === 'pmid-18488027' && <p>We corrected how we{' '}
+      <a href="/corrections#asip-odds">described the odds ratios</a> in the ASIP guide.</p>}
+    {record.key === 'pmid-30272171' && <p>The{' '}
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6937518/">guideline correction</a>{' '}
+      changes the age in recommendation 4.14 on bone age assessment from under two to over two.
+      It also revises the wording of recommendation 4.3, Table 5 on laboratory monitoring and two references.
+      Our <a href="/congenital-adrenal-hyperplasia">CAH guide</a> gives no bone age schedule.</p>}
+    {record.key === 'src-pmc12030352' && <p>The authors{' '}
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13414696/">added a missing citation for Figure 2</a>{' '}
+      and said the scientific conclusions were unchanged.</p>}
     <p>Check the corrected article before citing its findings. <a href="/methodology#publication-notices">How we check for notices</a></p>
   </aside>
 )}

@@ -45,7 +45,7 @@ const entries: Entry[] = [
   ['src-mc3r-links-nutritional-state-childhood-growth-2021', 'Human genetics', 'MC3R links nutrition to growth and puberty',
     'People with reduced MC3R function tended to be shorter and reach puberty later. The human findings extended the study of central melanocortin signaling beyond appetite.'],
   ['pmid-36356613', 'Clinical trial', 'A trial tests setmelanotide in two syndromes',
-    'The study began with a 14-week placebo comparison. After 52 weeks of treatment, 32.3% of participants aged 12 or older with Bardet–Biedl syndrome lost at least 10% of their weight. Results for Alström syndrome remained inconclusive.'],
+    'The study began with a 14-week placebo comparison. Across both syndromes, an estimated 32.3% of the 31 participants aged 12 or older in the primary analysis lost at least 10% of their weight after 52 weeks. All responders had Bardet–Biedl syndrome. Results for Alström syndrome remained inconclusive.'],
   ['pmid-36588120', 'Discovery', 'A structure shows how MRAP1 holds ACTH in place',
     'Imaging the activated MC2R complex revealed how a bend in its partner MRAP1 helps secure ACTH. This gave a molecular explanation for the partner’s role beyond receptor transport.'],
   ['pmid-37524700', 'Discovery', 'MC3R and MC5R reveal differences in ligand recognition',
