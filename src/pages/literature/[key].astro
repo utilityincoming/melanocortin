@@ -3,6 +3,7 @@
 // "Cited on" list from src/data/citations.ts. Each excerpt starts as the
 // citing page's title and is replaced at build by the sentence around the
 // first in-text citation (src/integrations/literature-excerpts.mjs).
+import { literatureMetadata } from '../../lib/literature-metadata';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Takeaways from '../../components/literature/Takeaways.astro';
 import GradeBadge from '../../components/literature/GradeBadge.astro';
@@ -10,7 +11,7 @@ import { references, type ReferenceRecord } from '../../data/references';
 import { evidence } from '../../data/evidence';
 import { serializeJsonLd } from '../../lib/editorial';
 import {
-  citationsOf, compoundChip, conditionChip, receptorChip, recordTitles, recordUrl,
+  citationsOf, compoundChip, conditionChip, receptorChip, recordUrl,
   kindName, plainCitation, bibtexOf, schemaAuthors, SITE,
 } from '../../lib/literature-pages';
 
@@ -27,29 +28,32 @@ const links = [
   r.pmid && { label: 'PubMed ' + r.pmid, href: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` },
   r.pmcid && { label: 'PubMed Central ' + r.pmcid, href: `https://pmc.ncbi.nlm.nih.gov/articles/${r.pmcid}/` },
 ].filter(Boolean) as { label: string; href: string }[];
-if (!links.some((l) => l.href === r.url)) links.push({ label: 'Primary source', href: r.url });
+if (!links.some((l) => l.href === r.url)) links.push({ label: 'Cited source', href: r.url });
 const chips = [
   ...(r.receptors ?? []).map(receptorChip),
   ...(r.compounds ?? []).map(compoundChip),
   ...(r.indications ?? []).map(conditionChip),
 ];
-const identity = r.pmid ? `PMID ${r.pmid}` : r.doi ? `DOI ${r.doi}` : 'No PMID or DOI';
+const meta = literatureMetadata(r);
+const identity = meta.nct ?? (r.pmid ? `PMID ${r.pmid}` : r.doi ? `DOI ${r.doi}` : 'No PMID or DOI');
 const pages = citing.length === 1 ? '1 page' : citing.length + ' pages';
-const shortTitle = title.length > 90 ? title.slice(0, 88).replace(/\s+\S*$/, '') + '…' : title;
-const description = `“${shortTitle}”: ${kindName(r)} (${r.year}), graded ${gradeShort}, cited on ${pages} of melanocortin.com: ${r.authors[0]}${r.authors.length > 1 ? ' et al.' : ''}, ${r.source}. ${identity}.`;
+const citeLabel = meta.journal ? 'Cite this paper' : 'Cite this source';
+const description = `${meta.genre} · ${r.year} · ${r.source.replace(/\.$/, '')}. Cited on ${pages} of melanocortin.com.`;
 const sameAs = links.map((l) => l.href);
 const work = {
   '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
+  '@type': meta.type,
+  genre: meta.genre,
   '@id': recordUrl(r.key) + '#work',
   name: title,
   headline: title.length > 110 ? title.slice(0, 109) + '…' : title,
   author: schemaAuthors(r.authors),
   datePublished: String(r.year),
-  isPartOf: { '@type': 'Periodical', name: r.source },
+  ...(meta.journal ? { isPartOf: { '@type': 'Periodical', name: r.source.split('. ')[0] } } : {}),
   ...(r.volume ? { volumeNumber: r.volume } : {}),
   ...(r.pages ? { pagination: r.pages } : {}),
   identifier: [
+    meta.nct && { '@type': 'PropertyValue', propertyID: 'ClinicalTrials.gov', value: meta.nct },
     r.pmid && { '@type': 'PropertyValue', propertyID: 'PMID', value: r.pmid },
     r.doi && { '@type': 'PropertyValue', propertyID: 'DOI', value: r.doi },
     r.pmcid && { '@type': 'PropertyValue', propertyID: 'PMCID', value: r.pmcid },
@@ -62,14 +66,15 @@ const work = {
 
 <PageLayout
   title={title}
-  seoTitle={recordTitles.get(r.key)}
+  seoTitle={meta.title}
+  seoDescription={meta.description}
   kicker={`Literature record · ${kindName(r)}`}
   description={description}
   updated={r.verified.slice(0, 4)}
-  about={[{ name: title, type: 'ScholarlyArticle', sameAs }]}
+  about={[{ name: title, type: meta.type, sameAs }]}
   citation={plainCitation(r)}
   bibtex={bibtexOf(r)}
-  citeLabel="Cite this paper"
+  citeLabel={citeLabel}
   permalink={r.url}
   recordTitle={`Literature record: ${title}`}
   articleAuthors={schemaAuthors(r.authors)}
@@ -77,7 +82,7 @@ const work = {
   <Takeaways items={[
     [`/methodology#${r.grade}`, 'How grades work', `Graded ${gradeShort}: ${gradeLimits}`],
     [`${citing[0].path}#ref-${citing[0].n}`, citing[0].title, `Cited on ${pages} of this site, first on ${citing[0].title}.`],
-    [r.url, r.pmid || r.doi ? 'Source' : 'Primary source', r.unresolved ? `No canonical identifier: ${r.unresolved}.` : `Identified by ${identity}.`],
+    [r.url, 'Cited source', !meta.nct && r.unresolved ? `Identifier details: ${r.unresolved}.` : `Identified by ${identity}.`],
   ]} />
 
   <dl class="lit-meta">
@@ -89,7 +94,7 @@ const work = {
     <dt>Kind</dt><dd>{kindName(r)}</dd>
     {chips.length > 0 && <><dt>Topics</dt><dd><ul class="lit-chips">{chips.map((c) => <li><a href={c.href} title={c.title}>{c.label}</a></li>)}</ul></dd></>}
     <dt>Links</dt><dd><ul class="lit-links">{links.map((l) => <li><a href={l.href} rel="noopener noreferrer">{l.label} ↗</a></li>)}</ul></dd>
-    {r.unresolved && <><dt>Identifier status</dt><dd>Unresolved: {r.unresolved}.</dd></>}
+    {!meta.nct && r.unresolved && <><dt>Identifier status</dt><dd>Unresolved: {r.unresolved}.</dd></>}
     {r.notes && <><dt>Notes</dt><dd>{r.notes}</dd></>}
     <dt>Record checked</dt><dd><time datetime={r.verified}>{r.verified}</time>, against the pages that cite it. This is not a review of the source.</dd>
   </dl>
@@ -104,7 +109,7 @@ const work = {
     ))}
   </ol>
 
-  <h2>Cite this paper</h2>
+  <h2>{citeLabel}</h2>
   <p>Plain text and BibTeX for the cited work. The same citation is the default under the title. To cite this record page, use “Cite this record”.</p>
   <label class="lit-cite-label" for="cite-plain">Plain citation</label>
   <textarea id="cite-plain" readonly rows="4" data-citation-format="plain">{plainCitation(r)}</textarea>
