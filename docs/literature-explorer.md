@@ -156,3 +156,11 @@ The receptor collections’ featured papers have an editorial note on the existi
 The initial 15 notes were checked against the abstracts in Europe PMC. For the two records keyed by DOI or publisher title, the fasting study is PMID 22573815 and the growth study is PMID 34732894. The remaining keys contain the PMID. These notes are separate from the original authors’ text and citation exports.
 
 Edit src/data/landmarks.mjs and update only the affected note’s modified date (YYYY-MM-DD). The sitemap and structured data use the later of that date and the shared template date. Check the generated record, its link from the library, and the next paper without JavaScript.
+
+## Related research
+
+Each record ends with up to three ordinary links rendered at build time. A pair must share a library tag (compound, condition or receptor) or appear together in a bibliography on this site. The text beside each suggestion identifies a shared tag or names the citing article. Co-listing does not imply that the authors cited each other, that their findings agree or that a treatment is effective.
+
+The ranking in `src/lib/related-research.ts` favors specific topic matches and shorter shared bibliographies. Less common words in both titles can raise a match. Papers and reviews get preference over sponsor material and announcements. These choices are navigation heuristics, independent of evidence grades. A landmark’s editorial next paper is reserved for its own link.
+
+Run `npm run build` to check each rendered list against the store. If a new record has no eligible neighbor, check its tags and article citations before adding a suggestion. Keep all tags supported by the source or its citing pages.
