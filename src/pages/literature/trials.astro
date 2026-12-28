@@ -14,9 +14,20 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   description={`Search ${trials.length} selected trial registrations by treatment, condition, sponsor or NCT number. Compare enrollment, funding, published findings and registry results.`}
   updated="2026">
   <p>Registry snapshot checked 28 December 2026 · <a href="/literature/trials.csv" download>Download all {trials.length} trials (CSV)</a></p>
+  <details class="guide">
+    <summary>How to read enrollment, funding and results</summary>
+    <p>Enrollment covers the full registration. Expand a trial to see the reported cohort, primary outcomes and sponsor.
+      A sponsor manages a trial and may differ from the funder. “Registry only” refers to this library’s coverage.</p>
+  <Takeaways heading="Coverage and evidence" items={[
+    ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
+    ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
+    ['/pipeline#register', 'Pipeline', 'Trial status describes one study. Program stage covers the listed use and may differ from the phase of a planned trial.'],
+  ]} />
+  </details>
+  <h2 id="registrations">Trials by latest registry update</h2>
   <form id="trial-filter" hidden role="search" aria-label="Clinical trials">
     <label>Search trials
-      <input type="search" name="q" placeholder="Drug, condition, sponsor or NCT number" />
+      <input type="search" name="q" placeholder="Drug, condition or NCT ID" />
     </label>
     <div class="filters">
       <label>Phase
@@ -38,15 +49,8 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
         </select>
       </label>
     </div>
-    <div class="line"><output aria-live="polite"></output><button type="reset">Clear filters</button></div>
+    <div class="line"><output aria-live="polite"></output><a href="#trial-list">View trials</a><button type="reset">Clear filters</button></div>
   </form>
-  <Takeaways heading="Reading the tracker" items={[
-    ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
-    ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
-    ['/pipeline#register', 'Pipeline', 'Trial status describes one study. Program stage covers the listed use and may differ from the phase of a planned trial.'],
-  ]} />
-  <h2 id="registrations">Trials by latest registry update</h2>
-  <p>Enrollment covers the full registration. Expand a trial to see its primary outcomes, sponsor and any funding reported in the linked paper.</p>
   <div id="trial-list">
     {trials.map(t => (
       <section id={t.id} data-phase={t.phase} data-status={t.status}
@@ -76,6 +80,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
           {t.paper && <a href={registryUrl(t.id)}>Registration</a>}
           {t.posted ? <a href={registryUrl(t.id) + '?tab=results'}>Posted results</a> : <span>No posted results</span>}
         </div>
+        <a class="back" href="#registrations">Back to trial list</a>
       </section>
     ))}
   </div>
@@ -100,6 +105,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
         (evidence && !row.dataset.evidence?.split(' ').includes(evidence)) || !terms.every(term => search[i].includes(term)));
       if (!row.hidden) count++;
     });
+    form.querySelector<HTMLAnchorElement>('a')!.hidden = !count;
     form.querySelector('output')!.value = count ? `${count} of ${rows.length} trials` : 'No matching trials. Try fewer filters.';
   }
   function update() {
@@ -116,7 +122,7 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
     const params = new URLSearchParams(location.search);
     for (const c of controls) {
       c.value = params.get(c.name) ?? '';
-      if (!c.value) c.value = '';
+      if (c instanceof HTMLSelectElement && c.selectedIndex < 0) c.selectedIndex = 0;
     }
     apply();
     const target = document.getElementById(location.hash.slice(1));
@@ -127,7 +133,11 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
   }
   form.hidden = false;
   form.addEventListener('input', update);
-  form.addEventListener('submit', e => { e.preventDefault(); update(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    update();
+    if (rows.some(row => !row.hidden)) document.getElementById('trial-list')!.scrollIntoView();
+  });
   form.addEventListener('reset', e => {
     e.preventDefault();
     for (const c of controls) c.value = '';
@@ -138,6 +148,9 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
 </script>
 
 <style>
+  #trial-list { scroll-margin-top: 8rem; }
+  .back { display: inline-block; margin-top: .75rem; font-size: .82rem; }
+  .guide { margin-block: 1rem; }
   form, section { border: 1px solid var(--border); padding: clamp(.9rem, 3vw, 1.4rem); border-radius: .6rem; }
   form, section:target { background: var(--accent-soft); }
   label, dt { font-size: .88rem; font-weight: 600; }
