@@ -466,12 +466,14 @@ try {
   const ratios = page.locator('.sv-slot:visible .ratios a');
   assert.equal(await ratios.count(), 8);
   assert.equal(await ratios.locator('strong').allTextContents().then(values => values.join(' ')),
-    '26× 209× 1× 68× 1.9× 4.8× 1× 205×');
+    '26× 212× 1× 68× 1.9× 4.8× 1× 205×');
   assert.equal(await ratios.last().getAttribute('href'), '/binding-matrix#cell-setmelanotide-MC5R');
   const [panelsFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const panelCsv = await (await import('node:fs/promises')).readFile(await panelsFile.path(), 'utf8');
   assert.ok(panelCsv.includes('"MC4R","MC1R","205","Radioligand binding'));
   assert.ok(panelCsv.includes('"MC4R","MC1R","26","Radioligand displacement'));
+  assert.ok(panelCsv.includes('"MC4R","MC1R","212","Radioligand displacement'));
+  assert.ok(panelCsv.includes('https://www.ebi.ac.uk/chembl/api/data/activity/10992074.json'));
   assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 2);
   await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
@@ -503,6 +505,13 @@ try {
   }
   await page.locator('#study [type="reset"]').click();
   assert.equal(await measurements.count(), 33);
+  for (const [rid, activity] of Object.entries({ MC1R: 10992017, MC3R: 10992036, MC4R: 10992074, MC5R: 10992055 })) {
+    const cell = page.locator('#cell-bremelanotide-' + rid);
+    assert.equal(await cell.getAttribute('data-provenance'), 'curated');
+    assert.equal(await cell.locator('a[href*="chembl"]').getAttribute('href'),
+      `https://www.ebi.ac.uk/chembl/api/data/activity/${activity}.json`);
+  }
+  assert.match(await page.locator('#cell-agrp-MC5R').getAttribute('data-note'), /87–132/);
   await open('/binding-matrix?provenance=primary');
   assert.equal(await measurements.count(), 5);
   await open('/binding-matrix?panel=kumar-2009');

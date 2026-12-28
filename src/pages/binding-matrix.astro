@@ -10,7 +10,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
 import { cited } from '../data/citations';
-import { sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import { activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
 // Number the primary sources by first appearance, so the table superscripts and
@@ -231,6 +231,7 @@ const datasetLd = {
                   <span class="nm">{c.verifiedPrimary ? 'Primary measurement' : 'Curated record'}</span>
                   {c.panel && <span class="nm">{c.panel === 'kumar-2009' ? 'Kumar · 2009' : 'Conde-Frieboes · 2012'}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
+                  {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
                   </div>
                 </td>
@@ -245,6 +246,27 @@ const datasetLd = {
   <p class="text-sm text-[var(--text-muted)]">
     The approximation symbol marks a concentration converted from a −log molar value. Ranges and
     inequalities reflect the underlying records. Empty cells have no cataloged measurement.
+  </p>
+
+  <h2 id="section-assay-context">Why the binding estimates differ</h2>
+  <p>
+    <strong>Bremelanotide.</strong> In the human panel above, MC4R had the lowest Kᵢ
+    (0.25 nM), followed by MC1R (6.4 nM).<Cite n={refNum(22335602)} />{' '}
+    The four pKᵢ values agree with ChEMBL records for this study. Selectivity ratios use the recorded Kᵢ values to avoid rounding errors. This cross-check
+    uses a second database, so the entries remain labeled “Curated record.”
+  </p>
+  <p>
+    In <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/210557Orig1s000MultiDisciplineR.pdf#page=388">study PL-27 in the FDA review</a>,{' '}
+    the order reversed. Mean Kᵢ was 0.7 nM at mouse MC1R in melanoma cell membranes
+    and 14 nM at human MC4R in HEK-293 cell membranes. The species and cell systems
+    differ, so these estimates stay outside the human selectivity calculation.
+  </p>
+  <p>
+    <strong>α-MSH.</strong> Even at the same receptor, assay conditions matter.
+    In a separate competition experiment at wild-type human MC4R,{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7567314/#F4">Yu et al. (Figure 4D)</a>{' '}
+    found that adding 10 µM calcium lowered the α-MSH Kᵢ from 64 to 1.7 nM.
+    The matrix range summarizes earlier studies and excludes this calcium comparison.
   </p>
 
   <FAQ items={faqs} />

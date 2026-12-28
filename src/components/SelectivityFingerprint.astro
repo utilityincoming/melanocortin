@@ -59,6 +59,11 @@ const description = l.rows.map((row) => {
       <p>{assayNote(reference)}{' '}
         <a class="quiet" href={`https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/`}>PMID {reference.pmid}</a>
       </p>
+      {l.id === 'bremelanotide' && (
+        <p>The FDA review reports higher affinity at mouse MC1R than at human MC4R.{' '}
+          <a class="quiet" href="/binding-matrix#section-assay-context">Compare assay conditions</a>
+        </p>
+      )}
     </div>
   ) : (
     <p class="panel-report"><strong>No matched window.</strong> {l.limitation}</p>
