@@ -23,6 +23,7 @@
 //      that is the build day, which published false freshness.
 // Everything is wrapped so a missing git history degrades gracefully.
 
+import { landmarks } from '../data/landmarks.mjs';
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -238,7 +239,9 @@ export function recordedLastmod(pathname) {
   if (!date && dyn) date = gitDate(dyn.file);
   date ??= readManifest()[key] ?? null;
   if (!date && dyn) date = readManifest()[dyn.manifestKey] ?? null;
-  return date;
+  // A note changes one record independently of the shared template.
+  const note = key.startsWith('/literature/') && landmarks.get(key.slice('/literature/'.length));
+  return note && (!date || note.modified > date) ? note.modified : date;
 }
 
 /** Last-modified date for the page itself, where a value is required. */
