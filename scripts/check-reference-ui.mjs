@@ -523,9 +523,15 @@ try {
   const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
   assert.match(await excerpt.textContent(), /MC1R · Kᵢ 2.6 nM · Receptor species unresolved · Secondary report/);
   await open('/binding-matrix?provenance=secondary');
-  assert.equal(await measurements.count(), 3);
+  assert.equal(await measurements.count(), 6);
   assert.deepEqual(await measurements.evaluateAll(cells => cells.map(c => c.id).sort()),
-    ['cell-agrp-MC3R', 'cell-agrp-MC5R', 'cell-asip-MC1R']);
+    ['cell-acth-MC1R', 'cell-acth-MC3R', 'cell-acth-MC4R', 'cell-agrp-MC3R', 'cell-agrp-MC5R', 'cell-asip-MC1R']);
+  for (const [rid, nm, study] of [['MC1R', 2.5, 7774675], ['MC3R', 86.9, 7774675], ['MC4R', 693, 8884876]]) {
+    const line = csv.split('\r\n').find(row => row.startsWith(`"ACTH","${rid}",`));
+    assert.ok(line.includes(`"pKi","${(9 - Math.log10(nm)).toFixed(2)}","Human receptor","agonist","${nm} nM"`));
+    for (const field of ['secondary', '33684608', '36291616', String(study), 'ACTH(1–39)']) assert.ok(line.includes(field), field);
+  }
+  assert.match(csv, /"ACTH","MC5R","pKi","<5.0".*"> 10 µM".*"limit","curated".*17 µM/);
   assert.match(csv, /"AgRP","MC3R","pIC50","7.95".*11.2 nM.*36291616.*secondary.*construct or tracer/);
   assert.match(csv, /"AgRP","MC4R","pIC50","7.92".*12 nM.*33470098.*primary.*86–132.*12 ± 1/);
   assert.match(csv, /"AgRP","MC5R","pIC50","6.51","Receptor species unresolved".*31845801.*secondary.*310 nM against labeled NDP-MSH and 26 nM against labeled AgRP/);
