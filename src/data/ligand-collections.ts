@@ -37,6 +37,7 @@ const members = {
   ],
   agrp: [
     'pmid-9311920', 'pmid-9299416', 'pmid-9892020', 'pmid-9819197', 'pmid-12860205',
+    'pmid-33470098', 'pmid-31845801',
     'pmid-17909095', 'pmid-24093681', 'pmid-34469623', 'doi-fendo-2012-00169-9161bd', 'src-pmc8590079',
   ],
   afamelanotide: [

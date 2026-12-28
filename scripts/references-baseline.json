@@ -897,6 +897,27 @@
    "pmid": 23790489,
    "url": "https://pubmed.ncbi.nlm.nih.gov/23790489/",
    "key": "pmid-23790489"
+  },
+  {
+   "n": 21,
+   "citation": "Yuan XC, Tao YX. Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin. Biomolecules (2022).",
+   "pmid": 36291616,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36291616/",
+   "key": "pmid-36291616"
+  },
+  {
+   "n": 22,
+   "citation": "Ericson MD et al. Discovery of Molecular Interactions of the Human Melanocortin-4 Receptor (hMC4R) Asp189 (D189) Amino Acid with the Endogenous G-Protein-Coupled Receptor (GPCR) Antagonist Agouti-Related Protein (AGRP) Provides Insights to AGRP's Inverse Agonist Pharmacology at the hMC4R. ACS Chem Neurosci (2021).",
+   "pmid": 33470098,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33470098/",
+   "key": "pmid-33470098"
+  },
+  {
+   "n": 23,
+   "citation": "Koerperich ZM et al. Incorporation of Agouti-Related Protein (AgRP) Human Single Nucleotide Polymorphisms (SNPs) in the AgRP-Derived Macrocyclic Scaffold c[Pro-Arg-Phe-Phe-Asn-Ala-Phe-dPro] Decreases Melanocortin-4 Receptor Antagonist Potency and Results in the Discovery of Melanocortin-5 Receptor Antagonists. J Med Chem (2020).",
+   "pmid": 31845801,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31845801/",
+   "key": "pmid-31845801"
   }
  ],
  "/bivamelagon": [
