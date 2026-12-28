@@ -10,7 +10,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'What is MC3R for, if MC4R already controls appetite?',
-    a: 'MC4R decides how much energy is taken in. MC3R tells the body what nutritional state it is in, so it can spend that energy: mobilize fat in a fast, anticipate a meal that comes at a fixed time, and time growth and puberty to whether the child is fed. Losing MC3R makes a mouse mildly fat without making it eat more.',
+    a: 'Mouse experiments link MC3R to the response to fasting and anticipation of scheduled meals. Human genetic studies link it to growth and pubertal timing.',
   },
   {
     q: 'What fails in a fast when MC3R is missing?',
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'Is there a drug for this?',
-    a: 'Not an approved one aimed at fasting or puberty. MC3R is a co-target of biased agonists such as resomelagon in inflammatory disease, and dual MC3R/MC4R agonists are preclinical for obesity. Those programs are not treatments for delayed puberty or a disordered fast.',
+    a: 'The EXPAND trial studied resomelagon in rheumatoid arthritis. It cannot tell us whether the drug helps people with delayed puberty or an impaired fasting response.',
   },
 ];
 ---
@@ -32,7 +32,7 @@ const faqs = [
   seoTitle="MC3R physiology: fasting, meals, and puberty"
   kicker="Appetite and energy balance"
   description="MC3R is a melanocortin receptor involved in the response to fasting and the timing of growth and puberty."
-  seoDescription="MC3R reports nutritional state: the fasting response, meal anticipation, and the timing of puberty. Losing it fattens mice without making them eat more."
+  seoDescription="How does MC3R affect fasting and growth? Compare mouse experiments on meal timing with human genetic studies of lean mass and puberty."
   updated="2026"
   about={[
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
@@ -50,13 +50,11 @@ const faqs = [
   ]} />
 
   <p>
-    <a href="/receptors/mc4r">MC4R</a> is the receptor people mean when they say melanocortins
-    control appetite. <a href="/receptors/mc3r">MC3R</a> sits in the same hypothalamus, reads
-    the same peptides, and does not do that job. Take it away and a mouse does not become
-    ravenous. It becomes a little fatter, a little less lean, and strangely bad at noticing
-    that it has not eaten.<Cite n={1} /> This page is that physiology. The receptor card
-    itself — structure, variants, the common double haplotype — stays on the{' '}
-    <a href="/receptors/mc3r">MC3R page</a>.
+    Experiments on <a href="/receptors/mc4r">MC4R</a> often ask how much an animal eats.
+    A different question helps explain <a href="/receptors/mc3r">MC3R</a> physiology.
+    What happens when food disappears and then returns? In mice lacking MC3R,
+    researchers found changes in both fat mobilization during a fast and feeding
+    afterward.<Cite n={1} />
   </p>
 
   <h2>Obesity without hunger</h2>
@@ -110,41 +108,38 @@ const faqs = [
     MC4R is missing a limb.<Cite n={2} />
   </p>
 
-  <h2>The same report, read as permission to grow</h2>
+  <h2 id="section-the-same-report-read-as-permission-to-grow">Growth and puberty in humans</h2>
   <p>
-    The human evidence arrived later and made the mouse result legible. People with
-    loss-of-function MC3R variants, including one person with two broken copies, had later
-    puberty, less linear growth, less lean mass, and lower IGF-1. Mice lacking the
-    receptor were late to mature, and their reproductive cycle stopped answering normally
-    to nutritional state.<Cite n={3} /> A childhood body asks one question of its energy
-    system before it spends years on a growth spurt: is there enough? MC4R answers how
-    much to acquire. MC3R answers whether the answer is yes.<Cite n={3} />
+    Lam and colleagues found that people with loss-of-function MC3R variants tended
+    to enter puberty later and had less linear growth, lower lean mass and lower
+    levels of the growth factor IGF-1. Mice lacking MC3R also matured later.<Cite n={3} />
   </p>
   <p>
-    The common partial variants, and the rare complete ones, are cataloged on the{' '}
-    <a href="/receptors/mc3r">receptor page</a> and under <a href="/genetics">genetics</a>.
-    They are not the same phenotype. Partial loss leans toward a fatter child. Complete
-    loss leans toward a child who grows and matures late.
-  </p>
-
-  <h2>What drug programs are not doing</h2>
-  <p>
-    Nothing in the clinic is trying to restore the fasting response or the timing of
-    puberty. <a href="/resomelagon">Resomelagon</a> is a biased MC1R/MC3R agonist aimed at{' '}
-    <a href="/inflammation">inflammation</a>. Dual MC3R/MC4R agonists sit in the <a href="/pipeline">pipeline</a> as an
-    obesity idea, still preclinical, folded onto the receptor page because they are not yet
-    their own story. Both are uses of the protein. Neither is a treatment for the
-    physiology on this page, and it would be a mistake to read a mouse fasting defect as a
-    reason to take either.
+    A separate study of 355 children examined two variants often inherited together.
+    Children with two copies of that combination had higher average BMI and fat
+    mass than other children in the study.<Cite n={5} /> Together, these studies
+    cannot predict an individual child’s weight or pubertal timing from the degree
+    of receptor impairment.<Cite n={3} /><Cite n={5} /> See the{' '}
+    <a href="/receptors/mc3r">MC3R variant summary</a> and the{' '}
+    <a href="/genetics">genetics guide</a>.
   </p>
 
-  <h2>Bottom line: where does the evidence stand on MC3R’s role?</h2>
+  <h2 id="section-what-drug-programs-are-not-doing">What has been tested in patients?</h2>
   <p>
-    MC3R is the melanocortin receptor for a change of state. A fast, a meal on a schedule,
-    a childhood with or without enough food: those are its inputs, and fat-versus-lean,
-    anticipation, and the clock of puberty are its outputs. For the ligand that prefers
-    it, see <a href="/gamma-msh">γ-MSH</a>; for the appetite receptor it is forever
-    compared with, <a href="/receptors/mc4r">MC4R</a>.
+    The <a href="/pipeline">drug pipeline</a> includes research on{' '}
+    <a href="/inflammation">inflammation</a>. The EXPAND conference abstract describes
+    a trial of <a href="/resomelagon">resomelagon</a> with methotrexate in rheumatoid
+    arthritis.<Cite n={6} /> That trial leaves open whether targeting MC3R could
+    improve fasting responses or treat delayed puberty.
+  </p>
+
+  <h2>Where does the evidence stand?</h2>
+  <p>
+    Mouse experiments show how loss of MC3R changes the response to fasting<Cite n={1} />{' '}
+    and anticipation of scheduled meals.<Cite n={2} /> In humans, genetic evidence
+    links MC3R function to growth and pubertal timing.<Cite n={3} /> Explore the
+    ligand <a href="/gamma-msh">γ-MSH</a> or compare the role of{' '}
+    <a href="/receptors/mc4r">MC4R</a> in appetite.
   </p>
 
   <div class="aside-note not-prose">

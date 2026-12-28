@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: 'Why don’t mice make β-MSH?',
-    a: 'Releasing β-MSH from its parent fragment, γ-lipotropin, requires a cut at a pair of basic amino acids. Rodent POMC lacks that pair, so the cut cannot happen and processing stops at γ-lipotropin. Humans and dogs have the site and make β-MSH; mice and rats do not, and get by with α-MSH alone.',
+    a: 'Releasing β-MSH from its parent fragment, γ-lipotropin, requires a cut at a pair of basic amino acids. Mouse and rat POMC lack that pair, so the cut cannot happen and processing stops at γ-lipotropin. Humans and dogs have the site and make β-MSH.',
   },
   {
     q: 'Is β-MSH linked to obesity?',
@@ -38,7 +38,7 @@ const faqs = [
   seoTitle="β-MSH (beta-MSH): the appetite-linked POMC peptide"
   kicker="Endogenous ligand · Appetite"
   description="Beta-melanocyte-stimulating hormone (β-MSH) is a peptide released from the lipotropin region of POMC that contributes to appetite regulation in humans."
-  seoDescription="β-MSH is the POMC peptide humans and dogs make in the brain but rodents can't — which puts it at the center of human appetite biology and obesity genetics."
+  seoDescription="How β-MSH signals through MC4R, why mice and rats lack the mature peptide, and what human and canine POMC variants reveal about hunger."
   updated="2026"
   about={[
     { name: 'Beta-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocyte-stimulating_hormone'] },
@@ -112,62 +112,39 @@ const faqs = [
 
   <h2>A variant in the β-MSH sequence</h2>
   <p>
-    In 2006 two groups, publishing back to back, reported the same rare POMC
-    variant: a tyrosine-to-cysteine change, Tyr221Cys, that falls inside the β-MSH
-    sequence and leaves every other POMC product untouched. Among obese children in
-    the United Kingdom the variant was found far more often than in the general
-    population; the children carrying it were hyperphagic and unusually tall for
-    their age, the same pattern seen when MC4R itself is impaired. In the
-    laboratory, the variant peptide bound MC4R less well and activated it less
-    strongly than normal β-MSH.<Cite n={4} /> The second study, in German
-    children, reached the same conclusion and showed that the variant peptide
-    could not match the natural one in switching the receptor on.<Cite n={5} /> A
-    single amino acid, in a peptide mice do not make, was enough to tilt human
-    energy balance — and it did so by weakening one ligand's grip on MC4R while
-    α-MSH was left intact.
+    Two studies linked a rare POMC variant to early-onset obesity. The names
+    Tyr221Cys and Y5C refer to the same substitution, numbered from the start
+    of the precursor and the mature peptide respectively.<Cite n={4} /><Cite n={5} />{' '}
+    In receptor assays the altered β-MSH bound MC4R less effectively and triggered
+    a weaker response. Children carrying the variant in the UK study showed
+    increased hunger and linear growth.<Cite n={4} />
   </p>
 
-  <h2>The dog that proved the point</h2>
+  <h2 id="section-the-dog-that-proved-the-point">What can the retriever studies tell us?</h2>
   <p>
-    The most vivid evidence for what β-MSH does comes from an animal that, like us,
-    makes it. In 2016 a 14-base-pair deletion was found in the POMC gene of Labrador
-    and flat-coated retrievers, breeds notorious for their appetite. The deletion
-    disrupts the end of the gene so that β-MSH and β-endorphin cannot be produced,
-    and dogs carrying it were heavier, had more body fat and scored higher on food
-    motivation; it was also more common in Labradors working as assistance dogs,
-    where a strong food drive helps training.<Cite n={6} /> A follow-up in 2024
-    showed what the missing peptides had been doing. Dogs with the deletion had a
-    resting metabolic rate about a quarter lower than unaffected dogs and were
-    hungrier between meals, although they did not eat faster or more at a sitting:
-    the deletion lowered how much energy the body spends and raised the drive to
-    seek food, the two levers the melanocortin system is known to hold.<Cite n={7} />{' '}
-    It is as close to a natural knockout of β-MSH as exists, and it was found in a
-    species that has the peptide to lose.
+    In Labrador and flat-coated retrievers, a POMC deletion disrupts production
+    of both β-MSH and β-endorphin. Dogs carrying the deletion tended to weigh
+    more and showed greater food motivation.<Cite n={6} /> A follow-up study
+    found greater hunger between meals and lower resting energy expenditure
+    in dogs with the deletion.<Cite n={7} />
   </p>
 
   <h2>Why the mouse data need a translation step</h2>
   <p>
-    All of this feeds one practical lesson. POMC-neuron biology, MC4R pharmacology
-    and most of the appetite story on this site were worked out in mice, and in mice
-    the entire melanocortin satiety signal is α-MSH. In humans it is α-MSH and β-MSH
-    together, read by the same receptor. Where that matters is at the edges: in
-    interpreting human POMC variants, where a change in the β-MSH region can have
-    effects no mouse would show; in understanding why POMC-processing enzyme
-    deficiencies look the way they do in people;<Cite n={3} /> and in reading any
-    claim about a melanocortin ligand's human relevance that rests on rodent data
-    alone. The receptors are shared. The set of natural keys is not.
+    Mice and rats lack a cleavage site needed to release mature β-MSH from
+    POMC.<Cite n={2} /><Cite n={3} /> A mouse study can test how MC4R responds to
+    an added peptide. It cannot show how much naturally produced β-MSH
+    contributes to appetite in humans.
   </p>
 
   <h2>Bottom line: where does the evidence stand on β-MSH?</h2>
   <p>
-    β-MSH is a reminder that the melanocortin system is not identical from one species
-    to the next. Its broad receptor activity makes it look like a second α-MSH, but its
-    human-specific role in appetite gives it a distinct place in the story, confirmed by
-    genetics in two species — and a cautionary note for anyone reading mouse data as if
-    it were human data. For the receptor at the center of that appetite signaling, see{' '}
-    <a href="/receptors/mc4r">MC4R — the appetite rheostat</a>; for the drug that
-    re-supplies the signal β-MSH and α-MSH share, see{' '}
-    <a href="/setmelanotide">setmelanotide</a>.
+    The human studies connect a change in β-MSH to weaker signaling at{' '}
+    <a href="/receptors/mc4r">MC4R</a>.<Cite n={4} /><Cite n={5} /> The dog
+    studies raise a separate question. Because the deletion affects two
+    peptides, the studies cannot isolate the contribution of β-MSH to hunger
+    or energy expenditure.<Cite n={6} /><Cite n={7} />{' '}
+    See how <a href="/setmelanotide">setmelanotide</a> acts directly at MC4R.
   </p>
 
   <div class="aside-note not-prose">

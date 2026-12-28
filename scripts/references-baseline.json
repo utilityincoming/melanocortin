@@ -26,6 +26,24 @@
    "year": "2006",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
    "key": "pmid-17077189"
+  },
+  {
+   "n": 4,
+   "authors": "Sebag JA, Hinkle PM.",
+   "title": "Melanocortin-2 receptor accessory protein MRAP forms antiparallel homodimers.",
+   "source": "Proc Natl Acad Sci USA. 104(51):20244–9.",
+   "year": "2007",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18077336/",
+   "key": "pmid-18077336"
+  },
+  {
+   "n": 5,
+   "authors": "Luo P, Feng W, Ma S, et al.",
+   "title": "Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.",
+   "source": "Cell Res. 33(1):46–54.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36588120/",
+   "key": "pmid-36588120"
   }
  ],
  "/addisons-disease": [
@@ -176,6 +194,15 @@
    "year": "2003",
    "url": "https://pubmed.ncbi.nlm.nih.gov/12860205/",
    "key": "pmid-12860205"
+  },
+  {
+   "n": 9,
+   "authors": "Swope VB, Jameson JA, McFarland KL, et al.",
+   "title": "Defining MC1R regulation in human melanocytes by its agonist α-melanocortin and antagonists agouti signaling protein and β-defensin 3.",
+   "source": "J Invest Dermatol. 132(9):2255–62.",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22572817/",
+   "key": "pmid-22572817"
   }
  ],
  "/alpha-msh": [
@@ -2225,6 +2252,24 @@
    "year": "2006",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
    "key": "pmid-17077189"
+  },
+  {
+   "n": 5,
+   "authors": "Feng N, Young SF, Aguilera G, et al.",
+   "title": "Co-occurrence of two partially inactivating polymorphisms of MC3R is associated with pediatric-onset obesity.",
+   "source": "Diabetes. 54(9):2663–7.",
+   "year": "2005",
+   "url": "https://diabetesjournals.org/diabetes/article/54/9/2663/12505/",
+   "key": "src-co-occurrence-two-partially-inactivating-polymorphisms-2005"
+  },
+  {
+   "n": 6,
+   "authors": "SynAct Pharma (ACR Convergence).",
+   "title": "Efficacy and safety of the biased melanocortin receptor agonist AP1189/resomelagon with methotrexate in DMARD-naïve rheumatoid arthritis: the EXPAND trial.",
+   "source": "Conference abstract on EXPAND. See the sponsor interim report for full-group and subgroup rates.",
+   "year": "2024",
+   "url": "https://acrabstracts.org/abstract/efficacy-and-safety-of-the-biased-melanocortin-receptor-agonist-ap1189-resomelagon-in-combination-with-methotrexate-in-dmard-naive-rheumatoid-arthritis-patients-the-expand-trial/",
+   "key": "src-efficacy-safety-biased-melanocortin-receptor-agonist-2023"
   }
  ],
  "/melanocortin-agonists": [
