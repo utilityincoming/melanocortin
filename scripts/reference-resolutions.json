@@ -6,10 +6,6 @@
     ],
     "reason": "One page cites a shortened form of the title; the full form is kept as canonical."
   },
-  "url:dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9": {
-    "year": 2019,
-    "reason": "Living DailyMed label (initial U.S. approval 2019). Pages cite the 2019 label and its February 2021 revision under the same set id; checked 2026-12, the set id now serves a later revision."
-  },
   "url:appliedclinicaltrialsonline.com/view/results-of-phase-iii-trial-show-promise-of-potential-first-in-class-treatment-for-dry-eye-disease": {
     "year": 2024,
     "reason": "Checked 2026-12: the article’s published date is 2024-02-28. /pl-9643 cited it as 2025 until corrected 2026-12."
