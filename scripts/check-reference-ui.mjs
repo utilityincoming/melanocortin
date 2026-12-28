@@ -802,6 +802,15 @@ try {
   await milestones.last().locator('summary').click();
   assert.ok(await milestones.last().locator('a[href^="https://www.sec.gov/"]').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/pl-8177', base).href);
+  const outcomes = plain.locator('#uc-outcomes tbody tr');
+  assert.equal(await outcomes.count(), 3);
+  assert.deepEqual(await outcomes.locator('td strong').allTextContents(),
+    ['3 of 9', '0 of 3', '7 of 9', '1 of 3', '5 of 9', '1 of 3']);
+  assert.equal(await outcomes.locator('[data-person]').count(), 36);
+  await plain.locator('#uc-history summary').last().click();
+  assert.ok(await plain.locator('#uc-history details[open] a').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));

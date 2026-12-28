@@ -9,6 +9,28 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import StaysWhereItLands from '../components/fig/StaysWhereItLands.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+
+const registry = 'https://clinicaltrials.gov/study/NCT05466890';
+const sources = cited['/pl-8177'];
+const arms = [{ name: 'PL-8177', size: 9 }, { name: 'Placebo', size: 3 }];
+const outcomes = [
+  { name: 'Clinical remission', counts: [3, 0] },
+  { name: 'Clinical response', counts: [7, 1] },
+  { name: 'Symptomatic remission', counts: [5, 1] },
+];
+const history = [
+  { year: '2023', label: 'Delivery study published', source: 1, kind: 'Journal article',
+    note: 'Researchers reported animal distribution studies and a human microdose study in healthy volunteers.' },
+  { year: '2024', label: 'Enrollment closed early', source: 4, kind: 'Enrollment announcement',
+    note: 'Palatin stopped enrollment at 12 participants. The original plan allowed up to 28.' },
+  { year: '2025', label: 'Week-eight results released', source: 3, kind: 'Sponsor announcement',
+    note: 'Palatin reported clinical remission, clinical response and symptomatic remission for the same 12 participants.' },
+  { year: '2026', label: 'Partner sought', source: 7, kind: 'Fiscal year update',
+    note: 'Palatin reported that it was seeking a partner or licensee. This update does not establish a start date for another trial.' },
+];
+
 const faqs = [
   {
     q: 'What is PL-8177?',
@@ -28,46 +50,87 @@ const faqs = [
   },
   {
     q: 'Is PL-8177 being developed for anything else?',
-    a: 'It has an FDA orphan-drug designation for non-infectious uveitis, and it suppressed autoimmune uveitis in mice, though only temporarily when given alone. Its developer is now seeking a partner to take the program forward rather than running further trials itself.',
+    a: 'Palatin reported FDA orphan designation for non-infectious uveitis. That designation does not establish efficacy or approval. The available mouse study found a temporary effect.',
   },
 ];
 ---
 
 <PageLayout
   title="PL-8177"
-  seoTitle="PL-8177: an oral melanocortin for ulcerative colitis"
-  kicker="Investigational · Oral peptide"
-  description="PL-8177 is an investigational oral peptide designed to activate MC1R in the colon."
-  seoDescription="How researchers studied colon-targeted delivery of PL-8177, an investigational MC1R peptide, and what the phase 2 trial in ulcerative colitis measured."
-  updated="2026"
+  seoTitle="PL-8177 (PL8177) for Ulcerative Colitis | Phase 2 Results"
+  kicker="Gastroenterology · Investigational"
+  description="PL-8177 is an oral peptide designed to activate MC1R in the colon. Its ulcerative colitis trial ended enrollment after 12 participants."
+  seoDescription="Compare week-eight remission and response in the PL-8177 ulcerative colitis trial, explore colon-targeted delivery and see why the results remain uncertain."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'PL-8177', type: 'Drug' },
+    { name: 'PL-8177 Phase 2a ulcerative colitis trial', type: 'MedicalTrial', sameAs: [registry] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Ulcerative colitis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Ulcerative_colitis'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
+    ['What happened at eight weeks?', '#section-the-ulcerative-colitis-signal'],
     ['How does delivery to the colon work?', '#section-an-oral-peptide-that-doesn-t-need-to-be-absorbed'],
-    ['What can the small trial establish?', '#section-the-ulcerative-colitis-signal'],
-  ]} />
-  <KeyTakeaways items={[
-    [1, 'PL-8177 is a peptide agonist of MC1R.'],
-    [1, 'The oral formulation targets release in the colon.'],
-    [3, 'The sponsor reported preliminary trial results in ulcerative colitis.'],
+  ]}>
+    <dl class="profile">
+      <dt>Also called</dt><dd>PL8177</dd>
+      <dt>Target</dt><dd>Selective <a href="/receptors/mc1r">MC1R</a> agonist</dd>
+      <dt>Formulation</dt><dd>Colon-targeted oral peptide</dd>
+      <dt>Indication</dt><dd><a href="/ulcerative-colitis">Ulcerative colitis</a></dd>
+      <dt>Highest phase reached</dt><dd>Phase 2</dd>
+      <dt>Developer</dt><dd>Palatin Technologies</dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [3, 'At eight weeks, 3 of 9 participants receiving PL-8177 and 0 of 3 receiving placebo met the criteria for clinical remission.'],
+    [4, 'Enrollment stopped early. The small groups leave the size of any treatment benefit uncertain.'],
+    [1, 'The separate healthy-volunteer study examined where the peptide went after ingestion.'],
   ]} />
 
-  <p>
-    PL-8177 is a good reminder that the melanocortin system does more than pigment and
-    appetite. Its third great role is <strong>calming inflammation</strong> — the natural
-    signal <a href="/alpha-msh">α-MSH</a> is a potent anti-inflammatory molecule — and
-    PL-8177 is an attempt to turn that biology into a drug for inflammatory bowel
-    disease.<Cite n={8} /> It is one of Palatin Technologies' investigational melanocortin
-    agents: a synthetic cyclic heptapeptide that is a potent and selective{' '}
-    <a href="/receptors/mc1r">MC1R</a> agonist, activating the human receptor at
-    low-nanomolar concentrations while leaving MC3R, MC4R and MC5R largely
-    alone.<Cite n={2} />
-  </p>
+  <h2 id="section-the-ulcerative-colitis-signal">Phase 2 results in ulcerative colitis</h2>
+  <p>Palatin randomized adults with active ulcerative colitis to the oral peptide
+    or placebo. The <a href={registry}>trial record (NCT05466890)</a> describes the study.
+    The counts below come from the sponsor’s results announcement.<Cite n={3} /></p>
+  <table id="uc-outcomes">
+    <caption>Week 8 · Participants meeting each outcome</caption>
+    <thead><tr><th scope="col">Outcome</th>{arms.map(arm => <th scope="col">{arm.name}</th>)}</tr></thead>
+    <tbody>
+      {outcomes.map(row => (
+        <tr>
+          <th scope="row">{row.name}</th>
+          {arms.map((arm, i) => (
+            <td>
+              <strong>{row.counts[i]} of {arm.size}</strong>
+              <span class="people" aria-hidden="true">
+                {Array.from({length: arm.size}, (_, j) => (
+                  <span data-person={j < row.counts[i] ? 'met' : 'other'}></span>
+                ))}
+              </span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="legend">Each circle represents one participant. Filled circles count people who
+    met that outcome. The same people appear in each row, so the counts cannot be added.</p>
+  <p><strong>Why the denominators matter.</strong> In the placebo group, one person
+    represents a third of the group. A difference of one person changes its reported
+    rate by about 33 percentage points. The trial cannot reliably estimate how much
+    benefit a larger group might experience.<Cite n={3} /><Cite n={4} /></p>
+  <h3>Response and remission measure different things</h3>
+  <p>Clinical response meant that the modified Mayo score improved from baseline
+    and the rectal bleeding score met a specified threshold. Symptomatic remission
+    assessed stool frequency and bleeding. Clinical remission also included what
+    clinicians saw during endoscopy.<Cite n={3} />{' '}
+    <a href="/ulcerative-colitis#remission-and-response">Read about the remission criteria</a>.</p>
+  <p>Palatin reported no treatment-related adverse events. With only nine people
+    exposed for eight weeks, uncommon harms and longer-term safety remain uncertain.<Cite n={3} /></p>
 
+  <h2 id="section-an-oral-peptide-that-doesn-t-need-to-be-absorbed">Testing delivery to the colon</h2>
+  <p>The polymer formulation aims to release the peptide in the colon. Researchers
+    measured higher concentrations there than in the upper gut in rats and dogs.<Cite n={1} /></p>
   <Figure
     caption="The intended route of PL-8177 through the gut. Researchers measured its distribution in rats and dogs and tested stool, plasma and urine in healthy volunteers."
     sourceCount={1}
@@ -76,26 +139,6 @@ const faqs = [
     <StaysWhereItLands />
   </Figure>
 
-  <h2>Why MC1R, and what "resolution" means</h2>
-  <p>
-    In laboratory assays, PL-8177 activates mouse and human MC1R at picomolar-to-nanomolar
-    concentrations, and on macrophages it does two distinct things: it reduces the
-    release of the inflammatory cytokines IL-1β, IL-6, TNF-α and CCL2, and it increases{' '}
-    <strong>efferocytosis</strong>, the clearing of dead cells that lets inflamed tissue
-    return to normal rather than merely go quiet.<Cite n={2} /> That second action is
-    what distinguishes a <em>pro-resolving</em> drug from an anti-inflammatory one, and
-    it is the central idea of the <a href="/inflammation">inflammation</a> page. In a
-    mouse model of inflammatory arthritis, PL-8177 reduced clinical score, paw swelling
-    and the recruitment of immune cells into the joint<Cite n={2} /> — evidence that the
-    mechanism works in vivo, well before the gut was chosen as the first indication.
-  </p>
-
-  <h2 id="section-an-oral-peptide-that-doesn-t-need-to-be-absorbed">Testing delivery to the colon</h2>
-  <p>
-    Researchers designed a polymer formulation to release PL-8177 in the colon.
-    In rats and dogs, they measured higher concentrations in the colon than in the
-    upper gut.<Cite n={1} />
-  </p>
   <p>
     The phase 0 study in healthy men asked a different question. Could researchers
     detect the peptide outside the gut? They found PL-8177 and its main metabolite
@@ -105,50 +148,50 @@ const faqs = [
     PL-8177 relieves symptoms in people with ulcerative colitis.
   </p>
 
-  <h2>What it did in the animal colon</h2>
-  <p>
-    In two rat models of colitis, oral PL-8177 at a 50-microgram dose lowered macroscopic
-    colon damage scores and improved colon weight, stool consistency and occult bleeding
-    compared with vehicle. Under the microscope the treated colons kept their structure
-    and barrier, with less immune-cell infiltration and more intact enterocytes. The
-    most telling result came from single-nucleus RNA sequencing of the tissue: treatment
-    moved the colon's cell populations and gene-expression profile back toward those of
-    healthy controls, with immune-marker genes and immune pathways
-    under-represented relative to untreated disease.<Cite n={1} /> That is the molecular
-    signature of resolution rather than suppression, and it set up the human trial.
-  </p>
+  <h2 id="section-why-mc1r-and-what-resolution-means">MC1R and inflammation</h2>
+  <p>PL-8177 is a synthetic cyclic peptide made of seven amino acids. In laboratory
+    assays it selectively activated <a href="/receptors/mc1r">MC1R</a>.<Cite n={2} />{' '}
+    Researchers have also studied how the natural peptide <a href="/alpha-msh">α-MSH</a>{' '}
+    influences inflammatory signals.<Cite n={8} /></p>
+  <p>In macrophage experiments, researchers observed lower release of several
+    inflammatory cytokines and greater clearance of dying cells, a process called
+    efferocytosis.<Cite n={2} /> These findings help explain interest in the{' '}
+    <a href="/inflammation">resolution of inflammation</a>. They cannot tell us
+    whether someone with colitis will reach remission.</p>
 
-  <h2>The ulcerative colitis signal</h2>
-  <p>
-    Palatin reported results from a randomized Phase 2 trial in active{' '}
-    <a href="/ulcerative-colitis">ulcerative colitis</a>. At eight weeks,
-    three of nine participants receiving PL-8177 and none of three receiving
-    placebo met the criteria for clinical remission. Clinical response,
-    a separate measure of improvement, was 78% versus 33%.<Cite n={3} />
-  </p>
-  <p>
-    Palatin attributed no adverse events to PL-8177.<Cite n={3} /> Only nine
-    participants received the drug, limiting the chance of detecting uncommon
-    harms. Enrollment ended at 12 of the planned 28 participants.<Cite n={4} />{' '}
-    The company later reported seeking a partner for the program.<Cite n={7} />
-  </p>
+  <h3 id="section-what-it-did-in-the-animal-colon">What the animal studies showed</h3>
+  <p>In rat models of colitis, researchers saw less tissue damage and fewer
+    infiltrating immune cells. Some patterns of gene expression in treated tissue
+    more closely resembled those in healthy controls.<Cite n={1} /> These experiments
+    examined tissue changes in rats. The human trial measured symptoms and endoscopic findings.</p>
+
+  <h2 id="development">Development history</h2>
+  <div id="uc-history">
+    {history.map(event => (
+      <details>
+        <summary><span>{event.year}</span> {event.label}</summary>
+        <p>{event.note}</p>
+        <a href={sources[event.source - 1].url}>{event.kind} · {event.year}</a>
+      </details>
+    ))}
+  </div>
+  <p>Palatin reported seeking a partner for the program.<Cite n={7} />{' '}
+    <a href="/pipeline#stage-pl-8177">View the clinical pipeline entry</a>.</p>
 
   <h2>Beyond the gut</h2>
   <p>
     Palatin reported FDA orphan designation for non-infectious uveitis.<Cite n={6} />{' '}
     In a mouse model of autoimmune uveitis, the effect of PL-8177 alone was
     temporary.<Cite n={5} /> Neither designation nor animal data establish
-    benefit in patients. The eye drop <a href="/pl-9643">PL-9643</a> is a
+    benefit in patients. The eye drop <a href="/pl-9643#mechanism">PL-9643</a> is a
     separate investigational compound.
   </p>
 
-  <h2>Bottom line: where does the evidence stand on PL-8177?</h2>
-  <p>
-    The delivery study examined where the peptide went after oral administration.<Cite n={1} />{' '}
-    The small clinical trial leaves the effect on remission uncertain.<Cite n={3} /><Cite n={4} />{' '}
-    Explore <a href="/alpha-msh">α-MSH</a>, <a href="/inflammation">inflammation</a>{' '}
-    and the <a href="/pipeline">clinical pipeline</a>.
-  </p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-pl-8177">Evidence assessment and limitations</h2>
+  <p>The healthy-volunteer study supports the feasibility of local delivery.<Cite n={1} />{' '}
+    Whether the treatment increases remission rates remains uncertain. A larger
+    controlled trial with longer follow-up could clarify the size and durability
+    of any benefit.<Cite n={3} /><Cite n={4} /></p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
@@ -160,9 +203,38 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="pl-8177" />
 </PageLayout>
+
+<style>
+  .profile { display:grid; grid-template-columns: 1fr 1.2fr; font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .legend { color:var(--text-muted); }
+  .profile a, #uc-history a { color:var(--accent-strong); text-decoration:underline; }
+  #uc-outcomes { table-layout:fixed; font-variant-numeric:tabular-nums; }
+  #uc-outcomes caption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #uc-outcomes th:first-child { width:38%; overflow-wrap:anywhere; }
+  #uc-outcomes td strong { font-size:1rem; }
+  .people { display:grid; grid-template-columns:repeat(3, .78rem); gap:.2rem; margin-top:.5rem; }
+  [data-person] { height:.78rem; border-radius:50%; border:1px solid var(--text-muted); }
+  [data-person="met"] { background:var(--accent-strong); border-color:var(--accent-strong); }
+  .legend { font-size:.9rem; }
+  #uc-history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:3.5rem; color:var(--accent-strong); font:.9rem var(--font-mono); }
+  #uc-history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    #uc-outcomes :is(th, td) { padding:.6rem .2rem; }
+    #uc-outcomes td strong { font-size:.9rem; }
+  }
+  @media screen {
+    :global(.article-links:has(> #uc-outcomes) .key-takeaways .source-badge),
+    :global(.article-links:has(> #uc-outcomes) figure + .source-badge > span),
+    :global(.article-links:has(> #uc-outcomes) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+</style>
