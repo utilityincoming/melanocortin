@@ -77,7 +77,8 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
       <Timeline events={timeline.events} />
       <aside class="my-6 rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] p-5">
         <strong>Open research question</strong>
-        <p class="!mb-0 !mt-2">{timeline.question}</p>
+        <p class="!mt-2">{timeline.question}</p>
+        <a href={`/literature/evidence-gaps#${view.slug}`}>Compare the evidence for {view.filter.receptor}</a>
       </aside>
       <nav aria-label="Research timelines" class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <a href="/literature/timeline">Full research timeline</a>

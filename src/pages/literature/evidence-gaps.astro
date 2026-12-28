@@ -1,0 +1,78 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Takeaways from '../../components/literature/Takeaways.astro';
+import { evidenceGaps } from '../../data/evidence-gaps';
+import { cited } from '../../data/citations';
+import { referenceByKey } from '../../data/references';
+
+const sources = Object.values(cited).flat();
+const comparisons = evidenceGaps.map(gap => ({
+  ...gap,
+  slug: gap.receptor.toLowerCase(),
+  studies: gap.studies.map(study => {
+    const record = referenceByKey.get(study.key);
+    const source = sources.find(s => s.key === study.key);
+    if (!record || !source) throw new Error(`Missing evidence comparison source ${study.key}`);
+    return { ...study, record, url: source.url };
+  }),
+}));
+---
+
+<PageLayout
+  title="Evidence gaps and scientific controversies"
+  seoTitle="Melanocortin evidence gaps and scientific controversies"
+  kicker="Literature · Critical reading"
+  description="Compare studies of MC1R through MC5R to see where findings disagree, which comparisons are fair and what evidence could resolve open questions."
+  updated="2026"
+>
+  <Takeaways heading="Explore by receptor" items={comparisons.map(g =>
+    [`#${g.slug}`, g.receptor, g.question]
+  )} />
+  <p>These editorial comparisons pair selected sources from the <a href="/literature">literature explorer</a>.
+    They illustrate five questions and do not cover every published study. Each <a href="/methodology#section-how-to-read-a-grade">evidence grade</a>{' '}
+    describes the source. The interpretation and proposed next steps are our assessment.</p>
+
+  {comparisons.map(g => (
+    <section aria-labelledby={g.slug}>
+      <h2 id={g.slug}>{g.receptor} · {g.topic}</h2>
+      <p class="question">{g.question}</p>
+      <div class="studies">
+        {g.studies.map(s => (
+          <div class="study">
+            <h3>{s.design}</h3>
+            <p>{s.finding}</p>
+            <div class="links">
+              <a href={`/literature/${s.key}`}>{s.record.authors[0]} · {s.record.year}</a>
+              <a data-study-source href={s.url} aria-label={`Original source for ${s.record.title}`}>Original source</a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <h3>{g.issue}</h3>
+      <p>{g.interpretation}</p>
+      <p><strong>What would help resolve this?</strong>{' '}{g.next}</p>
+      <nav class="links" aria-label={`${g.receptor} research`}>
+        <a href={`/literature/view/${g.slug}#timeline`}>{g.receptor} timeline</a>
+        <a href={`/literature/view/${g.slug}#records`}>Browse {g.receptor} records</a>
+      </nav>
+    </section>
+  ))}
+</PageLayout>
+
+<style>
+  section { margin-block: 3rem; }
+  .links a { text-decoration: underline; text-underline-offset: .2em; }
+  .question { margin-bottom: 1rem; font: 600 1.18rem/1.45 var(--font-serif); }
+  .studies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
+  .study {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: var(--accent-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .study h3 { margin: 0; font-size: 1.1rem; }
+  .study p { margin-bottom: 1rem; font-size: .95rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .85rem; font-size: .9rem; margin-top: auto; }
+</style>
