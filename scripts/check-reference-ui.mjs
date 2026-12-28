@@ -827,6 +827,14 @@ try {
   await plain.locator('#uc-history summary').last().click();
   assert.ok(await plain.locator('#uc-history details[open] a').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/resomelagon', base).href);
+  assert.deepEqual(await plain.locator('#ra-trials thead a').allTextContents(), ['EXPAND', 'ADVANCE']);
+  assert.deepEqual(await plain.locator('#expand-response .rate b').allTextContents(),
+    ['54.7%', '55.7%', '82%', '52%']);
+  assert.equal(await plain.locator('#ra-history details').count(), 4);
+  await plain.locator('#ra-history summary').last().click();
+  assert.ok(await plain.locator('#ra-history details[open] a').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
