@@ -13,7 +13,7 @@ import { milestones, tracks } from '../../data/research-timeline';
   updated="2026"
 >
   <nav aria-label="Receptor timelines" class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-    <strong>Timelines by receptor</strong>
+    <strong>Timelines by receptor</strong>{' '}
     {receptors.map(r => <a href={`/literature/view/${r.slug}#timeline`}>{r.id}</a>)}
   </nav>
   <Takeaways heading="Follow a research question" items={[

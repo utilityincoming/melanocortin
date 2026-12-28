@@ -20,6 +20,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { receptorTimelines } = await import('../src/data/receptor-timelines.ts');
 const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
@@ -212,6 +213,20 @@ for (const id of receptorIds) {
   const hasLink = (from, to) => readFileSync(`dist${from}/index.html`, 'utf8').includes(`href="${to}"`);
   if (!hasLink('/literature', path) || !hasLink(`/receptors/${slug}`, path) || !hasLink(path, `/receptors/${slug}`))
     fail(`${id}: missing library or reciprocal receptor link`);
+  if (!hasLink('/literature/timeline', path + '#timeline') || !hasLink(`/receptors/${slug}`, path + '#timeline'))
+    fail(`${id}: missing timeline entry point`);
+  const html = readFileSync(`dist${path}/index.html`, 'utf8');
+  const { events, question } = receptorTimelines[id];
+  if (events.length < 5 || !html.includes(question)) fail(`${id}: incomplete timeline`);
+  let previous = -1;
+  for (const { key, url } of events) {
+    const index = html.indexOf(`id="${key}"`);
+    const item = html.slice(index, html.indexOf('</li>', index));
+    if (index <= previous || !item.includes(`href="/literature/${key}"`) || !item.includes(`href="${url}"`) ||
+        !hasLink(`/literature/${key}`, path + '#' + key))
+      fail(`${id}: missing, unlinked or out-of-order milestone ${key}`);
+    previous = index;
+  }
   if (!sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`)) fail(`${id}: collection absent from sitemap`);
 }
 for (const view of views) {

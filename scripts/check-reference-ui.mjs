@@ -615,6 +615,13 @@ try {
   await plain.locator('#pmid-6777774 a[href="/literature/pmid-6777774"]').click();
   await plain.locator('a[href="/literature/timeline#pmid-6777774"]').click();
   await plain.locator('#pmid-6777774:target').waitFor();
+  await plain.locator('a[href="/literature/view/mc5r#timeline"]').first().click();
+  await plain.locator('#timeline:target').waitFor();
+  await plain.locator('#pmid-21602033 a[href="/literature/pmid-21602033"]').click();
+  await plain.locator('a[href="/literature/view/mc5r#pmid-21602033"]').click();
+  await plain.locator('#pmid-21602033:target').waitFor();
+  await plain.locator('a[href="#records"]').first().click();
+  await plain.locator('#records:target').waitFor();
   await plain.goto(new URL('/literature', base).href);
   await plain.locator('a[href="/literature/view/mc4r"]').first().click();
   await plain.locator('.key-takeaways a[href="/literature/pmid-17077189"]').click();

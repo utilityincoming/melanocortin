@@ -4,22 +4,22 @@ import type { buildTimeline } from '../../data/research-timeline';
 interface Props { events: ReturnType<typeof buildTimeline> }
 const { events } = Astro.props;
 ---
-  <ol class="history not-prose">
-    {events.map(m => (
-      <li id={m.key} data-track={m.track}>
-        <a class="year" href={`#${m.key}`} aria-label={`Link to ${m.title}`}>{m.year}</a>
-        <div>
-          <span class="kind">{m.track}</span>
-          <h3>{m.title}</h3>
-          <p>{m.summary}</p>
-          <div class="sources">
-            <a href={`/literature/${m.key}`} aria-label={`Literature record for ${m.title}`}>Literature record</a>
-            <a data-study-source href={m.url} aria-label={`Original source for ${m.title}`}>Original source</a>
-          </div>
+<ol class="history not-prose">
+  {events.map(m => (
+    <li id={m.key} data-track={m.track}>
+      <a class="year" href={`#${m.key}`} aria-label={`Link to ${m.title}`}>{m.year}</a>
+      <div>
+        <span class="kind">{m.track}</span>
+        <h3>{m.title}</h3>
+        <p>{m.summary}</p>
+        <div class="sources">
+          <a href={`/literature/${m.key}`} aria-label={`Literature record for ${m.title}`}>Literature record</a>
+          <a data-study-source href={m.url} aria-label={`Original source for ${m.title}`}>Original source</a>
         </div>
-      </li>
-    ))}
-  </ol>
+      </div>
+    </li>
+  ))}
+</ol>
 
 <style>
   .sources {

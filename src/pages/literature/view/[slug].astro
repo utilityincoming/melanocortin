@@ -89,7 +89,8 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
   )}
   <h2 id={timeline ? 'records' : undefined}>All {records.length} records</h2>
   {timeline && <p>The table and downloads include records tagged {view.filter.receptor}.
-    The timeline also draws on studies indexed by treatment or condition.</p>}
+    {timeline.events.some(m => !records.some(r => r.key === m.key)) &&
+      'The timeline also includes relevant studies outside this filter.'}</p>}
   <p>Download <a href={`/literature/view/${view.slug}.csv`} download>CSV</a> or{' '}
     <a href={`/literature/view/${view.slug}.bib`} download>BibTeX</a>.</p>
   <RecordTable records={records} caption={view.title} />
