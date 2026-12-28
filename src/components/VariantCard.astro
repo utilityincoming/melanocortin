@@ -5,10 +5,13 @@
 // full bibliography at its foot.
 import { EVIDENCE_LABEL, type Variant, type Evidence } from '../data/variants';
 
+import { panelFrequency } from '../data/allele-frequency';
+
 interface Props {
   variant: Variant;
 }
 const { variant: v } = Astro.props;
+const panel = panelFrequency(v.rsid);
 
 // Evidence badge. Color-forward but never color-only — the word carries the
 // meaning. Strength reads from filled → outline → dashed on the warm palette.
@@ -59,11 +62,29 @@ const tags = [
   <p class="mt-3 text-[15px] leading-relaxed text-[var(--text)]"><strong>Phenotype.</strong> {v.phenotype}</p>
   <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]"><strong>Mechanism.</strong> {v.mechanism}</p>
 
+  {panel && (
+    <details class="mt-3 text-sm">
+      <summary class="cursor-pointer">Allele frequency in five 1000 Genomes panels</summary>
+      <table class="my-2 w-full text-left text-xs tabular-nums">
+        <caption class="py-2 text-left">{panel.change} · GRCh38 allele {panel.allele} · Phase 3</caption>
+        <thead><tr><th scope="col">Panel</th><th scope="col">Copies / chromosomes</th><th scope="col">Frequency</th></tr></thead>
+        <tbody>
+          {panel.groups.map(g => <tr>
+            <th scope="row" class="py-1 pr-2 font-normal">{g.name} ({g.code})</th>
+            <td>{g.count} / {g.total}</td><td>{g.percent}%</td>
+          </tr>)}
+        </tbody>
+      </table>
+      <div class="text-xs text-[var(--text-muted)]">Zero means no copies observed in this sample.{' '}
+        <a href={panel.source}>Ensembl population data</a> · <a href="/genetics/alleles.csv" download>All counts (CSV)</a>
+      </div>
+    </details>
+  )}
   <dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--text-muted)]">
-    <div>
-      <dt class="inline font-medium text-[var(--text)]">Frequency:</dt>{' '}
+    {v.frequency && <div>
+      <dt class="inline font-medium text-[var(--text)]">Frequency</dt>{' '}
       <dd class="inline">{v.frequency}</dd>
-    </div>
+    </div>}
     {
       v.rsid && (
         <div>

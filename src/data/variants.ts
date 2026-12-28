@@ -25,9 +25,8 @@ export interface Citation {
  * is a personal risk score, and the UI must never present it as one. Genotype
  * questions about an individual belong with a genetic counselor.
  *
- * Every `frequency` note and external ID (clinvar / dbSNP / OMIM) must be
- * verified against the live source before a variant is published — the seed
- * values below are starting points, not audited facts.
+ * Allele-specific Phase 3 counts live in allele-frequency.ts. Check the
+ * genomic allele as well as the rsID when updating multiallelic sites.
  */
 
 /** Genes covered by the genetics layer. Superset of ReceptorId (the five
@@ -49,6 +48,7 @@ export type Axis = 'skin' | 'metabolic' | 'adrenal' | 'both';
 export type Consequence =
   | 'loss-of-function'
   | 'partial-loss'
+  | 'preserved-cAMP-response'
   | 'gain-of-function'
   | 'altered-signaling'
   | 'protective'
@@ -92,9 +92,8 @@ export interface Variant {
   axis: Axis;
   consequence: Consequence;
   inheritance: Inheritance;
-  /** Qualitative population-frequency note. Prefer ancestry-aware phrasing over
-   *  a single global AF. Verify vs gnomAD before publishing. */
-  frequency: string;
+  /** Context when no allele-specific Phase 3 counts are available. */
+  frequency?: string;
   /** One-line phenotype association, population-level and non-diagnostic. */
   phenotype: string;
   /** Short mechanistic "why" — how the molecular change produces the trait. */
@@ -157,9 +156,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'partial-loss',
     inheritance: 'risk-allele',
-    frequency: 'Common weak "r" allele in European-ancestry populations.',
-    phenotype: 'Milder fair-skin / freckling tendency; weaker melanoma-risk signal than the "R" alleles.',
-    mechanism: 'Partially reduced receptor signaling — a weak allele, so effects are modest and dose-dependent.',
+    phenotype: 'Weaker association with red hair than the classic R alleles.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'strong',
     sources: [MC1R_BEAUMONT],
   },
@@ -172,9 +170,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: 'Rare "R" allele in European-ancestry populations.',
-    phenotype: 'Red-hair/fair-skin phenotype; carries the elevated melanoma risk typical of the strong alleles.',
-    mechanism: 'A strong "R" allele: markedly reduced signaling shifts melanocytes toward pheomelanin.',
+    phenotype: 'Associated with red hair and fair skin.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -185,11 +182,10 @@ export const variants: Variant[] = [
     variant: 'p.Val92Met (V92M)',
     rsid: 'rs2228479',
     axis: 'skin',
-    consequence: 'partial-loss',
+    consequence: 'preserved-cAMP-response',
     inheritance: 'risk-allele',
-    frequency: 'Common variant across European and Asian populations.',
-    phenotype: 'Weak "r" allele; small effect on pigmentation with an uncertain, at most modest, melanoma signal.',
-    mechanism: 'Partial reduction in receptor signaling — one of the mildest common alleles.',
+    phenotype: 'Classed among variants with a weaker association with red hair.',
+    mechanism: 'In the Beaumont cell study, V92M produced an equal or greater cyclic AMP response than the reference receptor.',
     evidence: 'strong',
     sources: [MC1R_BEAUMONT],
   },
@@ -202,9 +198,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: 'Rare "R" allele in European-ancestry populations.',
-    phenotype: 'Red hair and fair sun-sensitive skin; melanoma-risk associated as a strong allele.',
-    mechanism: 'Strong "R" allele with impaired G-protein coupling, sharply lowering eumelanin output.',
+    phenotype: 'Associated with red hair and fair skin.',
+    mechanism: 'The receptor reached the cell surface at normal levels in the Beaumont study, but the cyclic AMP response was weaker. The authors suggested impaired coupling to G proteins.',
     evidence: 'established',
     sources: [MC1R_BEAUMONT],
   },
@@ -217,11 +212,9 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: 'Common "R" allele in European-ancestry populations; rare elsewhere.',
     phenotype:
-      'Red hair, fair sun-sensitive skin, freckling; associated with elevated melanoma and basal-cell carcinoma risk.',
-    mechanism:
-      'Impairs MC1R coupling to cAMP, biasing melanocytes toward red/yellow pheomelanin and away from photoprotective eumelanin.',
+      'Associated with red hair, fair skin and freckling.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -234,11 +227,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: 'Rare high-penetrance "R" allele in European-ancestry populations.',
-    phenotype:
-      'Red hair and fair sun-sensitive skin; melanoma-risk associated — one of the high-penetrance alleles, not a weak one.',
-    mechanism:
-      'A strong "R" allele: sharply reduced signaling, grouped with the rare high-penetrance D84E and R142H rather than the weak "r" alleles (V60L, V92M, R163Q).',
+    phenotype: 'Associated with red hair and fair skin.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'established',
     sources: [MC1R_BEAUMONT],
   },
@@ -251,9 +241,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: 'Common "R" allele in European-ancestry populations.',
-    phenotype: 'Red-hair phenotype and increased UV skin sensitivity; melanoma-risk associated.',
-    mechanism: 'One of the three classic strong "R" alleles (with R151C and D294H) that most reduce eumelanin signaling.',
+    phenotype: 'Associated with red hair and sun-sensitive skin.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -266,10 +255,9 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'partial-loss',
     inheritance: 'risk-allele',
-    frequency: 'The most common MC1R variant in East Asian populations; less frequent in Europeans.',
     phenotype:
-      'Weak "r" allele whose pigmentation and skin-cancer associations are disputed — reported both ways across cohorts and ancestries.',
-    mechanism: 'Only modestly alters signaling; the small effect size makes its phenotypic role hard to pin down.',
+      'A weaker association with red hair. The size of the effect may vary across populations.',
+    mechanism: 'In the Beaumont cell study, fewer receptors reached the cell surface and the cyclic AMP response was weaker than for the reference receptor.',
     evidence: 'contested',
     sources: [MC1R_BEAUMONT],
   },
@@ -282,11 +270,8 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'loss-of-function',
     inheritance: 'risk-allele',
-    frequency: '"R" allele in European-ancestry populations.',
-    phenotype:
-      'Red hair, fair skin, and among the strongest single-allele melanoma associations — the third of the classic "R" trio.',
-    mechanism:
-      'Mis-trafficked and under-expressed at the cell surface, so little signal gets through even when α-MSH is present.',
+    phenotype: 'Associated with red hair and fair skin.',
+    mechanism: 'The receptor reached the cell surface at normal levels in the Beaumont study, but the cyclic AMP response was weaker. The authors suggested impaired coupling to G proteins.',
     evidence: 'established',
     sources: [MC1R_VALVERDE, MC1R_BEAUMONT],
   },
@@ -300,11 +285,9 @@ export const variants: Variant[] = [
     axis: 'skin',
     consequence: 'regulatory',
     inheritance: 'risk-allele',
-    frequency: 'Common intergenic variants tagging the ASIP locus in European-ancestry populations.',
-    phenotype:
-      'Associated with fair skin, red/blond hair, freckling, and increased melanoma and basal-cell carcinoma risk.',
-    mechanism:
-      'ASIP is the natural MC1R antagonist — the pigment brake. These intergenic variants tag a haplotype near ASIP that raises its expression, pushing melanocytes toward pheomelanin and phenocopying MC1R loss even when MC1R itself is intact.',
+    frequency: 'The two markers are inherited together in some people. The frequency of one marker alone cannot describe the haplotype.',
+    phenotype: 'In European case–control studies the odds ratios were 1.45 for cutaneous melanoma and 1.33 for basal cell carcinoma.',
+    mechanism: 'ASIP can block MC1R signaling. The association study did not establish that this haplotype raises ASIP expression.',
     evidence: 'strong',
     sources: [
       {
@@ -327,8 +310,7 @@ export const variants: Variant[] = [
     axis: 'metabolic',
     consequence: 'protective',
     inheritance: 'protective-allele',
-    frequency: 'Common variant in European-ancestry populations (a few percent of alleles).',
-    phenotype: 'Associated with modestly lower obesity risk.',
+    phenotype: 'Associated with lower odds of obesity in a meta-analysis (odds ratio 0.80).',
     mechanism:
       'The association alone cannot establish how V103I changes the receptor response to AgRP.',
     evidence: 'strong',
@@ -343,7 +325,7 @@ export const variants: Variant[] = [
     axis: 'metabolic',
     consequence: 'loss-of-function',
     inheritance: 'dominant',
-    frequency: 'Rare; recurrent among monogenic-obesity cohorts.',
+    frequency: 'No Phase 3 count available in the Ensembl record. The severe obesity study pooled different MC4R mutations.',
     phenotype: 'Early-onset obesity with increased hunger has been reported in heterozygous carriers.',
     mechanism:
       'Reduced MC4R signaling can impair satiety.',
@@ -367,8 +349,7 @@ export const variants: Variant[] = [
     axis: 'metabolic',
     consequence: 'protective',
     inheritance: 'protective-allele',
-    frequency: 'Low-frequency variant; enriched in leaner individuals.',
-    phenotype: 'Associated with lower obesity risk and lower body mass index.',
+    phenotype: 'Associated with lower odds of obesity in a meta-analysis (odds ratio 0.52).',
     mechanism:
       'The association alone cannot distinguish altered receptor signaling from a change in receptor abundance.',
     evidence: 'strong',
@@ -384,7 +365,7 @@ export const variants: Variant[] = [
     axis: 'both',
     consequence: 'loss-of-function',
     inheritance: 'recessive',
-    frequency: 'Very rare; a handful of families worldwide.',
+    frequency: 'The original report described two children. It does not give a population frequency.',
     phenotype:
       'Severe early-onset obesity and adrenal insufficiency can occur together with red hair.',
     mechanism:

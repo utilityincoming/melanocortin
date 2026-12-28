@@ -81,14 +81,10 @@ const faqs = [
 
   <h2>Which MC1R variants cause red hair?</h2>
   <p>
-    MC1R is one of the most variable genes in the human genome. A handful of
-    strongly penetrant loss-of-function alleles — classically R151C, R160W, and
-    D294H — are associated with the red-hair, fair-skin phenotype. The allele series,
-    freckling, and the melanoma risk that outruns complexion are on the{' '}
-    <a href="/red-hair-mc1r">red hair and MC1R</a> page. These variants
-    largely fail because the mutant receptor is mis-trafficked and under-expressed
-    at the cell surface, so less signal gets through even when α-MSH is
-    present.<Cite n={3} />
+    R151C, R160W and D294H are associated with{' '}
+    <a href="/red-hair-mc1r">red hair and fair skin</a>. With R151C and R160W,
+    researchers found fewer receptors at the cell surface.<Cite n={3} /> With
+    D294H, surface expression was normal but signaling was impaired.<Cite n={8} />
   </p>
 
   <h2>The MC1R gene</h2>
@@ -96,60 +92,44 @@ const faqs = [
     The <strong>melanocortin 1 receptor gene</strong> — <em>MC1R</em> — sits on chromosome
     16 (locus 16q24.3) and is unusual among receptor genes in two ways: it is encoded by a
     single exon with no introns, and it is one of the most polymorphic genes in the human
-    genome.<Cite n={4} /> Because the receptor's job is a binary pigment choice, each variant
-    effectively re-tunes that switch. The classic "R" (red hair color) alleles — strongly
-    penetrant loss-of-function variants — are cataloged below; the{' '}
-    <a href="/genetics">genetics reference</a> carries the full per-variant entries with
-    evidence tags and dbSNP links.
+    genome.<Cite n={4} /> The table compares two measurements from one study of
+    nine variants. Researchers measured how much receptor reached the cell
+    surface and how strongly the cells responded through cyclic AMP (cAMP).<Cite n={8} />{' '}
+    See the <a href="/genetics#allele-frequencies">genetics reference</a> for
+    population counts and dbSNP links.
   </p>
   <div class="not-prose my-8 overflow-x-auto">
     <table class="w-full border-collapse text-sm">
-      <caption class="sr-only">The MC1R gene</caption>
+      <caption class="sr-only">MC1R variants compared with the reference receptor in the Beaumont study</caption>
       <thead>
         <tr class="border-b-2 border-[var(--border)] text-left align-bottom">
           <th scope="col" class="py-2 pr-4 font-semibold text-[var(--text)]">MC1R gene variant</th>
           <th scope="col" class="py-2 pr-4 font-semibold text-[var(--text)]">dbSNP</th>
-          <th scope="col" class="py-2 pr-4 font-semibold text-[var(--text)]">Class</th>
-          <th scope="col" class="py-2 font-semibold text-[var(--text)]">Associated phenotype</th>
+          <th scope="col" class="py-2 pr-4 font-semibold text-[var(--text)]">Surface expression</th>
+          <th scope="col" class="py-2 font-semibold text-[var(--text)]">cAMP response</th>
         </tr>
       </thead>
       <tbody class="align-top">
-        <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">R151C</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs1805007" rel="noopener">rs1805007 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">R allele (strong loss-of-function)</td>
-          <td class="py-2 text-[var(--text)]">Red hair, fair skin, freckling; raised melanoma risk</td>
-        </tr>
-        <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">R160W</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs1805008" rel="noopener">rs1805008 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">R allele (strong loss-of-function)</td>
-          <td class="py-2 text-[var(--text)]">Red hair, fair skin, freckling; raised melanoma risk</td>
-        </tr>
-        <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">D294H</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs1805009" rel="noopener">rs1805009 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">R allele (strong loss-of-function)</td>
-          <td class="py-2 text-[var(--text)]">Red hair, fair skin, freckling; raised melanoma risk</td>
-        </tr>
-        <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">D84E</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs1805006" rel="noopener">rs1805006 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">r allele (weaker effect)</td>
-          <td class="py-2 text-[var(--text)]">Fair skin, reduced tanning; modest risk contribution</td>
-        </tr>
-        <tr class="border-b border-[var(--border)]">
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">R142H</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs11547464" rel="noopener">rs11547464 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">r allele (weaker effect)</td>
-          <td class="py-2 text-[var(--text)]">Fair skin, reduced tanning; modest risk contribution</td>
-        </tr>
-        <tr>
-          <td class="py-2 pr-4 font-medium text-[var(--text)]">R163Q</td>
-          <td class="py-2 pr-4 text-[var(--text)]"><a href="https://www.ncbi.nlm.nih.gov/snp/rs885479" rel="noopener">rs885479 ↗</a></td>
-          <td class="py-2 pr-4 text-[var(--text)]">r allele (weaker effect)</td>
-          <td class="py-2 text-[var(--text)]">Common in European populations; small phenotypic effect</td>
-        </tr>
+        {[
+          ['V60L', 'rs1805005', 'Reduced', 'Reduced'],
+          ['D84E', 'rs1805006', 'Reduced', 'Reduced'],
+          ['V92M', 'rs2228479', 'See study', 'Equal or higher'],
+          ['R142H', 'rs11547464', 'Normal', 'Reduced'],
+          ['R151C', 'rs1805007', 'Reduced', 'Reduced'],
+          ['I155T', 'rs1110400', 'Reduced', 'Reduced'],
+          ['R160W', 'rs1805008', 'Reduced', 'Reduced'],
+          ['R163Q', 'rs885479', 'Reduced', 'Reduced'],
+          ['D294H', 'rs1805009', 'Normal', 'Reduced'],
+        ].map(([name, rsid, surface, response]) => (
+          <tr class="border-b border-[var(--border)]">
+            <th scope="row" class="py-2 pr-4 text-left font-medium">
+              <a href={`/genetics#variant-mc1r-${name.toLowerCase()}`}>{name}</a>
+            </th>
+            <td class="py-2 pr-4"><a href={`https://www.ncbi.nlm.nih.gov/snp/${rsid}`}>{rsid} ↗</a></td>
+            <td class="py-2 pr-4">{surface === 'See study' ? <a href="/literature/pmid-17616515">Unspecified in abstract</a> : surface}</td>
+            <td class="py-2">{response}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>

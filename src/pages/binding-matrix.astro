@@ -122,8 +122,11 @@ const datasetLd = {
     <strong>Worked example.</strong> In one human receptor panel, setmelanotide
     had a Ki of 2.1 nM at MC4R and 3.9 nM at MC1R.<Cite n={refNum(19646498)} />{' '}
     Dividing 3.9 by 2.1 gives about 1.9 times higher binding affinity at MC4R.
-    This ratio describes binding in that panel. It cannot tell you how much
-    signaling either receptor produces. Compare the{' '}
+    The same paper reports a separate cAMP assay. The concentration needed
+    for half the maximal response (EC₅₀) was 0.27 nM at MC4R and 5.8 nM at
+    MC1R. That gives a roughly 21-fold difference in signaling potency in
+    those cells.<Cite n={refNum(19646498)} /> The matrix uses the binding values.
+    Compare the{' '}
     <a href="/selectivity/setmelanotide">setmelanotide profile</a> with the{' '}
     <a href="/biased-agonism">guide to signaling bias</a>.
   </p>
@@ -251,7 +254,9 @@ const datasetLd = {
       Database records were checked against the{' '}
       <a class="quiet" href={bindingExport}>IUPHAR/BPS Guide to PHARMACOLOGY interactions export</a>{' '}
       (version 2026.3.1). The citations below include experimental reports and references
-      attached to curated records, including reviews.
+      attached to curated records, including reviews. The database may require an
+      API key. For the human setmelanotide panel, see BIM-22493 in{' '}
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2755620/#T1">Kumar et al., Table 1</a>.
     </p>
   </References>
 
