@@ -45,17 +45,6 @@ export function citationsOf(key: string) {
 }
 
 const trim = (title: string) => title.replace(/[.\s]+$/, '');
-/** Short, unique <title> per record. */
-export const recordTitles: Map<string, string> = (() => {
-  const short = (r: ReferenceRecord) => {
-    const t = trim(r.title);
-    return (t.length > 52 ? t.slice(0, 50).replace(/\s+\S*$/, '') + '…' : t) + ` (${r.year})`;
-  };
-  const counts = new Map<string, number>();
-  for (const r of references) counts.set(short(r), (counts.get(short(r)) ?? 0) + 1);
-  return new Map(references.map((r) => [r.key, counts.get(short(r))! > 1 ? short(r) + ' · ' + KIND_LABEL[r.kind] : short(r)]));
-})();
-
 export const exportRow = (r: ReferenceRecord): ExportRow => r;
 export const plainCitation = (r: ReferenceRecord) => {
   const authors = r.authors.length > 3 && !r.authors.includes('et al.') ? r.authors.slice(0, 3).join(', ') + ', et al.' : r.authors.join(', ');

@@ -93,7 +93,7 @@ Compare the returned title, journal and publication year with the paper before c
 | --- | --- | --- |
 | `/literature` | yes | itself |
 | `/literature?...` (any filter parameter) | no: `X-Robots-Tag: noindex, follow` from `vercel.json` | `/literature` |
-| `/literature/<key>` | yes, `ScholarlyArticle` JSON-LD for the work; the page `Article` uses the work's authors | itself |
+| `/literature/<key>` | yes, source-specific JSON-LD for the work and an `Article` for the record page | itself |
 | `/literature/letter/<a-z>` | yes | itself |
 | `/literature/view/<slug>` | yes | itself |
 | `*.csv`, `*.bib` | not in the sitemap | served as `text/csv` and `application/x-bibtex` |
@@ -216,3 +216,10 @@ Run `npm run verify:notices` on Node 24. The read-only Publication notices workf
 Both alert types fail the run under separately named steps. A clean run exits 0. Run `node --test scripts/verify-notices.test.mjs` for offline classification tests.
 
 Before publishing, confirm the direction of each link on the original indexed record and check the journal notice. Review any affected claims, evidence notes and citations. Keep separate errata even when they share an original PMID. Use an empty notice PMID only when the index supplies a citation alone. A retraction or concern requires its own explicit warning and editorial review, never an entry in the corrections list. Recheck coverage and the dated methodology statement when updating the snapshot. Scheduled runs cannot change the site.
+
+
+### Record metadata
+
+`src/lib/literature-metadata.ts` derives search and social metadata from the cited work. The full title remains in the H1 and citation. Keep abbreviated subjects faithful to the source and preserve the distinction between announcements and published findings. A journal classification does not certify peer review.
+
+Only journal papers, journal reviews, case reports and clinical investigations get `ScholarlyArticle` and a periodical. Bookshelf chapters use `Chapter`. Labels and decisions use `DigitalDocument`. Registry entries, notices and secondary coverage use `WebPage`. Releases, sponsor material and meeting abstracts use `CreativeWork`. The genre supplies the specific evidence category. Registry records carry the NCT identifier from the official URL.

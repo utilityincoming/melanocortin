@@ -139,9 +139,24 @@ for await (const { path, nodes } of pages('dist')) {
     if (attr(el, 'data-cited-by') !== undefined) citedLines.push({ path, el });
   }
 }
+const snippets = new Set();
 for (const r of references) {
   const nodes = recordPages.get(r.key);
   if (!nodes) { fail(`no record page for ${r.key}`); continue; }
+  const description = attr(nodes.find(n => attr(n, 'name') === 'description') ?? {}, 'content');
+  if (!description || description.length > 160 || snippets.has(description) || !description.includes(String(r.year)))
+    fail(r.key + ': missing, duplicate, undated or overlong snippet');
+  snippets.add(description);
+  const work = nodes.filter(n => attr(n, 'type') === 'application/ld+json')
+    .map(n => JSON.parse(n.childNodes[0].value)).find(w => w['@id']?.endsWith('#work'));
+  const journal = ['paper', 'clinical', 'case', 'review'].includes(r.kind) && !r.key.startsWith('src-nbk');
+  if (!work?.genre || (work['@type'] === 'ScholarlyArticle') !== journal || Boolean(work.isPartOf) !== journal)
+    fail(r.key + ': incorrect scholarly metadata');
+  if (r.kind === 'registry') {
+    const id = r.url.match(/NCT\d{8}/)?.[0];
+    if (!id || !description?.includes(id) || !work?.identifier?.some(i => i.value === id))
+      fail(r.key + ': trial identifier missing from snippet or schema');
+  }
   const guide = sourceGuides.get(r.key);
   if (guide) {
     const url = guide.url ?? byKey.get(guide.key)?.url;
