@@ -272,6 +272,7 @@ const sources: Record<string, Grade> = {
   '18024196': 'mechanism',
   'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf': 'label',
   'https://www.ema.europa.eu/en/medicines/human/EPAR/scenesse': 'label',
+  'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9': 'label',
   'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9': 'label',
   'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf': 'label',
   'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30': 'label',
