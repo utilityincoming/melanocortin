@@ -8,6 +8,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Takeaways from '../../components/literature/Takeaways.astro';
 import RecordTable from '../../components/literature/RecordTable.astro';
 import LetterNav from '../../components/literature/LetterNav.astro';
+import { landmarks } from '../../data/landmarks.mjs';
 import { references } from '../../data/references';
 import { cited } from '../../data/citations';
 import { evidence } from '../../data/evidence';
@@ -63,6 +64,20 @@ const unresolved = references.filter((r) => r.unresolved).length;
     <p>New to the field? Start with{' '}
       <a href="/literature/pmid-17077189">Cone’s review of melanocortin physiology</a>.</p>
   </section>
+
+  <details>
+    <summary class="cursor-pointer font-semibold">Explore {landmarks.size} landmark papers by research question</summary>
+    {views.filter(v => v.filter.receptor).map(v => (
+      <section>
+        <h3>{v.filter.receptor}</h3>
+        <ul>
+          {v.reading.map(({ key }) => (
+            <li><a href={`/literature/${key}#landmark`}>{landmarks.get(key)?.question}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </details>
 
   <h2>Browse by first author</h2>
   <LetterNav />

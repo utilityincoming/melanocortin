@@ -1,0 +1,21 @@
+---
+import { landmarks } from '../../data/landmarks.mjs';
+import type { ReferenceRecord } from '../../data/references';
+
+interface Props { record: ReferenceRecord }
+const { record } = Astro.props;
+const note = landmarks.get(record.key);
+const next = note && landmarks.get(note.next);
+---
+
+{note && next && (
+  <section id="landmark" aria-labelledby="landmark-question">
+    <p class="text-sm text-[var(--text-muted)]">Editorial note · {note.design}</p>
+    <h2 id="landmark-question" class="!mt-2">{note.question}</h2>
+    <p>{note.finding}</p>
+    <p><strong>Why it matters</strong>{' '}{note.meaning}</p>
+    <p><strong>Limits</strong>{' '}{note.limit}</p>
+    <p class="text-sm">Based on the <a href={record.url}>published abstract</a>.{' '}
+      Read next · <a href={`/literature/${note.next}#landmark`}>{next.question}</a></p>
+  </section>
+)}

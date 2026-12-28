@@ -1,4 +1,5 @@
 ---
+import LandmarkNote from './LandmarkNote.astro';
 import { references } from '../../data/references';
 import { views, matchesView } from '../../lib/literature-filter';
 
@@ -38,3 +39,5 @@ const { items, heading = "TL;DR" } = Astro.props;
     {collections.map(v => <span><a href={`/literature/view/${v.slug}`}>{v.title}</a></span>)}
   </nav>
 )}
+
+{record && <LandmarkNote record={record} />}

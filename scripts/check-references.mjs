@@ -11,6 +11,7 @@
 // pages exist and stay under the size cap, "Cited by" counts and "Cited on"
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
+import { landmarks } from '../src/data/landmarks.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
 import { attr, descendants, pages } from './rendered-html.mjs';
@@ -120,6 +121,17 @@ if (pagesWithLines !== contentLists) fail(`"Cited by" lines on ${pagesWithLines}
 
 // ---- saved views and exports ---------------------------------------------------------
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+const featured = new Set(views.filter(v => v.filter.receptor).flatMap(v => v.reading.map(r => r.key)));
+const hub = readFileSync('dist/literature/index.html', 'utf8');
+for (const key of featured) {
+  if (!landmarks.has(key) || !hub.includes(`href="/literature/${key}#landmark"`)) fail(`${key}: missing landmark or hub link`);
+}
+for (const [key, note] of landmarks) {
+  if (!featured.has(key) || note.next === key || !landmarks.has(note.next)) fail(`${key}: invalid landmark connection`);
+  const html = readFileSync(`dist/literature/${key}/index.html`, 'utf8');
+  if (!html.includes('id="landmark"') || !html.includes(`href="/literature/${note.next}#landmark"`))
+    fail(`${key}: missing rendered note or next paper`);
+}
 for (const id of receptorIds) {
   const slug = id.toLowerCase();
   const path = `/literature/view/${slug}`;
