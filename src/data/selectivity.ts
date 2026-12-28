@@ -10,7 +10,7 @@ import type { ReceptorId } from './ligands';
 
 // Fixed p-value domain so bar lengths are comparable across ligands.
 export const P_MIN = 4.5;
-export const P_MAX = 10.5;
+export const P_MAX = 11;
 export const widthPct = (p: number) =>
   Math.max(4, Math.round(((p - P_MIN) / (P_MAX - P_MIN)) * 100));
 
@@ -106,6 +106,7 @@ export function buildLigands(): LigandView[] {
     });
 
     const limitations = [
+      curated.every(({ cell }) => cell.competition) && 'Displacement IC₅₀ values cannot establish a Kᵢ window.',
       curated.length < 2 && 'Only one receptor has a measurement.',
       new Set(curated.map(({ cell }) => cell.param)).size > 1 && 'The endpoints differ.',
       curated.some(({ cell }) => cell.species && cell.species !== 'human') && 'At least one receptor is nonhuman or its species is unresolved.',

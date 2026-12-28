@@ -10,7 +10,7 @@ export type ReceptorSpecies = 'human' | 'mouse' | 'rat' | 'mixed' | 'uncertain';
 export const speciesMarker: Record<ReceptorSpecies, string> = {
   human: '', mouse: 'ᵐ', rat: 'ʳ', mixed: '*', uncertain: '?',
 };
-export const speciesKey = 'Unmarked values are for human receptors. Symbols indicate mouse (ᵐ), rat (ʳ), mixed (*) or unresolved (?) species.';
+export const speciesKey = 'Unmarked values are for human receptors. Symbols indicate mouse (ᵐ) or unresolved (?) species.';
 export type BindAction = 'agonist' | 'antagonist';
 
 export interface Cell {
@@ -69,6 +69,19 @@ function alphaMshKi(nM: number, sem: number, experiments: number): Cell {
     note: `Mean Kᵢ ± SEM: ${nM} ± ${sem} nM (${experiments} independent experiments).` };
 }
 
+function afamelanotideKi(nM: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return { p, display: p.toFixed(2), nM, param: 'pKi', action: A, pmid: 35665216,
+    panel: 'suzuki-2022', verifiedPrimary: true };
+}
+
+function mtIICompetition(nM: number, error: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return { p, display: p.toFixed(2), nM, param: 'pIC50', action: A, pmid: 18088090,
+    competition: true, verifiedPrimary: true,
+    note: `MT-II displacement of labeled NDP-α-MSH in HEK293 cells expressing human receptors (Table 2). IC₅₀: ${nM} ± ${error} nM.` };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
@@ -106,21 +119,21 @@ export const bindingRows: BindingRow[] = [
     },
   },
   {
-    id: 'afamelanotide', name: 'Afamelanotide', kind: 'approved', role: 'superpotent, broad', href: '/afamelanotide',
+    id: 'afamelanotide', name: 'Afamelanotide', kind: 'approved', role: 'MC1R first in this panel', href: '/afamelanotide',
     cells: {
-      MC1R: { p: 10.0, display: '10.0', param: 'pIC50', action: A, pmid: 12007532, otherPmids: [3286233] },
-      MC3R: { p: 8.9, display: '8.9', param: 'pKi', action: A, species: 'rat', pmid: 10493100 },
-      MC4R: { p: 8.65, display: '8.5–8.8', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306, 6777774], note: 'Curated range cites studies using rat and human MC4R, plus an earlier ligand characterization.' },
-      MC5R: { p: 9.0, display: '9.0', param: 'pIC50', action: A, pmid: 12007532 },
+      MC1R: afamelanotideKi(0.028),
+      MC3R: afamelanotideKi(0.17),
+      MC4R: afamelanotideKi(0.20),
+      MC5R: afamelanotideKi(0.21),
     },
   },
   {
     id: 'melanotan-2', name: 'Melanotan II', kind: 'unapproved', role: 'broad agonist', href: '/melanotan',
     cells: {
-      MC1R: { p: 9.4, display: '9.4', param: 'pIC50', action: A, pmid: 12007532, otherPmids: [2535874] },
-      MC3R: { p: 8.3, display: '8.3', param: 'pKi', action: A, species: 'rat', pmid: 10493100 },
-      MC4R: { p: 8.5, display: '8.2–8.8', param: 'pKi', action: A, species: 'mixed', pmid: 10493100, otherPmids: [11101306, 2535874], note: 'The curated range spans rat and human MC4R studies; the 1989 paper predates receptor cloning.' },
-      MC5R: { p: 9.0, display: '9.0', param: 'pIC50', action: A, pmid: 12007532 },
+      MC1R: mtIICompetition(0.2, 0.01),
+      MC3R: mtIICompetition(1.25, 0.2),
+      MC4R: mtIICompetition(1.07, 0.3),
+      MC5R: mtIICompetition(7.47, 0.23),
     },
   },
   {
@@ -196,9 +209,11 @@ export const ligandEvidenceUrl = (id: string) =>
 export const panelLabels = {
   'kumar-2009': 'Kumar · 2009',
   'conde-frieboes-2012': 'Conde-Frieboes · 2012',
+  'suzuki-2022': 'Suzuki · 2022',
   'moller-2015': 'Møller · 2015',
 };
 export const panelAssays: Record<keyof typeof panelLabels, string> = {
+  'suzuki-2022': 'Afamelanotide (NDP-α-MSH) competed with radiolabeled NDP-α-MSH at recombinant human receptors (Table 1).',
   'moller-2015': 'Competition with labeled NDP-α-MSH in BHK570 membranes expressing human receptors, with receptor-specific buffers (Table 1).',
   'kumar-2009': 'Radioligand binding in CHO-K1 cells expressing human receptors (Table 1).',
   'conde-frieboes-2012': 'Radioligand displacement at human receptors. ChEMBL corroborates the curated values. Incubation times differed across receptors.',
@@ -244,6 +259,8 @@ export const bindingRefs: Record<number, string> = {
   9299416: "Fong TM et al. ART (protein product of agouti-related transcript) as an antagonist of MC-3 and MC-4 receptors. Biochem Biophys Res Commun (1997).",
   31100979: "Sharma S et al. Current Mechanistic and Pharmacodynamic Understanding of Melanocortin-4 Receptor Activation. Molecules (2019).",
   26459134: "Møller CL et al. Melanocortin agonists stimulate lipolysis in human adipose tissue explants but not in adipocytes. BMC Res Notes (2015).",
+  35665216: "Suzuki T et al. Melanogenic effect of dersimelagon (MT-7117), a novel oral melanocortin 1 receptor agonist. Skin Health Dis (2022).",
+  18088090: "Mayorov AV et al. Structure-activity relationships of cyclic lactam analogues of alpha-melanocyte-stimulating hormone (alpha-MSH) targeting the human melanocortin-3 receptor. J Med Chem (2008).",
   33684608: "Yeo GSH et al. The melanocortin pathway and energy homeostasis: From discovery to obesity therapy. Mol Metab (2021).",
   36291616: "Yuan XC, Tao YX. Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin. Biomolecules (2022).",
   33470098: "Ericson MD et al. Discovery of Molecular Interactions of the Human Melanocortin-4 Receptor (hMC4R) Asp189 (D189) Amino Acid with the Endogenous G-Protein-Coupled Receptor (GPCR) Antagonist Agouti-Related Protein (AGRP) Provides Insights to AGRP's Inverse Agonist Pharmacology at the hMC4R. ACS Chem Neurosci (2021).",

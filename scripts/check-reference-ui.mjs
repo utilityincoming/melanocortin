@@ -462,11 +462,11 @@ try {
   await open('/selectivity');
   await page.getByRole('link', { name: 'Inspect all matched studies' }).click();
   await page.locator('#study input:checked').first().waitFor();
-  assert.equal(await page.locator('.sv-slot:visible').count(), 3);
+  assert.equal(await page.locator('.sv-slot:visible').count(), 4);
   const ratios = page.locator('.sv-slot:visible .ratios a');
-  assert.equal(await ratios.count(), 12);
+  assert.equal(await ratios.count(), 16);
   assert.equal(await ratios.locator('strong').allTextContents().then(values => values.join(' ')),
-    '1× 31× 6.8× 100× 26× 212× 1× 68× 1.9× 4.8× 1× 205×');
+    '1× 31× 6.8× 100× 1× 6.1× 7.1× 7.5× 26× 212× 1× 68× 1.9× 4.8× 1× 205×');
   assert.equal(await ratios.last().getAttribute('href'), '/binding-matrix#cell-setmelanotide-MC5R');
   const [panelsFile] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const panelCsv = await (await import('node:fs/promises')).readFile(await panelsFile.path(), 'utf8');
@@ -474,7 +474,7 @@ try {
   assert.ok(panelCsv.includes('"MC4R","MC1R","26","Radioligand displacement'));
   assert.ok(panelCsv.includes('"MC4R","MC1R","212","Radioligand displacement'));
   assert.ok(panelCsv.includes('https://www.ebi.ac.uk/chembl/api/data/activity/10992074.json'));
-  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 3);
+  assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 4);
   await open('/selectivity?compare=acth,agrp&metric=pKi#fig-selectivity-asip');
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'asip');
   assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
@@ -489,20 +489,17 @@ try {
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
   await open('/binding-matrix');
   await page.locator('.matrix-hit[href="#cell-afamelanotide-MC4R"]:visible').focus();
-  assert.equal(await page.locator('.matrix-reading a[href*="pubmed"]').count(), 3);
+  assert.equal(await page.locator('.matrix-reading a[href*="pubmed"]').count(), 1);
   const measurements = page.locator('#binding-values td[data-metric]:not(.filtered-out):visible');
-  await page.selectOption('#binding-filters [data-view-param="species"]', 'mixed');
-  await page.selectOption('#binding-filters [data-view-param="form"]', 'range');
+  await page.selectOption('#binding-filters [data-view-param="panel"]', 'suzuki-2022');
   await page.reload();
-  assert.equal(await measurements.count(), 2);
-  assert.equal(await page.locator('#binding-values thead th:visible').count(), 2);
-  await checkShare('/binding-matrix', '?species=mixed&form=range');
-  const [ranges] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
-  const rangeCsv = await (await import('node:fs/promises')).readFile(await ranges.path(), 'utf8');
-  assert.equal(rangeCsv.split('\r\n').length, 4);
-  for (const field of ['8.5–8.8', '10493100', '11101306', 'Curated range', 'ligandId=1324']) {
-    assert.ok(rangeCsv.includes(field), field);
-  }
+  assert.equal(await measurements.count(), 4);
+  assert.equal(await page.locator('#binding-values thead th:visible').count(), 5);
+  await checkShare('/binding-matrix', '?panel=suzuki-2022');
+  const [suzuki] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
+  const filteredCsv = await (await import('node:fs/promises')).readFile(await suzuki.path(), 'utf8');
+  assert.equal(filteredCsv.split('\r\n').length, 6);
+  assert.match(filteredCsv, /Afamelanotide.*0.028 nM.*suzuki-2022.*35665216/);
   await page.locator('#study [type="reset"]').click();
   assert.equal(await measurements.count(), 32);
   const gap = page.locator('#cell-asip-MC5R');
@@ -510,6 +507,13 @@ try {
   assert.equal(await gap.locator('a').getAttribute('href'), '#asip-evidence');
   const [audit] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
   const csv = await (await import('node:fs/promises')).readFile(await audit.path(), 'utf8');
+  assert.doesNotMatch(csv, /Mixed receptor species|Rat receptor/);
+  for (const [rid, ki, ic50] of [['MC1R', 0.028, 0.2], ['MC3R', 0.17, 1.25], ['MC4R', 0.2, 1.07], ['MC5R', 0.21, 7.47]]) {
+    for (const [name, metric, nm, source] of [['Afamelanotide', 'pKi', ki, '35665216'], ['Melanotan II', 'pIC50', ic50, '18088090']]) {
+      const line = csv.split('\r\n').find(row => row.startsWith('"' + name + '","' + rid + '",'));
+      for (const field of [metric, (9 - Math.log10(nm)).toFixed(2), 'Human receptor', nm + ' nM', source, 'primary']) assert.ok(line.includes(field), field);
+    }
+  }
   assert.match(csv, /"Agouti \(ASIP\)","MC5R","","Not cataloged".*No verified mouse MC5R/);
   assert.match(csv, /"γ-MSH","MC3R","pIC50","7.04".*37524700.*primary.*Table S6/);
   for (const [rid, activity] of Object.entries({ MC1R: 10992017, MC3R: 10992036, MC4R: 10992074, MC5R: 10992055 })) {
@@ -542,7 +546,7 @@ try {
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 13);
+  assert.equal(await measurements.count(), 21);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=moller-2015');
   assert.equal(await measurements.count(), 4);
@@ -555,7 +559,7 @@ try {
   assert.equal(await measurements.count(), 4);
   await open('/binding-matrix?form=limit');
   assert.equal(await measurements.getAttribute('data-display'), '<5.0');
-  await open('/binding-matrix?species=rat#cell-acth-MC2R');
+  await open('/binding-matrix?species=human#cell-acth-MC2R');
   assert.ok(await page.locator('#cell-acth-MC2R .measurement').isVisible());
   await open('/binding-matrix?ligand=acth#cell-agrp-MC4R');
   assert.ok(await page.locator('#cell-agrp-MC4R').isVisible());

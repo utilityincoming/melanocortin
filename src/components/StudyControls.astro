@@ -13,13 +13,12 @@ const choices = dose ? modelRoutes.map(r => ({ id: r.key, name: r.name })) : bin
     Peak is the highest sampled value. Area under the curve (AUC) adds up relative concentration over 12 hours. A short, high peak and a lower, sustained curve can have similar areas. Neither measure predicts clinical risk.</p> :
     <p>Within the same assay, a larger pKᵢ means a smaller inhibition constant.
     Keep species and endpoints together. Kᵢ, Kᴅ and IC₅₀ answer different questions.
-    A missing entry leaves binding unknown. Numeric filters use the midpoint of a range
-    and exclude one-sided limits. Sorting uses the printed bound for a limit.
+    A missing entry leaves binding unknown. Numeric filters exclude one-sided limits. Sorting uses the printed bound for a limit.
     A selectivity window compares receptors within one matched human Kᵢ panel.</p>}
 </details>
 <form id="study" data-tool={tool} data-needs-js>
   <fieldset>
-    <legend>Compare up to three {dose ? 'delivery profiles' : 'compounds'}</legend>
+    <legend>Compare up to {tool === 'selectivity' ? 'four' : 'three'} {dose ? 'delivery profiles' : 'compounds'}</legend>
     {choices.map(c => <label><input type="checkbox" name="compare" value={c.id}/> {c.name}</label>)}
   </fieldset>
   <div class="thresholds">
