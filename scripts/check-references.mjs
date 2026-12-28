@@ -378,6 +378,12 @@ for (const view of views) {
     if (collection.includes(`href="/literature/${key}#landmark"`) !== matchesView(byKey.get(key), view.filter))
       fail(`${view.slug}: incorrect clinical study link for ${key}`);
   }
+  const next = view.followUp;
+  if (!view.description.includes('?') || !collection.includes('id="records"') ||
+      !collection.includes(`href="/literature/${next.key}"`) ||
+      !collection.includes(`href="/literature/view/${next.collection}"`) ||
+      view.reading.some(item => item.key === next.key))
+    fail(view.slug + ': missing or repeated follow-up reading');
   for (const path of view.articles) {
     if (!cited[path] || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/literature/view/${view.slug}"`))
       fail(`${path}: missing collection link to ${view.slug}`);

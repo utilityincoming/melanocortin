@@ -19,6 +19,10 @@ export function getStaticPaths() {
 }
 interface Props { view: SavedView }
 const { view } = Astro.props;
+const next = view.followUp;
+const destination = views.find(v => v.slug === next.collection);
+if (!destination || destination === view || !destination.reading.some(r => r.key === next.key))
+  throw new Error(`Invalid follow-up reading in ${view.slug}`);
 const pathway = pathwayCollections.find(p => p.id === view.filter.pathway);
 const gap = evidenceGaps.find(g => g.receptor.toLowerCase() === pathway?.gap);
 const timeline = view.filter.receptor && receptorTimelines[view.filter.receptor];
@@ -36,6 +40,7 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
   title={view.title}
   kicker="Literature collection"
   description={`${view.description} ${records.length} of ${references.length} records.`}
+  seoDescription={view.description}
   updated={view.created.slice(0, 4)}
 >
   {pathway && (
@@ -66,7 +71,14 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
       ))}
     </nav>
   )}
+  {!timeline && !pathway && <a class="text-sm" href="#records">Jump to records</a>}
   <Takeaways heading="Where to start" items={reading} />
+  <section aria-labelledby="next-question" class="my-8 border-l-2 border-[var(--accent)] pl-5">
+    <h2 id="next-question" class="!mt-0 !text-xl">{next.question}</h2>
+    <p>{next.note}</p>
+    <p class="text-sm"><a data-follow-up href={`/literature/${next.key}`}>{next.label}</a>
+      <span> · </span><a href={`/literature/view/${destination.slug}`}>{destination.title}</a></p>
+  </section>
   {gap && <p>Compare the evidence · <a href={`/literature/evidence-gaps#${pathway?.gap}`}>{gap.question}</a></p>}
   <p>
     <a href="/literature">All collections</a> · <a href={`/literature?${query}`}>Refine these results</a> ·{' '}
@@ -102,7 +114,7 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
       </nav>
     </section>
   )}
-  <h2 id={timeline || pathway ? 'records' : undefined}>All {records.length} records</h2>
+  <h2 id="records">All {records.length} records</h2>
   {timeline && <p>The table and downloads include records tagged {view.filter.receptor}.
     {timeline.events.some(m => !records.some(r => r.key === m.key)) &&
       'The timeline also includes relevant studies outside this filter.'}</p>}
