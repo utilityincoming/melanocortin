@@ -71,6 +71,7 @@ const faqs = [
   ]}>
     <dl class="profile">
       <dt>Also called</dt><dd>PL9643</dd>
+      <dt>Mechanism</dt><dd>Melanocortin pan-agonist</dd>
       <dt>Route</dt><dd>Topical ophthalmic</dd>
       <dt>Indication</dt><dd><a href="/dry-eye-disease">Dry eye disease</a></dd>
       <dt>Highest phase reached</dt><dd>Phase 3</dd>
@@ -166,12 +167,20 @@ const faqs = [
   >
     <OcularSurface />
   </Figure>
+  <div class="signal">
+    <strong>PL-9643</strong>
+    <span>Receptor activity</span>
+  </div>
   <div class="targets" role="group" aria-label="PL-9643 receptor activity">
     {[1, 2, 3, 4, 5].map(n => (
       <a href={`/receptors/mc${n}r`} data-active={n !== 2}>
         MC{n}R<small>{n === 2 ? 'Inactive' : 'Agonist'}</small>
       </a>
     ))}
+  </div>
+  <div class="signal hypothesis">
+    <span>Proposed effect</span>
+    <strong>Reduced ocular surface inflammation</strong>
   </div>
   <p>The profile shows which receptors respond. It cannot establish relative
     potency or identify which receptor affects symptoms. PL-9643 acts across four receptors, while{' '}
@@ -228,6 +237,19 @@ const faqs = [
 </PageLayout>
 
 <style>
+  /* Keep attribution in the byline and on printed excerpts. Retain figure permalinks. */
+  @media screen {
+    :global(.article-links:has(> #melody-1) .key-takeaways .source-badge),
+    :global(.article-links:has(> #melody-1) figure + .source-badge > span),
+    :global(.article-links:has(> #melody-1) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+  .signal { display:grid; justify-items:center; text-align:center; gap:.25rem; }
+  .signal span { font: .8rem/1.5 var(--font-mono); color:var(--text-muted); }
+  .signal:not(.hypothesis)::after, .hypothesis::before {
+    content:''; height:1.5rem; border-left:2px solid var(--accent);
+  }
+  .hypothesis::before { border-left-style:dashed; }
+  .hypothesis strong { font:1.16rem/1.4 var(--font-serif); }
   .profile { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); font-size:.93rem; }
   .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
   dt, .targets small { color:var(--text-muted); }
