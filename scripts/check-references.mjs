@@ -11,6 +11,7 @@
 // pages exist and stay under the size cap, "Cited by" counts and "Cited on"
 // lists match the store in both directions, excerpts are short and non-empty,
 // saved views are valid and non-empty, and the exports list every record.
+import { clinicalLandmarks } from '../src/data/clinical-landmarks.mjs';
 import { landmarks } from '../src/data/landmarks.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extractReferences } from './reference-lists.mjs';
@@ -139,6 +140,13 @@ if (pagesWithLines !== contentLists) fail(`"Cited by" lines on ${pagesWithLines}
 // ---- saved views and exports ---------------------------------------------------------
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 const featured = new Set(views.filter(v => v.filter.receptor).flatMap(v => v.reading.map(r => r.key)));
+for (const key of clinicalLandmarks.keys()) {
+  if (featured.has(key) || !byKey.has(key)) fail(`${key}: duplicate or unknown clinical landmark`);
+  featured.add(key);
+}
+for (const r of references) {
+  if (r.grade === 'rct' && !clinicalLandmarks.has(r.key)) fail(`${r.key}: missing randomized trial commentary`);
+}
 const hub = readFileSync('dist/literature/index.html', 'utf8');
 for (const key of featured) {
   if (!landmarks.has(key) || !hub.includes(`href="/literature/${key}#landmark"`)) fail(`${key}: missing landmark or hub link`);
@@ -161,6 +169,11 @@ for (const id of receptorIds) {
   if (!sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`)) fail(`${id}: collection absent from sitemap`);
 }
 for (const view of views) {
+  const collection = readFileSync(`dist/literature/view/${view.slug}/index.html`, 'utf8');
+  for (const key of clinicalLandmarks.keys()) {
+    if (collection.includes(`href="/literature/${key}#landmark"`) !== matchesView(byKey.get(key), view.filter))
+      fail(`${view.slug}: incorrect clinical study link for ${key}`);
+  }
   for (const path of view.articles) {
     if (!cited[path] || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/literature/view/${view.slug}"`))
       fail(`${path}: missing collection link to ${view.slug}`);

@@ -8,7 +8,8 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Takeaways from '../../components/literature/Takeaways.astro';
 import RecordTable from '../../components/literature/RecordTable.astro';
 import LetterNav from '../../components/literature/LetterNav.astro';
-import { landmarks } from '../../data/landmarks.mjs';
+import { clinicalLandmarks } from '../../data/clinical-landmarks.mjs';
+import { receptorLandmarks as landmarks } from '../../data/landmarks.mjs';
 import { references } from '../../data/references';
 import { cited } from '../../data/citations';
 import { evidence } from '../../data/evidence';
@@ -65,8 +66,23 @@ const unresolved = references.filter((r) => r.unresolved).length;
       <a href="/literature/pmid-17077189">Cone’s review of melanocortin physiology</a>.</p>
   </section>
 
+  <details id="clinical-research" class="mb-4">
+    <summary class="cursor-pointer font-semibold">Explore {clinicalLandmarks.size} clinical studies by treatment question</summary>
+    <p>Compare what each study measured, how long the comparison lasted and which patients the results apply to.</p>
+    {[...new Set([...clinicalLandmarks.values()].map(note => note.topic))].map(topic => (
+      <section>
+        <h3>{topic}</h3>
+        <ul>
+          {[...clinicalLandmarks].filter(([, note]) => note.topic === topic).map(([key, note]) => (
+            <li><a href={`/literature/${key}#landmark`}>{note.question}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </details>
+
   <details>
-    <summary class="cursor-pointer font-semibold">Explore {landmarks.size} landmark papers by research question</summary>
+    <summary class="cursor-pointer font-semibold">Explore {landmarks.size} landmark receptor papers by research question</summary>
     {views.filter(v => v.filter.receptor).map(v => (
       <section>
         <h3>{v.filter.receptor}</h3>
