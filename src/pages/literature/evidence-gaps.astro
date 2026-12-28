@@ -29,7 +29,7 @@ const comparisons = evidenceGaps.map(gap => ({
     [`#${g.slug}`, g.receptor, g.question]
   )} />
   <p>These editorial comparisons pair selected sources from the <a href="/literature">literature explorer</a>.
-    They illustrate five questions and do not cover every published study. Each <a href="/methodology#section-how-to-read-a-grade">evidence grade</a>
+    They illustrate five questions and do not cover every published study. Each <a href="/methodology#section-how-to-read-a-grade">evidence grade</a>{' '}
     describes the source. The interpretation and proposed next steps are our assessment.</p>
 
   {comparisons.map(g => (
@@ -61,7 +61,8 @@ const comparisons = evidenceGaps.map(gap => ({
 
 <style>
   section { margin-block: 3rem; }
-  .question { font: 600 1.18rem/1.45 var(--font-serif); }
+  .links a { text-decoration: underline; text-underline-offset: .2em; }
+  .question { margin-bottom: 1rem; font: 600 1.18rem/1.45 var(--font-serif); }
   .studies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
   .study {
     padding: 1rem;
@@ -72,6 +73,6 @@ const comparisons = evidenceGaps.map(gap => ({
     flex-direction: column;
   }
   .study h3 { margin: 0; font-size: 1.1rem; }
-  .study p { font-size: .95rem; }
+  .study p { margin-bottom: 1rem; font-size: .95rem; }
   .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .85rem; font-size: .9rem; margin-top: auto; }
 </style>

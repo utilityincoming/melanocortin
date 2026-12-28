@@ -20,6 +20,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { evidenceGaps } = await import('../src/data/evidence-gaps.ts');
 const { receptorTimelines } = await import('../src/data/receptor-timelines.ts');
 const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
@@ -204,6 +205,10 @@ for (const slug of ligandCollections) {
       !view?.articles.includes('/' + slug) || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/${slug}"`))
     fail(`${slug}: missing ligand links or sitemap entry`);
 }
+const gapsPath = '/literature/evidence-gaps';
+const guide = readFileSync(`dist${gapsPath}/index.html`, 'utf8');
+if (!hub.includes(`href="${gapsPath}"`) || !sitemap.includes(`<loc>https://melanocortin.com${gapsPath}</loc>`))
+  fail('Missing evidence guide in library or sitemap');
 for (const id of receptorIds) {
   const slug = id.toLowerCase();
   const path = `/literature/view/${slug}`;
@@ -216,6 +221,15 @@ for (const id of receptorIds) {
   if (!hasLink('/literature/timeline', path + '#timeline') || !hasLink(`/receptors/${slug}`, path + '#timeline'))
     fail(`${id}: missing timeline entry point`);
   const html = readFileSync(`dist${path}/index.html`, 'utf8');
+  const gap = evidenceGaps.find(g => g.receptor === id);
+  const section = guide.split(`<section aria-labelledby="${slug}"`)[1]?.split('</section>')[0];
+  if (!section || !gap || new Set(gap.studies.map(s => s.key)).size < 2 ||
+      !hasLink(path, gapsPath + '#' + slug) || !section.includes(`href="${path}#timeline"`))
+    fail(`${id}: missing evidence comparison or timeline link`);
+  for (const { key } of gap?.studies ?? []) {
+    if (!section?.includes(`href="/literature/${key}"`) || !hasLink('/literature/' + key, gapsPath + '#' + slug))
+      fail(`${id}: missing evidence comparison link for ${key}`);
+  }
   const { events, question } = receptorTimelines[id];
   if (events.length < 5 || !html.includes(question)) fail(`${id}: incomplete timeline`);
   let previous = -1;

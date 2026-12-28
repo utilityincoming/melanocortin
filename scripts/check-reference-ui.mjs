@@ -610,6 +610,12 @@ try {
   }
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/literature/evidence-gaps', base).href);
+  await plain.locator('.key-takeaways a[href="#mc4r"]').click();
+  await plain.locator('#mc4r:target').waitFor();
+  await plain.locator('.study a[href="/literature/pmid-19092146"]').click();
+  await plain.locator('a[href="/literature/evidence-gaps#mc4r"]').click();
+  await plain.locator('#mc4r:target').waitFor();
   await plain.goto(new URL('/literature/timeline', base).href);
   assert.equal(await plain.locator('.history li:visible [data-study-source]').count(), total);
   await plain.locator('#pmid-6777774 a[href="/literature/pmid-6777774"]').click();
