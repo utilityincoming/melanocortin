@@ -16,11 +16,11 @@ const faqs = [
   },
   {
     q: 'How is setmelanotide different from Ozempic or Wegovy?',
-    a: 'GLP-1 drugs act broadly on gut-hormone and brain circuits and work in common obesity. Setmelanotide is targeted: it re-supplies the specific MC4R "I am full" signal that is missing in defined diseases of the melanocortin pathway. It treats a broken circuit rather than dialing down appetite in general.',
+    a: 'Setmelanotide directly activates MC4R. Its US indication covers specific genetic conditions and acquired hypothalamic obesity. GLP-1 medicines act through a different receptor.',
   },
   {
     q: 'What is acquired hypothalamic obesity?',
-    a: 'It is relentless weight gain caused by physical injury to the hypothalamus — most often from a brain tumor such as craniopharyngioma or its treatment — which damages the melanocortin "brake" on appetite. Setmelanotide is the first therapy approved for it, on the strength of the Phase 3 TRANSCEND trial.',
+    a: 'Injury to the hypothalamus can change appetite and energy expenditure. Acquired hypothalamic obesity can follow a tumor near the hypothalamus or its treatment.',
   },
   {
     q: 'How well does setmelanotide work?',
@@ -57,37 +57,25 @@ const faqs = [
   ]} />
 
   <p>
-    Setmelanotide — sold as <strong>Imcivree</strong> — is the drug that turned the{' '}
-    <a href="/receptors/mc4r">MC4R</a> appetite circuit from a textbook diagram into
-    a medicine. It is a first-in-class melanocortin-4 receptor agonist, and it does
-    something none of the blockbuster weight-loss drugs do: rather than dialing
-    appetite down in general, it re-supplies a specific satiety signal to people in
-    whom that exact signal is missing. It is also the proof of principle the whole
-    field runs on: aim at one melanocortin receptor precisely enough, and a disease
-    that once looked untreatable becomes a prescription.
+    Setmelanotide (Imcivree) activates <a href="/receptors/mc4r">MC4R</a>,
+    a receptor involved in appetite and energy use.<Cite n={2} /> Its US
+    indication depends on the cause of obesity and the patient’s age.<Cite n={9} />
   </p>
 
-  <h2>Which circuit does setmelanotide repair?</h2>
+  <h2 id="section-which-circuit-does-setmelanotide-repair">How does setmelanotide affect appetite?</h2>
   <p>
-    The body's core appetite thermostat runs in a line: the fat hormone leptin tells
-    the hypothalamus how much energy is stored, that signal drives{' '}
-    <a href="/system">POMC</a> neurons to release <a href="/alpha-msh">α-MSH</a>, and α-MSH activates MC4R to
-    produce the sensation of fullness and to raise energy expenditure.<Cite n={2} /> Break
-    any link <em>above</em> the receptor and the brake fails — the brain never
-    receives "you are full," so hunger is relentless and weight climbs regardless of
-    willpower. Setmelanotide is a synthetic α-MSH-like agonist that binds MC4R
-    directly, restoring the downstream signal that the missing upstream input can no
-    longer generate.<Cite n={2} />
+    Leptin helps regulate <a href="/system">POMC</a> neurons, which release{' '}
+    <a href="/alpha-msh">α-MSH</a>. This peptide activates MC4R in pathways
+    involved in fullness and energy expenditure. Setmelanotide can stimulate
+    MC4R directly when upstream signaling is reduced.<Cite n={2} />
   </p>
   <AppetiteSentence />
 
   <p>
-    That mechanism explains the drug's unusual precision. It works best exactly where
-    the defect sits above the receptor — in POMC itself, in the processing enzyme
-    PCSK1, or in the leptin receptor (LEPR) — and it is not designed for obesity
-    caused by damage to MC4R itself, because a broken receptor cannot be switched on. What that missing upstream signal
-    looks like from birth is the subject of the{' '}
-    <a href="/pomc-deficiency">POMC and LEPR deficiency</a> page.
+    Researchers tested this approach in people with obesity due to POMC,
+    PCSK1 or LEPR deficiency.<Cite n={6} /><Cite n={9} /> Those trials cannot
+    predict the response to treatment for every MC4R variant. See how{' '}
+    <a href="/pomc-deficiency">POMC and LEPR deficiencies</a> affect the pathway.
   </p>
 
   <KeyForOneLock />
@@ -127,48 +115,46 @@ const faqs = [
     <em>New England Journal of Medicine</em> in 2026.<Cite n={7} />
   </p>
   <p>
-    The <a href="/pipeline#stage-setmelanotide">pipeline</a> uses the sponsor’s March 2026
-    approval announcement, which reported TRANSCEND results for 142 participants. In that report
-    the difference in mean BMI change at 52 weeks was 18.4 percentage points.<Cite n={3} />
+    The US label and the sponsor’s approval announcement used a larger
+    TRANSCEND analysis of 142 participants. The difference in mean BMI change
+    at 52 weeks was 18.4 percentage points.<Cite n={3} /><Cite n={9} />{' '}
+    The <a href="/pipeline#stage-setmelanotide">pipeline</a> uses this larger
+    population. The two estimates come from the same trial.<Cite n={7} /><Cite n={9} />
   </p>
 
   <h2>Why it is not "the next Ozempic"</h2>
   <p>
-    Because it acts on the appetite system, setmelanotide gets grouped with the{' '}
-    <a href="/glp1-appetite">GLP-1 drugs</a> — but the two work in almost opposite
-    styles. Semaglutide and tirzepatide are broad: they engage gut-hormone receptors
-    and a wide swath of brain circuitry, and they reduce appetite in common obesity
-    of no single cause. Setmelanotide is narrow by design — a key cut for one lock. It
-    is powerful in the melanocortin-pathway diseases it targets and largely beside
-    the point in ordinary obesity, which is why its labels name specific genetic and
-    hypothalamic conditions.<Cite n={9} /> The <a href="/glp1-appetite#section-one-hub-many-drugs">BMT-801 study</a>{' '}
+    The US label excludes general obesity.<Cite n={9} /> When comparing
+    setmelanotide with <a href="/glp1-appetite">GLP-1 medicines</a>, check
+    which patients and drugs each trial included. The{' '}
+    <a href="/glp1-appetite#section-one-hub-many-drugs">BMT-801 study</a>{' '}
     tested a different melanocortin agonist, bremelanotide, with tirzepatide.<Cite n={10} />{' '}
     Its findings cannot establish whether setmelanotide helps maintain weight loss.
   </p>
 
   <h2>What side effects does setmelanotide cause?</h2>
   <p>
-    Setmelanotide is a clean illustration of why melanocortin agonists share a family
-    resemblance. Its most characteristic effect is <strong>skin darkening</strong>:
-    despite being used as an MC4R drug, by binding affinity it grips{' '}
-    <a href="/receptors/mc1r">MC1R</a> almost as tightly as MC4R itself (see the{' '}
-    <a href="/binding-matrix">binding matrix</a>), and that MC1R activation increases
-    eumelanin — the very pigment pathway that receptor governs.<Cite n={2} /> Injection-site reactions, nausea, diarrhea, and
-    headache are common; spontaneous penile erections can occur in males; and the
-    label warns about depression and suicidal ideation.<Cite n={9} /> See{' '}
-    <a href="/effects">nausea and pigmentation with melanocortin agonists</a>.
+    Skin darkening can occur because setmelanotide also activates{' '}
+    <a href="/receptors/mc1r">MC1R</a>.<Cite n={2} /> Other reported effects
+    include injection-site reactions, nausea, diarrhea, headache and spontaneous
+    erections. The label warns about depression and suicidal thoughts.<Cite n={9} />{' '}
+    See the <a href="/binding-matrix">binding matrix</a> and the guide to{' '}
+    <a href="/effects">nausea and pigmentation</a>.
+  </p>
+  <p>
+    In acquired hypothalamic obesity, the US label highlights two additional
+    risks. People with secondary adrenal insufficiency can experience acute
+    adrenal insufficiency. Those with central diabetes insipidus can develop
+    abnormally high or low blood sodium.<Cite n={9} />
   </p>
 
   <h2>Bottom line: where does the evidence stand on setmelanotide?</h2>
   <p>
-    Setmelanotide is a genuine milestone: the first drug that treats obesity by
-    fixing a specific, identifiable break in the brain's appetite wiring, and — as of
-    2026 — the first therapy for hypothalamic obesity after decades with nothing. Its
-    power is also its limit. It is precise, not universal; it is a daily injection; and
-    it darkens the skin as a matter of mechanism, not accident. Understood for what it
-    is — a targeted repair for melanocortin-pathway disease, not a mass-market
-    slimming drug — it is one of the clearest proofs that this receptor is a real,
-    druggable master switch for body weight.
+    The genetic deficiency trials measured how many participants lost at
+    least 10% of their weight.<Cite n={6} /> The randomized trial in{' '}
+    <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a> compared
+    average percentage changes in BMI with placebo.<Cite n={7} /> Those outcomes
+    cannot be used to rank the benefit across conditions.
   </p>
 
   <div class="aside-note not-prose">
