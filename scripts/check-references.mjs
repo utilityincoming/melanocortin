@@ -20,6 +20,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { trialCases } = await import('../src/data/negative-trials.ts');
 const { evidenceGaps } = await import('../src/data/evidence-gaps.ts');
 const { receptorTimelines } = await import('../src/data/receptor-timelines.ts');
 const { references } = await import('../src/data/references.ts');
@@ -102,11 +103,19 @@ for (const path of new Set([...Object.keys(snapshot), ...Object.keys(rendered)])
 }
 
 // ---- built pages ---------------------------------------------------------------
+const trialsPath = '/literature/negative-trials';
+const trialLinks = new Map();
 const recordPages = new Map();
 const citedLines = [];
 for await (const { path, nodes } of pages('dist')) {
   const record = path.match(/^\/literature\/((?:pmid|doi|src)-[a-z0-9-]+)$/)?.[1];
   if (record) recordPages.set(record, nodes);
+  if (path === trialsPath) {
+    for (const section of nodes.filter(n => n.tagName === 'section')) {
+      const slug = attr(section, 'aria-labelledby');
+      if (slug) trialLinks.set(slug, new Set(descendants(section).map(n => attr(n, 'href'))));
+    }
+  }
   for (const el of nodes) {
     if (attr(el, 'data-cited-by') !== undefined) citedLines.push({ path, el });
   }
@@ -204,6 +213,24 @@ for (const slug of ligandCollections) {
   if (!hub.includes(`href="${path}"`) || !sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`) ||
       !view?.articles.includes('/' + slug) || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/${slug}"`))
     fail(`${slug}: missing ligand links or sitemap entry`);
+}
+if (!hub.includes(`href="${trialsPath}"`) || !sitemap.includes(`<loc>https://melanocortin.com${trialsPath}</loc>`))
+  fail('Missing negative trials guide in library or sitemap');
+for (const { slug, sources } of trialCases) {
+  const target = trialsPath + '#' + slug;
+  const links = trialLinks.get(slug);
+  if (!links?.has('/' + slug) || !sources.length ||
+      !readFileSync(`dist/${slug}/index.html`, 'utf8').includes(`href="${target}"`))
+    fail(`${slug}: incomplete trial guide navigation`);
+  for (const { key } of sources) {
+    const source = Object.values(cited).flat().find(c => c.key === key);
+    if (!source || !links?.has(source.url) || !links.has('/literature/' + key) ||
+        !recordPages.get(key)?.some(n => attr(n, 'href') === target))
+      fail(`${slug}: missing trial source or return link for ${key}`);
+    for (const r of trialDisclosure(key)?.registrations ?? []) {
+      if (!links?.has(registryUrl(r.id))) fail(`${slug}: missing registration ${r.id}`);
+    }
+  }
 }
 const gapsPath = '/literature/evidence-gaps';
 const guide = readFileSync(`dist${gapsPath}/index.html`, 'utf8');

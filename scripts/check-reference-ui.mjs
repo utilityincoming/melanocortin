@@ -610,6 +610,12 @@ try {
   }
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/literature/negative-trials', base).href);
+  await plain.locator('.key-takeaways a[href="#sarcoidosis"]').click();
+  await plain.locator('#sarcoidosis:target').waitFor();
+  await plain.locator('.sources a[href="/literature/src-pmc10113127"]').click();
+  await plain.locator('a[href="/literature/negative-trials#sarcoidosis"]').click();
+  await plain.locator('#sarcoidosis:target').waitFor();
   await plain.goto(new URL('/literature/evidence-gaps', base).href);
   await plain.locator('.key-takeaways a[href="#mc4r"]').click();
   await plain.locator('#mc4r:target').waitFor();
