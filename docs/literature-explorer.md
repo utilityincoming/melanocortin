@@ -148,3 +148,11 @@ Fixed 2026-12:
 Open:
 
 - The ACR EXPAND abstract is cited as 2023 on one page and 2024 on two; the record keeps 2023 pending confirmation. acrabstracts.org refuses automated requests, so this needs a person with a browser.
+
+## Landmark editorial notes
+
+The receptor collections’ featured papers have an editorial note on the existing record URL. The question index on /literature links to #landmark. Keep the study design, result, interpretation and main limitation separate. Use the published abstract linked from the record and label reviews explicitly. A related paper should answer a question the first paper leaves open.
+
+The initial 15 notes were checked against the abstracts in Europe PMC. For the two records keyed by DOI or publisher title, the fasting study is PMID 22573815 and the growth study is PMID 34732894. The remaining keys contain the PMID. These notes are separate from the original authors’ text and citation exports.
+
+Edit src/data/landmarks.mjs and update only the affected note’s modified date (YYYY-MM-DD). The sitemap and structured data use the later of that date and the shared template date. Check the generated record, its link from the library, and the next paper without JavaScript.
