@@ -4890,6 +4890,24 @@
    "year": "2024",
    "url": "https://www.appliedclinicaltrialsonline.com/view/results-of-phase-iii-trial-show-promise-of-potential-first-in-class-treatment-for-dry-eye-disease",
    "key": "src-results-phase-iii-trial-show-promise-2024"
+  },
+  {
+   "n": 20,
+   "authors": "Wynn D, Goldstick L, Bauer W, et al.",
+   "title": "Results from a multicenter, randomized, double-blind, placebo-controlled study of repository corticotropin injection for multiple sclerosis relapse that did not adequately respond to corticosteroids.",
+   "source": "CNS Neurosci Ther. 28(3):364–371. NCT03126760; 35 randomized. Sponsor-supported.",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8841301/",
+   "key": "src-pmc8841301"
+  },
+  {
+   "n": 21,
+   "authors": "Mirsaeidi M, Baughman RP, Sahoo D, Tarau E.",
+   "title": "Results from a phase 4, multicenter, randomized, double-blind, placebo-controlled study of repository corticotropin injection for the treatment of pulmonary sarcoidosis.",
+   "source": "Pulm Ther. 9(2):237–253. Stopped early; not powered for a definitive comparison.",
+   "year": "2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113127/",
+   "key": "src-pmc10113127"
   }
  ],
  "/topical-tanning": [

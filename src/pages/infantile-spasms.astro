@@ -10,19 +10,19 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'What are infantile spasms?',
-    a: 'Infantile spasms, also called infantile epileptic spasms syndrome, are a severe epilepsy of infancy. The seizures are brief bends or extensions of the body, often in clusters, and the EEG usually shows a chaotic pattern called hypsarrhythmia. Most children who have them later have developmental disabilities. This page is biology, not a treatment plan.',
+    a: 'Infantile spasms are brief seizures that often occur in clusters. An EEG can show a disorganized electrical pattern called hypsarrhythmia. Suspected spasms need urgent medical evaluation.',
   },
   {
     q: 'Why is this on a melanocortin site?',
-    a: 'Because repository corticotropin — a long-acting ACTH gel — is FDA-labeled as monotherapy for infantile spasms in children under two. ACTH is a melanocortin peptide. In this use it is acting as a hormone: it drives the adrenal to release cortisol. A separate, steroid-independent effect on the brain has not been shown.',
+    a: 'Acthar Gel is a repository corticotropin injection labeled in the US as monotherapy for infantile spasms in children under two. It stimulates adrenal hormone release, but how it controls spasms remains unknown.',
   },
   {
     q: 'Is ACTH the only treatment?',
-    a: 'No. Hormonal therapy and vigabatrin are the two drug approaches with a real evidence base. A 2012 guideline judged ACTH more effective than vigabatrin in the short term, except that vigabatrin may be preferable when the spasms are caused by tuberous sclerosis. That guideline has since been retired, so it is a historical reading of the evidence, not a current protocol.',
+    a: 'No. Studies have also evaluated oral corticosteroids and vigabatrin. The 2012 US guideline discussed here has been retired. Treatment decisions require prompt pediatric neurology assessment.',
   },
   {
-    q: 'How strong is the evidence compared with the other Acthar labels?',
-    a: 'Stronger. Sarcoidosis and multiple-sclerosis relapses rest on old labels plus small modern studies. Infantile spasms has randomized trials, including a trial in which low-dose and high-dose natural ACTH did not clearly separate, and it is the indication for which the gel is labeled as monotherapy in infants.',
+    q: 'What counted as a response in the trial against prednisone?',
+    a: 'At two weeks, both clinical spasms and the abnormal EEG pattern had to stop. Thirteen of 15 children receiving Acthar Gel and four of 14 receiving prednisone met that definition. This measure cannot predict long-term development.',
   },
 ];
 ---
@@ -32,7 +32,7 @@ const faqs = [
   seoTitle="Infantile spasms and repository corticotropin"
   kicker="Nervous system and behavior"
   description="Infantile spasms are a severe form of epilepsy in infancy. Repository corticotropin is labeled as monotherapy in children under two."
-  seoDescription="Acthar, an ACTH gel, is labeled for infantile spasms under age two. Randomized trials support hormonal therapy; the 2012 guideline preferring ACTH is retired."
+  seoDescription="What the US Acthar Gel label covers for infantile spasms, how the two-week trial assessed seizures and EEG findings, and what remains uncertain."
   updated="2026"
   about={[
     { name: 'Infantile spasms', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Infantile_spasms'] },
@@ -45,80 +45,68 @@ const faqs = [
   ]} />
   <KeyTakeaways items={[
     [1, 'The US label for repository corticotropin includes infantile spasms.'],
-    [2, 'A guideline review compared ACTH with vigabatrin for short-term control.'],
+    [1, 'The two-week trial required both spasm cessation and resolution of hypsarrhythmia.'],
     [3, 'Repository corticotropin and synthetic ACTH fragments differ in composition.'],
   ]} />
 
   <p>
-    <strong>Infantile spasms</strong> are not an adrenal disease and not an immune disease.
-    They are an epileptic encephalopathy of the first year or two of life: clusters of
-    brief flexor or extensor seizures, and on EEG a high-voltage, disorganized pattern
-    called hypsarrhythmia. The usual epilepsy drugs often do nothing. Most children who
-    have had the syndrome have later developmental disability, and a shorter delay before
-    effective treatment is associated with a better developmental outcome.<Cite n={2} />
+    <strong>Infantile spasms</strong> are brief seizures that often occur in
+    clusters. An electroencephalogram (EEG) can show a disorganized pattern
+    called hypsarrhythmia. Suspected spasms need urgent evaluation. A shorter
+    delay before effective treatment has been associated with better
+    developmental outcomes.<Cite n={2} />
   </p>
   <p>
-    The condition is on this site because the drug with the longest track record against
-    it is a melanocortin. Repository corticotropin — purified ACTH in a slow-release gel —
-    is labeled in the United States as monotherapy for infantile spasms in infants and
-    children under two.<Cite n={1} /> That is a sharper indication than the gel’s labels for{' '}
-    <a href="/sarcoidosis">sarcoidosis</a> and{' '}
-    <a href="/multiple-sclerosis-relapse">acute multiple-sclerosis relapses</a>, and the
-    evidence behind it is stronger.
+    The US label for Acthar Gel specifies monotherapy for infantile spasms
+    in infants and children under two. The same label includes{' '}
+    <a href="/sarcoidosis">symptomatic sarcoidosis</a> and{' '}
+    <a href="/multiple-sclerosis-relapse">acute MS relapses in adults</a>.<Cite n={1} />
   </p>
 
-  <h2>A hormone, not an immune modulator</h2>
+  <h2 id="section-a-hormone-not-an-immune-modulator">How might corticotropin affect spasms?</h2>
   <p>
-    ACTH is cut from <a href="/pomc">POMC</a>. It binds <a href="/receptors/mc2r">MC2R</a> on
-    the adrenal cortex, and the cortex releases cortisol. For infantile spasms that is the
-    mechanism to take seriously: the peptide is being used to raise corticosteroids in a
-    developing brain, which is why oral steroids are the comparison treatment and why the
-    arguments about steroid-independent melanocortin receptors on immune cells — live on
-    the <a href="/therapeutics#corticotropin">therapeutics page</a> for the inflammatory
-    uses — do not carry over cleanly here.<Cite n={3} /> Nobody has shown that the
-    anti-spasm effect survives in the absence of a cortisol rise.
+    <a href="/acth">ACTH</a> comes from <a href="/pomc">POMC</a> and activates{' '}
+    <a href="/receptors/mc2r">MC2R</a> in the adrenal cortex, stimulating
+    cortisol release.<Cite n={3} /> The prescribing information says the
+    mechanism by which Acthar Gel treats infantile spasms remains unknown.<Cite n={1} />
   </p>
 
   <h2>What the trials can say</h2>
   <p>
-    The 2012 American Academy of Neurology and Child Neurology Society review is the
-    clearest public summary, and it has to be dated. The Academy has since retired the
-    guideline, so the recommendations are no longer the Academy’s current advice. The
-    evidence it assembled is still the evidence.<Cite n={2} />
+    In the randomized trial described in the US label, researchers compared
+    Acthar Gel with oral prednisone. After two weeks, an investigator who
+    did not know the assigned treatment reviewed video EEG recordings covering
+    a full sleep cycle. A response required both clinical spasms and
+    hypsarrhythmia to stop.<Cite n={1} />
   </p>
   <p>
-    On that review, ACTH was more effective than vigabatrin for short-term control of
-    spasms, excluding children whose spasms come from tuberous sclerosis, where vigabatrin
-    may be the better drug. Hormonal therapy — ACTH or prednisolone — was also the option
-    associated with better later development when the spasms were cryptogenic, meaning no
-    cause had been found. A Class I randomized trial inside that review compared high-dose
-    and low-dose natural ACTH and did not find a clear difference in stopping the spasms,
-    clearing hypsarrhythmia, or relapse. The review was explicit that there was not enough
-    evidence to call other steroids equivalent to ACTH.<Cite n={2} />
+    <strong>Thirteen of 15</strong> children receiving Acthar Gel and{' '}
+    <strong>four of 14</strong> receiving prednisone met that definition.<Cite n={1} />{' '}
+    The trial compared specific regimens in 29 children. It cannot establish
+    how other steroid regimens compare or whether the early response leads
+    to better long-term development.
   </p>
   <p>
-    Read that as a ranking of old options, not as a recipe. Doses, preparations (natural
-    gel versus synthetic fragments), and what “response” means differ across the studies.
-    The label is not a protocol, and this page will not turn it into one.
+    A 2012 American Academy of Neurology and Child Neurology Society review
+    favored ACTH over vigabatrin for short-term control in children without
+    tuberous sclerosis. The guideline has since been retired. Its conclusions
+    describe the evidence available at that time.<Cite n={2} />
   </p>
 
-  <h2>Why this label is different from the others</h2>
+  <h2 id="section-why-this-label-is-different-from-the-others">What does monotherapy mean?</h2>
   <p>
-    Acthar’s inflammatory indications were written in an era before controlled trials were
-    the bar, and the modern studies that exist for sarcoidosis and MS relapse are small.
-    Infantile spasms is the indication where randomized evidence, a pediatric age limit,
-    and the word “monotherapy” all show up together.<Cite n={1} /><Cite n={2} /> It is also
-    the place where the cost argument around the gel has been sharpest, because the
-    alternative is a cheap steroid and the patient is an infant.<Cite n={3} /> Cost is not
-    efficacy. It is part of why the indication is argued about.
+    Monotherapy means that the labeled use is for Acthar Gel alone.<Cite n={1} />{' '}
+    The term describes how the drug is used. It does not rank the available
+    treatments. Formulation also matters when reading older research because
+    repository corticotropin and synthetic ACTH fragments differ in composition.<Cite n={3} />
   </p>
 
   <h2>Bottom line: where does the evidence stand on ACTH for infantile spasms?</h2>
   <p>
-    Infantile spasms are the melanocortin system’s oldest job in neurology, and the job is
-    still the adrenal one: ACTH in, cortisol out. For the hormone, see <a href="/acth">ACTH</a>;
-    for the receptor, <a href="/receptors/mc2r">MC2R</a>; for where this sits against every
-    other labeled and experimental use, the <a href="/conditions">conditions map</a>.
+    The randomized comparison supports a short-term effect on spasms and EEG
+    findings.<Cite n={1} /> Longer-term outcomes are a separate question.<Cite n={2} />{' '}
+    Compare the outcomes studied for <a href="/therapeutics#corticotropin">repository corticotropin</a>{' '}
+    across the <a href="/conditions">conditions map</a>.
   </p>
 
   <div class="aside-note not-prose">

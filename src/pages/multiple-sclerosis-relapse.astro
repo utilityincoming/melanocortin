@@ -10,7 +10,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'Why is multiple sclerosis on a melanocortin site?',
-    a: 'Because repository corticotropin, a long-acting ACTH gel, is FDA-labeled for acute exacerbations of multiple sclerosis in adults. ACTH is a melanocortin peptide cut from POMC. High-dose corticosteroids are the usual treatment for a relapse; the gel is an alternative, including when steroids have not worked.',
+    a: 'The US label for Acthar Gel includes acute exacerbations of multiple sclerosis in adults. Researchers have also studied the narrower group whose symptoms persisted after high-dose corticosteroids.',
   },
   {
     q: 'Does ACTH treat MS itself?',
@@ -18,11 +18,11 @@ const faqs = [
   },
   {
     q: 'What did the modern trial show?',
-    a: 'A small placebo-controlled study enrolled 35 adults whose relapse had not responded adequately to high-dose corticosteroids. More people on the gel than on placebo improved on a disability scale by day 42 (about 61% versus about 12%). A quality-of-life scale did not separate. Thirty-five people is a signal, not a definitive trial.',
+    a: 'In a trial of 35 adults, more participants met a disability-scale response threshold with the gel than with placebo. The patient-reported MS Impact Scale showed no meaningful difference. Enrollment stopped early and the investigators did not perform formal statistical tests.',
   },
   {
     q: 'Is the benefit just cortisol?',
-    a: 'Partly, and maybe not only. ACTH drives the adrenal to release cortisol through MC2R, so the gel is at least an indirect steroid. Melanocortin receptors also sit on immune cells, and a steroid-independent effect has been proposed. How much of the clinical effect that accounts for is unresolved.',
+    a: 'ACTH stimulates cortisol release. The clinical trial did not determine how much of the response came from adrenal hormones or from other signaling pathways.',
   },
 ];
 ---
@@ -32,7 +32,7 @@ const faqs = [
   seoTitle="MS relapses and repository corticotropin"
   kicker="Inflammation and fibrosis"
   description="An acute multiple sclerosis relapse is an episode of new or worsening neurological symptoms. The ACTH indication concerns relapses in adults."
-  seoDescription="Acthar, an ACTH gel, is labeled for acute MS relapses. A 35-person trial in steroid non-responders favored it on one disability scale; mechanism unclear."
+  seoDescription="What the US label says about recovery from acute MS relapses and what a 35-person trial found after an inadequate corticosteroid response."
   updated="2026"
   about={[
     { name: 'Multiple sclerosis', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Multiple_sclerosis'] },
@@ -50,43 +50,38 @@ const faqs = [
   ]} />
 
   <p>
-    Multiple sclerosis is an immune disease of the central nervous system. A{' '}
-    <strong>relapse</strong> is a new or worsening neurological deficit that lasts, caused by
-    a fresh focus of inflammation. It is not, by itself, a melanocortin disease. It is on
-    this site because repository corticotropin — ACTH in a slow-release gel — is
-    FDA-labeled for the treatment of acute exacerbations of MS in adults.<Cite n={1} /> The
-    same preparation’s other famous inflammatory use is{' '}
-    <a href="/sarcoidosis">symptomatic sarcoidosis</a>.
+    A multiple sclerosis relapse involves new or worsening neurological
+    symptoms. The US label for Acthar Gel covers acute relapses in adults.
+    It describes faster recovery from an episode, with no evidence of a
+    change in the long-term course of MS.<Cite n={1} />
   </p>
 
-  <h2>An indirect steroid, and maybe something else</h2>
+  <h2 id="section-an-indirect-steroid-and-maybe-something-else">What could explain a response?</h2>
   <p>
-    ACTH is cut from <a href="/pomc">POMC</a>. Injected, it binds{' '}
-    <a href="/receptors/mc2r">MC2R</a> on the adrenal cortex and the cortex releases
-    cortisol. For most of the drug’s history that was the whole explanation: Acthar is a
-    way of making the patient produce their own steroid.<Cite n={3} /> High-dose
-    corticosteroids are still the standard drug for an MS relapse that needs treating. The
-    gel sits beside that, not in front of it, and its price has been a long-running
-    argument of its own.<Cite n={3} />
+    <a href="/acth">ACTH</a> is a peptide derived from <a href="/pomc">POMC</a>.
+    It stimulates adrenal cortisol release through <a href="/receptors/mc2r">MC2R</a>.<Cite n={3} />{' '}
+    Researchers have also proposed direct effects on immune cells through
+    other melanocortin receptors.<Cite n={2} />
   </p>
   <p>
-    The melanocortin-specific claim is the extra one. Receptors of this family are also
-    expressed on immune cells, and a steroid-independent <a href="/inflammation">anti-inflammatory effect</a> has been
-    invoked to explain why an ACTH preparation might help when a steroid already has not.
-    The <a href="/therapeutics#corticotropin">therapeutics page</a> keeps the score on that
-    debate. It is plausible pharmacology. It is not, on current evidence, a proven second
-    mechanism you can point to in a patient.
+    Improvement after an inadequate response to corticosteroids might
+    suggest a role for another pathway. But the trial compared the gel with
+    placebo and did not isolate the effect of cortisol.<Cite n={2} /> See the{' '}
+    <a href="/therapeutics#corticotropin">repository corticotropin overview</a> and
+    the evidence on <a href="/inflammation">inflammation</a>.
   </p>
 
   <h2>The trial in steroid non-responders</h2>
   <p>
-    The study that matches the “when steroids fail” use (NCT03126760) enrolled adults with
-    relapsing-remitting MS whose relapse had not responded adequately to high-dose
-    corticosteroids. Thirty-five people were randomized: 18 to 80 units of the gel daily for
-    14 days, 17 to placebo. At day 42, 61% of the gel group and 12% of the placebo group met
-    the disability-scale (EDSS) responder definition. A clinician global impression leaned
-    the same way. The MS Impact Scale did not show a meaningful difference, and there were
-    no serious adverse events in the report.<Cite n={2} />
+    Trial NCT03126760 enrolled adults with relapsing-remitting MS who had
+    responded inadequately to high-dose corticosteroids. At day 42, 11 of 18
+    participants receiving the gel and 2 of 17 receiving placebo met the
+    response threshold on the Expanded Disability Status Scale (EDSS).<Cite n={2} />
+  </p>
+  <p>
+    The EDSS measures disability assessed by a clinician. On the MS Impact
+    Scale, which asks participants how MS affects their lives, the researchers
+    found no meaningful difference between groups.<Cite n={2} />
   </p>
   <p>
     The sponsor stopped enrollment at 35 of the planned 66 participants because of
@@ -98,11 +93,11 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on ACTH gel for MS relapses?</h2>
   <p>
-    Acute MS relapse is a labeled use of an old ACTH drug. The melanocortin content is the
-    peptide and the receptor that turns it into cortisol, plus an unresolved claim about
-    immune-cell receptors. For the hormone, see <a href="/acth">ACTH</a>; for the receptor,{' '}
-    <a href="/receptors/mc2r">MC2R</a>; for every other condition on this map,{' '}
-    <a href="/conditions">the conditions page</a>.
+    The US indication concerns recovery from an acute relapse in adults.<Cite n={1} />{' '}
+    The smaller study focused on a subset with persistent symptoms after
+    corticosteroids. It cannot establish whether treatment prevents another
+    relapse.<Cite n={2} /> Compare the evidence for{' '}
+    <a href="/sarcoidosis">sarcoidosis</a> on the <a href="/conditions">conditions map</a>.
   </p>
 
   <div class="aside-note not-prose">
