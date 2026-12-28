@@ -57,6 +57,16 @@ for (let i = 0; i < records.length; i += 20) {
       hit = { title: work.title[0], doi: work.DOI, pubYear: work.published['date-parts'][0][0],
         journalTitle: work['short-container-title']?.[0] || work['container-title'][0] };
     }
+    // Europe PMC prefixes the meeting code but omits this abstract's DOI.
+    // Require Crossref to corroborate the indexed title and publication year.
+    if (r.pmcid === 'PMC12545094' && hit?.title) {
+      if (!hit.doi && r.doi) {
+        const {message: work} = await read('https://api.crossref.org/works/' + encodeURIComponent(r.doi));
+        if (normalize(work.title[0]) === normalize(hit.title) &&
+            work.published['date-parts'][0][0] === Number(hit.pubYear)) hit.doi = work.DOI;
+      }
+      hit.title = hit.title.replace(/^OR07-06\s+/, '');
+    }
     check(r, hit);
   }
 }
