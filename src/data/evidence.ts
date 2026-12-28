@@ -196,6 +196,8 @@ const sources: Record<string, Grade> = {
   '9819197': 'mechanism',
   '9299416': 'mechanism',
   '9892020': 'mechanism',
+  '9047307': 'mechanism',
+  '23790489': 'mechanism',
   '9454589': 'mechanism',
   '11245447': 'mechanism',
   'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9434962/': 'mechanism',

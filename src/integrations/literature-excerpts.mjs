@@ -41,6 +41,9 @@ export function excerptFor(html, n) {
   let block = anchor.parentNode;
   while (block && !BLOCKS.has(block.tagName)) block = block.parentNode;
   if (!block) return null;
+  // A matrix cell also contains controls, labels and collapsed notes.
+  const reading = attr(block, 'data-citation-text');
+  if (reading) return { text: reading, id: attr(anchor, 'id') };
   const sup = anchor.parentNode?.tagName === 'sup' ? anchor.parentNode : anchor;
   const marked = prose(block, sup).text.replace(/\s+/g, ' ');
   const at = marked.indexOf('\u0000');
