@@ -20,6 +20,7 @@ import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
 const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { trials } = await import('../src/data/trial-tracker.ts');
 const { trialCases } = await import('../src/data/negative-trials.ts');
 const { evidenceGaps } = await import('../src/data/evidence-gaps.ts');
 const { receptorTimelines } = await import('../src/data/receptor-timelines.ts');
@@ -103,6 +104,8 @@ for (const path of new Set([...Object.keys(snapshot), ...Object.keys(rendered)])
 }
 
 // ---- built pages ---------------------------------------------------------------
+const tracker = '/literature/trials';
+const tracked = new Map();
 const trialsPath = '/literature/negative-trials';
 const trialLinks = new Map();
 const recordPages = new Map();
@@ -110,6 +113,11 @@ const citedLines = [];
 for await (const { path, nodes } of pages('dist')) {
   const record = path.match(/^\/literature\/((?:pmid|doi|src)-[a-z0-9-]+)$/)?.[1];
   if (record) recordPages.set(record, nodes);
+  if (path === tracker) {
+    for (const section of nodes.filter(n => n.tagName === 'section' && attr(n, 'id')?.startsWith('NCT'))) {
+      tracked.set(attr(section, 'id'), new Set(descendants(section).map(n => attr(n, 'href'))));
+    }
+  }
   if (path === trialsPath) {
     for (const section of nodes.filter(n => n.tagName === 'section')) {
       const slug = attr(section, 'aria-labelledby');
@@ -213,6 +221,21 @@ for (const slug of ligandCollections) {
   if (!hub.includes(`href="${path}"`) || !sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`) ||
       !view?.articles.includes('/' + slug) || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/${slug}"`))
     fail(`${slug}: missing ligand links or sitemap entry`);
+}
+const trialCsv = readFileSync('dist/literature/trials.csv', 'utf8').trim().split(/\r?\n/).slice(1);
+if (!hub.includes(`href="${tracker}"`) || !sitemap.includes(`<loc>https://melanocortin.com${tracker}</loc>`) ||
+    tracked.size !== trials.length || trialCsv.length !== trials.length) fail('Incomplete trial tracker or CSV');
+for (const [index, t] of trials.entries()) {
+  const links = tracked.get(t.id);
+  const registry = registryUrl(t.id);
+  if (!trialCsv[index]?.startsWith(t.id + ',') || !links?.has(registry) || !links.has(t.source) ||
+      links.has(registry + '?tab=results') !== t.posted ||
+      !links.has('/literature/' + t.key + (t.paper ? '#landmark' : '')) ||
+      !recordPages.get(t.key)?.some(n => attr(n, 'href') === tracker + '#' + t.id))
+    fail(`${t.id}: incomplete trial links or export`);
+}
+for (const r of references.filter(r => r.url.startsWith('https://clinicaltrials.gov/study/'))) {
+  if (!trials.some(t => t.key === r.key && r.url.startsWith(registryUrl(t.id)))) fail('Untracked registry ' + r.key);
 }
 if (!hub.includes(`href="${trialsPath}"`) || !sitemap.includes(`<loc>https://melanocortin.com${trialsPath}</loc>`))
   fail('Missing negative trials guide in library or sitemap');

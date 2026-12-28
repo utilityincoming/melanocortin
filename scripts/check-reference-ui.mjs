@@ -580,6 +580,46 @@ try {
     const filteredKeys = await page.locator('#lit-rows tr:visible th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.deepEqual(filteredKeys, collectionKeys);
   }
+  await open('/pipeline#stage-setmelanotide');
+  await page.locator('#stage-setmelanotide .trial-link').click();
+  const tracked = page.locator('#trial-list section:visible');
+  assert.equal(await page.inputValue('#trial-filter [name=program]'), 'stage-setmelanotide');
+  assert.equal(await tracked.count(), 4);
+  await page.reload();
+  assert.ok((await tracked.allTextContents()).every(text => text.includes('Setmelanotide')));
+  await page.locator('#trial-filter button[type=reset]').click();
+  for (const value of ['paper-only', 'results-only']) {
+    await page.selectOption('#trial-filter [name=evidence]', value);
+    const visible = await tracked.count();
+    assert.ok(visible > 0);
+    assert.equal(await tracked.locator('a[href$="#landmark"]').count(), value === 'paper-only' ? visible : 0);
+    assert.equal(await tracked.locator('a[href$="?tab=results"]').count(), value === 'results-only' ? visible : 0);
+  }
+  await page.locator('.example a').click();
+  await page.locator('#NCT05774756:target details[open]').waitFor();
+  await open('/literature/trials');
+  const trialCount = await tracked.count();
+  assert.ok(trialCount >= 25);
+  await page.fill('#trial-filter input', 'Rhythm');
+  await page.selectOption('#trial-filter [name=phase]', '3');
+  await page.selectOption('#trial-filter [name=status]', 'NOT_YET_RECRUITING');
+  await page.selectOption('#trial-filter [name=evidence]', 'unposted');
+  assert.equal(await tracked.getAttribute('id'), 'NCT07989774');
+  await page.reload();
+  assert.equal(await tracked.getAttribute('id'), 'NCT07989774');
+  await page.selectOption('#trial-filter [name=evidence]', 'posted');
+  assert.equal(await tracked.count(), 0);
+  assert.match(await page.locator('#trial-filter output').textContent(), /No matching trials/);
+  await page.locator('#trial-filter button[type=reset]').click();
+  assert.equal(await tracked.count(), trialCount);
+  assert.equal(new URL(page.url()).search, '');
+  await page.fill('#trial-filter input', 'NCT05774756');
+  await tracked.locator('summary').click();
+  assert.match(await tracked.innerText(), /143 enrolled/);
+  assert.match(await tracked.innerText(), /120 participants/);
+  await tracked.locator('a[href="/literature/pmid-42418774#landmark"]').click();
+  await page.locator('a[href="/literature/trials#NCT05774756"]').click();
+  await page.locator('#NCT05774756:target').waitFor();
   await open('/literature/timeline');
   const visibleEvents = page.locator('.history li:visible');
   const total = await visibleEvents.count();
@@ -610,6 +650,11 @@ try {
   }
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('/literature/trials', base).href);
+  assert.equal(await plain.locator('#trial-list section:visible').count(), trialCount);
+  assert.equal(await plain.locator('#trial-filter').isVisible(), false);
+  await plain.locator('#NCT07086664 summary').click();
+  assert.match(await plain.locator('#NCT07086664').innerText(), /Pfizer/);
   await plain.goto(new URL('/literature/negative-trials', base).href);
   await plain.locator('.key-takeaways a[href="#sarcoidosis"]').click();
   await plain.locator('#sarcoidosis:target').waitFor();
@@ -696,6 +741,8 @@ try {
   assert.equal(await plain.locator('#pipeline-filters').isVisible(), false);
   assert.equal(await plain.locator('#fig-development-stages .program').count(), 22);
   assert.ok(await plain.locator('#stage-setmelanotide:target').isVisible());
+  await plain.locator('#stage-pf-07258669 .trial-link').click();
+  await plain.locator('#NCT07086664:target').waitFor();
   await plain.goto(new URL('/therapeutics', base).href);
   assert.equal(await plain.locator('#compound-index input').isVisible(), false);
   await plain.locator('#catalog summary').nth(1).click();

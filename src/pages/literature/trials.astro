@@ -1,0 +1,211 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Takeaways from '../../components/literature/Takeaways.astro';
+import { trials } from '../../data/trial-tracker';
+import { registryUrl } from '../../lib/trial-disclosures';
+import { referenceByKey } from '../../data/references';
+
+const published = trials.filter(t => t.paper);
+const posted = trials.filter(t => t.posted);
+const programs = [...new Map(trials.flatMap(t => t.program ? [[t.program.id, t.program.compound] as const] : []))]
+  .sort((a, b) => a[1].localeCompare(b[1]));
+const coverage = (trial: typeof trials[number]) => trial.paper
+  ? (trial.posted ? 'both' : 'paper-only')
+  : (trial.posted ? 'results-only' : 'neither');
+const groups = [
+  ['both', 'Paper and posted results'],
+  ['paper-only', 'Paper only'],
+  ['results-only', 'Posted results only'],
+  ['neither', 'Neither linked'],
+] as const;
+const phases = [...new Set(trials.map(t => t.phase))].sort();
+const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort();
+---
+<PageLayout title="Melanocortin clinical trial evidence" kicker="Literature · Clinical research"
+  description={`Compare registered outcomes and enrollment with published findings across ${trials.length} selected trials. Check which results are available on ClinicalTrials.gov.`}
+  updated="2026">
+  <p>Registry snapshot checked 28 December 2026 · <a href="/literature/trials.csv" download>Download all {trials.length} trials (CSV)</a></p>
+  <p class="example">Which sample size should you cite? <a href="#NCT05774756">TRANSCEND</a> enrolled 143 people.
+    The primary BMI analysis covered 120. Use the smaller figure when describing that result.</p>
+  <details class="guide">
+    <summary>How to read enrollment, funding and results</summary>
+    <p>Enrollment covers the full registration. Expand a trial to see the reported cohort, primary outcomes and sponsor.
+      A sponsor manages a trial and may differ from the funder. “Posted results only” means the registry has results and our library has no matched paper. “Paper only” means we link a paper and the registry has no posted results. Check the registry for current recruitment information.</p>
+    <Takeaways heading="Coverage and evidence" items={[
+      ['/methodology#trial-records', 'Methods', `${published.length} registrations link to ${new Set(published.map(t => t.key)).size} papers. One paper can report multiple trials.`],
+      ['/literature/negative-trials', 'Interpreting results', `${posted.length} registrations have posted results. A paper may appear independently of a registry posting.`],
+      ['/pipeline#register', 'Pipeline', 'Trial status describes one study. Program stage covers the listed use and may differ from the phase of a planned trial.'],
+    ]} />
+  </details>
+  <h2 id="registrations">Trials by latest registry update</h2>
+  <form id="trial-filter" hidden role="search" aria-label="Clinical trials">
+    <div class="filters">
+      <label>Search trials
+        <input type="search" name="q" placeholder="Drug, condition or NCT ID" />
+      </label>
+      <label>Pipeline program
+        <select name="program"><option value="">All programs</option>
+          {programs.map(([id, name]) => <option value={id}>{name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="filters">
+      <label>Phase
+        <select name="phase"><option value="">All phases</option>
+          {phases.map(p => <option value={p}>Phase {p}</option>)}
+        </select>
+      </label>
+      <label>Registry status
+        <select name="status"><option value="">All statuses</option>
+          {statuses.map(([s, label]) => <option value={s}>{label}</option>)}
+        </select>
+      </label>
+      <label>Evidence
+        <select name="evidence"><option value="">All evidence</option>
+          <optgroup label="Compare sources across all trials">
+            {groups.map(([value, label]) => (
+              <option value={value}>{label} ({trials.filter(t => coverage(t) === value).length})</option>
+            ))}
+          </optgroup>
+          <option value="published">Linked publication</option>
+          <option value="registry">Registry only in library</option>
+          <option value="posted">Results posted</option>
+          <option value="unposted">No posted results</option>
+        </select>
+      </label>
+    </div>
+    <div class="line"><output aria-live="polite"></output><a href="#trial-list">View trials</a><button type="reset">Clear filters</button></div>
+  </form>
+  <div id="trial-list">
+    {trials.map(t => (
+      <section id={t.id} data-program={t.program?.id} data-phase={t.phase} data-status={t.status}
+        data-evidence={`${t.paper ? 'published' : 'registry'} ${t.posted ? 'posted' : 'unposted'} ${coverage(t)}`}
+        data-title={referenceByKey.get(t.key)?.title}>
+        <div class="line meta">
+          <a href={`#${t.id}`}>{t.id}</a>
+          <span>Phase {t.phase}</span>
+          <span class="status">{t.statusLabel}</span>
+          <time datetime={t.updated}>{t.updated}</time>
+        </div>
+        <h3>{t.drug} · {t.label}</h3>
+        <p>{t.population} · {t.enrollment} {t.estimated ? 'planned' : 'enrolled'}</p>
+        <details>
+          <summary>Outcomes, sponsor and funding</summary>
+          <dl>
+            <dt>Primary outcomes</dt><dd>{t.endpoint}</dd>
+            <dt>Lead sponsor</dt><dd>{t.sponsor}</dd>
+            <dt>Reported funding</dt><dd>{t.paper?.funding ?? 'No linked publication in this collection. Funding cannot be inferred from the sponsor alone.'}</dd>
+            {t.paper && <><dt>Published cohort</dt><dd>{t.paper.cohort}</dd></>}
+            {t.program && <><dt>Program stage</dt><dd><a href={`/pipeline#${t.program.id}`}>{t.program.stage} · {t.program.indication}</a></dd></>}
+          </dl>
+        </details>
+        <div class="line links">
+          <a href={`/literature/${t.key}${t.paper ? '#landmark' : ''}`}>{t.paper ? 'Published findings' : 'Library record'}</a>
+          {t.paper && <span><a data-study-source href={t.source}>Original paper</a></span>}
+          <span><a data-study-source={t.source === registryUrl(t.id) || undefined} href={registryUrl(t.id)}>Registration</a></span>
+          {t.posted ? (
+            <span><a data-study-source={t.source === registryUrl(t.id) + '?tab=results' || undefined}
+              href={registryUrl(t.id) + '?tab=results'}>Posted results</a></span>
+          ) : <span>No posted results</span>}
+        </div>
+        <a class="back" href="#registrations">Back to trial list</a>
+      </section>
+    ))}
+  </div>
+  <p>See the <a href="/literature#clinical-research">clinical research questions</a> for additional studies without a verified registration.</p>
+</PageLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#trial-filter')!;
+  const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')];
+  const rows = [...document.querySelectorAll<HTMLElement>('#trial-list section')];
+  const normalize = (s: string) => s.toLowerCase().replace(/[-–‑]/g, '');
+  const search = rows.map(row => normalize(row.textContent + ' ' + row.dataset.title));
+  function apply() {
+    const data = new FormData(form);
+    const terms = normalize(String(data.get('q'))).trim().split(/\s+/);
+    const program = data.get('program');
+    const phase = data.get('phase');
+    const status = data.get('status');
+    const evidence = String(data.get('evidence'));
+    let count = 0;
+    rows.forEach((row, i) => {
+      row.hidden = !!((program && row.dataset.program !== program) || (phase && row.dataset.phase !== phase) || (status && row.dataset.status !== status) ||
+        (evidence && !row.dataset.evidence?.split(' ').includes(evidence)) || !terms.every(term => search[i].includes(term)));
+      if (!row.hidden) count++;
+    });
+    form.querySelector<HTMLAnchorElement>('a')!.hidden = !count;
+    form.querySelector('output')!.value = count ? `${count} of ${rows.length} trials` : 'No matching trials. Try fewer filters.';
+  }
+  function update() {
+    apply();
+    const url = new URL(location.href);
+    for (const c of controls) {
+      if (c.value) url.searchParams.set(c.name, c.value);
+      else url.searchParams.delete(c.name);
+    }
+    if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const c of controls) {
+      c.value = params.get(c.name) ?? '';
+      if (c instanceof HTMLSelectElement && c.selectedIndex < 0) c.selectedIndex = 0;
+    }
+    apply();
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && rows.includes(target)) {
+      if (target.hidden) form.reset();
+      target.querySelector('details')!.open = true;
+      target.scrollIntoView();
+    }
+  }
+  form.hidden = false;
+  form.addEventListener('input', update);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    update();
+    if (rows.some(row => !row.hidden)) document.getElementById('trial-list')!.scrollIntoView();
+  });
+  form.addEventListener('reset', e => {
+    e.preventDefault();
+    for (const c of controls) c.value = '';
+    update();
+  });
+  window.addEventListener('popstate', restore);
+  restore();
+</script>
+
+<style>
+  #trial-list { scroll-margin-top: 8rem; }
+  .back { display: inline-block; margin-top: .75rem; font-size: .82rem; }
+  .example { font-size: .96rem; }
+  .guide { margin-block: 1rem; }
+  form, section { border: 1px solid var(--border); padding: clamp(.9rem, 3vw, 1.4rem); border-radius: .6rem; }
+  form, section:target { background: var(--accent-soft); }
+  label, dt { font-size: .88rem; font-weight: 600; }
+  input, select {
+    display: block; width: 100%; min-height: 44px; margin-top: .3rem; padding: .5rem;
+    border: 1px solid var(--ui-line); border-radius: .3rem; background: var(--bg); color: var(--text);
+    font-size: 1rem; font-weight: normal;
+  }
+  @media (min-width: 48rem) { .filters + .filters { grid-template-columns: 1fr 1.6fr 2fr; } }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; margin: .9rem 0; }
+  .filters label { min-width: 0; }
+  .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; font-size: .9rem; }
+  button, summary { color: var(--accent-strong); cursor: pointer; font-weight: 600; }
+  button { margin-left: auto; text-decoration: underline; }
+  section { margin: 1.2rem 0; scroll-margin-top: 8rem; }
+  section:target { border-color: var(--accent); }
+  section h3 { margin: .7rem 0 .25rem; }
+  section p, section dd { margin: 0; }
+  .meta { font: .82rem/1.5 monospace; gap: .3rem .8rem; }
+  .status { font-weight: 700; color: var(--accent-strong); }
+  time { margin-left: auto; }
+  details { font-size: .93rem; margin: .75rem 0; }
+  dl { margin: .5rem 0; }
+  dt { margin-top: .6rem; }
+  .links { padding-top: .75rem; border-top: 1px solid var(--border); }
+  section a { text-decoration: underline; text-underline-offset: .2em; }
+</style>
