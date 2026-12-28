@@ -674,6 +674,42 @@
    "year": "2022",
    "url": "https://pubmed.ncbi.nlm.nih.gov/35170192/",
    "key": "pmid-35170192"
+  },
+  {
+   "n": 4,
+   "authors": "Montero-Meléndez T, Gobbetti T, Cooray SN, et al.",
+   "title": "Biased agonism as a novel strategy to harness the proresolving properties of melanocortin receptors without eliciting melanogenic effects.",
+   "source": "J Immunol. 194(7):3381–8 — AP1189 drives ERK1/2 without cAMP, promotes efferocytosis, and does not induce melanogenesis.",
+   "year": "2015",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25725103/",
+   "key": "pmid-25725103"
+  },
+  {
+   "n": 5,
+   "authors": "Dodd J, Jordan R, Makhlina M, et al.",
+   "title": "A novel oral formulation of the melanocortin-1 receptor agonist PL8177 resolves inflammation in preclinical studies of inflammatory bowel disease and is gut restricted in rats, dogs, and humans.",
+   "source": "Front Immunol. 14:1083333.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36891301/",
+   "key": "pmid-36891301"
+  },
+  {
+   "n": 6,
+   "authors": "Evans D, Kenyon K, Ousler G, et al.",
+   "title": "Efficacy and safety of the melanocortin pan-agonist PL9643 in a phase 2 study of patients with dry eye disease.",
+   "source": "J Ocul Pharmacol Ther. 39(9):600–10.",
+   "year": "2023",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37677000/",
+   "key": "pmid-37677000"
+  },
+  {
+   "n": 7,
+   "authors": "Schiöth HB, Muceniece R, Mutulis F, et al.",
+   "title": "Selectivity of cyclic [D-Nal7] and [D-Phe7] substituted MSH analogues for the melanocortin receptor subtypes.",
+   "source": "Peptides. 18(7):1009–13.",
+   "year": "1997",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9357059/",
+   "key": "pmid-9357059"
   }
  ],
  "/binding-matrix": [

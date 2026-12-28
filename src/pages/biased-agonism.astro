@@ -10,19 +10,19 @@ import BiasedAgonism from '../components/fig/BiasedAgonism.astro';
 const faqs = [
   {
     q: 'What is biased agonism?',
-    a: 'Different ligands acting at the same receptor can stabilize distinct receptor conformations that preferentially recruit one intracellular pathway over another — for example Gαs/cAMP signaling versus β-arrestin recruitment or Kir7.1 channel coupling. Because those pathways drive different physiological outputs, one receptor can produce different effects depending on the drug.',
+    a: 'Ligand bias describes how the balance between two signaling responses differs from that of a reference agonist at the same receptor. The comparison depends on the cell system and the assays used.',
   },
   {
-    q: 'Why did early melanocortin drugs cause side effects?',
-    a: 'MC1R through MC5R share a conserved binding pocket, so early peptide agonists activated several receptors at once. The intended metabolic or anti-inflammatory effects came paired with nausea, flushing, and skin darkening; when the fold-gap between MC4R and MC1R is narrow, therapeutic doses spill over onto melanocytes and cause pigmentation.',
+    q: 'How does receptor selectivity differ from signaling bias?',
+    a: 'Receptor selectivity compares one measurement across receptor subtypes. Signaling bias compares pathways at one receptor using a reference ligand.',
   },
   {
     q: 'Why does signaling bias at MC4R matter?',
-    a: 'Human gain-of-function <a href="/receptors/mc4r">MC4R</a> variants that protect against obesity are biased toward β-arrestin recruitment rather than cAMP alone, and they give strong metabolic protection without a proportional rise in blood pressure. Designing agonists with intentional signaling bias is a major focus of next-generation MC4R programs.',
+    a: 'Some MC4R variants favor β-arrestin recruitment and are associated with lower obesity risk. Whether a drug that favors this pathway produces similar benefits requires clinical testing.',
   },
   {
     q: 'How can drug delivery reduce melanocortin side effects?',
-    a: 'By controlling where and how fast the drug arrives. Flattening the peak plasma concentration (Cmax) widens the tolerability window, because rapid peaks drive acute nausea. Gut-restricted oral agonists such as <a href="/pl-8177">PL-8177</a> target ulcerative colitis with minimal systemic absorption, and eye drops such as <a href="/pl-9643">PL-9643</a> treat dry eye disease while keeping systemic exposure negligible.',
+    a: 'Local delivery aims to limit exposure outside the target tissue. Researchers must measure systemic exposure and assess adverse effects separately.',
   },
 ];
 ---
@@ -31,7 +31,7 @@ const faqs = [
   title="Biased Agonism & Tissue-Restricted Delivery"
   seoTitle="Biased Agonism & Tissue-Restricted Delivery in Melanocortins"
   description="Biased agonism is preferential activation of one signaling pathway over another by a ligand at the same receptor, relative to a reference agonist."
-  seoDescription="Why early melanocortin drugs caused nausea, pigmentation and blood-pressure spikes — and how biased signaling and targeted delivery address selectivity."
+  seoDescription="Compare receptor selectivity, signaling bias and local drug delivery using MC4R genetics, resomelagon cell studies and clinical trials of local formulations."
   kicker="Pharmacology & Drug Design"
   updated="2026"
   about={[
@@ -46,57 +46,48 @@ const faqs = [
     [2, 'Studies in hypothalamic neurons also identified coupling between MC4R and the potassium channel Kir7.1.'],
   ]} />
   <p>
-    For decades, the central challenge in melanocortin drug discovery was not
-    potency—it was selectivity. Because <a href="/receptors/mc1r">MC1R</a>{' '}
-    through <a href="/receptors/mc5r">MC5R</a> share a conserved binding pocket,
-    early peptide agonists activated multiple receptors at once, pairing
-    intended metabolic or <a href="/inflammation">anti-inflammatory</a> effects with nausea, flushing, and
-    skin darkening.
+    A drug can favor one receptor, trigger a particular balance of signals
+    inside a cell, or reach higher concentrations in one tissue. Researchers
+    investigate these questions with receptor panels,<Cite n={7} /> signaling
+    assays<Cite n={4} /> and measurements of drug exposure.<Cite n={5} />
   </p>
 
   <h2>1. Receptor selectivity (the fold-gap)</h2>
   <p>
-    The first layer of selectivity is binding affinity: how tightly a ligand
-    binds its target receptor compared with its closest siblings. You can
-    inspect these ratios directly in the{' '}
-    <a href="/selectivity">receptor selectivity tool</a> and{' '}
-    <a href="/binding-matrix">binding matrix</a>. When the fold-gap between
-    MC4R and MC1R is narrow, therapeutic doses spill over onto melanocytes,
-    producing pigmentation.
+    Changing one amino acid in a series of cyclic peptides shifted their
+    relative binding toward <a href="/receptors/mc4r">MC4R</a>.<Cite n={7} />{' '}
+    To interpret a preference like this, check which receptors the study
+    included. The <a href="/selectivity">selectivity tool</a> compares the
+    two lowest Ki values in a matched human panel. The{' '}
+    <a href="/binding-matrix">binding matrix</a> also includes measurements
+    from other species and assays. A binding ratio alone cannot predict
+    skin pigmentation at a given dose.
   </p>
 
   <h2>2. Biased agonism (pathway selectivity)</h2>
   <p>
-    Even at a single receptor such as <a href="/receptors/mc4r">MC4R</a>,
-    different ligands can stabilize distinct receptor conformations that
-    preferentially recruit one intracellular transducer over another:<Cite n={1} />
+    To assess ligand bias, compare two responses at the same receptor for
+    both the test compound and a reference agonist under matched conditions.
+    One example comes from <a href="/resomelagon">resomelagon</a> (AP1189).
+    In cells expressing MC1R or MC3R, AP1189 stimulated ERK1/2 phosphorylation
+    without a detectable rise in cAMP. In mouse macrophages, researchers
+    linked ERK signaling to increased clearance of dying cells.<Cite n={4} />
   </p>
-  <ul>
-    <li>
-      <strong>Gαs / cAMP signaling</strong> is the canonical pathway coupled to
-      melanocortin receptors.
-    </li>
-    <li>
-      <strong>β-arrestin recruitment</strong> and{' '}
-      <strong>Gαq/11 or Kir7.1 channel coupling</strong> mediate distinct
-      physiological outputs, including receptor internalization and neuronal
-      firing.<Cite n={1} /><Cite n={2} />
-    </li>
-  </ul>
   <BiasedAgonism />
   <p>
-    Human genetic studies of gain-of-function <em>MC4R</em> variants that
-    protect against obesity show that variants biased toward β-arrestin
-    recruitment—rather than cAMP alone—drive strong metabolic protection
-    without proportional blood-pressure elevation.<Cite n={1} /> Designing
-    small-molecule or peptide agonists with intentional signaling bias is a
-    major focus of next-generation MC4R programs.
+    A human genetics study changed a different variable. Researchers compared{' '}
+    <a href="/receptors/mc4r">MC4R</a> variants and found that some variants
+    favoring β-arrestin recruitment were associated with lower obesity risk.<Cite n={1} />{' '}
+    A separate study identified MC4R coupling to the potassium channel Kir7.1
+    in mouse hypothalamic neurons.<Cite n={2} /> These findings suggest pathways
+    to investigate. They cannot establish the benefit or safety of a biased drug.
   </p>
 
   <h2>3. Pharmacokinetic &amp; tissue-restricted delivery</h2>
   <p>
-    When receptor selectivity alone is not enough, drug developers restrict{' '}
-    <em>where</em> and <em>how fast</em> the molecule arrives:
+    A local formulation aims to concentrate treatment in one tissue. A study
+    of oral <a href="/pl-8177">PL-8177</a> illustrates how researchers check
+    where a compound goes.<Cite n={5} />
   </p>
   <ul>
     <li>
@@ -106,17 +97,16 @@ const faqs = [
       those trials establish a common nausea threshold across compounds.
     </li>
     <li>
-      <strong>Gut-restricted oral delivery:</strong> Investigational MC1R
-      agonists such as <a href="/pl-8177">PL-8177</a> are formulated for
-      colonic release with minimal systemic absorption, targeting{' '}
-      <a href="/ulcerative-colitis">ulcerative colitis</a> locally without
-      systemic pigmentation.
+      <strong>Gut delivery.</strong> In a human tracer study, researchers detected
+      PL-8177 and its main metabolite in feces. Neither was detectable in
+      plasma or urine.<Cite n={5} /> Clinical benefit in{' '}
+      <a href="/ulcerative-colitis">ulcerative colitis</a> is a separate question.
     </li>
     <li>
-      <strong>Topical &amp; ophthalmic delivery:</strong> Agents such as{' '}
-      <a href="/pl-9643">PL-9643</a> are delivered directly to the ocular
-      surface for <a href="/dry-eye-disease">dry eye disease</a>, keeping
-      systemic exposure negligible.
+      <strong>Eye drops.</strong> In a phase 2 trial of{' '}
+      <a href="/pl-9643">PL-9643</a> for <a href="/dry-eye-disease">dry eye disease</a>,
+      the full study population showed no significant difference from placebo
+      on either primary endpoint at 12 weeks.<Cite n={6} />
     </li>
   </ul>
 
