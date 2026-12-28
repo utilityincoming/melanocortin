@@ -4,6 +4,7 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 import Takeaways from '../../../components/literature/Takeaways.astro';
 import RecordTable from '../../../components/literature/RecordTable.astro';
 import { clinicalLandmarks } from '../../../data/clinical-landmarks.mjs';
+import { ligandCollections, ligandNames } from '../../../data/ligand-collections';
 import { references } from '../../../data/references';
 import { views, matchesView } from '../../../lib/literature-filter';
 import type { SavedView } from '../../../data/views';
@@ -36,6 +37,14 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
       <span> · Other collections </span>
       {views.filter(v => v.filter.receptor && v.slug !== view.slug).map((v, i) => (
         <>{i > 0 && ' · '}<a href={`/literature/view/${v.slug}`}>{v.filter.receptor}</a></>
+      ))}
+    </nav>
+  )}
+  {view.filter.ligand && (
+    <nav aria-label="Ligand research" class="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+      <a href={`/${view.slug}`}>{ligandNames[view.filter.ligand]} guide</a>
+      {ligandCollections.filter(id => id !== view.slug).map(id => (
+        <a href={`/literature/view/${id}`}>{ligandNames[id]}</a>
       ))}
     </nav>
   )}

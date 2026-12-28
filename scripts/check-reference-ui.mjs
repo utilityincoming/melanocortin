@@ -570,6 +570,16 @@ try {
     await page.locator('#study button[type=reset]').click();
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
+  for (const slug of ['alpha-msh', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
+    await open('/literature/view/' + slug);
+    const collectionKeys = await page.locator('.lit-table tbody th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    assert.ok(collectionKeys.length >= 3);
+    await page.getByRole('link', {name: 'Refine these results'}).click();
+    await page.waitForURL(url => url.searchParams.get('ligand') === slug);
+    assert.equal(await page.inputValue('#lit-ligand'), slug);
+    const filteredKeys = await page.locator('#lit-rows tr:visible th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    assert.deepEqual(filteredKeys, collectionKeys);
+  }
   await open('/literature');
   for (const [query, key] of [
     ['PMID 17077189', 'pmid-17077189'],

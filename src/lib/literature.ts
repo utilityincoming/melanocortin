@@ -32,6 +32,7 @@ export const GRADE_ORDER: Grade[] = [
 /** Lowercase, strip diacritics, and reduce punctuation to single spaces. */
 export function fold(value: string): string {
   return value
+    .replace(/α/gi, 'alpha').replace(/β/gi, 'beta').replace(/γ/gi, 'gamma')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
