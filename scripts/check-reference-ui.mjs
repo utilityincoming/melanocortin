@@ -854,6 +854,13 @@ try {
   assert.deepEqual(await plain.locator('#criss-coverage tbody td').allTextContents(),
     ['38', '38', '25', '33', '13', '5', '0.854', '0.850']);
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/afamelanotide', base).href);
+  assert.deepEqual(await plain.locator('#epp-results tbody td').allTextContents(),
+    ['69.4', '40.8', '6.0', '0.8']);
+  assert.equal(await plain.locator('#scenesse-history details').count(), 4);
+  await plain.locator('#scenesse-history summary').last().click();
+  assert.ok(await plain.locator('#scenesse-history details[open] a[href*="cuv105"]').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));

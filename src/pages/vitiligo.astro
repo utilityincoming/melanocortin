@@ -1,4 +1,5 @@
 ---
+import { cuv105Results } from '../data/cuv105';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
@@ -16,7 +17,7 @@ const faqs = [
   },
   {
     q: 'How does a melanocortin drug fit in?',
-    a: 'Afamelanotide, an MC1R agonist that drives pigment, has been studied as an add-on to standard narrowband-UVB phototherapy. The idea is complementary: phototherapy helps bring melanocyte precursors back into the bare skin, and the MC1R agonist then drives those cells to multiply and make pigment. A randomized trial found the combination produced faster, more complete repigmentation than phototherapy alone in some patients, particularly those with darker skin.',
+    a: 'Researchers studied afamelanotide alongside narrowband UVB phototherapy. An earlier trial suggested faster repigmentation in some patients. The CUV105 trial found no statistically significant added benefit.',
   },
   {
     q: 'Is afamelanotide approved for vitiligo?',
@@ -31,10 +32,10 @@ const faqs = [
 
 <PageLayout
   title="Vitiligo"
-  seoTitle="Vitiligo: why a pigment drug alone can't fix it"
+  seoTitle="Afamelanotide and Vitiligo | CUV105 Trial Results"
   kicker="Pigmentation and light"
   description="Vitiligo is an autoimmune disease that causes loss of pigment-producing cells in the skin."
-  seoDescription="Vitiligo destroys melanocytes, so pigment drugs alone can't fix it. Afamelanotide + narrowband UVB is the melanocortin approach — investigational, not approved."
+  seoDescription="How afamelanotide and narrowband UVB were studied for vitiligo, what CUV105 found about repigmentation and why this use remains investigational."
   updated="2026"
   about={[
     { name: 'Vitiligo', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Vitiligo'] },
@@ -92,30 +93,20 @@ const faqs = [
     <RepigmentDuo />
   </Figure>
 
-  <h2>What the trial actually showed</h2>
-  <p>
-    The idea has been tested. A randomized, multicenter trial compared afamelanotide plus
-    narrowband UVB against narrowband UVB alone, and the combination produced faster and more
-    complete repigmentation in a subset of patients — the benefit was clearest in people with
-    darker skin types, whose melanocytes respond strongly to the MC1R signal.<Cite n={1} /> It was
-    not a uniform cure: response varied, the drug added the melanocortin class’s own effects
-    (notably generalized skin darkening, which in vitiligo can increase the contrast with the
-    patches during treatment), and the evidence base remains far smaller than for afamelanotide’s
-    approved use. But it was a genuine demonstration that the pigment switch, correctly timed, can
-    help refill what autoimmunity has emptied.
-  </p>
-
-  <h2>Bottom line: where does the evidence stand on melanocortins in vitiligo?</h2>
-  <p>
-    Vitiligo is a useful corrective to the rest of this site’s pigment pages: the melanocortin
-    system can command pigment, but only where there are living melanocytes to obey. That is why
-    the approach here is combination therapy and why it is still investigational rather than
-    approved — afamelanotide’s license is for <a href="/epp">erythropoietic protoporphyria</a>,
-    not vitiligo.<Cite n={3} /> For the receptor at the center of it, see{" "}
-    <a href="/receptors/mc1r">MC1R</a>; for the approved drug being repurposed, see{" "}
-    <a href="/afamelanotide">afamelanotide</a>; and for why skin darkening rides along with any
-    MC1R agonist, see <a href="/effects">the trade-off</a>.
-  </p>
+  <h2 id="section-what-the-trial-actually-showed">What the trials found</h2>
+  <p>An earlier randomized trial reported faster repigmentation with
+    afamelanotide plus narrowband UVB in some participants, especially those
+    with darker skin types.<Cite n={1} /></p>
+  <p>On December 16, 2026, <a href={cuv105Results}>Clinuvel reported preliminary
+    Phase 3 results (PDF)</a>. In CUV105, adding afamelanotide to narrowband UVB
+    did not produce a statistically significant improvement compared with UVB
+    alone. This applied to both total and facial Vitiligo Area Scoring Index
+    measures at days 140 and 224.</p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-melanocortins-in-vitiligo">What remains uncertain?</h2>
+  <p>The sponsor announced an independent review. The US approval of{' '}
+    <a href="/afamelanotide#sunlight-hours">afamelanotide for EPP</a> concerns
+    pain-free light exposure. It does not establish repigmentation benefit in
+    vitiligo.<Cite n={3} /></p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not a protocol</p>

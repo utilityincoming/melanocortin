@@ -13,10 +13,33 @@ import SynthesisCycle from '../components/fig/SynthesisCycle.astro';
 import DeliveryAndFate from '../components/fig/DeliveryAndFate.astro';
 import ScaleAndRoute from '../components/fig/ScaleAndRoute.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+import { cuv105Results } from '../data/cuv105';
+
+const sources = cited['/afamelanotide'];
+const usTrial = 'https://clinicaltrials.gov/study/NCT01605136';
+const euTrial = 'https://clinicaltrials.gov/study/NCT00979745';
+const label = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94f53286-11dd-7fbb-e053-2a95a90a7c48';
+const published = [
+  { region: 'US', duration: '6 months', active: '69.4', control: '40.8', href: usTrial },
+  { region: 'EU', duration: '9 months', active: '6.0', control: '0.8', href: euTrial },
+];
+const events = [
+  { date: 'Dec 2014', name: 'European authorization', url: sources[3].url, source: 'European Medicines Agency',
+    text: 'The European Commission authorized Scenesse on December 22 to prevent phototoxicity in adults with EPP under exceptional circumstances.' },
+  { date: 'Jul 2015', name: 'Two trials published', url: sources[4].url, source: 'New England Journal of Medicine',
+    text: 'Investigators published the US and European placebo-controlled studies together. The two studies used different diary rules.' },
+  { date: 'Oct 2019', name: 'US approval', url: 'https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/210797Orig1s000Approv.pdf', source: 'FDA approval letter',
+    text: 'The FDA approved the implant on October 8 for adults with a history of phototoxic reactions from EPP.' },
+  { date: 'Dec 2026', name: 'Vitiligo trial results', url: cuv105Results, source: 'Clinuvel announcement',
+    text: 'The sponsor reported no statistically significant advantage in repigmentation from adding afamelanotide to narrowband UVB.' },
+];
+
 const faqs = [
   {
     q: 'What is afamelanotide (Scenesse)?',
-    a: 'Afamelanotide is a synthetic, longer-lasting copy of the natural hormone α-MSH. Sold as Scenesse, it is an FDA-approved drug that activates the MC1R pigment receptor to build up protective skin pigment, used to help people with the rare light-sensitivity disorder erythropoietic protoporphyria (EPP) tolerate more time in the light.',
+    a: 'Afamelanotide is a synthetic analogue of α-MSH. The Scenesse implant activates MC1R in pigment-producing cells, increasing production of eumelanin.',
   },
   {
     q: 'What is afamelanotide approved for?',
@@ -27,6 +50,10 @@ const faqs = [
     a: 'The trials measured how much time people with EPP spent in direct sunlight without pain. Participants who received afamelanotide reported more pain-free time in sunlight than those who received placebo.',
   },
   {
+    q: 'Is afamelanotide approved for vitiligo?',
+    a: 'No. The US approval covers EPP. In the CUV105 vitiligo trial, the sponsor reported no statistically significant repigmentation advantage for the combination over narrowband UVB alone.',
+  },
+  {
     q: 'Is afamelanotide the same as Melanotan?',
     a: 'Melanotan I is an earlier name for afamelanotide. Melanotan II is a different peptide. The US approval covers the Scenesse implant for adults with a history of phototoxic reactions from EPP.',
   },
@@ -35,41 +62,99 @@ const faqs = [
 
 <PageLayout
   title="Afamelanotide"
-  seoTitle="Afamelanotide (Scenesse), MC1R and EPP"
-  kicker="Scenesse · Melanotan I"
-  description="Afamelanotide is a synthetic peptide that activates MC1R and increases eumelanin production."
-  seoDescription="How afamelanotide activates MC1R and what clinical trials measured in adults with erythropoietic protoporphyria (EPP), including pain-free time in sunlight."
-  updated="2026"
+  seoTitle="Afamelanotide (Scenesse) for EPP | Trials and Safety"
+  kicker="Photoprotection · Approved for adult EPP"
+  description="Scenesse is a long-acting afamelanotide implant. The FDA approved it to increase pain-free light exposure in adults with a history of phototoxic reactions from erythropoietic protoporphyria (EPP)."
+  seoDescription="Read the US and European afamelanotide trial results, how Scenesse increases skin pigment, and why its EPP evidence differs from studies of dersimelagon."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
-    { name: 'Afamelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Afamelanotide'] },
+    { name: 'Afamelanotide', type: 'Drug', sameAs: [label] },
+    { name: 'CUV039', type: 'MedicalTrial', sameAs: [usTrial] },
+    { name: 'CUV029', type: 'MedicalTrial', sameAs: [euTrial] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Erythropoietic protoporphyria', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Erythropoietic_protoporphyria'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
-    ['How does it increase pigmentation?', '#section-how-does-afamelanotide-work'],
-    ['Why use an implant?', '#section-an-unusual-delivery-system'],
-  ]} />
-  <KeyTakeaways items={[
-    [1, 'Afamelanotide is a synthetic analogue of α-MSH that increases eumelanin production.'],
-    [5, 'Trials in adults with erythropoietic protoporphyria measured time in sunlight without pain.'],
-    [2, 'The US approval dates to 2019.'],
+    ['How much pain-free time did people record?', '#sunlight-hours'],
+    ['What precautions still apply?', '#precautions'],
+  ]}>
+    <dl class="profile">
+      <dt>Brand</dt><dd>Scenesse</dd>
+      <dt>Earlier name</dt><dd>Melanotan I</dd>
+      <dt>Target</dt><dd><a href="/receptors/mc1r">MC1R</a> agonist</dd>
+      <dt>Form</dt><dd>Subcutaneous peptide implant</dd>
+      <dt>Approved use</dt><dd><a href="/epp">Adult EPP</a></dd>
+      <dt>Investigational use</dt><dd><a href="/vitiligo">Vitiligo</a></dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [5, 'Participants with EPP recorded more pain-free sunlight exposure with afamelanotide than with placebo in two randomized trials.'],
+    [1, 'The implant stimulates eumelanin production independently of sunlight. Light protection remains important.'],
+    [4, 'The European indication is prevention of phototoxicity in adults with EPP.'],
   ]} />
 
-  <p>
-    Afamelanotide (<strong>Scenesse</strong>) is an implant that can help adults with
-    EPP spend more time in sunlight without pain.<Cite n={5} /> The peptide mimics{' '}
-    <a href="/alpha-msh">α-MSH</a> and activates <a href="/receptors/mc1r">MC1R</a>,
-    increasing production of the pigment eumelanin.<Cite n={1} />
-  </p>
+  <h2 id="sunlight-hours">Pain-free sunlight exposure in two trials</h2>
+  <p>Participants kept daily diaries. Researchers added up the qualifying hours
+    for each person and reported the median total in each group.<Cite n={5} /></p>
+  <table id="epp-results">
+    <caption>Median cumulative hours · Published trial results</caption>
+    <thead><tr><th scope="col">Trial</th><th scope="col">Scenesse</th><th scope="col">Placebo</th></tr></thead>
+    <tbody>
+      {published.map(row => (
+        <tr><th scope="row"><a href={row.href}>{row.region}</a><br />{row.duration}</th>
+          <td>{row.active}</td><td>{row.control}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p><strong>Why do the totals differ so much?</strong> The US trial counted direct
+    sunlight from 10 am to 6 pm on pain-free days. The European trial used a
+    shorter window, 10 am to 3 pm, and excluded days spent in a mixture of sun
+    and shade. These rules limit comparisons across trials.<Cite n={1} /><Cite n={5} /></p>
 
-  <h2>The disease it treats</h2>
-  <p>
-    <a href="/epp"><strong>Erythropoietic protoporphyria (EPP)</strong></a> is a rare inherited disorder in
-    which a molecule called protoporphyrin IX builds up in the skin. In sunlight that
-    build-up makes the skin burn with intense, disabling pain — so severe that patients
-    often structure their whole lives around avoiding light.<Cite n={3} />
-  </p>
+  <figure id="us-hours">
+    <figcaption>US trial · Median hours over six months</figcaption>
+    {[published[0].active, published[0].control].map((value, i) => (
+      <div class="hours-row">
+        <strong>{i === 0 ? 'Scenesse' : 'Placebo'}</strong> · {value} hours
+        <svg viewBox="0 0 80 4" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="80" height="4" fill="var(--border)" />
+          <rect width={value} height="4" fill={i === 0 ? 'var(--accent-strong)' : 'var(--text-muted)'} />
+        </svg>
+      </div>
+    ))}
+    <p>Both bars run from 0 to 80 hours. These totals cannot predict how long
+      someone can stay outside on a particular day.<Cite n={5} /></p>
+  </figure>
+
+  <h3>Why the US label shows different numbers</h3>
+  <p>The <a href="/literature/trials#NCT01605136">registry results</a> and the
+    paper give 69.4 and 40.8 hours. The US label reports 64.1 and 40.5 hours
+    for the same trial, CUV039.<Cite n={1} /><Cite n={5} /> The sources do not
+    explain the discrepancy. The table and chart use the published medians throughout.</p>
+
+  <h2 id="precautions">Approved use and safety</h2>
+  <p>The FDA approved Scenesse on October 8, 2019 for adults with a history
+    of phototoxic reactions from EPP.<Cite n={1} /><Cite n={2} /> The European
+    Commission authorized it on December 22, 2014 to prevent phototoxicity
+    in adults with EPP.<Cite n={4} /></p>
+  <p>The US label advises continued sun and light protection and twice-yearly
+    full-body skin exams for new or changing pigmented lesions. Freckles and
+    existing moles can darken.<Cite n={1} /></p>
+  <p>The <a href={label}>updated US prescribing information</a> also describes
+    serious allergic reactions, including anaphylaxis, reported after approval.
+    A history of severe hypersensitivity to afamelanotide or any implant
+    ingredient is a contraindication.</p>
+
+  <h2 id="section-the-disease-it-treats">How EPP causes light sensitivity</h2>
+  <p>In <a href="/epp#section-why-light-becomes-pain">EPP</a>, protoporphyrin IX
+    accumulates and absorbs visible light in the skin. Exposure can trigger
+    intense burning pain.<Cite n={3} /></p>
+  <h2 id="section-how-does-afamelanotide-work">How does afamelanotide work?</h2>
+  <p>The peptide mimics <a href="/alpha-msh">α-MSH</a>. Activating MC1R on
+    melanocytes increases production of eumelanin, a pigment that absorbs light.
+    This response does not require sunlight.<Cite n={1} /></p>
+  <PigmentOnDemand />
 
   <h2 id="section-what-sturdier-actually-means">How does afamelanotide differ from α-MSH?</h2>
   <p>
@@ -102,48 +187,7 @@ const faqs = [
     afamelanotide and which patients it is intended for.<Cite n={1} />
   </p>
 
-  <h2>How does afamelanotide work?</h2>
-  <p>
-    Afamelanotide activates MC1R and stimulates eumelanin production
-    independently of sunlight.<Cite n={1} />
-  </p>
-  <p>
-    In two randomized trials, participants with EPP recorded the time they spent in
-    direct sunlight without pain. In both trials, the afamelanotide group reported
-    more pain-free time than the placebo group.<Cite n={5} />
-  </p>
-  <p id="sunlight-hours">
-    In the US study, participants kept diaries of direct sunlight exposure from
-    10 am to 6 pm on days without pain. The paper and the{' '}
-    <a href="/literature/trials#NCT01605136">registry results</a> give median totals
-    of <strong>69.4 hours with afamelanotide and 40.8 with placebo</strong> over
-    six months.<Cite n={5} /> The FDA label reports 64.1 and 40.5 hours for the
-    same study (CUV039).<Cite n={1} /> These sources do not explain the difference.
-    Both pairs are cumulative totals. Neither predicts how long someone can
-    stay outside on a particular day.
-  </p>
-  <p>
-    The FDA approved it on <strong>October 8, 2019</strong> to increase pain-free light
-    exposure in adults with a history of phototoxic reactions from EPP.<Cite n={1} /><Cite n={2} />
-  </p>
-  <p>
-    The European Commission authorized afamelanotide on{' '}
-    <strong>December 22, 2014</strong>, for the prevention of phototoxicity in adults
-    with EPP. It did so under “exceptional circumstances,” because comprehensive data on
-    efficacy and safety under normal conditions of use could not be provided.<Cite n={4} />
-  </p>
-
-  <h3>What precautions still apply?</h3>
-  <p>
-    The US prescribing information advises continuing sun and light protection
-    during treatment. Afamelanotide can darken freckles and existing moles.
-    The label recommends a full-body skin examination twice a year to check
-    for new or changing pigmented lesions.<Cite n={1} />
-  </p>
-
-  <PigmentOnDemand />
-
-  <h2>An unusual delivery system</h2>
+  <h2 id="section-an-unusual-delivery-system">How the implant releases the peptide</h2>
   <p>
     Scenesse is a controlled-release implant. The peptide is dispersed in a
     biodegradable polymer called poly(DL-lactide-co-glycolide) (PLGA), which
@@ -197,6 +241,29 @@ const faqs = [
     mouth.<Cite n={8} /> The study did not compare it directly with Scenesse.
   </p>
 
+  <h3>Comparing the sunlight endpoints</h3>
+  <p>The <a href="/dersimelagon#section-what-did-the-phase-3-trial-show-for-dersimelagon">INSPIRE trial</a>{' '}
+    measured average daily time before the first warning symptom, which could
+    be tingling before pain. The Scenesse trials counted cumulative hours
+    without pain.<Cite n={5} /> The different endpoints and populations
+    prevent a direct ranking.</p>
+
+  <h2 id="development">Regulatory and trial history</h2>
+  <div id="scenesse-history">
+    {events.map(event => (
+      <details>
+        <summary><span>{event.date}</span> {event.name}</summary>
+        <p>{event.text}</p>
+        <a href={event.url}>{event.source} · {event.date}</a>{' '}
+      </details>
+    ))}
+  </div>
+  <h3>Vitiligo remains investigational</h3>
+  <p>In <a href={cuv105Results}>CUV105 (sponsor report, PDF)</a>, adding afamelanotide
+    to narrowband UVB did not significantly improve repigmentation over phototherapy
+    alone. The <a href="/vitiligo#section-what-the-trial-actually-showed">vitiligo trial</a>{' '}
+    assessed pigment recovery, a different outcome from pain-free light exposure in EPP.</p>
+
   <h2>The Melanotan connection</h2>
   <p>
     <strong>Melanotan I</strong> is an earlier name for afamelanotide.<Cite n={6} />{' '}
@@ -224,9 +291,38 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="afamelanotide" />
 </PageLayout>
+
+<style>
+  .profile { display:grid; grid-template-columns:1fr 1.2fr; font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .note { color:var(--text-muted); }
+  .profile a, #scenesse-history a { color:var(--accent-strong); text-decoration:underline; }
+  #epp-results { table-layout:fixed; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #epp-results caption, #us-hours figcaption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #epp-results th:first-child { width:37%; }
+  .note, #us-hours { font-size:.92rem; }
+  #us-hours { margin:1.5rem 0; }
+  .hours-row { margin-top:1rem; font-variant-numeric:tabular-nums; }
+  .hours-row svg { display:block; width:100%; height:.75rem; margin-top:.35rem; }
+  #scenesse-history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:5.5rem; color:var(--accent-strong); font:.85rem var(--font-mono); }
+  #scenesse-history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    #epp-results :is(th,td) { padding:.6rem .2rem; }
+    #epp-results th:first-child { width:39%; }
+    summary span { display:block; }
+  }
+  @media screen {
+    :global(.article-links:has(> #epp-results) .key-takeaways .source-badge),
+    :global(.article-links:has(> #epp-results) figure + .source-badge > span),
+    :global(.article-links:has(> #epp-results) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+</style>
