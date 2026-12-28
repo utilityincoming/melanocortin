@@ -11,7 +11,7 @@ import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import { stageId, rm718, snapshotYear, stageLabel } from '../data/pipeline';
-import { pipelineChangelog } from '../data/pipeline-changelog';
+import { milestoneTypes, pipelineChangelog } from '../data/pipeline-changelog';
 
 const formatMilestoneDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const milestones = [...pipelineChangelog].sort((a, b) => b.date.localeCompare(a.date));
@@ -19,6 +19,9 @@ const anchorIds = new Set<string>();
 for (const entry of milestones) {
   if (anchorIds.has(entry.id)) throw new Error(`Duplicate pipeline milestone: ${entry.id}`);
   anchorIds.add(entry.id);
+  if (register.filter(row => row.milestone?.id === entry.id).length !== 1) {
+    throw new Error('Expected one program record for milestone ' + entry.id);
+  }
   const date = new Date(entry.date);
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date ||
       date.getUTCFullYear() > Number(snapshotYear)) {
@@ -78,11 +81,11 @@ const faqs = [
         <PipelineMatrix />
         <nav aria-label="Pipeline shortcuts" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a class="quiet" href="#register">Find a program</a>
-          <a class="quiet" href="#pipeline-changelog">Dated milestones ({milestones.length})</a>
+          <a class="quiet" href="#pipeline-changelog">Timeline ({milestones.length})</a>
           <a class="quiet" href="/compare">Compare programs</a>
           <a class="quiet" href="/literature/trials">Check trial evidence</a>
         </nav>
-        <p class="mt-4 text-sm text-[var(--text-muted)]">Latest entry · <a class="quiet underline" href={'#' + milestones[0].id}>{milestones[0].date} · {milestones[0].drug} · {milestones[0].milestone}</a></p>
+        <p class="mt-4 text-sm text-[var(--text-muted)]">Latest milestone · <a class="quiet underline" href={'#' + milestones[0].id}>{milestones[0].date} · {milestones[0].drug} · {milestones[0].milestone}</a></p>
       </div>
     </div>
     <KeyTakeaways items={[
@@ -102,31 +105,41 @@ const faqs = [
 
     <section id="pipeline-changelog" aria-labelledby="pipeline-changelog-title"
       class="mt-12 scroll-mt-8 border-t border-[var(--border)] pt-8">
-      <h2 id="pipeline-changelog-title" class="font-serif text-2xl font-semibold tracking-tight">Pipeline changelog</h2>
-      <p class="mt-2 text-sm text-[var(--text-muted)]">
-        This timeline covers the full register, independent of filters. Each date marks an event in the linked source.
-        The {snapshotYear} snapshot lists selected milestones. It does not give a separate
-        verification date for each program. Other programs may have changed since review.
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="pipeline-changelog-title" class="font-serif text-2xl font-semibold tracking-tight">Pipeline milestones</h2>
+        <a class="quiet text-sm underline" href="/feed.xml">Milestones and corrections RSS</a>
+      </div>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+        Selected events across all programs, newest first. Dates mark events in the cited sources.
+        Register filters leave this timeline unchanged.
       </p>
-      <ol class="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+      <ol class="milestones" role="list">
         {milestones.map(entry => (
-          <li id={entry.id} class="scroll-mt-8 py-4 sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
-            <time datetime={entry.date} class="font-mono text-xs text-[var(--text-muted)]">
-              {formatMilestoneDate.format(new Date(entry.date))}
-            </time>
-            <div>
-              <h3 class="font-serif text-lg font-semibold">{entry.drug} · {entry.milestone}</h3>
+          <li id={entry.id} data-event-kind={entry.kind}>
+            <div class="event-date">
+              <a href={'#' + entry.id} aria-label={`Link to ${entry.drug} milestone, ${formatMilestoneDate.format(new Date(entry.date))}`}>
+                <time datetime={entry.date}>{formatMilestoneDate.format(new Date(entry.date))}</time>
+              </a>
+            </div>
+            <div class="event-detail">
+              <span class="event-type">{milestoneTypes[entry.kind]}</span>
+              <h3 class="mt-1 font-serif text-xl font-semibold">{entry.drug} · {entry.milestone}</h3>
               <p class="text-sm font-medium">{entry.indication}</p>
-              <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{entry.summary}</p>
-              <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <p class="mt-2 text-sm leading-relaxed">{entry.summary}</p>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                <a data-study-source href={entry.sourceUrl} class="quiet underline">{entry.source}</a>
+              </p>
+              <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                 <a class="quiet" href={'#' + register.find(p => p.milestone?.id === entry.id)!.id}>Program record</a>
-                <a data-study-source href={entry.sourceUrl} class="quiet">{entry.source}</a>
                 <a href={entry.href} class="quiet">{entry.drug} {entry.href.includes('#') ? 'background' : 'profile'} →</a>
               </p>
             </div>
           </li>
         ))}
       </ol>
+      <p class="text-sm text-[var(--text-muted)]">
+        The {snapshotYear} snapshot has no separate verification date for each program. Status may have changed since review.
+      </p>
     </section>
 
     <div class="article-links mt-14 leading-relaxed [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:mt-1.5 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
@@ -312,3 +325,21 @@ const faqs = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .milestones { margin-block: 1.5rem; border-block: 1px solid var(--border); }
+  .milestones li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); position: relative; scroll-margin-top: 6rem; }
+  .milestones li:target { background: var(--surface); }
+  .event-date { padding: 1.4rem .5rem; font: 500 .78rem/1.5 var(--font-mono); }
+  .event-date a { color: var(--text-muted); text-decoration: underline; text-underline-offset: .25em; }
+  .event-detail { padding: 1.25rem .5rem 1.5rem 1.5rem; border-inline-start: 1px solid var(--border); overflow-wrap: anywhere; }
+  .event-type { display: block; position: relative; color: var(--accent-strong); font: 600 .75rem/1.6 var(--font-mono); letter-spacing: .065em; text-transform: uppercase; }
+  .event-type::before { content: ''; position: absolute; left: calc(-1.5rem - 5.5px); top: calc(50% - 5px); width: 10px; height: 10px; background: currentColor; border-radius: 50%; }
+  li:target .event-type::before { outline: 1px solid currentColor; outline-offset: 3px; }
+  @media (max-width: 40rem) {
+    .milestones li { display: block; margin-inline-start: .4rem; border-inline-start: 1px solid var(--border); }
+    .event-date { padding: 1.25rem 0 .4rem 1.5rem; }
+    .event-detail { padding-top: 0; border: 0; }
+  }
+  @media print { .milestones li { break-inside: avoid; } }
+</style>
