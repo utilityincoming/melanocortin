@@ -24,6 +24,7 @@ const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
 const { KIND_OF_GRADE } = await import('../src/lib/literature.ts');
+const { ligandCollections, selectedLigandRecords } = await import('../src/data/ligand-collections.ts');
 const { receptorIds } = await import('../src/data/ligands.ts');
 const { compounds } = await import('../src/data/compounds.ts');
 const { CONDITIONS } = await import('../src/data/conditions.ts');
@@ -189,6 +190,18 @@ for (const [key, note] of landmarks) {
   const html = readFileSync(`dist/literature/${key}/index.html`, 'utf8');
   if (!html.includes('id="landmark"') || !html.includes(`href="/literature/${note.next}#landmark"`))
     fail(`${key}: missing rendered note or next paper`);
+}
+for (const slug of ligandCollections) {
+  const view = views.find(v => v.slug === slug);
+  const path = `/literature/view/${slug}`;
+  if (view?.filter.ligand !== slug || new Set(view.reading.map(r => r.key)).size < 3)
+    fail(`${slug}: missing ligand collection or reading guide`);
+  const keys = selectedLigandRecords[slug] ?? [];
+  if (keys.some(key => !byKey.has(key)) || new Set(keys).size !== keys.length)
+    fail(`${slug}: unknown or repeated ligand record`);
+  if (!hub.includes(`href="${path}"`) || !sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`) ||
+      !view?.articles.includes('/' + slug) || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/${slug}"`))
+    fail(`${slug}: missing ligand links or sitemap entry`);
 }
 for (const id of receptorIds) {
   const slug = id.toLowerCase();

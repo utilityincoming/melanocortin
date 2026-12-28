@@ -10,6 +10,7 @@ import RecordTable from '../../components/literature/RecordTable.astro';
 import LetterNav from '../../components/literature/LetterNav.astro';
 import { clinicalLandmarks } from '../../data/clinical-landmarks.mjs';
 import { receptorLandmarks as landmarks } from '../../data/landmarks.mjs';
+import { ligandCollections, ligandNames, ligandsFor } from '../../data/ligand-collections';
 import { references } from '../../data/references';
 import { cited } from '../../data/citations';
 import { evidence } from '../../data/evidence';
@@ -28,7 +29,14 @@ const compoundCounts = count(references.flatMap((r) => r.compounds ?? []));
 const conditionCounts = count(references.flatMap((r) => r.indications ?? []));
 const gradeCounts = count(references.map((r) => r.grade));
 const kindCounts = count(references.map((r) => r.kind));
+const ligandCounts = count(records.flatMap(ligandsFor));
+const groups = [
+  ['Receptors', views.filter(v => v.filter.receptor)],
+  ['Ligands', views.filter(v => v.filter.ligand)],
+  ['Trials and regulatory decisions', views.filter(v => !v.filter.receptor && !v.filter.ligand)],
+] as const;
 const facets = [
+  { name: 'ligand', label: 'Ligand collection', options: ligandCollections.map(id => [id, ligandNames[id], ligandCounts.get(id)]) },
   { name: 'receptor', label: 'Receptor', options: [...receptorCounts].sort().map(([id, n]) => [id, receptorChip(id).label, n]) },
   { name: 'compound', label: 'Compound', options: [...compoundCounts].map(([id, n]) => [id, compoundChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
   { name: 'indication', label: 'Condition', options: [...conditionCounts].map(([id, n]) => [id, conditionChip(id).label, n]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))) },
@@ -57,11 +65,16 @@ const unresolved = references.filter((r) => r.unresolved).length;
 
   <section aria-labelledby="lit-collections">
     <h2 id="lit-collections">Browse by topic</h2>
-    <ul class="lit-collections">
-      {views.map((v) => (
-        <li><a href={`/literature/view/${v.slug}`}>{v.title}</a> · {records.filter(r => matchesView(r, v.filter)).length} records</li>
-      ))}
-    </ul>
+    {groups.map(([heading, group]) => (
+      <section>
+        <h3>{heading}</h3>
+        <ul class="lit-collections">
+          {group.map(v => (
+            <li><a href={`/literature/view/${v.slug}`}>{v.title}</a> · {records.filter(r => matchesView(r, v.filter)).length} records</li>
+          ))}
+        </ul>
+      </section>
+    ))}
     <p>New to the field? Start with{' '}
       <a href="/literature/pmid-17077189">Cone’s review of melanocortin physiology</a>.</p>
   </section>
@@ -145,7 +158,7 @@ const unresolved = references.filter((r) => r.unresolved).length;
   <script is:inline type="module">
 const f=document.getElementById('lit-form'),rows=[...document.querySelectorAll('#lit-rows tr')],out=document.getElementById('lit-count'),none=document.getElementById('lit-empty'),total=rows.length;
 const syn=JSON.parse(document.getElementById('lit-syn').textContent).map(([p,r])=>[new RegExp(' '+p+' ','g'),' '+r+' ']);
-const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+const fold=s=>s.replace(/α/gi,'alpha').replace(/β/gi,'beta').replace(/γ/gi,'gamma').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
 const canon=s=>{let o=' '+fold(s)+' ';for(const[p,r]of syn)o=o.replace(p,r).replace(p,r);return o.replace(/\s+/g,' ').trim()};
 const has=(v,x)=>!x||v.split(' ').includes(x);
 function apply(q){
@@ -153,7 +166,7 @@ function apply(q){
   const t=canon(q.get('q')??'').split(' ').filter(Boolean),from=+q.get('from')||0,to=+q.get('to')||1e4;
   let n=0;
   for(const r of rows){const d=r.dataset,y=+d.y;
-    d.s??=canon(r.cells[0].textContent+' '+d.r+' '+d.c);const ok=t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
+    d.s??=canon(r.cells[0].textContent+' '+d.r+' '+d.c+' '+d.l);const ok=has(d.l,q.get('ligand'))&&t.every(w=>d.s.includes(w))&&has(d.r,q.get('receptor'))&&has(d.c,q.get('compound'))&&has(d.i,q.get('indication'))&&has(d.g,q.get('grade'))&&has(d.k,q.get('kind'))&&y>=from&&y<=to;
     r.hidden=!ok;n+=ok}
   none.hidden=n>0;
   out.textContent=n===total?`Showing all ${total} records.`:`Showing ${n} of ${total} records.`;

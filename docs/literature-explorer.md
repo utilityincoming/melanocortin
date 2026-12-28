@@ -184,3 +184,9 @@ Each clinical question links to the original record from the library and from ev
 Match each NCT number to the paper or its Europe PMC metadata, then confirm the study population, intervention and comparison on ClinicalTrials.gov. For the two corticotropin papers with PMIDs 28353116 and 34984839 the NCT numbers appear in the full text. The RECONNECT, genetic deficiency and afamelanotide protoporphyria publications each describe two trials. Keep each registry's enrollment separate from randomized, treated and analyzed counts reported by the authors.
 
 Run `node --use-env-proxy scripts/verify-trials.mjs` to compare the snapshot with the live ClinicalTrials.gov API. This is optional and the build stays offline. Review the version history when the posting date changes. Compare the primary outcome summaries manually, including the time windows. Check funding against the publication, separately from the registry sponsor. Where the abstract leaves funding unclear, state the limit. For PMID 19092146 the panel identifies indexed grants only. Update the methodology check date and affected clinical note dates after substantive changes.
+
+## Ligand collections
+
+Use the stable record keys in `src/data/ligand-collections.ts` for the six selected reading lists. A reference on a drug page can provide general background, so a compound tag alone does not establish membership. Keep endogenous α-MSH distinct from its synthetic analogues and distinguish ACTH physiology from trials of repository corticotropin. The setmelanotide view retains its original compound membership.
+
+Each ligand view in `src/data/views.ts` links to the corresponding guide and features three source notes. The filter, page, record backlinks and CSV/BibTeX downloads use the same membership. After a change, run the build and UI checks to verify that refining a collection returns the same ordered rows.
