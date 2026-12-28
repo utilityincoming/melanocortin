@@ -1,13 +1,6 @@
 ---
 import { direction, chevron } from '../../lib/figure';
-// cilia-antenna — why a disease of the cell's antenna becomes a melanocortin
-// disease. Hypothalamic neurons read leptin and melanocortin signals through
-// receptors that must sit on the primary cilium, a single antenna-like
-// projection. The BBSome, the protein complex broken in Bardet-Biedl syndrome,
-// ferries those receptors out to the cilium. Left: healthy — receptors reach
-// the antenna, the signal is heard. Right: BBS — the BBSome fails, receptors
-// never reach the cilium, the leptin-melanocortin signal is lost, and appetite
-// runs unchecked. Schematic; SVG-only, wrap in <Figure>.
+// Simplified model of altered ciliary protein trafficking.
 ---
 
 <svg
@@ -17,15 +10,9 @@ import { direction, chevron } from '../../lib/figure';
   aria-labelledby="ca-t ca-d"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <title id="ca-t">Why Bardet–Biedl syndrome is a melanocortin disease</title>
+  <title id="ca-t">Ciliary signaling in Bardet–Biedl syndrome</title>
   <desc id="ca-d"
-    >Hypothalamic appetite neurons sense leptin and melanocortin signals through
-    receptors that must be positioned on the primary cilium, an antenna-like
-    projection. The BBSome complex delivers those receptors to the cilium. In a
-    healthy neuron the receptors reach the antenna and the signal is heard. In
-    Bardet-Biedl syndrome the BBSome is faulty, the receptors never reach the
-    cilium, and the leptin-melanocortin appetite signal is lost, so hunger runs
-    unchecked.</desc
+    >Schematic comparing normal ciliary protein localization with one possible disruption in Bardet–Biedl syndrome. Altered trafficking may affect appetite signaling.</desc
   >
 
   <!-- ===== healthy neuron ===== -->
@@ -43,8 +30,8 @@ import { direction, chevron } from '../../lib/figure';
   <text x="150" y="214" text-anchor="middle" class="cell-s">signal heard</text>
   <!-- BBSome ferrying up -->
   <path class="ferry accent-st" d="M150 150 V120" marker-end="url(#ca-arr-a)" />
-  <text x="150" y="268" text-anchor="middle" class="foot accent-t">BBSome ferries MC4R + leptin</text>
-  <text x="150" y="282" text-anchor="middle" class="foot accent-t">receptors to the antenna</text>
+  <text x="150" y="268" text-anchor="middle" class="foot accent-t">Signaling proteins reach</text>
+  <text x="150" y="282" text-anchor="middle" class="foot accent-t">the primary cilium</text>
 
   <!-- divider -->
   <line class="div" x1="320" y1="40" x2="320" y2="284" />
@@ -54,18 +41,18 @@ import { direction, chevron } from '../../lib/figure';
   <circle class="cell" cx="490" cy="190" r="66" />
   <!-- bare cilium -->
   <rect class="cilium" x="482" y="70" width="16" height="70" rx="8" />
-  <text x="526" y="92" class="anno">antenna is bare</text>
+  <text x="526" y="92" class="anno">altered cilium</text>
   <!-- receptors stuck in the body -->
   <circle class="rec stuck" cx="470" cy="196" r="8" />
   <circle class="rec stuck" cx="500" cy="204" r="8" />
   <circle class="rec stuck" cx="486" cy="176" r="8" />
-  <text x="490" y="232" text-anchor="middle" class="cell-s">receptors stranded</text>
+  <text x="490" y="232" text-anchor="middle" class="cell-s">altered trafficking</text>
   <!-- broken ferry -->
   <path class="ferry broken" d="M490 150 V124" />
   <line class="xmark" x1="482" y1="134" x2="498" y2="150" />
   <line class="xmark" x1="498" y1="134" x2="482" y2="150" />
-  <text x="490" y="268" text-anchor="middle" class="foot">BBSome faulty → signal lost →</text>
-  <text x="490" y="282" text-anchor="middle" class="foot">hunger runs unchecked</text>
+  <text x="490" y="268" text-anchor="middle" class="foot">Altered signaling may</text>
+  <text x="490" y="282" text-anchor="middle" class="foot">affect appetite</text>
 
   <defs>
     <marker id="ca-arr-a" {...direction}>
@@ -83,15 +70,9 @@ import { direction, chevron } from '../../lib/figure';
   aria-labelledby="ca-t-n ca-d-n"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <title id="ca-t-n">Why Bardet–Biedl syndrome is a melanocortin disease</title>
+  <title id="ca-t-n">Ciliary signaling in Bardet–Biedl syndrome</title>
   <desc id="ca-d-n"
-    >Hypothalamic appetite neurons sense leptin and melanocortin signals through
-    receptors that must be positioned on the primary cilium, an antenna-like
-    projection. The BBSome complex delivers those receptors to the cilium. In a
-    healthy neuron the receptors reach the antenna and the signal is heard. In
-    Bardet-Biedl syndrome the BBSome is faulty, the receptors never reach the
-    cilium, and the leptin-melanocortin appetite signal is lost, so hunger runs
-    unchecked.</desc
+    >Schematic comparing normal ciliary protein localization with one possible disruption in Bardet–Biedl syndrome. Altered trafficking may affect appetite signaling.</desc
   >
   <!-- healthy neuron -->
   <text x="160" y="30" text-anchor="middle" class="col-h accent-t">Healthy</text>
@@ -104,8 +85,8 @@ import { direction, chevron } from '../../lib/figure';
   <text x="110" y="196" text-anchor="middle" class="cell-t">neuron</text>
   <text x="110" y="216" text-anchor="middle" class="cell-s">signal heard</text>
   <path class="ferry accent-st" d="M110 150 V120" marker-end="url(#ca-arr-a-n)" />
-  <text x="160" y="280" text-anchor="middle" class="foot accent-t">BBSome ferries MC4R + leptin</text>
-  <text x="160" y="298" text-anchor="middle" class="foot accent-t">receptors to the antenna</text>
+  <text x="160" y="280" text-anchor="middle" class="foot accent-t">Signaling proteins reach</text>
+  <text x="160" y="298" text-anchor="middle" class="foot accent-t">the primary cilium</text>
 
   <line class="div" x1="20" y1="318" x2="300" y2="318" />
 
@@ -113,17 +94,17 @@ import { direction, chevron } from '../../lib/figure';
   <text x="160" y="350" text-anchor="middle" class="col-h">Bardet–Biedl</text>
   <circle class="cell" cx="110" cy="510" r="66" />
   <rect class="cilium" x="102" y="390" width="16" height="70" rx="8" />
-  <text x="140" y="412" class="anno">antenna is bare</text>
+  <text x="140" y="412" class="anno">altered cilium</text>
   <circle class="rec stuck" cx="90" cy="516" r="8" />
   <circle class="rec stuck" cx="120" cy="524" r="8" />
   <circle class="rec stuck" cx="106" cy="496" r="8" />
-  <text x="110" y="548" text-anchor="middle" class="cell-s">receptors</text>
-  <text x="110" y="564" text-anchor="middle" class="cell-s">stranded</text>
+  <text x="110" y="548" text-anchor="middle" class="cell-s">altered</text>
+  <text x="110" y="564" text-anchor="middle" class="cell-s">trafficking</text>
   <path class="ferry broken" d="M110 470 V444" />
   <line class="xmark" x1="102" y1="454" x2="118" y2="470" />
   <line class="xmark" x1="118" y1="454" x2="102" y2="470" />
-  <text x="160" y="600" text-anchor="middle" class="foot">BBSome faulty → signal lost →</text>
-  <text x="160" y="618" text-anchor="middle" class="foot">hunger runs unchecked</text>
+  <text x="160" y="600" text-anchor="middle" class="foot">Altered signaling may</text>
+  <text x="160" y="618" text-anchor="middle" class="foot">affect appetite</text>
 
   <defs>
     <marker id="ca-arr-a-n" {...direction}>

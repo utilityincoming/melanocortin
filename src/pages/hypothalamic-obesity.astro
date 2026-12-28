@@ -10,7 +10,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 const faqs = [
   {
     q: 'What is hypothalamic obesity?',
-    a: 'It is severe, relentless weight gain caused by physical damage to the hypothalamus — the brain region that houses the appetite thermostat. It is not a willpower problem: the brain’s "you are full" signal is physically interrupted, so hunger stays switched on regardless of how much a person eats.',
+    a: 'Acquired hypothalamic obesity can follow injury to the brain region that regulates appetite and energy use. Rapid weight gain can reflect both increased hunger and reduced energy expenditure.',
   },
   {
     q: 'What causes it?',
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'Why is it so hard to treat with diet or standard drugs?',
-    a: 'Because the damage sits upstream of the melanocortin appetite circuit. Diet and exercise fight against a brain that is actively defending a higher weight, and older obesity drugs and even bariatric surgery have worked poorly because they don’t restore the missing signal.',
+    a: 'Hypothalamic injury can reduce energy expenditure and change hunger and fullness signals. These changes can make weight management difficult even with substantial lifestyle changes.',
   },
   {
     q: 'Is there a treatment now?',
@@ -32,7 +32,7 @@ const faqs = [
   seoTitle="Hypothalamic obesity: the broken hunger brake"
   kicker="Appetite and energy balance"
   description="Acquired hypothalamic obesity is a disorder of energy balance that can follow injury to the hypothalamus."
-  seoDescription="Hypothalamic obesity follows injury that severs the melanocortin appetite brake. Why diet and older drugs fail, and why the MC4R agonist setmelanotide works."
+  seoDescription="How hypothalamic injury changes energy balance, what the TRANSCEND trial measured and which patients the US setmelanotide indication covers."
   updated="2026"
   about={[
     { name: 'Hypothalamic obesity', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Hypothalamic_obesity'] },
@@ -52,31 +52,23 @@ const faqs = [
   ]} />
 
   <p>
-    Of all the ways the <a href="/system">melanocortin system</a> can fail, the most
-    stark is mechanical: not a gene misspelled at birth, but a working appetite
-    circuit physically cut by injury. That is <strong>hypothalamic obesity</strong> —
-    and it is the clearest possible proof that body weight is regulated by a brain
-    circuit, because when you damage the circuit, the regulation breaks.
+    Injury to the hypothalamus can disrupt both appetite and energy use.
+    Rapid weight gain can follow a tumor near this region or its treatment.
+    The <a href="/system">melanocortin system</a> is one of the pathways
+    involved.<Cite n={2} /><Cite n={3} />
   </p>
 
   <h2>What actually breaks</h2>
   <p>
-    The hypothalamus houses the body's appetite thermostat. The fat hormone leptin
-    reports how much energy is stored; that signal drives <a href="/system">POMC</a>{' '}
-    neurons to release α-MSH; α-MSH activates <a href="/receptors/mc4r">MC4R</a>, which
-    produces the sensation of fullness and keeps energy expenditure up.<Cite n={2} /> A
-    tumor, surgery, or radiation in this small region physically destroys the
-    neurons that carry that signal. Measurements bear this out: people with
-    hypothalamic injury from craniopharyngioma have markedly reduced α-MSH — a
-    melanocortin pathway running on empty not because the parts are faulty, but
-    because the wiring is severed.<Cite n={3} />
+    Leptin signals the amount of energy stored in fat. It helps regulate{' '}
+    <a href="/system">POMC</a> neurons, which release α-MSH. This peptide
+    activates <a href="/receptors/mc4r">MC4R</a> in circuits involved in
+    fullness and energy expenditure.<Cite n={2} />
   </p>
   <p>
-    The consequence is a brain that never hears "you are full." Hunger stays switched
-    on, and at the same time damage to the region's autonomic outputs lowers energy
-    expenditure and pushes calories into fat storage.<Cite n={2} /> Weight climbs on both
-    ends of the ledger at once — more intake, less burn — which is why the gain is so
-    rapid and so hard to reverse.
+    The balance of symptoms varies. Some people report intense hunger.
+    Others may gain weight because their bodies use less energy, even without
+    a large change in food intake.<Cite n={2} /><Cite n={3} />
   </p>
 
   <h2>Who it happens to</h2>
@@ -90,29 +82,18 @@ const faqs = [
     who survived something serious and were then handed a second, metabolic injury.
   </p>
 
-  <h2>Why diet and the old playbook failed</h2>
+  <h2 id="section-why-diet-and-the-old-playbook-failed">Why can weight management be difficult?</h2>
   <p>
-    This is the part that matters most, and the part most often misunderstood.
-    Hypothalamic obesity does not respond to the standard advice because the standard
-    advice assumes an intact appetite brake. Asking someone to eat less works against
-    a brain that is <em>actively defending</em> a higher weight — every attempt is
-    fought by a hunger signal that has no off switch. Historically, older appetite
-    drugs, stimulants, and even bariatric surgery produced disappointing results
-    here, precisely because none of them restored the missing melanocortin signal;
-    they worked around a circuit rather than reconnecting it.<Cite n={1} /> The failure
-    was never the patient's discipline. It was that the tool never matched the
-    lesion.
+    After hypothalamic injury, the same daily food intake can lead to
+    weight gain if energy expenditure falls. Changes in sleep and physical
+    activity can complicate weight management further.<Cite n={1} /><Cite n={2} />
   </p>
 
-  <h2>Why an MC4R agonist finally fits</h2>
+  <h2 id="section-why-an-mc4r-agonist-finally-fits">Why target MC4R after injury?</h2>
   <p>
-    The logic that makes <a href="/setmelanotide">setmelanotide</a> work here is
-    almost elegant. The injury sits <em>upstream</em> of MC4R — it wipes out the
-    neurons that would normally deliver α-MSH — but the receptor itself, on the
-    surviving downstream neurons, is usually intact. A synthetic MC4R agonist
-    bypasses the damaged wiring and stimulates those remaining receptors directly,
-    re-creating the fullness signal the injury erased.<Cite n={1} /> You cannot repair
-    the destroyed neurons, but you can feed the circuit from below the break.
+    <a href="/setmelanotide">Setmelanotide</a> directly activates MC4R.
+    Researchers tested whether stimulating this part of the pathway could
+    reduce body mass index (BMI) after hypothalamic injury.<Cite n={6} />
   </p>
   <p>
     In March 2026 the FDA approved setmelanotide for acquired hypothalamic
@@ -125,20 +106,22 @@ const faqs = [
     setmelanotide.<Cite n={6} />
   </p>
   <p>
-    The sponsor’s approval announcement reported a separate analysis of 142
-    participants, with a difference of 18.4 percentage points.<Cite n={4} />{' '}
+    The sponsor’s announcement and US prescribing information describe
+    a larger analysis of 142 participants with a difference of 18.4 percentage
+    points.<Cite n={4} /><Cite n={7} /> These estimates come from different
+    analysis populations within the same trial.<Cite n={6} /><Cite n={7} />{' '}
     See the <a href="/setmelanotide">setmelanotide trial summary</a> and compare
     how <a href="/glp1-appetite">GLP-1 drugs</a> affect appetite.
   </p>
 
   <h2>Bottom line: where does the evidence stand on treating hypothalamic obesity?</h2>
   <p>
-    Hypothalamic obesity is the melanocortin system's most literal lesson: damage the
-    appetite circuit and appetite regulation collapses, no matter how motivated the
-    person is. That reframing — from moral failing to severed wiring — is itself part
-    of the treatment, and it is why the arrival of a drug that plugs back into the
-    circuit from below is a genuinely hopeful turn for a group of patients who spent
-    a long time being told, wrongly, to simply try harder.
+    The randomized trial found a greater average reduction in BMI with
+    setmelanotide than with placebo.<Cite n={6} /> The US label also flags
+    acute adrenal insufficiency in people with secondary adrenal insufficiency
+    and sodium imbalance in those with central diabetes insipidus. These
+    risks matter because hypothalamic injury can affect several hormonal
+    systems.<Cite n={7} />
   </p>
 
   <div class="aside-note not-prose">

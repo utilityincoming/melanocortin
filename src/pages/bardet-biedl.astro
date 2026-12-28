@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'Why does a disease of cell antennae cause obesity?',
-    a: 'Because the appetite neurons of the hypothalamus read leptin and melanocortin signals through receptors that have to sit on the primary cilium. The protein complex broken in BBS, the BBSome, is what delivers those receptors to the antenna. When it fails, the leptin–melanocortin signal is never properly heard, and hunger goes unchecked — which is why BBS obesity connects to the melanocortin system.',
+    a: 'BBS affects primary cilia, which help cells receive signals. Disrupted signaling in brain circuits that regulate appetite may contribute to obesity. The precise mechanism can vary.',
   },
   {
     q: 'Is there a treatment for the obesity in BBS?',
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'How is BBS related to the other melanocortin obesity conditions?',
-    a: 'They converge. POMC and leptin-receptor deficiency break the appetite circuit by removing the signal or its receptor; BBS breaks it by stopping the receptors from reaching the place they need to work. All of them end at an under-driven MC4R, which is why setmelanotide — acting at MC4R — helps across the group.',
+    a: 'POMC and LEPR deficiencies affect specific components of appetite signaling. BBS affects ciliary function in many tissues. Setmelanotide activates MC4R and has been studied for obesity in all three conditions.',
   },
 ];
 ---
@@ -34,7 +34,7 @@ const faqs = [
   seoTitle="Bardet–Biedl syndrome & the MC4R appetite circuit"
   kicker="Appetite and energy balance"
   description="Bardet–Biedl syndrome is an inherited disorder of cilia that can disrupt appetite regulation and cause obesity."
-  seoDescription="Bardet–Biedl syndrome is a ciliopathy whose obesity is melanocortin biology: MC4R can't reach the cilium where it works. Setmelanotide's second approval."
+  seoDescription="How Bardet–Biedl syndrome affects cilia and appetite, who took part in the setmelanotide trial and how to interpret the weight and hunger outcomes."
   updated="2026"
   about={[
     { name: 'Bardet–Biedl syndrome', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Bardet%E2%80%93Biedl_syndrome'] },
@@ -53,49 +53,36 @@ const faqs = [
   ]} />
 
   <p>
-    Most of the melanocortin obesity conditions break the <a href="/receptors/mc4r">appetite
-    circuit</a> by removing a part of it — the <a href="/pomc-deficiency">precursor or its
-    receptor</a>. <strong>Bardet–Biedl syndrome</strong> breaks it in a stranger, more
-    revealing way: everything is present, but the receptors that read the appetite signal
-    cannot get to the place they are supposed to work. It is a melanocortin disease by a
-    back door, and following that back door turns out to explain a great deal.<Cite n={2} />
+    Bardet–Biedl syndrome (BBS) can affect vision, kidney function and body
+    weight.<Cite n={2} /> Researchers have studied whether activating{' '}
+    <a href="/receptors/mc4r">MC4R</a> can help people with BBS manage
+    obesity.<Cite n={1} />
   </p>
 
   <h2>A disease of the cell's antenna</h2>
   <p>
-    BBS is what doctors call a <strong>ciliopathy</strong>. Nearly every cell in the body
-    carries a single <strong>primary cilium</strong> — a slender, antenna-like projection it
-    uses to sense its surroundings and receive signals. BBS is caused by mutations in a set
-    of genes (more than twenty are now known) that build a protein machine called the{' '}
-    <strong>BBSome</strong>, whose job is to traffic specific receptors out to that antenna
-    and manage what sits on it.<Cite n={2} /> Because cilia are everywhere, the damage is
-    everywhere: the light-sensing cells of the retina degenerate, causing progressive sight
-    loss; the kidneys, limbs, and reproductive system develop abnormally; and the appetite
-    system misfires. The classic features include rod–cone retinal dystrophy, obesity,
-    postaxial polydactyly (extra fingers or toes), kidney anomalies, hypogonadism, and
-    learning difficulties.<Cite n={2} />
+    A <strong>primary cilium</strong> is a small projection that helps a cell
+    sense its surroundings. Several genes associated with BBS encode parts of
+    the BBSome, a protein complex involved in moving proteins into and out of
+    cilia. Clinical features can include retinal degeneration, extra fingers
+    or toes, kidney abnormalities and early obesity.<Cite n={2} />
   </p>
 
   <h2>Why the antenna matters for appetite</h2>
   <p>
-    Here is the connection to this site. The appetite neurons of the hypothalamus do not read{" "}
-    <a href="/system">leptin</a> and melanocortin signals from just anywhere on their surface
-    — the relevant receptors, including the machinery of the <a href="/receptors/mc4r">MC4R</a>{' '}
-    appetite pathway, need to be positioned on the primary cilium to work properly. The BBSome
-    is what ferries them there. When the BBSome is faulty, those receptors never reach the
-    antenna; they are left stranded in the cell body, and the leptin–melanocortin signal that
-    should restrain hunger is simply not received.<Cite n={2} />
+    Neurons use signals from other cells to regulate hunger. One proposed
+    explanation for obesity in BBS is that changes in ciliary function disrupt
+    how neurons respond to these signals.<Cite n={2} />
   </p>
   <p>
-    So the break in BBS is subtly different from the one in POMC deficiency, and the difference
-    is worth holding onto. In POMC deficiency the <em>signal</em> is missing. In BBS the signal
-    is made and released, but there is no properly placed <em>receiver</em>. Both roads arrive
-    at the same destination: an MC4R pathway that is not being driven, and an appetite with no
-    brake.
+    This differs from <a href="/pomc-deficiency">POMC deficiency</a>, which
+    affects production of signaling peptides.<Cite n={3} /> A change in weight
+    during treatment cannot tell us which proteins reached a neuron’s cilium
+    in an individual participant.<Cite n={1} />
   </p>
 
   <Figure
-    caption="BBS as a melanocortin disease: the hypothalamic appetite neuron's leptin and MC4R-pathway receptors must sit on the primary cilium to work. The BBSome delivers them there. Break it, and the receptors are stranded in the cell body, the antenna is bare, and the appetite signal goes unheard — even though nothing is wrong with the signal itself."
+    caption="One model of altered ciliary signaling in BBS. The dots illustrate how the location of signaling proteins could change. The trial measured weight and hunger."
     sourceCount={1}
     source="Ciliopathy mechanism and clinical features per Forsythe & Beales, Eur J Hum Genet 2013 (PMID 22713813). Schematic, not to cellular scale."
   >
@@ -104,9 +91,7 @@ const faqs = [
 
   <h2>The treatment, and what it reaches</h2>
   <p>
-    Because the problem ends at an under-driven MC4R, a drug that drives MC4R directly can help
-    — regardless of why the receptor is quiet. <a href="/setmelanotide">Setmelanotide</a>, the
-    MC4R agonist, re-supplies the appetite signal downstream of the ciliary defect. The Phase 3
+    <a href="/setmelanotide">Setmelanotide</a> activates MC4R. The Phase 3
     trial enrolled 32 people with BBS and six with Alström syndrome. After 14
     randomized weeks comparing setmelanotide with placebo, all participants
     could receive open-label treatment. The primary analysis included 31 people aged
@@ -129,15 +114,13 @@ const faqs = [
 
   <h2>Bottom line: where does the evidence stand on Bardet–Biedl syndrome?</h2>
   <p>
-    Bardet–Biedl syndrome earns its place here because it widens the definition of a
-    "melanocortin disease." You do not have to delete the signal or its receptor to break the
-    appetite circuit — you only have to stop the receptor from reaching the antenna where it
-    listens. That the same drug helps across POMC deficiency, leptin-receptor deficiency, and a
-    ciliopathy is the strongest evidence that MC4R is the true common chokepoint of human
-    appetite. For the drug, see <a href="/setmelanotide">setmelanotide</a>; for the receptor,
-    see <a href="/receptors/mc4r">MC4R</a>; for the conditions it shares a mechanism with, see{" "}
-    <a href="/pomc-deficiency">POMC &amp; leptin-receptor deficiency</a> and{" "}
-    <a href="/hypothalamic-obesity">hypothalamic obesity</a>.
+    The US indication covers weight management in BBS from age two.<Cite n={4} />{' '}
+    The trial’s primary one-year analysis included participants aged 12 or
+    older from two syndromes, so its response rate cannot predict outcomes
+    for a particular young child.<Cite n={1} /> Compare the evidence for{' '}
+    <a href="/setmelanotide">setmelanotide</a> in{' '}
+    <a href="/pomc-deficiency">POMC and LEPR deficiency</a> and{' '}
+    <a href="/hypothalamic-obesity">acquired hypothalamic obesity</a>.
   </p>
 
   <div class="aside-note not-prose">

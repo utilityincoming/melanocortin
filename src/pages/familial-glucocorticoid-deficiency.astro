@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     q: 'Why is it a melanocortin disease?',
-    a: 'The two classic causes sit on the ACTH receptor itself. Type 1 is loss-of-function mutations in MC2R. Type 2 is mutations in MRAP, the accessory protein MC2R needs in order to reach the cell surface and bind ACTH. Together those two genes account for about half of cases. The rest are other genes that keep the adrenal cell alive, not other melanocortin receptors.',
+    a: 'Type 1 involves variants in MC2R, the ACTH receptor. Type 2 involves MRAP, a protein that helps MC2R reach the cell surface and respond to ACTH. Other genes can also cause FGD.',
   },
   {
     q: 'Why does the skin darken?',
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'Is there a drug that repairs the receptor?',
-    a: 'No. Care is cortisol replacement, managed by a pediatric endocrinologist. Atumelnant, the MC2R antagonist in trials for congenital adrenal hyperplasia, blocks this receptor; it is the opposite tool, and it has no role here. This page is not treatment advice.',
+    a: 'Treatment replaces the missing cortisol with a glucocorticoid. The MC2R blocker atumelnant is being studied in congenital adrenal hyperplasia, where the treatment goal is to reduce excess adrenal androgen production.',
   },
 ];
 ---
@@ -50,13 +50,10 @@ const faqs = [
   ]} />
 
   <p>
-    <strong>Familial glucocorticoid deficiency</strong> is what it sounds like: cortisol does
-    not come, in a family pattern, and the rest of the adrenal’s salt hormone usually does.
-    It is the loss-of-function mirror of the diseases elsewhere on this site. In{' '}
-    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a> the receptor
-    works and the signal never stops. In{' '}
-    <a href="/cushings-disease">Cushing’s disease</a> the signal is overproduced. Here the
-    signal is high because the adrenal cannot hear it.
+    In <strong>familial glucocorticoid deficiency</strong> (FGD), the adrenal
+    glands produce too little cortisol despite high circulating ACTH.
+    In two inherited forms, the problem lies in the ACTH receptor or a protein
+    it needs to function.<Cite n={1} /><Cite n={2} />
   </p>
 
   <h2>Two ways to lose the same receptor</h2>
@@ -65,10 +62,9 @@ const faqs = [
     accessory protein, MRAP. MRAP escorts the receptor to the cell surface and lets it bind{' '}
     <a href="/acth">ACTH</a>. Type 1 FGD is loss-of-function mutations in MC2R itself, first
     tied to a point mutation in the receptor in 1993.<Cite n={1} /> Type 2 is mutations in
-    MRAP, identified in 2005 as the missing partner.<Cite n={2} /> Type 2 tends to present
-    even earlier. Together the two genes account for roughly half of FGD. The remainder has
-    been traced to genes that defend the adrenal cell against oxidative stress and that
-    repair its DNA, not to MC1R, MC3R, MC4R or MC5R.<Cite n={4} />
+    MRAP, identified in 2005 as a partner of MC2R.<Cite n={2} /> Other genes can
+    also cause FGD, so an ACTH resistance pattern alone cannot identify
+    which gene is affected.<Cite n={4} />
   </p>
   <p>
     Most of the MC2R mutations do not simply jam the on-switch. Examined one by one, the
@@ -81,40 +77,34 @@ const faqs = [
 
   <h2>What the child actually has</h2>
   <p>
-    Presentation is in infancy or early childhood: hypoglycaemia, seizures, recurrent
-    infection, failure to thrive, and often deep skin pigmentation.<Cite n={4} /> The
-    pigment is the melanocortin family showing its unity. No cortisol means no brake on the
-    pituitary, ACTH climbs, and the excess activates <a href="/receptors/mc1r">MC1R</a> in
-    the skin — the same spillover described on the{' '}
-    <a href="/addisons-disease">Addison’s disease</a> page. The diseases are not the same.
-    In FGD the gland never learned to hear ACTH, and mineralocorticoid production is
-    characteristically preserved, because aldosterone answers mainly to the
-    renin–angiotensin system.<Cite n={4} /> In autoimmune Addison’s the whole cortex fails,
-    salt hormone included. In salt-wasting CAH the enzyme block hits cortisol and
-    aldosterone together, and the intact MC2R drives androgen excess on top.
+    Children can present with low blood glucose, seizures and darkening
+    of the skin. High ACTH levels stimulate <a href="/receptors/mc1r">MC1R</a>{' '}
+    on pigment cells.<Cite n={4} /> Aldosterone production is usually preserved
+    in FGD.<Cite n={4} /> In <a href="/addisons-disease">autoimmune Addison’s disease</a>,
+    adrenal damage can impair production of both cortisol and aldosterone.<Cite n={5} />
   </p>
 
   <h2>What medicine does and does not do</h2>
   <p>
-    There is no drug program to restore MC2R trafficking. The treatment is replacing the
-    cortisol the adrenal cannot make, under a specialist, for life. The short cosyntropin
-    test — synthetic ACTH, asking MC2R for a cortisol rise — is how adrenal reserve is
-    checked, and in FGD the answer is blunted. That test is described with the receptor,
-    not as a protocol here.
+    A corticotropin stimulation test assesses how much cortisol the adrenal
+    glands can produce in response to synthetic ACTH. In primary adrenal
+    insufficiency the response is inadequate. Glucocorticoid replacement
+    supplies the hormone the glands cannot produce in sufficient amounts.<Cite n={5} />
   </p>
   <p>
-    <a href="/atumelnant">Atumelnant</a> is an MC2R antagonist in trials for too much ACTH
-    signaling. It is the wrong direction for a child whose receptor already does not work.
-    Naming it is the point of keeping the agonist and antagonist pages honest: blocking this
-    receptor is a therapy only when the receptor is the problem by being too obedient.
+    Why would researchers block MC2R in another adrenal disorder? The{' '}
+    <a href="/atumelnant">atumelnant</a> trial in{' '}
+    <a href="/congenital-adrenal-hyperplasia">congenital adrenal hyperplasia</a>{' '}
+    targets excess adrenal androgen production.<Cite n={6} /> In FGD caused by
+    MC2R or MRAP variants, adrenal responsiveness to ACTH is already impaired.<Cite n={1} /><Cite n={2} />
   </p>
 
   <h2>Bottom line: where does the evidence stand on familial glucocorticoid deficiency?</h2>
   <p>
-    FGD is the cleanest human proof that MC2R and MRAP are one machine. Lose either piece
-    and cortisol fails, ACTH rises, and the skin records the surplus. For the receptor, see{' '}
-    <a href="/receptors/mc2r">MC2R</a>; for the hormone, <a href="/acth">ACTH</a>; for the
-    map of every other condition, <a href="/conditions">conditions</a>.
+    Variants in <a href="/receptors/mc2r">MC2R</a> can impair delivery of the
+    receptor to the cell surface.<Cite n={3} /> Variants in MRAP can also
+    disrupt the response to <a href="/acth">ACTH</a>.<Cite n={2} /> Compare
+    other causes of adrenal insufficiency on the <a href="/conditions">conditions map</a>.
   </p>
 
   <div class="aside-note not-prose">

@@ -73,6 +73,15 @@
    "year": "2006",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
    "key": "pmid-17077189"
+  },
+  {
+   "n": 4,
+   "authors": "Bornstein SR, Allolio B, Arlt W, et al.",
+   "title": "Diagnosis and treatment of primary adrenal insufficiency: an Endocrine Society clinical practice guideline.",
+   "source": "J Clin Endocrinol Metab. 101(2):364–89.",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26760044/",
+   "key": "pmid-26760044"
   }
  ],
  "/afamelanotide": [
@@ -1519,6 +1528,24 @@
    "year": "2013",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3567503/",
    "key": "src-pmc3567503"
+  },
+  {
+   "n": 5,
+   "authors": "Bornstein SR, Allolio B, Arlt W, et al.",
+   "title": "Diagnosis and treatment of primary adrenal insufficiency: an Endocrine Society clinical practice guideline.",
+   "source": "J Clin Endocrinol Metab. 101(2):364–89.",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26760044/",
+   "key": "pmid-26760044"
+  },
+  {
+   "n": 6,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study to Evaluate Atumelnant in Adults With Congenital Adrenal Hyperplasia.",
+   "source": "Trial registry · NCT07144163.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07144163",
+   "key": "src-nct07144163"
   }
  ],
  "/fearfully-and-wonderfully-made": [
@@ -1954,6 +1981,15 @@
    "year": "2026",
    "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2512275",
    "key": "pmid-42418774"
+  },
+  {
+   "n": 7,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
   }
  ],
  "/infantile-spasms": [
@@ -3269,7 +3305,7 @@
    "n": 1,
    "authors": "Clément K, van den Akker E, Argente J, et al.",
    "title": "Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.",
-   "source": "Lancet Diabetes Endocrinol — the pivotal genetic-obesity trials; 80% (POMC) and 45% (LEPR) achieved ≥10% weight loss at ~1 year. PMID 33137293.",
+   "source": "Lancet Diabetes Endocrinol. 2020. Open-label phase 3 trials of setmelanotide.",
    "year": "2020",
    "url": "https://pubmed.ncbi.nlm.nih.gov/33137293/",
    "key": "pmid-33137293"
@@ -3291,6 +3327,24 @@
    "year": "2023",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK589641/",
    "key": "src-nbk589641"
+  },
+  {
+   "n": 4,
+   "authors": "Krude H, et al.",
+   "title": "Severe early-onset obesity, adrenal insufficiency and red hair pigmentation caused by POMC mutations.",
+   "source": "Nat Genet",
+   "year": "1998",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9620771/",
+   "key": "pmid-9620771"
+  },
+  {
+   "n": 5,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
   }
  ],
  "/pomc": [
@@ -4224,7 +4278,7 @@
    "n": 6,
    "authors": "Clément K, van den Akker E, Argente J, et al.",
    "title": "Efficacy and safety of setmelanotide, an MC4R agonist, in individuals with severe obesity due to LEPR or POMC deficiency: single-arm, open-label, multicentre, phase 3 trials.",
-   "source": "Lancet Diabetes Endocrinol — pivotal genetic-obesity trials; 80% (POMC) and 45% (LEPR) achieved ≥10% weight loss at ~1 year. PMID 33137293.",
+   "source": "Lancet Diabetes Endocrinol. 2020. Open-label phase 3 trials of setmelanotide.",
    "year": "2020",
    "url": "https://pubmed.ncbi.nlm.nih.gov/33137293/",
    "key": "pmid-33137293"
