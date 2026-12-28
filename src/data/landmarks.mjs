@@ -1,6 +1,8 @@
 // Editorial interpretations of the linked abstracts. Update the individual
 // modified date when the substance of a note changes.
-export const landmarks = new Map([
+import { clinicalLandmarks } from './clinical-landmarks.mjs';
+
+export const receptorLandmarks = new Map([
   ['pmid-7581459', {
     modified: '2026-12-27',
     design: 'Human genetic association',
@@ -137,3 +139,5 @@ export const landmarks = new Map([
     next: 'pmid-9413988',
   }],
 ]);
+
+export const landmarks = new Map([...receptorLandmarks, ...clinicalLandmarks]);

@@ -3,6 +3,7 @@
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Takeaways from '../../../components/literature/Takeaways.astro';
 import RecordTable from '../../../components/literature/RecordTable.astro';
+import { clinicalLandmarks } from '../../../data/clinical-landmarks.mjs';
 import { references } from '../../../data/references';
 import { views, matchesView } from '../../../lib/literature-filter';
 import type { SavedView } from '../../../data/views';
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 interface Props { view: SavedView }
 const { view } = Astro.props;
 const records = sortedRecords().filter((r) => matchesView(r, view.filter));
+const studies = records.filter(r => clinicalLandmarks.has(r.key));
 const reading = view.reading.map(({ key, label, note }): [string, string, string, string] => {
   const record = records.find(r => r.key === key);
   if (!record) throw new Error(`Missing featured record ${key} in ${view.slug}`);
@@ -44,6 +46,16 @@ const query = new URLSearchParams(Object.entries(view.filter).map(([k, v]) => [k
   </p>
   {view.filter.kind === 'label' && <p>For warnings and public announcements, browse{' '}
     <a href="/literature?kind=notice">agency notices</a>.</p>}
+  {studies.length > 0 && (
+    <details>
+      <summary class="cursor-pointer font-semibold">Clinical study notes ({studies.length})</summary>
+      <ul>
+        {studies.map(({ key }) => (
+          <li><a href={`/literature/${key}#landmark`}>{clinicalLandmarks.get(key)?.question}</a></li>
+        ))}
+      </ul>
+    </details>
+  )}
   <h2>All {records.length} records</h2>
   <p>Download <a href={`/literature/view/${view.slug}.csv`} download>CSV</a> or{' '}
     <a href={`/literature/view/${view.slug}.bib`} download>BibTeX</a>.</p>
