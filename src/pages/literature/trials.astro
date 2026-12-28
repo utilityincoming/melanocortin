@@ -76,9 +76,12 @@ const statuses = [...new Map(trials.map(t => [t.status, t.statusLabel]))].sort()
         </details>
         <div class="line links">
           <a href={`/literature/${t.key}${t.paper ? '#landmark' : ''}`}>{t.paper ? 'Published findings' : 'Library record'}</a>
-          <span><a data-study-source href={t.source}>{t.paper ? 'Original paper' : 'Registration'}</a></span>
-          {t.paper && <a href={registryUrl(t.id)}>Registration</a>}
-          {t.posted ? <a href={registryUrl(t.id) + '?tab=results'}>Posted results</a> : <span>No posted results</span>}
+          {t.paper && <span><a data-study-source href={t.source}>Original paper</a></span>}
+          <span><a data-study-source={t.source === registryUrl(t.id) || undefined} href={registryUrl(t.id)}>Registration</a></span>
+          {t.posted ? (
+            <span><a data-study-source={t.source === registryUrl(t.id) + '?tab=results' || undefined}
+              href={registryUrl(t.id) + '?tab=results'}>Posted results</a></span>
+          ) : <span>No posted results</span>}
         </div>
         <a class="back" href="#registrations">Back to trial list</a>
       </section>
