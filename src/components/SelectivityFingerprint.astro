@@ -59,14 +59,11 @@ const description = l.rows.map((row) => {
       <p>{reference.panel && panelAssays[reference.panel]}{' '}
         <a class="quiet" href={`https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/`}>PMID {reference.pmid}</a>
       </p>
-      {l.id === 'bremelanotide' && (
-        <p>The FDA review reports higher affinity at mouse MC1R than at human MC4R.{' '}
-          <a class="quiet" href="/binding-matrix#section-assay-context">Compare assay conditions</a>
-        </p>
-      )}
     </div>
   ) : (
-    <p class="panel-report"><strong>No matched window.</strong> {l.limitation}</p>
+    <p class="panel-report"><strong>No matched window.</strong> {l.limitation}
+      {l.id === 'bremelanotide' && <span>{' '}<a href="/binding-matrix#bremelanotide-evidence">Why the PT-141 comparison changed</a></span>}
+    </p>
   )}
 
   <svg data-source-count={sourceCount} data-source-href={`/binding-matrix?ligand=${l.id}#binding-values`} id={`fig-fingerprint-${l.id}`} class="schematic affinity-chart" viewBox="0 0 400 260" role="img" aria-label={`${l.name} across MC1R–MC5R`}>

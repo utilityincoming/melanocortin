@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -250,17 +250,35 @@ const datasetLd = {
   </p>
 
   <h2 id="section-assay-context">Why the binding estimates differ</h2>
+  <h3 id="bremelanotide-evidence">Which human receptors bind bremelanotide most tightly?</h3>
   <p>
-    <strong>Bremelanotide.</strong> In the human panel above, MC4R had the lowest Kᵢ
-    (0.25 nM), followed by MC1R (6.4 nM).<Cite n={refNum(22335602)} />{' '}
-    The four pKᵢ values agree with ChEMBL records for this study. Selectivity ratios use the recorded Kᵢ values to avoid rounding errors. This cross-check
-    uses a second database, so the entries remain labeled “Curated record.”
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5999400/#T1">Durek and colleagues’ Table 1</a>{' '}
+    lists bremelanotide (BreMT) and Melanotan II (MT-II) separately. Among the three
+    human receptors with a reported pKᵢ, MC1R had the highest affinity (8.72),
+    followed by MC4R (7.61) and MC3R (6.72).<Cite n={refNum(29605997)} />{' '}
+    The approximate concentrations come from those logarithmic values.
   </p>
   <p>
-    In <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/210557Orig1s000MultiDisciplineR.pdf#page=388">study PL-27 in the FDA review</a>,{' '}
-    the order reversed. Mean Kᵢ was 0.7 nM at mouse MC1R in melanoma cell membranes
-    and 14 nM at human MC4R in HEK-293 cell membranes. The species and cell systems
-    differ, so these estimates stay outside the human selectivity calculation.
+    At MC5R the authors reported a displacement pIC₅₀ of 6.71. They did not
+    calculate a Kᵢ for this receptor.<Cite n={refNum(29605997)} />{' '}
+    Although 6.71 looks close to 6.72 at MC3R, the two numbers measure different
+    endpoints. The matrix therefore shows no four-receptor selectivity ratio.
+  </p>
+  <p>
+    The sponsor’s <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/210557Orig1s000MultiDisciplineR.pdf#page=388">PL-27 table in the FDA review</a>{' '}
+    reports mean Kᵢ values of 0.7 nM at mouse MC1R and 98, 14 and 225 nM at human
+    MC3R, MC4R and MC5R, respectively. We keep that study separate because the species
+    and assay conditions differ.
+  </p>
+  <p>
+    An earlier comparison suggested a 26-fold preference for MC4R over MC1R.
+    The <a href="https://www.ebi.ac.uk/chembl/api/data/compound_record/1662195.json">ChEMBL record</a>{' '}
+    groups “3, MT-II, PT-141” together. The{' '}
+    <a href="https://acs.figshare.com/articles/journal_contribution/Identification_and_in_Vivo_and_in_Vitro_Characterization_of_Long_Acting_and_Melanocortin_4_Receptor_MC4_R_Selective_Melanocyte_Stimulating_Hormone_MSH_Analogues/2542036">authors’ supplement (page S5)</a>{' '}
+    labels compound 3 as MT-II in the food intake tables.<Cite n={refNum(22335602)} />{' '}
+    <a href="/pt-141-vs-melanotan">MT-II and PT-141 are distinct peptides</a>.
+    We withdrew the ratio because we could not confirm which peptide the original
+    binding measurements describe.
   </p>
   <h3 id="analogue-evidence">Can you compare afamelanotide with Melanotan II?</h3>
   <p>

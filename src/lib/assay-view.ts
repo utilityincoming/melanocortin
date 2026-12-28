@@ -6,6 +6,10 @@ export function assayView(table: HTMLTableElement, defaultLigand = '') {
   const selects = [...document.querySelectorAll<HTMLSelectElement>('#binding-filters select')];
   const panels = [...document.querySelectorAll<HTMLElement>('.sv-slot')];
   const keys = ['ligand', 'MC1R', 'MC2R', 'MC3R', 'MC4R', 'MC5R'];
+  // Old shared links should lead to the corrected PT-141 records.
+  if (filters && new URLSearchParams(location.search).get('panel') === 'conde-frieboes-2012') {
+    setToolQuery({panel:null, ligand:'bremelanotide'}, true);
+  }
   if (filters) delete filters.dataset.needsJs;
   for (const select of selects) select.onchange = () => setToolQuery({
     [select.dataset.viewParam!]: select.value || null,

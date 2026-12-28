@@ -1014,6 +1014,13 @@
    "pmid": 18088090,
    "url": "https://pubmed.ncbi.nlm.nih.gov/18088090/",
    "key": "pmid-18088090"
+  },
+  {
+   "n": 29,
+   "key": "pmid-29605997",
+   "citation": "Durek T et al. Development of Novel Melanocortin Receptor Agonists Based on the Cyclic Peptide Framework of Sunflower Trypsin Inhibitor-1. J Med Chem (2018).",
+   "pmid": 29605997,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29605997/"
   }
  ],
  "/bivamelagon": [
@@ -1180,6 +1187,15 @@
    "year": "2006",
    "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
    "key": "pmid-17077189"
+  },
+  {
+   "n": 8,
+   "key": "pmid-29605997",
+   "authors": "Durek T, Cromm PM, White AM, et al.",
+   "title": "Development of Novel Melanocortin Receptor Agonists Based on the Cyclic Peptide Framework of Sunflower Trypsin Inhibitor-1.",
+   "source": "J Med Chem. 61(8):3674–3684.",
+   "year": "2018",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29605997/"
   }
  ],
  "/cachexia": [

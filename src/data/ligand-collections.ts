@@ -52,6 +52,7 @@ const members = {
     'src-clinuvel-completes-enrollment-phase-iii-afamelanotide-2025',
   ],
   bremelanotide: [
+    'pmid-29605997',
     'pmid-12851303', 'pmid-14963471', 'src-pmc6819021', 'doi-jwh-2021-0191-4e3a7d',
     'src-vyleesi-bremelanotide-injection-prescribing-information-2019',
     'src-fda-approves-new-treatment-hypoactive-sexual-2019', 'pmid-35170192',

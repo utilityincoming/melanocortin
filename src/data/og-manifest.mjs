@@ -28,7 +28,7 @@ export const ogPages = [
   // Per-ligand selectivity pages (/selectivity/<id>). Bespoke social cards whose
   // title carries the headline: primary receptor + selectivity window (the fold
   // values mirror the computed data in src/data/selectivity.ts).
-  { slug: 'selectivity-bremelanotide', eyebrow: 'RECEPTOR SELECTIVITY', title: 'Bremelanotide · MC4R, 26×' },
+  { slug: 'selectivity-bremelanotide', eyebrow: 'RECEPTOR SELECTIVITY', title: 'Bremelanotide binding' },
   { slug: 'selectivity-setmelanotide', eyebrow: 'RECEPTOR SELECTIVITY', title: 'Setmelanotide · MC4R, 1.9×' },
   { slug: 'selectivity-afamelanotide', eyebrow: 'RECEPTOR SELECTIVITY', title: 'Afamelanotide assay records' },
   { slug: 'selectivity-melanotan-2', eyebrow: 'RECEPTOR SELECTIVITY', title: 'Melanotan II assay records' },
