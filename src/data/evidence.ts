@@ -307,7 +307,7 @@ const sources: Record<string, Grade> = {
   'https://www.businesswire.com/news/home/20220627005647/en/Endevica-Reports-the-U.S.-FDA-Accepted-Its-Investigational-New-Drug-IND-Application-for-TCMCB07-a-Melanocortin4-Antagonist-Peptide': 'press',
   'https://www.businesswire.com/news/home/20220419006190/en/New-Data-on-Endevica-Bios-Lead-Compound-TCMCB07-Published-in-ACS-Pharmacology-Translational-Science-Suggest-a-Platform-Approach-for-Producing-Drug-Like-Peptides': 'press',
   'https://www.prnewswire.com/news-releases/fda-confirms-acceptability-of-palatins-remaining-phase-3-pivotal-clinical-trials-for-pl9643-in-dry-eye-disease-ded-302232457.html': 'press',
-  'https://academic.oup.com/ejendo/article/195/Supplement_1/lvag096.646/8755342': 'registry',
+  'https://academic.oup.com/ejendo/article/195/Supplement_1/lvag096.646/8755342': 'abstract',
   'https://clinicaltrials.gov/study/NCT06046443': 'registry',
   'https://clinicaltrials.gov/study/NCT06041841': 'registry',
   'https://clinicaltrials.gov/study/NCT04402489': 'registry',

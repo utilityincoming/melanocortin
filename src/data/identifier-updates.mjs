@@ -4,6 +4,7 @@ export const identifierUpdateDate = '2026-12-27';
 // Preserve the published URL after confirming the DOI in the full abstract.
 export const doiUpdateDate = '2026-12-28';
 export const publishedSourceDois = new Map([
+  ['src-study-design-phase-3-randomized-double-2026', '10.1093/ejendo/lvag096.646'],
   ['src-once-daily-oral-atumelnant-crn04894-induces-2025', '10.1210/jendso/bvaf149.272'],
   // Existing literature URLs matched by PMID in Europe PMC.
   ['pmid-10358030', '10.1074/jbc.274.24.16853'],
