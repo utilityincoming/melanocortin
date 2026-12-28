@@ -9,37 +9,44 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import CutTheMouseCannotMake from '../components/fig/CutTheMouseCannotMake.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+
+// Kirwan et al., β-MSH(1–18). Tyr5 corresponds to Tyr221 in full-length POMC.
+const sequence = Array.from('DEGPYRMEHFRWGSPPKD', (letter, index) => ({
+  letter, position: index + 1, precursor: index + 217,
+}));
+
 const faqs = [
   {
     q: 'What is β-MSH?',
-    a: 'Beta-melanocyte-stimulating hormone (β-MSH) is one of the melanocortin peptides cut from the POMC precursor. In humans it is a 22-amino-acid peptide released from the lipotropin end of POMC. Like α-MSH, it is a broad-spectrum agonist across the pigment and appetite receptors, and in humans it is a meaningful part of the brain’s melanocortin appetite signaling.',
+    a: 'Beta-melanocyte-stimulating hormone is a peptide that human neurons can release from the lipotropin region of POMC. It activates MC4R, a receptor involved in appetite regulation.',
   },
   {
-    q: 'How is β-MSH different from α-MSH?',
-    a: 'They come from different ends of POMC — α-MSH from within ACTH, β-MSH from within β-lipotropin — and they overlap heavily in activity: both activate MC1R, MC3R, MC4R and MC5R, and β-MSH binds MC4R at least as well as α-MSH does. The most important difference is species-specific: humans produce β-MSH in the brain, whereas mice and rats cannot, which makes β-MSH particularly relevant when translating melanocortin appetite biology to people.',
+    q: 'Is human β-MSH 18 or 22 amino acids long?',
+    a: 'Researchers identified an 18-amino-acid form in human tissues. Older papers sometimes call it β-MSH(5–22) because they numbered it within a longer fragment. The same form is also called β-MSH(1–18).',
   },
   {
-    q: 'Why don’t mice make β-MSH?',
-    a: 'Releasing β-MSH from its parent fragment, γ-lipotropin, requires a cut at a pair of basic amino acids. Mouse and rat POMC lack that pair, so the cut cannot happen and processing stops at γ-lipotropin. Humans and dogs have the site and make β-MSH.',
+    q: 'How does β-MSH differ from α-MSH?',
+    a: 'Both activate MC4R. Cells release α-MSH from the ACTH region of POMC and β-MSH from the β-lipotropin region. Mice and rats lack a cleavage site needed to release β-MSH.',
   },
   {
-    q: 'Is β-MSH linked to obesity?',
-    a: 'Yes, in two species. In people, a rare POMC variant (Tyr221Cys) that sits in the β-MSH sequence and weakens its action at MC4R was found more often in obese children, who were hyperphagic and tall for their age. In Labrador retrievers, a deletion in POMC that removes β-MSH and β-endorphin is associated with heavier weight, greater food motivation, lower resting energy expenditure and increased hunger.',
+    q: 'Does the Y5C variant predict obesity?',
+    a: 'The variant weakened MC4R signaling in laboratory tests and was more frequent in a group with severe early-onset obesity. Those findings cannot predict an individual carrier’s weight.',
   },
   {
-    q: 'Is β-MSH used as a drug?',
-    a: 'No. No β-MSH-based medicine exists. Its relevance to drugs is indirect: it is a natural ligand of MC4R in humans, so it is part of the signal that MC4R agonists such as setmelanotide replace, and part of the reason rodent models of melanocortin appetite drugs need a translation step.',
+    q: 'Is β-MSH the same as setmelanotide?',
+    a: 'No. β-MSH is a peptide made by the body. Setmelanotide is a distinct prescription medicine that activates MC4R.',
   },
 ];
 ---
 
 <PageLayout
   title="β-MSH"
-  seoTitle="β-MSH (beta-MSH): the appetite-linked POMC peptide"
-  kicker="Endogenous ligand · Appetite"
-  description="Beta-melanocyte-stimulating hormone (β-MSH) is a peptide released from the lipotropin region of POMC that contributes to appetite regulation in humans."
-  seoDescription="How β-MSH signals through MC4R, why mice and rats lack the mature peptide, and what human and canine POMC variants reveal about hunger."
-  updated="2026"
+  seoTitle="β-MSH (Beta-MSH) | POMC, MC4R and Human Appetite"
+  kicker="Endogenous peptide · Human genetics"
+  description="Beta-melanocyte-stimulating hormone (β-MSH) helps regulate appetite through MC4R. A rare change in its sequence gives researchers a way to study this pathway in people."
+  seoDescription="Explore the 18-amino-acid human β-MSH sequence, the POMC Tyr221Cys variant and what human, mouse and retriever studies reveal about appetite."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Beta-melanocyte-stimulating hormone', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocyte-stimulating_hormone'] },
     { name: 'Proopiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
@@ -47,78 +54,87 @@ const faqs = [
   ]}
 >
   <PeptideGuide slot="opening-figure" id="b-msh" />
-  <KeyTakeaways items={[
-    [2, 'Human POMC processing yields β-MSH.'],
-    [1, 'β-MSH activates MC4R in the central appetite pathway.'],
-    [4, 'A human genetic study linked a variant in the β-MSH sequence to early-onset obesity.'],
+  <KeyTakeaways heading="Human evidence" items={[
+    [9, 'Researchers detected the 18-amino-acid form of β-MSH in human hypothalamic tissue.'],
+    [4, 'A rare change at position 5 weakened binding and signaling at MC4R in laboratory tests.'],
+    [3, 'Mice and rats lack a site needed to release this peptide from POMC.'],
   ]} />
 
-  <p>
-    β-MSH — beta-melanocyte-stimulating hormone — is one of the quieter members of the
-    melanocortin family, but it carries an outsized lesson about why this system matters
-    in people specifically. Like <a href="/alpha-msh">α-MSH</a>, it is a broad-spectrum
-    agonist cut from <a href="/system">POMC</a>. Unlike α-MSH, its story is largely a
-    human one, because the animals most of melanocortin science has been done in cannot
-    make it at all.<Cite n={3} />
-  </p>
+  <nav class="beta-guide" aria-label="β-MSH topics">
+    <a href="#beta-sequence">Peptide sequence</a>
+    <a href="#section-a-variant-in-the-msh-sequence">Human genetics</a>
+    <a href="#beta-models">Species comparison</a>
+  </nav>
 
+  <h2 id="section-where-it-comes-from-the-lipotropin-branch">How does POMC produce β-MSH?</h2>
+  <p>Cells use enzymes to cut <a href="/pomc">proopiomelanocortin (POMC)</a>{' '}
+    into smaller peptides. One branch produces <a href="/acth">ACTH</a>,
+    which contains the <a href="/alpha-msh#alpha-sequence">α-MSH sequence</a>.
+    Another produces β-lipotropin. Further cuts release β-endorphin and
+    γ-lipotropin, which contains β-MSH.<Cite n={2} /><Cite n={8} /></p>
+  <p>Kirwan and colleagues used mass spectrometry to identify β-MSH in
+    human hypothalamic tissue. They also found that human neurons grown
+    from stem cells released the peptide.<Cite n={9} /></p>
+
+  <figure id="beta-sequence">
+    <figcaption>Human β-MSH · 18 amino acids</figcaption>
+    <ol aria-label="β-MSH residues numbered from the start of the mature peptide">
+      {sequence.map(({ letter, position, precursor }) => (
+        <li class:list={{ variant: position === 5, core: position >= 9 && position <= 12 }}>
+          <small>{position}</small> <strong>{letter}</strong>{' '}
+          <span class="sr-only">POMC position {precursor}</span>
+        </li>
+      ))}
+    </ol>
+    <p><strong>Y at position 5</strong> marks the tyrosine changed in the
+      Y5C variant. Positions 9–12 contain the shared melanocortin sequence{' '}
+      <a href="/glossary#his-phe-arg-trp">His–Phe–Arg–Trp (HFRW)</a>.<Cite n={5} /><Cite n={9} /></p>
+  </figure>
+  <details id="beta-numbering">
+    <summary>Why do some papers say β-MSH(5–22)?</summary>
+    <p>Earlier researchers numbered the peptide within a 22-amino-acid
+      fragment of lipotropin. Positions 5 through 22 span 18 amino acids.
+      Renumbering from the first residue of the shorter peptide gives
+      β-MSH(1–18). Both names describe the sequence above.<Cite n={10} /><Cite n={9} /></p>
+  </details>
+
+  <h2 id="section-a-variant-in-the-msh-sequence">What changed in people with the Tyr221Cys variant?</h2>
+  <p>The names <strong>POMC Tyr221Cys</strong> and <strong>β-MSH Y5C</strong>{' '}
+    describe the same substitution. Tyrosine (Y) changes to cysteine (C)
+    at position 221 of POMC, the fifth amino acid of mature β-MSH.<Cite n={4} /><Cite n={5} /></p>
+  <table id="beta-genetics">
+    <caption>Lee and colleagues · Human screening and receptor tests</caption>
+    <thead><tr><th scope="col">Study step</th><th scope="col">Finding</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Genetic screening</th><td>Researchers found the variant in <strong>5 of 538</strong> people selected for severe early-onset obesity.</td></tr>
+      <tr><th scope="row">Clinical observations</th><td>Children carrying the variant showed increased hunger and faster growth in height.</td></tr>
+      <tr><th scope="row">Receptor testing</th><td>The altered peptide bound MC4R less effectively and produced a weaker signal than the usual peptide.</td></tr>
+    </tbody>
+  </table>
+  <p>The variant was more frequent in this group than in the UK comparison
+    population.<Cite n={4} /> Biebermann and colleagues also reported an
+    association with early-onset obesity.<Cite n={5} /> The screening count
+    tells us how often researchers found the variant in a selected group.
+    It cannot tell us the probability of obesity for someone who carries it.</p>
+
+  <h2 id="section-a-second-key-for-the-appetite-receptor">How do α-MSH and β-MSH affect appetite?</h2>
+  <p>Both peptides can activate <a href="/receptors/mc4r">MC4R</a> in
+    pathways that help regulate food intake.<Cite n={1} /> Detecting both
+    peptides in the hypothalamus does not establish how much each contributes
+    to satiety in a person.<Cite n={9} /> Follow their shared pathway in the{' '}
+    <a href="/receptors#map-mc4r">receptor map</a>.</p>
+
+  <h2 id="section-the-cut-the-mouse-cannot-make">Why do mice and rats lack mature β-MSH?</h2>
+  <p>Releasing β-MSH requires a cut at a pair of basic amino acids within
+    γ-lipotropin. Mouse and rat POMC lack this pair at the relevant
+    position.<Cite n={2} /><Cite n={3} /></p>
   <Figure
-    caption="The cut the mouse cannot make. Humans and rodents both carve ACTH and β-lipotropin out of POMC and both cut ACTH down to α-MSH. Only POMC with a pair of basic residues inside γ-lipotropin — human, not rodent — can be cut again to release β-MSH."
+    caption="Humans, mice and rats can produce α-MSH from ACTH. The difference lies in the lipotropin branch, where human POMC has a cleavage site that releases β-MSH."
     sourceCount={3}
-    source="Schematic, after Pritchard et al. 2002, Harrold et al. 2003 and Lindberg & Fricker 2021."
+    source="Processing schematic based on Pritchard et al. (2002), Lindberg and Fricker (2021) and Kirwan et al. (2018)."
   >
     <CutTheMouseCannotMake />
   </Figure>
-
-  <h2>Where it comes from: the lipotropin branch</h2>
-  <p>
-    POMC is a prohormone cut into pieces at pairs of basic amino acids by the
-    prohormone convertases PC1/3 and PC2, and the pieces it yields depend on which
-    enzymes a tissue carries.<Cite n={2} /> The first cuts release an N-terminal
-    fragment, ACTH, and β-lipotropin. α-MSH is then carved from within ACTH. β-MSH
-    comes from the other end of the molecule: in tissues that express PC2 — the
-    hypothalamus, the skin and the pituitary's intermediate lobe — β-lipotropin is
-    cut into γ-lipotropin and β-endorphin, and γ-lipotropin is cut again to release
-    β-MSH, a 22-amino-acid peptide in humans that carries the family's shared
-    His-Phe-Arg-Trp core.<Cite n={2} /><Cite n={8} /> It is, in other words, made by
-    the same enzyme and in the same neurons as α-MSH, as a parallel product of the
-    same precursor.
-  </p>
-
-  <h2>The cut the mouse cannot make</h2>
-  <p>
-    What makes β-MSH worth its own page is a quirk of sequence. The final cut that
-    frees β-MSH from γ-lipotropin requires a pair of basic residues at the right
-    spot, and rodent POMC does not have it. In mice and rats, processing stops at
-    γ-lipotropin, and no β-MSH is ever produced.<Cite n={1} /><Cite n={3} /> Humans,
-    other primates and dogs carry the site and make the peptide. The consequence is
-    easy to overlook and important to remember: a satiety signal that is real in
-    people is absent from the standard animal model. Mice get by perfectly well with
-    α-MSH alone, which tells us α-MSH is sufficient for the circuit — but not that
-    it is the whole of the circuit in us.<Cite n={3} />
-  </p>
-
-  <h2>A second key for the appetite receptor</h2>
-  <p>
-    At the receptor that matters most for body weight, β-MSH is not a weaker copy of
-    α-MSH. It binds <a href="/receptors/mc4r">MC4R</a> with affinity at least equal
-    to α-MSH's, and when given into the brain of rats it suppresses feeding — the
-    rat, lacking its own β-MSH, has no trouble reading it.<Cite n={1} /> Harrold and
-    colleagues argued in 2003 that β-MSH might be the more important natural MC4R
-    ligand in the human hypothalamus, where both peptides are made side by
-    side.<Cite n={1} /> Their relative contributions to appetite in humans remain uncertain.
-    The <a href="/receptors#map-mc4r">receptor map</a> shows where the two signals converge.
-  </p>
-
-  <h2>A variant in the β-MSH sequence</h2>
-  <p>
-    Two studies linked a rare POMC variant to early-onset obesity. The names
-    Tyr221Cys and Y5C refer to the same substitution, numbered from the start
-    of the precursor and the mature peptide respectively.<Cite n={4} /><Cite n={5} />{' '}
-    In receptor assays the altered β-MSH bound MC4R less effectively and triggered
-    a weaker response. Children carrying the variant in the UK study showed
-    increased hunger and linear growth.<Cite n={4} />
-  </p>
 
   <h2 id="section-the-dog-that-proved-the-point">What can the retriever studies tell us?</h2>
   <p>
@@ -129,23 +145,35 @@ const faqs = [
     in dogs with the deletion.<Cite n={7} />
   </p>
 
-  <h2>Why the mouse data need a translation step</h2>
-  <p>
-    Mice and rats lack a cleavage site needed to release mature β-MSH from
-    POMC.<Cite n={2} /><Cite n={3} /> A mouse study can test how MC4R responds to
-    an added peptide. It cannot show how much naturally produced β-MSH
-    contributes to appetite in humans.
-  </p>
+  <h2 id="section-why-the-mouse-data-need-a-translation-step">Which questions can each study answer?</h2>
+  <div id="beta-models">
+    <details>
+      <summary>Humans · Is the peptide present?</summary>
+      <p>Mass spectrometry identified the peptide in human hypothalamic
+        tissue. The receptor experiments tested how changing one amino acid
+        affected signaling.<Cite n={9} /><Cite n={4} /></p>
+    </details>
+    <details>
+      <summary>Rats · Can the receptor respond?</summary>
+      <p>Rats ate less when researchers administered β-MSH to the brain.
+        This experiment tests a response to an added peptide. The rat lacks
+        the cleavage site needed to release its own β-MSH.<Cite n={1} /><Cite n={3} /></p>
+    </details>
+    <details>
+      <summary>Retrievers · Can we isolate the effect of β-MSH?</summary>
+      <p>The deletion disrupts two peptides at once. Changes in hunger
+        or energy expenditure could reflect the loss of β-MSH, β-endorphin
+        or both.<Cite n={6} /><Cite n={7} /></p>
+    </details>
+  </div>
 
-  <h2>Bottom line: where does the evidence stand on β-MSH?</h2>
-  <p>
-    The human studies connect a change in β-MSH to weaker signaling at{' '}
-    <a href="/receptors/mc4r">MC4R</a>.<Cite n={4} /><Cite n={5} /> The dog
-    studies raise a separate question. Because the deletion affects two
-    peptides, the studies cannot isolate the contribution of β-MSH to hunger
-    or energy expenditure.<Cite n={6} /><Cite n={7} />{' '}
-    See how <a href="/setmelanotide">setmelanotide</a> acts directly at MC4R.
-  </p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-msh">What does the evidence establish?</h2>
+  <p>Human tissue and genetic studies support a role for β-MSH in the
+    MC4R appetite pathway.<Cite n={4} /><Cite n={5} /><Cite n={9} />{' '}
+    A change within the β-MSH sequence differs from{' '}
+    <a href="/pomc-deficiency">POMC deficiency</a>, which can affect several
+    peptides. The <a href="/setmelanotide">setmelanotide monograph</a>{' '}
+    explains which diagnoses the US drug label covers.</p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not medical advice</p>
@@ -156,9 +184,32 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="beta-msh" />
 </PageLayout>
+
+<style>
+  .beta-guide { display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; margin:1.4rem 0; font-size:.93rem; }
+  #beta-sequence { margin:1.5rem 0; }
+  #beta-sequence figcaption, #beta-genetics caption { text-align:left; background:var(--accent-soft); padding:.8rem; font-weight:600; }
+  #beta-sequence ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.3rem; padding:0; list-style:none; }
+  #beta-sequence li { margin:0; padding:.5rem 0; text-align:center; font:1rem var(--font-mono); border-bottom:2px solid var(--border); }
+  #beta-sequence small { display:block; margin-bottom:.4rem; }
+  #beta-sequence .variant { border:2px solid var(--accent-strong); padding-top:calc(.5rem - 2px); }
+  #beta-sequence .core { background:var(--accent-soft); color:var(--accent-strong); border-color:currentColor; }
+  #beta-genetics { table-layout:fixed; width:100%; }
+  #beta-genetics th:first-child { width:34%; vertical-align:top; }
+  details { padding:.9rem 0; border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; font-weight:600; }
+  @media (min-width:48rem) {
+    #beta-sequence ol { grid-template-columns:repeat(18,minmax(0,1fr)); }
+  }
+  @media (max-width:35rem) {
+    #beta-sequence ol { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    #beta-genetics :is(th,td) { font-size:.9rem; padding:.55rem .2rem; overflow-wrap:anywhere; }
+    #beta-genetics th:first-child { width:41%; }
+  }
+</style>
