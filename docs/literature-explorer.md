@@ -165,6 +165,8 @@ Edit src/data/landmarks.mjs and update only the affected note’s modified date 
 
 Each record ends with up to three ordinary links rendered at build time. A pair must share a library tag (compound, condition or receptor) or appear together in a bibliography on this site. The text beside each suggestion identifies a shared tag or names the citing article. Co-listing does not imply that the authors cited each other, that their findings agree or that a treatment is effective.
 
+The readingPairs map reserves one place for a manually selected companion when the scored list misses it. It uses the same eligibility rules. Review the displaced link before adding a pair so no paper loses its only incoming suggestion. The build verifies that each selected link appears and every citation excerpt has an in-text target and ends with a statement.
+
 The ranking in `src/lib/related-research.ts` favors specific topic matches and shorter shared bibliographies. Less common words in both titles can raise a match. Papers and reviews get preference over sponsor material and announcements. These choices are navigation heuristics, independent of evidence grades. A landmark’s editorial next paper is reserved for its own link.
 
 Run `npm run build` to check each rendered list against the store. If a new record has no eligible neighbor, check its tags and article citations before adding a suggestion. Keep all tags supported by the source or its citing pages.

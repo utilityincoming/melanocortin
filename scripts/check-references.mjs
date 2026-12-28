@@ -19,7 +19,7 @@ import { extractReferences } from './reference-lists.mjs';
 import { attr, descendants, pages } from './rendered-html.mjs';
 
 const { registryUrl, trialDisclosure } = await import('../src/lib/trial-disclosures.ts');
-const { relatedResearch } = await import('../src/lib/related-research.ts');
+const { relatedResearch, readingPairs } = await import('../src/lib/related-research.ts');
 const { reportingNotes } = await import('../src/data/trial-reporting.ts');
 const { trials } = await import('../src/data/trial-tracker.ts');
 const { trialCases } = await import('../src/data/negative-trials.ts');
@@ -173,6 +173,8 @@ for (const r of references) {
   }
   const related = nodes.filter(el => attr(el, 'data-related-record') !== undefined)
     .map(el => (attr(el, 'href') ?? '').replace(/^\/literature\//, ''));
+  const pick = readingPairs.get(r.key);
+  if (pick && !related.includes(pick)) fail(r.key + ': missing editorial suggestion ' + pick);
   const expected = relatedResearch(r.key).map(item => item.record.key);
   if (!related.length || related.length > 3 || new Set(related).size !== related.length ||
       JSON.stringify(related) !== JSON.stringify(expected)) fail(`${r.key}: incorrect related research links`);
@@ -187,16 +189,20 @@ for (const r of references) {
     if (!tagged && !citedBy.get(r.key)?.some(path => citations[path].includes(key)))
       fail(`${r.key}: no shared topic or citing article with ${key}`);
   }
+  if (nodes.some(el => attr(el, 'data-excerpt-link') && attr(el, 'href')?.includes('#ref-')))
+    fail(r.key + ': citation excerpt fell back to the page title');
   const listed = nodes.filter((el) => attr(el, 'data-citing-page') !== undefined).map((el) => attr(el, 'data-citing-page'));
   if (JSON.stringify(listed) !== JSON.stringify(citedBy.get(r.key))) fail(`/literature/${r.key}: "Cited on" lists ${listed.length} pages, store has ${citedBy.get(r.key)?.length}`);
   for (const el of nodes.filter((n) => attr(n, 'data-excerpt') !== undefined)) {
     const text = descendants(el).filter((n) => n.nodeName === '#text').map((n) => n.value).join('').replace(/\s+/g, ' ').trim();
     const sentences = text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [];
+    if (text.endsWith('?')) fail(r.key + ': citation excerpt ends in a question');
     if (!text) fail(`/literature/${r.key}: empty excerpt for ${attr(el, 'data-excerpt')}`);
     if (sentences.length > 2) fail(`/literature/${r.key}: excerpt for ${attr(el, 'data-excerpt')} has ${sentences.length} sentences`);
   }
 }
 for (const c of corrections) if (!byKey.has(c.key)) fail('Unknown corrected paper ' + c.key);
+for (const key of readingPairs.keys()) if (!byKey.has(key)) fail('Unknown editorial source ' + key);
 for (const key of recordPages.keys()) if (!byKey.has(key)) fail(`record page /literature/${key} has no record`);
 for (const { path, el } of citedLines) {
   const href = attr(el, 'href') ?? '';
