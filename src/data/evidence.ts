@@ -1,3 +1,4 @@
+import { cuv105Results } from './cuv105';
 // A grade describes the cited record. Confidence depends on the question.
 export const evidence = {
   rct: ['RCT', 'Randomized controlled trial', 'Random allocation supports a causal comparison for the studied outcome. Benefits outside that population or follow-up remain uncertain.'],
@@ -332,6 +333,7 @@ const sources: Record<string, Grade> = {
   'https://www.drugs.com/history/scenesse.html': 'news',
   'https://www.hcplive.com/view/fda-afamelanotide-erythropoietic-protoporphyria': 'news',
   'https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp': 'news',
+  [cuv105Results]: 'press',
   'https://www.dermatologytimes.com/view/clinuvel-completes-enrollment-in-phase-iii-afamelanotide-vitiligo-trial': 'news',
   'https://www.ophthalmologytimes.com/view/fda-confirms-acceptability-of-palatin-s-remaining-phase-3-pivotal-clinical-trials-for-pl9643-in-ded': 'news',
   'https://accp1.org/Members/ACCP1/5Publications_and_News/FDA-Approves-SCENESSE-Implant-Erythropoietic-Protoporphyria.aspx': 'news',

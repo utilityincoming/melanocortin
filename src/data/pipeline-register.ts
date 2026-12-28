@@ -1,3 +1,4 @@
+import { cuv105Results } from './cuv105';
 import { pipelineChangelog } from './pipeline-changelog';
 import { programs } from './programs';
 
@@ -22,7 +23,7 @@ const sources: Record<string, Source[]> = {
   'stage-biased-next-gen-mc4r-agonists': [['Review', 'https://pubmed.ncbi.nlm.nih.gov/42508632/']],
   'stage-atumelnant-crn04894': [['Phase 2 abstract', 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490']],
   'stage-atumelnant-crn04894-cushings': [['Sponsor findings', 'https://www.biospace.com/crinetics-announces-positive-initial-findings-at-endo-2024-for-atumelnant-in-two-ongoing-open-label-studies-for-the-treatment-of-congenital-adrenal-hyperplasia-cah-and-acth-dependent-cushing-s-syndrome-adcs']],
-  'stage-afamelanotide-vitiligo': [['Enrollment coverage', 'https://www.dermatologytimes.com/view/clinuvel-completes-enrollment-in-phase-iii-afamelanotide-vitiligo-trial']],
+  'stage-afamelanotide-vitiligo': [['CUV105 results', cuv105Results], ['Enrollment coverage', 'https://www.dermatologytimes.com/view/clinuvel-completes-enrollment-in-phase-iii-afamelanotide-vitiligo-trial']],
   'stage-pf-07258669': [['Registry · NCT07086664', 'https://clinicaltrials.gov/study/NCT07086664']],
   'stage-ly2112688': [['Clinical study', 'https://pubmed.ncbi.nlm.nih.gov/19092146/']],
   'stage-bremelanotide-intranasal': [['Intranasal study', 'https://pubmed.ncbi.nlm.nih.gov/14963471/'], ['FDA label', 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf']],

@@ -214,7 +214,7 @@ export const pipeline: PipelineEntry[] = [
     sponsor: 'Clinuvel',
     stage: 3,
     status: 'active',
-    note: 'Enrollment was completed for Phase 3 CUV105. Afamelanotide remains investigational for vitiligo.',
+    note: 'In CUV105, adding afamelanotide to narrowband UVB did not significantly improve repigmentation over UVB alone. Use in vitiligo remains investigational.',
     href: '/vitiligo',
   },
   {
