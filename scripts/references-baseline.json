@@ -201,6 +201,15 @@
    "year": "2018",
    "url": "https://pubmed.ncbi.nlm.nih.gov/30205559/",
    "key": "pmid-30205559"
+  },
+  {
+   "n": 11,
+   "key": "pmid-35665216",
+   "authors": "Suzuki T, Kawano Y, Matsumoto A, et al.",
+   "title": "Melanogenic effect of dersimelagon (MT-7117), a novel oral melanocortin 1 receptor agonist.",
+   "source": "Skin Health Dis. 2(1):e78.",
+   "year": "2022",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35665216/"
   }
  ],
  "/agrp": [
@@ -991,6 +1000,20 @@
    "pmid": 26459134,
    "url": "https://pubmed.ncbi.nlm.nih.gov/26459134/",
    "key": "pmid-26459134"
+  },
+  {
+   "n": 27,
+   "citation": "Suzuki T et al. Melanogenic effect of dersimelagon (MT-7117), a novel oral melanocortin 1 receptor agonist. Skin Health Dis (2022).",
+   "pmid": 35665216,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35665216/",
+   "key": "pmid-35665216"
+  },
+  {
+   "n": 28,
+   "citation": "Mayorov AV et al. Structure-activity relationships of cyclic lactam analogues of alpha-melanocyte-stimulating hormone (alpha-MSH) targeting the human melanocortin-3 receptor. J Med Chem (2008).",
+   "pmid": 18088090,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18088090/",
+   "key": "pmid-18088090"
   }
  ],
  "/bivamelagon": [
@@ -3057,6 +3080,15 @@
    "year": "2008",
    "url": "https://webarchive.nationalarchives.gov.uk/20141206164951/http://www.mhra.gov.uk/home/groups/comms-po/documents/news/con031010.pdf",
    "key": "src-tan-jab-is-unlicensed-medicine-may-2008"
+  },
+  {
+   "n": 28,
+   "key": "pmid-18088090",
+   "authors": "Mayorov AV, Cai M, Palmer ES, et al.",
+   "title": "Structure-activity relationships of cyclic lactam analogues of alpha-melanocyte-stimulating hormone (alpha-MSH) targeting the human melanocortin-3 receptor.",
+   "source": "J Med Chem. 51(2):187-195.",
+   "year": "2008",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18088090/"
   }
  ],
  "/membranous-nephropathy": [

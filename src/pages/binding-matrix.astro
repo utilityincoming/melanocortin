@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -107,7 +107,7 @@ const datasetLd = {
     <a href="#fig-binding-affinity">Scan the full matrix<small>See the endpoint behind each symbol</small></a>
     <a href="#section-the-values-with-sources">Inspect individual measurements<small>Species, assay notes and sources</small></a>
     <a class="preset" href="?panel=kumar-2009#section-the-values-with-sources">Compare receptors in one study<small>Setmelanotide · human Kᵢ · Kumar et al.</small></a>
-    <a class="preset" href="?form=range#section-the-values-with-sources">Examine reported ranges<small>Rat and human MC4R studies</small></a>
+    <a class="preset" href="?panel=suzuki-2022#section-the-values-with-sources">Inspect afamelanotide binding<small>Four human receptors in one study</small></a>
   </nav>
   <KeyTakeaways items={[
     ['#binding-values', 'Each record retains its assay endpoint, species and source.'],
@@ -166,8 +166,6 @@ const datasetLd = {
           <option value="">All species</option>
           <option value="human">Human</option>
           <option value="mouse">Mouse</option>
-          <option value="rat">Rat</option>
-          <option value="mixed">Mixed</option>
           <option value="uncertain">Unresolved</option>
         </select>
       </label>
@@ -183,7 +181,6 @@ const datasetLd = {
         <select data-view-param="form">
           <option value="">All forms</option>
           <option value="point">Single value</option>
-          <option value="range">Range</option>
           <option value="limit">One-sided limit</option>
         </select>
       </label>
@@ -249,8 +246,7 @@ const datasetLd = {
   </div>
   </div>
   <p class="text-sm text-[var(--text-muted)]">
-    The approximation symbol marks a concentration converted from a −log molar value. Ranges and
-    inequalities reflect the underlying records. Empty cells have no cataloged measurement.
+    The approximation symbol marks a concentration converted from a −log molar value. An inequality marks a reported limit. Empty cells have no cataloged measurement.
   </p>
 
   <h2 id="section-assay-context">Why the binding estimates differ</h2>
@@ -266,6 +262,34 @@ const datasetLd = {
     and 14 nM at human MC4R in HEK-293 cell membranes. The species and cell systems
     differ, so these estimates stay outside the human selectivity calculation.
   </p>
+  <h3 id="analogue-evidence">Can you compare afamelanotide with Melanotan II?</h3>
+  <p>
+    Both studies tested the same four human receptor subtypes, but they reported different measures.
+    In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9060023/#ski278-tbl-0001">Suzuki and colleagues’ Table 1</a>,{' '}
+    afamelanotide (NDP-α-MSH) had its lowest Kᵢ at MC1R (0.028 nM).
+    The next lowest was 0.17 nM at MC3R, a{' '}
+    <a href="/selectivity/afamelanotide">6.1-fold difference</a> in this assay.<Cite n={refNum(35665216)} />
+  </p>
+  <p>
+    For Melanotan II (MT-II),{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2587288/#T2">Mayorov and colleagues’ Table 2</a>{' '}
+    separates binding from signaling. At MC4R, MT-II displaced half the tracer at 1.07 nM
+    (IC₅₀) and produced half the maximal cAMP response at 2.87 nM (EC₅₀).<Cite n={refNum(18088090)} />{' '}
+    The displacement value depends on the tracer concentration and affinity. Dividing it by
+    afamelanotide’s Kᵢ would give a misleading comparison.
+  </p>
+  <details>
+    <summary>Why keep earlier studies separate?</summary>
+    <p>
+      Earlier studies used rat brain receptors<Cite n={refNum(10493100)} />{' '}
+      and human MC4R.<Cite n={refNum(11101306)} />{' '}
+      Pooling those estimates obscures species differences. The original characterization of NDP-α-MSH<Cite n={refNum(6777774)} />{' '}
+      and work on linear analogues<Cite n={refNum(2535874)} />{' '}
+      trace the development of these peptides. Reviews cover precursor processing<Cite n={refNum(3286233)} />{' '}
+      and weight regulation.<Cite n={refNum(12007532)} />{' '}
+      The matrix uses one human study per analogue so readers can trace each row to a single table.
+    </p>
+  </details>
   <h3 id="alpha-msh-evidence">How strongly does α-MSH bind each receptor?</h3>
   <p>
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4604100/#Tab1">Møller and colleagues’ Table 1</a>{' '}

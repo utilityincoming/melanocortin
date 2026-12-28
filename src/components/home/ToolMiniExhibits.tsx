@@ -107,7 +107,7 @@ function Gap({ selected }: { selected: string }) {
       {gap ? <><strong>{gap.windowDisplay}</strong> · {affinities} ·{' '}
           <a href={`https://pubmed.ncbi.nlm.nih.gov/${gap.id === 'setmelanotide' ? 19646498 : 22335602}/`}>Human Kᵢ panel</a></> :
         selected === 'melanotan-2'
-          ? 'Melanotan II has mixed assay records. No matched affinity fold-gap is shown.'
+          ? 'Melanotan II has displacement IC₅₀ measurements. No matched affinity fold-gap is shown.'
           : <>Atumelnant: human MC2R Kᵦ 0.34 nM (functional antagonism).{' '}
               <a href="https://pubmed.ncbi.nlm.nih.gov/38628803/">Discovery study</a>.</>}
     </p>

@@ -43,6 +43,7 @@ const members = {
     'pmid-17909095', 'pmid-24093681', 'pmid-34469623', 'doi-fendo-2012-00169-9161bd', 'src-pmc8590079',
   ],
   afamelanotide: [
+    'pmid-35665216',
     'pmid-6777774', 'pmid-16763547', 'pmid-26132941', 'pmid-25230094',
     'src-scenesse-afamelanotide-epar-2014', 'src-scenesse-afamelanotide-implant-prescribing-information-2019',
     'src-fda-approves-afamelanotide-treat-erythropoietic-protoporphyria-2019',
@@ -57,6 +58,7 @@ const members = {
     'src-palatin-announces-mc4r-agonist-bremelanotide-co-2025',
   ],
   melanotan: [
+    'pmid-18088090',
     'pmid-8637402', 'pmid-9679884', 'pmid-19224885', 'pmid-19174439', 'pmid-19380666',
     'pmid-21564053', 'pmid-23121206', 'pmid-23648958', 'pmid-24355990', 'pmid-24771717',
     'pmid-28266027', 'pmid-31953620', 'pmid-33460908', 'pmid-34464955',

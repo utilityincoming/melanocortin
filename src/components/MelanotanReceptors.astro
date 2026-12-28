@@ -1,11 +1,4 @@
 ---
-// "One peptide, every receptor" — an original, self-contained explainer for why
-// Melanotan II does far more than tan. It is a broad (non-selective) melanocortin
-// agonist, so a single injection reaches all four peripheral/central receptors at
-// once: MC1R gives the wanted tan, while MC3R, MC4R and MC5R deliver the effects
-// nobody asked for — the MC4R hits (nausea, flushing, appetite loss, erections)
-// being the loudest. Signal strengths are consistent with the site's binding
-// matrix. Themed via CSS vars.
 interface Props {
   caption?: boolean;
 }
@@ -21,10 +14,9 @@ const { caption = true } = Astro.props;
   >
     <title id="mtr-title">Why Melanotan II does more than tan</title>
     <desc id="mtr-desc"
-      >Melanotan II is a broad melanocortin agonist, so one dose reaches all four
-      receptors. MC1R produces the wanted tan; MC3R, MC4R and MC5R produce the
-      collateral effects. MC4R drives the loudest ones: nausea, flushing,
-      appetite loss and spontaneous erections.</desc
+      >Melanotan II activates four human receptors in cell assays. MC1R regulates
+      pigmentation, MC3R energy balance, MC4R appetite and sexual responses,
+      and MC5R exocrine gland function.</desc
     >
 
     <!-- source peptide -->
@@ -38,7 +30,7 @@ const { caption = true } = Astro.props;
     <path d="M192 226 C300 250 342 252 422 252" class="wire wire-cost" />
     <path d="M192 232 C300 300 330 340 422 340" class="wire" />
 
-    <text x="430" y="26" class="col-label">every receptor it reaches</text>
+    <text x="430" y="26" class="col-label">receptors tested in cells</text>
 
     <!-- MC1R — the wanted effect -->
     <rect x="424" y="40" width="352" height="72" rx="12" class="rc rc-want" />
@@ -50,14 +42,14 @@ const { caption = true } = Astro.props;
     <rect x="424" y="128" width="352" height="72" rx="12" class="rc" />
     <rect x="432" y="146" width="5" height="36" rx="2.5" class="stripe" />
     <text x="456" y="170" class="recep">MC3R</text>
-    <text x="524" y="170" class="effect">energy balance · minor cardiovascular</text>
+    <text x="524" y="170" class="effect">energy balance</text>
 
     <!-- MC4R — the loud collateral -->
     <rect x="424" y="216" width="352" height="72" rx="12" class="rc rc-cost" />
     <rect x="432" y="234" width="5" height="36" rx="2.5" class="stripe stripe-cost" />
     <text x="456" y="246" class="recep">MC4R</text>
-    <text x="524" y="245" class="effect">nausea · flushing · appetite loss</text>
-    <text x="524" y="263" class="effect">drowsiness · spontaneous erections</text>
+    <text x="524" y="245" class="effect">appetite regulation</text>
+    <text x="524" y="263" class="effect">sexual responses</text>
 
     <!-- MC5R -->
     <rect x="424" y="304" width="352" height="72" rx="12" class="rc" />
@@ -70,18 +62,16 @@ const { caption = true } = Astro.props;
       <circle cx="8" cy="10" r="6" class="chip-want" />
       <text x="22" y="14" class="cap">what it's taken for</text>
       <circle cx="196" cy="10" r="6" class="chip-cost" />
-      <text x="210" y="14" class="cap">the collateral effects</text>
+      <text x="210" y="14" class="cap">central MC4R signaling</text>
     </g>
   </svg>
 
   {
     caption && (
       <figcaption>
-        Melanotan II is a <strong>broad agonist</strong>: it does not single out
-        the pigment receptor. One dose reaches all four, so the wanted{' '}
-        <strong>MC1R</strong> tan arrives bundled with everything else — and the{' '}
-        <strong>MC4R</strong> effects (nausea, flushing, appetite loss, erections)
-        are the price built into the same molecule.
+        Melanotan II activates all four receptors in cell assays. The arrows
+        show which receptors responded. They do not measure exposure in people
+        or predict side effects.
       </figcaption>
     )
   }

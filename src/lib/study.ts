@@ -18,15 +18,16 @@ export function study(table: HTMLTableElement, columns: string[], vintage: strin
   const rows = [...table.tBodies[0].rows];
   const headers = [...table.tHead!.rows[0].cells];
   const download = form.querySelector<HTMLButtonElement>('#export')!;
+  const selectionLimit = form.dataset.tool === 'selectivity' ? 4 : 3;
   let records: Row[] = [];
 
   function render() {
     const query = new URLSearchParams(location.search);
     const requested = query.get('compare')?.split(',') ?? [];
-    const selected = boxes.filter(b => requested.includes(b.value)).slice(0,3).map(b => b.value);
+    const selected = boxes.filter(b => requested.includes(b.value)).slice(0, selectionLimit).map(b => b.value);
     for (const box of boxes) {
       box.checked = selected.includes(box.value);
-      box.disabled = selected.length === 3 && !box.checked;
+      box.disabled = selected.length === selectionLimit && !box.checked;
     }
     const fields = new URLSearchParams();
     for (const input of inputs) {
