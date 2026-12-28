@@ -3,6 +3,27 @@
 import type { ReferenceRecord } from './references';
 
 const members = {
+  'beta-msh': [
+    'pmid-7774675', 'pmid-12732337', 'pmid-16459314', 'pmid-16459315',
+    'pmid-27157046', 'pmid-38446876',
+  ],
+  'gamma-msh': [
+    'pmid-8415620', 'pmid-7774675', 'pmid-9227612', 'pmid-12697744',
+    'pmid-16195498', 'pmid-17679034', 'pmid-17053546', 'pmid-21335042',
+    'pmid-17143069', 'pmid-14761863', 'pmid-37524700',
+  ],
+  'asip': [
+    'pmid-1473152', 'pmid-8449404', 'pmid-7935841', 'pmid-8990120',
+    'pmid-9454589', 'pmid-11137996', 'pmid-15701517', 'pmid-11833005',
+    'pmid-18488027', 'pmid-18488028', 'pmid-22572817', 'pmid-36536132',
+    'pmid-12860205',
+  ],
+  'pomc': [
+    'pmid-7078651', 'pmid-3286233', 'pmid-11874690', 'pmid-17584964',
+    'src-pmc4899099', 'pmid-30156493', 'pmid-34333593', 'pmid-9620771',
+    'pmid-16459314', 'pmid-16459315', 'pmid-27157046', 'pmid-38446876',
+    'pmid-33137293',
+  ],
   'alpha-msh': [
     'doi-s00109-010-0651-0-45d65a', 'pmid-37608347', 'pmid-7878059', 'pmid-22572817',
     'pmid-1333575', 'pmid-16274844', 'pmid-17127674', 'pmid-24046867', 'src-pmc5034615',
@@ -12,7 +33,7 @@ const members = {
     'src-nbk500031', 'src-nbk538239', 'pmid-8094489', 'pmid-15654338', 'pmid-36588120',
     'src-pmc5292628', 'src-pmc2635546', 'pmid-8754753', 'pmid-16303835', 'pmid-19456331',
     'pmid-22143333', 'pmid-22722778', 'src-pmc5437201', 'src-pmc10113127', 'src-pmc8841301',
-    'src-pmc2697107', 'src-acthar-repository-corticotropin-injection-prescribing-information-2024',
+    'src-pmc3573675', 'src-pmc2697107', 'src-acthar-repository-corticotropin-injection-prescribing-information-2024',
   ],
   agrp: [
     'pmid-9311920', 'pmid-9299416', 'pmid-9892020', 'pmid-9819197', 'pmid-12860205',
@@ -44,7 +65,8 @@ const members = {
 
 export type LigandCollection = keyof typeof members | 'setmelanotide';
 export const ligandNames: Record<LigandCollection, string> = {
-  'alpha-msh': 'α-MSH', acth: 'ACTH', agrp: 'AgRP', afamelanotide: 'Afamelanotide',
+  'alpha-msh': 'α-MSH', 'beta-msh': 'β-MSH', 'gamma-msh': 'γ-MSH',
+  pomc: 'POMC (precursor)', acth: 'ACTH', asip: 'ASIP', agrp: 'AgRP', afamelanotide: 'Afamelanotide',
   bremelanotide: 'Bremelanotide', melanotan: 'Melanotan', setmelanotide: 'Setmelanotide',
 };
 

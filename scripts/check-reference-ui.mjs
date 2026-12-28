@@ -570,7 +570,7 @@ try {
     await page.locator('#study button[type=reset]').click();
     assert.ok(await page.locator(table + ' tbody tr:visible').count());
   }
-  for (const slug of ['alpha-msh', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
+  for (const slug of ['alpha-msh', 'beta-msh', 'gamma-msh', 'asip', 'pomc', 'acth', 'agrp', 'afamelanotide', 'bremelanotide', 'melanotan', 'setmelanotide']) {
     await open('/literature/view/' + slug);
     const collectionKeys = await page.locator('.lit-table tbody th a').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.ok(collectionKeys.length >= 3);

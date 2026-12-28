@@ -187,6 +187,10 @@ Run `node --use-env-proxy scripts/verify-trials.mjs` to compare the snapshot wit
 
 ## Ligand collections
 
-Use the stable record keys in `src/data/ligand-collections.ts` for the six selected reading lists. A reference on a drug page can provide general background, so a compound tag alone does not establish membership. Keep endogenous α-MSH distinct from its synthetic analogues and distinguish ACTH physiology from trials of repository corticotropin. The setmelanotide view retains its original compound membership.
+Use the stable record keys in `src/data/ligand-collections.ts` for the selected ligand and precursor reading lists. A reference on a drug page can provide general background, so a compound tag alone does not establish membership. Keep endogenous α-MSH distinct from its synthetic analogues and distinguish ACTH physiology from trials of repository corticotropin. The setmelanotide view retains its original compound membership.
+
+Select POMC records for precursor processing, variants or deficiency. An experiment that uses POMC expression only to identify a neuron population can stay outside this collection. Keep ASIP separate from AgRP unless the study compares both. A canine deletion affecting both β-MSH and β-endorphin belongs in the POMC and β-MSH collections, with that limitation explicit in the reading guide.
+
+The December 2026 review started with 42 papers and 26 reviews outside saved views and without receptor, compound or condition tags. Of these, 29 papers and 10 reviews gained a tag or collection. The other 29 remain searchable through their records and citing pages. These include methods papers, broader physiology reviews and studies of adjacent pathways. For example, PMID 19092146 directly examines MC4R and blood pressure, while PMID 39777448 validates antibodies to another receptor. A shared method alone does not justify a receptor tag.
 
 Each ligand view in `src/data/views.ts` links to the corresponding guide and features three source notes. The filter, page, record backlinks and CSV/BibTeX downloads use the same membership. After a change, run the build and UI checks to verify that refining a collection returns the same ordered rows.
