@@ -9,6 +9,32 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import AppetiteSentence from '../components/fig/AppetiteSentence.astro';
 import KeyForOneLock from '../components/fig/KeyForOneLock.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { cited } from '../data/citations';
+
+const sources = cited['/setmelanotide'];
+const studies = [
+  { name: 'TRANSCEND', id: 'NCT05774756' },
+  { name: 'Bardet–Biedl syndrome', id: 'NCT03746522' },
+  { name: 'POMC or PCSK1 deficiency', id: 'NCT02896192' },
+  { name: 'LEPR deficiency', id: 'NCT03287960' },
+  { name: 'Pediatric obesity study, ages 2 to under 6', id: 'NCT04966741' },
+].map(study => ({ ...study, url: 'https://clinicaltrials.gov/study/' + study.id }));
+const arms = [
+  { name: 'Setmelanotide', mean: -16.5, low: -19.3, high: -13.8 },
+  { name: 'Placebo', mean: 3.3, low: -0.6, high: 7.2 },
+];
+const events = [
+  { year: '2020', title: 'Initial US approval', href: sources[0].url,
+    note: 'The first indication covered obesity due to POMC, PCSK1 or LEPR deficiency in people aged 6 and older.' },
+  { year: '2022', title: 'Bardet–Biedl syndrome', href: 'https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/213793Orig1s001ltr.pdf',
+    note: 'The FDA added obesity due to Bardet–Biedl syndrome from age 6.' },
+  { year: '2024', title: 'Younger children', href: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213793s007lbl.pdf',
+    note: 'The lower age limit for the existing genetic indications moved from 6 to 2 years.' },
+  { year: '2026', title: 'Acquired hypothalamic obesity', href: sources[7].url,
+    note: 'In March the FDA added acquired hypothalamic obesity for people aged 4 and older.' },
+];
+
 const faqs = [
   {
     q: 'What is setmelanotide (Imcivree) approved for?',
@@ -27,6 +53,10 @@ const faqs = [
     a: 'In the published TRANSCEND analysis of 120 participants with acquired hypothalamic obesity, mean BMI fell 16.5% with setmelanotide and rose 3.3% with placebo at 52 weeks. The sponsor’s approval announcement reported results for 142 participants.',
   },
   {
+    q: 'Why are there two results for TRANSCEND?',
+    a: 'The journal article reports an analysis of 120 participants. The US label reports an analysis of 142. Each estimate describes its own analysis population within the same trial.',
+  },
+  {
     q: 'What are the side effects of setmelanotide?',
     a: 'The most characteristic is skin darkening — the same MC1R pigment effect seen across melanocortin agonists. Others include injection-site reactions, nausea, diarrhea, and headache. Spontaneous penile erections can occur in males, and the label carries a warning about depression and suicidal ideation.',
   },
@@ -35,32 +65,110 @@ const faqs = [
 
 <PageLayout
   title="Setmelanotide"
-  seoTitle="Setmelanotide (Imcivree) and MC4R signaling"
-  kicker="Imcivree"
-  description="Setmelanotide is an MC4R agonist that activates the satiety pathway in specific genetic and acquired forms of obesity."
-  seoDescription="How setmelanotide activates MC4R, with trial evidence and FDA indications for certain genetic forms of obesity and acquired hypothalamic obesity."
-  updated="2026"
+  seoTitle="Setmelanotide (Imcivree) | MC4R, FDA Uses and Trial Results"
+  kicker="Endocrinology · US-approved indications"
+  description="Setmelanotide activates MC4R, a receptor involved in appetite and energy use. Its US approval depends on the cause of obesity and the patient’s age."
+  seoDescription="Compare Imcivree indications by age, genetic obesity studies and the two TRANSCEND analyses for acquired hypothalamic obesity. Explore MC4R signaling and safety."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
-    { name: 'Setmelanotide', type: 'Drug', sameAs: ['https://en.wikipedia.org/wiki/Setmelanotide'] },
+    { name: 'Setmelanotide', type: 'Drug', sameAs: [sources[8].url] },
+    ...studies.map(study => ({ name: study.name, type: 'MedicalTrial', sameAs: [study.url] })),
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
     { name: 'Hypothalamic obesity', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Hypothalamic_obesity'] },
   ]}
 >
   <CompoundGuide slot="opening-figure" questions={[
-    ['Which forms of obesity are covered?', '#section-what-is-setmelanotide-approved-for'],
-    ['What did the pivotal trial measure?', '#section-what-the-pivotal-trial-showed'],
-  ]} />
-  <KeyTakeaways items={[
-    [2, 'Setmelanotide activates MC4R directly.'],
-    [1, 'The initial US approval covered specific genetic forms of obesity.'],
-    [7, 'The TRANSCEND trial examined acquired hypothalamic obesity.'],
+    ['Which conditions and ages are covered?', '#section-what-is-setmelanotide-approved-for'],
+    ['Why are there two TRANSCEND results?', '#section-what-the-pivotal-trial-showed'],
+  ]}>
+    <dl class="profile">
+      <dt>Brand</dt><dd>Imcivree</dd>
+      <dt>Target</dt><dd><a href="/receptors/mc4r">MC4R</a> agonist</dd>
+      <dt>Route</dt><dd>Subcutaneous injection</dd>
+      <dt>Genetic indications</dt><dd>From age 2</dd>
+      <dt>Acquired hypothalamic obesity</dt><dd>From age 4</dd>
+    </dl>
+  </CompoundGuide>
+  <KeyTakeaways heading="Clinical evidence" items={[
+    [9, 'The US label covers specific genetic conditions and acquired hypothalamic obesity. It excludes general obesity.'],
+    [6, 'The deficiency trials counted people who lost at least 10% of their starting weight.'],
+    [7, 'The acquired hypothalamic obesity trial compared average percentage changes in body mass index (BMI) against placebo.'],
   ]} />
 
-  <p>
-    Setmelanotide (Imcivree) activates <a href="/receptors/mc4r">MC4R</a>,
-    a receptor involved in appetite and energy use.<Cite n={2} /> Its US
-    indication depends on the cause of obesity and the patient’s age.<Cite n={9} />
-  </p>
+  <h2 id="section-what-is-setmelanotide-approved-for">Who is covered by the US label?</h2>
+  <table id="imcivree-uses">
+    <caption>Current US indications · Weight reduction and long-term maintenance</caption>
+    <thead><tr><th scope="col">Cause of obesity</th><th scope="col">Minimum age</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="/pomc-deficiency">POMC, PCSK1 or LEPR deficiency</a></th><td>2 years</td></tr>
+      <tr><th scope="row"><a href="/bardet-biedl">Bardet–Biedl syndrome</a></th><td>2 years</td></tr>
+      <tr><th scope="row"><a href="/hypothalamic-obesity">Acquired hypothalamic obesity</a></th><td>4 years</td></tr>
+    </tbody>
+  </table>
+  <p>For the three deficiencies, the label requires genetic testing. Clinicians
+    interpret pathogenic, likely pathogenic or uncertain variants in clinical context.
+    Benign or likely benign variants do not qualify. These requirements differ from
+    the clinical diagnosis used for Bardet–Biedl syndrome and acquired hypothalamic
+    obesity.<Cite n={9} /></p>
+
+  <h2 id="genetic-trials">Genetic obesity trials</h2>
+  <p>In the open-label studies, <strong>8 of 10</strong> people in the{' '}
+    <a href={studies[2].url}>POMC or PCSK1 group</a> and <strong>5 of 11</strong> in the{' '}
+    <a href={studies[3].url}>LEPR group</a> lost at least 10% of their starting weight
+    at one year. These small studies enrolled people aged 6 and older.<Cite n={6} /><Cite n={9} /></p>
+  <p>The <a href={studies[1].url}>Bardet–Biedl trial</a> began with a 14-week
+    randomized comparison. Mean BMI fell 4.6% with setmelanotide and 0.1% with
+    placebo, with 22 participants in each arm. Both groups then entered an
+    open-label period.<Cite n={9} /></p>
+  <p>A <a href={studies[4].url}>separate study in children aged 2 to under 6</a>{' '}
+    included 12 children with POMC deficiency, LEPR deficiency or Bardet–Biedl
+    syndrome. None had PCSK1 deficiency.<Cite n={9} /></p>
+
+  <h2 id="section-what-the-pivotal-trial-showed">TRANSCEND · Two analyses of one trial</h2>
+  <p>The <a href={studies[0].url}>trial registry (NCT05774756)</a> lists 143 participants
+    overall. The <a href="/literature/trials#NCT05774756">primary outcome record</a>{' '}
+    covers 120, matching the journal article. The US label reports a larger
+    analysis of 142.<Cite n={7} /><Cite n={9} /></p>
+  <table id="transcend-results">
+    <caption>Mean BMI change from baseline at 52 weeks</caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col"><a href={sources[6].url}>Journal</a></th><th scope="col"><a href={sources[8].url}>US label</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Analyzed</th><td>120</td><td>142</td></tr>
+      <tr><th scope="row">Drug / placebo counts</th><td>81 / 39</td><td>94 / 48</td></tr>
+      <tr><th scope="row">Setmelanotide</th><td>−16.5%</td><td>−15.84%</td></tr>
+      <tr><th scope="row">Placebo</th><td>+3.3%</td><td>+2.55%</td></tr>
+      <tr><th scope="row">Difference in percentage points</th><td>−19.8</td><td>−18.40</td></tr>
+    </tbody>
+  </table>
+  <p>The difference subtracts placebo from setmelanotide. A negative value
+    favors the drug. Rounding can make the published difference vary slightly
+    from subtraction of the displayed means.<Cite n={4} /><Cite n={7} /><Cite n={9} />{' '}
+    The <a href="/pipeline#stage-setmelanotide">pipeline</a> uses the larger
+    analysis from the approval announcement.<Cite n={3} /></p>
+
+  <figure id="bmi-change">
+    <figcaption>Published analysis · Mean BMI change and 95% confidence intervals</figcaption>
+    {arms.map(arm => (
+      <div class="interval">
+        <strong>{arm.name}</strong> · {arm.mean > 0 ? '+' : ''}{arm.mean}%
+        <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 12H300" stroke="var(--border)" />
+          <path d="M200 0V24" stroke="var(--text-muted)" stroke-dasharray="3 2" />
+          <line x1={200 + arm.low * 10} x2={200 + arm.high * 10} y1="12" y2="12" stroke="var(--accent-strong)" stroke-width="4" />
+          <rect x={198 + arm.mean * 10} width="4" y="3" height="18" fill="var(--text)" />
+        </svg>
+        <small>95% confidence interval · {arm.low}% to {arm.high}%</small>
+      </div>
+    ))}
+    <p>Both scales run from −20% to +10%. The dashed line marks zero change.
+      The placebo interval crosses zero. Each interval describes uncertainty in
+      the group mean, not the range of individual responses.<Cite n={7} /></p>
+  </figure>
+  <p>In the published analysis, about 80% of treated participants reached at
+    least a 5% reduction in BMI.<Cite n={5} /> Serious adverse events occurred in
+    28% of the treatment group and 8% of the placebo group. These rates alone
+    cannot establish causation.<Cite n={7} /></p>
+
 
   <h2 id="section-which-circuit-does-setmelanotide-repair">How does setmelanotide affect appetite?</h2>
   <p>
@@ -80,55 +188,18 @@ const faqs = [
 
   <KeyForOneLock />
 
-  <h2>What is setmelanotide approved for?</h2>
-  <p>
-    Setmelanotide's approval history reads as a widening circle around that one
-    circuit. The FDA first cleared it in November 2020 for obesity due to POMC,
-    PCSK1, or LEPR deficiency confirmed by genetic testing — the first therapy ever
-    approved for those rare diseases.<Cite n={1} /> At one year in the open-label
-    trials, 8 of 10 participants with POMC or PCSK1 deficiency and 5 of 11 with
-    LEPR deficiency lost at least 10% of their starting weight.<Cite n={6} /><Cite n={9} />{' '}
-    In 2022 it was extended to{' '}
-    <a href="/bardet-biedl"><strong>Bardet–Biedl syndrome</strong></a>, a genetic disorder that also disrupts
-    melanocortin signaling.<Cite n={2} />{' '}
-    In March 2026 the FDA added <a href="/hypothalamic-obesity">acquired
-    hypothalamic obesity</a>.<Cite n={8} />
-  </p>
-  <p>
-    The US prescribing information specifies two age thresholds. For acquired
-    hypothalamic obesity, treatment is indicated from <strong>age 4</strong>.
-    For obesity due to Bardet–Biedl syndrome or POMC, PCSK1 or LEPR deficiency,
-    the threshold is <strong>age 2</strong>. For those three deficiencies the
-    label requires genetic testing showing variants classified as pathogenic,
-    likely pathogenic or of uncertain significance. Clinicians interpret
-    these findings in the patient’s clinical context.<Cite n={9} />
-  </p>
-
-  <h2>What the pivotal trial showed</h2>
-  <p>
-    The published analysis of <strong>TRANSCEND</strong> included 120 participants
-    aged 4 to 66 years. Researchers assigned 81 to setmelanotide and 39 to
-    placebo.<Cite n={7} />{' '}
-    At 52 weeks, <strong>mean BMI fell 16.5% with setmelanotide and rose 3.3% with
-    placebo</strong>, a difference of 19.8 percentage points.<Cite n={4} /><Cite n={7} />{' '}
-    Serious adverse events were reported in 28% of the setmelanotide group
-    and 8% of the placebo group. These rates alone cannot establish which
-    events treatment caused.<Cite n={7} />
-  </p>
-  <p>
-    The sponsor reported that about 80% of treated patients achieved a BMI reduction
-    of 5% or more.<Cite n={5} /> The full results were published in the{' '}
-    <em>New England Journal of Medicine</em> in 2026.<Cite n={7} />
-  </p>
-  <p>
-    The US label and the sponsor’s approval announcement used a larger
-    TRANSCEND analysis of 142 participants. The difference in mean BMI change
-    at 52 weeks was 18.4 percentage points.<Cite n={3} /><Cite n={9} />{' '}
-    The <a href="/pipeline#stage-setmelanotide">pipeline</a> uses this larger
-    population. The <a href="/literature/trials#NCT05774756">registry</a> lists
-    143 participants overall and reports the primary BMI outcome for the
-    same 120 people as the publication.<Cite n={7} />
-  </p>
+  <h2 id="development">US approval history</h2>
+  <p>The first approval covered three genetic deficiencies.<Cite n={1} />{' '}
+    The March 2026 expansion added acquired hypothalamic obesity.<Cite n={8} /></p>
+  <div id="mc4r-history">
+    {events.map(event => (
+      <details>
+        <summary><span>{event.year}</span> {event.title}</summary>
+        <p>{event.note}</p>
+        <a href={event.href}>Approval source · {event.year}</a>
+      </details>
+    ))}
+  </div>
 
   <h2>Why it is not "the next Ozempic"</h2>
   <p>
@@ -145,7 +216,7 @@ const faqs = [
     Skin darkening can occur because setmelanotide also activates{' '}
     <a href="/receptors/mc1r">MC1R</a>.<Cite n={2} /> Other reported effects
     include injection-site reactions, nausea, diarrhea, headache and spontaneous
-    erections. The label warns about depression and suicidal thoughts.<Cite n={9} />{' '}
+    erections. The label warns about depression, suicidal thoughts and serious allergic reactions including anaphylaxis.<Cite n={9} />{' '}
     See the <a href="/binding-matrix">binding matrix</a> and the guide to{' '}
     <a href="/effects">nausea and pigmentation</a>.
   </p>
@@ -175,9 +246,43 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="setmelanotide" />
 </PageLayout>
+
+<style>
+  #imcivree-uses { width:100%; table-layout:fixed; overflow-wrap:anywhere; }
+  #imcivree-uses th:first-child { width:65%; }
+  #imcivree-uses caption,
+  #transcend-results caption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  .profile { display:grid; grid-template-columns:1fr 1.2fr; font-size:.93rem; }
+  .profile > * { border-top:1px solid var(--border); padding:.52rem .25rem; overflow-wrap:anywhere; }
+  dt, .note { color:var(--text-muted); }
+  .profile a, #mc4r-history a { color:var(--accent-strong); text-decoration:underline; }
+  #transcend-results { table-layout:fixed; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  #transcend-results caption, #bmi-change figcaption { text-align:left; padding:.7rem; background:var(--accent-soft); font-weight:600; }
+  #transcend-results th:first-child { width:37%; }
+  .note, #bmi-change { font-size:.92rem; }
+  #bmi-change { margin:1.5rem 0; }
+  .interval { padding:.9rem 0; border-bottom:1px solid var(--border); }
+  .interval svg { display:block; width:100%; height:1.5rem; margin:.4rem 0; }
+  .interval small { font-size:.88rem; color:var(--text-muted); }
+  #mc4r-history { margin-top:1.25rem; border-left:2px solid var(--accent); padding-left:1rem; }
+  details { border-bottom:1px solid var(--border); padding:.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  summary span { display:inline-block; min-width:5.5rem; color:var(--accent-strong); font:.85rem var(--font-mono); }
+  #mc4r-history a { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+  @media (max-width:32rem) {
+    #transcend-results :is(th,td) { padding:.6rem .2rem; }
+    #transcend-results th:first-child { width:39%; }
+    summary span { display:block; }
+  }
+  @media screen {
+    :global(.article-links:has(> #transcend-results) .key-takeaways .source-badge),
+    :global(.article-links:has(> #transcend-results) figure + .source-badge > span),
+    :global(.article-links:has(> #transcend-results) figure + .source-badge > a[href="#sources"]) { display:none; }
+  }
+</style>

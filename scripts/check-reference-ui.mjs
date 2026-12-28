@@ -873,6 +873,13 @@ try {
   await plain.locator('#scenesse-history summary').last().click();
   assert.ok(await plain.locator('#scenesse-history details[open] a[href*="cuv105"]').isVisible());
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/setmelanotide', base).href);
+  assert.deepEqual(await plain.locator('#imcivree-uses tbody td').allTextContents(), ['2 years', '2 years', '4 years']);
+  assert.deepEqual(await plain.locator('#transcend-results tbody tr:first-child td').allTextContents(), ['120', '142']);
+  assert.equal(await plain.locator('#bmi-change .interval').count(), 2);
+  await plain.locator('#mc4r-history summary').last().click();
+  assert.ok(await plain.locator('#mc4r-history details[open] a').isVisible());
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
