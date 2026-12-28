@@ -360,28 +360,26 @@ section[data-tier] h2 { border-inline-start: .3rem solid var(--tier); padding-le
 .article-table-scroll :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 /* Placeholder heights for the blocks below: median rendered heights at 390px,
    then at 1280px. */
-:root { --ci-thread: 211px; --ci-table: 1716px; --ci-changelog: 1233px; }
+:root { --ci-thread: 211px; --ci-table: 1716px; }
 @media (width >= 48rem) {
-  :root { --ci-thread: 157px; --ci-table: 1102px; --ci-changelog: 900px; }
+  :root { --ci-thread: 157px; --ci-table: 1102px; }
 }
 @media screen {
   /* Skip offscreen layout only for blocks that hold no fragment target
      (#ref-*, #cite-*, #stage-*, #fig-*, #figure-*, #src-*, .aff-row,
      .variant-record) and whose height a per-width placeholder predicts. A
      placeholder that differs from the real height moves every anchor after
-     it, so prose, reference lists, the footer and figures (each its own
+     it, so the pipeline timeline, prose, reference lists, the footer and figures (each its own
      height, and themselves #figure-* targets) render normally. "auto"
      remembers each block's real height once seen.
      check-anchors.mjs verifies that fragment loads still land. */
-  .thread-path, .article-table-scroll, #pipeline-changelog {
+  .thread-path, .article-table-scroll {
     content-visibility: auto;
   }
   .thread-path { contain-intrinsic-block-size: auto var(--ci-thread); }
   .article-table-scroll { contain-intrinsic-block-size: auto var(--ci-table); }
-  #pipeline-changelog { contain-intrinsic-block-size: auto var(--ci-changelog); }
   /* If a future target lands inside one of them, render it for real. */
-  :is(.thread-path, .article-table-scroll,
-    #pipeline-changelog):has(:target) {
+  :is(.thread-path, .article-table-scroll):has(:target) {
     content-visibility: visible;
   }
 }
