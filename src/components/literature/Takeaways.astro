@@ -1,4 +1,5 @@
 ---
+import { evidenceGaps } from '../../data/evidence-gaps';
 import { milestones } from '../../data/research-timeline';
 import { receptorTimelines } from '../../data/receptor-timelines';
 import { receptors } from '../../data/receptors';
@@ -53,5 +54,9 @@ const { items, heading = "TL;DR" } = Astro.props;
     {histories.map(r => <a href={`/literature/view/${r.slug}#${record.key}`}>{r.id} research timeline</a>)}
   </nav>
 )}
+
+{record && evidenceGaps.filter(g => g.studies.some(s => s.key === record.key)).map(g => (
+  <p>Compare the evidence · <a href={`/literature/evidence-gaps#${g.receptor.toLowerCase()}`}>{g.question}</a></p>
+))}
 
 {record && <LandmarkNote record={record} />}

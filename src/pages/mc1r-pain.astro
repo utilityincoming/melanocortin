@@ -11,19 +11,19 @@ import OpioidTone from '../components/OpioidTone.astro';
 const faqs = [
   {
     q: 'Do redheads really need more anesthetic?',
-    a: 'There is controlled evidence for it. In a study of healthy women, redheads required about 19% more of the inhaled anesthetic desflurane than dark-haired women to block a response to a painful stimulus. The likely reason is that MC1R — the receptor behind red hair — is also active in the nervous system, so its variants change how the brain handles pain and sedation.',
+    a: 'One small experiment found a higher average desflurane requirement in red-haired women. A 2024 review found inconsistent results across studies. Hair colour alone cannot predict an individual’s anesthetic needs.',
   },
   {
-    q: 'Why doesn’t local anesthetic work as well on redheads?',
-    a: 'In the same line of research, subcutaneous lidocaine was significantly less effective in redheads, who were also more sensitive to thermal pain. That fits the common report of dental "freezing" not taking as well — and red-hair MC1R variants have separately been linked to more dental anxiety and avoidance of dental care.',
+    q: 'Does red hair affect local anesthesia?',
+    a: 'In a laboratory study, injected lidocaine reduced pain less effectively in red-haired women. That experiment did not test dental procedures or predict how well a particular injection will work.',
   },
   {
     q: 'Do redheads feel more pain or less?',
-    a: 'Both answers show up in the data, which is the genuinely interesting part. Redheads appear more sensitive to some kinds of pain (heat, cold, and injected local anesthetic failing) yet, in genetic studies, show higher baseline pain thresholds and greater relief from certain opioids. The evidence is suggestive rather than settled, and a 2024 review concluded more MC1R-typed studies are needed.',
+    a: 'The answer depends on the stimulus and the outcome. Studies report greater sensitivity to heat and cold in one setting and greater relief from certain opioids in another. Hair colour and MC1R genotype also identify different groups.',
   },
   {
     q: 'Should I tell my anesthetist or dentist that I have red hair?',
-    a: 'It is reasonable to mention, since clinicians increasingly know the association — but dosing is individualized and monitored regardless, and hair color is only a rough proxy for the underlying MC1R genotype. This page explains the science; it is not medical advice.',
+    a: 'You can share your experience of previous anesthesia with your clinician, including any problems with pain control. Hair colour alone does not determine dosing.',
   },
 ];
 ---
@@ -32,7 +32,7 @@ const faqs = [
   title="Red hair and pain sensitivity"
   kicker="Nervous system and behavior"
   description="MC1R is a pigment receptor whose genetic variants have also been studied in relation to pain sensitivity and anesthetic response."
-  seoDescription="MC1R sets red hair — and its variants also track with real differences in pain, anesthetic need and opioid response. A pigment gene in the nervous system."
+  seoDescription="What studies of MC1R and red hair show about thermal pain, lidocaine, opioids and desflurane, and why results vary across experiments."
   updated="2026"
   about={[
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
@@ -51,93 +51,74 @@ const faqs = [
   ]} />
 
   <p>
-    <a href="/receptors/mc1r">MC1R</a> is famous as the "redhead gene" — the switch on
-    pigment cells that, when its signal runs weak, produces red or blond hair, fair skin that
-    burns, and freckles. The pigment genetics are on{' '}
-    <a href="/red-hair-mc1r">red hair and the R alleles</a>. What is far less famous is that the very same receptor turns up in
-    nerve and immune tissue, and that the common red-hair variants come with a genuine,
-    repeatedly measured signature in <strong>pain and anesthesia</strong>. A pigment gene, it
-    turns out, helps set how much it takes to put you under and how well the numbing shot
-    works.<Cite n={6} />
+    <a href="/receptors/mc1r">MC1R</a> helps determine pigmentation. Researchers have also
+    asked whether people with <a href="/red-hair-mc1r">red hair</a> experience pain or respond
+    to anesthetics differently. Some studies group participants by hair colour, others by
+    gene sequence. These groups overlap only partly.<Cite n={7} />
   </p>
 
-  <h2>More anesthetic, reliably</h2>
+  <h2 id="section-more-anesthetic-reliably">What did the desflurane study measure?</h2>
   <p>
-    The clearest result is also the most practical. In a controlled study, healthy red-haired
-    women needed about <strong>19% more</strong> of the inhaled anesthetic desflurane than
-    dark-haired women to block movement in response to a painful stimulus — and nearly all of
-    the redheads carried loss-of-function MC1R variants.<Cite n={1} /> This is not a subtle,
-    statistics-only effect: it is a large, clinically meaningful difference in how much drug the
-    brain demands, and it was one of the first hard signs that MC1R was doing something in the
-    central nervous system, not just in the skin.
+    Researchers compared ten healthy red-haired women with ten dark-haired women.
+    They measured movement in response to electrical stimulation under anesthesia.
+    The estimated desflurane concentration needed to suppress movement averaged
+    6.2% in the red-haired group and 5.2% in the dark-haired group, a relative difference
+    of about 19%. Nine of the ten red-haired participants carried two MC1R variant alleles.<Cite n={1} />
+  </p>
+  <p>
+    That percentage describes a group comparison under one set of experimental conditions.
+    A 2024 narrative review found inconsistent results across studies of anesthetic response.<Cite n={7} />{' '}
+    <a href="/literature/evidence-gaps#mc1r">Compare the experiment with the review</a>.
   </p>
 
-  <h2>And the local doesn’t take as well</h2>
+  <h2 id="section-and-the-local-doesn-t-take-as-well">Thermal pain and local anesthesia</h2>
   <p>
-    The picture at the skin surface points the same way. In a follow-up study, redheads were{' '}
-    <strong>more sensitive to thermal pain</strong> — both heat and cold — and, strikingly,{' '}
-    <strong>subcutaneous lidocaine was significantly less effective</strong> at numbing them.<Cite n={2} />{' '}
-    That is the laboratory version of a complaint dentists hear constantly: that "freezing"
-    doesn’t seem to work as well on redheads. It is more than anecdote — red-hair MC1R variants
-    have separately been linked to greater fear of dental pain, more anxiety about dental care,
-    and more than double the odds of avoiding the dentist altogether.<Cite n={5} /> A pigment
-    variant, feeding all the way through to whether someone keeps their check-ups.
+    In a second experiment, red-haired women were more sensitive to heat and cold pain,
+    while their baseline electrical pain tolerance was similar to that of dark-haired women.
+    Lidocaine injected under the skin reduced sensitivity to electrical stimulation less
+    effectively in the red-haired group.<Cite n={2} />
+  </p>
+  <p>
+    A separate study associated MC1R variants with greater dental anxiety and avoidance of
+    dental care.<Cite n={5} /> Anxiety and attendance tell us little about whether a dental
+    anesthetic blocked pain during a procedure.
   </p>
 
-  <h2>The opioid twist</h2>
+  <h2 id="section-the-opioid-twist">Responses to specific opioids</h2>
   <p>
-    Here the story turns, and turns interesting. The same weak-MC1R genotype that seems to make
-    some pain <em>worse</em> can make certain painkillers work <em>better</em>. Women carrying
-    two variant MC1R alleles got significantly more analgesia from the kappa-opioid pentazocine
-    than everyone else — an effect that was specific to females and translated cleanly from mice
-    to people.<Cite n={3} /> Separately, both redheaded people and MC1R-deficient mice showed
-    enhanced pain relief from M6G, an active metabolite of morphine, without any change in how
-    much drug reached the bloodstream — a true pharmacodynamic difference, not a dosing
-    artifact.<Cite n={4} /> So the "redhead" receptor doesn’t simply dial pain up or down; it
-    reshapes the whole response, including to the drugs used to treat it.
+    In a study of pentazocine, women carrying two variant MC1R alleles experienced greater
+    pain relief. Researchers found a sex difference in this response.<Cite n={3} />
+    Another study reported enhanced analgesia from morphine-6-glucuronide in people and
+    mice with reduced MC1R function. Similar blood levels across genotypes suggested that
+    differences in drug response could explain the result.<Cite n={4} />
   </p>
 
-  <h2>The paradox, and why it is real</h2>
+  <h2 id="section-the-paradox-and-why-it-is-real">Why can the findings differ?</h2>
   <p>
-    Read those sections back to back and they seem to contradict: redheads look{' '}
-    <em>more</em> sensitive to heat, cold, and a failing local anesthetic, yet in genetic
-    studies they show <em>higher</em> baseline pain thresholds and <em>more</em> opioid relief.
-    This tension is real and known, not a mistake — different pain types, sexes, and drugs pull
-    in different directions, and a cautious 2024 review of the whole literature concluded the
-    results remain suggestive rather than settled, and called for studies that actually genotype
-    MC1R rather than relying on hair color as a proxy.<Cite n={7} /> On a citation-first site
-    the honest summary is: the effect is real enough to have changed how some anesthetists
-    think, and unsettled enough that hair color alone should not drive a dose.
+    The temperature at which heat becomes painful and the relief someone feels after taking
+    an opioid measure different things. A person could experience pain sooner and still get
+    greater relief. Larger studies that measure MC1R genotype could help separate the effects
+    of specific variants from associations with hair colour.<Cite n={7} />
   </p>
 
-  <h2>The mechanism, finally</h2>
+  <h2 id="section-the-mechanism-finally">A mechanism studied in mice</h2>
   <p>
-    For years this was a robust association in search of a cause. A 2021 study filled much of
-    the gap, and the answer is a small "big-idea" in itself: a receptor on skin cells helps set
-    the brain’s opioid tone. When MC1R signaling is weak, pigment cells make less of the
-    peptide <a href="/alpha-msh">α-MSH</a> — and with less circulating α-MSH, there is less
-    melanocortin activity at <a href="/receptors/mc4r">MC4R</a> in the brain to oppose the body’s
-    own opioid signaling. The opioid tone is effectively <em>de-repressed</em>, raising pain
-    thresholds through the μ-opioid receptor in central pain-control regions.<Cite n={6} /> The
-    effect depended on the pigment cells but not on the pigment itself — melanocytes, not
-    melanin, were doing the talking to the nervous system. It is a clean illustration of the
-    theme this whole site is built on: one economical system, reused far from where you would
-    expect to find it.
+    In mice with reduced MC1R function, pigment cells produced less of the precursor for
+    <a href="/alpha-msh">α-MSH</a>. Lower circulating α-MSH reduced signaling through
+    <a href="/receptors/mc4r">MC4R</a> in the brain, allowing stronger opioid signaling
+    and raising pain thresholds.<Cite n={6} /> This model offers one explanation for
+    differences in pain thresholds. It cannot predict human anesthetic requirements.
   </p>
 
   <OpioidTone />
 
   <div class="aside-note not-prose">
-    <p class="font-medium text-[var(--text)]">A note for the chair, not a protocol</p>
+    <p class="font-medium text-[var(--text)]">What this means for patients</p>
     <p class="mt-2 text-[var(--text)]">
-      The associations here are real and increasingly recognized, but hair color is only a
-      rough stand-in for MC1R genotype, and anesthetic and analgesic dosing is individualized
-      and monitored. Mentioning red hair to an anesthetist or dentist is sensible; changing a
-      dose on the basis of it is a clinician’s call. This page is educational and not medical
-      advice. See the <a href="/about">editorial standards</a>.
+      Hair colour alone cannot determine a dose. Clinicians tailor anesthesia to the patient,
+      the procedure and the response they monitor. See the <a href="/about">editorial standards</a>.
     </p>
   </div>
-
   <p>
     For the receptor itself, see <a href="/receptors/mc1r">MC1R — the pigment switch</a>; for
     why the same agonists that engage these pathways also cause nausea and tanning, see{' '}
