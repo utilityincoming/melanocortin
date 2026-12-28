@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import Takeaways from '../../components/literature/Takeaways.astro';
+import { pathwayCollections } from '../../data/pathway-collections';
 import { evidenceGaps } from '../../data/evidence-gaps';
 import { cited } from '../../data/citations';
 import { referenceByKey } from '../../data/references';
@@ -52,6 +53,9 @@ const comparisons = evidenceGaps.map(gap => ({
       <p>{g.interpretation}</p>
       <p><strong>What would help resolve this?</strong>{' '}{g.next}</p>
       <nav class="links" aria-label={`${g.receptor} research`}>
+        {pathwayCollections.filter(p => p.gap === g.slug).map(p =>
+          <a href={`/literature/view/${p.id}`}>{p.name} research</a>
+        )}
         <a href={`/literature/view/${g.slug}#timeline`}>{g.receptor} timeline</a>
         <a href={`/literature/view/${g.slug}#records`}>Browse {g.receptor} records</a>
       </nav>

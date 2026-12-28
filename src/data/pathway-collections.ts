@@ -47,6 +47,27 @@ export const pathwayCollections = [
       'src-pmc5437201', 'src-pmc10113127', 'pmid-16274844',
     ],
   },
+  {
+    id: 'cardiovascular-renal' as const,
+    name: 'Cardiovascular and renal regulation',
+    anchor: 'path-mc3r',
+    gap: 'mc4r',
+    keys: [
+      'pmid-9227612', 'pmid-12697744', 'pmid-14761863', 'pmid-16195498',
+      'pmid-17053546', 'pmid-17143069', 'pmid-17679034', 'pmid-19092146',
+      'pmid-21335042', 'pmid-36356613',
+    ],
+  },
+  {
+    id: 'exocrine-function' as const,
+    name: 'Exocrine function and MC5R',
+    anchor: 'path-mc5r',
+    gap: 'mc5r',
+    keys: [
+      'pmid-9413988', 'pmid-11286624', 'pmid-16309786', 'pmid-21602033',
+      'src-pmc7511443', 'pmid-37524700', 'pmid-40157361',
+    ],
+  },
 ];
 
 export type PathwayId = typeof pathwayCollections[number]['id'];

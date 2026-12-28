@@ -317,6 +317,12 @@ for (const id of receptorIds) {
   if (!section || !gap || new Set(gap.studies.map(s => s.key)).size < 2 ||
       !hasLink(path, gapsPath + '#' + slug) || !section.includes(`href="${path}#timeline"`))
     fail(`${id}: missing evidence comparison or timeline link`);
+  for (const pathway of pathwayCollections.filter(p => p.gap === slug)) {
+    const collection = '/literature/view/' + pathway.id;
+    if (!section?.includes(`href="${collection}"`) || !hasLink(collection, gapsPath + '#' + slug) ||
+        !gap?.studies.every(study => pathway.keys.includes(study.key)))
+      fail(pathway.id + ': missing reciprocal evidence link or comparison study');
+  }
   for (const { key } of gap?.studies ?? []) {
     if (!section?.includes(`href="/literature/${key}"`) || !hasLink('/literature/' + key, gapsPath + '#' + slug))
       fail(`${id}: missing evidence comparison link for ${key}`);
