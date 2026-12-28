@@ -10,11 +10,11 @@ import PigmentSwitch from '../components/PigmentSwitch.astro';
 const faqs = [
   {
     q: 'What are melanocortins?',
-    a: 'Melanocortins are short peptides cut from a single gene, pro-opiomelanocortin (POMC). The body uses them to set skin color, release cortisol under stress, signal fullness after a meal, and help inflamed tissue heal. Five receptors read the signal, and two natural brakes oppose it.',
+    a: 'Melanocortins are short peptides cut from a protein called pro-opiomelanocortin (POMC). They help regulate pigmentation, cortisol production and appetite. Five melanocortin receptors respond to these signals.',
   },
   {
     q: 'Why do some people burn instead of tan?',
-    a: 'Tanning depends on MC1R, a switch on pigment cells. Activated by α-MSH, it makes eumelanin, a brown-black pigment that absorbs ultraviolet light. Common “red-hair” variants of MC1R do not reach the cell surface properly, so less signal gets through: the result is fair skin, freckles, red or gold hair, and skin that burns where others tan.',
+    a: 'When α-MSH activates MC1R on pigment cells, they make more eumelanin, a brown-black pigment that absorbs ultraviolet light. Some MC1R variants reduce signaling and are associated with sun sensitivity. A UV tan is itself a sign of skin damage.',
   },
   {
     q: 'Can the pigment switch be treated with a drug?',
@@ -42,49 +42,39 @@ const faqs = [
     [4, 'Afamelanotide uses this pathway to increase eumelanin production.'],
   ]} />
   <p>
-    Long before there were drugs, there was the signal. A single ancient gene —
-    pro-opiomelanocortin, or POMC — is cut, tissue by tissue, into a family of
-    short peptides the body uses to keep itself in balance: to set the color
-    that shields skin from light, to answer a hard day with cortisol, to say{' '}
-    <em>enough</em> at the end of a meal, to let an inflamed tissue stand down and
-    heal. Five receptors read that signal; two natural brakes oppose it; and from
-    that small, economical toolkit comes a startling share of human
-    physiology.<Cite n={1} />
+    Long before there were drugs, there was the signal. A single gene, <em>POMC</em>,
+    gives the body the instructions for making a protein called pro-opiomelanocortin.
+    Different tissues cut that protein into different messengers. One helps skin
+    make pigment. Another tells the adrenal glands to release cortisol. In the
+    brain, melanocortin signals help us say <em>enough</em> at the end of a meal.<Cite n={1} />
   </p>
   <p>
-    For most of a century this was biology's most elegant footnote — admired,
-    mapped, and undruggable. Then, in the span of a few years, it became one of
-    medicine's most productive frontiers. melanocortin.com exists to hold both of
-    those truths at once: the wonder of a system the body already uses to protect
-    and repair itself, and the discipline of saying only what the evidence will
-    bear.
+    How can one protein have a hand in the color of a freckle and the feeling
+    of fullness after supper? Part of the answer lies in which of five receptors
+    receives the message.<Cite n={1} /> That is why melanocortin.com exists. We want
+    to keep the wonder of that question and the discipline of saying only what
+    the evidence will bear.
   </p>
 
   <h2>The visible tip</h2>
   <p>
-    Pigmentation is the part of this system you can see, and it is the smallest
-    part of what the system does. On the surface of every pigment cell sits MC1R,
-    a switch with two settings. Turned up — by <a href="/alpha-msh">α-MSH</a>, the system's own messenger
-    — it lays down <strong>eumelanin</strong>, the brown-black pigment that
-    absorbs ultraviolet light and shields the DNA beneath it. Left quiet, the same
-    cell defaults to <strong>pheomelanin</strong>, a red-gold pigment that is a
-    poor sunscreen and, under UV, can generate the very damage melanin is meant to
-    prevent.<Cite n={2} /> The tan you build in the sun is not decoration; it is
-    this switch doing its job — the melanocortin system reading the light and
-    answering with protection.<Cite n={1} />
+    Pigmentation is the part of this system you can see. When{' '}
+    <a href="/alpha-msh">α-MSH</a> activates MC1R on a pigment cell, the cell makes
+    more <strong>eumelanin</strong>, the brown-black pigment that absorbs ultraviolet
+    light. A quieter signal can favor red-gold <strong>pheomelanin</strong>, which
+    offers less protection.<Cite n={2} /> The body can make more pigment in response
+    to UV exposure even as that exposure injures the skin. The{' '}
+    <a href="https://www.fda.gov/radiation-emitting-products/tanning/risks-tanning">FDA explains why a UV tan is a sign of damage</a>.
   </p>
 
   <PigmentSwitch />
 
   <p>
-    For some people, the switch is quiet from birth. The common "red-hair" variants
-    of <a href="/receptors/mc1r">MC1R</a> never traffic properly to the cell
-    surface, so even when the messenger arrives, less of the signal gets
-    through.<Cite n={3} /> The visible result is fair skin, freckles, hair that
-    runs to red or gold — and skin that burns where others tan. The invisible
-    result is a lifetime of greater exposure to what sunlight does to unshielded
-    DNA.<Cite n={2} /> It is, in the most literal sense, a difference written into
-    one receptor.
+    For some people, the signal is quieter from birth. Researchers studying
+    several red-hair variants of <a href="/receptors/mc1r">MC1R</a> found that
+    fewer receptors reached the cell surface.<Cite n={3} /> That leaves fewer places
+    for the messenger to land. The difference can show up as freckles, hair
+    that runs to red or gold, and skin that burns easily.<Cite n={2} />
   </p>
 
   <h2>What it asks of you</h2>
@@ -103,27 +93,22 @@ const faqs = [
 
   <h2>Medicine learned to answer</h2>
   <p>
-    Here is what turns wonder into more than a feeling: the switch can be spoken
-    to. Afamelanotide is a sturdier copy of the body's own α-MSH — an MC1R agonist
-    that drives protective eumelanin directly, without waiting for the sunlight
-    that, for some people, only causes harm.<Cite n={4} /> In 2019 it became the
-    first FDA-approved treatment for erythropoietic protoporphyria, a disorder in
-    which light is not an inconvenience but agony; people who had organized their
-    whole lives around avoiding the sun gained real, measured hours of
-    tolerance.<Cite n={5} /> It is a small, exact proof of something larger — that
-    a signal the body has always used to protect itself can be restored on
-    purpose, and that the melanocortin pigment switch is genuinely druggable, even
-    genuinely kind. See the full entries on{' '}
+    What if a medicine could speak to that same receptor? In 2019 the FDA
+    approved afamelanotide for adults with erythropoietic protoporphyria and
+    a history of painful reactions to light.<Cite n={5} /><Cite n={4} /> The implant
+    activates MC1R and increases eumelanin production. In the trials, people
+    receiving the implant spent more time in direct sunlight without pain than
+    those receiving placebo.<Cite n={4} /> For someone who has planned a life
+    around shade, that is a very human measure of what a molecule can do. See{' '}
     <a href="/afamelanotide">afamelanotide</a> and{' '}
     <a href="/receptors/mc1r">MC1R, the pigment switch</a>.
   </p>
   <p>
-    That is also where we are careful. The line between a medicine that restores
-    protection for a painful disease and a peptide sold online to tan on demand is
-    a real one, and we draw it in the open — risks and all — on the{' '}
-    <a href="/afamelanotide">afamelanotide</a> and <a href="/melanotan">melanotan</a>{' '}
-    pages. Reverence for the biology is not the same as a recommendation, and we
-    never let the first quietly become the second.
+    That is also where we are careful. The approval of{' '}
+    <a href="/afamelanotide">afamelanotide</a> covers a specific disease.<Cite n={4} />{' '}
+    The FDA has warned a seller about marketing <a href="/melanotan">Melanotan II</a>{' '}
+    as an unapproved drug.<Cite n={6} /> We can marvel at the biology without
+    recommending a tanning peptide.
   </p>
 
   <h2>The two truths</h2>
