@@ -18,10 +18,10 @@ const rad = (p: number) => 6 + ((clamp(p) - 5) / 5) * 12;
 const op = (p: number) => 0.32 + ((clamp(p) - 5) / 5) * 0.5;
 const gridRight = colX + receptorIds.length * colW; // 702
 const bottom = row0 + bindingRows.length * rowH; // 62 + 468 = 530
-// Phone layout: the same five columns at 60 units, each ligand's name above
+// Phone layout: the same five columns at 62 units, each ligand's name above
 // its row and each value on two lines.
-const nColX = 10;
-const nColW = 60;
+const nColX = 5;
+const nColW = 62;
 const ncx = (j: number) => nColX + j * nColW + nColW / 2;
 const nRow0 = 62;
 const nRowH = 98;
