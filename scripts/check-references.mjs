@@ -19,6 +19,7 @@ const { references } = await import('../src/data/references.ts');
 const { cited, citations, citedBy } = await import('../src/data/citations.ts');
 const { evidence, gradeFor } = await import('../src/data/evidence.ts');
 const { KIND_OF_GRADE } = await import('../src/lib/literature.ts');
+const { receptorIds } = await import('../src/data/ligands.ts');
 const { compounds } = await import('../src/data/compounds.ts');
 const { CONDITIONS } = await import('../src/data/conditions.ts');
 const { views, VIEW_FILTER_KEYS, matchesView } = await import('../src/lib/literature-filter.ts');
@@ -118,6 +119,18 @@ const pagesWithLines = new Set(citedLines.map((c) => c.path)).size;
 if (pagesWithLines !== contentLists) fail(`"Cited by" lines on ${pagesWithLines} pages, ${contentLists} pages have reference lists`);
 
 // ---- saved views and exports ---------------------------------------------------------
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+for (const id of receptorIds) {
+  const slug = id.toLowerCase();
+  const path = `/literature/view/${slug}`;
+  const view = views.find(v => v.slug === slug);
+  if (view?.filter.receptor !== id || new Set(view.reading.map(r => r.key)).size < 3)
+    fail(`${id}: missing receptor collection or reading guide`);
+  const hasLink = (from, to) => readFileSync(`dist${from}/index.html`, 'utf8').includes(`href="${to}"`);
+  if (!hasLink('/literature', path) || !hasLink(`/receptors/${slug}`, path) || !hasLink(path, `/receptors/${slug}`))
+    fail(`${id}: missing library or reciprocal receptor link`);
+  if (!sitemap.includes(`<loc>https://melanocortin.com${path}</loc>`)) fail(`${id}: collection absent from sitemap`);
+}
 for (const view of views) {
   for (const path of view.articles) {
     if (!cited[path] || !readFileSync(`dist${path}/index.html`, 'utf8').includes(`href="/literature/view/${view.slug}"`))

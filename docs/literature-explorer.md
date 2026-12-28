@@ -47,7 +47,7 @@ type ReferenceRecord = {
 - `verified` means identity and metadata were checked against the pages that cite the work, not that anyone re-reviewed the source. Record pages say so.
 - The default citation on a record page is the cited work. “Cite this record” cites the melanocortin.com page under a title that names it as a record.
 - `CompoundId` and `ConditionId` are declared in `references.ts` because the repo had no such unions; they list the ids in `compounds.ts` and the dedicated condition pages.
-- Tags come from the citing pages (a work cited on `/receptors/mc4r` gets `MC4R`) plus receptor and compound names in the title. A broad review cited on every receptor page carries all five.
+- Tags come from the citing pages (a work cited on `/receptors/mc4r` gets `MC4R`) plus receptor and compound names in the title. Add explicit receptor tags when the abstract documents a direct test, including assays of multiple receptors (e.g. PMIDs 9311920 and 9892020). A broad review cited on every receptor page carries all five.
 
 ## Identity rules
 
