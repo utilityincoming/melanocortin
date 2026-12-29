@@ -1,27 +1,25 @@
 ---
 import { receptorFit } from '../lib/receptor-fit.mjs';
-import { receptors } from '../data/receptors';
-import { atlasEntry } from '../data/receptor-atlas';
-const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+import { structureModels as entries } from '../data/structure-models';
 const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
 const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
-<noscript>Use the five PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
+<noscript>Use the PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
 <div data-module="structures" data-fit={JSON.stringify(fit.view)} hidden>
-  <p>Switch either receptor to compare another pair.
+  <p>Switch either complex to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
   <label>Mark a conserved position by MC4R numbering
     <select class="position">
       <option value="">No marker</option>
-      {fit.rows.map((row,i) => <option value={i} data-site={row[reference].label.replace(/ /g, '').toLowerCase()}>{row[reference].label} · {row.filter(p=>p.partner).length} of 5 contacts</option>)}
+      {fit.rows.map((row,i) => <option value={i} data-site={row[reference].label.replace(/ /g, '').toLowerCase()}>{row[reference].label} · {row.filter(p=>p.partner).length} of {entries.length} contacts</option>)}
     </select>
   </label>
   <div class="pair">
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
         <select aria-label={i ? 'Second complex' : 'First complex'}>
-          {entries.map(r => <option data-slug={r.slug} value={r.pdb} selected={r.id === initial}>{r.id} · {r.ligand}</option>)}
+          {entries.map(r => <option data-slug={r.key} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand}</option>)}
         </select>
         <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
         <div class="actions">
@@ -46,19 +44,21 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
 </div>
 <h3 id="conserved-pocket">Conserved pocket positions</h3>
-<p>Each row shows the same amino acid at a corresponding position in all five models.
+<p>Each row shows the same amino acid at a corresponding position in all nine models.
   Read down each cell from the receptor residue to its nearest peptide partner and the shortest
   distance between their non-hydrogen atoms. A dash means no partner within 4 Å.</p>
-<p id="ligand-contacts">Compare the two α-MSH structures. At MC1R HIS 260 the nearest peptide residue is TRP 9.
+<p id="ligand-contacts">Compare α-MSH at MC1R and MC5R. At MC1R HIS 260 the nearest peptide residue is TRP 9.
   At the corresponding MC5R position, HIS 257, it is GLY 10.</p>
-<div class="matrix" role="region" tabindex="0" aria-label="Pocket positions by receptor">
+{['Receptor representatives','Additional ligand complexes'].map((title,i) => (
+<div class="matrix" role="region" tabindex="0" aria-label={title}>
   <table>
-    <caption>Nearest peptide contacts by receptor and ligand</caption>
-    <thead><tr>{entries.map(r=><th scope="col">{r.id}<span>{r.ligand}</span></th>)}</tr></thead>
-    <tbody>{fit.rows.map(row=><tr>{row.map(p=><td><span>{p.label}</span>{p.partner ?
+    <caption>{title}</caption>
+    <thead><tr>{entries.slice(i*5,i*5+5).map(r=><th scope="col">{r.id}<span>{r.ligand}</span><a href={r.record}>{r.pdb}</a></th>)}</tr></thead>
+    <tbody>{fit.rows.map(row=><tr>{row.slice(i*5,i*5+5).map(p=><td><span>{p.label}</span>{p.partner ?
       <><strong>{p.partner}</strong><span>{p.distance?.toFixed(1)} Å</span></> : '–'}</td>)}</tr>)}</tbody>
   </table>
 </div>
+))}
 <details class="method">
   <summary>How to read these structures</summary>
   <p>We aligned each modeled receptor sequence to MC4R (7PIU) with a global alignment
@@ -67,10 +67,10 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     A least-squares rigid fit uses the {fit.count} corresponding alpha carbons.
     The same transformation moves each bound peptide.</p>
   <p>Root mean square deviation from MC4R over these positions, in Å
-    ({entries.map((r,i)=>r.id + ' ' + fit.rms[i].toFixed(2)).join(', ')}).
+    ({entries.map((r,i)=>r.pdb + ' ' + fit.rms[i].toFixed(2)).join(', ')}).
     The table includes positions within 3 Å of the reference alpha carbon in every fit
     and within the peptide contact cutoff in at least one model. This conservative filter
-    can miss sites near gaps. Conservation here refers only to these five structures.</p>
+    can miss sites near gaps. Conservation here refers only to these nine structures.</p>
   <p>Each trace follows the alpha carbons of modeled residues in receptor chain R and the indicated peptide chain.
     Missing stretches, terminal caps, ions, G proteins and accessory proteins such as MRAP1 are omitted.
     Use the RCSB viewers above for the complete complexes.</p>

@@ -1,13 +1,14 @@
 ---
-import { receptors, type ReceptorId } from '../data/receptors';
-import { atlasEntry } from '../data/receptor-atlas';
+import type { ReceptorId } from '../data/receptors';
+import { structureModels as entries } from '../data/structure-models';
 import { receptorFit } from '../lib/receptor-fit.mjs';
 
-interface Props { pair: [ReceptorId, ReceptorId] }
+type Choice = ReceptorId | '7F4F' | '7F54' | '7F55' | '7F53';
+interface Props { pair: [Choice, Choice] }
 const { pair } = Astro.props;
-const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
-const [first, second] = pair.map(id => entries.find(r => r.id === id)!);
-const query = first.slug + ',' + second.slug;
+const [first, second] = pair.map(id => entries.find(r => r.key === id.toLowerCase())!);
+const query = first.key + ',' + second.key;
+const receptorPair = first.slug + ',' + second.slug;
 const reference = entries.findIndex(r => r.id === 'MC4R');
 type Contact = { label: string; partner?: string; distance?: number };
 const rows: Contact[][] = receptorFit(entries.map(r => r.pdb)).rows;
@@ -32,8 +33,11 @@ const records = entries.flatMap((r,i) => {
   ))}
   <p>Distances use the closest non-hydrogen atoms in each model. They cannot establish binding affinity.</p>
   <div class="links">
-    <a href={'/structures?pair=' + query + '&site=his264#structure-explorer'}>View {first.id} and {second.id} pockets</a>
-    <a href={'/receptors?pair=' + query + '#receptor-guide'}>Compare receptor function</a>
+    <a href={'/structures?pair=' + query + '&site=his264#structure-explorer'}>{first.id === second.id
+      ? 'Compare ' + first.ligand + ' and ' + second.ligand + ' at ' + first.id
+      : 'View ' + first.id + ' and ' + second.id + ' pockets'}</a>
+    {first.id === second.id ? <a href="/structures#ligand-contacts">Compare peptide contacts</a> :
+      <a href={'/receptors?pair=' + receptorPair + '#receptor-guide'}>Compare receptor function</a>}
   </div>
 </aside>
 <style>
