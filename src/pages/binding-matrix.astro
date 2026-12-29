@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([31845801, 9390008, 15466451, 22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -50,6 +50,15 @@ const faqs = [
     a: 'No. Filled discs are agonists that switch the receptor on; rings with a bar are antagonists (or inverse agonists) that block it — AgRP and agouti (ASIP), the system’s natural brakes. Disc size encodes the reported assay value for either type of ligand.',
   },
 ];
+
+// The comparison stays outside the sortable ACTH(1–39) row and its CSV.
+const acthCells = bindingRows.find(row => row.id === 'acth')!.cells;
+const acthComparison = [
+  { rid: 'MC1R', ling: '3.95 ± 0.67', moller: '0.09 ± 0.01', n: 3 },
+  { rid: 'MC3R', ling: '135 ± 22', moller: '11.1 ± 1.5', n: 5 },
+  { rid: 'MC4R', ling: '2170 ± 120', moller: '1.2 ± 0.2', n: 3 },
+  { rid: 'MC5R', ling: '4920 ± 610', moller: '46 ± 9.5', n: 5 },
+] as const;
 
 // Machine-readable dataset descriptor so the cited affinity grid reads as a
 // citable data asset, not just a table. Counts derive from the data so they
@@ -207,6 +216,8 @@ const datasetLd = {
           <tr data-ligand={row.id} data-binding-ligand={row.id}>
             <th scope="row" data-value={row.name} class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
+              {row.id === 'agrp' && <a class="nm" href="#agrp-evidence">Compare tracers</a>}
+              {row.id === 'acth' && <a class="nm" href="#acth-evidence">Compare studies</a>}
               <a class="nm" data-ligand-record href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
             </th>
             {receptorIds.map((rid) => {
@@ -340,45 +351,106 @@ const datasetLd = {
     study of modified peptides.<Cite n={refNum(10358030)} />{' '}
     These endpoints cannot be converted into each other from these numbers alone.
   </p>
-  <h3 id="acth-evidence">How peptide breakdown affects ACTH binding</h3>
+  <h3 id="acth-evidence">Why do ACTH binding estimates differ?</h3>
   <p>
-    At MC1R, ACTH(1–39) can appear to bind more tightly when it breaks down into
-    α-MSH during the assay. Schiöth and colleagues found that adding phosphoramidon
-    to inhibit this breakdown reduced the apparent affinity of ACTH.<Cite n={refNum(7774675)} />
+    At human MC4R, one study reports a Kᵢ of 1.2 nM for ACTH, while two reviews
+    give 693 nM for ACTH(1–39).<Cite n={refNum(26459134)} /><Cite n={refNum(33684608)} /><Cite n={refNum(36291616)} />{' '}
+    Yeo and colleagues identify the 693 nM result as ACTH(1–39). The study
+    reporting 1.2 nM does not specify the peptide length.
+    The reviews draw on the same earlier experiments, so agreement between
+    them does not establish independent replication.
   </p>
+  <div class="overflow-x-auto" role="region" aria-label="ACTH study comparison" tabindex="0">
+    <table id="acth-studies" class="text-sm">
+      <caption>Human receptor binding · Kᵢ in nM</caption>
+      <thead>
+        <tr>
+          <th scope="col">Receptor</th>
+          <th scope="col">Matrix<br />ACTH(1–39)</th>
+          <th scope="col">Ling et al.<br />ACTH(1–39)</th>
+          <th scope="col">Møller et al.<br />Length unspecified</th>
+        </tr>
+      </thead>
+      <tbody>
+        {acthComparison.map(({rid, ling, moller, n}) => (
+          <tr>
+            <th scope="row"><a href={`#cell-acth-${rid}`}>{rid}</a></th>
+            <td>{acthCells[rid]!.lowerLimit ? '> ' + (10 ** (9 - acthCells[rid]!.p)).toLocaleString('en-US') : acthCells[rid]!.nM}</td>
+            <td>{ling}</td>
+            <td>{moller} (n = {n})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
   <p>
-    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050006/#tbl1">Yeo and colleagues’ Table 1</a>{' '}
-    separates full-length ACTH(1–39) from ACTH(1–24). For the full-length peptide,
-    the human receptor estimates from the Schiöth studies agree with{' '}
+    <strong>Matrix.</strong> The 1995 and 1996 Schiöth abstracts describe binding
+    but omit the four ACTH Kᵢ values.<Cite n={refNum(7774675)} /><Cite n={refNum(8884876)} />{' '}
+    The MC4R abstract’s 3.84 nM is the Kᴅ of the labeled NDP-MSH tracer.
+    The MC1R, MC3R and MC4R estimates above come from{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050006/#tbl1">Yeo’s Table 1</a> and{' '}
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9599618/#biomolecules-12-01407-t002">Yuan and Tao’s Table 2</a>.<Cite n={refNum(33684608)} /><Cite n={refNum(36291616)} />{' '}
-    Both reviews draw on earlier experiments, so their agreement does not establish independent replication.
+    Both reviews list 17,000 nM at MC5R. The matrix retains the database
+    limit of &gt;10 µM because we could not verify the exact figure in the original table.
   </p>
   <p>
-    At MC4R the reviews give an ACTH Kᵢ of 693 nM. The original study reports
-    a Kᴅ of 3.84 nM for the labeled NDP-MSH tracer.<Cite n={refNum(8884876)} />{' '}
-    At MC5R the reviews list 17 µM, consistent with the database limit of
-    Kᵢ &gt; 10 µM. The matrix keeps the limit because the original abstract does
-    not give the exact ACTH Kᵢ.<Cite n={refNum(7774675)} />
+    <strong>Full-length comparison.</strong> The human columns in{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1575423/#tbl1">Ling’s Table 1</a>{' '}
+    reproduce results from a separate 1997 Schiöth study (footnote d).<Cite n={refNum(15466451)} /><Cite n={refNum(9390008)} />{' '}
+    Ling and colleagues measured chicken receptors in their own experiments.
+    The human values and uncertainties shown here are quoted from their table.
+  </p>
+  <p>
+    <strong>Direct measurements.</strong>{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4604100/#Tab1">Møller’s Table 1</a>{' '}
+    reports means ± SEM from the indicated number of independent experiments.
+    The team measured competition with labeled NDP-α-MSH in BHK570 cell membranes
+    expressing human receptors.<Cite n={refNum(26459134)} />{' '}
+    The methods identify “ACTH (Bachem)” without specifying the peptide length.
+    These values stay outside the full-length ACTH row and the selectivity calculation.
+  </p>
+  <p>
+    Peptide breakdown can affect the result. At MC1R, Schiöth and colleagues
+    found that blocking ACTH(1–39) breakdown with phosphoramidon reduced its
+    apparent affinity.<Cite n={refNum(7774675)} />{' '}
+    That experiment alone cannot explain the differences across all four receptors.
   </p>
   <h3>Which AgRP and ASIP measurements can be compared?</h3>
-  <p id="agrp-evidence">
-    <strong>AgRP at MC3R and MC4R.</strong> Rosenfeld studied two lengths of recombinant
-    AgRP, and Fong used recombinant human AgRP called ART.<Cite n={refNum(9819197)} /><Cite n={refNum(9299416)} />{' '}
-    Their abstracts do not establish the earlier 20 nM and 0.50 nM estimates.
-    The MC3R entry uses a review that lists 11.2 nM without specifying peptide length
-    or tracer.<Cite n={refNum(36291616)} />
+  <h4 id="agrp-evidence">Why does AgRP have two IC₅₀ values at MC5R?</h4>
+  <p>
+    A competition assay measures how much of an unlabeled peptide it takes
+    to displace half of a labeled tracer. Changing the tracer can change the IC₅₀.
+    Yang and colleagues observed binding of labeled human AgRP(87–132) at
+    MC3R, MC4R and MC5R. They also showed that AgRP and NDP-MSH displaced
+    each other.<Cite n={refNum(9892020)} />
   </p>
   <p>
+    <strong>With labeled AgRP.</strong> The human receptor columns in{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050006/#tbl1">Yeo’s Table 1</a>{' '}
+    give <a href="#cell-agrp-MC3R">11.2 nM at MC3R</a> and{' '}
+    <a href="#cell-agrp-MC5R">25.6 nM at MC5R</a>. Footnote c identifies the
+    tracer.<Cite n={refNum(33684608)} />{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9599618/#biomolecules-12-01407-t002">Yuan and Tao’s Table 2</a>{' '}
+    lists both as IC₅₀ values.<Cite n={refNum(36291616)} />{' '}
+    Both reviews cite Yang. The original abstract gives no numerical IC₅₀
+    and does not identify which of the two AgRP variants competed in each assay.
+    Both entries remain secondary reports.
+  </p>
+  <p>
+    <strong>With labeled NDP-MSH.</strong> At MC5R,{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7250496/#S1">Koerperich and colleagues</a>{' '}
+    report 310 nM with labeled NDP-MSH and 26 nM with labeled AgRP.<Cite n={refNum(31845801)} />{' '}
+    The latter agrees with 25.6 nM after rounding. The matrix previously displayed
+    310 nM. It now uses the labeled AgRP result at both receptors so the tracer
+    stays consistent. These IC₅₀ values cannot establish a Kᵢ selectivity ratio.
+  </p>
+  <p>
+    <strong>Other experiments.</strong> Rosenfeld studied two lengths of recombinant
+    AgRP, and Fong used recombinant human AgRP called ART.<Cite n={refNum(9819197)} /><Cite n={refNum(9299416)} />{' '}
+    Their abstracts do not establish the earlier 20 nM and 0.50 nM estimates.
     At human MC4R, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7951137/#T1">Ericson’s Table 1</a>{' '}
     reports an IC₅₀ of 12 ± 1 nM for human AgRP(86–132) displacing labeled AgRP.
     The 2.4 ± 0.5 nM EC₅₀ in the same row measures inverse agonism.<Cite n={refNum(33470098)} />
-  </p>
-  <p>
-    <strong>AgRP at MC5R.</strong> Yang studied human AgRP(87–132) and a longer variant.
-    The authors observed competition between AgRP and NDP-MSH.<Cite n={refNum(9892020)} />{' '}
-    Koerperich reports a different IC₅₀ for each tracer. The matrix shows 310 nM against
-    labeled NDP-MSH. Against labeled AgRP the estimate was 26 nM.<Cite n={refNum(31845801)} />{' '}
-    These values come from separate assays and cannot establish a receptor preference.
   </p>
   <p>
     <strong>ASIP at MC1R.</strong> Lu et al. showed that agouti blocks α-MSH
@@ -420,6 +492,9 @@ const datasetLd = {
 
 <style>
   :global(article:has(.matrix-guide)) { padding-top: 2rem; }
+  #acth-studies { width: 100%; font-variant-numeric: tabular-nums; }
+  #acth-studies td { white-space: nowrap; }
+  #acth-studies :is(td, th) { text-align: left; padding: .6rem; border-bottom: 1px solid var(--border); }
   .matrix-guide a { display: block; padding: .85rem 1.5rem .85rem 0; border-bottom: 1px solid var(--border); position: relative; font: 1.28rem/1.3 var(--font-serif); }
   .matrix-guide a::after { content: ''; position: absolute; top: 45%; right: .35rem; width: .45rem; height: .45rem; border: solid var(--accent-strong); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
   .matrix-guide small { display: block; font: .9rem/1.5 var(--font-sans); color: var(--text-muted); margin-top: .25rem; }

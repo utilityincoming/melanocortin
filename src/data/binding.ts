@@ -85,6 +85,17 @@ function mtIICompetition(nM: number, error: number): Cell {
     note: `MT-II displacement of labeled NDP-α-MSH in HEK293 cells expressing human receptors (Table 2). IC₅₀: ${nM} ± ${error} nM.` };
 }
 
+// Yeo Table 1, human columns, ref. 199 and footnote c. Yuan & Tao Table 2
+// identifies the endpoint. Yang's abstract specifies the tracer, not the IC₅₀s.
+function agrpDisplacement(nM: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return {
+    p, display: p.toFixed(2), param: 'pIC50', action: X, nM, competition: true,
+    pmid: 33684608, otherPmids: [36291616, 9892020], secondaryReport: true,
+    note: 'Displacement of labeled human AgRP(87–132). Yeo Table 1, footnote c, and Yuan and Tao Table 2 cite Yang. The unlabeled competitor is unresolved. The IC₅₀ comes from the reviews.',
+  };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
@@ -160,15 +171,11 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: { p: 9 - Math.log10(11.2), display: '7.95', param: 'pIC50', action: X, pmid: 36291616,
-        nM: 11.2, otherPmids: [9892020], competition: true, secondaryReport: true,
-        note: 'Yuan and Tao, Table 2. Human MC3R binding IC₅₀. The table does not identify the AgRP construct or tracer for this value.' },
+      MC3R: agrpDisplacement(11.2),
       MC4R: { p: 9 - Math.log10(12), display: '7.92', param: 'pIC50', action: X, pmid: 33470098,
         nM: 12, competition: true, verifiedPrimary: true,
         note: 'Ericson et al., Table 1. Human AgRP(86–132) displaced labeled AgRP at human MC4R in HEK293 cells. IC₅₀ 12 ± 1 nM (SEM).' },
-      MC5R: { p: 9 - Math.log10(310), display: '6.51', param: 'pIC50', action: X, pmid: 31845801,
-        nM: 310, otherPmids: [9892020], competition: true, secondaryReport: true, species: 'uncertain',
-        note: 'Koerperich et al. report IC₅₀ of 310 nM against labeled NDP-MSH and 26 nM against labeled AgRP. Yang et al. tested AgRP(87–132) and a longer variant. The summary does not resolve the competitor for each value.' },
+      MC5R: agrpDisplacement(25.6),
     },
   },
   {
@@ -250,6 +257,8 @@ export const bindingRefs: Record<number, string> = {
   6777774: "Sawyer TK et al. 4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity. Proc Natl Acad Sci U S A (1980).",
   10358030: "Oosterom J et al. Conformation of the core sequence in melanocortin peptides directs selectivity for the melanocortin MC3 and MC4 receptors. J Biol Chem (1999).",
   10493100: "Adan RA et al. Characterization of melanocortin receptor ligands on cloned brain melanocortin receptors and on grooming behavior in the rat. Eur J Pharmacol (1999).",
+  15466451: "Ling MK et al. The melanocortin receptor subtypes in chicken have high preference to ACTH-derived peptides. Br J Pharmacol (2004).",
+  9390008: "Schiöth HB et al. The melanocortin 1, 3, 4 or 5 receptors do not have a binding epitope for ACTH beyond the sequence of alpha-MSH. J Endocrinol (1997).",
   7774675: "Schiöth HB et al. Characterisation of melanocortin receptor subtypes by radioligand binding analysis. Eur J Pharmacol (1995).",
   8754753: "Kapas S et al. Agonist and receptor binding properties of adrenocorticotropin peptides using the cloned mouse adrenocorticotropin receptor expressed in a stably transfected HeLa cell line. Endocrinology (1996).",
   8884876: "Schiöth HB et al. Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol (1996).",

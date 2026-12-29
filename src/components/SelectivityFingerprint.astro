@@ -62,6 +62,8 @@ const description = l.rows.map((row) => {
     </div>
   ) : (
     <p class="panel-report"><strong>No matched window.</strong> {l.limitation}
+      {l.id === 'agrp' && <span>{' '}<a href="/binding-matrix#agrp-evidence">How the tracer affects AgRP binding estimates</a></span>}
+      {l.id === 'acth' && <span>{' '}<a href="/binding-matrix#acth-evidence">Compare peptide lengths and assay sources</a></span>}
       {l.id === 'bremelanotide' && <span>{' '}<a href="/binding-matrix#bremelanotide-evidence">Why the PT-141 comparison changed</a></span>}
     </p>
   )}

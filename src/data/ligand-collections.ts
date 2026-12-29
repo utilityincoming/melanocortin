@@ -31,6 +31,7 @@ const members = {
     'pmid-34252414', 'pmid-37094550', 'pmid-32327598',
   ],
   acth: [
+    'pmid-26459134', 'pmid-9390008', 'pmid-15466451',
     'pmid-7774675', 'pmid-8884876', 'pmid-33684608', 'pmid-36291616',
     'src-nbk500031', 'src-nbk538239', 'pmid-8094489', 'pmid-15654338', 'pmid-36588120',
     'src-pmc5292628', 'src-pmc2635546', 'pmid-8754753', 'pmid-16303835', 'pmid-19456331',
@@ -38,6 +39,7 @@ const members = {
     'src-pmc3573675', 'src-pmc2697107', 'src-acthar-repository-corticotropin-injection-prescribing-information-2024',
   ],
   agrp: [
+    'pmid-33684608', 'pmid-36291616',
     'pmid-9311920', 'pmid-9299416', 'pmid-9892020', 'pmid-9819197', 'pmid-12860205',
     'pmid-33470098', 'pmid-31845801',
     'pmid-17909095', 'pmid-24093681', 'pmid-34469623', 'doi-fendo-2012-00169-9161bd', 'src-pmc8590079',
