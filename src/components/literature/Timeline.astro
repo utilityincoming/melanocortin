@@ -14,7 +14,7 @@ const { events, structures } = Astro.props;
         <p>{m.summary}</p>
         {structures?.has(m.key) && (
           <div class="models">
-            <strong>PDB</strong>
+            <strong>PDB</strong>{' '}
             {structures.get(m.key)!.map(id => <a href={'https://www.rcsb.org/structure/' + id}>{id}</a>)}
             <a href={'/research?paper=' + m.key.slice(5) + '#knowledge-graph'}>Trace this paper</a>
           </div>
