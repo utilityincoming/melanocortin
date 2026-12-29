@@ -580,6 +580,15 @@ try {
   assert.ok(panelCsv.includes('"MC4R","MC1R","205","Radioligand binding'));
   assert.doesNotMatch(panelCsv, /Bremelanotide|10992074/);
   assert.equal(panelCsv.split('\r\n').filter(line => line.includes('MC2R') && line.endsWith(',"","","",""')).length, 3);
+  await open('/selectivity/acth');
+  const evidence = await page.locator('.evidence-key').innerText();
+  assert.match(evidence, /Secondary report · MC1R, MC3R, MC4R/);
+  assert.match(evidence, /Primary measurement · MC2R/);
+  assert.match(evidence, /Curated limit · MC5R/);
+  assert.match(await page.locator('#fig-fingerprint-acth desc').textContent(), /MC5R.*Curated limit/);
+  await open('/selectivity/receptor/mc2r');
+  assert.match(await page.locator('body').innerText(), /0.84 nM at mouse MC2R/);
+  assert.match(await page.locator('.rl-val').innerText(), /Mouse receptor · Primary measurement/);
   await open('/selectivity?ligand=bremelanotide');
   assert.equal(await page.locator('.sv-slot:visible .ratios').count(), 0);
   assert.match(await page.locator('.sv-slot:visible .panel-report').textContent(), /endpoints differ/);

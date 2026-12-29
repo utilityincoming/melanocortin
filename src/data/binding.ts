@@ -287,6 +287,13 @@ export const bindingRefs: Record<number, string> = {
 
 export const valueForm = (c: Cell) => c.lowerLimit ? 'limit' : c.display.includes('–') ? 'range' : 'point';
 export const provenance = (c: Cell) => c.verifiedPrimary ? 'primary' : c.secondaryReport ? 'secondary' : 'curated';
+export function evidenceLabel(cell: Cell) {
+  switch (provenance(cell)) {
+    case 'primary': return 'Primary measurement';
+    case 'secondary': return 'Secondary report';
+    case 'curated': return cell.lowerLimit ? 'Curated limit' : 'Curated record';
+  }
+}
 export const sourceIds = (c: Cell) => [c.pmid, ...c.otherPmids ?? []];
 
 // Keep the printed range or inequality alongside the sorting key.

@@ -18,9 +18,16 @@ const Name = as;
 const record = bindingRows.find(row => row.id === l.id);
 const reference = l.primary && record?.cells[l.primary];
 const sourceCount = new Set(Object.values(record?.cells ?? {}).flatMap(cell => [cell.pmid, ...cell.otherPmids ?? []])).size;
+const evidenceGroups = new Map<string, string[]>();
+for (const row of l.rows) {
+  if (!row.has) continue;
+  const ids = evidenceGroups.get(row.evidence) ?? [];
+  ids.push(row.rid);
+  evidenceGroups.set(row.evidence, ids);
+}
 const description = l.rows.map((row) => {
   if (!row.has) return `${row.rid} (${row.tag}): ${missingRecord}.`;
-  return `${row.rid} (${row.tag}): ${row.metric} ${row.nm}, ${row.receptorSpecies}.`;
+  return `${row.rid} (${row.tag}): ${row.metric} ${row.nm}, ${row.receptorSpecies}, ${row.evidence}.`;
 }).join(' ');
 ---
 
@@ -68,6 +75,11 @@ const description = l.rows.map((row) => {
     </p>
   )}
 
+  <ul class="evidence-key" aria-label="Evidence by receptor">
+    {[...evidenceGroups].map(([label, ids]) => (
+      <li><strong>{label}</strong> · {ids.join(', ')}</li>
+    ))}
+  </ul>
   <svg data-source-count={sourceCount} data-source-href={`/binding-matrix?ligand=${l.id}#binding-values`} id={`fig-fingerprint-${l.id}`} class="schematic affinity-chart" viewBox="0 0 400 260" role="img" aria-label={`${l.name} across MC1R–MC5R`}>
     <desc>{description}</desc>
     {l.rows.map((row, index) => (
@@ -110,6 +122,16 @@ const description = l.rows.map((row) => {
   .ratios a { border-block: 1px solid var(--border); padding: .5rem 0; color: var(--accent-strong); text-align: center; font-size: .8rem; }
   .ratios a:hover { background: var(--accent-soft); }
   .ratios strong { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .evidence-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 1rem 0 0;
+    font-size: .8rem;
+    color: var(--text-muted);
+    list-style: none;
+    padding: 0;
+  }
   .affinity-chart {
     margin-top: 1.25rem;
     border: 0;
