@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([9390008, 15466451, 22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([31845801, 9390008, 15466451, 22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -216,6 +216,7 @@ const datasetLd = {
           <tr data-ligand={row.id} data-binding-ligand={row.id}>
             <th scope="row" data-value={row.name} class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
+              {row.id === 'agrp' && <a class="nm" href="#agrp-evidence">Compare tracers</a>}
               {row.id === 'acth' && <a class="nm" href="#acth-evidence">Compare studies</a>}
               <a class="nm" data-ligand-record href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
             </th>
@@ -415,24 +416,41 @@ const datasetLd = {
     That experiment alone cannot explain the differences across all four receptors.
   </p>
   <h3>Which AgRP and ASIP measurements can be compared?</h3>
-  <p id="agrp-evidence">
-    <strong>AgRP at MC3R and MC4R.</strong> Rosenfeld studied two lengths of recombinant
-    AgRP, and Fong used recombinant human AgRP called ART.<Cite n={refNum(9819197)} /><Cite n={refNum(9299416)} />{' '}
-    Their abstracts do not establish the earlier 20 nM and 0.50 nM estimates.
-    The MC3R entry uses a review that lists 11.2 nM without specifying peptide length
-    or tracer.<Cite n={refNum(36291616)} />
+  <h4 id="agrp-evidence">Why does AgRP have two IC₅₀ values at MC5R?</h4>
+  <p>
+    A competition assay measures how much of an unlabeled peptide it takes
+    to displace half of a labeled tracer. Changing the tracer can change the IC₅₀.
+    Yang and colleagues observed binding of labeled human AgRP(87–132) at
+    MC3R, MC4R and MC5R. They also showed that AgRP and NDP-MSH displaced
+    each other.<Cite n={refNum(9892020)} />
   </p>
   <p>
+    <strong>With labeled AgRP.</strong> The human receptor columns in{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050006/#tbl1">Yeo’s Table 1</a>{' '}
+    give <a href="#cell-agrp-MC3R">11.2 nM at MC3R</a> and{' '}
+    <a href="#cell-agrp-MC5R">25.6 nM at MC5R</a>. Footnote c identifies the
+    tracer.<Cite n={refNum(33684608)} />{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9599618/#biomolecules-12-01407-t002">Yuan and Tao’s Table 2</a>{' '}
+    lists both as IC₅₀ values.<Cite n={refNum(36291616)} />{' '}
+    Both reviews cite Yang. The original abstract gives no numerical IC₅₀
+    and does not identify which of the two AgRP variants competed in each assay.
+    Both entries remain secondary reports.
+  </p>
+  <p>
+    <strong>With labeled NDP-MSH.</strong> At MC5R,{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7250496/#S1">Koerperich and colleagues</a>{' '}
+    report 310 nM with labeled NDP-MSH and 26 nM with labeled AgRP.<Cite n={refNum(31845801)} />{' '}
+    The latter agrees with 25.6 nM after rounding. The matrix previously displayed
+    310 nM. It now uses the labeled AgRP result at both receptors so the tracer
+    stays consistent. These IC₅₀ values cannot establish a Kᵢ selectivity ratio.
+  </p>
+  <p>
+    <strong>Other experiments.</strong> Rosenfeld studied two lengths of recombinant
+    AgRP, and Fong used recombinant human AgRP called ART.<Cite n={refNum(9819197)} /><Cite n={refNum(9299416)} />{' '}
+    Their abstracts do not establish the earlier 20 nM and 0.50 nM estimates.
     At human MC4R, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7951137/#T1">Ericson’s Table 1</a>{' '}
     reports an IC₅₀ of 12 ± 1 nM for human AgRP(86–132) displacing labeled AgRP.
     The 2.4 ± 0.5 nM EC₅₀ in the same row measures inverse agonism.<Cite n={refNum(33470098)} />
-  </p>
-  <p>
-    <strong>AgRP at MC5R.</strong> Yang studied human AgRP(87–132) and a longer variant.
-    The authors observed competition between AgRP and NDP-MSH.<Cite n={refNum(9892020)} />{' '}
-    Koerperich reports a different IC₅₀ for each tracer. The matrix shows 310 nM against
-    labeled NDP-MSH. Against labeled AgRP the estimate was 26 nM.<Cite n={refNum(31845801)} />{' '}
-    These values come from separate assays and cannot establish a receptor preference.
   </p>
   <p>
     <strong>ASIP at MC1R.</strong> Lu et al. showed that agouti blocks α-MSH

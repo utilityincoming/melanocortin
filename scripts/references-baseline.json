@@ -293,6 +293,15 @@
    "year": "2012",
    "url": "https://pubmed.ncbi.nlm.nih.gov/22572817/",
    "key": "pmid-22572817"
+  },
+  {
+   "n": 10,
+   "key": "pmid-9892020",
+   "authors": "Yang YK, Thompson DA, Dickinson CJ, et al.",
+   "title": "Characterization of Agouti-related protein binding to melanocortin receptors.",
+   "source": "Mol Endocrinol. 13(1):148–55.",
+   "year": "1999",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9892020/"
   }
  ],
  "/alpha-msh": [
