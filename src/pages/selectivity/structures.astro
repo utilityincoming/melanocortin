@@ -1,4 +1,5 @@
 ---
+import StructuralCoverage from '../../components/StructuralCoverage.astro';
 import KeyTakeaways from '../../components/KeyTakeaways.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Byline from '../../components/Byline.astro';
@@ -13,7 +14,8 @@ import { comparisons } from '../../data/structure-selectivity';
     <h1 class="mt-3 font-serif text-4xl leading-tight font-semibold">Cross-receptor selectivity explorer</h1>
     <p class="page-lede">Choose one ligand and two receptors to compare pocket contacts with published binding measurements.</p>
     <Byline title="Cross-receptor selectivity explorer" updated="2026" visualization />
-    <div class="controls" hidden>
+    <p class="my-4"><a href="#evidence-gaps">Explore structural evidence gaps</a> across all eight ligands.</p>
+    <div id="compare-receptors" class="controls" hidden>
       <label>Ligand<select name="ligand">{comparisons.map(row=><option value={row.id}>{row.name}</option>)}</select></label>
       {['A','B'].map((side,i)=><label>Receptor {side}
         <select name={side.toLowerCase()}>{receptorIds.map(id=><option selected={id===(i?'MC4R':'MC1R')}>{id}</option>)}</select>
@@ -46,9 +48,9 @@ import { comparisons } from '../../data/structure-selectivity';
                   <div class="sites">
                     {cells.map((cell,i)=>(
                       <a href={cell.href} class:list={{hit:cell.partner}} data-site={positions[i].replace(' ','').toLowerCase()}
-                        aria-label={model.pdb+' · MC4R reference '+positions[i]+', '+row.rid+' '+cell.label+
-                          (cell.partner?' to '+cell.partner+', '+cell.distance?.toFixed(2)+' Å':' outside 4 Å')+'. Open in 3D'}>
+                        title={model.pdb+' · MC4R reference '+positions[i]+' · Open in 3D'}>
                         <span>{cell.label}</span><b>{cell.distance?.toFixed(2) ?? '—'}</b><span>{cell.partner}</span>
+                        <span class="sr-only">{model.pdb} · {row.rid} · {cell.partner?'distance in Å':'outside 4 Å'} · Open in 3D</span>
                       </a>
                     ))}
                   </div>
@@ -60,6 +62,7 @@ import { comparisons } from '../../data/structure-selectivity';
         {group.profile && <p class="more"><a href={group.profile}>Full {group.name} binding profile</a></p>}
       </section>
     ))}
+    <StructuralCoverage />
     <KeyTakeaways items={[
       ['/selectivity', 'Only matched human Kᵢ panels support fold comparisons.'],
       ['/binding-matrix#cell-acth-MC2R', 'The ACTH measurement at MC2R uses a mouse receptor.'],

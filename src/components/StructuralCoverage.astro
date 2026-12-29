@@ -1,0 +1,76 @@
+---
+import { comparisons } from '../data/structure-selectivity';
+import { receptorIds } from '../data/ligands';
+import { evidence } from '../data/structure-evidence';
+
+const grid = comparisons.map(group=>({
+  ...group,
+  cells:group.rows.map(row=>{
+    const records = evidence.filter(r=>r.id===row.rid && r.ligand===group.name);
+    const structure = records.length>0;
+    const binding = Boolean(row.record);
+    const matched = row.ki!==undefined;
+    const label = structure ? binding ? 'Both' : 'PDB' : binding ? 'Assay' : '—';
+    const peer = group.rows.find(r=>r.rid!==row.rid && r.structures.length)?.rid ??
+      (row.rid==='MC4R'?'MC1R':'MC4R');
+    const href = '/selectivity/structures?ligand='+group.id+'&a='+row.rid+'&b='+peer+'#compare-receptors';
+    return {structure,binding,matched,label,href,rid:row.rid};
+  }),
+}));
+const all = grid.flatMap(g=>g.cells);
+const filters = [
+  ['all','All pairs',all.length],
+  ['no-pdb','No PDB',all.filter(c=>!c.structure).length],
+  ['no-assay','No assay',all.filter(c=>!c.binding).length],
+  ['panel','Matched Kᵢ',all.filter(c=>c.matched).length],
+];
+---
+<section id="evidence-gaps" aria-labelledby="gap-title">
+  <h2 id="gap-title">Structural evidence gaps</h2>
+  <p>Where do the <a href="/structures#receptor-structures">structural atlas</a> and{' '}
+    <a href="/binding-matrix#binding-values">binding matrix</a> overlap?
+    Each cell represents one ligand and receptor, even when several PDB entries exist.</p>
+  <fieldset>
+    <legend>Highlight coverage</legend>
+    {filters.map(([id,label,count])=><label><input type="radio" name="coverage" value={id} checked={id==='all'} />{label} ({count})</label>)}
+  </fieldset>
+  <div role="region" aria-label="Evidence by ligand and receptor" tabindex="0" class="grid-scroll">
+    <table>
+      <thead><tr><th scope="col">Ligand</th>{receptorIds.map(id=><th scope="col">{id}</th>)}</tr></thead>
+      <tbody>
+        {grid.map(group=><tr>
+          <th scope="row"><a href={group.href}>{group.name}</a></th>
+          {group.cells.map(cell=><td data-pdb={String(cell.structure)} data-assay={String(cell.binding)} data-panel={String(cell.matched)}>
+            <a href={cell.href}>{cell.label}{cell.matched && <sup>⁺</sup>}<span class="sr-only"> {group.name} at {cell.rid}. {cell.structure?'Structure listed.':'No atlas structure.'} {cell.binding?'Measurement listed.':'No measurement.'} {cell.matched && 'Matched human Ki panel.'}</span></a>
+          </td>)}
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="legend"><b>Both</b> means a structure and a measurement. <b>PDB</b> or <b>Assay</b> means only that record is present.
+    A dash means neither is listed here. <b>⁺</b> marks a measurement in a matched human Kᵢ panel.</p>
+  <p>Select a cell to open that pair as receptor A. Measurements can come from different species or assays.
+    Missing records describe this site’s coverage and leave binding and biological activity unresolved.</p>
+</section>
+<style>
+  section { border-top:1px solid var(--border); margin-top:2rem; padding-top:1.5rem; }
+  h2 { font-size:1.5rem; font-family:var(--font-serif); font-weight:600; }
+  p { margin:.75rem 0; }
+  fieldset { display:flex; flex-wrap:wrap; gap:.5rem; min-width:0; }
+  legend { font-weight:600; }
+  label { display:flex; align-items:center; gap:.4rem; padding:.5rem .6rem; border:1px solid var(--ui-line); border-radius:.4rem; font-size:.85rem; cursor:pointer; }
+  label:has(:checked) { background:var(--accent-soft); }
+  .grid-scroll { overflow:auto; margin-top:1rem; scroll-padding-left:8.5rem; }
+  table { width:100%; border-spacing:3px; border-collapse:separate; font-size:.85rem; }
+  th { padding:.4rem; }
+  th:first-child { position:sticky; left:0; background:var(--surface); text-align:left; }
+  th a { color:var(--accent-strong); text-decoration:underline; }
+  td { text-align:center; background:var(--accent-soft); }
+  td[data-pdb=true][data-assay=true] { background:light-dark(#c4e6df,#234643); color:light-dark(#143632,#effefa); }
+  td a { display:block; padding:.65rem .3rem; min-width:4.1rem; color:inherit; }
+  td a:hover,td a:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+  section:has([value=no-pdb]:checked) td[data-pdb=false],
+  section:has([value=no-assay]:checked) td[data-assay=false],
+  section:has([value=panel]:checked) td[data-panel=true] { box-shadow:inset 0 0 0 2px var(--accent-strong); font-weight:700; }
+  .legend { font-size:.9rem; }
+</style>
