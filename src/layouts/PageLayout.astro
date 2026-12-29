@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Byline from '../components/Byline.astro';
 import NetworkLinks from '../components/NetworkLinks.astro';
+import PaperStructures from '../components/literature/PaperStructures.astro';
 import RelatedResearch from '../components/literature/RelatedResearch.astro';
 import { breadcrumbs } from '../lib/breadcrumbs';
 
@@ -110,7 +111,12 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
         />
       )}
       <slot />
-      {Astro.params.key && Astro.url.pathname.startsWith('/literature/') && <RelatedResearch recordKey={Astro.params.key} />}
+      {Astro.params.key && Astro.url.pathname.startsWith('/literature/') && (
+        <>
+          <PaperStructures recordKey={Astro.params.key} />
+          <RelatedResearch recordKey={Astro.params.key} />
+        </>
+      )}
     </div>
     <div class="mx-auto max-w-[45rem]"><NetworkLinks /></div>
   </article>

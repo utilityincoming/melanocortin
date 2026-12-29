@@ -26,6 +26,7 @@
 import { doiUpdateDate, publishedSourceDois, publishedSourcePmids, identifierUpdateDate } from '../data/identifier-updates.mjs';
 import { corrections } from '../data/publication-notices.mjs';
 import { sourceGuides, guideDate } from '../data/source-guides.mjs';
+import archive from '../data/structure-provenance.json' with { type: 'json' };
 import { landmarks } from '../data/landmarks.mjs';
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -35,6 +36,8 @@ import { join } from 'node:path';
 // import.meta.url this stays correct after Vite bundles this module into a
 // component chunk — so the sitemap and BaseLayout resolve the same paths.
 const ROOT = process.cwd();
+// PaperStructures adds a new section only to records with a primary atlas citation.
+const atlasPapers = new Set(Object.values(archive.entries).filter(r => r.pmid).map(r => 'pmid-' + r.pmid));
 const MANIFEST = 'src/data/pagedates.json';
 const PUBLISHED = 'src/data/pagepublished.json';
 const FALLBACK = '2026-01-01';
@@ -245,6 +248,7 @@ export function recordedLastmod(pathname) {
   // A note changes one record independently of the shared template.
   if (!key.startsWith('/literature/')) return date;
   const record = key.slice('/literature/'.length);
+  if (atlasPapers.has(record) && (!date || date < '2026-12-29')) date = '2026-12-29';
   if (sourceGuides.has(record) && (!date || guideDate > date)) date = guideDate;
   if (publishedSourceDois.has(record) && (!date || doiUpdateDate > date)) date = doiUpdateDate;
   if (publishedSourcePmids.has(record) && (!date || identifierUpdateDate > date)) date = identifierUpdateDate;

@@ -1,0 +1,43 @@
+---
+import { evidence } from '../../data/structure-evidence';
+import { referenceByKey } from '../../data/references';
+
+interface Props { recordKey: string }
+const pmid = referenceByKey.get(Astro.props.recordKey)?.pmid;
+const deposits = pmid ? evidence.filter(model => model.paper.pmid === pmid) : [];
+---
+
+{deposits.length > 0 && (
+  <section aria-labelledby="paper-structures">
+    <h2 id="paper-structures">Structures from this paper</h2>
+    <ul class="lit-structures">
+      {deposits.map(model => (
+        <li>
+          <a href={model.record}>PDB {model.pdb} ↗</a>
+          <span>{model.id} · {model.ligand}{model.note && ' · ' + model.note}</span>
+          <span class="method">{model.method} · {model.resolution} Å</span>
+        </li>
+      ))}
+    </ul>
+    <a href={`/structures?q=${pmid}#receptor-structures`}>
+      {deposits.length === 1 ? 'View this structure in the atlas' : `View all ${deposits.length} structures in the atlas`} →
+    </a>
+  </section>
+)}
+
+<style>
+  .lit-structures { list-style: none; padding: 0; }
+  .lit-structures li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2rem 1rem;
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 0;
+  }
+  .lit-structures .method { margin-left: auto; color: var(--text-muted); font-size: .9em; }
+  @media (max-width: 36rem) {
+    .lit-structures li { display: grid; }
+    .lit-structures .method { margin-left: 0; }
+  }
+</style>

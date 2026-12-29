@@ -181,12 +181,24 @@ try {
     assert.equal(await page.locator('.complex-row:visible').count(),count);
     assert.equal(await page.locator('#structure-evidence [name=receptor]').inputValue(),id);
   }
+  await open('/literature/pmid-37524700');
+  const deposits = page.locator('.lit-structures a');
+  assert.deepEqual(await deposits.evaluateAll(links => links.map(link => link.href).sort()),
+    ['8INR', '8IOC', '8IOD'].map(id => 'https://www.rcsb.org/structure/' + id));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('a[href="/structures?q=37524700#receptor-structures"]').click();
+  await page.locator('#structure-evidence input').waitFor();
+  assert.deepEqual(await page.locator('.complex-row:visible').evaluateAll(rows => rows.map(r => r.dataset.pdb).sort()),
+    ['8INR', '8IOC', '8IOD']);
   await open('/structures#receptor-structures');
   const atlas = page.locator('#structure-evidence');
   const queryAtlas = atlas.locator('input');
   const matchesAtlas = atlas.locator('.complex-row:visible');
   await queryAtlas.waitFor();
   assert.equal(await atlas.locator('[role=status]').innerText(), '32 structures · 12 indexed papers');
+  const localCount = await page.locator('[data-module="structures"] .model').first().locator(':scope > select option').count();
+  assert.ok(localCount > 0);
+  assert.ok((await page.locator('body').textContent()).includes(`The local comparison tool uses ${localCount} of those models.`));
   assert.equal(await atlas.locator('.downloads a[download]').count(),4);
   await atlas.locator('[name=category]').selectOption('Unliganded');
   const exportSelection = async format=>{
