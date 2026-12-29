@@ -30,7 +30,10 @@ function paths(node: PomcNode, parents: PomcNode[] = []): PomcNode[][] {
   const path = [...parents, node];
   return [path, ...(node.children ?? []).flatMap(child => paths(child, path))];
 }
-const routes = paths(POMC_TREE).map(path => ({ path, node: path[path.length - 1], region: regionFor(node.id), study: evidence.get(node.id) }));
+const routes = paths(POMC_TREE).map(path => {
+  const node = path[path.length - 1];
+  return { path, node, region: regionFor(node.id), study: evidence.get(node.id) };
+});
 
 const faqs = [
   {
