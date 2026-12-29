@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const root = existsSync('.vercel/output/static/structures/atlas.json') ? '.vercel/output/static' : 'dist';
+const read = name=>readFileSync(root+'/structures/'+name,'utf8');
+const rows = JSON.parse(read('atlas.json'));
+const {entries} = JSON.parse(readFileSync('src/data/structure-provenance.json','utf8'));
+assert.deepEqual(rows.map(row=>row.pdb_id).sort(),Object.keys(entries).sort());
+const ids = new Set();
+const csv = read('atlas.csv').split('\r\n');
+assert.equal(csv.pop(),'');
+const fields = Object.keys(rows[0]);
+assert.equal(csv.shift(),fields.join(','));
+assert.equal(csv.length,rows.length);
+
+for (const [index,row] of rows.entries()) {
+  const source = entries[row.pdb_id];
+  assert.equal(row.pmid,source.pmid);
+  assert.equal(row.pdb_version,source.version);
+  assert.equal(row.revised,source.revision);
+  assert.equal(row.local_3d,source.hash!==null);
+  assert.equal(row.derived_snapshot_sha256,source.hash);
+  assert.equal(row.trace_url,source.hash ? 'https://melanocortin.com/structures-data/'+row.pdb_id+'.json' : null);
+  if (row.pmid) ids.add(row.pmid);
+  else for (const key of ['publication_year','paper_doi','paper_url']) assert.equal(row[key],null);
+  const expected = fields.map(key=>{
+    const value = String(row[key] ?? '');
+    assert.doesNotMatch(value,/^\s*[-+=@]/);
+    return /[",]/.test(value) ? '"'+value.replaceAll('"','""')+'"' : value;
+  });
+  assert.equal(csv[index],expected.join(','));
+}
+const keys = name=>Array.from(read(name).matchAll(/^@\w+\{([^,]+),/gm),m=>m[1]).sort();
+assert.deepEqual(keys('atlas.bib'),Object.keys(entries).map(id=>'pdb-'+id).sort());
+assert.deepEqual(keys('papers.bib'),[...ids].map(id=>'pmid-'+id).sort());
+console.log('Verified atlas CSV, JSON and BibTeX for '+rows.length+' structures and '+ids.size+' papers.');

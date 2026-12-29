@@ -1,4 +1,4 @@
-export {};
+import { structureCsv } from '../lib/structure-csv';
 type Point = [number, number, number, string, string?, number?];
 type Model = { id: string; peptide: string|null; receptor: Point[]; ligand: Point[] };
 const root = document.querySelector<HTMLElement>('[data-module="structures"]')!;
@@ -245,6 +245,35 @@ const [receptor, method, category, order] = tools.querySelectorAll('select');
 const list = dashboard.querySelector('.complex-list')!;
 const records = Array.from(list.querySelectorAll<HTMLElement>('.complex-row'));
 const normalize = (value:string)=>value.toLowerCase().replace(/[-–]/g,' ').trim();
+const selection = dashboard.querySelector<HTMLElement>('.selection')!;
+const selectionLabel = selection.querySelector('span')!;
+const error = selection.querySelector<HTMLElement>('[role=alert]')!;
+let visibleIds: string[] = [];
+// Fetch metadata only on request. Keep the displayed order at click time.
+for (const button of selection.querySelectorAll('button')) {
+  button.onclick = async () => {
+    const ids = visibleIds;
+    const csv = button.dataset.format==='csv';
+    error.textContent = '';
+    button.disabled = true;
+    try {
+      const response = await fetch('/structures/atlas.json');
+      if (!response.ok) throw Error();
+      const all: Array<{pdb_id:string}> = await response.json();
+      const rows = ids.map(id=>all.find(row=>row.pdb_id===id)!);
+      if (!rows.length || rows.some(row=>!row)) throw Error();
+      const link = document.createElement('a');
+      link.download = 'melanocortin-selection.'+button.dataset.format;
+      link.href = URL.createObjectURL(new Blob([csv ? structureCsv(rows) : JSON.stringify(rows,null,2)+'\n'],
+        {type:csv?'text/csv;charset=utf-8':'application/json'}));
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    } catch {
+      error.textContent = 'Download failed. Try again or use the full atlas above.';
+    } finally { button.disabled = false; }
+  };
+}
+
 function filterEvidence() {
   const terms = normalize(search.value).split(/\s+/);
   const papers = new Set<string>();
@@ -261,6 +290,10 @@ function filterEvidence() {
     if (!row.hidden) { total++; if (data.pmid) papers.add(data.pmid); }
   }
   list.replaceChildren(...rows);
+  visibleIds = rows.filter(row=>!row.hidden).map(row=>row.dataset.pdb!);
+  selection.hidden = !total || (total===records.length && order.value==='atlas');
+  selectionLabel.textContent = 'Download current results ('+total+')';
+  error.textContent = '';
   tools.querySelector('[role="status"]')!.textContent = total
     ? total + (total===1?' structure':' structures') + ' · ' + papers.size + (papers.size===1?' indexed paper':' indexed papers')
     : 'No matches. Try a different term or clear filters.';

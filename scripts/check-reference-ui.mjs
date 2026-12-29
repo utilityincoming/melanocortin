@@ -187,12 +187,22 @@ try {
   const matchesAtlas = atlas.locator('.complex-row:visible');
   await queryAtlas.waitFor();
   assert.equal(await atlas.locator('[role=status]').innerText(), '32 structures · 12 indexed papers');
+  assert.equal(await atlas.locator('.downloads a[download]').count(),4);
   await atlas.locator('[name=category]').selectOption('Unliganded');
+  const exportSelection = async format=>{
+    const [file] = await Promise.all([page.waitForEvent('download'),
+      atlas.locator('[data-format="'+format+'"]').click()]);
+    return (await import('node:fs/promises')).readFile(await file.path(),'utf8');
+  };
+  const filtered = JSON.parse(await exportSelection('json'));
+  assert.equal(filtered.length,5);
+  assert.ok(filtered.every(row=>row.complex_type==='Unliganded' && row.local_3d));
+  assert.deepEqual(filtered.map(row=>row.pdb_id),await matchesAtlas.evaluateAll(rows=>rows.map(r=>r.dataset.pdb)));
   assert.equal(await matchesAtlas.count(), 5);
   await page.reload();
   await queryAtlas.waitFor();
   assert.equal(await matchesAtlas.count(), 5);
-  await atlas.locator('button').click();
+  await atlas.locator('.summary button').click();
   await queryAtlas.fill('atumelnant');
   assert.equal(await matchesAtlas.count(), 1);
   assert.equal(await matchesAtlas.locator('a[href^="/literature/"]').getAttribute('href'), '/literature/pmid-43069246');
@@ -206,13 +216,14 @@ try {
   assert.equal(await matchesAtlas.first().getAttribute('data-pmid'), '34433901');
   await atlas.locator('[name=method]').selectOption('X-ray');
   assert.equal(await matchesAtlas.count(), 0);
+  assert.ok(await atlas.locator('.selection').isHidden());
   await queryAtlas.fill('6w25');
   await page.reload();
   await queryAtlas.waitFor();
   assert.equal(await queryAtlas.inputValue(), '6w25');
   assert.equal(await atlas.locator('[name=method]').inputValue(), 'X-ray');
   assert.equal(await atlas.locator('[role=status]').innerText(), '1 structure · 1 indexed paper');
-  await atlas.locator('button').click();
+  await atlas.locator('.summary button').click();
   await queryAtlas.fill('34433901');
   assert.equal(await matchesAtlas.count(), 4);
   await queryAtlas.fill('Luo');
@@ -220,6 +231,9 @@ try {
   await queryAtlas.fill('');
   await atlas.locator('[name=order]').selectOption('resolution');
   assert.equal(await matchesAtlas.first().getAttribute('data-resolution'), '2.58');
+  const orderedCsv = await exportSelection('csv');
+  assert.deepEqual(orderedCsv.trim().split(/\r?\n/).slice(1).map(line=>line.split(',')[0]),
+    await matchesAtlas.evaluateAll(rows=>rows.map(r=>r.dataset.pdb)));
   await atlas.locator('[name=order]').selectOption('year');
   assert.equal(await matchesAtlas.first().getAttribute('data-year'), '2026');
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth));
@@ -1077,6 +1091,8 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.equal(await plain.locator('#structure-evidence .tools:visible').count(), 0);
+  assert.equal(await plain.locator('#atlas-downloads + p a[download]:visible').count(),2);
+  assert.equal(await plain.locator('#structure-evidence .downloads a[download]:visible').count(),4);
   assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 26);
   assert.equal(await plain.locator('#structure-evidence a[href^="https://pubmed.ncbi.nlm.nih.gov/"]:visible').count(), 26);
   await plain.goto(new URL('/structures#pharmacophore', base).href);
