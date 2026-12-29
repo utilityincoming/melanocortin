@@ -50,10 +50,11 @@ const total = fingerprints.reduce((sum,row)=>sum+row.count,0);
                 const detail = model.pdb+' '+label+', '+description+'. Compare with '+peer.pdb+' in 3D';
                 return (
                   <td class={band(distance)}>
-                    <a href={href} aria-label={detail} title={detail}>
+                    <a href={href} title={detail}>
                       <span>{label}</span>
                       <b>{distance?.toFixed(2) ?? '—'}</b>
                       {partner && <span>{partner}</span>}
+                      <span class="sr-only">{model.pdb} · {partner?'distance in Å':'outside 4 Å'} · Compare with {peer.pdb} in 3D</span>
                     </a>
                   </td>
                 );

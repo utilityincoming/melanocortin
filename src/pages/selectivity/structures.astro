@@ -46,9 +46,9 @@ import { comparisons } from '../../data/structure-selectivity';
                   <div class="sites">
                     {cells.map((cell,i)=>(
                       <a href={cell.href} class:list={{hit:cell.partner}} data-site={positions[i].replace(' ','').toLowerCase()}
-                        aria-label={model.pdb+' · MC4R reference '+positions[i]+', '+row.rid+' '+cell.label+
-                          (cell.partner?' to '+cell.partner+', '+cell.distance?.toFixed(2)+' Å':' outside 4 Å')+'. Open in 3D'}>
+                        title={model.pdb+' · MC4R reference '+positions[i]+' · Open in 3D'}>
                         <span>{cell.label}</span><b>{cell.distance?.toFixed(2) ?? '—'}</b><span>{cell.partner}</span>
+                        <span class="sr-only">{model.pdb} · {row.rid} · {cell.partner?'distance in Å':'outside 4 Å'} · Open in 3D</span>
                       </a>
                     ))}
                   </div>

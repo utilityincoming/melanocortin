@@ -372,7 +372,7 @@ if (wantAxe) {
         }
       }
       if (route === '/selectivity') {
-        const r = await pressAndRead('.sv-pick[data-pick="a-msh"]', '#sv-status');
+        const r = await pressAndRead('#sv-picker button[data-pick="a-msh"]', '#sv-status');
         if (r.pressed !== 'true' || !/selected/.test(r.status)) flag(route, 'a11y-behaviour', `ligand pick: pressed=${r.pressed} status="${r.status}"`);
       }
       if (route === '/dose-curve') {
