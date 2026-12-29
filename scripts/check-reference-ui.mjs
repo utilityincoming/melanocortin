@@ -161,6 +161,16 @@ try {
   await open('/structures?pair=mc2r,unknown&site=his264#structure-explorer');
   await page.locator('.model small').filter({ hasText: '7F4D' }).waitFor();
   assert.equal(await page.locator('[data-module="structures"] .position').inputValue(), '');
+  await open('/structures#mc4r-activation');
+  const mechanics = page.locator('.activation');
+  assert.ok(await mechanics.evaluate(el => el.scrollWidth <= el.clientWidth));
+  assert.match(await mechanics.locator('.measure text').textContent(), /11\.1 Å/);
+  await mechanics.locator('[value=both]').press('ArrowRight');
+  assert.ok(await mechanics.locator('[value=off]').isChecked());
+  assert.equal(await mechanics.locator('.gs polyline').isVisible(), false);
+  await mechanics.locator('[value=off]').press('ArrowRight');
+  assert.ok(await mechanics.locator('.gs polyline').isVisible());
+  assert.equal(await mechanics.locator('.off polyline').isVisible(), false);
   await open('/structures#structure-explorer');
   const models = page.locator('[data-module="structures"] .model');
   const model = models.first();
@@ -927,6 +937,11 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
+  await plain.goto(new URL('/structures#mc4r-activation', base).href);
+  await plain.locator('.activation [value=off]').check();
+  assert.equal(await plain.locator('.activation .gs polyline').isVisible(), false);
+  await plain.locator('.activation [value=both]').check();
+  assert.ok(await plain.locator('.activation .gs polyline').isVisible());
   await plain.goto(new URL('/glossary#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);

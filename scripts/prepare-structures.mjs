@@ -48,8 +48,8 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
   if (id === '7F53') {
     const tail = residues(chains.A).slice(-15).map(point);
-    console.log('G alpha tail', JSON.stringify(tail));
-    await writeFile(dir + '/7F53-Gs.json', JSON.stringify(tail) + '\n');
+    if (tail[0][3] !== 'ARG 380' || tail.at(-1)[3] !== 'LEU 394') throw Error('Review Gαs tail');
+    await writeFile('src/data/7F53-Gs.json', JSON.stringify(tail) + '\n');
   }
   const trace = receptor.map(r => {
     let min = Infinity, nearest;

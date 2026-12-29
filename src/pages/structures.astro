@@ -9,6 +9,7 @@ import StructureExplorer from '../components/StructureExplorer.astro';
 import Figure from '../components/Figure.astro';
 import ReceptorFold from '../components/fig/ReceptorFold.astro';
 import CalciumPocket from '../components/fig/CalciumPocket.astro';
+import MC4RActivation from '../components/MC4RActivation.astro';
 import ActivationSwitch from '../components/fig/ActivationSwitch.astro';
 
 import { structureModels as complexes } from '../data/structure-models';
@@ -126,6 +127,8 @@ const faqs = [
   <p>The two structures capture different receptor states, constructs and experimental conditions.
     These distances alone cannot explain why one ligand activates MC4R and the other blocks it.<Cite n={1} /><Cite n={5} /></p>
 
+  <p><a href="#mc4r-activation">Compare helix 6 at the Gs interface</a> on the intracellular side of MC4R.</p>
+
   <StructureExplorer />
 
   <h2>First light: the cryo-EM wave</h2>
@@ -208,6 +211,8 @@ const faqs = [
     solid and repeated across every structure: agonist in the pocket, TM6 out,
     G protein in.
   </p>
+
+  <MC4RActivation />
 
   <h2>Running it backwards</h2>
   <p>
