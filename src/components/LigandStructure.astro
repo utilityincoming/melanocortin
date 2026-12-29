@@ -1,0 +1,46 @@
+---
+import { receptors, type ReceptorId } from '../data/receptors';
+import { atlasEntry } from '../data/receptor-atlas';
+import { receptorFit } from '../lib/receptor-fit.mjs';
+
+interface Props { pair: [ReceptorId, ReceptorId] }
+const { pair } = Astro.props;
+const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+const [first, second] = pair.map(id => entries.find(r => r.id === id)!);
+const query = first.slug + ',' + second.slug;
+const reference = entries.findIndex(r => r.id === 'MC4R');
+type Contact = { label: string; partner?: string; distance?: number };
+const rows: Contact[][] = receptorFit(entries.map(r => r.pdb)).rows;
+const site = rows.find(row => row[reference].label === 'HIS 264');
+if (!site) throw Error('Review MC4R HIS 264 correspondence');
+const records = entries.flatMap((r,i) => {
+  if (r.ligand !== first.ligand) return [];
+  const contact = site[i];
+  if (!contact.partner || !contact.distance) throw Error('Review contact for ' + r.pdb);
+  return [{ ...r, ...contact }];
+});
+---
+<aside id="binding-pocket" aria-label={first.ligand + ' structural evidence'}>
+  <strong>{first.ligand} in the binding pocket</strong>
+  <p>At the histidine aligned to MC4R HIS 264, which peptide residue comes closest?</p>
+  {records.map(r => (
+    <div class="record">
+      <a href={'/receptors/' + r.slug}>{r.id}</a>
+      <span>{r.label} ↔ {r.partner} · {r.distance?.toFixed(1)} Å</span>
+      <a href={r.record}>PDB {r.pdb}</a>
+    </div>
+  ))}
+  <p>Distances use the closest non-hydrogen atoms in each model. They cannot establish binding affinity.</p>
+  <div class="links">
+    <a href={'/structures?pair=' + query + '&site=his264#structure-explorer'}>View {first.id} and {second.id} pockets</a>
+    <a href={'/receptors?pair=' + query + '#receptor-guide'}>Compare receptor function</a>
+  </div>
+</aside>
+<style>
+  aside { margin:1.6rem 0; padding:1rem; background:var(--accent-soft); border-left:3px solid var(--accent-strong); font-size:.94rem; }
+  aside p { margin:.6rem 0; }
+  .record, .links { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1rem; }
+  .record { border-block-start:1px solid var(--border); padding:.65rem 0; font-variant-numeric:tabular-nums; }
+  .record span { flex:1 1 13rem; }
+  .links { margin-top:.9rem; }
+</style>

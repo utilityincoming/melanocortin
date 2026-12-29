@@ -1,4 +1,5 @@
 ---
+import LigandStructure from '../components/LigandStructure.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
@@ -112,6 +113,8 @@ const faqs = [
       of a labeled peptide. This measurement alone cannot establish the
       relative strength of binding at every receptor or predict a blood pressure response.</p>
   </details>
+
+  <LigandStructure pair={['MC3R', 'MC4R']} />
 
   <h2 id="section-a-job-in-salt">How does γ-MSH affect sodium balance?</h2>
   <p>When researchers infused γ-MSH into rats, the animals excreted more
