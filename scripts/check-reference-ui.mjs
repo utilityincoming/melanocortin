@@ -529,6 +529,10 @@ try {
   await page.waitForURL(url => url.hash === '#pair-agrp-MC4R');
   await page.locator('#pair-note a[href="/receptors/mc4r"]').waitFor();
   assert.match(await page.locator('#pair-note').textContent(), /Inverse agonist/);
+  for (const pair of ['agrp-MC5R', 'asip-MC3R']) {
+    assert.match(await page.locator('#pair-' + pair + ' a').getAttribute('data-action'), /action unclassified/);
+  }
+  assert.equal(await page.locator('#pair-setmelanotide-MC1R a').getAttribute('data-action'), 'Weaker agonist');
   await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
   await open('/explorer#pair-agrp-MC3R');
   await page.locator('#pair-agrp-MC4R a').press('Enter');
@@ -642,12 +646,12 @@ try {
   assert.match(csv, /"ACTH","MC5R","pKi","<5.0".*"> 10 µM".*"limit","curated".*17 µM/);
   assert.match(csv, /"AgRP","MC3R","pIC50","7\.95","Human receptor".*11\.2 nM.*33684608.*36291616.*9892020.*secondary.*labeled human AgRP/);
   assert.match(csv, /"AgRP","MC4R","pIC50","7.92".*12 nM.*33470098.*primary.*86–132.*12 ± 1/);
-  assert.match(csv, /"AgRP","MC5R","pIC50","7\.59","Human receptor".*25\.6 nM.*33684608.*36291616.*9892020.*secondary.*labeled human AgRP/);
+  assert.match(csv, /"AgRP","MC5R","pIC50","7\.59","Human receptor","unclassified".*25\.6 nM.*33684608.*36291616.*9892020.*secondary.*labeled human AgRP/);
   assert.doesNotMatch(csv, /"AgRP","MC5R".*310 nM/);
   assert.match(csv, /"Agouti \(ASIP\)","MC1R","pKi","8\.72","Mouse receptor".*1\.9 nM.*7544613.*primary.*B16F10.*0\.9 nM/);
   for (const [rid, value, nm] of [['MC3R', '6.72', '190'], ['MC4R', '7.27', '54']]) {
     const line = csv.split('\r\n').find(row => row.startsWith(`"Agouti (ASIP)","${rid}",`));
-    assert.ok(line.includes(`"pKi","${value}","Receptor species unresolved","antagonist","${nm} nM"`));
+    assert.ok(line.includes(`"pKi","${value}","Receptor species unresolved","${rid === 'MC3R' ? 'unclassified' : 'antagonist'}","${nm} nM"`));
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');

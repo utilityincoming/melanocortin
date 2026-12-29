@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: 'Are agonists and antagonists shown the same way?',
-    a: 'No. Filled discs are agonists that switch the receptor on; rings with a bar are antagonists (or inverse agonists) that block it — AgRP and agouti (ASIP), the system’s natural brakes. Disc size encodes the reported assay value for either type of ligand.',
+    a: 'Filled discs indicate agonists. Barred rings indicate antagonists, including inverse agonists. Dashed rings indicate measured binding with unclassified functional action. Disc size encodes the reported assay value for either type of ligand.',
   },
 ];
 
@@ -138,6 +138,7 @@ const datasetLd = {
     <a href="/biased-agonism">guide to signaling bias</a>.
   </p>
   <p>
+    Dashed rings mark AgRP at MC5R and ASIP at MC3R. Displacement alone cannot establish whether either peptide blocks signaling at that receptor.
     Disc size represents the reported −log molar value. The table identifies the metric and species
     behind each disc. A −log molar value of 9 corresponds to 1 nM and a value of 6 to 1 µM.
     Use the{' '}<a href="/selectivity">receptor selectivity tool</a>{' '}
@@ -243,6 +244,7 @@ const datasetLd = {
                   <span class="nm">{measurementLabel(c)} {concentration(c)}</span>
                   <span class="nm">{receptorSpecies(c)} · {measurementType(c)}</span>
                   <span class="nm">{verification}</span>
+                  {c.action === 'unclassified' && <span class="nm">Action unclassified</span>}
                   {c.panel && <span class="nm">{panelLabels[c.panel]}</span>}
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}

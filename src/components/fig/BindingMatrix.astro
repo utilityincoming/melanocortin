@@ -34,7 +34,7 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
   <desc id="bind-d"
     >Reported assay measurements for melanocortin compounds at MC1R through MC5R.
     Disc size encodes the reported −log molar value. Filled discs indicate
-    agonists that activate the receptor, rings are antagonists that block it, and
+    agonists that activate the receptor, barred rings indicate antagonists, dashed rings indicate unclassified action, and
     blank cells have no cataloged measurement. See the table for species and assay endpoints.</desc
   >
 
@@ -74,8 +74,8 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
               <circle cx={cxj} cy={cyi} r={rr} class="ago" style={`fill-opacity:${op(c.p).toFixed(2)}`} />
             ) : (
               <g class="anta">
-                <circle cx={cxj} cy={cyi} r={rr} class="anta-ring" />
-                <line x1={cxj - rr * 0.66} y1={cyi} x2={cxj + rr * 0.66} y2={cyi} class="anta-bar" />
+                <circle cx={cxj} class:list={['anta-ring', { unknown: c.action === 'unclassified' }]} cy={cyi} r={rr} />
+                {c.action === 'antagonist' && <line x1={cxj - rr * 0.66} y1={cyi} x2={cxj + rr * 0.66} y2={cyi} class="anta-bar" />}
               </g>
             )}
             <text x={cxj} y={cy(i) + 19} text-anchor="middle" class={c.action === 'agonist' ? 'val' : 'val val-x'}>
@@ -110,6 +110,8 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
       <line class="anta-bar" x1="440" y1="8" x2="452" y2="8" />
     </g>
     <text x="460" y="12" class="leg">antagonist</text>
+    <circle class="anta-ring unknown" cx="562" cy="8" r="8" />
+    <text x="576" y="12" class="leg">unclassified</text>
     <text x="16" y="40" class="leg-s">Sources include IUPHAR/BPS GtoPdb and primary reports. Blank cells have no cataloged measurement.</text>
   </g>
 </svg>
@@ -127,7 +129,7 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
   <desc id="bind-d-n"
     >Reported assay measurements for melanocortin compounds at MC1R through MC5R.
     Disc size encodes the reported −log molar value. Filled discs indicate
-    agonists that activate the receptor, rings are antagonists that block it, and
+    agonists that activate the receptor, barred rings indicate antagonists, dashed rings indicate unclassified action, and
     blank cells have no cataloged measurement. See the table for species and assay endpoints.</desc
   >
   {bindingRows.map((_, i) => i % 2 === 1 && (
@@ -162,8 +164,8 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
               <circle cx={x} cy={y} r={rr} class="ago" style={`fill-opacity:${op(c.p).toFixed(2)}`} />
             ) : (
               <g class="anta">
-                <circle cx={x} cy={y} r={rr} class="anta-ring" />
-                <line x1={x - rr * 0.66} y1={y} x2={x + rr * 0.66} y2={y} class="anta-bar" />
+                <circle cx={x} cy={y} r={rr} class:list={['anta-ring', { unknown: c.action === 'unclassified' }]} />
+                {c.action === 'antagonist' && <line x1={x - rr * 0.66} y1={y} x2={x + rr * 0.66} y2={y} class="anta-bar" />}
               </g>
             )}
             <text x={x} y={nTop(i) + 76} text-anchor="middle" class={c.action === 'agonist' ? 'val' : 'val val-x'}>
@@ -198,6 +200,8 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
       <line class="anta-bar" x1="113" y1="44" x2="123" y2="44" />
     </g>
     <text x="132" y="49" class="leg">antagonist</text>
+    <circle class="anta-ring unknown" cx="218" cy="44" r="7" />
+    <text x="230" y="49" class="leg">unclassified</text>
     <text x="10" y="80" class="leg-s">Sources include IUPHAR/BPS GtoPdb and</text>
     <text x="10" y="97" class="leg-s">primary reports. Blank cells have no</text>
     <text x="10" y="114" class="leg-s">cataloged measurement.</text>
@@ -225,6 +229,7 @@ const nBottom = nRow0 + bindingRows.length * nRowH;
   .row-name { font-size: 12.5px; font-weight: 600; fill: var(--text); }
   .row-role { font-size: 9.5px; fill: var(--text-muted); }
   .ago { fill: var(--accent); stroke: var(--accent-strong); stroke-width: 1.5; }
+  .unknown { stroke-dasharray: 3 2; }
   .anta-ring { fill: none; stroke: var(--accent-strong); stroke-width: 1.75; }
   .anta-bar { stroke: var(--accent-strong); stroke-width: 1.75; stroke-linecap: round; }
   .val { font-size: 11px; font-weight: 600; fill: var(--text); }

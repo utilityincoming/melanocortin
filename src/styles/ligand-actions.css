@@ -6,7 +6,8 @@
   vertical-align: middle;
 }
 :where(.ex-legend, .ex-matrix, .actions) .dot.agonist { background: var(--accent); }
-:where(.ex-legend, .ex-matrix, .actions) .dot.partial {
+:where(.ex-legend, .ex-matrix, .actions) .dot.unclassified { border: 2px dashed var(--text-muted); }
+:where(.ex-legend, .ex-matrix, .actions) .dot.weaker {
   border: 2px solid var(--accent);
   background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
 }

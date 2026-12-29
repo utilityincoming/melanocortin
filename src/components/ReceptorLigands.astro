@@ -9,7 +9,7 @@ const signals = ligands.filter(l => l.kind === 'endogenous' && l.actions[recepto
   <span class="block">
     <a class="quiet underline" href={href}>{name}</a>{' '}
     <span class="text-sm text-[var(--text-muted)]">
-      {actions[receptor] === 'partial' ? 'Weaker agonist' : ACTION_LABEL[actions[receptor]!]}
+      {ACTION_LABEL[actions[receptor]!]}
       {id === 'asip' && receptor === 'MC4R' && ' (ectopic expression)'}
     </span>
   </span>

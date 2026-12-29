@@ -1,7 +1,7 @@
 import { missingRecord } from '../lib/record-labels';
 import { setToolQuery } from '../lib/tool-url';
 
-type Action = 'agonist' | 'partial' | 'antagonist' | 'inverse' | null;
+import type { Action } from '../data/ligands';
 interface Ligand {
   id: string; name: string; kind: string; note: string; href?: string;
   actions: Record<string, Action>;
@@ -82,7 +82,8 @@ if (el) {
       `<p class="mt-2 leading-relaxed text-[var(--text-muted)]">${esc(r.fn)} <a href="/receptors/${rid.toLowerCase()}" class="quiet">Receptor page →</a></p>` +
       `<div class="mt-4 text-sm">` +
       group('Agonists', (a) => a === 'agonist') +
-      group('Partial / weaker agonists', (a) => a === 'partial') +
+      group('Weaker agonists', (a) => a === 'weaker') +
+      group(data.actionLabel.unclassified, (a) => a === 'unclassified') +
       group('Antagonists', (a) => a === 'antagonist') +
       group('Inverse agonists', (a) => a === 'inverse') +
       `</div>`;

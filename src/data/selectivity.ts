@@ -4,7 +4,7 @@
 //
 // A fold-gap compares the two strongest measurements within a documented
 // matched human Ki panel. Individual curated records remain visible.
-import { bindingRows, valueForm, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies } from './binding';
+import { bindingRows, valueForm, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies, type BindAction } from './binding';
 import { receptorIds, receptorTag, KIND_LABEL } from './ligands';
 import type { ReceptorId } from './ligands';
 
@@ -33,7 +33,7 @@ export interface RowView {
   p: number;
   display: string;
   nm: string;
-  action: 'agonist' | 'antagonist' | null;
+  action: BindAction | null;
   species: ReceptorSpecies | null;
   metric: string;
   receptorSpecies: string;
@@ -145,7 +145,7 @@ export interface ReceptorLigand {
   display: string;
   nm: string;
   width: number;
-  action: 'agonist' | 'antagonist' | null;
+  action: BindAction | null;
   species: ReceptorSpecies | null;
   metric: string;
   receptorSpecies: string;
