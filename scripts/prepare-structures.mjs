@@ -45,6 +45,24 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   }
   const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
   const receptor = residues(chains[protein]), ligand = residues(chains[peptide]);
+  // Calcium is a HETATM with element CA, distinct from a backbone Cα.
+  if (['7F53','7F54','7F55','7PIU','6W25'].includes(id)) {
+    const ions = pdb.split('\n').filter(l => l.startsWith('HETATM') &&
+      l.slice(76,78).trim() === 'CA' && ' A'.includes(l[16]));
+    const sites = ions.map(line => {
+      const center = [30,38,46].map(i=>Number(line.slice(i,i+8)));
+      const atoms = [];
+      for (const [chain, group] of [[protein,receptor],[peptide,ligand]]) {
+        for (const r of group) for (const [name, xyz] of r.atoms) {
+          if (!name.startsWith('O')) continue;
+          const distance = Math.hypot(...xyz.map((v,i)=>v-center[i]));
+          if (distance <= 4) atoms.push({chain, residue:r.key, name, xyz});
+        }
+      }
+      return {id, protein, peptide, ion:line.slice(21,27).trim(), center, atoms};
+    }).filter(site=>site.atoms.some(a=>a.chain===protein));
+    console.log('Calcium',id,JSON.stringify(sites));
+  }
   const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
   if (id === '7F53') {
     const tail = residues(chains.A).slice(-15).map(point);
