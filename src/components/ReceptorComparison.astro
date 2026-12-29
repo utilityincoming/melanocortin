@@ -93,7 +93,7 @@ const profiles = rows.map(row => {
                  <div class="complex">
                    <a href={r.atlas.ligandPath}>{r.atlas.ligand}</a>{r.id === 'MC2R' && ' + MRAP1'}
                    <div><a href={r.atlas.record}>PDB {r.atlas.pdb}</a> · {r.atlas.resolution} Å</div>
-                   <a href={r.atlas.viewer} aria-label={'View ' + r.id + ' complex in 3D at RCSB'}>View in 3D ↗</a>
+                   <a href={r.atlas.viewer} aria-label={'View in 3D ↗ · ' + r.id + ' at RCSB'}>View in 3D ↗</a>
                  </div>
                ) : key === 'study' ? (
                  <div class="study">

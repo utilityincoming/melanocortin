@@ -707,7 +707,16 @@ try {
   const crossResult = cross.locator('[role=status]');
   const crossProfile = cross.locator('[data-ligand]:visible');
   await cross.locator('.controls').waitFor();
-  assert.equal(await page.locator('.reading-nav').count(),0);
+  const gaps = cross.locator('#evidence-gaps');
+  assert.equal(await gaps.locator('tbody td').count(),40);
+  assert.equal(await gaps.locator('td[data-panel=true]').count(),12);
+  assert.equal(await gaps.locator('td[data-assay=true]').count(),23);
+  await gaps.locator('[value="no-pdb"]').check();
+  await gaps.locator('a[href*="ligand=shu9119&a=MC3R"]').click();
+  await cross.locator('[data-ligand="shu9119"]:visible').waitFor();
+  assert.equal(await cross.locator('[name=a]').inputValue(),'MC3R');
+  await open('/selectivity/structures');
+  await cross.locator('.controls').waitFor();
   assert.equal(await crossProfile.locator('.line').count(),5);
   assert.match(await crossResult.innerText(),/MC4R Kᵢ is 6\.77× the MC1R Kᵢ/);
   assert.equal(await cross.locator('.pair').getAttribute('href'),'/structures?pair=mc1r,7f53&site=his264#structure-explorer');

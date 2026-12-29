@@ -79,7 +79,7 @@ const unique = (items:string[])=>[...new Set(items)];
         <div>
           <a href={r.record}>PDB {r.pdb}</a>
           <span class="revision">v{versions[r.pdb].version} · {versions[r.pdb].revision}</span>
-          <span><a href={r.viewer} aria-label={'View '+r.pdb+' in 3D at RCSB'}>View in 3D ↗</a></span>
+          <span><a href={r.viewer} aria-label={'View in 3D ↗ · '+r.pdb+' at RCSB'}>View in 3D ↗</a></span>
         </div>
         <div>
           {r.paper.pmid ? <>
@@ -112,6 +112,7 @@ const unique = (items:string[])=>[...new Set(items)];
   .summary { display:flex; justify-content:space-between; gap:.6rem; align-items:center; font-size:.86rem; }
   button { cursor:pointer; text-decoration:underline; color:var(--accent-strong); padding:.4rem 0; flex-shrink:0; }
   .complex-row:not([hidden]) { display:grid; grid-template-columns:1.3fr .85fr 1fr 1.25fr; gap:.6rem; padding:.9rem .15rem; border-bottom:1px solid var(--border); }
+  .complex-row a { display:inline-block; min-height:24px; }
   .complex-row span { display:block; font-size:.86rem; margin-top:.15rem; }
   .complex-row:hover { background:var(--accent-soft); }
   @media(max-width:42rem) {
