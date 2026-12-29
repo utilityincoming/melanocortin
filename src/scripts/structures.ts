@@ -8,6 +8,8 @@ type Fit = {
 };
 const fit: Fit = JSON.parse(root.dataset.fit!);
 const position = root.querySelector<HTMLSelectElement>('.position')!;
+const motif = root.querySelector<HTMLSelectElement>('.motif')!;
+const cores: Record<string,string[]> = JSON.parse(root.dataset.motifs!);
 let yaw = 0, pitch = 0, pocket = false;
 // Resolve only known atlas entries. Invalid pairs keep both default models.
 const params = new URLSearchParams(location.search);
@@ -19,11 +21,21 @@ if (requested?.length === 2 && requested[0] !== requested[1]) {
     pickers.forEach((picker,i) => { picker.value = matches[i]!.value; });
     const site = Array.from(position.options).find(o => o.dataset.site === params.get('site'));
     if (site) { position.value = site.value; pocket = true; }
+    else {
+      motif.value = params.get('motif') ?? '';
+      if (motif.value) pocket = true;
+    }
   }
 }
 const panels: Array<(clear:boolean)=>void> = [];
 function refresh(clear = false) { panels.forEach(render=>render(clear)); }
+motif.onchange = () => {
+  position.value = '';
+  if (motif.value) pocket = true;
+  refresh(true);
+};
 position.onchange = () => {
+  motif.value = '';
   if (position.value) pocket = true;
   refresh(true);
 };
@@ -101,6 +113,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     if (clear) { selected = undefined; residue.value = ''; }
     details.hidden = !model;
     marker.textContent = '';
+    if (model && motif.value) residue.value = cores[model.id][Number(motif.value)-1];
     if (model && residue.value) {
       const hits = model.receptor.filter(p=>p[4] === residue.value);
       marker.textContent = residue.value + (hits.length
@@ -115,6 +128,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     update();
   });
   residue.onchange = () => {
+    motif.value = '';
     if (position.value) {
       const value = residue.value;
       position.value = '';
@@ -127,7 +141,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     refresh();
   };
   reset.onclick = () => {
-    yaw = pitch = 0; pocket = false; position.value = ''; refresh(true);
+    yaw = pitch = 0; pocket = false; motif.value = ''; position.value = ''; refresh(true);
   };
   zoom.onclick = () => { pocket = !pocket; refresh(); };
   canvas.onkeydown = e => {
@@ -185,6 +199,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         button.dataset.partner = point[4]!;
         button.textContent = point[3] + ' ↔ ' + point[4] + ' · ' + point[5]!.toFixed(1) + ' Å';
         button.onclick = () => {
+          motif.value = '';
           const next = selected === point ? undefined : point;
           if (position.value) { position.value = ''; refresh(true); }
           residue.value = '';

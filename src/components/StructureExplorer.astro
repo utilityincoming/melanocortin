@@ -1,4 +1,5 @@
 ---
+import { motifs, motifLabels } from '../data/peptide-motifs';
 import { receptorFit } from '../lib/receptor-fit.mjs';
 import { structureModels as entries } from '../data/structure-models';
 const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
@@ -6,9 +7,18 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
 <noscript>Use the PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
-<div data-module="structures" data-fit={JSON.stringify(fit.view)} hidden>
+<div data-module="structures" data-motifs={JSON.stringify(motifLabels)} data-fit={JSON.stringify(fit.view)} hidden>
   <p>Switch either complex to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
+  <label>Compare the peptide core in both views
+    <select class="motif">
+      <option value="">No shared peptide marker</option>
+      <option value="1">1 · His</option>
+      <option value="2">2 · Phe, D-Phe or D-2-Nal</option>
+      <option value="3">3 · Arg</option>
+      <option value="4">4 · Trp</option>
+    </select>
+  </label>
   <label>Mark a conserved position by MC4R numbering
     <select class="position">
       <option value="">No marker</option>
@@ -42,6 +52,30 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   </div>
   <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
   <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
+</div>
+<h3 id="pharmacophore">Peptide pharmacophore explorer</h3>
+<p>The four positions line up even when the peptide numbering differs.
+  His, Arg and Trp occupy the same positions in all ten models.
+  The second position contains phenylalanine (PHE),{' '}
+  <a href="https://www.rcsb.org/ligand/DPN">D-phenylalanine (DPN)</a> or{' '}
+  <a href="https://www.rcsb.org/ligand/4J2">D-2-naphthylalanine (4J2)</a>.</p>
+<p>Compare the second position at MC4R in{' '}
+  <a href="/structures?pair=7f53,7f54&motif=2#structure-explorer">α-MSH and afamelanotide</a>{' '}
+  or <a href="/structures?pair=7f55,6w25&motif=2#structure-explorer">bremelanotide and SHU9119</a>.
+  The traces show alpha carbons. They cannot show side-chain shape or stereochemistry.</p>
+<p>Each cell gives the deposited residue label and, below it, the number of receptor residues
+  assigned to that peptide residue as their nearest partner within 4 Å.
+  Counts depend on the model and do not measure binding strength.</p>
+<div class="core" role="region" aria-label="Peptide core across the ten structures" tabindex="0">
+  <table>
+    <caption>Four positions in the bound peptide</caption>
+    <thead><tr><th scope="col">Complex</th>{['His','Variant','Arg','Trp'].map((label,i)=>
+      <th scope="col">{i+1}<span>{label}</span></th>)}</tr></thead>
+    <tbody>{motifs.map(m=><tr>
+      <th scope="row"><a href={m.ligandPath}>{m.ligand}</a><span>{m.id} · <a href={m.record}>{m.pdb}</a></span></th>
+      {m.core.map(p=><td>{p.label}<span>{p.count}</span></td>)}
+    </tr>)}</tbody>
+  </table>
 </div>
 <h3 id="conserved-pocket">Conserved pocket positions</h3>
 <p>Each row shows the same amino acid at a corresponding position in all ten models.
@@ -87,6 +121,18 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     Markers sit on alpha carbons. A short distance alone cannot establish a bond, affinity or selectivity.</p>
 </details>
 <style>
+  .motif { margin:.35rem 0 .85rem; }
+  .core { overflow-x:auto; margin:1rem 0 1.75rem; }
+  .core table { width:100%; font-size:.86rem; font-variant-numeric:tabular-nums; }
+  .core caption { text-align:left; font-weight:600; padding:.5rem 0; }
+  .core :is(td,th) { white-space:nowrap; text-align:center; padding:.55rem .25rem; border-bottom:1px solid var(--border); }
+  .core th:first-child { text-align:left; }
+  .core span { display:block; font-size:.8rem; font-weight:400; }
+  .core tr > :nth-child(3) { background:var(--accent-soft); font-weight:650; }
+  @media(max-width:480px) {
+    .core table,.core span { font-size:.74rem; }
+    .core :is(td,th) { padding:.5rem .14rem; }
+  }
   .position { margin:.35rem 0 1rem; }
   .marker { font-weight:600; font-size:.85rem; }
   .matrix { overflow-x:auto; margin-bottom:1rem; }
