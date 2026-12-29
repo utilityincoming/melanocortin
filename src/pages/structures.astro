@@ -95,17 +95,18 @@ const faqs = [
     these pockets will very nearly fit the other four.
   </p>
 
-  <h2 id="receptor-structures">Nine structures across five human receptors</h2>
-  <p>Each entry shows a human receptor bound to an agonist and coupled to Gs.
+  <h2 id="receptor-structures">Ten structures across five human receptors</h2>
+  <p>Nine cryo-EM structures show agonist-bound receptors coupled to Gs.
+    The X-ray structure 6W25 shows inactive MC4R with the antagonist SHU9119.<Cite n={1} />
     Open a PDB record for its experimental methods or rotate the complex in
-    the RCSB 3D viewer. Resolution describes the cryo-EM map.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
+    the RCSB 3D viewer. Resolutions refer to the individual experiments.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
   <div class="complex-list">
     {complexes.map(r => (
       <div class="complex-row">
         <a href={'/receptors/' + r.slug}><strong>{r.id}</strong></a>
         <span><a href={r.ligandPath}>{r.ligand}</a>{r.id === 'MC2R' && ' + MRAP1'}</span>
         <span><a href={r.record}>PDB {r.pdb}</a> · {r.resolution} Å</span>
-        <a href={r.viewer} aria-label={'Explore ' + r.id + ' in 3D at RCSB'}>View in 3D ↗</a>
+        <a href={r.viewer} aria-label={'Explore ' + r.id + ' with ' + r.ligand + ' in 3D at RCSB'}>View in 3D ↗</a>
       </div>
     ))}
   </div>
@@ -116,6 +117,14 @@ const faqs = [
   <p>Compare <a href="/structures?pair=7f4f,7f54&site=his264#structure-explorer">afamelanotide at MC1R and MC4R</a>{' '}
     or hold MC4R constant and compare{' '}
     <a href="/structures?pair=7f55,7f53&site=his264#structure-explorer">bremelanotide with α-MSH</a>.</p>
+
+  <h3 id="mc4r-states">Active and inactive MC4R</h3>
+  <p><a href="/structures?pair=6w25,7f53&site=his264#structure-explorer">Compare SHU9119 with α-MSH at HIS 264</a>.
+    In both models, tryptophan is the nearest peptide residue at this position.
+    Then switch to <a href="/structures?pair=6w25,7f53&site=phe261#structure-explorer">PHE 261</a>.
+    Only the SHU9119 model has a peptide atom within 4 Å there.</p>
+  <p>The two structures capture different receptor states, constructs and experimental conditions.
+    These distances alone cannot explain why one ligand activates MC4R and the other blocks it.<Cite n={1} /><Cite n={5} /></p>
 
   <StructureExplorer />
 

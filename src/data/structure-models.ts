@@ -17,4 +17,5 @@ export const structureModels = [
   complex('MC4R', '7F54', 'Afamelanotide', '/afamelanotide#binding-pocket', '3.00'),
   complex('MC4R', '7F55', 'Bremelanotide', '/bremelanotide#binding-pocket', '3.10'),
   complex('MC4R', '7F53', 'α-MSH', '/alpha-msh#binding-pocket', '3.00'),
+  complex('MC4R', '6W25', 'SHU9119', '/shu9119#binding-pocket', '2.75'),
 ];

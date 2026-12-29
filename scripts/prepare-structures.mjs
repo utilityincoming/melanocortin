@@ -28,7 +28,8 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   // The 6W25 receptor has a glycogen synthase insertion. Keep MC4R spans only.
   const spans = pdb.split('\n').filter(l => l.startsWith('DBREF ') && l.includes('P32245'))
     .map(l => [Number(l.slice(14,18)), Number(l.slice(20,24))]);
-  if (id === '6W25') console.log(pdb.split('\n').filter(l => /^(DBREF|SEQADV)/.test(l)).slice(0,14).join('\n'));
+  if (id === '6W25' && JSON.stringify(spans) !== '[[16,222],[236,320]]')
+    throw Error('Review 6W25 fusion boundaries');
   const chains = { [protein]: new Map(), [peptide]: new Map() };
   for (const line of pdb.split('\n')) {
     if (line.startsWith('ENDMDL')) break;

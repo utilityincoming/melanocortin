@@ -134,6 +134,7 @@ try {
   for (const [slug, pair, left, right, label, records] of [
     ['alpha-msh','mc1r,mc5r','7F4D','8INR','HIS 260',3],
     ['afamelanotide','mc1r,mc4r','7F4F','7F54','HIS 260',2],
+    ['shu9119',null,'6W25','7F53','HIS 264',1],
     ['bremelanotide',null,'7F55','7F53','HIS 264',1],
     ['acth','mc2r,mc1r','8GY7','7F4D','HIS 238',1],
     ['gamma-msh','mc3r,mc4r','8IOC','7PIU','HIS 261',1],
@@ -151,6 +152,12 @@ try {
     assert.ok((await views.first().locator('.marker').innerText()).startsWith(label));
     assert.equal(await views.last().locator('.actions button').first().getAttribute('aria-pressed'), 'true');
   }
+  await open('/structures?pair=6w25,7f53&site=phe261#structure-explorer');
+  await page.locator('.model small').filter({ hasText: '6W25 · inactive' }).waitFor();
+  await page.locator('.model small').filter({ hasText: '7F53 · active' }).waitFor();
+  const stateLabels = await page.locator('.model .marker').allTextContents();
+  assert.match(stateLabels[0], /PHE 261 · within 4 Å of 4J2 4/);
+  assert.match(stateLabels[1], /PHE 261 · outside/);
   await open('/structures?pair=mc2r,unknown&site=his264#structure-explorer');
   await page.locator('.model small').filter({ hasText: '7F4D' }).waitFor();
   assert.equal(await page.locator('[data-module="structures"] .position').inputValue(), '');
@@ -160,15 +167,15 @@ try {
   await models.last().locator('small').filter({ hasText: '8INR' }).waitFor();
   await model.locator('small').filter({ hasText: '7F4D' }).waitFor();
   const positions = page.locator('[data-module="structures"] .position');
-  await positions.selectOption({ label: 'PHE 51 · 5 of 9 contacts' });
+  await positions.selectOption({ label: 'PHE 51 · 5 of 10 contacts' });
   assert.match(await model.locator('.marker').innerText(), /PHE 45 · within/);
   assert.match(await models.last().locator('.marker').innerText(), /PHE 43 · outside/);
   await model.getByText('Reset', { exact: true }).click();
-  assert.equal(await page.locator('.matrix tbody td strong').count(), 35);
+  assert.equal(await page.locator('.matrix tbody td strong').count(), 38);
   assert.match(await page.locator('.matrix tbody tr').nth(1).locator('td').nth(3).innerText(), /DPN 5/);
   const peer = models.last().locator('canvas');
   const originalPeer = await peer.evaluate(el => el.toDataURL());
-  for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53']) {
+  for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53','6W25']) {
     await model.locator(':scope > select').selectOption(id);
     await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
     assert.ok(await model.locator('li button').count() > 0);
@@ -916,7 +923,7 @@ try {
   for (const selector of ['#receptor-guide .complex', '.complex-list .complex-row']) {
     if (selector.startsWith('.complex-list')) await plain.goto(new URL('/structures#receptor-structures', base).href);
     assert.deepEqual(await plain.locator(selector + ' a[href*="/3d-view/"]').evaluateAll(links =>
-      links.map(link => link.href.split('/').pop())), selector.startsWith('.complex-list') ? [...complexes, '7F4F','7F54','7F55','7F53'] : complexes);
+      links.map(link => link.href.split('/').pop())), selector.startsWith('.complex-list') ? [...complexes, '7F4F','7F54','7F55','7F53','6W25'] : complexes);
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await plain.goto(new URL('/receptors#receptor-guide', base).href);

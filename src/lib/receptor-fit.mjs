@@ -72,7 +72,13 @@ function align(models) {
 export function receptorFit(ids) {
   const models = ids.map(id=>JSON.parse(readFileSync('public/structures-data/'+id+'.json','utf8')));
   const { columns, pocket, rms, transforms, project } = align(models);
-  if (columns.length < 50 || !rms.every(n=>n<2) || !pocket.length)
+  // The inactive crystal has a distinct whole-receptor geometry. Pin its
+  // observed fit separately and keep the same 3 Å per-site pocket filter.
+  const inactive = ids.indexOf('6W25');
+  if (inactive >= 0 && (columns.length !== 69 || Math.abs(rms[inactive]-2.98536) > .001 ||
+      pocket.length !== 5 || !pocket.every(row=>row[inactive][3] === row[ids.indexOf('7PIU')][3])))
+    throw Error('Review inactive MC4R fit and pocket numbering');
+  if (columns.length < 50 || !rms.every((n,k)=>Number.isFinite(n) && (k===inactive || n<2)) || !pocket.length)
     throw Error('Review receptor correspondence and fit before publication');
   const frame = points => {
     const origin = center(points);
