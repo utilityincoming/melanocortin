@@ -4,7 +4,8 @@ import { gunzipSync } from 'node:zlib';
 
 const dir = 'public/structures-data';
 await mkdir(dir, { recursive: true });
-for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L' })) {
+for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L' })) {
+  if (process.argv.length > 2 && !process.argv.slice(2).includes(id)) continue;
   let pdb;
   for (const url of [
     'https://files.rcsb.org/download/' + id + '.pdb',
