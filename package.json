@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/prepare-structures.mjs 7F4F 7F54 7F55 7F53 && astro build",
+    "build": "astro build",
     "postbuild": "node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/audit-site.mjs",
     "check:head": "node scripts/check-head.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",

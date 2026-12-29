@@ -11,9 +11,7 @@ import ReceptorFold from '../components/fig/ReceptorFold.astro';
 import CalciumPocket from '../components/fig/CalciumPocket.astro';
 import ActivationSwitch from '../components/fig/ActivationSwitch.astro';
 
-import { receptors } from '../data/receptors';
-import { atlasEntry } from '../data/receptor-atlas';
-const complexes = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+import { structureModels as complexes } from '../data/structure-models';
 
 const faqs = [
   {
@@ -97,7 +95,7 @@ const faqs = [
     these pockets will very nearly fit the other four.
   </p>
 
-  <h2 id="receptor-structures">Five human receptor structures</h2>
+  <h2 id="receptor-structures">Nine structures across five human receptors</h2>
   <p>Each entry shows a human receptor bound to an agonist and coupled to Gs.
     Open a PDB record for its experimental methods or rotate the complex in
     the RCSB 3D viewer. Resolution describes the cryo-EM map.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
@@ -114,6 +112,10 @@ const faqs = [
   <p>MC1R and MC5R both appear here with α-MSH. Compare their{' '}
     <a href="/receptors?pair=mc1r,mc5r#receptor-guide">signaling, assay records and evidence</a>{' '}
     to see how their biological roles differ.</p>
+
+  <p>Compare <a href="/structures?pair=7f4f,7f54&site=his264#structure-explorer">afamelanotide at MC1R and MC4R</a>{' '}
+    or hold MC4R constant and compare{' '}
+    <a href="/structures?pair=7f55,7f53&site=his264#structure-explorer">bremelanotide with α-MSH</a>.</p>
 
   <StructureExplorer />
 
