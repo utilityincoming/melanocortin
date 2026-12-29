@@ -10,10 +10,11 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import { lastmod } from '../lib/pagedates.mjs';
 import { cited } from '../data/citations';
 
+import { regions } from '../data/pomc-sequence';
 const sequences = [
-  { name: 'Pituitary ACTH', length: 39 },
+  { name: 'Pituitary ACTH', length: regions.acth.letters.length },
   { name: 'Cosyntropin', length: 24 },
-  { name: 'α-MSH', length: 13 },
+  { name: 'α-MSH', length: regions['a-msh'].letters.length },
 ];
 const faqs = [
   {
@@ -74,7 +75,7 @@ const faqs = [
 
   <h2 id="section-one-precursor-a-specialized-product">Which parts of ACTH do other peptides share?</h2>
   <p>The anterior pituitary produces ACTH by cutting a larger protein called{' '}
-    <a href="/pomc">proopiomelanocortin (POMC)</a>.<Cite n={1} />{' '}
+    <a href="/pomc#peptide-acth">proopiomelanocortin (POMC)</a>.<Cite n={1} />{' '}
     In tissues that process ACTH further, the first 13 amino acids can give
     rise to <a href="/alpha-msh">α-MSH</a> after chemical modifications.<Cite n={3} /></p>
   <figure id="acth-sequences">
@@ -83,7 +84,7 @@ const faqs = [
       <div class="sequence">
         <strong>{name}</strong><span>{length} amino acids</span>
         <svg viewBox="0 0 390 15" aria-hidden="true">
-          {Array.from({ length: 39 }, (_, index) => (
+          {Array.from({ length: regions.acth.letters.length }, (_, index) => (
             <rect x={index * 10} width="8" height="15" rx="1"
               fill={index < length ? 'var(--accent-strong)' : 'var(--border)'} />
           ))}

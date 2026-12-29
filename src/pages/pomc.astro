@@ -10,11 +10,30 @@ import PomcTree from '../components/PomcTree.astro';
 import PomcOverview from '../components/PomcOverview.astro';
 import { POMC_TREE, TISSUES, CLASS_LABEL, type PomcNode } from '../data/pomc';
 
+import { precursor, regions, regionFor } from '../data/pomc-sequence';
+import { lastmod } from '../lib/pagedates.mjs';
+
+const evidence = new Map([
+  ['g-msh', ['Mouse blood pressure data', '/gamma-msh#gamma-results']],
+  ['acth', ['Adrenal testing', '/acth#adrenal-testing']],
+  ['a-msh', ['Human receptor binding', '/alpha-msh#alpha-binding']],
+  ['b-msh', ['Human genetic study', '/beta-msh#beta-genetics']],
+]);
+const alignment = [
+  ['γ1-MSH', regions['g-msh'], '/gamma-msh#gamma-forms'],
+  ['ACTH', regions.acth, '/acth#acth-sequences'],
+  ['α-MSH', regions['a-msh'], '/alpha-msh#alpha-sequence'],
+  ['β-MSH', regions['b-msh'], '/beta-msh#beta-sequence'],
+] as const;
+
 function paths(node: PomcNode, parents: PomcNode[] = []): PomcNode[][] {
   const path = [...parents, node];
   return [path, ...(node.children ?? []).flatMap(child => paths(child, path))];
 }
-const routes = paths(POMC_TREE).map(path => ({ path, node: path[path.length - 1] }));
+const routes = paths(POMC_TREE).map(path => {
+  const node = path[path.length - 1];
+  return { path, node, region: regionFor(node.id), study: evidence.get(node.id) };
+});
 
 const faqs = [
   {
@@ -37,12 +56,12 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="POMC cleavage tree | ACTH, MSH and β-endorphin"
+  title="POMC Molecular Atlas | Cleavage Tree and Peptide Sequences"
   description="Trace how different tissues process proopiomelanocortin (POMC) into ACTH, α-MSH, β-MSH, γ-MSH and β-endorphin in an interactive cleavage tree."
   pageType="article"
-  headline="The POMC cleavage tree"
+  headline="POMC molecular atlas"
   about={[
-    { name: 'Pro-opiomelanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Proopiomelanocortin'] },
+    { name: 'Pro-opiomelanocortin', type: 'MedicalEntity', sameAs: ['https://www.uniprot.org/uniprotkb/P01189/entry'] },
     { name: 'Melanocortin', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
   ]}
 >
@@ -50,17 +69,17 @@ const faqs = [
     <div>
       <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Hormone processing</p>
       <h1 class="mt-3 text-balance font-serif pillar-title font-semibold tracking-tight">
-        The POMC cleavage tree
+        POMC molecular atlas
       </h1>
       <p class="page-lede">
         Proopiomelanocortin (POMC) is a precursor protein that yields different peptide hormones according to the enzymes present in each tissue. PC1/3 releases ACTH and β-lipotropin. Where PC2 is present, further
         processing yields products including <a href="/alpha-msh">α-MSH</a> and β-endorphin.
       </p>
-      <Byline title="The POMC cleavage tree" updated="2026" visualization />
+      <Byline title="POMC molecular atlas" updated={lastmod(Astro.url.pathname) ?? '2026'} visualization />
     </div>
     <div class="pillar-visual">
       <PomcOverview />
-      <p class="mt-4 text-center text-sm"><a class="quiet" href="#tissue-controls">Choose a tissue</a></p>
+      <p class="mt-4 text-center text-sm"><a class="quiet" href="#tissue-controls">Choose a tissue</a> · <a class="quiet" href="#sequence-atlas">Compare sequences</a></p>
     </div>
   </header>
 
@@ -72,6 +91,10 @@ const faqs = [
     ]} />
     <section id="tissue-controls" aria-label="POMC processing pathways">
       <h2 class="mb-4 font-serif text-2xl font-semibold">Trace a peptide</h2>
+      <p class="atlas-note">Choose a tissue, then select a branch to see its position in human POMC.
+        Numbers count from the first amino acid of the full{' '}
+        <a href="https://www.uniprot.org/uniprotkb/P01189/entry#ptm_processing">UniProt P01189 sequence</a>.
+        The bars show sequence length and location. They do not measure hormone levels.</p>
       <div id="tissue-toggle" role="group" aria-label="Choose a tissue">
         {TISSUES.map(t => (
           <button type="button" class="tissue-btn" data-tissue={t.id} data-view-param="tissue"
@@ -89,11 +112,23 @@ const faqs = [
           <PomcTree nodes={[POMC_TREE]} />
         </div>
         <div id="pomc-detail" data-module="pomc" tabindex="-1">
-          {routes.map(({path,node}) => (
+          {routes.map(({path,node,region,study}) => (
             <article id={`peptide-${node.id}`} data-route={node.id} data-active={node.id === 'a-msh' || undefined} data-path={path.map(n => n.id).join(' ')}>
               <div class="kind">{CLASS_LABEL[node.nodeClass]}</div>
               <h3>{node.name}</h3>
               <div class="alias">{node.aka}</div>
+              <div class="segment">
+                <div>{region.form ?? node.name} · {region.start}–{region.end} · {region.letters.length} residues</div>
+                <svg width="100%" height="12" viewBox="0 0 267 12" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width={precursor.length} height="12" fill="var(--border)" />
+                  <rect x={region.start - 1} width={region.letters.length} height="12" fill="var(--accent-strong)" />
+                </svg>
+                <details>
+                  <summary>View amino acid sequence</summary>
+                  <code>{region.letters}</code>{' '}
+                  <a href="#sequence-atlas">Compare melanocortins</a>
+                </details>
+              </div>
               <ol class="steps" aria-label="Processing path">
                 {path.map(n => <li>
                   <a href={`#peptide-${n.id}`}>{n.name}</a>
@@ -105,6 +140,7 @@ const faqs = [
               {node.signals?.map(signal => (
                 <p class="signal"><a href={`/explorer#pair-${node.id}-${signal.receptor}`}>{signal.receptor}</a> · {signal.effect}<Cite n={signal.ref} /></p>
               ))}
+              {study && <a class="record quiet" href={study[1]}>{study[0]} →</a>}
               {node.children && <div class="products">
                 <span>Further processing</span>
                 {node.children.map(child => <a class="quiet" href={`#peptide-${child.id}`}>{child.name} →</a>)}
@@ -116,6 +152,31 @@ const faqs = [
         </div>
       </div>
       <p id="pomc-status" class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section id="sequence-atlas" aria-labelledby="atlas-heading">
+      <h2 class="font-serif text-2xl font-semibold" id="atlas-heading">One shared sequence, four melanocortins</h2>
+      <p>Each row aligns the same four amino acids,{' '}
+        <a href="/glossary#his-phe-arg-trp">His–Phe–Arg–Trp (HFRW)</a>.
+        ACTH and α-MSH share a starting position. The γ and β forms come
+        from different parts of the precursor.<Cite n={1} /></p>
+      <figure>
+        <figcaption>Human POMC · Residue positions and one-letter sequences</figcaption>
+        {alignment.map(([label, part, href]) => {
+          const [before, after] = part.letters.split('HFRW');
+          return (
+            <div class="alignment">
+              <div class="identity"><a href={href}>{label}</a> <span>{part.start}–{part.end}</span></div>
+              <code><span>{before}</span><mark>HFRW</mark><span>{after}</span></code>
+            </div>
+          );
+        })}
+      </figure>
+      <p>The letters show the inherited sequence before chemical modifications.
+        The γ row shows γ1-MSH. <a href="/gamma-msh#gamma-forms">γ2-MSH</a>{' '}
+        includes one more glycine. The <a href="#section-the-finishing-touches">ends of α-MSH</a>{' '}
+        also change during processing.<Cite n={2} /></p>
+      <p class="atlas-note">Sequence source · <a href="https://rest.uniprot.org/uniprotkb/P01189.fasta">Human POMC, version 2 (FASTA)</a></p>
     </section>
 
     <div class="prose-body mt-16">
@@ -148,7 +209,7 @@ const faqs = [
       </p>
     </div>
 
-    <FAQ items={faqs} />
+    <FAQ heading="Frequently asked questions" items={faqs} />
 
     <References />
 
@@ -157,6 +218,24 @@ const faqs = [
   </section>
 </BaseLayout>
 <style>
+  .atlas-note { margin: .7rem 0 1rem; color:var(--text-muted); font-size:.91rem; }
+  .atlas-note a, #sequence-atlas a, .segment a { color:var(--accent-strong); text-decoration:underline; text-underline-offset:.18em; }
+  .segment { margin-top:.9rem; font-size:.88rem; font-variant-numeric:tabular-nums; }
+  .segment svg { display:block; margin:.45rem 0; }
+  .segment summary { cursor:pointer; font-weight:600; }
+  .segment code { display:block; overflow-wrap:anywhere; white-space:normal; margin:.5rem 0; font: .9rem/1.6 var(--font-mono); }
+  #sequence-atlas { margin-top:3rem; }
+  #sequence-atlas p { margin-top:.85rem; line-height:1.65; }
+  #sequence-atlas figure { margin:1.3rem 0; }
+  #sequence-atlas figcaption { font-size:.9rem; background:var(--accent-soft); padding:.75rem; font-weight:600; }
+  .alignment { display:grid; grid-template-columns:10rem minmax(0,1fr); align-items:baseline; gap:.45rem; padding:1rem 0; border-bottom:1px solid var(--border); }
+  .identity { display:flex; justify-content:space-between; gap:.5rem; font-size:.93rem; font-variant-numeric:tabular-nums; }
+  .alignment code { display:grid; grid-template-columns:8ch 4ch minmax(0,1fr); font:1rem/1.6 var(--font-mono); }
+  .alignment code span:first-child { text-align:right; }
+  .alignment code span:last-child { overflow-wrap:anywhere; }
+  .alignment mark { background:var(--accent-soft); color:var(--accent-strong); font-weight:700; }
+  @media (max-width:43rem) { .alignment { grid-template-columns:1fr; } }
+
   #tissue-controls { margin-inline:calc((100% - min(100vw - 3rem, 61rem)) / 2); }
   #tissue-toggle { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
   .tissue-btn { border:1px solid var(--ui-line); padding:.75rem; text-align:left; font-weight:600; cursor:pointer; border-radius:.3rem; }
