@@ -1,4 +1,6 @@
 ---
+import { bindingLinks } from '../data/structure-selectivity';
+const assays = new Map(bindingLinks.flatMap(link=>link.records.map(r=>[r.pdb,link] as const)));
 import provenance from '../data/structure-provenance.json';
 import { evidence, explorerModels } from '../data/structure-evidence';
 import { paperCount, missingCount } from '../lib/structure-exports';
@@ -66,14 +68,22 @@ const unique = (items:string[])=>[...new Set(items)];
       Paper counts use distinct primary PMIDs. For entries without a PMID, the name is the first listed citation author. A revision may affect metadata alone.
       The atlas covers selected structures, and new entries require review.</p>
   </details>
+  <p>Binding links open separate assays for the same ligand and receptor subtype.
+    Check the species and assay notes before comparing values. The paper in each row describes the structure.</p>
   <div class="complex-list">
-    {evidence.map(r=>(
+    {evidence.map(r=>{
+      const assay = assays.get(r.pdb);
+      return (
       <div class="complex-row" data-pdb={r.pdb} data-search={r.search} data-receptor={r.id} data-method={r.method}
         data-category={r.category} data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
           <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
           <span class="revision">{r.category===r.ligand?'':r.category}{explorerModels.some(m=>m.pdb===r.pdb) && ' · Local 3D'}</span>
+          {assay && <span class="assay">
+            <a href={assay.href}>Binding · {assay.value}</a>
+            <span>{assay.species}{r.pdb==='8GY7' && ' in assay · Human MC2R in structure'}</span>
+          </span>}
         </div>
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
@@ -90,7 +100,7 @@ const unique = (items:string[])=>[...new Set(items)];
           </> : <>{r.paper.author}<span>No PMID listed</span></>}
         </div>
       </div>
-    ))}
+    )})}
   </div>
 </div>
 <style>

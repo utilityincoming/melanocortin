@@ -1,13 +1,11 @@
 ---
 import { comparisons } from '../data/structure-selectivity';
 import { receptorIds } from '../data/ligands';
-import { evidence } from '../data/structure-evidence';
 
 const grid = comparisons.map(group=>({
   ...group,
   cells:group.rows.map(row=>{
-    const records = evidence.filter(r=>r.id===row.rid && r.ligand===group.name);
-    const structure = records.length>0;
+    const structure = row.records.length>0;
     const binding = Boolean(row.record);
     const matched = row.ki!==undefined;
     const label = structure ? binding ? 'Both' : 'PDB' : binding ? 'Assay' : '—';
