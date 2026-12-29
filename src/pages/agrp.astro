@@ -7,10 +7,19 @@ import FAQ from '../components/FAQ.astro';
 import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+
+// Approximate first-meal latencies in the double-knockout groups, Krashes et al., Fig. 3C.
+const feeding = [
+  { signal: 'GABA', disrupted: 'NPY and MC4R', minutes: 15 },
+  { signal: 'NPY', disrupted: 'GABA release and MC4R', minutes: 15 },
+  { signal: 'AgRP through MC4R', disrupted: 'GABA release and NPY', minutes: 120 },
+];
+
 const faqs = [
   {
     q: 'What is AgRP?',
-    a: 'Agouti-related peptide (AgRP) is the body’s built-in hunger signal. It is made by a specific set of neurons in the hypothalamus and works by blocking the melanocortin "I am full" signal at the MC4R and MC3R receptors, tilting the balance toward eating.',
+    a: 'Agouti-related peptide is one of several signals released by neurons in the hypothalamus. It can oppose the actions of melanocortins at MC3R and MC4R.',
   },
   {
     q: 'How does AgRP differ from α-MSH?',
@@ -22,7 +31,7 @@ const faqs = [
   },
   {
     q: 'Is AgRP related to the agouti coat-color protein?',
-    a: 'They are cousins, not the same molecule. AgRP (agouti-related peptide) works in the brain on appetite receptors MC3R and MC4R. The original agouti protein (ASIP) works in the skin on the pigment receptor MC1R. Both are natural melanocortin blockers, which is why they share a name and a mechanism but not a job.',
+    a: 'AgRP and agouti signaling protein (ASIP) are related proteins. Researchers study AgRP at MC3R and MC4R in feeding circuits and ASIP at MC1R in pigment cells.',
   },
   {
     q: 'What is an AgRP antibody?',
@@ -33,33 +42,97 @@ const faqs = [
 
 <PageLayout
   title="AgRP"
-  seoTitle="AgRP antibody and agouti-related peptide: the hunger signal"
+  seoTitle="AgRP (Agouti-Related Peptide) | MC4R, Hunger and Antibodies"
   kicker="Endogenous ligand · Feeding"
-  description="Agouti-related peptide (AgRP) is a hypothalamic peptide that opposes melanocortin signaling at MC3R and MC4R and promotes feeding."
-  seoDescription="AgRP (agouti-related peptide) is the hunger peptide that blocks MC4R and drives eating — plus what an AgRP antibody is, as a research reagent."
-  updated="2026"
+  description="Agouti-related peptide (AgRP) helps regulate feeding. The neurons that release it also send two other signals, which explains why eating can begin before the peptide takes effect."
+  seoDescription="Compare AgRP, NPY and GABA in mouse feeding studies. Explore MC4R antagonism, inverse agonism and what an AgRP antibody can reveal."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Agouti-related peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-related_peptide'] },
     { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
   ]}
 >
   <PeptideGuide slot="opening-figure" id="agrp" />
-  <KeyTakeaways items={[
-    [1, 'Hypothalamic neurons produce agouti-related peptide.'],
-    [4, 'AgRP opposes melanocortin signaling at MC3R and MC4R.'],
-    [3, 'Experiments in POMC-deficient mice support an inverse agonist effect.'],
+  <KeyTakeaways heading="Peptide and neuron" items={[
+    [4, 'AgRP blocks responses to melanocortins at MC3R and MC4R.'],
+    [8, 'AgRP fragments can also lower baseline MC4R activity in receptor assays.'],
+    [7, 'In mice, rapid feeding after neuron activation depended on either GABA or neuropeptide Y.'],
   ]} />
+  <nav class="agrp-guide" aria-label="AgRP topics">
+    <a href="#agrp-timing">Feeding times</a>
+    <a href="#section-antagonist-and-inverse-agonist">MC4R signaling</a>
+    <a href="#section-what-an-agrp-antibody-is">Antibody evidence</a>
+  </nav>
 
-  <p>
-    Agouti-related peptide (AgRP) is a signal made by neurons in the arcuate
-    nucleus of the hypothalamus.<Cite n={1} /> AgRP opposes <a href="/alpha-msh">α-MSH</a> at{' '}
-    <a href="/receptors/mc3r">MC3R</a> and <a href="/receptors/mc4r">MC4R</a>.<Cite n={4} />{' '}
-    To understand its role in hunger, it helps to separate three questions.
-    Where is the peptide found? What does it do at a receptor? What happens
-    when the neurons that produce it become active?
-  </p>
+  <h2 id="section-a-dedicated-hunger-circuit">Why can feeding start before AgRP takes effect?</h2>
+  <p>Neurons in the arcuate nucleus of the hypothalamus make AgRP.<Cite n={1} />{' '}
+    They also release neuropeptide Y (NPY) and gamma-aminobutyric acid (GABA).<Cite n={2} />{' '}
+    Activating these neurons can engage all three signals at once.</p>
+  <p>Krashes and colleagues studied mice in which they disrupted two of
+    the three signaling routes at a time. They then activated the neurons
+    and timed how long it took the mice to start a sustained meal.<Cite n={7} /></p>
 
-  <h2>What an AgRP antibody is</h2>
+  <figure id="agrp-timing">
+    <figcaption>Approximate time to the first meal after neuron activation in mice</figcaption>
+    {feeding.map(row => (
+      <div class="timing-row">
+        <div class="timing-label"><strong>{row.signal}</strong> <span>About {row.minutes} min</span></div>
+        <svg width="100%" height="10" aria-hidden="true">
+          <rect width="100%" height="10" fill="var(--border)" />
+          <rect width={row.minutes / 120 * 100 + '%'} height="10" fill="var(--accent-strong)" />
+        </svg>
+        <small>Disrupted in this group · {row.disrupted}</small>
+      </div>
+    ))}
+    <p>Each row names the remaining route. The bars use the same scale from
+      zero to two hours. The researchers counted a meal when feeding continued
+      for at least three minutes.<Cite n={7} /></p>
+  </figure>
+  <details id="agrp-day">
+    <summary>What happened over 24 hours?</summary>
+    <p>When both GABA release and NPY were disrupted, mice started later but
+      reached a similar total food intake over 24 hours to the other groups
+      in the comparison. Disrupting MC4R as well removed the delayed increase
+      in feeding.<Cite n={7} /></p>
+    <p>The first meal and the total amount eaten measure different aspects of
+      feeding. These mouse experiments cannot predict when a person will feel hungry.</p>
+  </details>
+
+  <h2 id="section-antagonist-and-inverse-agonist">How can AgRP change MC4R signaling?</h2>
+  <p><a href="/alpha-msh">α-MSH</a> activates <a href="/receptors/mc4r">MC4R</a>.
+    AgRP can oppose that response at MC4R and at{' '}
+    <a href="/receptors/mc3r">MC3R</a>.<Cite n={4} /> MC4R can also signal
+    on its own. That baseline activity lets researchers distinguish two effects.<Cite n={8} /></p>
+  <table id="agrp-actions">
+    <caption>Two ways to test AgRP at MC4R</caption>
+    <thead><tr><th scope="col">Effect</th><th scope="col">What the assay compares</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Antagonism</th><td>With an agonist present, adding AgRP reduces the response compared with the agonist alone.<Cite n={4} /></td></tr>
+      <tr><th scope="row">Inverse agonism</th><td>Without an added agonist, an AgRP fragment lowers signaling below the receptor’s baseline.<Cite n={8} /></td></tr>
+    </tbody>
+  </table>
+  <p>A <a href="/selectivity/agrp">binding measurement</a> shows how a peptide
+    competes for the receptor. Researchers also need a signaling measurement
+    to show inverse agonism.<Cite n={8} /></p>
+  <details id="agrp-fragments">
+    <summary>Why does the peptide fragment matter?</summary>
+    <p>Chai and colleagues found that AgRP(87–120), a fragment spanning
+      amino acids 87 through 120, reduced baseline MC4R activity.
+      Across the molecules tested, relative binding affinity with two
+      different tracers did not predict the signaling effect.<Cite n={8} /></p>
+  </details>
+  <details id="agrp-pomc">
+    <summary>Can the feeding response prove inverse agonism?</summary>
+    <p>Tolle and Low studied mice lacking <a href="/pomc">POMC</a> peptides
+      in the brain while retaining pituitary POMC function. AgRP still
+      produced a delayed increase in food intake. Inverse agonism could
+      explain the result, but the authors also considered action at a
+      different receptor.<Cite n={3} /></p>
+    <p>Explore where the signals meet in the{' '}
+      <a href="/receptors#map-mc4r">MC4R pathway</a>.</p>
+  </details>
+
+  <h2 id="section-what-an-agrp-antibody-is">What can an AgRP antibody show?</h2>
   <p>
     An AgRP antibody targets the peptide. An MC4R antibody targets a receptor
     that can bind it. Interpreting either stain requires evidence that the
@@ -81,35 +154,7 @@ const faqs = [
     See <a href="/receptor-antibodies">how to read antibody validation evidence</a>.<Cite n={6} />
   </p>
 
-  <h2 id="section-a-dedicated-hunger-circuit">Why feeding can start before AgRP takes effect</h2>
-  <p>
-    AgRP neurons also release NPY and the neurotransmitter GABA.<Cite n={2} />{' '}
-    In a mouse study, Krashes and colleagues separated the effects of these
-    signals. Rapid feeding after neuron activation required either NPY or GABA.
-    AgRP acting through MC4R was sufficient for a slower response that lasted
-    longer.<Cite n={7} /> This timing explains why activating an AgRP neuron
-    can produce a different response from studying the peptide alone.
-  </p>
-
-  <h2>Antagonist and inverse agonist</h2>
-  <p>
-    With α-MSH present, AgRP can block its effect. Researchers call this{' '}
-    <strong>antagonism</strong>.<Cite n={4} /> MC4R also has some activity in
-    the absence of an activating ligand. In receptor assays, AgRP reduced
-    that baseline activity, a property called <strong>inverse agonism</strong>.<Cite n={8} />{' '}
-    A <a href="/selectivity/agrp">binding measurement</a> alone cannot tell
-    the two actions apart.
-  </p>
-  <p>
-    In mice lacking central POMC peptides but with pituitary function restored,
-    AgRP produced a delayed increase in food intake even without the usual
-    melanocortin signal to block. The authors considered inverse agonism one
-    explanation and action at another receptor an alternative.<Cite n={3} />{' '}
-    The <a href="/receptors#map-mc4r">MC4R pathway</a> explains how the signals
-    converge.
-  </p>
-
-  <h2>Not the same as the agouti coat protein</h2>
+  <h2 id="section-not-the-same-as-the-agouti-coat-protein">How does AgRP differ from ASIP?</h2>
   <p>
     The related proteins AgRP and <a href="/asip">ASIP</a> illustrate how
     receptor choice shapes a response. In human pigment cells, ASIP opposes
@@ -137,9 +182,27 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="agrp" />
 </PageLayout>
+
+<style>
+  .agrp-guide { display:flex; flex-wrap:wrap; gap:.55rem 1.1rem; margin:1.5rem 0; font-size:.94rem; }
+  #agrp-timing { margin:1.5rem 0; }
+  #agrp-timing figcaption, #agrp-actions caption { text-align:left; padding:.8rem; font-weight:600; background:var(--accent-soft); }
+  .timing-row { padding:.85rem 0; border-bottom:1px solid var(--border); }
+  .timing-label { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem .8rem; font-size:.95rem; font-variant-numeric:tabular-nums; }
+  .timing-row svg { display:block; margin:.45rem 0; }
+  .timing-row small { display:block; color:var(--text-muted); font-size:.88rem; }
+  #agrp-actions { width:100%; table-layout:fixed; }
+  #agrp-actions th:first-child { width:34%; vertical-align:top; }
+  details { padding:.85rem 0; border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:36rem) {
+    #agrp-actions :is(th,td) { padding:.6rem .18rem; font-size:.88rem; overflow-wrap:anywhere; }
+    #agrp-actions th:first-child { width:41%; }
+  }
+</style>

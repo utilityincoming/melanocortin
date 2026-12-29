@@ -959,6 +959,17 @@ try {
     assert.ok(await plain.locator('#' + id + '[open] p').first().isVisible());
   }
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/agrp', base).href);
+  assert.deepEqual(await plain.locator('#agrp-timing .timing-label span').allTextContents(),
+    ['About 15 min', 'About 15 min', 'About 120 min']);
+  assert.deepEqual(await plain.locator('#agrp-timing rect:last-child').evaluateAll(bars =>
+    bars.map(bar => bar.getAttribute('width'))), ['12.5%', '12.5%', '100%']);
+  assert.deepEqual(await plain.locator('#agrp-actions tbody th').allTextContents(), ['Antagonism', 'Inverse agonism']);
+  for (const id of ['agrp-day', 'agrp-fragments', 'agrp-pomc']) {
+    await plain.locator('#' + id + ' summary').click();
+    assert.ok(await plain.locator('#' + id + '[open] p').first().isVisible());
+  }
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
