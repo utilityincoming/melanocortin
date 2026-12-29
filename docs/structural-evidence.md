@@ -70,3 +70,9 @@ The static files under [/structures/](https://melanocortin.com/structures#atlas-
 The cutoff applies to unrounded non-hydrogen atom distances. The display bins use stored distances rounded to hundredths of an ångström. A false `within_4_angstrom` means no modeled partner within the cutoff. Both partner and distance are empty. These values do not estimate binding strength.
 
 Each cell links to the selected model and a second model of the same receptor. MC2R and MC5R use the unliganded companion. Only bound models enter the heatmap. Run `npm run build` to validate the 90 exported cells against the reviewed traces.
+
+## Cross-receptor selectivity
+
+The [comparison page](https://melanocortin.com/selectivity/structures) joins fingerprints to the binding matrix by curated ligand identity and receptor. Each model appears once, including both γ-MSH structures. The five receptor rows retain gaps independently for structures and assays. Links preserve the source assay species and endpoint.
+
+A pairwise ratio uses the larger Kᵢ divided by the smaller one only when the existing selectivity model recognizes a matched human point-value panel and both records have a reported nanomolar value. This comparison is specific to the selected pair. The main selectivity window still uses the two lowest values across the full panel. Structural distances do not enter either calculation.

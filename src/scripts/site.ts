@@ -16,6 +16,7 @@ import './evidence-tip';
 const modules: Record<string, () => Promise<unknown>> = {
   'binding-matrix': () => import('./binding-matrix'),
   compare: () => import('./compare'),
+  'cross-receptor': () => import('./cross-receptor'),
   conditions: () => import('./conditions'),
   directory: () => import('./directory'),
   'dose-curve': () => import('./dose-curve'),
