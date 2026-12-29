@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -65,3 +66,26 @@ assert.equal(contacts.length,90);
 assert.equal(seen.size,90);
 assert.equal(hits,59);
 console.log('Verified 59 contacts and 31 outside-cutoff comparisons.');
+
+const page = read('index.html');
+for (const [slug, count] of [['receptor-fold',3], ['calcium-binding',5], ['activation-switch',2]]) {
+  const svg = read('figures/' + slug + '.svg');
+  const text = read('figures/' + slug + '.txt');
+  assert.ok(page.includes('id="figure-' + slug + '"'));
+  for (const ext of ['svg','txt']) assert.ok(page.includes('/structures/figures/' + slug + '.' + ext));
+  assert.ok(text.includes('https://melanocortin.com/structures#figure-' + slug));
+  const pmids = [...text.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\//g)].map(m=>m[1]);
+  assert.equal(new Set(pmids).size, count);
+  for (const pmid of pmids) {
+    assert.ok(rows.some(row=>row.pmid===pmid));
+    assert.ok(svg.includes(pmid));
+  }
+  assert.equal((svg.match(/<svg\b/g) || []).length, 1);
+  assert.match(svg, /<title\b/);
+  assert.match(svg, /<desc\b/);
+  assert.doesNotMatch(svg, /var\(|@import|<script|<image|<foreignObject|\bhref=|-narrow/);
+  const png = await sharp(Buffer.from(svg)).png().toBuffer({resolveWithObject:true});
+  assert.equal(png.info.width, 1536);
+  assert.ok(png.info.height > 900);
+}
+console.log('Verified three standalone vector figures and their reference files.');

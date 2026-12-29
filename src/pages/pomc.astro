@@ -91,10 +91,7 @@ const faqs = [
     ]} />
     <section id="tissue-controls" aria-label="POMC processing pathways">
       <h2 class="mb-4 font-serif text-2xl font-semibold">Trace a peptide</h2>
-      <p class="atlas-note">Choose a tissue, then select a branch to see its position in human POMC.
-        Numbers count from the first amino acid of the full{' '}
-        <a href="https://www.uniprot.org/uniprotkb/P01189/entry#ptm_processing">UniProt P01189 sequence</a>.
-        The bars show sequence length and location. They do not measure hormone levels.</p>
+      <p class="atlas-note">Choose a tissue, then select a branch to see its position in human POMC.</p>
       <div id="tissue-toggle" role="group" aria-label="Choose a tissue">
         {TISSUES.map(t => (
           <button type="button" class="tissue-btn" data-tissue={t.id} data-view-param="tissue"
@@ -106,6 +103,9 @@ const faqs = [
       <div id="tissue-note">
         {TISSUES.map(t => <p data-context={t.id} data-active={t.id === 'brain-skin' || undefined}><strong>{t.label}.</strong>{' '}{t.note}<Cite n={1} /></p>)}
       </div>
+      <p class="atlas-note">Numbers count from the first amino acid of the full{' '}
+        <a href="https://www.uniprot.org/uniprotkb/P01189/entry#ptm_processing">UniProt P01189 sequence</a>.
+        The bars show sequence length and location. They do not measure hormone levels.</p>
       <div id="fig-pomc-cleavage">
         <div id="pomc-root" role="group" aria-label="POMC cleavage tree" aria-describedby="pomc-keys">
           <p id="pomc-keys">Select a peptide to trace its path. <span class="sr-only">Up and down move through the tree. Right moves to a product, left to its precursor.</span></p>

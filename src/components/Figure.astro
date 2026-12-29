@@ -6,11 +6,12 @@
 interface Props {
   id?: string;
   label?: string;
+  downloadSlug?: string;
   caption?: string;
   source?: string;
   sourceCount?: number;
 }
-const { id, label, caption, source, sourceCount } = Astro.props;
+const { id, label, downloadSlug, caption, source, sourceCount } = Astro.props;
 ---
 
 <figure id={id} class="cited-figure not-prose" data-labeled={label ? 'true' : undefined}>
@@ -20,6 +21,13 @@ const { id, label, caption, source, sourceCount } = Astro.props;
     <figcaption>
       {caption && <span class="fig-cap">{caption}</span>}
       {source && <span class="fig-source" data-source-count={sourceCount}>{source}</span>}
+      {downloadSlug && (
+        <div class="figure-files">
+          <a href={'/structures/figures/' + downloadSlug + '.svg'} download aria-label={'Download SVG · ' + label}>Download SVG</a>
+          <a href={'/structures/figures/' + downloadSlug + '.txt'} download aria-label={'Caption and references · ' + label}>Caption and references</a>
+          <a href={'#' + id} aria-label={'Figure link · ' + label}>Figure link</a>
+        </div>
+      )}
     </figcaption>
   )}
 </figure>
@@ -32,6 +40,8 @@ const { id, label, caption, source, sourceCount } = Astro.props;
   :global(.pillar-visual) .cited-figure {
     margin-block: 0;
   }
+  .figure-files { display:flex; flex-wrap:wrap; gap:.25rem 1.15rem; margin-top:.65rem; padding-top:.4rem; border-top:1px solid var(--border); }
+  .figure-files a { display:inline-flex; align-items:center; min-height:2.75rem; font:600 .875rem/1.4 var(--font-sans); color:var(--accent-strong); text-decoration:underline; text-underline-offset:.22em; }
   .fig-label {
     display:flex;
     gap:.8rem;
