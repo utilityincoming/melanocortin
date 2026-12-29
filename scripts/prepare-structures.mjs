@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 
 const dir = 'public/structures-data';
 await mkdir(dir, { recursive: true });
-for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L' })) {
+for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L', '6W25':'B' })) {
   if (process.argv.length > 2 && !process.argv.slice(2).includes(id)) continue;
   let pdb;
   for (const url of [
@@ -24,18 +24,26 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
     } catch (error) { console.warn(url, error.message); }
   }
   if (!pdb) throw Error('No coordinates for ' + id);
-  const chains = { R: new Map(), [peptide]: new Map() };
+  const protein = id === '6W25' ? 'A' : 'R';
+  // The 6W25 receptor has a glycogen synthase insertion. Keep MC4R spans only.
+  const spans = pdb.split('\n').filter(l => l.startsWith('DBREF ') && l.includes('P32245'))
+    .map(l => [Number(l.slice(14,18)), Number(l.slice(20,24))]);
+  if (id === '6W25' && JSON.stringify(spans) !== '[[16,222],[236,320]]')
+    throw Error('Review 6W25 fusion boundaries');
+  const chains = { [protein]: new Map(), [peptide]: new Map() };
   for (const line of pdb.split('\n')) {
     if (line.startsWith('ENDMDL')) break;
     const chain = chains[line[21]];
     if (!chain || !/^(ATOM  |HETATM)/.test(line) || !' A'.includes(line[16])) continue;
     if (['H','D'].includes(line.slice(76,78).trim())) continue;
+    const number = Number(line.slice(22,26));
+    if (id === '6W25' && line[21] === protein && !spans.some(([lo,hi]) => number >= lo && number <= hi)) continue;
     const key = line.slice(17,20).trim() + ' ' + line.slice(22,27).trim();
     if (!chain.has(key)) chain.set(key, { key, atoms: new Map() });
     chain.get(key).atoms.set(line.slice(12,16).trim(), [30,38,46].map(i => Number(line.slice(i,i+8))));
   }
   const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
-  const receptor = residues(chains.R), ligand = residues(chains[peptide]);
+  const receptor = residues(chains[protein]), ligand = residues(chains[peptide]);
   const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
   const trace = receptor.map(r => {
     let min = Infinity, nearest;

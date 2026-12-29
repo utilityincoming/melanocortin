@@ -3,7 +3,7 @@ import type { ReceptorId } from '../data/receptors';
 import { structureModels as entries } from '../data/structure-models';
 import { receptorFit } from '../lib/receptor-fit.mjs';
 
-type Choice = ReceptorId | '7F4F' | '7F54' | '7F55' | '7F53';
+type Choice = ReceptorId | '7F4F' | '7F54' | '7F55' | '7F53' | '6W25';
 interface Props { pair: [Choice, Choice] }
 const { pair } = Astro.props;
 const [first, second] = pair.map(id => entries.find(r => r.key === id.toLowerCase())!);
