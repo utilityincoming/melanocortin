@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: 'What is biased agonism at the melanocortin receptors?',
-    a: 'A biased agonist preferentially drives some of a receptor’s downstream routes over others — Gs and cyclic AMP, Gq/11, or direct coupling to an ion channel — rather than switching them all on together. Setmelanotide, for instance, leans toward the Gq/11 route at MC4R, and MC4R can also gate the Kir7.1 potassium channel without a G protein at all.',
+    a: 'A biased agonist favors one signaling pathway over another relative to a reference agonist. Researchers have observed setmelanotide-bound MC4R coupled to either Gs or Gq. Measuring bias requires comparing functional responses across pathways.',
   },
   {
     q: 'Why is it hard to make a selective MC4R drug?',
@@ -88,19 +88,18 @@ const faqs = [
   </Figure>
 
   <p>
-    Melanocortin receptors are among the <em>smallest</em> of these proteins –
-    short outer tails, a compact pocket – which is part of why they proved hard
-    to crystallise for so long, and part of why the whole family looks so alike.
-    All five, MC1R through MC5R, are built on the one fold and grip their ligands
-    the same way.<Cite n={3} /> That resemblance is not a detail. It is the origin
-    of nearly every side effect in the field: a molecule shaped to fit one of
-    these pockets will very nearly fit the other four.
+    The five receptors share a fold, but different peptides make different contacts.
+    In MC3R, the end of γ-MSH fits into a groove. In MC5R, the corresponding
+    end of α-MSH makes few contacts.<Cite n={6} />{' '}
+    Compare the <a href="/structures?pair=mc3r,mc5r#structure-explorer">two pockets</a>{' '}
+    alongside the <a href="/binding-matrix">binding measurements</a>. A structure
+    shows where a peptide sits. An assay measures how tightly it binds.
   </p>
 
   <h2 id="receptor-structures">32 structures across five human receptors</h2>
   <p>Explore 29 cryo-EM and three X-ray structures. Each record opens the full complex in the RCSB 3D viewer.
     The local comparisons use ten reference models, including inactive MC4R with SHU9119 (6W25).<Cite n={1} />{' '}
-    Resolution describes the individual experiment.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
+    Resolution describes the individual experiment.<Cite n={3} /><Cite n={4} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
   <p>Start with <a href="/structures?receptor=MC3R&q=MSH#receptor-structures">α-, β- and γ-MSH at MC3R</a>,{' '}
     <a href="/structures?q=SHU9119#receptor-structures">SHU9119 across three receptors</a> or{' '}
     <a href="/structures?category=Unliganded#receptor-structures">unliganded complexes for all five receptors</a>.
@@ -119,7 +118,12 @@ const faqs = [
     In both models, tryptophan is the nearest peptide residue at this position.
     Then switch to <a href="/structures?pair=6w25,7f53&site=phe261#structure-explorer">PHE 261</a>.
     Only the SHU9119 model has a peptide atom within 4 Å there.</p>
-  <p>The two structures capture different receptor states, constructs and experimental conditions.
+  <p>Two other MC4R crystal structures,{' '}
+    <a href="https://www.rcsb.org/structure/8WKY">8WKY</a> and{' '}
+    <a href="https://www.rcsb.org/structure/8WKZ">8WKZ</a>, show how related
+    peptide antagonists occupy two neighboring pockets near helices 1, 2 and 7.<Cite n={17} />
+  </p>
+  <p>The SHU9119 and α-MSH structures capture different receptor states, constructs and experimental conditions.
     These distances alone cannot explain why one ligand activates MC4R and the other blocks it.<Cite n={1} /><Cite n={5} /></p>
 
   <p><a href="#mc4r-activation">Compare helix 6 at the Gs interface</a> on the intracellular side of MC4R.</p>
@@ -137,21 +141,19 @@ const faqs = [
     2020 – a crystal structure caught with the blocker SHU9119 in its
     pocket.<Cite n={1} /> Within a year the field had the receptor switched{' '}
     <em>on</em>: an active MC4R captured mid-signal, bound to setmelanotide and
-    coupled to its G protein.<Cite n={2} /> MC1R, the pigment receptor, was
+    coupled to Gs in <a href="https://www.rcsb.org/structure/7AUE">7AUE</a>.<Cite n={2} /> MC1R, the pigment receptor, was
     resolved the same year with α-MSH and with afamelanotide in place;<Cite n={3} />{' '}
     a second group solved four MC4R structures at once, including one holding a
     non-peptide drug;<Cite n={4} /> a third mapped the active receptor at high
-    resolution.<Cite n={5} />
+    resolution in a separate setmelanotide complex, <a href="https://www.rcsb.org/structure/7PIU">7PIU</a>.<Cite n={5} />
   </p>
   <p>
-    The stragglers followed in 2023. MC2R – the odd receptor that answers only to{' '}
-    <a href="/acth">ACTH</a> – was solved together with the small partner protein
-    it cannot work without;<Cite n={7} /> MC3R and MC5R, the two least-studied of
-    the family, were resolved in the same paper.<Cite n={6} /> By the end of that
-    year every one of the five had been seen. Since then the work has kept
-    going: an engineered <a href="/glossary">nanobody</a> built to switch MC4R on
-    by itself,<Cite n={9} /> and a 2025 set of the receptors with nothing bound at
-    all, explaining why they hum with a little activity even when empty.<Cite n={8} />
+    In 2023, researchers reported structures of MC2R with ACTH and MRAP1,<Cite n={7} />{' '}
+    and of MC3R and MC5R with peptide agonists.<Cite n={6} />{' '}
+    Later studies captured MC4R with an activating nanobody<Cite n={9} />{' '}
+    and all five receptors coupled to Gs without a bound agonist. These latter
+    structures help explain constitutive activity, the signaling that can occur
+    before an agonist binds.<Cite n={8} />
   </p>
 
   <h2>The calcium in the pocket</h2>
@@ -190,12 +192,12 @@ const faqs = [
     The analogues shown here vary at the second position. What happens next with an agonist is
     mechanical. On the far side of the membrane, transmembrane helix 6 swings
     outward at its cytoplasmic end, opening a cavity on the receptor’s inner face.
-    Into that opening the <strong>Gs protein</strong> docks, and the familiar
-    signal – cyclic AMP – begins.<Cite n={2} />
+    Into that opening the <strong>Gs protein</strong> docks, and activated Gs stimulates
+    adenylyl cyclase to produce cyclic AMP.<Cite n={2} />
   </p>
 
   <Figure
-    caption="Left: with no agonist, TM6 is packed in and the inner cavity is shut. Right: the agonist binds, TM6 swings out, the cavity opens, and Gs couples to make cAMP. An antagonist fills the same pocket but jams the hinge, so the helix cannot move."
+    caption="In the inactive state on the left, TM6 sits close to the bundle. On the right, TM6 moves outward, making room for Gs. An unoccupied receptor can also adopt an active state."
     sourceCount={2}
     source="After Israeli 2021 (active MC4R–Gs; the TM6 outward movement and the SHU9119 comparison) and Zhang 2021."
   >
@@ -203,77 +205,65 @@ const faqs = [
   </Figure>
 
   <p>
-    It is worth being honest about the limits of the cartoon. The melanocortin
-    receptors are unusual class-A GPCRs and break several of the tidy rules other
-    receptors follow, so the exact set of internal “microswitches” is better read
-    from the papers than recited as a fixed list.<Cite n={4} /> But the headline is
-    solid and repeated across every structure: agonist in the pocket, TM6 out,
-    G protein in.
+    The drawing compares two conformations. In the active MC4R complexes,
+    Gs occupies the opening on the cytoplasmic side.<Cite n={4} />{' '}
+    In 2025, researchers also observed this arrangement in the absence of
+    an agonist in <a href="https://www.rcsb.org/structure/9K3K">MC4R structure 9K3K</a>.<Cite n={8} />
   </p>
 
   <MC4RActivation />
 
   <h2>Running it backwards</h2>
   <p>
-    If activation is TM6 swinging out, blocking it is keeping TM6 in. The classic
-    research antagonist <a href="/shu9119">SHU9119</a> binds the same pocket as an
-    agonist, but a single bulky, unnatural side chain wedges against the hinge and
-    stops the helix moving – the molecule occupies the switch without throwing
-    it.<Cite n={2} /> There is a beautiful complication here: the very same
-    SHU9119 that <em>blocks</em> MC4R actually <em>activates</em> MC1R, and it was
-    caught doing so in the MC1R structure.<Cite n={3} /> A ligand is not simply an
-    agonist or an antagonist. It is one or the other depending on which of the
-    five pockets it finds itself in.
+    The effect of <a href="/shu9119">SHU9119</a> depends on the receptor.
+    The MC4R crystal structure shows the antagonist in an inactive receptor.<Cite n={1} />{' '}
+    A comparison with active MC4R suggests how the bulky side chain of SHU9119
+    can hinder activation.<Cite n={2} />{' '}
+    At MC1R, SHU9119 acts as an agonist. The{' '}
+    <a href="https://www.rcsb.org/structure/7F4I">MC1R structure 7F4I</a> shows
+    the receptor bound to both SHU9119 and Gs.<Cite n={3} />
   </p>
   <p>
-    The body has its own blockers. <a href="/agrp">AgRP</a> and the pigment brake{' '}
-    <a href="/asip">agouti (ASIP)</a> are not merely competitors; they are{' '}
-    <strong>inverse agonists</strong>, pushing the receptors below their resting
-    idle rather than just keeping the natural signal out.<Cite n={10} /> That
-    resting idle is real – the 2025 empty-receptor structures were solved
-    precisely to explain the family’s built-in background activity, the thing an
-    inverse agonist turns down.<Cite n={8} /> One honest gap remains: no one has yet
-    captured an AgRP- or agouti-bound receptor directly, so how these brakes sit
-    in the pocket is still read from function and modeling, not from a picture.
+    An inverse agonist lowers a receptor’s baseline activity. Researchers have
+    observed this effect with <a href="/asip">agouti protein</a> at MC1R and
+    a fragment of <a href="/agrp">AgRP</a> at MC4R.<Cite n={10} />{' '}
+    These functional results leave the precise binding poses unresolved.
   </p>
 
   <h2>Beyond cAMP: what “biased” means</h2>
   <p>
-    A receptor is not a simple on/off lamp with one wire. MC4R can talk through Gs
-    and cyclic AMP, through a different G protein called Gq/11, and – strangest of
-    all – straight to an ion channel. A <strong>biased</strong> agonist is one
-    that leans on some of these routes more than others, because the particular
-    shape it locks the receptor into favors one exit over another. The approved
-    drug setmelanotide, for one, is described as biased toward the Gq/11
-    route.<Cite n={5} />
+    The same drug can bind MC4R with different G proteins present.
+    Compare setmelanotide in the explorer’s{' '}
+    <a href="https://www.rcsb.org/structure/7PIU">Gs complex 7PIU</a><Cite n={5} />{' '}
+    with the <a href="https://www.rcsb.org/structure/21LT">Gq complex 21LT</a>{' '}
+    reported in a 2026 review that also presents new cryo-EM data.<Cite n={15} />{' '}
+    To establish <a href="/biased-agonism">signaling bias</a>, researchers compare
+    responses across pathways against a reference agonist. The two structures
+    alone cannot measure that preference.
   </p>
   <p>
-    The strangest route skips G proteins entirely. In hypothalamic neurons, MC4R
-    can open and close the potassium channel <strong>Kir7.1</strong> directly:
-    α-MSH closes it and AgRP opens it, changing whether the neuron fires –
-    without a G protein in between.<Cite n={11} /> The finding was unusual enough
-    to be argued over for years; it now has support from several groups and, as of
-    2026, a structure of Kir7.1 with MC4R to give the mechanism a shape.<Cite n={12} />{' '}
-    It is a good reminder that these receptors are still handing us surprises.
+    In hypothalamic neurons, α-MSH closes the potassium channel Kir7.1 and
+    AgRP opens it through MC4R. This response can occur without G proteins.<Cite n={11} />{' '}
+    A 2026 study resolved structures of <strong>Kir7.1</strong>. Separate
+    experiments showed that MC4R and Kir7.1 sit close together in the cell
+    membrane and that joining them in a fusion protein preserved channel
+    regulation. The study left the structure of the receptor–channel interface
+    unresolved.<Cite n={12} />
   </p>
 
   <h2>Why MC2R needs a chaperone</h2>
   <p>
-    One receptor refused to behave like the others. <a href="/receptors/mc2r">MC2R</a>,
-    the adrenal receptor for ACTH, cannot even reach the cell surface on its own,
-    let alone bind its hormone. It needs a small partner protein, MRAP1, and the
-    2023 structure showed why: MRAP1 wraps across the receptor like a seat-belt,
-    reshaping the entrance so that ACTH – much larger than the little
-    His-Phe-Arg-Trp core – can be read.<Cite n={7} /> It is the clearest case in
-    the family of a receptor that is only half a machine by itself.
+    In the ACTH-bound complex, MRAP1 helps <a href="/receptors/mc2r">MC2R</a>{' '}
+    recognize its hormone.<Cite n={7} />{' '}
+    A separate cryo-EM study captured an engineered MC2R construct with the
+    antagonist <a href="/atumelnant">atumelnant</a> (CRN04894) in{' '}
+    <a href="https://www.rcsb.org/structure/9ZJE">structure 9ZJE</a>.<Cite n={16} />{' '}
+    The two studies used different constructs and binding partners.
   </p>
   <p>
-    A close cousin of that helper, MRAP2, tunes MC4R and MC3R instead of MC2R,
-    shifting how strongly they signal and how they pair up.<Cite n={13} /> That
-    complex has not yet been solved atomically; for now it is known from function.
-    The distinction is worth keeping straight, because the two are easy to
-    confuse: MRAP1 is MC2R’s indispensable partner, MRAP2 is the modulator of the
-    appetite receptors.
+    MRAP2 also influences signaling and oligomerization at MC4R. Researchers
+    proposed contact sites in a homology model of MC4R with MRAP2 and Gs.
+    Those sites remain predictions.<Cite n={13} />
   </p>
 
   <h2>Why the pictures matter</h2>
@@ -301,11 +291,8 @@ const faqs = [
     <p class="mt-2 text-[var(--text)]">
       The structures on this page come from cryo-electron microscopy and X-ray
       crystallography, published in the peer-reviewed literature and deposited in
-      public structure databases. This is young science – most of it has arrived
-      since 2020 – and a few things named here, such as an AgRP-bound receptor or
-      an MRAP2–MC4R complex, have not yet been directly visualised; where a claim
-      rests on function or modeling rather than a solved structure, the text says
-      so. The fold and switch cartoons are schematic. The interactive traces,
+      public structure databases. The atlas lists 32 complexes.
+      The local comparison tool uses ten of those models. The fold and switch cartoons are schematic. The interactive traces,
       calcium projections and helix 6 overlay use deposited coordinates. See the <a href="/about">editorial standards</a>.
     </p>
   </div>

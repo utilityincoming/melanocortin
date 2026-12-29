@@ -639,6 +639,15 @@
    "year": "2024",
    "url": "https://www.biospace.com/crinetics-announces-positive-initial-findings-at-endo-2024-for-atumelnant-in-two-ongoing-open-label-studies-for-the-treatment-of-congenital-adrenal-hyperplasia-cah-and-acth-dependent-cushing-s-syndrome-adcs",
    "key": "src-crinetics-announces-positive-initial-findings-at-2024"
+  },
+  {
+   "n": 11,
+   "key": "pmid-43069246",
+   "authors": "Vo AA, Sun YE, English JG, Robertson MJ.",
+   "title": "Designing rigid protein fiducials to visualize GPCR conformational states.",
+   "source": "Nat Commun. 17(1):11905.",
+   "year": "2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43069246/"
   }
  ],
  "/bardet-biedl": [
@@ -4949,6 +4958,33 @@
    "year": "2026",
    "url": "https://pubmed.ncbi.nlm.nih.gov/41401696/",
    "key": "pmid-41401696"
+  },
+  {
+   "n": 15,
+   "key": "pmid-42592034",
+   "authors": "Feng W, Zhou Q, Wang MW.",
+   "title": "Rationale of renewed efforts in developing MC4R modulators to treat metabolic disorders.",
+   "source": "Acta Pharm Sin B. 16(8):5016-5033.",
+   "year": "2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42592034/"
+  },
+  {
+   "n": 16,
+   "key": "pmid-43069246",
+   "authors": "Vo AA, Sun YE, English JG, Robertson MJ.",
+   "title": "Designing rigid protein fiducials to visualize GPCR conformational states.",
+   "source": "Nat Commun. 17(1):11905.",
+   "year": "2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43069246/"
+  },
+  {
+   "n": 17,
+   "key": "pmid-38345933",
+   "authors": "Gimenez LE, Martin C, Yu J, et al.",
+   "title": "Novel Cocrystal Structures of Peptide Antagonists Bound to the Human Melanocortin Receptor 4 Unveil Unexplored Grounds for Structure-Based Drug Design.",
+   "source": "J Med Chem. 67(4):2690-2711.",
+   "year": "2024",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38345933/"
   }
  ],
  "/system": [

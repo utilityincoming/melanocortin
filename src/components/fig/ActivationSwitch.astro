@@ -1,20 +1,15 @@
 ---
-// activation-switch — how a melanocortin receptor flips on. Left: inactive, no
-// agonist, TM6 packed against the bundle, the intracellular cavity closed, no
-// signal. Right: agonist bound in the pocket, TM6's cytoplasmic end swings
-// outward, opening the cavity so the Gs protein couples and cyclic AMP is made
-// (Israeli 2021). An antagonist binds the same pocket but jams the TM6 hinge.
-// Schematic; the two states are shown side by side. SVG-only; wrap in <Figure>.
+// Two example conformations of MC4R. Unliganded receptors can also couple to Gs.
 ---
 
 <svg class="figure-diagram act-fig act-wide" viewBox="0 0 720 452" role="img" aria-labelledby="act-t act-d" xmlns="http://www.w3.org/2000/svg">
-  <title id="act-t">How agonist binding flips the receptor on</title>
+  <title id="act-t">Inactive and Gs-coupled states of MC4R</title>
   <desc id="act-d"
-    >Two states of a melanocortin receptor. On the left, with no agonist bound,
+    >Two example states of MC4R. On the left, in the inactive state,
     transmembrane helix 6 is packed against the bundle and the intracellular
-    cavity is closed, so no signal passes. On the right, an agonist sits in the
-    pocket, TM6 swings outward, the cavity opens, and the Gs protein couples to
-    make cyclic AMP.</desc
+    cavity is closed. On the right, an agonist sits in the
+    pocket, TM6 swings outward, the cavity opens, and Gs couples to
+    the receptor.</desc
   >
 
   <!-- panel frames -->
@@ -23,7 +18,7 @@
 
   <!-- ============ LEFT: inactive ============ -->
   <text x="184" y="92" text-anchor="middle" class="state figure-diagram-heading">INACTIVE</text>
-  <text x="184" y="110" text-anchor="middle" class="state-s">no agonist bound</text>
+  <text x="184" y="110" text-anchor="middle" class="state-s">TM6 inward</text>
   <rect class="membrane" x="44" y="172" width="280" height="92" />
   <line class="mem-edge" x1="44" y1="172" x2="324" y2="172" />
   <line class="mem-edge" x1="44" y1="264" x2="324" y2="264" />
@@ -35,7 +30,7 @@
     <rect class="tm6" x="201" y="128" width="26" height="180" rx="13" />
   </g>
   <text x="214" y="322" text-anchor="middle" class="tm6-l">TM6</text>
-  <text x="150" y="352" text-anchor="middle" class="off">✕ cavity closed — no cAMP</text>
+  <text x="150" y="352" text-anchor="middle" class="off">cavity closed</text>
 
   <!-- ============ transition arrow ============ -->
   <text x="360" y="158" text-anchor="middle" class="arrow-l">agonist</text>
@@ -73,7 +68,7 @@
   <text x="540" y="384" text-anchor="middle" class="on-l">→ cAMP</text>
 
   <!-- antagonist note -->
-  <text x="360" y="424" text-anchor="middle" class="foot">An antagonist like SHU9119 binds the same pocket — but its bulky side chain jams the TM6 hinge, so the switch can't move.</text>
+  <text x="360" y="424" text-anchor="middle" class="foot">MC4R can also couple to Gs without an agonist bound.</text>
 
   <defs>
     <marker id="act-ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
@@ -91,18 +86,18 @@
   aria-labelledby="act-t-n act-d-n"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <title id="act-t-n">How agonist binding flips the receptor on</title>
+  <title id="act-t-n">Inactive and Gs-coupled states of MC4R</title>
   <desc id="act-d-n"
-    >Two states of a melanocortin receptor. On the left, with no agonist bound,
+    >Two example states of MC4R. On the left, in the inactive state,
     transmembrane helix 6 is packed against the bundle and the intracellular
-    cavity is closed, so no signal passes. On the right, an agonist sits in the
-    pocket, TM6 swings outward, the cavity opens, and the Gs protein couples to
-    make cyclic AMP.</desc
+    cavity is closed. On the right, an agonist sits in the
+    pocket, TM6 swings outward, the cavity opens, and Gs couples to
+    the receptor.</desc
   >
   <rect class="frame figure-diagram-panel" x="4" y="8" width="312" height="322" />
   <g transform="translate(-24 -58)">
     <text x="184" y="92" text-anchor="middle" class="state figure-diagram-heading">INACTIVE</text>
-    <text x="184" y="111" text-anchor="middle" class="state-s">no agonist bound</text>
+    <text x="184" y="111" text-anchor="middle" class="state-s">TM6 inward</text>
     <rect class="membrane" x="44" y="172" width="280" height="92" />
     <line class="mem-edge" x1="44" y1="172" x2="324" y2="172" />
     <line class="mem-edge" x1="44" y1="264" x2="324" y2="264" />
@@ -114,7 +109,7 @@
       <rect class="tm6" x="201" y="128" width="26" height="180" rx="13" />
     </g>
     <text x="214" y="325" text-anchor="middle" class="tm6-l">TM6</text>
-    <text x="150" y="356" text-anchor="middle" class="off">✕ cavity closed — no cAMP</text>
+    <text x="150" y="356" text-anchor="middle" class="off">cavity closed</text>
   </g>
 
   <path class="figure-diagram-connector" d="M160 336 V368" marker-end="url(#act-ah-n)" />
@@ -150,9 +145,8 @@
     <text x="540" y="384" text-anchor="middle" class="on-l">→ cAMP</text>
   </g>
 
-  <text x="160" y="724" text-anchor="middle" class="foot">An antagonist like SHU9119 binds the same</text>
-  <text x="160" y="742" text-anchor="middle" class="foot">pocket — but its bulky side chain jams the</text>
-  <text x="160" y="760" text-anchor="middle" class="foot">TM6 hinge, so the switch can't move.</text>
+  <text x="160" y="724" text-anchor="middle" class="foot">MC4R can also couple to Gs</text>
+  <text x="160" y="742" text-anchor="middle" class="foot">without an agonist bound.</text>
 
   <defs>
     <marker id="act-ah-n" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">

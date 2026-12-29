@@ -169,7 +169,8 @@ try {
   assert.equal(await page.locator('.complex-row:visible').count(),1);
   assert.match(await page.locator('.complex-row:visible').innerText(), /Bremelanotide/);
   await open('/explorer?ligand=a-msh#ex-detail');
-  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),8);
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),9);
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a[href="/structures?q=CRN04894#receptor-structures"]').count(),1);
   await page.locator('#selection a[href^="/structures?q="]').click();
   await page.locator('#structure-evidence input').waitFor();
   assert.equal(await page.locator('.complex-row:visible').count(),4);
@@ -192,6 +193,9 @@ try {
   await queryAtlas.waitFor();
   assert.equal(await matchesAtlas.count(), 5);
   await atlas.locator('button').click();
+  await queryAtlas.fill('atumelnant');
+  assert.equal(await matchesAtlas.count(), 1);
+  assert.equal(await matchesAtlas.locator('a[href^="/literature/"]').getAttribute('href'), '/literature/pmid-43069246');
   await queryAtlas.fill('beta msh');
   assert.equal(await matchesAtlas.count(), 1);
   assert.match(await matchesAtlas.innerText(), /8W8X/);
@@ -1043,7 +1047,8 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.equal(await plain.locator('#structure-evidence .tools:visible').count(), 0);
-  assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 10);
+  assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 26);
+  assert.equal(await plain.locator('#structure-evidence a[href^="https://pubmed.ncbi.nlm.nih.gov/"]:visible').count(), 26);
   await plain.goto(new URL('/structures#pharmacophore', base).href);
   assert.equal(await plain.locator('.core tbody td').count(), 40);
   assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 1);
