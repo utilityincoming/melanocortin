@@ -131,6 +131,25 @@ try {
   assert.ok(await guide.locator('[role=region]').evaluate(el => el.scrollWidth <= el.clientWidth));
   await guide.getByRole('checkbox').press('Space');
   assert.equal(await columns.count(), 5);
+  await open('/structures#structure-explorer');
+  const models = page.locator('[data-module="structures"] .model');
+  const model = models.first();
+  await models.last().locator('small').filter({ hasText: '8INR' }).waitFor();
+  for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR']) {
+    await model.locator('select').selectOption(id);
+    await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
+    assert.ok(await model.locator('li button').count() > 0);
+    const surface = model.locator('canvas');
+    const beforeRotation = await surface.evaluate(el => el.toDataURL());
+    await surface.press('ArrowRight');
+    assert.notEqual(await surface.evaluate(el => el.toDataURL()), beforeRotation);
+    await model.locator('summary').click();
+    await model.locator('li button').first().click();
+    assert.equal(await model.locator('.actions button').first().getAttribute('aria-pressed'), 'true');
+    await model.getByText('Reset', { exact: true }).click();
+    assert.equal(await surface.evaluate(el => el.toDataURL()), beforeRotation);
+    assert.ok(await model.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
   await open('/receptors?pair=mc2r,mc2r');
   assert.equal(await columns.count(), 2);
   await open('/glossary');

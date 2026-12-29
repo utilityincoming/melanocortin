@@ -26,6 +26,7 @@ const modules: Record<string, () => Promise<unknown>> = {
   pomc: () => import('./pomc'),
   receptors: () => import('./receptors'),
   selectivity: () => import('./selectivity'),
+  structures: () => import('./structures'),
   therapeutics: () => import('./therapeutics'),
 };
 
