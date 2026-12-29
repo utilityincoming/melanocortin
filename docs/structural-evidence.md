@@ -28,3 +28,17 @@ The five unliganded Gs structures are grouped by their deposited titles. 40BF re
 2. For a metadata-only revision, update the reviewed fields and leave the digest unchanged. For coordinate changes, run `node scripts/prepare-structures.mjs 7F53` with the affected ID. Inspect the trace, contact list, calcium and Gαs changes before recording the reviewed digest reported by the monitor. To inspect the local digest independently, substitute the ID in `node --input-type=module -e "import { digest, local } from './scripts/structure-audit.mjs'; console.log(digest(local('7F53')))"`.
 3. For a new or removed discovery, record the decision in the review PR and update only the applicable discovery list. Acknowledging an accession does not add it to the atlas. Adding a model also requires its chain mapping, experimental metadata, citation, coordinates, fit review and browser tests.
 4. Run the offline and live checks again, then review the rendered preview before merging. The workflow never commits, accepts a revision or changes a published record.
+
+## Citation audit on 29 December 2026
+
+The ten explorer entries matched the reviewed coordinates, methods, resolutions and primary PMIDs. A separate DOI check found a discrepancy in the RCSB primary citation field for [8IOC](https://data.rcsb.org/rest/v1/core/entry/8IOC) and [8INR](https://data.rcsb.org/rest/v1/core/entry/8INR). Both titles and PMID [37524700](https://pubmed.ncbi.nlm.nih.gov/37524700/) identify Feng et al. The article DOI is [10.1038/s41421-023-00586-4](https://doi.org/10.1038/s41421-023-00586-4). The deposited DOI [10.1107/S0907444909042073](https://doi.org/10.1107/S0907444909042073) resolves to the MolProbity validation paper. The library already uses the article DOI. The automated check compares PMIDs and does not detect this DOI discrepancy.
+
+Five additional records provide context in the article. These are external comparisons and do not enter the ten-model calculations.
+
+| PDB | Interpretation | Publication |
+| --- | --- | --- |
+| [7AUE](https://www.rcsb.org/structure/7AUE) | Setmelanotide with MC4R–Gs in a separate study from 7PIU | [Israeli et al.](https://pubmed.ncbi.nlm.nih.gov/33858992/) |
+| [7F4I](https://www.rcsb.org/structure/7F4I) | SHU9119 with MC1R–Gs | [Ma et al.](https://pubmed.ncbi.nlm.nih.gov/34453129/) |
+| [9K3K](https://www.rcsb.org/structure/9K3K) | MC4R coupled to Gs without an agonist | [PMID 40157361](https://pubmed.ncbi.nlm.nih.gov/40157361/) |
+| [21LT](https://www.rcsb.org/structure/21LT) | Setmelanotide with MC4R–Gq. The review reports new structural data. | [Feng et al.](https://pubmed.ncbi.nlm.nih.gov/42592034/) |
+| [9ZJE](https://www.rcsb.org/structure/9ZJE) | CRN04894 with an engineered MC2R construct | [Vo et al., Figure 3](https://pubmed.ncbi.nlm.nih.gov/43069246/) |
