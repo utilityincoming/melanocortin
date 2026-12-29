@@ -96,7 +96,9 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 
+  let revision = 0;
   async function load() {
+    const request = ++revision;
     const id = select.value;
     model = undefined; reset.click();
     details.open = false; details.hidden = true;
@@ -105,7 +107,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     try {
       const response = await fetch('/structures-data/' + id + '.json');
       const data: Model = await response.json();
-      if (select.value !== id) return;
+      if (request !== revision) return;
       if (data.id !== id) throw Error();
       model = data;
       const contacts = data.receptor.filter(p => p[4]).sort((a,b) => a[5]! - b[5]!);
@@ -127,7 +129,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       details.hidden = false;
       update();
     } catch {
-      if (select.value === id) status.textContent = 'Coordinates unavailable. Use the RCSB link above for ' + id + '.';
+      if (request === revision) status.textContent = 'Coordinates unavailable. Use the RCSB link above for ' + id + '.';
     }
   }
   select.onchange = load;

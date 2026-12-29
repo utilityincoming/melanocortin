@@ -17,7 +17,7 @@ export async function localBuild() {
   const types = {
     '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
     '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
-    '.webmanifest': 'application/manifest+json',
+    '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   };
   const assets = new Map();
   for (const file of readdirSync('dist', { recursive: true })) {

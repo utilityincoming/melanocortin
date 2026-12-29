@@ -4,9 +4,10 @@ import { atlasEntry } from '../data/receptor-atlas';
 const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
-<p>Start with α-MSH in MC1R and MC5R. Switch either receptor to compare another pair.
-  The two views rotate independently and use the original coordinate frames, without structural alignment.</p>
+<noscript>Use the five PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
 <div data-module="structures" hidden>
+  <p>Start with α-MSH in MC1R and MC5R. Switch either receptor to compare another pair.
+  The two views rotate independently and use the original coordinate frames, without structural alignment.</p>
   <div class="pair">
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
