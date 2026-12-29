@@ -187,6 +187,16 @@ try {
   await mechanics.locator('[value=off]').press('ArrowRight');
   assert.ok(await mechanics.locator('.gs polyline').isVisible());
   assert.equal(await mechanics.locator('.off polyline').isVisible(), false);
+  await open('/structures?pair=7f55,6w25&motif=2#structure-explorer');
+  const corePicker = page.locator('.motif');
+  const peptideMarkers = page.locator('.model .marker');
+  await peptideMarkers.first().filter({hasText:'DPN 4'}).waitFor();
+  await peptideMarkers.last().filter({hasText:'4J2 4'}).waitFor();
+  assert.equal(await corePicker.inputValue(), '2');
+  await corePicker.selectOption('4');
+  assert.ok((await peptideMarkers.allTextContents()).every(label=>label.startsWith('TRP 6')));
+  await page.locator('.position').selectOption('0');
+  assert.equal(await corePicker.inputValue(), '');
   await open('/structures#structure-explorer');
   const models = page.locator('[data-module="structures"] .model');
   const model = models.first();
@@ -206,6 +216,14 @@ try {
     await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
     assert.ok(await model.locator('li button').count() > 0);
     const peptideFilter = model.locator('.peptide select');
+    const coreRow = page.locator('.core tbody tr').filter({hasText:id});
+    for (let slot=1; slot<=4; slot++) {
+      await corePicker.selectOption(String(slot));
+      const cell = coreRow.locator('td').nth(slot-1);
+      assert.equal((await cell.innerText()).split('\n')[0], await peptideFilter.inputValue());
+      assert.equal(await model.locator('li:not([hidden])').count(), Number(await cell.locator('span').innerText()));
+    }
+    await model.getByText('Reset', { exact:true }).click();
     assert.equal(await peptideFilter.inputValue(), '');
     if (id === '7PIU') {
       await peptideFilter.selectOption('DPN 5');
@@ -966,6 +984,9 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
+  await plain.goto(new URL('/structures#pharmacophore', base).href);
+  assert.equal(await plain.locator('.core tbody td').count(), 40);
+  assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 1);
   await plain.goto(new URL('/structures#calcium-explorer', base).href);
   await plain.locator('.calcium [value="7PIU"]').check();
   await plain.locator('.calcium [value="4"]').check();
