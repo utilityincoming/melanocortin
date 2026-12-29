@@ -62,10 +62,10 @@ const unique = (items:string[])=>[...new Set(items)];
         </div>
         <div>
           {r.paper.pmid ? <>
-            <a href={r.local ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
+            <a href={'/literature/pmid-'+r.paper.pmid}>
               {r.paper.author} et al. ({r.paper.year})
             </a>
-            <span>PMID {r.paper.pmid}</span>
+            <span><a href={'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>PMID {r.paper.pmid}</a></span>
           </> : <>{r.paper.author}<span>No PMID listed</span></>}
         </div>
       </div>

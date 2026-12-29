@@ -678,6 +678,7 @@ export const cited: Record<string, readonly Citation[]> = {
     {"key":"pmid-41401696","authors":"Guo C, Luo T, Dong Y, et al.","title":"SAR investigation and synergistic optimization of setmelanotide yields a potent, selective, and soluble MC4R agonist.","source":"Bioorg Chem. 168:109370.","year":"2026","url":"https://pubmed.ncbi.nlm.nih.gov/41401696/"},
     {"key":"pmid-42592034","authors":"Feng W, Zhou Q, Wang MW.","title":"Rationale of renewed efforts in developing MC4R modulators to treat metabolic disorders.","source":"Acta Pharm Sin B. 16(8):5016-5033.","year":"2026","url":"https://pubmed.ncbi.nlm.nih.gov/42592034/"},
     {"key":"pmid-43069246","authors":"Vo AA, Sun YE, English JG, Robertson MJ.","title":"Designing rigid protein fiducials to visualize GPCR conformational states.","source":"Nat Commun. 17(1):11905.","year":"2026","url":"https://pubmed.ncbi.nlm.nih.gov/43069246/"},
+    {"key":"pmid-38345933","authors":"Gimenez LE, Martin C, Yu J, et al.","title":"Novel Cocrystal Structures of Peptide Antagonists Bound to the Human Melanocortin Receptor 4 Unveil Unexplored Grounds for Structure-Based Drug Design.","source":"J Med Chem. 67(4):2690-2711.","year":"2024","url":"https://pubmed.ncbi.nlm.nih.gov/38345933/"},
   ],
   "/system": [
     {"key":"pmid-17077189","authors":"Cone RD.","title":"Studies on the physiological functions of the melanocortin system.","source":"Endocr Rev. 27(7):736–49.","year":"2006","url":"https://pubmed.ncbi.nlm.nih.gov/17077189/"},

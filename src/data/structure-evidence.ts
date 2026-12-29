@@ -51,7 +51,7 @@ const additions = [
 
 const paths: Record<string,string> = {
   ...Object.fromEntries(references.map(r=>[r.ligand,r.ligandPath])),
-  'β-MSH':'/beta-msh',
+  'β-MSH':'/beta-msh', CRN04894:'/atumelnant',
 };
 const records = additions.map(([pdb,id,ligand,category,note,author,year])=>{
   const source = archive.entries[pdb];
@@ -59,7 +59,7 @@ const records = additions.map(([pdb,id,ligand,category,note,author,year])=>{
   const resolution = source.resolution.toFixed(2);
   const paper = { author, year, pmid:source.pmid };
   const alias = ligand.replace('α','alpha').replace('β','beta').replace('γ','gamma');
-  const search = [id,ligand,alias,pdb,resolution,method,author,year||'',paper.pmid,note==='NDP-α-MSH'?'NDP':note,
+  const search = [id,ligand,alias,ligand==='CRN04894'?'atumelnant':'',pdb,resolution,method,author,year||'',paper.pmid,note==='NDP-α-MSH'?'NDP':note,
     category==='Unliganded'?'apo':''].join(' ');
   return { id, slug:id.toLowerCase(), pdb, ligand, ligandPath:paths[ligand], category, note,
     method, resolution, paper, search, local:false,

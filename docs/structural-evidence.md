@@ -31,9 +31,9 @@ The five unliganded Gs structures are grouped by their deposited titles. 40BF re
 
 ## Citation audit on 29 December 2026
 
-The ten explorer entries matched the reviewed coordinates, methods, resolutions and primary PMIDs. A separate DOI check found a discrepancy in the RCSB primary citation field for [8IOC](https://data.rcsb.org/rest/v1/core/entry/8IOC) and [8INR](https://data.rcsb.org/rest/v1/core/entry/8INR). Both titles and PMID [37524700](https://pubmed.ncbi.nlm.nih.gov/37524700/) identify Feng et al. The article DOI is [10.1038/s41421-023-00586-4](https://doi.org/10.1038/s41421-023-00586-4). The deposited DOI [10.1107/S0907444909042073](https://doi.org/10.1107/S0907444909042073) resolves to the MolProbity validation paper. The library already uses the article DOI. The automated check compares PMIDs and does not detect this DOI discrepancy.
+The ten explorer entries matched the reviewed coordinates, methods, resolutions and primary PMIDs. A separate DOI check found a discrepancy in the RCSB primary citation field for [8IOC](https://data.rcsb.org/rest/v1/core/entry/8IOC), [8IOD](https://data.rcsb.org/rest/v1/core/entry/8IOD) and [8INR](https://data.rcsb.org/rest/v1/core/entry/8INR). All three titles and PMID [37524700](https://pubmed.ncbi.nlm.nih.gov/37524700/) identify Feng et al. The article DOI is [10.1038/s41421-023-00586-4](https://doi.org/10.1038/s41421-023-00586-4). The deposited DOI [10.1107/S0907444909042073](https://doi.org/10.1107/S0907444909042073) resolves to the MolProbity validation paper. The library already uses the article DOI. The automated check compares PMIDs and does not detect this DOI discrepancy.
 
-Five additional records provide context in the article. These are external comparisons and do not enter the ten-model calculations.
+Of 32 atlas entries, 26 link to 12 distinct PubMed records. Six have no primary PMID in the archive. The following examples are searchable in the atlas and sit outside the ten-model calculations.
 
 | PDB | Interpretation | Publication |
 | --- | --- | --- |
