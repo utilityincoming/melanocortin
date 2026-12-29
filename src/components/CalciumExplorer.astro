@@ -46,7 +46,7 @@ const panels = sites.map(site=>{
   {panels.map(({site,model,atoms})=>(
     <section data-site-id={site.id} aria-label={model.ligand+' calcium site'}>
       <div class="heading">
-        <strong>{model.ligand} · MC4R</strong>
+        <strong>{model.ligand} · MC4R</strong>{' '}
         <a href={model.record}>PDB {site.id}</a>
       </div>
       <div class="layout">
@@ -62,7 +62,7 @@ const panels = sites.map(site=>{
           <text x="170" y="175" class="ion">Ca²⁺</text>
         </svg>
         <table>
-          <caption>Oxygen atoms near Ca²⁺</caption>
+          <caption>Oxygen atoms near Ca²⁺ · <span class="near">{atoms.filter(a=>a.distance<=3).length}</span><span class="outer">{atoms.length}</span></caption>
           <thead><tr><th scope="col">No.</th><th scope="col">Source</th><th scope="col">Atom</th><th scope="col">Å</th></tr></thead>
           <tbody>{atoms.map((a,i)=>(
             <tr class:list={[{outer:a.distance>3}]}>
@@ -96,6 +96,7 @@ const panels = sites.map(site=>{
   label,summary { cursor:pointer; }
   label:has(:checked) { background:var(--accent-soft); border-color:var(--accent-strong); }
   input { accent-color:var(--accent-strong); }
+  .calcium:has([value="4"]:checked) .near,
   .calcium:has([value="3"]:checked) .outer,
   .calcium:has([value="7F53"]:checked) section:not([data-site-id="7F53"]),
   .calcium:has([value="7F54"]:checked) section:not([data-site-id="7F54"]),
