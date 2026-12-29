@@ -1,4 +1,5 @@
 ---
+import AtlasLegend from './AtlasLegend.astro';
 import sites from '../data/mc4r-calcium.json';
 import { structureModels } from '../data/structure-models';
 import { receptorFit } from '../lib/receptor-fit.mjs';
@@ -43,6 +44,7 @@ const panels = sites.map(site=>{
     <label><input type="radio" name="calcium-radius" value="3" checked />Within 3 Å</label>
     <label><input type="radio" name="calcium-radius" value="4" />Within 4 Å</label>
   </fieldset>
+  <AtlasLegend kind="calcium" />
   {panels.map(({site,model,atoms})=>(
     <section data-site-id={site.id} aria-label={model.ligand+' calcium site'}>
       <div class="heading">
@@ -54,11 +56,13 @@ const panels = sites.map(site=>{
           {atoms.map((a,i)=>(
             <g class:list={[a.role,{outer:a.distance>3}]}>
               <line x1="170" y1="170" x2={a.x} y2={a.y} stroke="currentColor" stroke-dasharray="3 5" stroke-width="1.6"/>
-              <circle cx={a.x} cy={a.y} r="14" fill="currentColor"/>
+              {a.role === 'Peptide'
+                ? <rect x={a.x-13} y={a.y-13} width="26" height="26" rx="5" fill="currentColor"/>
+                : <circle cx={a.x} cy={a.y} r="14" fill="currentColor"/>}
               <text x={a.x} y={a.y+5}>{i+1}</text>
             </g>
           ))}
-          <circle cx="170" cy="170" r="25" fill="#4e4079"/>
+          <circle cx="170" cy="170" r="25" fill="var(--ion)"/>
           <text x="170" y="175" class="ion">Ca²⁺</text>
         </svg>
         <table>
@@ -89,10 +93,11 @@ const panels = sites.map(site=>{
   </details>
 </div>
 <style>
+  .calcium { --oxygen-receptor:#266575; --oxygen-peptide:#a04823; --ion:#59458d; }
   .calcium { border:1px solid var(--border); border-radius:.8rem; padding:clamp(.6rem,2vw,1.2rem); margin:1rem 0 2rem; }
   fieldset { border:none; min-width:0; margin:0 0 .9rem; padding:0; }
   legend,summary { font-weight:600; }
-  label { display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--border); border-radius:.4rem; margin:.25rem .25rem 0 0; padding:.45rem .5rem; font-size:.86rem; }
+  label { display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--border); border-radius:.4rem; margin:.25rem .25rem 0 0; min-height:2.75rem; padding:.45rem .5rem; font-size:.86rem; }
   label,summary { cursor:pointer; }
   label:has(:checked) { background:var(--accent-soft); border-color:var(--accent-strong); }
   input { accent-color:var(--accent-strong); }
@@ -106,8 +111,8 @@ const panels = sites.map(site=>{
   .heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem; padding:1rem 0 .3rem; border-top:1px solid var(--border); }
   .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,1.1fr); align-items:center; gap:.6rem; }
   svg { display:block; width:100%; max-width:21rem; margin:auto; }
-  .MC4R { color:#266575; }
-  .Peptide { color:#a04823; }
+  .MC4R { color:var(--oxygen-receptor); }
+  .Peptide { color:var(--oxygen-peptide); }
   text { fill:white; text-anchor:middle; font:600 15px system-ui,sans-serif; }
   .ion { fill:white; }
   table { width:100%; font-variant-numeric:tabular-nums; font-size:.82rem; border-collapse:collapse; }
@@ -115,13 +120,13 @@ const panels = sites.map(site=>{
   .calcium :is(th,td) { text-align:left; padding:.42rem .15rem; border-bottom:1px solid var(--border); }
   .calcium :is(th,td):last-child { text-align:right; }
   th span { display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%; }
-  th .MC4R { background:#266575; color:white; }
-  th .Peptide { background:#a04823; color:white; }
+  th .MC4R { background:var(--oxygen-receptor); color:white; }
+  th .Peptide { border-radius:20%; background:var(--oxygen-peptide); color:white; }
   section p { font-size:.84rem; margin:.8rem 0; }
   details { border-top:1px solid var(--border); padding-top:.8rem; font-size:.93rem; }
   @media(max-width:720px) {
     .layout { grid-template-columns:minmax(0,1fr); }
     svg { max-width:16rem; }
-    .calcium table { font-size:.78rem; }
+    .calcium table { font-size:.82rem; }
   }
 </style>

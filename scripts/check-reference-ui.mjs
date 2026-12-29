@@ -260,6 +260,8 @@ try {
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth));
   await open('/structures#calcium-explorer');
   const calcium = page.locator('.calcium');
+  assert.equal(await page.locator('figure[data-labeled] .fig-label').count(), 3);
+  assert.equal(await calcium.locator('[data-key="calcium"] li:visible').count(), 3);
   const sitePanel = calcium.locator('section:visible');
   assert.equal(await sitePanel.getAttribute('data-site-id'), '7F53');
   await calcium.locator('[value="7F53"]').press('ArrowRight');
@@ -271,6 +273,8 @@ try {
       await calcium.locator('[value="' + radius + '"]').check();
       assert.equal(await sitePanel.locator('tbody tr:visible').count(), count);
       assert.equal(await sitePanel.locator('svg g:visible').count(), count);
+      assert.equal(await sitePanel.locator('svg .Peptide rect:visible').count(),
+        await sitePanel.locator('tbody th .Peptide:visible').count());
       assert.ok(await calcium.evaluate(el=>el.scrollWidth<=el.clientWidth));
     }
   }
@@ -281,9 +285,11 @@ try {
   await mechanics.locator('[value=both]').press('ArrowRight');
   assert.ok(await mechanics.locator('[value=off]').isChecked());
   assert.equal(await mechanics.locator('.gs polyline').isVisible(), false);
+  assert.deepEqual(await mechanics.locator('[data-mark]:visible').allTextContents(), ['Inactive MC4R']);
   await mechanics.locator('[value=off]').press('ArrowRight');
   assert.ok(await mechanics.locator('.gs polyline').isVisible());
   assert.equal(await mechanics.locator('.off polyline').isVisible(), false);
+  assert.deepEqual(await mechanics.locator('[data-mark]:visible').allTextContents(), ['Active MC4R', 'Gαs terminus']);
   await open('/structures#structure-explorer');
   const occupancy = page.locator('.occupancy a');
   assert.equal(await occupancy.count(),5);

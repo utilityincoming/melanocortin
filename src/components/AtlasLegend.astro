@@ -1,0 +1,35 @@
+---
+const keys = {
+  viewer: [['trace','Receptor'], ['chain','Peptide'], ['dot','Pocket residue'], ['ring','Selection']],
+  calcium: [['mc','MC4R oxygen'], ['pep','Peptide oxygen'], ['ion','Calcium']],
+  activation: [['off','Inactive MC4R'], ['on','Active MC4R'], ['gs','Gαs terminus']],
+} as const;
+interface Props { kind: keyof typeof keys }
+const { kind } = Astro.props;
+---
+<ul class="atlas-key not-prose" aria-label="Figure legend" data-key={kind}>
+  {keys[kind].map(([mark, name]) => (
+    <li data-mark={mark}><span aria-hidden="true"></span>{name}</li>
+  ))}
+</ul>
+<style>
+  .atlas-key {
+    display:flex; flex-wrap:wrap; gap:.5rem 1rem; padding:.8rem 0;
+    margin:.75rem 0; border-block:1px solid var(--border); list-style:none;
+    font:500 .875rem/1.45 var(--font-sans); color:var(--text);
+  }
+  li { display:flex; align-items:center; gap:.45rem; margin:0; }
+  span { display:block; width:.82rem; height:.82rem; border-radius:50%; background:currentColor; }
+  [data-mark=ring] span { background:none; border:2px solid; }
+  [data-mark=dot] span { color:#9271db; }
+  [data-mark=mc] span { color:var(--oxygen-receptor); }
+  [data-mark=pep] span { color:var(--oxygen-peptide); border-radius:20%; }
+  [data-mark=ion] span { color:var(--ion); width:1.05rem; height:1.05rem; }
+  [data-mark=trace] span, [data-mark=chain] span, [data-key=activation] span {
+    width:1.35rem; height:0; border-radius:0; border-top:3px solid var(--accent-strong);
+  }
+  [data-mark=chain] span { border-top:6px solid #ce652a; }
+  [data-mark=off] span { border-top:3px dashed var(--inactive); }
+  [data-mark=gs] span { border-color:var(--partner); }
+  @media (forced-colors:active) { span { outline:1px solid CanvasText; } }
+</style>

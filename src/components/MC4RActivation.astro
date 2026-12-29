@@ -1,4 +1,5 @@
 ---
+import AtlasLegend from './AtlasLegend.astro';
 import { readFileSync } from 'node:fs';
 import { activationView, receptorFit } from '../lib/receptor-fit.mjs';
 import { structureModels } from '../data/structure-models';
@@ -23,6 +24,7 @@ const end = traces[1][0][0];
     <label><input type="radio" name="mc4r-state" value="off" /> Inactive</label>
     <label><input type="radio" name="mc4r-state" value="on" /> Active</label>
   </div>
+  <AtlasLegend kind="activation" />
   <svg viewBox="0 0 400 410" role="img" aria-labelledby="mechanics-title mechanics-desc">
     <title id="mechanics-title">Helix 6 at the MC4R signaling interface</title>
     <desc id="mechanics-desc">The traces are close at His264 and diverge at Ala244. The active structure shows the end of Gαs below the receptor.</desc>
@@ -66,19 +68,23 @@ const end = traces[1][0][0];
   </details>
 </fieldset>
 <style>
-  .activation { min-width:0; padding:1rem; margin:1.4rem 0; border:1px solid var(--border); border-radius:.8rem; }
+  .activation { min-width:0; padding:clamp(.5rem,2vw,1rem); margin:1.4rem 0; border:1px solid var(--border); border-radius:.8rem; }
   legend, summary { font-weight:600; }
   legend { padding:0 .45rem; }
   .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; }
-  label { display:flex; align-items:center; gap:.4rem; padding:.55rem; font-size:.9rem; border:1px solid var(--border); border-radius:.4rem; }
+  label { min-height:2.75rem; display:flex; align-items:center; gap:.4rem; padding:.55rem; font-size:.9rem; border:1px solid var(--border); border-radius:.4rem; }
   label, summary { cursor:pointer; }
   label:has(:checked) { background:var(--accent-soft); border-color:var(--accent-strong); }
   input { accent-color:var(--accent-strong); }
   svg { display:block; width:100%; max-width:28rem; margin:1rem auto; }
   svg text { fill:var(--text); font:600 16px system-ui,sans-serif; }
-  .off { color:#c16b34; }
+  .activation { --inactive:light-dark(#a04823,#f49c68); --partner:light-dark(#6743aa,#bba0ff); }
+  .off { color:var(--inactive); }
+  .off polyline { stroke-dasharray:7 4; }
+  .activation:has([value=off]:checked) :global(:is([data-mark=on],[data-mark=gs])),
+  .activation:has([value=on]:checked) :global([data-mark=off]) { display:none; }
   .on { color:var(--accent-strong); }
-  .gs { color:#9271db; }
+  .gs { color:var(--partner); }
   .activation:has([value=off]:checked) :is(.on,.gs),
   .activation:has([value=on]:checked) .off,
   .activation:has([value=off]:checked) .measure,
