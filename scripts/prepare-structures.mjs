@@ -1,0 +1,51 @@
+// Manual refresh only. Use author chain IDs from the deposited PDB entries.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+
+const dir = 'public/structures-data';
+await mkdir(dir, { recursive: true });
+for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L' })) {
+  let pdb;
+  for (const url of [
+    'https://files.rcsb.org/download/' + id + '.pdb',
+    'https://www.ebi.ac.uk/pdbe/entry-files/download/pdb' + id.toLowerCase() + '.ent',
+    'https://files.rcsb.org/download/' + id + '.pdb.gz'
+  ]) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw Error(String(res.status));
+      const raw = Buffer.from(await res.arrayBuffer());
+      const data = (url.endsWith('.gz') ? gunzipSync(raw) : raw).toString();
+      if (data.startsWith('HEADER') && data.slice(0,80).includes(id)) {
+        pdb = data;
+        break;
+      }
+    } catch (error) { console.warn(url, error.message); }
+  }
+  if (!pdb) throw Error('No coordinates for ' + id);
+  const chains = { R: new Map(), [peptide]: new Map() };
+  for (const line of pdb.split('\n')) {
+    if (line.startsWith('ENDMDL')) break;
+    const chain = chains[line[21]];
+    if (!chain || !/^(ATOM  |HETATM)/.test(line) || !' A'.includes(line[16])) continue;
+    if (['H','D'].includes(line.slice(76,78).trim())) continue;
+    const key = line.slice(17,20).trim() + ' ' + line.slice(22,27).trim();
+    if (!chain.has(key)) chain.set(key, { key, atoms: new Map() });
+    chain.get(key).atoms.set(line.slice(12,16).trim(), [30,38,46].map(i => Number(line.slice(i,i+8))));
+  }
+  const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
+  const receptor = residues(chains.R), ligand = residues(chains[peptide]);
+  const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
+  const trace = receptor.map(r => {
+    let min = Infinity, nearest;
+    for (const l of ligand) for (const a of r.atoms.values()) for (const b of l.atoms.values()) {
+      const d = Math.hypot(...a.map((n,i) => n - b[i]));
+      if (d < min) { min = d; nearest = l.key; }
+    }
+    return min <= 4 ? [...point(r), nearest, Number(min.toFixed(2))] : point(r);
+  });
+  const count = trace.filter(p => p.length === 6).length;
+  console.log('Trace', id, trace.length, ligand.length, count, ligand.map(l=>l.key).join(','));
+  if (trace.length < 200 || ligand.length < 6 || !count) throw Error('Check chains for ' + id);
+  await writeFile(dir + '/' + id + '.json', JSON.stringify({id, peptide, receptor:trace, ligand:ligand.map(point)}) + '\n');
+}
