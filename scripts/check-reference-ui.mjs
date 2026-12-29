@@ -536,6 +536,17 @@ try {
   await open('/literature/pmid-23790489');
   const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
   assert.match(await excerpt.textContent(), /MC1R · Kᵢ 2.6 nM · Receptor species unresolved · Secondary report/);
+  await open('/binding-matrix?ligand=acth#acth-evidence');
+  const acthStudies = page.locator('#acth-studies');
+  assert.match(await acthStudies.locator('thead').innerText(), /Length unspecified/);
+  assert.deepEqual(await acthStudies.locator('tbody tr').evaluateAll(rows =>
+    rows.map(row => Array.from(row.cells, cell => cell.textContent.trim()))), [
+    ['MC1R', '2.5', '3.95 ± 0.67', '0.09 ± 0.01 (n = 3)'],
+    ['MC3R', '86.9', '135 ± 22', '11.1 ± 1.5 (n = 5)'],
+    ['MC4R', '693', '2170 ± 120', '1.2 ± 0.2 (n = 3)'],
+    ['MC5R', '> 10,000', '4920 ± 610', '46 ± 9.5 (n = 5)'],
+  ]);
+  assert.equal(await measurements.count(), 5);
   await open('/binding-matrix?provenance=secondary');
   assert.equal(await measurements.count(), 6);
   assert.deepEqual(await measurements.evaluateAll(cells => cells.map(c => c.id).sort()),

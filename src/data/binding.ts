@@ -250,6 +250,8 @@ export const bindingRefs: Record<number, string> = {
   6777774: "Sawyer TK et al. 4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity. Proc Natl Acad Sci U S A (1980).",
   10358030: "Oosterom J et al. Conformation of the core sequence in melanocortin peptides directs selectivity for the melanocortin MC3 and MC4 receptors. J Biol Chem (1999).",
   10493100: "Adan RA et al. Characterization of melanocortin receptor ligands on cloned brain melanocortin receptors and on grooming behavior in the rat. Eur J Pharmacol (1999).",
+  15466451: "Ling MK et al. The melanocortin receptor subtypes in chicken have high preference to ACTH-derived peptides. Br J Pharmacol (2004).",
+  9390008: "Schiöth HB et al. The melanocortin 1, 3, 4 or 5 receptors do not have a binding epitope for ACTH beyond the sequence of alpha-MSH. J Endocrinol (1997).",
   7774675: "Schiöth HB et al. Characterisation of melanocortin receptor subtypes by radioligand binding analysis. Eur J Pharmacol (1995).",
   8754753: "Kapas S et al. Agonist and receptor binding properties of adrenocorticotropin peptides using the cloned mouse adrenocorticotropin receptor expressed in a stably transfected HeLa cell line. Endocrinology (1996).",
   8884876: "Schiöth HB et al. Characterisation of the melanocortin 4 receptor by radioligand binding. Pharmacol Toxicol (1996).",
