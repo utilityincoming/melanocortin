@@ -13,7 +13,7 @@ import CalciumPocket from '../components/fig/CalciumPocket.astro';
 import MC4RActivation from '../components/MC4RActivation.astro';
 import ActivationSwitch from '../components/fig/ActivationSwitch.astro';
 
-import { structureModels as complexes } from '../data/structure-models';
+import StructureEvidence from '../components/StructureEvidence.astro';
 
 const faqs = [
   {
@@ -102,16 +102,7 @@ const faqs = [
     The X-ray structure 6W25 shows inactive MC4R with the antagonist SHU9119.<Cite n={1} />{' '}
     Open a PDB record for its experimental methods or rotate the complex in
     the RCSB 3D viewer. Resolutions refer to the individual experiments.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
-  <div class="complex-list">
-    {complexes.map(r => (
-      <div class="complex-row">
-        <a href={'/receptors/' + r.slug}><strong>{r.id}</strong></a>
-        <span><a href={r.ligandPath}>{r.ligand}</a>{r.id === 'MC2R' && ' + MRAP1'}</span>
-        <span><a href={r.record}>PDB {r.pdb}</a> · {r.resolution} Å</span>
-        <a href={r.viewer} aria-label={'Explore ' + r.id + ' with ' + r.ligand + ' in 3D at RCSB'}>View in 3D ↗</a>
-      </div>
-    ))}
-  </div>
+  <StructureEvidence />
   <p>MC1R and MC5R both appear here with α-MSH. Compare their{' '}
     <a href="/receptors?pair=mc1r,mc5r#receptor-guide">signaling, assay records and evidence</a>{' '}
     to see how their biological roles differ.</p>
@@ -311,8 +302,8 @@ const faqs = [
       since 2020 – and a few things named here, such as an AgRP-bound receptor or
       an MRAP2–MC4R complex, have not yet been directly visualised; where a claim
       rests on function or modeling rather than a solved structure, the text says
-      so. The figures are schematic teaching diagrams, not renderings of specific
-      atomic coordinates. See the <a href="/about">editorial standards</a>.
+      so. The fold and switch cartoons are schematic. The interactive traces,
+      calcium projections and helix 6 overlay use deposited coordinates. See the <a href="/about">editorial standards</a>.
     </p>
   </div>
 
@@ -322,12 +313,3 @@ const faqs = [
 
   <RelatedPages slug="structures" />
 </PageLayout>
-
-<style>
-  .complex-row { display:grid; grid-template-columns: .8fr 1.4fr 1.7fr 1fr; align-items:baseline; gap:.45rem; padding:.95rem 0; border-bottom:1px solid var(--border); font-size:.92rem; font-variant-numeric:tabular-nums; }
-  .complex-row > :last-child { text-align:right; }
-  @media (max-width:42rem) {
-    .complex-row { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); overflow-wrap:anywhere; }
-    .complex-row > :nth-child(even) { text-align:right; }
-  }
-</style>

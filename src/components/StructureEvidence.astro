@@ -1,0 +1,72 @@
+---
+import { evidence } from '../data/structure-evidence';
+const unique = (items:string[])=>[...new Set(items)];
+---
+<div id="structure-evidence">
+  <div class="tools" hidden>
+    <label>Search structures
+      <input type="search" placeholder="Ligand, PDB, author or PMID" autocomplete="off" />
+    </label>
+    <label>Receptor
+      <select name="receptor">
+        <option value="">All receptors</option>
+        {unique(evidence.map(r=>r.id)).map(id=><option>{id}</option>)}
+      </select>
+    </label>
+    <label>Method
+      <select name="method">
+        <option value="">All methods</option>
+        {unique(evidence.map(r=>r.method)).map(method=><option>{method}</option>)}
+      </select>
+    </label>
+    <label>Order by
+      <select name="order">
+        <option value="atlas">Atlas order</option>
+        <option value="year">Newest paper</option>
+        <option value="resolution">Lowest Å first</option>
+      </select>
+    </label>
+    <div class="summary">
+      <span role="status"></span>
+      <button type="button">Clear filters</button>
+    </div>
+  </div>
+  <div class="complex-list">
+    {evidence.map(r=>(
+      <div class="complex-row" data-search={r.search} data-receptor={r.id} data-method={r.method}
+        data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
+        <div>
+          <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
+          <span><a href={r.ligandPath}>{r.ligand}</a>{r.id==='MC2R' && ' + MRAP1'}</span>
+        </div>
+        <div>{r.method}<span>{r.resolution} Å</span></div>
+        <div>
+          <a href={r.record}>PDB {r.pdb}</a>
+          <span><a href={r.viewer} aria-label={'View '+r.pdb+' in 3D at RCSB'}>View in 3D ↗</a></span>
+        </div>
+        <div>
+          <a href={'/literature/pmid-'+r.paper.pmid}>{r.paper.author} et al. ({r.paper.year})</a>
+          <span>PMID {r.paper.pmid}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  #structure-evidence { margin:1.4rem 0; font-size:.92rem; font-variant-numeric:tabular-nums; }
+  .tools:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; padding:.9rem; background:var(--accent-soft); border-radius:.65rem; }
+  label { font-size:.84rem; font-weight:600; min-width:0; }
+  label:first-child,.summary { grid-column:1/-1; }
+  input,select { display:block; margin-top:.25rem; color:inherit; background:transparent; font:inherit; font-weight:400; width:100%; min-width:0; border:1px solid var(--border); border-radius:.35rem; padding:.55rem; }
+  option { color:CanvasText; background:Canvas; }
+  .summary { display:flex; justify-content:space-between; gap:.6rem; align-items:center; font-size:.86rem; }
+  button { cursor:pointer; text-decoration:underline; color:var(--accent-strong); padding:.4rem 0; flex-shrink:0; }
+  .complex-row:not([hidden]) { display:grid; grid-template-columns:1.3fr .85fr 1fr 1.25fr; gap:.6rem; padding:.9rem .15rem; border-bottom:1px solid var(--border); }
+  .complex-row span { display:block; font-size:.86rem; margin-top:.15rem; }
+  .complex-row:hover { background:var(--accent-soft); }
+  @media(max-width:42rem) {
+    .complex-row:not([hidden]),.tools:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere; }
+    .complex-row > :nth-child(even) { text-align:right; }
+    label:last-of-type { grid-column:1/-1; }
+  }
+</style>
