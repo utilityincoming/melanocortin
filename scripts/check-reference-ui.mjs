@@ -948,6 +948,17 @@ try {
   assert.ok(await plain.locator('#beta-numbering[open] p').isVisible());
   assert.equal(await plain.locator('#beta-models details').count(), 3);
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/gamma-msh', base).href);
+  assert.deepEqual(await plain.locator('#gamma-forms ol').evaluateAll(rows =>
+    rows.map(row => Array.from(row.querySelectorAll('b'), b => b.textContent).join(''))),
+    ['YVMGHFRWDRF', 'YVMGHFRWDRFG']);
+  assert.deepEqual(await plain.locator('#gamma-results td').allTextContents(),
+    ['83 ± 5', '94 ± 5', '104 ± 5', '158 ± 9', '78 ± 2', '82 ± 2', '88 ± 4', '145 ± 2']);
+  for (const id of ['gamma-assay', 'gamma-rescue', 'gamma-kidney']) {
+    await plain.locator('#' + id + ' summary').click();
+    assert.ok(await plain.locator('#' + id + '[open] p').first().isVisible());
+  }
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));
