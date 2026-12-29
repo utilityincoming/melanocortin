@@ -22,7 +22,7 @@ const references = structureModels.map(model => {
   return { ...model, paper, method, search, category:'Peptide', note:model.pdb==='8GY7'?'MRAP1':'', local:true };
 });
 
-// Deposited complexes outside the aligned reference set. Keep publication
+// Additional archive records. The local flag selects the citation route. Keep publication
 // year separate from release year. Zero sorts undated records last.
 const additions = [
   ['7F4H', 'MC1R', 'Afamelanotide', 'Peptide', '', 'Ma', 2021],
@@ -67,3 +67,14 @@ const records = additions.map(([pdb,id,ligand,category,note,author,year])=>{
 });
 
 export const evidence = [...references,...records];
+
+// Keep the first two pocket tables and the original receptor slugs stable.
+// Coordinate coverage is independent of local literature coverage.
+export const comparisonModels = [
+  ...structureModels.map(model=>({ ...model, active:model.pdb!=='6W25' })),
+  ...['8W8W','8W8X','8W8Y','7F4I','8KIG'].map(pdb=>{
+    const model = records.find(r=>r.pdb===pdb);
+    if (!model?.ligandPath) throw Error('Missing comparison model '+pdb);
+    return { ...model, key:pdb.toLowerCase(), active:undefined };
+  }),
+];

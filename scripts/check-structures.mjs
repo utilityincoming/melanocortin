@@ -1,14 +1,16 @@
 import { readFileSync, appendFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { evidence } from '../src/data/structure-evidence.ts';
+import { evidence, comparisonModels } from '../src/data/structure-evidence.ts';
 import { coordinates, chainsById } from './structure-source.mjs';
 import { accessions, digest, discover, entry, local, monitor } from './structure-audit.mjs';
 
 const baseline = JSON.parse(readFileSync('src/data/structure-provenance.json','utf8'));
 const ids = evidence.map(r=>r.pdb).sort();
 assert.deepEqual(Object.keys(baseline.entries).sort(),ids);
-const models = evidence.filter(r=>r.local);
+const models = comparisonModels;
 const snapshots = models.map(r=>r.pdb).sort();
+assert.ok(snapshots.every(id=>ids.includes(id)));
+assert.equal(new Set(comparisonModels.map(r=>r.key)).size,snapshots.length);
 assert.deepEqual(Object.keys(chainsById).sort(),snapshots);
 assert.deepEqual(Object.entries(baseline.entries).filter(([,r])=>r.hash!==null).map(([id])=>id).sort(),snapshots);
 assert.deepEqual(Object.keys(baseline.discovery).sort(),Object.keys(accessions).sort());

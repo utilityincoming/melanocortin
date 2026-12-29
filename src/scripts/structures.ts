@@ -210,7 +210,8 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         item.append(button); list.append(item);
       }
       canvas.setAttribute('aria-label',select.selectedOptions[0].text + '. Rotate with arrow keys.');
-      status.textContent = 'PDB ' + id + (id === '6W25' ? ' · inactive · X-ray' : ' · active · cryo-EM') + ' · peptide chain ' + data.peptide + ' · ' +
+      status.textContent = 'PDB ' + id + (id === '6W25' ? ' · inactive · X-ray' :
+        select.selectedOptions[0].dataset.active ? ' · active · cryo-EM' : ' · cryo-EM') + ' · peptide chain ' + data.peptide + ' · ' +
         data.ligand.length + ' modeled peptide residues · ' + contacts.length + ' receptor residues within 4 Å';
       details.hidden = false;
       refresh();

@@ -1,6 +1,7 @@
 import { gunzipSync } from 'node:zlib';
 
-export const chainsById = { '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L', '6W25':'B' };
+export const chainsById = { '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L', '6W25':'B',
+  '8W8W':'L', '8W8X':'L', '8W8Y':'L', '7F4I':'U', '8KIG':'L' };
 
 // Shared by the read-only monitor and explicit local snapshot refresh.
 export async function coordinates(id) {
@@ -40,6 +41,12 @@ export async function coordinates(id) {
     if (['H','D'].includes(line.slice(76,78).trim())) continue;
     const number = Number(line.slice(22,26));
     if (id === '6W25' && line[21] === protein && !spans.some(([lo,hi]) => number >= lo && number <= hi)) continue;
+    // Exclude terminal fusions and the engineered 8KIG loop, including insertion codes.
+    if (line[21] === protein) {
+      if (id === '7F4I' && (number < 1 || number > 317)) continue;
+      if (['8W8W','8W8X','8W8Y','8KIG'].includes(id) && (number < 2 || number > 323)) continue;
+      if (id === '8KIG' && (line[26] !== ' ' || (number > 214 && number < 236))) continue;
+    }
     const key = line.slice(17,20).trim() + ' ' + line.slice(22,27).trim();
     if (!chain.has(key)) chain.set(key, { key, atoms: new Map() });
     chain.get(key).atoms.set(line.slice(12,16).trim(), [30,38,46].map(i => Number(line.slice(i,i+8))));

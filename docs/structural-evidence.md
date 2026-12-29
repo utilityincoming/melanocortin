@@ -10,7 +10,7 @@ The **Structural evidence freshness** workflow runs Thursdays at 13:37 UTC on th
 
 ## Atlas expansion
 
-The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The 22 entries below are now searchable and linked to full RCSB models. A null hash marks an archive-only record. All 32 receive metadata monitoring. The ten local models retain coordinate checks, alignment and contact analysis. A null PMID means the archive listed no primary PMID at review. The monitor flags newly assigned identifiers.
+The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The 22 entries below are now searchable and linked to full RCSB models. A null hash marks an archive-only record. All 32 receive metadata monitoring. The 15 local models receive coordinate checks, alignment and contact analysis. A null PMID means the archive listed no primary PMID at review. The monitor flags newly assigned identifiers.
 
 The five unliganded Gs structures are grouped by their deposited titles. 40BF remains a separate Gs complex because its title does not assign a ligand. The 7AUE primary paper identifies setmelanotide. 8QJ2 uses an engineered receptor and 9ZJE a BRAL fusion. Ligand classifications do not assign functional states.
 
@@ -21,6 +21,12 @@ The five unliganded Gs structures are grouped by their deposited titles. 40BF re
 | MC3R | [8KIG](https://www.rcsb.org/structure/8KIG), [8W8W](https://www.rcsb.org/structure/8W8W), [8W8X](https://www.rcsb.org/structure/8W8X), [8W8Y](https://www.rcsb.org/structure/8W8Y), [9K3F](https://www.rcsb.org/structure/9K3F) |
 | MC4R | [21LT](https://www.rcsb.org/structure/21LT), [40BF](https://www.rcsb.org/structure/40BF), [40BG](https://www.rcsb.org/structure/40BG), [7AUE](https://www.rcsb.org/structure/7AUE), [7F58](https://www.rcsb.org/structure/7F58), [7PIV](https://www.rcsb.org/structure/7PIV), [8QJ2](https://www.rcsb.org/structure/8QJ2), [8WKY](https://www.rcsb.org/structure/8WKY), [8WKZ](https://www.rcsb.org/structure/8WKZ), [9K3K](https://www.rcsb.org/structure/9K3K) |
 | MC5R | [8IOD](https://www.rcsb.org/structure/8IOD), [9K3H](https://www.rcsb.org/structure/9K3H) |
+
+## Comparative explorer
+
+8W8W, 8W8X and 8W8Y use MC3R chain R and peptide L. SHU9119 is U in 7F4I and L in 8KIG. Retain only receptor numbering in chain R and exclude the engineered insertion in 8KIG. Peptide indices are deposited residue labels, not offsets in a mature sequence.
+
+The 15-model fit has 67 shared Cα positions and six pocket rows. The 8KIG and 6W25 RMS deviations are pinned separately. The independent ten-model activation fit retains 69 positions. Check both when revising snapshots.
 
 ## Review procedure
 

@@ -249,6 +249,20 @@ try {
   await mechanics.locator('[value=off]').press('ArrowRight');
   assert.ok(await mechanics.locator('.gs polyline').isVisible());
   assert.equal(await mechanics.locator('.off polyline').isVisible(), false);
+  await open('/structures#structure-explorer');
+  const presets = page.locator('[data-module="structures"] .presets a');
+  assert.equal(await presets.count(),6);
+  for (const [i,left,right] of [[0,'PHE 7','PHE 6'],[1,'PHE 6','PHE 6'],[3,'4J2 4','4J2 4'],[4,'4J2 4','4J2 4']]) {
+    const href = await presets.nth(i).getAttribute('href');
+    await presets.nth(i).click();
+    await page.waitForURL(url=>url.search===new URL(href,base).search);
+    const pair = new URL(href,base).searchParams.get('pair').split(',');
+    for (const [side,label] of [left,right].entries()) {
+      const view = page.locator('.model').nth(side);
+      await view.locator('small').filter({hasText:pair[side].toUpperCase()}).waitFor();
+      assert.equal(await view.locator('.peptide select').inputValue(),label);
+    }
+  }
   await open('/structures?pair=7f55,6w25&motif=2#structure-explorer');
   const corePicker = page.locator('.motif');
   const peptideMarkers = page.locator('.model .marker');
@@ -265,15 +279,15 @@ try {
   await models.last().locator('small').filter({ hasText: '8INR' }).waitFor();
   await model.locator('small').filter({ hasText: '7F4D' }).waitFor();
   const positions = page.locator('[data-module="structures"] .position');
-  await positions.selectOption({ label: 'PHE 51 · 5 of 10 contacts' });
+  await positions.selectOption({ label: 'PHE 51 · 10 of 15 contacts' });
   assert.match(await model.locator('.marker').innerText(), /PHE 45 · within/);
   assert.match(await models.last().locator('.marker').innerText(), /PHE 43 · outside/);
   await model.getByText('Reset', { exact: true }).click();
-  assert.equal(await page.locator('.matrix tbody td strong').count(), 38);
-  assert.match(await page.locator('.matrix tbody tr').nth(1).locator('td').nth(3).innerText(), /DPN 5/);
+  assert.equal(await page.locator('.matrix tbody td strong').count(), 59);
+  assert.match(await page.locator('.matrix tbody tr').nth(2).locator('td').nth(3).innerText(), /DPN 5/);
   const peer = models.last().locator('canvas');
   const originalPeer = await peer.evaluate(el => el.toDataURL());
-  for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53','6W25']) {
+  for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53','6W25','8W8W','8W8X','8W8Y','7F4I','8KIG']) {
     await model.locator(':scope > select').selectOption(id);
     await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
     assert.ok(await model.locator('li button').count() > 0);
@@ -1050,8 +1064,8 @@ try {
   assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 26);
   assert.equal(await plain.locator('#structure-evidence a[href^="https://pubmed.ncbi.nlm.nih.gov/"]:visible').count(), 26);
   await plain.goto(new URL('/structures#pharmacophore', base).href);
-  assert.equal(await plain.locator('.core tbody td').count(), 40);
-  assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 1);
+  assert.equal(await plain.locator('.core tbody td').count(), 60);
+  assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 3);
   await plain.goto(new URL('/structures#calcium-explorer', base).href);
   await plain.locator('.calcium [value="7PIU"]').check();
   await plain.locator('.calcium [value="4"]').check();
