@@ -725,7 +725,7 @@ try {
   assert.equal(await page.locator('.record-dot[tabindex="0"]').count(), 1);
   await open('/selectivity/structures');
   const cross = page.locator('[data-module="cross-receptor"]');
-  const crossResult = cross.locator('[role=status]');
+  const crossResult = cross.locator('.controls [role=status]');
   const crossProfile = cross.locator('[data-ligand]:visible');
   await cross.locator('.controls').waitFor();
   assert.equal(await page.locator('.reading-nav').count(),1);
