@@ -1,8 +1,10 @@
 ---
 import { motifs, motifLabels } from '../data/peptide-motifs';
-import { receptorFit, occupancyFit } from '../lib/receptor-fit.mjs';
+import ContactFingerprints from './ContactFingerprints.astro';
+import { peptideFit } from '../data/contact-fingerprints';
+import { occupancyFit } from '../lib/receptor-fit.mjs';
 import { comparisonModels as entries, explorerModels, occupancyPairs } from '../data/structure-evidence';
-const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:{byId:Record<string,unknown>}} = receptorFit(entries.map(r=>r.pdb));
+const fit = { ...peptideFit, view:{...peptideFit.view, byId:{...peptideFit.view.byId}} };
 const pairs = occupancyPairs.map(({apo,bound})=>{
   const {count,rms,transform} = occupancyFit(fit.view,apo.pdb,bound.pdb);
   fit.view.byId[apo.pdb] = transform;
@@ -120,22 +122,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     </tr>)}</tbody>
   </table>
 </div>
-<h3 id="conserved-pocket">Conserved pocket positions</h3>
-<p>Each row shows the same amino acid at a corresponding position in all 15 peptide-bound models.
-  Read down each cell from the receptor residue to its nearest peptide partner and the shortest
-  distance between their non-hydrogen atoms. A dash means no partner within 4 Å.</p>
-<p id="ligand-contacts">Compare α-MSH at MC1R and MC5R. At MC1R HIS 260 the nearest peptide residue is TRP 9.
-  At the corresponding MC5R position, HIS 257, it is GLY 10.</p>
-{['Receptor representatives','Additional ligand complexes','MC3R hormones and SHU9119 complexes'].map((title,i) => (
-<div class="matrix" role="region" tabindex="0" aria-label={title}>
-  <table>
-    <caption>{title}</caption>
-    <thead><tr>{entries.slice(i*5,i*5+5).map(r=><th scope="col">{r.id}<span>{r.ligand}</span><a href={r.record}>{r.pdb}</a></th>)}</tr></thead>
-    <tbody>{fit.rows.map(row=><tr>{row.slice(i*5,i*5+5).map(p=><td><span>{p.label}</span>{p.partner ?
-      <><strong>{p.partner}</strong><span>{p.distance?.toFixed(1)} Å</span></> : '–'}</td>)}</tr>)}</tbody>
-  </table>
-</div>
-))}
+<ContactFingerprints />
 <details class="method">
   <summary>How to read these structures</summary>
   <p>We aligned each modeled receptor sequence to MC4R (7PIU) with a global alignment
@@ -181,16 +168,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   }
   .position { margin:.35rem 0 1rem; }
   .marker { font-weight:600; font-size:.85rem; }
-  .matrix { overflow-x:auto; margin-bottom:1rem; }
-  .matrix table { width:100%; font-size:.85rem; font-variant-numeric:tabular-nums; }
-  .matrix :is(th,td) { text-align:center; padding:.5rem .12rem; border-bottom:1px solid var(--border); }
   .peptide { display:block; margin-block:.65rem; font-size:.87rem; }
-  .matrix caption { text-align:left; padding:.5rem 0; font-weight:600; }
-  .matrix td { vertical-align:top; font-variant-numeric:tabular-nums; }
-  .matrix strong { color:var(--accent-strong); white-space:nowrap; }
-  .matrix th span { font-size:.76rem; font-weight:400; }
-  .matrix span { display:block; white-space:nowrap; }
-  .matrix tbody tr:hover { background:var(--accent-soft); }
   .occupancy { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.7rem; background:var(--accent-soft); border-radius:.6rem; }
   .occupancy strong { margin-right:auto; }
   .occupancy a { padding:.5rem; font-weight:600; }
