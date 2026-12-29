@@ -10,6 +10,10 @@ import ReceptorFold from '../components/fig/ReceptorFold.astro';
 import CalciumPocket from '../components/fig/CalciumPocket.astro';
 import ActivationSwitch from '../components/fig/ActivationSwitch.astro';
 
+import { receptors } from '../data/receptors';
+import { atlasEntry } from '../data/receptor-atlas';
+const complexes = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+
 const faqs = [
   {
     q: 'What do melanocortin receptors look like?',
@@ -91,6 +95,24 @@ const faqs = [
     of nearly every side effect in the field: a molecule shaped to fit one of
     these pockets will very nearly fit the other four.
   </p>
+
+  <h2 id="receptor-structures">Five human receptor structures</h2>
+  <p>Each entry shows a human receptor bound to an agonist and coupled to Gs.
+    Open a PDB record for its experimental methods or rotate the complex in
+    the RCSB 3D viewer. Resolution describes the cryo-EM map.<Cite n={3} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
+  <div class="complex-list">
+    {complexes.map(r => (
+      <div class="complex-row">
+        <a href={'/receptors/' + r.slug}><strong>{r.id}</strong></a>
+        <span><a href={r.ligandPath}>{r.ligand}</a>{r.id === 'MC2R' && ' + MRAP1'}</span>
+        <span><a href={r.record}>PDB {r.pdb}</a> · {r.resolution} Å</span>
+        <a href={r.viewer} aria-label={'Explore ' + r.id + ' in 3D at RCSB'}>View in 3D ↗</a>
+      </div>
+    ))}
+  </div>
+  <p>MC1R and MC5R both appear here with α-MSH. Compare their{' '}
+    <a href="/receptors?pair=mc1r,mc5r#receptor-guide">signaling, assay records and evidence</a>{' '}
+    to see how their biological roles differ.</p>
 
   <h2>First light: the cryo-EM wave</h2>
   <p>
@@ -276,3 +298,12 @@ const faqs = [
 
   <RelatedPages slug="structures" />
 </PageLayout>
+
+<style>
+  .complex-row { display:grid; grid-template-columns: .8fr 1.4fr 1.7fr 1fr; align-items:baseline; gap:.45rem; padding:.95rem 0; border-bottom:1px solid var(--border); font-size:.92rem; font-variant-numeric:tabular-nums; }
+  .complex-row > :last-child { text-align:right; }
+  @media (max-width:42rem) {
+    .complex-row { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); overflow-wrap:anywhere; }
+    .complex-row > :nth-child(even) { text-align:right; }
+  }
+</style>

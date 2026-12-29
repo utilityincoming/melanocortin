@@ -1,5 +1,6 @@
 ---
 import ReceptorLigands from './ReceptorLigands.astro';
+import { atlasEntry } from '../data/receptor-atlas';
 import { receptors } from '../data/receptors';
 
 // At-a-glance comparison rows. Kept explicit (not derived from the data file)
@@ -48,20 +49,21 @@ const rows = [
 ] as const;
 
 const fields = [
-  ['Tissue', 'where'], ['Function', 'job'], ['Endogenous ligands', 'ligands'], ['Assay evidence', 'assays'],
+  ['Tissue', 'where'], ['Function', 'job'], ['Endogenous ligands', 'ligands'], ['Ligand selectivity', 'assays'],
+  ['Cryo-EM complex with Gs', 'structure'],
   ['Signaling', 'signaling'], ['Accessory protein', 'accessory'], ['Gene locus', 'gene'],
-  ['Loss of function', 'fails'], ['Approved drug examples', 'drug'],
+  ['Loss of function', 'fails'], ['Evidence by study type', 'study'], ['Approved drug examples', 'drug'],
 ] as const;
 const profiles = rows.map(row => {
   const receptor = receptors.find(r => r.slug === row.slug);
   if (!receptor) throw new Error('Missing receptor profile ' + row.slug);
-  return { ...receptor, ...row };
+  return { ...receptor, ...row, atlas: atlasEntry(row.id) };
 });
 ---
 
 <section id="receptor-guide" data-module="receptors">
   <h2 id="section-the-five-at-a-glance">Compare receptors</h2>
-  <p class="text-sm text-[var(--text-muted)]">Each receptor links to its profile and sources. A dash means no example is listed.</p>
+  <p class="text-sm text-[var(--text-muted)]">Each column connects a receptor to a structure and a separate study. The study may involve a different ligand. A dash means no drug example is listed.</p>
   <div data-needs-js class="pickers">
     <label class="mt-3 flex min-h-9 items-center gap-2 text-sm">
       <input type="checkbox" class="size-4 accent-[var(--accent-strong)]" /> Show all five receptors
@@ -87,7 +89,18 @@ const profiles = rows.map(row => {
             <td data-slug={r.slug}>
               {key === 'ligands' ? <ReceptorLigands receptor={r.id} /> :
                key === 'assays' ? <a href={`/selectivity/receptor/${r.slug}`}>{r.id} measurements</a> :
-               key === 'gene' ? <a href={r.hgnc}>{r.gene} · HGNC<span class="sr-only"> for {r.id}</span></a> : r[key]}
+               key === 'structure' ? (
+                 <div class="complex">
+                   <a href={r.atlas.ligandPath}>{r.atlas.ligand}</a>{r.id === 'MC2R' && ' + MRAP1'}
+                   <div><a href={r.atlas.record}>PDB {r.atlas.pdb}</a> · {r.atlas.resolution} Å</div>
+                   <a href={r.atlas.viewer} aria-label={'View ' + r.id + ' complex in 3D at RCSB'}>View in 3D ↗</a>
+                 </div>
+               ) : key === 'study' ? (
+                 <div class="study">
+                   <strong>{r.atlas.evidence}</strong>{' '}
+                   <a href={r.atlas.destination}>{r.atlas.question}</a>
+                 </div>
+               ) : key === 'gene' ? <a href={r.hgnc}>{r.gene} · HGNC<span class="sr-only"> for {r.id}</span></a> : r[key]}
             </td>
           ))}</tr>
         </tbody>
@@ -96,6 +109,9 @@ const profiles = rows.map(row => {
   </div>
 </section>
 <style>
+  .study strong { display:block; color:var(--text-muted); font-size:.84rem; }
+  .complex div { margin:.35rem 0; font-variant-numeric:tabular-nums; }
+
   table { min-width: 60rem; table-layout: fixed; }
   .paired table { min-width: 0; }
   th[scope=rowgroup] span { position: sticky; left: .5rem; }
