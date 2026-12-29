@@ -9,37 +9,52 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import SaltLoop from '../components/fig/SaltLoop.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+import { bindingRows } from '../data/binding';
+
+const assay = bindingRows.find(row => row.id === 'g-msh')!.cells.MC3R!;
+const gamma2 = 'YVMGHFRWDRFG';
+const forms = [
+  { name: 'γ1-MSH', sequence: gamma2.slice(0, 11), end: '11 amino acids · amidated end' },
+  { name: 'γ2-MSH', sequence: gamma2, end: '12 amino acids · terminal glycine' },
+];
+// Ni et al. (2003), figures 2a and 3a. Independent diet groups, mean ± SEM.
+const comparisons = [
+  { name: 'PC2', n: 8, control: ['83 ± 5', '94 ± 5'], knockout: ['104 ± 5', '158 ± 9'] },
+  { name: 'MC3R', n: 5, control: ['78 ± 2', '82 ± 2'], knockout: ['88 ± 4', '145 ± 2'] },
+];
+
 const faqs = [
   {
     q: 'What is γ-MSH?',
-    a: 'Gamma-melanocyte-stimulating hormone (γ-MSH) is a melanocortin peptide cut from the N-terminal end of POMC. Unlike the broad-spectrum α-MSH, it is relatively selective for the MC3R receptor and is best known not for pigment or appetite but for its role in sodium balance and blood pressure.',
+    a: 'Gamma-melanocyte-stimulating hormone is a family of peptides from the beginning of the POMC precursor. Researchers have studied how these peptides influence sodium excretion and blood pressure in rodents.',
   },
   {
-    q: 'How many forms of γ-MSH are there?',
-    a: 'Three, all cut from the same N-terminal fragment of POMC: γ1-MSH (11 amino acids, amidated), γ2-MSH (12 amino acids) and the longer, glycosylated γ3-MSH. They share the melanocortin core sequence and differ at their C-terminal ends. Most of the salt-and-blood-pressure work has used γ2-MSH.',
+    q: 'How do γ1-MSH, γ2-MSH and γ3-MSH differ?',
+    a: 'The commonly described γ1 form has 11 amino acids and an amidated end. The γ2 form has 12 amino acids and ends in glycine. The longer γ3 form can carry a carbohydrate chain.',
   },
   {
-    q: 'What receptor does γ-MSH act on?',
-    a: 'γ-MSH is the most MC3R-preferring of the natural melanocortins — MC3R was in fact discovered as “a receptor for γ-melanotropin” in 1993. Structures show its C-terminal tail reaching into a groove specific to MC3R. It has only weaker activity at MC1R, MC4R and MC5R, and none at MC2R.',
+    q: 'Which receptor responds to γ-MSH?',
+    a: 'γ-MSH preferentially activates MC3R in receptor studies. The peptide can also interact with other melanocortin receptors. Receptor preference depends on the assay.',
   },
   {
-    q: 'How does γ-MSH affect blood pressure?',
-    a: 'In two opposite ways. Circulating γ-MSH, acting through MC3R, promotes sodium excretion and helps keep blood pressure normal on a high-salt diet; mice lacking MC3R or lacking γ-MSH develop salt-sensitive hypertension. Injected directly into the brain, however, γ-MSH raises blood pressure by stimulating sympathetic outflow — through an amiloride-sensitive sodium channel rather than through MC3R.',
+    q: 'Does γ-MSH raise or lower blood pressure?',
+    a: 'Both responses have been reported in mice. Replacing a deficient signal in salt-sensitive mice lowered pressure. A separate experiment using a rapid intravenous injection raised pressure and heart rate.',
   },
   {
-    q: 'Is γ-MSH a blood pressure drug?',
-    a: 'No. A stabilized γ-MSH analogue prevented salt-induced hypertension in rats, and the loop it acts on is a plausible target for salt-sensitive hypertension, but no γ-MSH-based medicine has entered clinical development. MC3R is now a drug target for a different reason — dual MC3R/MC4R agonists for obesity.',
+    q: 'Can γ-MSH treat high blood pressure in people?',
+    a: 'The salt-loading studies described here involved rodents. They do not establish whether γ-MSH is safe or effective for treating hypertension in people.',
   },
 ];
 ---
 
 <PageLayout
   title="γ-MSH"
-  seoTitle="γ-MSH (gamma-MSH): the MC3R-selective melanocortin"
-  kicker="Endogenous ligand · Sodium balance"
-  description="Gamma-melanocyte-stimulating hormone (γ-MSH) is a POMC-derived peptide that preferentially activates MC3R and influences sodium balance in animal models."
-  seoDescription="γ-MSH is the MC3R-leaning melanocortin cut from the N-terminal end of POMC — known less for pigment or appetite than for sodium balance and blood pressure."
-  updated="2026"
+  seoTitle="γ-MSH (Gamma-MSH) | MC3R, Sodium and Blood Pressure"
+  kicker="Endogenous peptide · Sodium balance"
+  description="Gamma-melanocyte-stimulating hormone (γ-MSH) activates MC3R. In rodents, disrupting this pathway changes how blood pressure responds to salt."
+  seoDescription="Compare γ-MSH peptide forms and MC3R binding, see blood pressure measurements from mouse studies and explore why different experiments gave opposite results."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Gamma-melanocyte-stimulating hormone', type: 'MedicalEntity' },
     { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
@@ -47,126 +62,134 @@ const faqs = [
   ]}
 >
   <PeptideGuide slot="opening-figure" id="g-msh" />
-  <KeyTakeaways items={[
-    [3, 'γ-MSH derives from the N-terminal region of POMC.'],
-    [2, 'γ-MSH activates MC3R.'],
-    [5, 'Disruption of this pathway in mice can increase blood pressure on a high-salt diet.'],
+  <KeyTakeaways heading="What the experiments show" items={[
+    [4, 'Rats excreted more sodium in urine during γ-MSH infusion.'],
+    [5, 'Mice lacking MC3R developed high blood pressure on a high-salt diet.'],
+    [8, 'A rapid intravenous injection raised blood pressure even in mice lacking MC3R.'],
   ]} />
+  <nav class="gamma-guide" aria-label="γ-MSH topics">
+    <a href="#gamma-forms">Peptide forms</a>
+    <a href="#gamma-pressure">Mouse study results</a>
+    <a href="#section-the-pressor-paradox">Opposite pressure responses</a>
+  </nav>
 
-  <p>
-    γ-MSH — gamma-melanocyte-stimulating hormone — is the melanocortin that refuses to
-    fit the pattern. Most peptides in this family, led by <a href="/alpha-msh">α-MSH</a>,
-    are broad-spectrum signals that touch several receptors and headline in pigment and
-    appetite. γ-MSH is comparatively picky about its receptor, and its main claim to
-    fame is somewhere else entirely: the control of sodium and blood pressure.<Cite n={1} />
-  </p>
+  <h2 id="section-three-peptides-from-the-quiet-end-of-pomc">Where does γ-MSH come from?</h2>
+  <p>Enzymes cut <a href="/pomc">proopiomelanocortin (POMC)</a> into smaller
+    peptides. The beginning of POMC contains the γ-MSH sequence. Other regions
+    give rise to <a href="/alpha-msh">α-MSH</a> through ACTH and{' '}
+    <a href="/beta-msh">β-MSH</a> through β-lipotropin.<Cite n={3} /></p>
+  <figure id="gamma-forms">
+    <figcaption>Two short forms of γ-MSH aligned from the first amino acid</figcaption>
+    {forms.map(form => (
+      <div class="form-row">
+        <strong>{form.name}</strong> · {form.end}
+        <ol aria-label={form.name + ' amino acid sequence'}>
+          {Array.from(form.sequence, (letter, index) => (
+            <li class:list={{ core: index >= 4 && index <= 7 }}><small>{index + 1}</small> <b>{letter}</b></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p>Positions 5–8 contain the shared <a href="/glossary#his-phe-arg-trp">His–Phe–Arg–Trp</a>{' '}
+      sequence. Processing the glycine at the end of γ2-MSH leaves an amide
+      on the final phenylalanine of γ1-MSH. The longer γ3-MSH form can carry
+      a carbohydrate chain.<Cite n={3} /></p>
+  </figure>
+  <p>Researchers also studied longer fragments from this region of POMC.
+    Some stimulated adrenal cell division in experiments. That finding
+    concerns a different outcome from the cortisol response to{' '}
+    <a href="/acth">ACTH</a>.<Cite n={10} /></p>
 
+  <h2 id="section-the-receptor-built-for-it">How does γ-MSH bind MC3R?</h2>
+  <p>Researchers identified <a href="/receptors/mc3r">MC3R</a> as a receptor
+    responsive to γ-MSH in 1993.<Cite n={2} /> A later cryo-electron microscopy
+    study showed how the end of the peptide contacts a groove in MC3R.
+    These contacts help explain the peptide’s receptor preference.<Cite n={11} /></p>
+  <details id="gamma-assay">
+    <summary>What did the human MC3R binding assay measure?</summary>
+    <p>{assay.note}<Cite n={11} /></p>
+    <p>The <a href="/selectivity/g-msh">assay record</a> describes displacement
+      of a labeled peptide. This measurement alone cannot establish the
+      relative strength of binding at every receptor or predict a blood pressure response.</p>
+  </details>
+
+  <h2 id="section-a-job-in-salt">How does γ-MSH affect sodium balance?</h2>
+  <p>When researchers infused γ-MSH into rats, the animals excreted more
+    sodium in their urine. Physiologists call this <strong>natriuresis</strong>.<Cite n={4} />{' '}
+    Rodent studies suggest this response helps limit the rise in blood pressure
+    when salt intake increases.<Cite n={1} /></p>
   <Figure
-    caption="The salt loop. A high-sodium diet raises pituitary γ-MSH; γ-MSH acts through MC3R to increase sodium excretion, and blood pressure holds. Remove MC3R, remove the enzyme that makes γ-MSH, or block the receptor, and the same diet produces salt-sensitive hypertension."
+    caption="A proposed feedback loop in rodents. A high-salt diet increases circulating γ-MSH. Signaling through MC3R helps the animals excrete sodium. The site of action remains uncertain."
     sourceCount={4}
-    source="Schematic, after Ni et al. 2003, Ni et al. 2006 (J Hypertens), Kathpalia et al. 2011 and Humphreys 2004."
+    source="Rodent studies by Ni and colleagues (2003, 2006 and 2007, references 5, 8 and 9) and Kathpalia and colleagues (2011, reference 7)."
   >
     <SaltLoop />
   </Figure>
 
-  <h2>Three peptides from the quiet end of POMC</h2>
-  <p>
-    <a href="/system">POMC</a> is cut into its hormones at pairs of basic amino acids,
-    and the melanocortins come from three different stretches of it. α-MSH is carved
-    from within ACTH in the middle; <a href="/beta-msh">β-MSH</a> from β-lipotropin at
-    the C-terminal end; and γ-MSH from the N-terminal fragment, the part of the
-    precursor that was for years regarded as biologically silent.<Cite n={3} /> Three
-    versions exist, cut at different points of that fragment: γ1-MSH, an 11-residue
-    amidated peptide; γ2-MSH, one residue longer; and γ3-MSH, a longer glycosylated
-    form. All three carry the His-Phe-Arg-Trp core that defines the family, and the
-    processing that releases them depends on prohormone convertase 2, the same enzyme
-    that finishes α-MSH in the brain.<Cite n={3} /> The N-terminal fragment and its
-    products are not quite silent at the adrenal, either: in 1982 Lowry's group showed
-    that N-terminal POMC peptides stimulate adrenal cell division, and the longer
-    γ3-MSH forms potentiate ACTH's steroidogenic effect — a supporting role to the
-    receptor <a href="/receptors/mc2r">MC2R</a> that γ-MSH itself cannot
-    activate.<Cite n={10} />
-  </p>
+  <h3 id="gamma-pressure">Blood pressure after one week on each diet</h3>
+  <p>Ni and colleagues compared mice missing the processing enzyme PC2
+    with their controls. They separately compared mice missing MC3R with
+    a second control group.<Cite n={5} /></p>
+  <table id="gamma-results">
+    <caption>Mean arterial pressure in mice (mmHg)</caption>
+    <thead><tr><th scope="col">Mouse group</th><th scope="col">Low salt</th><th scope="col">High salt</th></tr></thead>
+    {comparisons.map(group => (
+      <tbody>
+        <tr><th colspan="3" scope="rowgroup">{group.name} experiment · {group.n} mice per group</th></tr>
+        <tr><th scope="row">Control</th>{group.control.map(value => <td>{value}</td>)}</tr>
+        <tr><th scope="row">Without {group.name}</th>{group.knockout.map(value => <td>{value}</td>)}</tr>
+      </tbody>
+    ))}
+  </table>
+  <p>Each value shows the mean ± standard error of the mean. Different mice
+    received the two diets. In both experiments, the group missing a pathway
+    component had higher pressure on the high-salt diet than its matched
+    controls.<Cite n={5} /></p>
+  <details id="gamma-rescue">
+    <summary>Why did giving γ-MSH help only one group?</summary>
+    <p>Without PC2, mice had very little circulating γ-MSH. Giving them the
+      peptide lowered blood pressure. Mice without MC3R already had abundant
+      γ-MSH, but lacked the receptor needed for that response. Giving more
+      peptide failed to lower their pressure.<Cite n={5} /></p>
+  </details>
+  <details id="gamma-kidney">
+    <summary>Does MC3R act directly in the kidney?</summary>
+    <p>One team detected MC3R in rat kidneys and reported higher levels
+      with greater salt intake.<Cite n={6} /> Another team found neither
+      MC3R protein nor its messenger RNA in mouse kidneys. In cultured mouse
+      collecting duct cells, γ-MSH had no measurable effect on salt transport.<Cite n={7} /></p>
+    <p>The studies used different species and methods. A role for nerves
+      that regulate the kidney remains possible.<Cite n={7} /> See the{' '}
+      <a href="/receptors#map-mc3r">mouse MC3R pathway</a>.</p>
+  </details>
 
-  <h2>The receptor built for it</h2>
-  <p>
-    Where α-MSH activates four of the five receptors strongly, γ-MSH is relatively{' '}
-    <a href="/receptors/mc3r">MC3R</a>-preferring. The pairing is written into the
-    receptor's history: when MC3R was cloned in 1993 the paper described it as a
-    receptor for γ-melanotropin, because it was the first melanocortin receptor that
-    responded well to γ-MSH, and it was found in the hypothalamus and limbic
-    system rather than in skin or adrenal.<Cite n={2} /> Thirty years later the cryo-EM
-    structure of MC3R bound to γ-MSH showed why: beyond the shared core, the
-    peptide's C-terminal tail reaches into a groove specific to MC3R that α-MSH
-    cannot use, while at the neighboring <a href="/receptors/mc5r">MC5R</a> the same tail barely makes
-    contact.<Cite n={11} /> γ-MSH has weaker activity at MC1R, MC4R and MC5R and
-    none at MC2R. See the <a href="/selectivity/g-msh">γ-MSH assay record</a> and the{' '}
-    <a href="/receptors#map-mc3r">MC3R pathway in mice</a>.
-  </p>
+  <h2 id="section-the-pressor-paradox">Why did blood pressure fall in one experiment and rise in another?</h2>
+  <p><strong>Lower pressure in mice deficient in γ-MSH.</strong> In mice lacking
+    PC2 that developed hypertension on a high-salt diet, a small injection
+    of γ-MSH into a brain ventricle lowered pressure. The same amount given
+    intravenously had no detectable effect.<Cite n={5} /></p>
+  <p><strong>Higher pressure after a rapid intravenous injection.</strong>
+    In a separate study of anesthetized mice, an intravenous bolus of γ-MSH
+    raised blood pressure and heart rate even in mice lacking MC3R.
+    Giving the sodium channel blocker benzamil into a brain ventricle first
+    prevented both increases.<Cite n={8} /></p>
+  <p>The animals’ starting conditions, the amounts of peptide and the way
+    researchers delivered it differed. The blocker experiment suggests a
+    role for a sodium channel in the brain. It leaves open whether normal
+    levels of γ-MSH cause the same response.<Cite n={8} /><Cite n={12} /></p>
 
-  <h2>A job in salt</h2>
-  <p>
-    γ-MSH's distinctive role is in <strong>sodium balance</strong>. Infused into rats
-    at doses that leave blood pressure and kidney blood flow unchanged, it increases
-    sodium excretion — a natriuretic effect that does not run through the usual
-    hemodynamic routes.<Cite n={4} />{' '}
-    The physiology behind it is a feedback loop. Eating more salt raises the
-    pituitary's processing of POMC to γ-MSH and the level of γ-MSH in the blood;
-    γ-MSH, through MC3R, drives sodium out; blood pressure stays
-    normal.<Cite n={1} /> The decisive test was to break the loop. Mice lacking MC3R,
-    and mice lacking prohormone convertase 2 and therefore unable to make γ-MSH,
-    have normal blood pressure on an ordinary diet but become markedly hypertensive
-    on a high-salt one. In the PC2-deficient animals, infusing γ-MSH brought the
-    pressure back down; in the MC3R-deficient animals it could not, because the
-    receptor was gone.<Cite n={5} /> A high-salt diet also raises MC3R abundance in
-    the rat kidney, as if the system turns up both the signal and the
-    receiver.<Cite n={6} />
-  </p>
-  <p>
-    Where the receptor actually sits is less settled than the loop itself. The
-    natural assumption was MC3R on kidney tubules, inhibiting sodium reabsorption
-    directly. But a careful look found neither MC3R protein nor its messenger RNA
-    in mouse kidney, and γ-MSH had no effect on sodium transport in collecting-duct
-    cells, which points instead to MC3R in the nervous system acting on the nerves
-    that control the kidney.<Cite n={7} /> The loop is real; the wiring diagram is
-    still being drawn.
-  </p>
+  <h2 id="section-why-there-is-no-msh-drug">What does this mean for hypertension treatment?</h2>
+  <p>Researchers used bromocriptine to suppress pituitary function in rats
+    on a high-salt diet. A stabilized γ-MSH analogue prevented the rise in
+    pressure seen in the control group.<Cite n={9} /> The experiment tested
+    prevention in a specific rat model. It cannot establish safety or benefit
+    for people with hypertension.</p>
 
-  <h2>The pressor paradox</h2>
-  <p>
-    At the same time, γ-MSH can <strong>raise</strong> blood pressure. Injected
-    directly into the brain of mice it increases blood pressure and heart rate by
-    stimulating sympathetic outflow — but this is not an MC3R effect. It happens
-    just as strongly in mice lacking MC3R, and it is abolished by benzamil, an
-    amiloride analogue, which points to γ-MSH acting on an amiloride-sensitive
-    sodium channel in the brain rather than on a melanocortin receptor. Central
-    α-MSH raises pressure too, but through MC4R, the route the obesity drugs have
-    had to contend with.<Cite n={8} /> So the same peptide lowers pressure through
-    its receptor in the periphery and raises it through a non-receptor route in
-    the brain. The two findings come from two different experiments — peptide
-    infused into the circulation versus peptide injected into the ventricles — and
-    the reviews that weigh them treat the salt loop as the physiological role and the
-    central pressor effect as a pharmacological one whose relevance at natural
-    concentrations is unproven.<Cite n={12} />
-  </p>
-
-  <h2>Why there is no γ-MSH drug</h2>
-  <p>
-    A stabilized γ-MSH analogue prevented a rise in blood pressure in rats
-    on a high-salt diet.<Cite n={9} /> That experiment leaves two clinical
-    questions open. Would the same intervention help people with salt-sensitive
-    hypertension, and what adverse effects might occur?
-  </p>
-
-  <h2>Bottom line: where does the evidence stand on γ-MSH?</h2>
-  <p>
-    Disrupting γ-MSH signaling in mice made blood pressure more sensitive
-    to dietary salt.<Cite n={5} /> Where does <a href="/receptors/mc3r">MC3R</a>{' '}
-    act? A rat kidney study reported evidence of the receptor, while a mouse
-    study found neither renal MC3R expression nor a direct effect on sodium
-    transport in cultured collecting duct cells.<Cite n={6} /><Cite n={7} />{' '}
-    Differences in species and methods make the results difficult to reconcile.
-  </p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-msh">What does the evidence establish?</h2>
+  <p>The mouse studies show that both peptide availability and a functioning
+    MC3R matter for the response to dietary salt.<Cite n={5} /> Where the
+    receptor acts and how much this pathway contributes to human blood
+    pressure regulation remain open questions.<Cite n={7} /><Cite n={12} /></p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not medical advice</p>
@@ -177,9 +200,29 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="gamma-msh" />
 </PageLayout>
+
+<style>
+  .gamma-guide { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:1.4rem 0; font-size:.93rem; }
+  #gamma-forms { margin:1.5rem 0; }
+  #gamma-forms figcaption, #gamma-results caption { padding:.75rem; text-align:left; background:var(--accent-soft); font-weight:600; }
+  .form-row { margin:1rem 0; font-size:.92rem; }
+  .form-row ol { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); padding:0; margin:.4rem 0; gap:.15rem; list-style:none; }
+  .form-row li { text-align:center; margin:0; padding:.5rem 0; border-bottom:2px solid var(--border); font:1rem var(--font-mono); }
+  .form-row small { display:block; margin-bottom:.35rem; font-size:.75rem; }
+  .form-row .core { background:var(--accent-soft); color:var(--accent-strong); border-color:currentColor; }
+  #gamma-results { width:100%; table-layout:fixed; font-variant-numeric:tabular-nums; }
+  #gamma-results th[scope=rowgroup] { text-align:left; background:var(--accent-soft); }
+  #gamma-results th:first-child:not([colspan]) { width:36%; }
+  #gamma-results td, #gamma-results th:not(:first-child) { text-align:right; }
+  details { padding:.9rem 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:35rem) {
+    #gamma-results :is(th,td) { padding:.6rem .18rem; font-size:.86rem; overflow-wrap:anywhere; }
+  }
+</style>
