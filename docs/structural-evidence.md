@@ -1,0 +1,28 @@
+# Structural evidence review
+
+## What the checks cover
+
+The atlas is a selection. The [baseline](../src/data/structure-provenance.json) records PDB release and revision dates, archive versions, primary PMIDs, methods and resolutions. Each SHA-256 covers the JSON serialization of the derived receptor and ligand trace, contact assignments, and, when present, the calcium site and Gαs terminus. It does not cover the full raw deposition. The public dashboard displays the pinned revision, not the time the monitor ran.
+
+Run `npm run check:structures` with Node 24 for the same offline checks and fixture tests used by the build. Run `npm run monitor:structures` to also query the RCSB [Data API](https://data.rcsb.org/), rebuild each snapshot in memory from deposited coordinates and search the [Search API](https://search.rcsb.org/) for experimental structures mapped to each of the five human UniProt accessions. No dependency installation is needed for those two commands.
+
+The **Structural evidence freshness** workflow runs Thursdays at 13:37 UTC on the default branch and supports manual runs. Its job summary records differences and incomplete queries. Both produce a failing run, independent of ordinary builds. A failed search does not count as a removal. A new match can be an older entry indexed recently. An entry that disappears may have changed mappings. The search can miss unmapped constructs and does not cover unpublished work.
+
+## Initial review list
+
+The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The remaining 22 were present at baseline. Inclusion below records discovery only. Check ligand identity, engineered constructs, experimental state and primary citation before deciding whether an entry belongs in the atlas.
+
+| Receptor | Additional PDB matches |
+| --- | --- |
+| MC1R | [7F4H](https://www.rcsb.org/structure/7F4H), [7F4I](https://www.rcsb.org/structure/7F4I), [9K3P](https://www.rcsb.org/structure/9K3P) |
+| MC2R | [9K3L](https://www.rcsb.org/structure/9K3L), [9ZJE](https://www.rcsb.org/structure/9ZJE) |
+| MC3R | [8KIG](https://www.rcsb.org/structure/8KIG), [8W8W](https://www.rcsb.org/structure/8W8W), [8W8X](https://www.rcsb.org/structure/8W8X), [8W8Y](https://www.rcsb.org/structure/8W8Y), [9K3F](https://www.rcsb.org/structure/9K3F) |
+| MC4R | [21LT](https://www.rcsb.org/structure/21LT), [40BF](https://www.rcsb.org/structure/40BF), [40BG](https://www.rcsb.org/structure/40BG), [7AUE](https://www.rcsb.org/structure/7AUE), [7F58](https://www.rcsb.org/structure/7F58), [7PIV](https://www.rcsb.org/structure/7PIV), [8QJ2](https://www.rcsb.org/structure/8QJ2), [8WKY](https://www.rcsb.org/structure/8WKY), [8WKZ](https://www.rcsb.org/structure/8WKZ), [9K3K](https://www.rcsb.org/structure/9K3K) |
+| MC5R | [8IOD](https://www.rcsb.org/structure/8IOD), [9K3H](https://www.rcsb.org/structure/9K3H) |
+
+## Review procedure
+
+1. Open the PDB version history and primary paper. Check author chains, construct boundaries, residue numbering, resolution and any replacement or withdrawal. If the run is incomplete, rerun it before changing the baseline.
+2. For a metadata-only revision, update the reviewed fields and leave the digest unchanged. For coordinate changes, run `node scripts/prepare-structures.mjs 7F53` with the affected ID. Inspect the trace, contact list, calcium and Gαs changes before recording the reviewed digest reported by the monitor. To inspect the local digest independently, substitute the ID in `node --input-type=module -e "import { digest, local } from './scripts/structure-audit.mjs'; console.log(digest(local('7F53')))"`.
+3. For a new or removed discovery, record the decision in the review PR and update only the applicable discovery list. Acknowledging an accession does not add it to the atlas. Adding a model also requires its chain mapping, experimental metadata, citation, coordinates, fit review and browser tests.
+4. Run the offline and live checks again, then review the rendered preview before merging. The workflow never commits, accepts a revision or changes a published record.
