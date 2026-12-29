@@ -11,7 +11,7 @@ export const speciesMarker: Record<ReceptorSpecies, string> = {
   human: '', mouse: 'ᵐ', rat: 'ʳ', mixed: '*', uncertain: '?',
 };
 export const speciesKey = 'Unmarked values are for human receptors. Symbols indicate mouse (ᵐ) or unresolved (?) species.';
-export type BindAction = 'agonist' | 'antagonist';
+export type BindAction = 'agonist' | 'antagonist' | 'unclassified';
 
 export interface Cell {
   p: number; // representative value (midpoint of any range); drives size + color
@@ -87,10 +87,10 @@ function mtIICompetition(nM: number, error: number): Cell {
 
 // Yeo Table 1, human columns, ref. 199 and footnote c. Yuan & Tao Table 2
 // identifies the endpoint. Yang's abstract specifies the tracer, not the IC₅₀s.
-function agrpDisplacement(nM: number): Cell {
+function agrpDisplacement(nM: number, action: BindAction): Cell {
   const p = 9 - Math.log10(nM);
   return {
-    p, display: p.toFixed(2), param: 'pIC50', action: X, nM, competition: true,
+    p, display: p.toFixed(2), param: 'pIC50', action, nM, competition: true,
     pmid: 33684608, otherPmids: [36291616, 9892020], secondaryReport: true,
     note: 'Displacement of labeled human AgRP(87–132). Yeo Table 1, footnote c, and Yuan and Tao Table 2 cite Yang. The unlabeled competitor is unresolved. The IC₅₀ comes from the reviews.',
   };
@@ -171,11 +171,11 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: agrpDisplacement(11.2),
+      MC3R: agrpDisplacement(11.2, X),
       MC4R: { p: 9 - Math.log10(12), display: '7.92', param: 'pIC50', action: X, pmid: 33470098,
         nM: 12, competition: true, verifiedPrimary: true,
         note: 'Ericson et al., Table 1. Human AgRP(86–132) displaced labeled AgRP at human MC4R in HEK293 cells. IC₅₀ 12 ± 1 nM (SEM).' },
-      MC5R: agrpDisplacement(25.6),
+      MC5R: agrpDisplacement(25.6, 'unclassified'),
     },
   },
   {
@@ -184,7 +184,7 @@ export const bindingRows: BindingRow[] = [
       MC1R: { p: 9 - Math.log10(1.9), display: '8.72', param: 'pKi', action: X, species: 'mouse',
         nM: 1.9, pmid: 7544613, verifiedPrimary: true,
         note: 'Blanchard et al., abstract. Competitive inhibition of radiolabeled melanocortin binding in mouse B16F10 melanoma cells. The 0.9 nM estimate describes inhibition of receptor activation.' },
-      MC3R: { p: 9 - Math.log10(190), display: '6.72', param: 'pKi', action: X, species: 'uncertain',
+      MC3R: { p: 9 - Math.log10(190), display: '6.72', param: 'pKi', action: 'unclassified', species: 'uncertain',
         nM: 190, pmid: 9047307, apparent: true, verifiedPrimary: true,
         note: 'Mouse agouti protein, apparent Kᵢ 190 ± 74 nM. The abstract does not specify receptor species or the type of uncertainty.' },
       MC4R: { p: 9 - Math.log10(54), display: '7.27', param: 'pKi', action: X, species: 'uncertain',
@@ -228,7 +228,8 @@ export const panelAssays: Record<keyof typeof panelLabels, string> = {
 };
 
 export const activityUrl = (id: number) => `https://www.ebi.ac.uk/chembl/api/data/activity/${id}.json`;
-export const assayNote = (cell: Cell) => [cell.panel && panelAssays[cell.panel], cell.note].filter(Boolean).join(' ') || undefined;
+export const assayNote = (cell: Cell) => [cell.panel && panelAssays[cell.panel], cell.note,
+  cell.action === 'unclassified' && 'Binding was measured. These data alone cannot establish functional antagonism.'].filter(Boolean).join(' ') || undefined;
 export const measurementType = (cell: Cell) => cell.apparent ? 'Apparent inhibition constant' : cell.param !== 'pIC50' ? 'Binding affinity' :
   cell.competition ? 'Binding inhibition' : 'IC₅₀ assay not specified';
 export const receptorSpecies = (cell: Cell) => ({

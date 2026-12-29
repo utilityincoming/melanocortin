@@ -96,7 +96,8 @@ const description = l.rows.map((row) => {
     ))}
   </svg>
   {l.rows.some((row) => row.has && row.action === 'antagonist') && (
-    <p class="chart-key">Outlined bars show antagonists.</p>
+    <p class="chart-key">Outlined bars show antagonists. {l.rows.filter(row => row.action === 'unclassified').map(row =>
+      <span>Functional action at {row.rid} remains unclassified.</span>)}</p>
   )}
   <p class="chart-key">Bars encode reported −log molar values across different assay records. {speciesKey}{' '}
     <a href={`/binding-matrix?ligand=${l.id}#binding-values`}>Assays, species, and sources →</a>

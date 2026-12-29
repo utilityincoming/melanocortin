@@ -12,7 +12,7 @@ const explorerLigands = [
   { name: 'Atumelnant', actions: { MC1R: null, MC2R: 'antagonist', MC3R: null, MC4R: null, MC5R: null } as const },
 ];
 const sign: Record<Exclude<Action, null>, string> = {
-  agonist: '+', partial: '±', antagonist: '⊥', inverse: '−',
+  agonist: '+', weaker: '±', unclassified: '?', antagonist: '⊥', inverse: '−',
 };
 
 // The dials' geometry, shared by the drawing and the buttons laid over it.

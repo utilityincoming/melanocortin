@@ -45,7 +45,7 @@ const other = family.find(l => l.id === peer)!;
     return <a href={`/receptors/${r.toLowerCase()}`}>
       <strong>{r}</strong>
       <span aria-hidden="true" class={`dot ${action ?? 'none'}`} />
-      <span>{action === 'partial' ? 'Weaker' : action ? ACTION_LABEL[action] : missingRecord}</span>
+      <span>{action === 'weaker' ? 'Weaker' : action === 'unclassified' ? 'Binding measured' : action ? ACTION_LABEL[action] : missingRecord}</span>
     </a>;
   })}
 </nav>

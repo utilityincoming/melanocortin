@@ -1,6 +1,6 @@
 import type { Receptor, ReceptorId } from './receptors';
 
-export type Action = 'agonist' | 'partial' | 'antagonist' | 'inverse' | null;
+export type Action = 'agonist' | 'weaker' | 'unclassified' | 'antagonist' | 'inverse' | null;
 
 export interface Ligand {
   id: string;
@@ -13,13 +13,13 @@ export interface Ligand {
 
 export const ACTION_LABEL: Record<Exclude<Action, null>, string> = {
   agonist: 'Agonist',
-  partial: 'Partial / weaker agonist',
+  weaker: 'Weaker agonist',
+  unclassified: 'Binding measured, action unclassified',
   antagonist: 'Antagonist',
   inverse: 'Inverse agonist',
 };
 
-// Activity profiles. Where selectivity is approximate, the weaker activity is
-// marked "partial" rather than overstated as a full agonist.
+// Weaker activity does not establish a reduced maximal response.
 export const ligands: Ligand[] = [
   {
     id: 'a-msh',
@@ -42,7 +42,7 @@ export const ligands: Ligand[] = [
     name: 'γ-MSH',
     kind: 'endogenous',
     note: 'Relatively selective for MC3R; weaker at the other subtypes.',
-    actions: { MC1R: 'partial', MC2R: null, MC3R: 'agonist', MC4R: 'partial', MC5R: 'partial' },
+    actions: { MC1R: 'weaker', MC2R: null, MC3R: 'agonist', MC4R: 'weaker', MC5R: 'weaker' },
     href: '/gamma-msh',
   },
   {
@@ -58,7 +58,7 @@ export const ligands: Ligand[] = [
     name: 'Agouti (ASIP)',
     kind: 'endogenous',
     note: 'Endogenous antagonist at MC1R (coat color) and MC4R.',
-    actions: { MC1R: 'antagonist', MC2R: null, MC3R: null, MC4R: 'antagonist', MC5R: null },
+    actions: { MC1R: 'antagonist', MC2R: null, MC3R: 'unclassified', MC4R: 'antagonist', MC5R: null },
     href: '/asip',
   },
   {
@@ -66,15 +66,15 @@ export const ligands: Ligand[] = [
     name: 'AgRP',
     kind: 'endogenous',
     note: 'The hunger peptide; opposes α-MSH at MC3R and MC4R, where it is an inverse agonist.',
-    actions: { MC1R: null, MC2R: null, MC3R: 'antagonist', MC4R: 'inverse', MC5R: null },
+    actions: { MC1R: null, MC2R: null, MC3R: 'antagonist', MC4R: 'inverse', MC5R: 'unclassified' },
     href: '/agrp',
   },
   {
     id: 'setmelanotide',
     name: 'Setmelanotide',
     kind: 'approved',
-    note: 'MC4R agonist for rare genetic and hypothalamic obesity; partial MC1R activity drives its skin-darkening.',
-    actions: { MC1R: 'partial', MC2R: null, MC3R: 'partial', MC4R: 'agonist', MC5R: 'partial' },
+    note: 'MC4R agonist for rare genetic and hypothalamic obesity. It also activates MC1R, which can darken skin.',
+    actions: { MC1R: 'weaker', MC2R: null, MC3R: 'weaker', MC4R: 'agonist', MC5R: 'weaker' },
     href: '/therapeutics#setmelanotide',
   },
   {
@@ -89,7 +89,7 @@ export const ligands: Ligand[] = [
     id: 'bremelanotide',
     name: 'Bremelanotide',
     kind: 'approved',
-    note: 'Non-selective agonist; central MC4R activity underlies its use for sexual desire.',
+    note: 'Activates several receptors, including MC4R. How it improves hypoactive sexual desire disorder remains unknown.',
     actions: { MC1R: 'agonist', MC2R: null, MC3R: 'agonist', MC4R: 'agonist', MC5R: 'agonist' },
     href: '/bremelanotide',
   },

@@ -54,14 +54,15 @@ const data = {
 
     <details class="border-y border-[var(--border)] py-3 text-sm">
       <summary class="cursor-pointer font-medium">How to read the matrix</summary>
-      <p class="mt-3 max-w-[70ch]">Read across for one compound or down for one receptor. The symbols describe the type of action. They do not rank potency or predict clinical benefit. “Partial / weaker” includes approximate selectivity. A weaker response alone does not establish partial agonism. A dash means the catalog has no entry for this pair.</p>
+      <p class="mt-3 max-w-[70ch]">Read across for one compound or down for one receptor. The symbols describe the type of action. They do not rank potency or predict clinical benefit. A weaker agonist may require a higher concentration. Establishing partial agonism requires comparing maximal responses in the same assay. A dashed ring means binding was measured but the functional action remains unclassified here. A dash means the catalog has no entry for this pair.</p>
       <p class="mt-2">For measured affinities and assay sources, see the <a class="quiet" href="/binding-matrix">binding matrix</a>.</p>
     </details>
 
     <!-- Legend -->
     <ul class="ex-legend not-prose mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
       <li><span class="dot agonist"></span> Agonist</li>
-      <li><span class="dot partial"></span> Partial / weaker</li>
+      <li><span class="dot weaker"></span> Weaker agonist</li>
+      <li><span class="dot unclassified"></span> Action unclassified</li>
       <li><span class="dot antagonist"></span> Antagonist</li>
       <li><span class="dot inverse"></span> Inverse agonist</li>
       <li><span class="dot none"></span> {missingRecord}</li>

@@ -476,7 +476,7 @@ export const terms: Term[] = [
   },
   {
     term: 'Bremelanotide',
-    def: 'PT-141. A non-selective melanocortin agonist (brand Vyleesi) approved for hypoactive sexual desire disorder in premenopausal women; acts via central MC4R circuits. Also in Phase 2 combined with tirzepatide for obesity.',
+    def: 'PT-141. A non-selective melanocortin agonist (brand Vyleesi) approved for hypoactive sexual desire disorder in premenopausal women. It activates MC4R. How it improves sexual desire remains unknown. Also in Phase 2 combined with tirzepatide for obesity.',
     href: '/bremelanotide',
   },
   {
