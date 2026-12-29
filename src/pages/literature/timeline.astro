@@ -1,15 +1,26 @@
 ---
+import { evidence } from '../../data/structure-evidence';
 import Timeline from '../../components/literature/Timeline.astro';
 import { receptors } from '../../data/receptors';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Takeaways from '../../components/literature/Takeaways.astro';
 import { milestones, tracks } from '../../data/research-timeline';
+
+const structures = new Map<string, string[]>();
+for (const entry of evidence) {
+  if (!entry.paper.pmid) continue;
+  const key = 'pmid-' + entry.paper.pmid;
+  if (!milestones.some(m => m.key === key && m.track === 'Structural biology'))
+    throw Error('Review new structural milestone: ' + key);
+  structures.set(key, [...structures.get(key) ?? [], entry.pdb]);
+}
+const decades = [...new Set(milestones.map(m => Math.floor(m.year / 10) * 10))];
 ---
 
 <PageLayout
-  title="Melanocortin research timeline"
+  title="Melanocortin scientific evidence timeline"
   kicker="Literature · History"
-  description="Trace receptor discoveries, human genetics, clinical trials and regulatory decisions from early α-MSH analogues to treatments for rare diseases."
+  description="Follow melanocortin receptor discoveries, genetics, structural biology, trials and regulatory decisions by decade. Trace structures to papers and PDB records."
   updated="2026"
 >
   <nav aria-label="Receptor timelines" class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
@@ -27,6 +38,8 @@ import { milestones, tracks } from '../../data/research-timeline';
     changes in how researchers understand or treat melanocortin-related conditions.
     Years mark publication or regulatory action. A trial can appear in print after approval.
     Decisions describe the indication at the time.</p>
+  <p>The <a href="/structures#receptor-structures">structural atlas</a> contributes {structures.size} papers.
+    Each appears once, even when the authors deposited several structures. PDB entries without a linked paper stay in the atlas.</p>
 
   <div id="track-picker" hidden>
     <label for="track">Show milestones</label>
@@ -34,9 +47,20 @@ import { milestones, tracks } from '../../data/research-timeline';
       <option value="">All research</option>
       {tracks.map(track => <option>{track}</option>)}
     </select>
+    <button type="button" id="reset-timeline">Reset</button>
+    <div class="decades" role="group" aria-label="Filter by decade">
+      {decades.map(year => (
+        <button type="button" data-era={year} aria-pressed="false">
+          <strong>{year}s</strong> <span></span>
+          <span class="dots" aria-hidden="true">
+            {milestones.filter(m => m.year >= year && m.year < year + 10).map(m => <i data-kind={m.track}></i>)}
+          </span>
+        </button>
+      ))}
+    </div>
     <span role="status"></span>
   </div>
-  <Timeline events={milestones} />
+  <Timeline events={milestones} structures={structures} />
   <a href="#milestones">Back to milestones</a>
 </PageLayout>
 
@@ -44,27 +68,56 @@ import { milestones, tracks } from '../../data/research-timeline';
   const picker = document.querySelector<HTMLElement>('#track-picker')!;
   const select = picker.querySelector('select')!;
   const events = Array.from(document.querySelectorAll<HTMLElement>('.history li'));
-  function filter() {
-    for (const item of events) item.hidden = !!select.value && item.dataset.track !== select.value;
-    picker.querySelector('[role=status]')!.textContent = `${events.filter(item => !item.hidden).length} of ${events.length}`;
-  }
-  picker.hidden = false;
-  select.addEventListener('change', () => {
-    filter();
-    if (document.getElementById(location.hash.slice(1))?.hidden) {
-      history.replaceState(history.state, '', location.pathname + location.search);
+  const buttons = Array.from(picker.querySelectorAll<HTMLButtonElement>('[data-era]'));
+  const initial = new URLSearchParams(location.search);
+  select.value = initial.get('track') ?? '';
+  if (select.selectedIndex < 0) select.value = '';
+  let era = buttons.find(b => b.dataset.era === initial.get('decade'))?.dataset.era ?? '';
+
+  function render(save = true) {
+    for (const item of events) {
+      item.hidden = (!!select.value && item.dataset.track !== select.value) ||
+        (!!era && item.dataset.decade !== era);
     }
-  });
-  filter();
-  // A jump from the question list must also work across filters.
-  window.addEventListener('hashchange', () => {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.era === era));
+      const dots = Array.from(button.querySelectorAll<HTMLElement>('i'));
+      for (const dot of dots) dot.hidden = !!select.value && dot.dataset.kind !== select.value;
+      const count = dots.filter(d => !d.hidden).length;
+      button.querySelector('span')!.textContent = String(count);
+      button.disabled = !count;
+    }
+    const count = events.filter(item => !item.hidden).length;
+    picker.querySelector('[role=status]')!.textContent = count + ' of ' + events.length + ' milestones';
+    if (save) {
+      const url = new URL(location.href);
+      for (const [name,value] of [['track',select.value],['decade',era]]) {
+        if (value) url.searchParams.set(name,value);
+        else url.searchParams.delete(name);
+      }
+      if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = 'milestones';
+      history.replaceState(history.state, '', url);
+    }
+  }
+  function reset() { select.value = ''; era = ''; render(); }
+  picker.hidden = false;
+  picker.querySelector<HTMLButtonElement>('#reset-timeline')!.onclick = reset;
+  select.onchange = () => { era = ''; render(); };
+  for (const button of buttons) button.onclick = () => {
+    era = era === button.dataset.era ? '' : button.dataset.era!;
+    render();
+  };
+  if (!events.some(el => (!era || el.dataset.decade === era) && (!select.value || el.dataset.track === select.value))) era = '';
+  render(false);
+  function reveal() {
     const target = document.getElementById(location.hash.slice(1));
     if (target?.hidden && events.includes(target)) {
-      select.value = '';
-      filter();
+      reset();
       target.scrollIntoView();
     }
-  });
+  }
+  reveal();
+  window.addEventListener('hashchange', reveal);
 </script>
 
 <style>
@@ -75,6 +128,12 @@ import { milestones, tracks } from '../../data/research-timeline';
     gap: .5rem 1rem;
     font-size: .9rem;
   }
+  .decades { flex-basis:100%; display:grid; gap:.45rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); }
+  button { cursor:pointer; padding:.55rem; border:1px solid var(--ui-line); border-radius:.4rem; }
+  button:disabled { cursor:default; opacity:.65; }
+  button[aria-pressed=true] { background:var(--accent-soft); outline:2px solid var(--accent-strong); }
+  .dots { display:flex; flex-wrap:wrap; gap:.2rem; margin-top:.45rem; }
+  .dots i:not([hidden]) { height:.42rem; width:.42rem; border-radius:50%; background:var(--accent-strong); }
   select {
     color: var(--text);
     background: var(--accent-soft);

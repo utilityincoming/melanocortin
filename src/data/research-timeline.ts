@@ -1,7 +1,7 @@
 import { referenceByKey } from './references';
 import { cited } from './citations';
 
-export const tracks = ['Discovery', 'Human genetics', 'Clinical trial', 'Regulatory decision'] as const;
+export const tracks = ['Discovery', 'Structural biology', 'Human genetics', 'Clinical trial', 'Regulatory decision'] as const;
 
 type Entry = [key: string, track: typeof tracks[number], title: string, summary: string];
 
@@ -36,7 +36,7 @@ const entries: Entry[] = [
     'In two randomized trials, premenopausal women with hypoactive sexual desire disorder reported greater improvements in both desire and associated distress with bremelanotide than with placebo.'],
   ['src-fda-approves-new-treatment-hypoactive-sexual-2019', 'Regulatory decision', 'The FDA approves bremelanotide',
     'The US approval of Vyleesi covered premenopausal women with acquired, generalized hypoactive sexual desire disorder. The indication excludes symptoms attributable to a medical condition, relationship problems or medication.'],
-  ['pmid-32327598', 'Discovery', 'Calcium appears in the MC4R binding pocket',
+  ['pmid-32327598', 'Structural biology', 'Calcium appears in the MC4R binding pocket',
     'A structure of MC4R bound to the antagonist SHU9119 showed a calcium ion bridging the receptor and the ligand. Functional experiments also implicated calcium in α-MSH signaling.'],
   ['pmid-33137293', 'Clinical trial', 'Two setmelanotide trials measure weight loss in genetic obesity',
     'After about a year in two small open-label studies, 8 of 10 participants in the POMC or PCSK1 group and 5 of 11 with leptin receptor deficiency lost at least 10% of their starting weight.'],
@@ -46,9 +46,9 @@ const entries: Entry[] = [
     'People with reduced MC3R function tended to be shorter and reach puberty later. The human findings extended the study of central melanocortin signaling beyond appetite.'],
   ['pmid-36356613', 'Clinical trial', 'A trial tests setmelanotide in two syndromes',
     'The study began with a 14-week placebo comparison. Across both syndromes, an estimated 32.3% of the 31 participants aged 12 or older in the primary analysis lost at least 10% of their weight after 52 weeks. All responders had Bardet–Biedl syndrome. Results for Alström syndrome remained inconclusive.'],
-  ['pmid-36588120', 'Discovery', 'A structure shows how MRAP1 holds ACTH in place',
+  ['pmid-36588120', 'Structural biology', 'A structure shows how MRAP1 holds ACTH in place',
     'Imaging the activated MC2R complex revealed how a bend in its partner MRAP1 helps secure ACTH. This gave a molecular explanation for the partner’s role beyond receptor transport.'],
-  ['pmid-37524700', 'Discovery', 'MC3R and MC5R reveal differences in ligand recognition',
+  ['pmid-37524700', 'Structural biology', 'MC3R and MC5R reveal differences in ligand recognition',
     'Structures of the two human receptors allowed researchers to compare where peptides contact each receptor and test which contacts contribute to selectivity.'],
   ['pmid-37043653', 'Clinical trial', 'A dersimelagon trial times the first warning of pain',
     'In a phase 2 trial in protoporphyria, participants taking oral dersimelagon gained more time outdoors before warning symptoms than those taking placebo. This endpoint differs from total pain-free hours in the afamelanotide trials.'],
@@ -60,6 +60,24 @@ const entries: Entry[] = [
     'In a randomized trial of 120 participants with acquired hypothalamic obesity, estimated mean body mass index fell 16.5% with setmelanotide and rose 3.3% with placebo over 52 weeks.'],
   ['src-setmelanotide-acquired-hypothalamic-obesity-2026', 'Regulatory decision', 'The FDA expands setmelanotide use to acquired hypothalamic obesity',
     'The US approval extended MC4R-directed treatment to a form of obesity that can follow damage to the hypothalamus, including injury during treatment for a brain tumor.'],
+  ['pmid-34453129', 'Structural biology', 'MC1R with three different ligands',
+    'The MC1R study links calcium recognition to hormone binding. Its structures include α-MSH, afamelanotide and SHU9119.'],
+  ['pmid-34433901', 'Structural biology', 'Peptides and a small molecule at MC4R',
+    'The structures show MC4R bound to α-MSH, afamelanotide, bremelanotide or the small molecule THIQ.'],
+  ['pmid-34561620', 'Structural biology', 'Two peptide agonists in active MC4R complexes',
+    'Researchers resolved active MC4R coupled to the G protein Gs with either setmelanotide or NDP-α-MSH (afamelanotide).'],
+  ['pmid-33858992', 'Structural biology', 'A view of MC4R activation with setmelanotide',
+    'The MC4R complex in this study provides another view of how the receptor binds setmelanotide.'],
+  ['pmid-38345933', 'Structural biology', 'Two peptide antagonists at MC4R',
+    'The paired crystal structures show the peptides S25 and S31 bound to MC4R.'],
+  ['pmid-39353917', 'Structural biology', 'A nanobody at the MC4R binding site',
+    'The structure shows how the nanobody agonist pN162 occupies the receptor’s ligand-binding site.'],
+  ['pmid-40157361', 'Structural biology', 'All five receptors without a bound ligand',
+    'The study examined receptor activity in the absence of a ligand. The atlas pairs each unliganded receptor with a peptide-bound structure.'],
+  ['pmid-43069246', 'Structural biology', 'A structural imaging method applied to MC2R',
+    'A study of rigid protein markers for imaging receptor conformations includes MC2R bound to CRN04894.'],
+  ['pmid-42592034', 'Structural biology', 'A further MC4R complex with setmelanotide',
+    'The atlas links a new MC4R structure to this study of receptor modulators for metabolic disorders.'],
 ];
 
 // Use the graded citation URL, which can differ from the record’s DOI link.
