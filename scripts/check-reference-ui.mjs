@@ -707,6 +707,7 @@ try {
   const crossResult = cross.locator('[role=status]');
   const crossProfile = cross.locator('[data-ligand]:visible');
   await cross.locator('.controls').waitFor();
+  assert.equal(await page.locator('.reading-nav').count(),0);
   assert.equal(await crossProfile.locator('.line').count(),5);
   assert.match(await crossResult.innerText(),/MC4R Kᵢ is 6\.77× the MC1R Kᵢ/);
   assert.equal(await cross.locator('.pair').getAttribute('href'),'/structures?pair=mc1r,7f53&site=his264#structure-explorer');
