@@ -1,4 +1,5 @@
 ---
+import MolecularGraph from '../components/MolecularGraph.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Byline from '../components/Byline.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
@@ -33,6 +34,7 @@ const title = 'Scientific research dashboard';
     <Byline title={title} updated="2026" visualization />
     <nav aria-label="Research sections">
       <a href="#coverage">By receptor</a>
+      <a href="#knowledge-graph">Knowledge graph</a>
       <a href="#questions">By question</a>
       <a href="#downloads">Downloads</a>
     </nav>
@@ -52,6 +54,7 @@ const title = 'Scientific research dashboard';
         ))}
       </tbody>
     </table>
+    <MolecularGraph />
     <h2 id="questions">Research questions</h2>
     <div class="topics">
       <section>

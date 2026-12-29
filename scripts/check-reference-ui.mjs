@@ -1108,6 +1108,22 @@ try {
     assert.equal(await page.locator('#lit-rows tr:visible th a').getAttribute('href'), '/literature/' + key);
   }
 
+  await open('/research#knowledge-graph');
+  const molecular = page.locator('#knowledge-graph');
+  await molecular.locator('.filters').waitFor();
+  assert.equal(await molecular.locator('[data-root]:visible').getAttribute('data-root'), 'MC4R');
+  await molecular.locator('[name=paper]').selectOption('34453129');
+  const graphPDBs = molecular.locator('[data-root=MC1R] a[href*="rcsb.org"]:visible');
+  assert.deepEqual(await graphPDBs.evaluateAll(links => links.map(a => a.href.split('/').pop()).sort()),
+    ['7F4D', '7F4F', '7F4H', '7F4I']);
+  await page.reload();
+  await molecular.locator('.filters').waitFor();
+  assert.equal(await molecular.locator('[name=paper]').inputValue(), '34453129');
+  await molecular.locator('[name=focus]').selectOption('MC2R');
+  assert.match(await molecular.locator('[role=status]').innerText(), /No records/);
+  await molecular.getByRole('button', {name:'Reset'}).click();
+  assert.equal(await molecular.locator('[data-root]:visible').getAttribute('data-root'), 'MC4R');
+
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(new URL('/literature/trials', base).href);
   assert.equal(await plain.locator('#trial-list section:visible').count(), trialCount);
@@ -1190,6 +1206,9 @@ try {
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
   await plain.goto(new URL('/research', base).href);
+  assert.equal(await plain.locator('#knowledge-graph [data-root]:visible').count(), 5);
+  assert.equal(await plain.locator('#knowledge-graph a[href*="rcsb.org/structure/"]').count(), 32);
+  assert.equal(await plain.locator('#knowledge-graph a[href*="#variant-"]').count(), 12);
   assert.equal(await plain.locator('article tbody tr').count(), 5);
   assert.equal(await plain.locator('article a[download]').count(), 7);
   assert.equal(await plain.locator('article tbody a[href*="receptor=MC4R"]').count(), 2);
