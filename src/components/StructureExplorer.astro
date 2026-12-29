@@ -28,7 +28,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     </div>
   </div>
   <nav class="occupancy" aria-label="Compare unliganded and peptide-bound receptors">
-    <strong>Unliganded vs. peptide-bound</strong>
+    <strong>Unliganded vs. peptide-bound</strong>{' '}
     {pairs.map(({apo,href})=><a href={href}>{apo.id}</a>)}
   </nav>
   <p>Choose a receptor above to mark the same histidine in both views.{' '}
@@ -88,7 +88,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
       <span>Unliganded <a href={apo.record}>{apo.pdb}</a></span>
       <span>{bound.ligand} <a href={bound.record}>{bound.pdb}</a></span>
       <span>{count} matched · {rms.toFixed(2)} Å RMSD</span>
-      <a href={href} aria-label={'Compare '+apo.id+' with and without '+bound.ligand+' in 3D'}>Compare in 3D</a>
+      <a href={href} aria-label={'Compare in 3D · '+apo.id+' with and without '+bound.ligand}>Compare in 3D</a>
     </div>
   ))}
 </div>
@@ -98,7 +98,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   These are separate experiments. Differences can reflect the construct and modeling as well as ligand occupancy.</p>
 <h3 id="pharmacophore">Peptide pharmacophore explorer</h3>
 <p>The four positions line up even when the peptide numbering differs.
-  His, Arg and Trp occupy the same positions in all 15 models.
+  His, Arg and Trp occupy the same positions in all 15 peptide-bound models.
   The second position contains phenylalanine (PHE),{' '}
   <a href="https://www.rcsb.org/ligand/DPN">D-phenylalanine (DPN)</a> or{' '}
   <a href="https://www.rcsb.org/ligand/4J2">D-2-naphthylalanine (4J2)</a>.</p>
@@ -121,7 +121,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   </table>
 </div>
 <h3 id="conserved-pocket">Conserved pocket positions</h3>
-<p>Each row shows the same amino acid at a corresponding position in all 15 models.
+<p>Each row shows the same amino acid at a corresponding position in all 15 peptide-bound models.
   Read down each cell from the receptor residue to its nearest peptide partner and the shortest
   distance between their non-hydrogen atoms. A dash means no partner within 4 Å.</p>
 <p id="ligand-contacts">Compare α-MSH at MC1R and MC5R. At MC1R HIS 260 the nearest peptide residue is TRP 9.
