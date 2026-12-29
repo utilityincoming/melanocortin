@@ -1,13 +1,22 @@
 ---
+import { receptorFit } from '../lib/receptor-fit.mjs';
 import { receptors } from '../data/receptors';
 import { atlasEntry } from '../data/receptor-atlas';
 const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+const fit: {count:number; rms:number[]; rows:{label:string; contact:boolean}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
+const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
 <noscript>Use the five PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
-<div data-module="structures" hidden>
+<div data-module="structures" data-fit={JSON.stringify(fit.view)} hidden>
   <p>Start with α-MSH in MC1R and MC5R. Switch either receptor to compare another pair.
-  The two views rotate independently and use the original coordinate frames, without structural alignment.</p>
+  Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
+  <label>Mark a conserved position by MC4R numbering
+    <select class="position">
+      <option value="">No marker</option>
+      {fit.rows.map((row,i) => <option value={i}>{row[reference].label} · {row.filter(p=>p.contact).length} of 5 contacts</option>)}
+    </select>
+  </label>
   <div class="pair">
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
@@ -19,6 +28,7 @@ const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
           <button type="button" aria-pressed="false">Pocket</button>
           <button type="button">Reset</button>
         </div>
+        <div class="marker" aria-live="polite"></div>
         <small role="status">Loading coordinates…</small>
         <details hidden>
           <summary>Nearest contacts</summary>
@@ -30,8 +40,27 @@ const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
   <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
   <p>Drag or use the arrow keys to rotate. Choose Pocket to zoom in, then select a contact to mark both residues.</p>
 </div>
+<h3 id="conserved-pocket">Conserved pocket positions</h3>
+<p>Each row shows the same amino acid at a corresponding position in all five models.
+  A dot (●) marks a peptide contact within 4 Å. A dash (–) means the modeled residue falls outside that cutoff.</p>
+<div class="matrix" role="region" tabindex="0" aria-label="Pocket positions by receptor">
+  <table>
+    <thead><tr>{entries.map(r=><th scope="col">{r.id}</th>)}</tr></thead>
+    <tbody>{fit.rows.map(row=><tr>{row.map(p=><td><span>{p.label}</span> {p.contact ? '●' : '–'}</td>)}</tr>)}</tbody>
+  </table>
+</div>
 <details class="method">
   <summary>How to read these structures</summary>
+  <p>We aligned each modeled receptor sequence to MC4R (7PIU) with a global alignment
+    (+3 match, −1 mismatch, −3 per gap). We kept identical positions with two consecutive
+    residues on each side in every chain and no alignment gaps in those windows.
+    A least-squares rigid fit uses the {fit.count} corresponding alpha carbons.
+    The same transformation moves each bound peptide.</p>
+  <p>Root mean square deviation from MC4R over these positions, in Å
+    ({entries.map((r,i)=>r.id + ' ' + fit.rms[i].toFixed(2)).join(', ')}).
+    The table includes positions within 3 Å of the reference alpha carbon in every fit
+    and within the peptide contact cutoff in at least one model. This conservative filter
+    can miss sites near gaps. Conservation here refers only to these five structures.</p>
   <p>Each trace follows the alpha carbons of modeled residues in receptor chain R and the indicated peptide chain.
     Missing stretches, terminal caps, ions, G proteins and accessory proteins such as MRAP1 are omitted.
     Use the RCSB viewers above for the complete complexes.</p>
@@ -40,6 +69,13 @@ const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
     Markers sit on alpha carbons. A short distance alone cannot establish a bond, affinity or selectivity.</p>
 </details>
 <style>
+  .position { margin:.35rem 0 1rem; }
+  .marker { font-weight:600; font-size:.85rem; }
+  .matrix { overflow-x:auto; margin-bottom:1rem; }
+  .matrix table { width:100%; font-size:.85rem; font-variant-numeric:tabular-nums; }
+  .matrix :is(th,td) { text-align:center; padding:.5rem .12rem; border-bottom:1px solid var(--border); }
+  .matrix span { display:block; white-space:nowrap; }
+  .matrix tbody tr:hover { background:var(--accent-soft); }
   .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; align-items:start; }
   .model { border:1px solid var(--border); border-radius:.75rem; padding:.8rem; min-width:0; background:var(--accent-soft); }
   canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:none; margin:.5rem 0; }

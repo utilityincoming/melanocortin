@@ -2,6 +2,19 @@ export {};
 type Point = [number, number, number, string, string?, number?];
 type Model = { id: string; peptide: string; receptor: Point[]; ligand: Point[] };
 const root = document.querySelector<HTMLElement>('[data-module="structures"]')!;
+type Fit = {
+  full: number[]; close: number[];
+  byId: Record<string, { matrix: number[][]; labels: string[] }>;
+};
+const fit: Fit = JSON.parse(root.dataset.fit!);
+const position = root.querySelector<HTMLSelectElement>('.position')!;
+let yaw = 0, pitch = 0, pocket = false;
+const panels: Array<(clear:boolean)=>void> = [];
+function refresh(clear = false) { panels.forEach(render=>render(clear)); }
+position.onchange = () => {
+  if (position.value) pocket = true;
+  refresh(true);
+};
 root.hidden = false;
 for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   const select = panel.querySelector('select')!;
@@ -12,17 +25,13 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   const list = panel.querySelector('ol')!;
   const [zoom, reset] = panel.querySelectorAll('button');
   let model: Model | undefined, selected: Point | undefined;
-  let yaw = 0, pitch = 0, pocket = false;
+  const marker = panel.querySelector<HTMLElement>('.marker')!;
 
   function draw() {
     ctx.clearRect(0, 0, 800, 800);
     if (!model) return;
     const { receptor, ligand } = model;
-    const all = receptor.concat(ligand);
-    const focus = pocket ? ligand.concat(receptor.filter(p => p[4])) : all;
-    const mean = (i: 0|1|2) => focus.reduce((s,p) => s + p[i], 0) / focus.length;
-    const x = mean(0), y = mean(1), z = mean(2);
-    const radius = Math.max(...focus.map(p => Math.hypot(p[0]-x,p[1]-y,p[2]-z)));
+    const [x,y,z,radius] = pocket ? fit.close : fit.full;
     const scale = 365 / radius;
     const project = ([a,b,c]: Point) => {
       const u = (a-x)*Math.cos(yaw) + (c-z)*Math.sin(yaw);
@@ -51,9 +60,9 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
             ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(a.x,a.y); ctx.stroke();
           }});
         }
-        if (peptide || p[4]) marks.push({ z:chosen ? Infinity : a.depth, paint() {
+        if (peptide || p[4] || chosen) marks.push({ z:chosen ? Infinity : a.depth, paint() {
           ctx.globalAlpha = 1;
-          ctx.fillStyle = peptide ? color : '#9271db';
+          ctx.fillStyle = peptide || !p[4] ? color : '#9271db';
           ctx.beginPath(); ctx.arc(a.x,a.y,peptide ? 13 : 8,0,2*Math.PI); ctx.fill();
           if (chosen) {
             ctx.strokeStyle = highlight; ctx.lineWidth = 5;
@@ -71,16 +80,26 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       button.setAttribute('aria-pressed',String(button.dataset.key === selected?.[3]));
     draw();
   }
+  panels.push(clear => {
+    if (clear) selected = undefined;
+    marker.textContent = '';
+    if (model && position.value) {
+      const label = fit.byId[model.id].labels[Number(position.value)];
+      selected = model.receptor.find(p=>p[3] === label);
+      marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] : ' · outside 4 Å');
+    }
+    update();
+  });
   reset.onclick = () => {
-    yaw = pitch = 0; pocket = false; selected = undefined; update();
+    yaw = pitch = 0; pocket = false; position.value = ''; refresh(true);
   };
-  zoom.onclick = () => { pocket = !pocket; update(); };
+  zoom.onclick = () => { pocket = !pocket; refresh(); };
   canvas.onkeydown = e => {
     if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
     e.preventDefault();
     yaw += e.key === 'ArrowLeft' ? -.2 : e.key === 'ArrowRight' ? .2 : 0;
     pitch += e.key === 'ArrowUp' ? -.2 : e.key === 'ArrowDown' ? .2 : 0;
-    draw();
+    refresh();
   };
   let lastX = 0, lastY = 0;
   canvas.onpointerdown = e => {
@@ -91,7 +110,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     if (!canvas.hasPointerCapture(e.pointerId)) return;
     yaw += (e.clientX-lastX)*.015; pitch += (e.clientY-lastY)*.015;
     lastX = e.clientX; lastY = e.clientY;
-    draw();
+    refresh();
   };
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
@@ -100,7 +119,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   async function load() {
     const request = ++revision;
     const id = select.value;
-    model = undefined; reset.click();
+    model = undefined; selected = undefined; marker.textContent = ''; draw();
     details.open = false; details.hidden = true;
     list.replaceChildren();
     status.textContent = 'Loading coordinates…';
@@ -109,6 +128,11 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       const data: Model = await response.json();
       if (request !== revision) return;
       if (data.id !== id) throw Error();
+      const { matrix } = fit.byId[id];
+      for (const point of data.receptor.concat(data.ligand)) {
+        const [x,y,z] = point;
+        matrix.forEach(([a,b,c,t],i) => { point[i] = a*x+b*y+c*z+t; });
+      }
       model = data;
       const contacts = data.receptor.filter(p => p[4]).sort((a,b) => a[5]! - b[5]!);
       for (const point of contacts) {
@@ -117,8 +141,10 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         button.dataset.key = point[3];
         button.textContent = point[3] + ' ↔ ' + point[4] + ' · ' + point[5]!.toFixed(1) + ' Å';
         button.onclick = () => {
-          selected = selected === point ? undefined : point;
-          pocket = true; update();
+          const next = selected === point ? undefined : point;
+          position.value = '';
+          pocket = true; refresh(true);
+          selected = next; update();
         };
         const item = document.createElement('li');
         item.append(button); list.append(item);
@@ -127,7 +153,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       status.textContent = 'PDB ' + id + ' · peptide chain ' + data.peptide + ' · ' +
         data.ligand.length + ' modeled peptide residues · ' + contacts.length + ' receptor residues within 4 Å';
       details.hidden = false;
-      update();
+      refresh();
     } catch {
       if (request === revision) status.textContent = 'Coordinates unavailable. Use the RCSB link above for ' + id + '.';
     }
