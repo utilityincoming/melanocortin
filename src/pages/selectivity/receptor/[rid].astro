@@ -21,6 +21,10 @@ interface Props {
 const { view, meta } = Astro.props as Props;
 const { rid, tag, binders, selectiveFor } = view;
 
+const example = binders[0];
+const subject = example.species === 'uncertain' ? rid + ' (species unresolved)'
+  : example.species === 'mixed' ? rid + ' (mixed species)'
+  : (example.species ?? 'human') + ' ' + rid;
 const title = `${rid} selectivity — melanocortin assay records`;
 const description = `Cited assay measurements at ${rid} (${tag}), with endpoint, species, and any matched-panel affinity comparisons.`;
 const lead = `The ${rid} profile is an assay index that compares compound measurements at this receptor.`;
@@ -55,7 +59,7 @@ const cited = bindingRows.flatMap(row => {
     <KeyTakeaways items={[
       [`/receptors/${meta.slug}`, `${rid} is associated with ${tag}.`],
       ['#fig-receptor-measurements', `The index includes ${binders.length} compound ${binders.length === 1 ? 'record' : 'records'}.`],
-      [`/binding-matrix#cell-${binders[0].id}-${rid}`, `${binders[0].name} has a reported ${binders[0].metric} of ${binders[0].nm} at the ${binders[0].receptorSpecies} receptor.`],
+      [`/binding-matrix#cell-${binders[0].id}-${rid}`, `${example.name} has a reported ${example.metric} of ${example.nm} at ${subject}.`],
     ]} />
     <AssayGloss />
     <p class="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -111,7 +115,7 @@ const cited = bindingRows.flatMap(row => {
                 <div class="rl-bar" style={`width:${b.width}%`} />
                 <span class="rl-val">
                   <span class="pv font-mono">{b.display}{b.species === 'mouse' ? 'ᵐ' : ''}</span>
-                  <a class="nm quiet" href={`/binding-matrix#cell-${b.id}-${rid}`}>{b.metric} {b.nm} · {b.receptorSpecies}</a>
+                  <a class="nm quiet" href={`/binding-matrix#cell-${b.id}-${rid}`}>{b.metric} {b.nm} · {b.receptorSpecies} · {b.evidence}</a>
                 </span>
                 {b.isPrimary && <span class="rl-flag">strongest in panel</span>}
               </div>

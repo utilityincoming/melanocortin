@@ -10,7 +10,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
 import { cited } from '../data/citations';
-import { panelLabels, missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
+import { evidenceLabel, panelLabels, missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
 
 // Keep published reference anchors stable when replacing a measurement.
@@ -82,7 +82,7 @@ const datasetLd = {
   variableMeasured: [
     {
       '@type': 'PropertyValue',
-      name: 'Binding affinity / functional potency',
+      name: 'Binding affinity and competition measurements',
       description:
         'pKi, pKd, or pIC50: the negative base-10 logarithm of the corresponding molar value. Compare −log molar values within the same endpoint and assay conditions.',
     },
@@ -229,7 +229,7 @@ const datasetLd = {
                   <span class="na measurement">{gap['data-note'] ? <a href="#asip-evidence">No verified Kᴅ</a> : missingRecord}</span>
                 </td>;
               }
-              const verification = c.verifiedPrimary ? 'Primary measurement' : c.secondaryReport ? 'Secondary report' : 'Curated record';
+              const verification = evidenceLabel(c);
               return (
                 <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}
                   data-citation-text={`${row.name} at ${rid} · ${measurementLabel(c)} ${concentration(c)} · ${receptorSpecies(c)} · ${verification}.`}>

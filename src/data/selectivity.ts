@@ -7,6 +7,7 @@
 import { bindingRows, valueForm, concentration, measurementLabel, receptorSpecies, type ReceptorSpecies } from './binding';
 import { receptorIds, receptorTag, KIND_LABEL } from './ligands';
 import type { ReceptorId } from './ligands';
+import { evidenceLabel } from './binding';
 
 // Fixed p-value domain so bar lengths are comparable across ligands.
 export const P_MIN = 4.5;
@@ -37,6 +38,7 @@ export interface RowView {
   species: ReceptorSpecies | null;
   metric: string;
   receptorSpecies: string;
+  evidence: string;
   width: number;
   primary: boolean;
   relativeKi?: string;
@@ -97,6 +99,7 @@ export function buildLigands(): LigandView[] {
         nm: c ? concentration(c) : '',
         metric: c ? measurementLabel(c) : '',
         receptorSpecies: c ? receptorSpecies(c) : '',
+        evidence: c ? evidenceLabel(c) : '',
         action: c?.action ?? null,
         species: c?.species ?? null,
         width: c ? widthPct(c.p) : 0,
@@ -149,6 +152,7 @@ export interface ReceptorLigand {
   species: ReceptorSpecies | null;
   metric: string;
   receptorSpecies: string;
+  evidence: string;
   /** Is this receptor the ligand's tightest (primary) target? */
   isPrimary: boolean;
   /** The ligand's overall selectivity window + verdict (context for ranking). */
@@ -187,6 +191,7 @@ export function buildReceptors(): ReceptorSelectivityView[] {
         species: row.species,
         metric: row.metric,
         receptorSpecies: row.receptorSpecies,
+        evidence: row.evidence,
         isPrimary: l.primary === rid,
         window: l.window,
         windowDisplay: l.windowDisplay,
