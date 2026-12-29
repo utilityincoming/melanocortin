@@ -539,9 +539,9 @@ try {
     assert.match(await cell.getAttribute('data-note'), /labeled human AgRP\(87–132\).*unlabeled competitor is unresolved/);
   }
   assert.match(await page.locator('article').first().textContent(), /310 nM with labeled NDP-MSH and 26 nM with labeled AgRP/);
-  await open('/literature/pmid-23790489');
-  const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]');
-  assert.match(await excerpt.textContent(), /MC1R · Kᵢ 2.6 nM · Receptor species unresolved · Secondary report/);
+  await open('/literature/pmid-7544613');
+  const excerpt = page.locator('q[data-excerpt^="/binding-matrix#"]').filter({ hasText: 'MC1R · Kᵢ' });
+  assert.match(await excerpt.textContent(), /MC1R · Kᵢ 1\.9 nM · Mouse receptor · Primary measurement/);
   await open('/binding-matrix?ligand=acth#acth-evidence');
   const acthStudies = page.locator('#acth-studies');
   assert.match(await acthStudies.locator('thead').innerText(), /Length unspecified/);
@@ -554,9 +554,9 @@ try {
   ]);
   assert.equal(await measurements.count(), 5);
   await open('/binding-matrix?provenance=secondary');
-  assert.equal(await measurements.count(), 6);
+  assert.equal(await measurements.count(), 5);
   assert.deepEqual(await measurements.evaluateAll(cells => cells.map(c => c.id).sort()),
-    ['cell-acth-MC1R', 'cell-acth-MC3R', 'cell-acth-MC4R', 'cell-agrp-MC3R', 'cell-agrp-MC5R', 'cell-asip-MC1R']);
+    ['cell-acth-MC1R', 'cell-acth-MC3R', 'cell-acth-MC4R', 'cell-agrp-MC3R', 'cell-agrp-MC5R']);
   for (const [rid, nm, study] of [['MC1R', 2.5, 7774675], ['MC3R', 86.9, 7774675], ['MC4R', 693, 8884876]]) {
     const line = csv.split('\r\n').find(row => row.startsWith(`"ACTH","${rid}",`));
     assert.ok(line.includes(`"pKi","${(9 - Math.log10(nm)).toFixed(2)}","Human receptor","agonist","${nm} nM"`));
@@ -567,14 +567,14 @@ try {
   assert.match(csv, /"AgRP","MC4R","pIC50","7.92".*12 nM.*33470098.*primary.*86–132.*12 ± 1/);
   assert.match(csv, /"AgRP","MC5R","pIC50","7\.59","Human receptor".*25\.6 nM.*33684608.*36291616.*9892020.*secondary.*labeled human AgRP/);
   assert.doesNotMatch(csv, /"AgRP","MC5R".*310 nM/);
-  assert.match(csv, /"Agouti \(ASIP\)","MC1R","pKi","8.59".*23790489.*secondary/);
+  assert.match(csv, /"Agouti \(ASIP\)","MC1R","pKi","8\.72","Mouse receptor".*1\.9 nM.*7544613.*primary.*B16F10.*0\.9 nM/);
   for (const [rid, value, nm] of [['MC3R', '6.72', '190'], ['MC4R', '7.27', '54']]) {
     const line = csv.split('\r\n').find(row => row.startsWith(`"Agouti (ASIP)","${rid}",`));
     assert.ok(line.includes(`"pKi","${value}","Receptor species unresolved","antagonist","${nm} nM"`));
     assert.match(line, /9047307.*primary.*apparent Kᵢ/);
   }
   await open('/binding-matrix?provenance=primary');
-  assert.equal(await measurements.count(), 25);
+  assert.equal(await measurements.count(), 26);
   assert.equal(await page.locator('#cell-g-msh-MC3R').getAttribute('data-concentration'), '≈ 91 nM');
   await open('/binding-matrix?panel=moller-2015');
   assert.equal(await measurements.count(), 4);
