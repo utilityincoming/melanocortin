@@ -27,7 +27,7 @@ function refNum(pmid: number) {
   return index + 1;
 }
 // Historical reports discussed below are separate from the numerical records.
-const used = new Set([31845801, 9390008, 15466451, 22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
+const used = new Set([23790489, 9454589, 31845801, 9390008, 15466451, 22335602, 12007532, 3286233, 6777774, 2535874, 10493100, 11101306, 10358030, 31100979, 7935841, 9819197, 9299416, ...bindingRows.flatMap(row => Object.values(row.cells).flatMap(sourceIds))]);
 if (used.size !== pmidOrder.length || pmidOrder.some(id => !used.has(id))) {
   throw new Error('binding-matrix: check source coverage');
 }
@@ -216,6 +216,7 @@ const datasetLd = {
           <tr data-ligand={row.id} data-binding-ligand={row.id}>
             <th scope="row" data-value={row.name} class="lig">
               {row.href ? <a href={row.href}>{row.name}</a> : row.name}
+              {row.id === 'asip' && <a class="nm" href="#asip-mc1r-evidence">MC1R evidence</a>}
               {row.id === 'agrp' && <a class="nm" href="#agrp-evidence">Compare tracers</a>}
               {row.id === 'acth' && <a class="nm" href="#acth-evidence">Compare studies</a>}
               <a class="nm" data-ligand-record href={ligandEvidenceUrl(row.id)}>GtoPdb record</a>
@@ -452,10 +453,18 @@ const datasetLd = {
     reports an IC₅₀ of 12 ± 1 nM for human AgRP(86–132) displacing labeled AgRP.
     The 2.4 ± 0.5 nM EC₅₀ in the same row measures inverse agonism.<Cite n={refNum(33470098)} />
   </p>
+  <h4 id="asip-mc1r-evidence">Which ASIP measurement describes binding at MC1R?</h4>
   <p>
-    <strong>ASIP at MC1R.</strong> Lu et al. showed that agouti blocks α-MSH
-    signaling.<Cite n={refNum(7935841)} />{' '}
-    Nix and colleagues quote a Kᵢ of 2.6 nM for unmutated agouti from Kiefer’s study.<Cite n={refNum(23790489)} /><Cite n={refNum(9454589)} />
+    Lu et al. showed that agouti blocks α-MSH signaling.<Cite n={refNum(7935841)} />{' '}
+    In mouse B16F10 melanoma cells, Blanchard et al. estimated a Kᵢ of <strong>1.9 nM</strong>{' '}
+    for inhibition of radiolabeled melanocortin binding. Their competitive model gave
+    0.9 nM for inhibition of receptor activation, measured by cAMP production.<Cite n={refNum(7544613)} />
+  </p>
+  <p>
+    The previous entry came from{' '}
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3714013/#P17">Nix and colleagues</a>, who
+    quote a Kᵢ of 2.6 nM for unmutated agouti from a separate study by Kiefer et al.
+    We could not verify that value or the receptor species from Kiefer’s abstract.<Cite n={refNum(23790489)} /><Cite n={refNum(9454589)} />
   </p>
   <p>
     <strong>ASIP at MC3R and MC4R.</strong> Kiefer et al. reported apparent Kᵢ
