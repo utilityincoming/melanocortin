@@ -4,6 +4,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
 import References from '../components/References.astro';
 import RelatedPages from '../components/RelatedPages.astro';
+import MutationAtlas from '../components/MutationAtlas.astro';
 import VariantCard from '../components/VariantCard.astro';
 import PigmentSwitch from '../components/PigmentSwitch.astro';
 import AppetiteCircuit from '../components/AppetiteCircuit.astro';
@@ -95,6 +96,7 @@ const faqs = [
     Compare the functional studies of <a href="#variant-mc1r-r151c">MC1R</a><Cite n={1} />{' '}
     with observations in people with <a href="#variant-mc4r-r165w">MC4R variants</a>.<Cite n={3} />
   </p>
+  <p><a href="#mutation-atlas">Locate MC1R and MC4R variants in 3D</a> in the receptor mutation atlas.</p>
   <PleiotropyMap />
   <p>
     <a href="/pomc-deficiency">POMC deficiency</a> can affect pigmentation, adrenal function
@@ -102,6 +104,8 @@ const faqs = [
     or trace the <a href="/system#path-mc2r">ACTH response at MC2R</a>.
   </p>
   {metabolic.filter(v => v.axis === 'both').map(v => <VariantCard variant={v} />)}
+
+  <MutationAtlas />
 
   <h2 id="allele-frequencies">How common is a variant?</h2>
   <p>

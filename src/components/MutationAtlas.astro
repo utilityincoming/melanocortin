@@ -1,0 +1,53 @@
+---
+import { readFileSync } from 'node:fs';
+import { variants } from '../data/variants';
+
+const groups = ([
+  ['MC1R', '7F4D', '9K3P', 'mc1r', 'Cell signaling'],
+  ['MC4R', '7F53', '9K3K', '7f53', 'Human studies'],
+] as const).map(([gene, bound, apo, slug, study]) => {
+  const models = [bound, apo].map(id => {
+    const trace = JSON.parse(readFileSync('public/structures-data/' + id + '.json', 'utf8'));
+    if (trace.id !== id) throw new Error('Unexpected trace for ' + id);
+    return new Set<string>(trace.receptor.map((p: unknown[]) => p[3]));
+  });
+  const rows = variants.filter(v => v.receptor === gene && v.variant.startsWith('p.')).map(v => {
+    const match = /^p\.([A-Z][a-z]{2})(\d+)[A-Z][a-z]{2} \(([A-Z]\d+[A-Z])\)$/.exec(v.variant);
+    if (!match || !v.sources.length) throw new Error('Review mapping for ' + v.id);
+    const label = match[1].toUpperCase() + ' ' + match[2];
+    if (!models.every(model => model.has(label))) throw new Error('Missing reference residue for ' + v.id);
+    const href = '/structures?pair=' + slug + ',' + apo.toLowerCase() + '&residue=' + encodeURIComponent(label) + '#structure-explorer';
+    return { v, href, label, code: match[3] };
+  });
+  return { gene, rows, bound, apo, study };
+});
+---
+<section aria-labelledby="mutation-atlas">
+  <h2 id="mutation-atlas">Receptor mutation atlas</h2>
+  <p>Choose a substitution to see the original amino acid in two structures. The rings mark the reference position. Neither model simulates the substitution or predicts its effect.</p>
+  {groups.map(({ gene, rows, bound, apo, study }) => (
+    <div class="group">
+      <h3>{gene} · {study}</h3>
+      <p>α-MSH bound <a href={'https://www.rcsb.org/structure/' + bound}>{bound}</a> · Unliganded <a href={'https://www.rcsb.org/structure/' + apo}>{apo}</a></p>
+      {rows.map(({ v, href, label, code }) => (
+        <details>
+          <summary><strong>{code}</strong> <span>{label}</span> · {v.rsid}</summary>
+          <p>{v.mechanism}</p>
+          <div class="links">
+            <a href={href}>View {code} position in 3D</a>
+            <a href={'#variant-' + v.id}>{code} evidence</a>
+            {v.sources.map(s => <a href={s.url}>{s.authors} ({s.year})</a>)}
+          </div>
+        </details>
+      ))}
+    </div>
+  ))}
+</section>
+<style>
+  .group { margin-block:1.5rem; }
+  details { border-top:1px solid var(--border); }
+  summary { cursor:pointer; padding:.85rem 0; font-variant-numeric:tabular-nums; }
+  summary strong { display:inline-block; min-width:4.5rem; color:var(--accent-strong); }
+  .links { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin-bottom:1rem; }
+  .links a { padding-block:.35rem; }
+</style>
