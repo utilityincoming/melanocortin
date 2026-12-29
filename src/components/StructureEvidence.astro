@@ -21,6 +21,12 @@ const unique = (items:string[])=>[...new Set(items)];
         {unique(evidence.map(r=>r.method)).map(method=><option>{method}</option>)}
       </select>
     </label>
+    <label>Complex type
+      <select name="category">
+        <option value="">All types</option>
+        {unique(evidence.map(r=>r.category)).map(type=><option>{type}</option>)}
+      </select>
+    </label>
     <label>Order by
       <select name="order">
         <option value="atlas">Atlas order</option>
@@ -35,17 +41,18 @@ const unique = (items:string[])=>[...new Set(items)];
   </div>
   <details class="provenance">
     <summary>What do the version and date mean?</summary>
-    <p>Each PDB ID lists the archive version and revision date used to verify the local coordinates.
-      Publication years refer to journal issues. A revision may affect metadata alone.
+    <p>Each PDB ID lists the reviewed archive version and revision date. Only the ten reference models have local coordinate traces.
+      Paper counts use distinct primary PMIDs. For entries without a PMID, the name is the first listed citation author. A revision may affect metadata alone.
       The atlas covers selected structures, and new entries require review.</p>
   </details>
   <div class="complex-list">
     {evidence.map(r=>(
       <div class="complex-row" data-search={r.search} data-receptor={r.id} data-method={r.method}
-        data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
+        data-category={r.category} data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
-          <span><a href={r.ligandPath}>{r.ligand}</a>{r.id==='MC2R' && ' + MRAP1'}</span>
+          <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
+          <span class="revision">{r.category===r.ligand?'':r.category}{r.local && ' · Reference model'}</span>
         </div>
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
@@ -54,8 +61,12 @@ const unique = (items:string[])=>[...new Set(items)];
           <span><a href={r.viewer} aria-label={'View '+r.pdb+' in 3D at RCSB'}>View in 3D ↗</a></span>
         </div>
         <div>
-          <a href={'/literature/pmid-'+r.paper.pmid}>{r.paper.author} et al. ({r.paper.year})</a>
-          <span>PMID {r.paper.pmid}</span>
+          {r.paper.pmid ? <>
+            <a href={r.local ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
+              {r.paper.author} et al. ({r.paper.year})
+            </a>
+            <span>PMID {r.paper.pmid}</span>
+          </> : <>{r.paper.author}<span>No PMID listed</span></>}
         </div>
       </div>
     ))}
@@ -66,7 +77,7 @@ const unique = (items:string[])=>[...new Set(items)];
   .provenance summary { cursor:pointer; }
   .complex-row span.revision { font-size:.78rem; }
   #structure-evidence { margin:1.4rem 0; font-size:.92rem; font-variant-numeric:tabular-nums; }
-  .tools:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; padding:.9rem; background:var(--accent-soft); border-radius:.65rem; }
+  .tools:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; padding:.9rem; background:var(--accent-soft); border-radius:.65rem; }
   label { font-size:.84rem; font-weight:600; min-width:0; }
   label:first-child,.summary { grid-column:1/-1; }
   input,select { display:block; margin-top:.25rem; color:inherit; background:transparent; font:inherit; font-weight:400; width:100%; min-width:0; border:1px solid var(--border); border-radius:.35rem; padding:.55rem; }
@@ -79,6 +90,6 @@ const unique = (items:string[])=>[...new Set(items)];
   @media(max-width:42rem) {
     .complex-row:not([hidden]),.tools:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere; }
     .complex-row > :nth-child(even) { text-align:right; }
-    label:last-of-type { grid-column:1/-1; }
+    .summary { flex-wrap:wrap; }
   }
 </style>

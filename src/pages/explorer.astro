@@ -21,7 +21,7 @@ const receptorsLite = receptorIds.map((id) => {
   return { id, fn: r.function, tag: receptorTag[id] };
 });
 
-const bound = [...new Set(evidence.map(r=>r.ligand))];
+const bound = [...new Set(evidence.filter(r=>r.ligandPath).map(r=>r.ligand))];
 const data = {
   ligands: ligands.map(l => ({ ...l, structured: bound.includes(l.name) || undefined })),
   receptors: receptorsLite,

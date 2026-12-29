@@ -89,6 +89,204 @@
       "resolution": 2.75,
       "pmid": "32327598",
       "hash": "418b181714a347320589bbe148fb1401d3e6e3c734278a98a1fed902bc9636cb"
+    },
+    "7F4H": {
+      "revision": "2025-06-25",
+      "version": "1.3",
+      "released": "2021-09-08",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.7,
+      "pmid": "34453129",
+      "hash": null
+    },
+    "7F4I": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-09-08",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.1,
+      "pmid": "34453129",
+      "hash": null
+    },
+    "9K3P": {
+      "revision": "2025-08-06",
+      "version": "1.0",
+      "released": "2025-08-06",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.98,
+      "pmid": "40157361",
+      "hash": null
+    },
+    "9K3L": {
+      "revision": "2025-08-06",
+      "version": "1.0",
+      "released": "2025-08-06",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.01,
+      "pmid": "40157361",
+      "hash": null
+    },
+    "9ZJE": {
+      "revision": "2026-12-02",
+      "version": "1.0",
+      "released": "2026-12-02",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.2,
+      "pmid": "43069246",
+      "hash": null
+    },
+    "8KIG": {
+      "revision": "2025-02-26",
+      "version": "1.0",
+      "released": "2025-02-26",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.1,
+      "pmid": null,
+      "hash": null
+    },
+    "8W8W": {
+      "revision": "2025-03-19",
+      "version": "1.0",
+      "released": "2025-03-19",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.9,
+      "pmid": null,
+      "hash": null
+    },
+    "8W8X": {
+      "revision": "2025-03-19",
+      "version": "1.0",
+      "released": "2025-03-19",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.9,
+      "pmid": null,
+      "hash": null
+    },
+    "8W8Y": {
+      "revision": "2025-03-19",
+      "version": "1.0",
+      "released": "2025-03-19",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.9,
+      "pmid": null,
+      "hash": null
+    },
+    "9K3F": {
+      "revision": "2025-08-06",
+      "version": "1.0",
+      "released": "2025-08-06",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.75,
+      "pmid": "40157361",
+      "hash": null
+    },
+    "21LT": {
+      "revision": "2026-08-26",
+      "version": "1.1",
+      "released": "2026-08-12",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.11,
+      "pmid": "42592034",
+      "hash": null
+    },
+    "40BF": {
+      "revision": "2026-11-18",
+      "version": "1.0",
+      "released": "2026-11-18",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3,
+      "pmid": null,
+      "hash": null
+    },
+    "40BG": {
+      "revision": "2026-11-18",
+      "version": "1.0",
+      "released": "2026-11-18",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.6,
+      "pmid": null,
+      "hash": null
+    },
+    "7AUE": {
+      "revision": "2023-03-15",
+      "version": "2.0",
+      "released": "2021-04-28",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.97,
+      "pmid": "33858992",
+      "hash": null
+    },
+    "7F58": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-11-03",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.1,
+      "pmid": "34433901",
+      "hash": null
+    },
+    "7PIV": {
+      "revision": "2024-11-13",
+      "version": "1.1",
+      "released": "2021-11-17",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.86,
+      "pmid": "34561620",
+      "hash": null
+    },
+    "8QJ2": {
+      "revision": "2025-04-23",
+      "version": "1.2",
+      "released": "2024-09-25",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.4,
+      "pmid": "39353917",
+      "hash": null
+    },
+    "8WKY": {
+      "revision": "2024-08-07",
+      "version": "1.0",
+      "released": "2024-08-07",
+      "method": "X-RAY DIFFRACTION",
+      "resolution": 2.9,
+      "pmid": "38345933",
+      "hash": null
+    },
+    "8WKZ": {
+      "revision": "2024-08-07",
+      "version": "1.0",
+      "released": "2024-08-07",
+      "method": "X-RAY DIFFRACTION",
+      "resolution": 3.3,
+      "pmid": "38345933",
+      "hash": null
+    },
+    "9K3K": {
+      "revision": "2025-08-06",
+      "version": "1.0",
+      "released": "2025-08-06",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.12,
+      "pmid": "40157361",
+      "hash": null
+    },
+    "8IOD": {
+      "revision": "2024-11-06",
+      "version": "1.2",
+      "released": "2023-09-20",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.59,
+      "pmid": "37524700",
+      "hash": null
+    },
+    "9K3H": {
+      "revision": "2025-08-13",
+      "version": "1.1",
+      "released": "2025-08-06",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.86,
+      "pmid": "40157361",
+      "hash": null
     }
   },
   "discovery": {

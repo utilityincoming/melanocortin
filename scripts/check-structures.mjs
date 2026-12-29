@@ -7,11 +7,14 @@ import { accessions, digest, discover, entry, local, monitor } from './structure
 const baseline = JSON.parse(readFileSync('src/data/structure-provenance.json','utf8'));
 const ids = evidence.map(r=>r.pdb).sort();
 assert.deepEqual(Object.keys(baseline.entries).sort(),ids);
-assert.deepEqual(Object.keys(chainsById).sort(),ids);
+const models = evidence.filter(r=>r.local);
+const snapshots = models.map(r=>r.pdb).sort();
+assert.deepEqual(Object.keys(chainsById).sort(),snapshots);
+assert.deepEqual(Object.entries(baseline.entries).filter(([,r])=>r.hash!==null).map(([id])=>id).sort(),snapshots);
 assert.deepEqual(Object.keys(baseline.discovery).sort(),Object.keys(accessions).sort());
-assert.deepEqual(readdirSync('public/structures-data').filter(s=>s.endsWith('.json')).sort(),ids.map(id=>id+'.json'));
+assert.deepEqual(readdirSync('public/structures-data').filter(s=>s.endsWith('.json')).sort(),snapshots.map(id=>id+'.json'));
 const calcium = JSON.parse(readFileSync('src/data/mc4r-calcium.json','utf8'));
-assert.deepEqual(calcium.map(s=>s.id).sort(),evidence.filter(r=>r.id==='MC4R').map(r=>r.pdb).sort());
+assert.deepEqual(calcium.map(s=>s.id).sort(),models.filter(r=>r.id==='MC4R').map(r=>r.pdb).sort());
 for (const { pdb:id, id:receptor, resolution, method, paper } of evidence) {
   const source = baseline.entries[id];
   assert.ok(baseline.discovery[receptor].includes(id),id+' missing from '+receptor);
@@ -20,6 +23,9 @@ for (const { pdb:id, id:receptor, resolution, method, paper } of evidence) {
   assert.equal(source.method,method==='X-ray'?'X-RAY DIFFRACTION':'ELECTRON MICROSCOPY',id+' method');
   assert.match(source.version,/^\d+\.\d+$/);
   assert.ok(Date.parse(source.revision)>=Date.parse(source.released));
+  assert.ok(paper.pmid===null || /^\d+$/.test(paper.pmid));
+  assert.equal(Boolean(paper.year),Boolean(paper.pmid),id+' publication year');
+  if (source.hash===null) continue;
   const data = local(id);
   assert.equal(data.snapshot.id,id);
   assert.equal(data.snapshot.peptide,chainsById[id]);
@@ -30,7 +36,7 @@ for (const { pdb:id, id:receptor, resolution, method, paper } of evidence) {
   }
   assert.equal(digest(data),source.hash,id+' local snapshot differs from reviewed SHA-256');
 }
-console.log('Verified '+ids.length+' structural snapshots, including calcium and Gαs data.');
+console.log('Verified '+ids.length+' archive records and '+snapshots.length+' structural snapshots, including calcium and Gαs data.');
 if (process.argv.includes('--live')) {
   const {changes,errors} = await monitor(baseline,{coordinates,discover,entry});
   const status = errors.length ? 'Incomplete' : changes.length ? 'Review required' : 'No changes';

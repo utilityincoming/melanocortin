@@ -169,11 +169,11 @@ try {
   assert.equal(await page.locator('.complex-row:visible').count(),1);
   assert.match(await page.locator('.complex-row:visible').innerText(), /Bremelanotide/);
   await open('/explorer?ligand=a-msh#ex-detail');
-  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),7);
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),8);
   await page.locator('#selection a[href^="/structures?q="]').click();
   await page.locator('#structure-evidence input').waitFor();
-  assert.equal(await page.locator('.complex-row:visible').count(),3);
-  for (const [id,count] of [['MC1R',2],['MC2R',1],['MC3R',1],['MC4R',5],['MC5R',1]]) {
+  assert.equal(await page.locator('.complex-row:visible').count(),4);
+  for (const [id,count] of [['MC1R',5],['MC2R',3],['MC3R',6],['MC4R',15],['MC5R',3]]) {
     await open('/receptors/'+id.toLowerCase());
     await page.locator('a[href="/structures?receptor='+id+'#receptor-structures"]').first().click();
     await page.locator('#structure-evidence input').waitFor();
@@ -185,9 +185,19 @@ try {
   const queryAtlas = atlas.locator('input');
   const matchesAtlas = atlas.locator('.complex-row:visible');
   await queryAtlas.waitFor();
-  assert.equal(await atlas.locator('[role=status]').innerText(), '10 structures · 6 papers');
+  assert.equal(await atlas.locator('[role=status]').innerText(), '32 structures · 12 indexed papers');
+  await atlas.locator('[name=category]').selectOption('Unliganded');
+  assert.equal(await matchesAtlas.count(), 5);
+  await page.reload();
+  await queryAtlas.waitFor();
+  assert.equal(await matchesAtlas.count(), 5);
+  await atlas.locator('button').click();
+  await queryAtlas.fill('beta msh');
+  assert.equal(await matchesAtlas.count(), 1);
+  assert.match(await matchesAtlas.innerText(), /8W8X/);
+  assert.match(await matchesAtlas.innerText(), /No PMID listed/);
   await queryAtlas.fill('alpha msh');
-  assert.equal(await matchesAtlas.count(), 3);
+  assert.equal(await matchesAtlas.count(), 4);
   await atlas.locator('[name=receptor]').selectOption('MC4R');
   assert.equal(await matchesAtlas.first().getAttribute('data-pmid'), '34433901');
   await atlas.locator('[name=method]').selectOption('X-ray');
@@ -197,17 +207,17 @@ try {
   await queryAtlas.waitFor();
   assert.equal(await queryAtlas.inputValue(), '6w25');
   assert.equal(await atlas.locator('[name=method]').inputValue(), 'X-ray');
-  assert.equal(await atlas.locator('[role=status]').innerText(), '1 structure · 1 paper');
+  assert.equal(await atlas.locator('[role=status]').innerText(), '1 structure · 1 indexed paper');
   await atlas.locator('button').click();
   await queryAtlas.fill('34433901');
-  assert.equal(await matchesAtlas.count(), 3);
+  assert.equal(await matchesAtlas.count(), 4);
   await queryAtlas.fill('Luo');
   assert.equal(await matchesAtlas.first().getAttribute('data-receptor'), 'MC2R');
   await queryAtlas.fill('');
   await atlas.locator('[name=order]').selectOption('resolution');
   assert.equal(await matchesAtlas.first().getAttribute('data-resolution'), '2.58');
   await atlas.locator('[name=order]').selectOption('year');
-  assert.equal(await matchesAtlas.first().getAttribute('data-year'), '2023');
+  assert.equal(await matchesAtlas.first().getAttribute('data-year'), '2026');
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth));
   await open('/structures#calcium-explorer');
   const calcium = page.locator('.calcium');
@@ -1028,7 +1038,8 @@ try {
   for (const selector of ['#receptor-guide .complex', '.complex-list .complex-row']) {
     if (selector.startsWith('.complex-list')) await plain.goto(new URL('/structures#receptor-structures', base).href);
     assert.deepEqual(await plain.locator(selector + ' a[href*="/3d-view/"]').evaluateAll(links =>
-      links.map(link => link.href.split('/').pop())), selector.startsWith('.complex-list') ? [...complexes, '7F4F','7F54','7F55','7F53','6W25'] : complexes);
+      links.map(link => link.href.split('/').pop())), selector.startsWith('.complex-list') ? [...complexes, '7F4F','7F54','7F55','7F53','6W25',
+        '7F4H','7F4I','9K3P','9K3L','9ZJE','8KIG','8W8W','8W8X','8W8Y','9K3F','21LT','40BF','40BG','7AUE','7F58','7PIV','8QJ2','8WKY','8WKZ','9K3K','8IOD','9K3H'] : complexes);
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.equal(await plain.locator('#structure-evidence .tools:visible').count(), 0);

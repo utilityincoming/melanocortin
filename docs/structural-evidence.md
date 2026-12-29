@@ -8,9 +8,11 @@ Run `npm run check:structures` with Node 24 for the same offline checks and fixt
 
 The **Structural evidence freshness** workflow runs Thursdays at 13:37 UTC on the default branch and supports manual runs. Its job summary records differences and incomplete queries. Both produce a failing run, independent of ordinary builds. A failed search does not count as a removal. A new match can be an older entry indexed recently. An entry that disappears may have changed mappings. The search can miss unmapped constructs and does not cover unpublished work.
 
-## Initial review list
+## Atlas expansion
 
-The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The remaining 22 were present at baseline. Inclusion below records discovery only. Check ligand identity, engineered constructs, experimental state and primary citation before deciding whether an entry belongs in the atlas.
+The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The 22 entries below are now searchable and linked to full RCSB models. A null hash marks an archive-only record. All 32 receive metadata monitoring. The ten local models retain coordinate checks, alignment and contact analysis. A null PMID means the archive listed no primary PMID at review. The monitor flags newly assigned identifiers.
+
+The five unliganded Gs structures are grouped by their deposited titles. 40BF remains a separate Gs complex because its title does not assign a ligand. The 7AUE primary paper identifies setmelanotide. 8QJ2 uses an engineered receptor and 9ZJE a BRAL fusion. Ligand classifications do not assign functional states.
 
 | Receptor | Additional PDB matches |
 | --- | --- |

@@ -226,7 +226,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
 const dashboard = document.querySelector<HTMLElement>('#structure-evidence')!;
 const tools = dashboard.querySelector<HTMLElement>('.tools')!;
 const search = tools.querySelector('input')!;
-const [receptor, method, order] = tools.querySelectorAll('select');
+const [receptor, method, category, order] = tools.querySelectorAll('select');
 const list = dashboard.querySelector('.complex-list')!;
 const records = Array.from(list.querySelectorAll<HTMLElement>('.complex-row'));
 const normalize = (value:string)=>value.toLowerCase().replace(/[-–]/g,' ').trim();
@@ -241,17 +241,18 @@ function filterEvidence() {
     const data = row.dataset;
     const text = normalize(data.search!);
     row.hidden = !!((receptor.value && data.receptor !== receptor.value) ||
+      (category.value && data.category !== category.value) ||
       (method.value && data.method !== method.value) || !terms.every(term=>text.includes(term)));
-    if (!row.hidden) { total++; papers.add(data.pmid!); }
+    if (!row.hidden) { total++; if (data.pmid) papers.add(data.pmid); }
   }
   list.replaceChildren(...rows);
   tools.querySelector('[role="status"]')!.textContent = total
-    ? total + (total===1?' structure':' structures') + ' · ' + papers.size + (papers.size===1?' paper':' papers')
+    ? total + (total===1?' structure':' structures') + ' · ' + papers.size + (papers.size===1?' indexed paper':' indexed papers')
     : 'No matches. Try a different term or clear filters.';
 }
 // Match incoming links against available options. Keep the 3D comparison
 // parameters and fragment intact when sharing a filtered dashboard.
-for (const field of [receptor, method, order]) {
+for (const field of [receptor, method, category, order]) {
   const value = params.get(field.name);
   if (value && Array.from(field.options).some(o=>o.value===value)) field.value = value;
 }
@@ -259,7 +260,7 @@ search.value = params.get('q') ?? '';
 function updateEvidence() {
   filterEvidence();
   const url = new URL(location.href);
-  for (const field of [search, receptor, method, order]) {
+  for (const field of [search, receptor, method, category, order]) {
     const key = field.name || 'q';
     if (!field.value || (field===order && field.value==='atlas')) url.searchParams.delete(key);
     else url.searchParams.set(key,field.value);
@@ -268,7 +269,7 @@ function updateEvidence() {
 }
 tools.oninput = updateEvidence;
 tools.querySelector('button')!.onclick = () => {
-  search.value = receptor.value = method.value = '';
+  search.value = receptor.value = method.value = category.value = '';
   order.value = 'atlas';
   updateEvidence();
   search.focus();
