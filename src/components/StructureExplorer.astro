@@ -1,0 +1,60 @@
+---
+import { receptors } from '../data/receptors';
+import { atlasEntry } from '../data/receptor-atlas';
+const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
+---
+<h2 id="structure-explorer">Structural Biology Explorer</h2>
+<p>Start with α-MSH in MC1R and MC5R. Switch either receptor to compare another pair.
+  The two views rotate independently and use the original coordinate frames, without structural alignment.</p>
+<div data-module="structures" hidden>
+  <div class="pair">
+    {['MC1R','MC5R'].map((initial, i) => (
+      <div class="model">
+        <select aria-label={i ? 'Second complex' : 'First complex'}>
+          {entries.map(r => <option value={r.pdb} selected={r.id === initial}>{r.id} · {r.ligand}</option>)}
+        </select>
+        <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
+        <div class="actions">
+          <button type="button" aria-pressed="false">Pocket</button>
+          <button type="button">Reset</button>
+        </div>
+        <small role="status">Loading coordinates…</small>
+        <details hidden>
+          <summary>Nearest contacts</summary>
+          <ol></ol>
+        </details>
+      </div>
+    ))}
+  </div>
+  <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
+  <p>Drag or use the arrow keys to rotate. Choose Pocket to zoom in, then select a contact to mark both residues.</p>
+</div>
+<details class="method">
+  <summary>How to read these structures</summary>
+  <p>Each trace follows the alpha carbons of modeled residues in receptor chain R and the indicated peptide chain.
+    Missing stretches, terminal caps, ions, G proteins and accessory proteins such as MRAP1 are omitted.
+    Use the RCSB viewers above for the complete complexes.</p>
+  <p>For each receptor residue within 4 Å of the peptide, the list gives the nearest peptide residue
+    and the shortest distance between their modeled non-hydrogen atoms, using PDB author numbering.
+    Markers sit on alpha carbons. A short distance alone cannot establish a bond, affinity or selectivity.</p>
+</details>
+<style>
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; align-items:start; }
+  .model { border:1px solid var(--border); border-radius:.75rem; padding:.8rem; min-width:0; background:var(--accent-soft); }
+  canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:none; margin:.5rem 0; }
+  canvas:active { cursor:grabbing; }
+  .actions { display:flex; gap:.5rem; }
+  .model :global(button), select { font:inherit; font-size:.9rem; color:inherit; border:1px solid var(--border); border-radius:.4rem; padding:.45rem; cursor:pointer; background:transparent; width:100%; }
+  select { font-weight:650; }
+  option { background:Canvas; color:CanvasText; }
+  .model :global(button[aria-pressed=true]) { box-shadow:inset 0 0 0 2px var(--accent-strong); font-weight:650; }
+  small { display:block; margin:.75rem 0; line-height:1.5; font-variant-numeric:tabular-nums; }
+  summary { cursor:pointer; font-weight:600; }
+  .model ol { max-height:17rem; overflow:auto; padding:.2rem; margin:0; list-style:none; }
+  .model :global(li button) { font-size:.8rem; font-variant-numeric:tabular-nums; }
+  .key { text-align:center; }
+  .key b { color:var(--accent-strong); }
+  .key b:nth-child(2) { color:#ce652a; }
+  .key b:nth-child(3) { color:#9271db; }
+  .method { border-block:1px solid var(--border); padding:.8rem 0; }
+</style>
