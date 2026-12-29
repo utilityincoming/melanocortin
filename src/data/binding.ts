@@ -181,9 +181,9 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'asip', name: 'Agouti (ASIP)', kind: 'endogenous', role: 'the pigment brake', href: '/asip',
     cells: {
-      MC1R: { p: 9 - Math.log10(2.6), display: '8.59', param: 'pKi', action: X, species: 'uncertain',
-        nM: 2.6, pmid: 23790489, otherPmids: [9454589], secondaryReport: true,
-        note: 'Nix et al. quote Kᵢ 2.6 nM for unmutated ASIP from Kiefer et al. (1998). The original table and receptor species remain unverified.' },
+      MC1R: { p: 9 - Math.log10(1.9), display: '8.72', param: 'pKi', action: X, species: 'mouse',
+        nM: 1.9, pmid: 7544613, verifiedPrimary: true,
+        note: 'Blanchard et al., abstract. Competitive inhibition of radiolabeled melanocortin binding in mouse B16F10 melanoma cells. The 0.9 nM estimate describes inhibition of receptor activation.' },
       MC3R: { p: 9 - Math.log10(190), display: '6.72', param: 'pKi', action: X, species: 'uncertain',
         nM: 190, pmid: 9047307, apparent: true, verifiedPrimary: true,
         note: 'Mouse agouti protein, apparent Kᵢ 190 ± 74 nM. The abstract does not specify receptor species or the type of uncertainty.' },
@@ -279,6 +279,7 @@ export const bindingRefs: Record<number, string> = {
   9892020: "Yang YK et al. Characterization of Agouti-related protein binding to melanocortin receptors. Mol Endocrinol (1999).",
   7935841: "Lu D et al. Agouti protein is an antagonist of the melanocyte-stimulating-hormone receptor. Nature (1994).",
   9047307: "Kiefer LL et al. Mutations in the carboxyl terminus of the agouti protein decrease agouti inhibition of ligand binding to the melanocortin receptors. Biochemistry (1997).",
+  7544613: "Blanchard SG et al. Agouti antagonism of melanocortin binding and action in the B16F10 murine melanoma cell line. Biochemistry (1995).",
   23790489: "Nix MA et al. Molecular and functional analysis of human β-defensin 3 action at melanocortin receptors. Chem Biol (2013).",
   9454589: "Kiefer LL et al. Melanocortin receptor binding determinants in the agouti protein. Biochemistry (1998).",
 };
