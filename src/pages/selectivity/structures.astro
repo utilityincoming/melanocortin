@@ -1,4 +1,5 @@
 ---
+import KeyTakeaways from '../../components/KeyTakeaways.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Byline from '../../components/Byline.astro';
 import { receptorIds } from '../../data/ligands';
@@ -59,6 +60,11 @@ import { comparisons } from '../../data/structure-selectivity';
         {group.profile && <p class="more"><a href={group.profile}>Full {group.name} binding profile</a></p>}
       </section>
     ))}
+    <KeyTakeaways items={[
+      ['/selectivity', 'Only matched human Kᵢ panels support fold comparisons.'],
+      ['/binding-matrix#cell-acth-MC2R', 'The ACTH measurement at MC2R uses a mouse receptor.'],
+      ['/structures#contact-fingerprints', 'The contact fingerprints cover six aligned positions across 15 peptide-bound models.'],
+    ]} />
     <h2>Reading the comparison</h2>
     <p>Only matched human Kᵢ measurements support a ratio here. Divide the larger Kᵢ by the smaller one.
       Lower Kᵢ means tighter binding under those assay conditions. Kᴅ and IC₅₀ retain their own labels.
