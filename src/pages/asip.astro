@@ -6,6 +6,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
+import { atlasFigures } from '../data/atlas-figures';
 import Figure from '../components/Figure.astro';
 import BrakeInItsPlace from '../components/fig/BrakeInItsPlace.astro';
 
@@ -85,11 +86,7 @@ const faqs = [
     rearrangement places agouti under the control of a widely active
     promoter. These mice produce the protein in many tissues and develop
     yellow coats and obesity.<Cite n={1} /><Cite n={2} /></p>
-  <Figure
-    caption="Mouse model of agouti expression. Local production changes pigment along a hair. Widespread production can also interfere with brain pathways involved in feeding."
-    sourceCount={4}
-    source="Mouse genetics and receptor studies by Bultman, Miller, Lu, Fan and colleagues (references 1–4)."
-  >
+  <Figure {...atlasFigures.BrakeInItsPlace}>
     <BrakeInItsPlace />
   </Figure>
 

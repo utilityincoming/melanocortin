@@ -1158,6 +1158,28 @@ try {
   await molecular.getByRole('button', {name:'Reset'}).click();
   assert.equal(await molecular.locator('[data-root]:visible').getAttribute('data-root'), 'MC4R');
 
+  await open('/illustrations?q=gamma-msh');
+  const libraryCards = page.locator('#gallery [data-topic]:visible');
+  const libraryForm = page.locator('#gallery form');
+  await libraryForm.waitFor();
+  assert.equal(await libraryCards.count(), 1);
+  await libraryCards.locator('.preview').click();
+  const artDialog = page.locator('#gallery dialog');
+  await artDialog.locator('img').evaluate(img => img.decode());
+  await artDialog.getByRole('button',{name:'Zoom'}).click();
+  assert.ok(await artDialog.locator('.viewport').evaluate(el => el.scrollWidth > el.clientWidth));
+  await page.keyboard.press('Escape');
+  await artDialog.waitFor({state:'hidden'});
+  await libraryForm.locator('input').fill('32327598');
+  assert.equal(await libraryCards.count(), 2);
+  await libraryForm.locator('select').selectOption('Rodent models');
+  assert.equal(await libraryCards.count(), 0);
+  await libraryForm.getByRole('button',{name:'Reset'}).click();
+  assert.equal(await libraryCards.count(), 5);
+  await page.reload();
+  await libraryForm.waitFor();
+  assert.equal(await libraryCards.count(), 5);
+
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(new URL('/literature/trials', base).href);
   assert.equal(await plain.locator('#trial-list section:visible').count(), trialCount);
@@ -1239,6 +1261,8 @@ try {
   await plain.goto(new URL('/glossary#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
+  await plain.goto(new URL('/illustrations', base).href);
+  assert.equal(await plain.locator('#gallery a[download]:visible').count(), 10);
   await plain.goto(new URL('/research', base).href);
   assert.equal(await plain.locator('#knowledge-graph [data-root]:visible').count(), 5);
   assert.equal(await plain.locator('#knowledge-graph a[href*="rcsb.org/structure/"]').count(), 32);

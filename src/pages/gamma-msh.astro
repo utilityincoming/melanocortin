@@ -7,6 +7,7 @@ import RelatedPages from '../components/RelatedPages.astro';
 import FAQ from '../components/FAQ.astro';
 import PeptideGuide from '../components/PeptideGuide.astro';
 import KeyTakeaways from '../components/KeyTakeaways.astro';
+import { atlasFigures } from '../data/atlas-figures';
 import Figure from '../components/Figure.astro';
 import SaltLoop from '../components/fig/SaltLoop.astro';
 
@@ -121,11 +122,7 @@ const faqs = [
     sodium in their urine. Physiologists call this <strong>natriuresis</strong>.<Cite n={4} />{' '}
     Rodent studies suggest this response helps limit the rise in blood pressure
     when salt intake increases.<Cite n={1} /></p>
-  <Figure
-    caption="A proposed feedback loop in rodents. A high-salt diet increases circulating γ-MSH. Signaling through MC3R helps the animals excrete sodium. The site of action remains uncertain."
-    sourceCount={4}
-    source="Rodent studies by Ni and colleagues (2003, 2006 and 2007, references 5, 8 and 9) and Kathpalia and colleagues (2011, reference 7)."
-  >
+  <Figure {...atlasFigures.SaltLoop}>
     <SaltLoop />
   </Figure>
 
