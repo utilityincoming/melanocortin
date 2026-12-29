@@ -3,7 +3,7 @@ import { receptorFit } from '../lib/receptor-fit.mjs';
 import { receptors } from '../data/receptors';
 import { atlasEntry } from '../data/receptor-atlas';
 const entries = receptors.map(r => ({ ...r, ...atlasEntry(r.id) }));
-const fit: {count:number; rms:number[]; rows:{label:string; contact:boolean}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
+const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
 const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
@@ -14,7 +14,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   <label>Mark a conserved position by MC4R numbering
     <select class="position">
       <option value="">No marker</option>
-      {fit.rows.map((row,i) => <option value={i}>{row[reference].label} · {row.filter(p=>p.contact).length} of 5 contacts</option>)}
+      {fit.rows.map((row,i) => <option value={i}>{row[reference].label} · {row.filter(p=>p.partner).length} of 5 contacts</option>)}
     </select>
   </label>
   <div class="pair">
@@ -28,6 +28,11 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
           <button type="button" aria-pressed="false">Pocket</button>
           <button type="button">Reset</button>
         </div>
+        <label class="peptide">Peptide residue
+          <select disabled aria-label={i ? 'Second peptide residue' : 'First peptide residue'}>
+            <option value="">All residues</option>
+          </select>
+        </label>
         <div class="marker" aria-live="polite"></div>
         <small role="status">Loading coordinates…</small>
         <details hidden>
@@ -38,15 +43,20 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     ))}
   </div>
   <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
-  <p>Drag or use the arrow keys to rotate. Choose Pocket to zoom in, then select a contact to mark both residues.</p>
+  <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
 </div>
 <h3 id="conserved-pocket">Conserved pocket positions</h3>
 <p>Each row shows the same amino acid at a corresponding position in all five models.
-  A dot (●) marks a peptide contact within 4 Å. A dash (–) means the modeled residue falls outside that cutoff.</p>
+  Read down each cell from the receptor residue to its nearest peptide partner and the shortest
+  distance between their non-hydrogen atoms. A dash means no partner within 4 Å.</p>
+<p id="ligand-contacts">Compare the two α-MSH structures. At MC1R HIS 260 the nearest peptide residue is TRP 9.
+  At the corresponding MC5R position, HIS 257, it is GLY 10.</p>
 <div class="matrix" role="region" tabindex="0" aria-label="Pocket positions by receptor">
   <table>
-    <thead><tr>{entries.map(r=><th scope="col">{r.id}</th>)}</tr></thead>
-    <tbody>{fit.rows.map(row=><tr>{row.map(p=><td><span>{p.label}</span> {p.contact ? '●' : '–'}</td>)}</tr>)}</tbody>
+    <caption>Nearest peptide contacts by receptor and ligand</caption>
+    <thead><tr>{entries.map(r=><th scope="col">{r.id}<span>{r.ligand}</span></th>)}</tr></thead>
+    <tbody>{fit.rows.map(row=><tr>{row.map(p=><td><span>{p.label}</span>{p.partner ?
+      <><strong>{p.partner}</strong><span>{p.distance?.toFixed(1)} Å</span></> : '–'}</td>)}</tr>)}</tbody>
   </table>
 </div>
 <details class="method">
@@ -64,6 +74,9 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   <p>Each trace follows the alpha carbons of modeled residues in receptor chain R and the indicated peptide chain.
     Missing stretches, terminal caps, ions, G proteins and accessory proteins such as MRAP1 are omitted.
     Use the RCSB viewers above for the complete complexes.</p>
+  <p>Peptide labels follow each PDB entry, including DPN 5 in setmelanotide.
+    The list records one nearest partner per receptor residue. A peptide residue with zero
+    assignments may still lie within 4 Å of a receptor residue that has a closer partner.</p>
   <p>For each receptor residue within 4 Å of the peptide, the list gives the nearest peptide residue
     and the shortest distance between their modeled non-hydrogen atoms, using PDB author numbering.
     Markers sit on alpha carbons. A short distance alone cannot establish a bond, affinity or selectivity.</p>
@@ -74,6 +87,11 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   .matrix { overflow-x:auto; margin-bottom:1rem; }
   .matrix table { width:100%; font-size:.85rem; font-variant-numeric:tabular-nums; }
   .matrix :is(th,td) { text-align:center; padding:.5rem .12rem; border-bottom:1px solid var(--border); }
+  .peptide { display:block; margin-block:.65rem; font-size:.87rem; }
+  .matrix caption { text-align:left; padding:.5rem 0; font-weight:600; }
+  .matrix td { vertical-align:top; font-variant-numeric:tabular-nums; }
+  .matrix strong { color:var(--accent-strong); white-space:nowrap; }
+  .matrix th span { font-size:.76rem; font-weight:400; }
   .matrix span { display:block; white-space:nowrap; }
   .matrix tbody tr:hover { background:var(--accent-soft); }
   .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; align-items:start; }

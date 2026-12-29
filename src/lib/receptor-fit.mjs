@@ -80,7 +80,11 @@ export function receptorFit(ids) {
   };
   const full = frame(models.flatMap((m,k)=>m.receptor.concat(m.ligand).map(p=>project(p,k))));
   const close = frame(models.flatMap((m,k)=>m.receptor.filter(p=>p[4]).concat(m.ligand).map(p=>project(p,k))));
-  const rows = pocket.map(row=>row.map(p=>({label:p[3], contact:!!p[4]})));
+  const rows = pocket.map(row=>row.map((p,k)=>{
+    if (p[4] && (!models[k].ligand.some(q=>q[3]===p[4]) || !(p[5]>0 && p[5]<=4)))
+      throw Error('Invalid nearest peptide contact in '+ids[k]);
+    return {label:p[3], partner:p[4], distance:p[5]};
+  }));
   const byId = Object.fromEntries(ids.map((id,k)=>[id,{
     matrix:transforms[k], labels:rows.map(row=>row[k].label)
   }]));

@@ -141,12 +141,25 @@ try {
   assert.match(await model.locator('.marker').innerText(), /PHE 45 · within/);
   assert.match(await models.last().locator('.marker').innerText(), /PHE 43 · outside/);
   await model.getByText('Reset', { exact: true }).click();
+  assert.equal(await page.locator('.matrix tbody td strong').count(), 20);
+  assert.match(await page.locator('.matrix tbody tr').nth(1).locator('td').nth(3).innerText(), /DPN 5/);
   const peer = models.last().locator('canvas');
   const originalPeer = await peer.evaluate(el => el.toDataURL());
   for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR']) {
-    await model.locator('select').selectOption(id);
+    await model.locator(':scope > select').selectOption(id);
     await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
     assert.ok(await model.locator('li button').count() > 0);
+    const peptideFilter = model.locator('.peptide select');
+    assert.equal(await peptideFilter.inputValue(), '');
+    if (id === '7PIU') {
+      await peptideFilter.selectOption('DPN 5');
+      assert.match(await model.locator('.marker').innerText(), /PHE 261/);
+      assert.equal(await model.locator('li:not([hidden])').count(), 5);
+      await peptideFilter.selectOption('CYS 2');
+      assert.match(await model.locator('.marker').innerText(), /No nearest-partner/);
+      await model.getByText('Reset', { exact: true }).click();
+      assert.equal(await peptideFilter.inputValue(), '');
+    }
     const surface = model.locator('canvas');
     const beforeRotation = await surface.evaluate(el => el.toDataURL());
     await surface.press('ArrowRight');
