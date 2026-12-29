@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run monitor:structures && astro build",
+    "build": "astro build",
     "postbuild": "npm run check:structures && node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/audit-site.mjs",
     "check:structures": "node --import ./scripts/ts-resolve.mjs scripts/check-structures.mjs && node --test scripts/structure-audit.test.mjs",
     "monitor:structures": "node --import ./scripts/ts-resolve.mjs scripts/check-structures.mjs --live",
