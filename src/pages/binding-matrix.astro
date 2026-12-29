@@ -9,6 +9,7 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import BindingMatrix from '../components/fig/BindingMatrix.astro';
 import StudyControls from '../components/StudyControls.astro';
+import { bindingLinks } from '../data/structure-selectivity';
 import { cited } from '../data/citations';
 import { evidenceLabel, panelLabels, missingAttributes, activityUrl, sourceIds, recordAttributes, assayNote, bindingExport, bindingRows, bindingRefs, concentration, ligandEvidenceUrl, measurementLabel, measurementType, receptorSpecies } from '../data/binding';
 import { receptorIds } from '../data/ligands';
@@ -157,6 +158,9 @@ const datasetLd = {
     establish comparable assay conditions. Use a single matched panel for within-study comparisons.
   </p>
 
+  <p>Open a structure below to see how a ligand sits in its receptor. Each PDB link leads to the{' '}
+    <a href="/structures#receptor-structures">structural atlas</a>. The numbered references support the measurement.
+    A binding pose alone cannot establish affinity or efficacy.</p>
   <div class="bench">
     <div id="binding-filters" data-needs-js>
       <label>Compound
@@ -231,6 +235,7 @@ const datasetLd = {
                 </td>;
               }
               const verification = evidenceLabel(c);
+              const link = bindingLinks.find(l=>l.ligand===row.id && l.rid===rid);
               return (
                 <td tabindex="-1" id={`cell-${row.id}-${rid}`} data-binding-receptor={rid} {...recordAttributes(c)}
                   data-citation-text={`${row.name} at ${rid} · ${measurementLabel(c)} ${concentration(c)} · ${receptorSpecies(c)} · ${verification}.`}>
@@ -249,6 +254,17 @@ const datasetLd = {
                   <a class="nm" aria-label={`Cell link for ${row.name} at ${rid}`} href={`#cell-${row.id}-${rid}`}>Cell link</a>
                   {c.chemblActivity && <a class="nm" href={activityUrl(c.chemblActivity)}>ChEMBL {c.chemblActivity}</a>}
                   {assayNote(c) && <details class="text-xs"><summary class="cursor-pointer">Assay notes</summary>{assayNote(c)}</details>}
+                  {link && <details class="structures">
+                    <summary>{link.records.length === 1 ? '1 structure' : link.records.length+' structures'}</summary>
+                    <span>{c.species==='mouse' ? 'Human MC2R with MRAP1. The assay used mouse MC2R and ACTH(1–39).' : 'Human receptor'}</span>
+                    {link.records.map(r=><div>
+                      <a href={r.atlas}>PDB {r.pdb}</a>
+                      {r.note && <span>{r.note}</span>}
+                      <span>{r.method} · {r.resolution} Å</span>
+                      {r.paper.pmid ? <a href={'/literature/pmid-'+r.paper.pmid}>{r.paper.author} et al. ({r.paper.year})</a> : <span>No PMID listed</span>}
+                      {r.compare && <a href={r.compare}>3D vs {r.peer}</a>}
+                    </div>)}
+                  </details>}
                   </div>
                 </td>
               );
@@ -526,6 +542,11 @@ const datasetLd = {
     .matrix-table .lig { position: sticky; left: 0; z-index: 1; background: var(--surface); }
     .matrix-table td { scroll-margin-inline-start: 10rem; }
   }
+  .structures { font-size:.76rem; }
+  .structures summary { cursor:pointer; color:var(--accent-strong); }
+  .structures div { border-top:1px solid var(--border); margin-top:.4rem; padding-top:.4rem; }
+  .structures span, .structures a { display:block; }
+  .structures a { min-height:24px; text-decoration:underline; color:var(--accent-strong); }
   .matrix-table td:target { background: var(--accent-soft); }
   .matrix-table {
     border-collapse: collapse;

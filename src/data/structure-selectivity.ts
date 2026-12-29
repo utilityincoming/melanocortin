@@ -1,3 +1,4 @@
+import { evidence } from './structure-evidence';
 import { fingerprints } from './contact-fingerprints';
 import { bindingRows, concentration, evidenceLabel, measurementLabel, receptorSpecies, panelLabels, panelAssays } from './binding';
 import { buildLigands } from './selectivity';
@@ -25,6 +26,7 @@ export const comparisons = identities.map(([id,name])=>{
     const structures = models.filter(r=>r.model.id===rid);
     return {
       rid, structures,
+      records:evidence.filter(r=>r.id===rid && r.ligand===name),
       value:cell ? measurementLabel(cell)+' '+concentration(cell) : null,
       species:cell ? receptorSpecies(cell) : null,
       evidence:cell ? evidenceLabel(cell) : null,
@@ -42,3 +44,21 @@ export const comparisons = identities.map(([id,name])=>{
 
 if (comparisons.flatMap(group=>group.rows.flatMap(row=>row.structures)).length!==fingerprints.length)
   throw Error('Every fingerprint needs one selectivity profile');
+
+// Atlas coverage includes entries without a local 3D trace. Keep the assay
+// source independent of the structure paper, even when the two coincide.
+export const bindingLinks = comparisons.flatMap(group=>group.rows.flatMap(row=>{
+  if (!row.record || !row.records.length) return [];
+  const records = row.records.map(record=>{
+    const trace = row.structures.find(s=>s.model.pdb===record.pdb);
+    return {
+      ...record,
+      atlas:'/structures?q='+record.pdb+'#receptor-structures',
+      compare:trace ? '/structures?pair='+trace.model.key+','+trace.peer.key+'#structure-explorer' : null,
+      peer:trace?.peer.pdb,
+    };
+  });
+  return [{
+    ligand:group.id, rid:row.rid, href:row.record, value:row.value, species:row.species, records,
+  }];
+}));

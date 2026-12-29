@@ -802,6 +802,24 @@ try {
   await page.goBack();
   assert.equal(await page.locator('.sv-slot:visible').getAttribute('data-slot'), 'agrp');
   await open('/binding-matrix');
+  const linkedCells = page.locator('#binding-values details.structures');
+  assert.equal(await linkedCells.count(),10);
+  const pdbLinks = await linkedCells.locator('a[href^="/structures?q="]').evaluateAll(links=>
+    links.map(a=>[new URL(a.href).searchParams.get('q'),'/binding-matrix#'+a.closest('td').id]).sort());
+  assert.equal(pdbLinks.length,16);
+  assert.equal(await linkedCells.locator('a[href^="/structures?pair="]').count(),11);
+  const acthStructure = page.locator('#cell-acth-MC2R details.structures');
+  await acthStructure.locator('summary').click();
+  assert.match(await acthStructure.innerText(),/Human MC2R with MRAP1.*mouse MC2R/);
+  await acthStructure.locator('a[href*="q=8GY7"]').click();
+  await page.locator('#structure-evidence input').waitFor();
+  const visibleAssay = page.locator('.complex-row:visible .assay');
+  assert.match(await visibleAssay.innerText(),/Mouse receptor in assay · Human MC2R in structure/);
+  assert.deepEqual(await page.locator('.complex-row .assay a').evaluateAll(links=>
+    links.map(a=>[a.closest('.complex-row').dataset.pdb,a.getAttribute('href')]).sort()),pdbLinks);
+  await visibleAssay.locator('a').click();
+  assert.equal(await page.locator('td:target').getAttribute('id'),'cell-acth-MC2R');
+  await open('/binding-matrix');
   await page.locator('.matrix-hit[href="#cell-afamelanotide-MC4R"]:visible').focus();
   assert.equal(await page.locator('.matrix-reading a[href*="pubmed"]').count(), 1);
   const measurements = page.locator('#binding-values td[data-metric]:not(.filtered-out):visible');
