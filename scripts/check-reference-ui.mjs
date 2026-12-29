@@ -1081,7 +1081,17 @@ try {
   await open('/literature/timeline');
   const visibleEvents = page.locator('.history li:visible');
   const total = await visibleEvents.count();
-  assert.ok(total >= 26);
+  assert.ok(total >= 35);
+  await page.selectOption('#track', 'Structural biology');
+  assert.equal(await visibleEvents.count(), 12);
+  assert.equal(await visibleEvents.locator('.models a[href*="rcsb.org"]').count(), 26);
+  await page.locator('[data-era="2020"]').click();
+  await page.reload();
+  await page.locator('#track-picker').waitFor();
+  assert.equal(await page.locator('#track').inputValue(), 'Structural biology');
+  assert.equal(await page.locator('[data-era="2020"]').getAttribute('aria-pressed'), 'true');
+  await page.locator('#reset-timeline').click();
+  assert.equal(await visibleEvents.count(), total);
   for (const track of ['Discovery', 'Human genetics', 'Regulatory decision', 'Clinical trial']) {
     await page.selectOption('#track', track);
     assert.ok(await visibleEvents.count() > 0);

@@ -1,17 +1,24 @@
 ---
 import type { buildTimeline } from '../../data/research-timeline';
 
-interface Props { events: ReturnType<typeof buildTimeline> }
-const { events } = Astro.props;
+interface Props { events: ReturnType<typeof buildTimeline>; structures?: Map<string, string[]> }
+const { events, structures } = Astro.props;
 ---
 <ol class="history not-prose">
   {events.map(m => (
-    <li id={m.key} data-track={m.track}>
+    <li id={m.key} data-track={m.track} data-decade={Math.floor(m.year / 10) * 10}>
       <a class="year" href={`#${m.key}`} aria-label={`${m.year}: link to ${m.title}`}>{m.year}</a>
       <div>
         <span class="kind">{m.track}</span>
         <h3>{m.title}</h3>
         <p>{m.summary}</p>
+        {structures?.has(m.key) && (
+          <div class="models">
+            <strong>PDB</strong>{' '}
+            {structures.get(m.key)!.map(id => <a href={'https://www.rcsb.org/structure/' + id}>{id}</a>)}
+            <a href={'/research?paper=' + m.key.slice(5) + '#knowledge-graph'}>Trace this paper</a>
+          </div>
+        )}
         <div class="sources">
           <a href={`/literature/${m.key}`} aria-label={`Literature record for ${m.title}`}>Literature record</a>
           <a data-study-source href={m.url} aria-label={`Original source for ${m.title}`}>Original source</a>
@@ -22,6 +29,8 @@ const { events } = Astro.props;
 </ol>
 
 <style>
+  .models { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .65rem; margin:.65rem 0; font-size:.87rem; }
+  .models a { display:inline-block; padding:.38rem; border:1px solid var(--border); border-radius:.35rem; color:var(--accent-strong); text-decoration:underline; }
   .sources {
     display: flex;
     align-items: center;
@@ -55,7 +64,7 @@ const { events } = Astro.props;
   .kind { font: 600 .74rem/1.6 monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-strong); }
   .history h3 { font: bold 1.28rem/1.3 Georgia, serif; margin: .35rem 0; }
   .history p { margin: .5rem 0 .75rem; }
-  .sources a { text-decoration: underline; text-underline-offset: .2em; }
+  .sources a { display:inline-block; min-height:24px; text-decoration: underline; text-underline-offset: .2em; }
   @media (max-width: 32rem) {
     .history li:not([hidden]) { grid-template-columns: 3.5rem 1fr; }
     .year { font-size: 1.12rem; }
