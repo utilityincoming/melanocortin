@@ -37,7 +37,7 @@ function render(changed?: HTMLSelectElement) {
   if (x>0 && y>0) {
     const ratio = Math.max(x,y)/Math.min(x,y);
     summary = x===y ? 'Equal Kᵢ values in this panel.' :
-      'Kᵢ is '+Number(ratio.toPrecision(3))+'× lower at '+(x<y?a.value:b.value)+' than at '+(x<y?b.value:a.value)+'.';
+      (x<y?b.value:a.value)+' Kᵢ is '+Number(ratio.toPrecision(3))+'× the '+(x<y?a.value:b.value)+' Kᵢ.';
   }
   const keys = selected.map(row=>row.querySelector<HTMLElement>('.trace')?.dataset.key);
   link.hidden = !keys.every(Boolean);

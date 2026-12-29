@@ -708,7 +708,7 @@ try {
   const crossProfile = cross.locator('[data-ligand]:visible');
   await cross.locator('.controls').waitFor();
   assert.equal(await crossProfile.locator('.line').count(),5);
-  assert.match(await crossResult.innerText(),/6\.77× lower at MC1R than at MC4R/);
+  assert.match(await crossResult.innerText(),/MC4R Kᵢ is 6\.77× the MC1R Kᵢ/);
   assert.equal(await cross.locator('.pair').getAttribute('href'),'/structures?pair=mc1r,7f53&site=his264#structure-explorer');
   await cross.locator('[name=site]').selectOption('phe261');
   await cross.locator('[name=ligand]').selectOption('afamelanotide');
@@ -718,7 +718,7 @@ try {
   await page.reload();
   await cross.locator('.controls').waitFor();
   assert.equal(await crossProfile.getAttribute('data-ligand'),'afamelanotide');
-  assert.match(await crossResult.innerText(),/7\.14× lower at MC1R/);
+  assert.match(await crossResult.innerText(),/7\.14× the MC1R Kᵢ/);
   await cross.locator('[name=ligand]').selectOption('bremelanotide');
   await cross.locator('[name=b]').selectOption('MC5R');
   assert.match(await crossResult.innerText(),/No matched/);
