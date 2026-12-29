@@ -43,7 +43,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
         <select aria-label={i ? 'Second complex' : 'First complex'}>
-          {entries.map(r => <option data-slug={r.key} data-active={['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53'].includes(r.pdb) ? 'true' : undefined} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand} · {r.pdb}</option>)}
+          {entries.map(r => <option data-slug={r.key} data-active={r.active ? 'true' : undefined} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand} · {r.pdb}</option>)}
         </select>
         <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
         <div class="actions">

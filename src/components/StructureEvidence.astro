@@ -1,6 +1,6 @@
 ---
 import provenance from '../data/structure-provenance.json';
-import { evidence } from '../data/structure-evidence';
+import { evidence, comparisonModels } from '../data/structure-evidence';
 const versions: Record<string, {version:string; revision:string}> = provenance.entries;
 const unique = (items:string[])=>[...new Set(items)];
 ---
@@ -52,7 +52,7 @@ const unique = (items:string[])=>[...new Set(items)];
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
           <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
-          <span class="revision">{r.category===r.ligand?'':r.category}{r.local && ' · Local 3D'}</span>
+          <span class="revision">{r.category===r.ligand?'':r.category}{comparisonModels.some(m=>m.pdb===r.pdb) && ' · Local 3D'}</span>
         </div>
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
@@ -62,7 +62,7 @@ const unique = (items:string[])=>[...new Set(items)];
         </div>
         <div>
           {r.paper.pmid ? <>
-            <a href={r.internalPaper ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
+            <a href={r.local ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
               {r.paper.author} et al. ({r.paper.year})
             </a>
             <span>PMID {r.paper.pmid}</span>
