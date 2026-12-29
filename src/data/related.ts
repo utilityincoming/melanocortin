@@ -378,6 +378,11 @@ export const PAGES: Record<string, PageMeta> = {
     title: 'The binding matrix',
     blurb: 'How tightly every compound holds each of the five receptors — the cited numbers behind the words.',
   },
+  'selectivity/structures': {
+    href: '/selectivity/structures',
+    title: 'Cross-receptor selectivity explorer',
+    blurb: 'Compare peptide contacts with binding measurements and see which receptors share a matched assay.',
+  },
   selectivity: {
     href: '/selectivity',
     title: 'Receptor selectivity',
@@ -414,7 +419,7 @@ export const RELATED: Record<string, string[]> = {
   'fearfully-and-wonderfully-made': ['why-melanocortins', 'receptors/mc1r', 'genetics', 'system', 'alpha-msh', 'effects'],
   receptors: ['system', 'alpha-msh', 'therapeutics', 'genetics', 'binding-matrix', 'structures', 'receptor-antibodies'],
   'binding-matrix': ['selectivity', 'explorer', 'receptors', 'alpha-msh', 'melanocortin-agonists', 'mc1r-selectivity', 'receptor-antibodies', 'receptors/mc5r'],
-  selectivity: ['binding-matrix', 'mc1r-selectivity', 'explorer', 'bremelanotide', 'receptors', 'melanocortin-agonists', 'receptor-antibodies'],
+  selectivity: ['binding-matrix', 'selectivity/structures', 'mc1r-selectivity', 'explorer', 'bremelanotide', 'receptors', 'melanocortin-agonists', 'receptor-antibodies'],
   'mc1r-selectivity': ['selectivity', 'melanocortin-agonists', 'binding-matrix', 'receptors/mc1r', 'melanotan', 'afamelanotide', 'receptor-antibodies'],
   'receptor-antibodies': ['mc1r-selectivity', 'binding-matrix', 'receptors', 'structures', 'selectivity', 'about'],
   structures: ['receptors', 'receptors/mc4r', 'binding-matrix', 'alpha-msh', 'receptors/mc1r', 'agrp', 'receptor-antibodies', 'receptors/mc5r'],
