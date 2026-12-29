@@ -8,6 +8,8 @@ import KeyTakeaways from '../../components/KeyTakeaways.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import ReceptorComparison from '../../components/ReceptorComparison.astro';
 
+import { lastmod } from '../../lib/pagedates.mjs';
+
 const faqs = [
   {
     q: 'How many melanocortin receptors are there?',
@@ -30,11 +32,11 @@ const faqs = [
 
 <PageLayout
   title="Melanocortin receptors"
-  seoTitle="Melanocortin receptors MC1R–MC5R, ligands and pathways"
-  kicker="Receptor index"
+  seoTitle="Melanocortin Receptor Atlas | MC1R–MC5R Structures and Ligands"
+  kicker="Molecular atlas · MC1R–MC5R"
   description="The same peptide, α-MSH, can affect skin pigmentation and appetite. Trace each signal through MC1R–MC5R and compare the ligands that activate or inhibit each receptor."
-  seoDescription="Compare the five melanocortin receptors by tissue, ligand and function, from MC1R in pigment cells to MC2R in the adrenal cortex and MC4R in the brain."
-  updated="2026"
+  seoDescription="Compare MC1R through MC5R by ligand, binding assay, signaling pathway and study type. Explore five human receptor structures in 3D."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
@@ -45,7 +47,7 @@ const faqs = [
       <a class="quiet" href="/asip">ASIP</a> opposes MC1R in skin.{' '}
       <a class="quiet" href="/agrp">AgRP</a> opposes MC3R and MC4R in the brain.
     </p>
-    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Compare two receptors</a></p>
+    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Compare two receptors</a> · <a class="quiet" href="/structures#receptor-structures">All five structures</a></p>
   </div>
   <KeyTakeaways items={[
     [1, 'The family comprises five G protein-coupled receptors, MC1R through MC5R.'],
@@ -53,7 +55,23 @@ const faqs = [
     [2, 'MC2R depends on an accessory protein, MRAP, for functional expression.'],
   ]} />
 
+  <nav class="atlas-links" aria-label="Suggested receptor comparisons">
+    <a href="/receptors?pair=mc1r,mc5r#receptor-guide">α-MSH in two structures · MC1R and MC5R</a>
+    <a href="/receptors?pair=mc3r,mc4r#receptor-guide">Growth and appetite · MC3R and MC4R</a>
+    <a href="/receptors?pair=mc2r,mc4r#receptor-guide">Cortisol and appetite · MC2R and MC4R</a>
+  </nav>
   <ReceptorComparison />
+
+  <details class="atlas-reading">
+    <summary>How to read the structure and assay rows</summary>
+    <p>The Protein Data Bank (PDB) entry identifies the complex and its bound ligand.
+      The value in ångströms (Å) describes map resolution. Selectivity measurements
+      come from separate experiments. Compare the assay type, species and tracer
+      before comparing values in the <a href="/binding-matrix">binding matrix</a>.</p>
+    <p>For example, both MC1R and MC5R have structures with α-MSH bound.
+      The MC1R trial link covers afamelanotide, while the MC5R study examines
+      mice lacking the receptor. Each addresses a different biological question.</p>
+  </details>
 
   <p>
     To see how researchers identify these receptors in tissue, compare the{' '}
@@ -69,7 +87,7 @@ const faqs = [
   </p>
   <ul>
     <li>
-      <strong>Peptide recognition.</strong> <a href="/pomc">POMC</a>-derived melanocortins share the{' '}
+      <strong>Peptide recognition.</strong> <a href="/pomc#sequence-atlas">POMC</a>-derived melanocortins share the{' '}
       <a href="/glossary#his-phe-arg-trp">His-Phe-Arg-Trp motif</a>.
       MC2R also recognizes ACTH-specific residues.<Cite n={1} />
     </li>
@@ -89,9 +107,16 @@ const faqs = [
     The <a href="/explorer">compound explorer</a> groups these interactions by compound.
   </p>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="receptors" />
 </PageLayout>
+
+<style>
+  .atlas-links { display:grid; gap:.55rem; margin:1.5rem 0; }
+  .atlas-links a { border-left:2px solid var(--accent-strong); background:var(--accent-soft); padding:.65rem .9rem; font-size:.93rem; }
+  .atlas-reading { border-block:1px solid var(--border); padding:1rem 0; margin-block:1.5rem; }
+  summary { cursor:pointer; font-weight:600; }
+</style>

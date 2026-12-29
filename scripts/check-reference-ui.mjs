@@ -126,6 +126,8 @@ try {
   await page.waitForURL(url => url.searchParams.get('pair') === 'mc5r,mc1r');
   await page.reload();
   assert.deepEqual(await columns.allTextContents(), ['MC5R profile', 'MC1R profile']);
+  assert.deepEqual(await guide.locator('.complex a[href*="/structure/"]').allTextContents(), ['PDB 8INR', 'PDB 7F4D']);
+  assert.deepEqual(await guide.locator('.study strong').allTextContents(), ['Mouse knockout', 'Human trials']);
   assert.ok(await guide.locator('[role=region]').evaluate(el => el.scrollWidth <= el.clientWidth));
   await guide.getByRole('checkbox').press('Space');
   assert.equal(await columns.count(), 5);
@@ -846,6 +848,14 @@ try {
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
   assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
   assert.equal(await plain.locator('#receptor-guide select:visible').count(), 0);
+  const complexes = ['7F4D', '8GY7', '8IOC', '7PIU', '8INR'];
+  for (const selector of ['#receptor-guide .complex', '.complex-list .complex-row']) {
+    if (selector.startsWith('.complex-list')) await plain.goto(new URL('/structures#receptor-structures', base).href);
+    assert.deepEqual(await plain.locator(selector + ' a[href*="/3d-view/"]').evaluateAll(links =>
+      links.map(link => link.href.split('/').pop())), complexes);
+    assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await plain.goto(new URL('/receptors#receptor-guide', base).href);
   await plain.goto(new URL('/glossary#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
