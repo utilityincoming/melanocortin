@@ -1,4 +1,5 @@
 ---
+import AtlasLegend from './AtlasLegend.astro';
 import { motifs, motifLabels } from '../data/peptide-motifs';
 import ContactFingerprints from './ContactFingerprints.astro';
 import { peptideFit } from '../data/contact-fingerprints';
@@ -51,6 +52,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
       {fit.rows.map((row,i) => <option value={i} data-site={row[reference].label.replace(/ /g, '').toLowerCase()}>{row[reference].label} · {row.filter(p=>p.partner).length} of {entries.length} contacts</option>)}
     </select>
   </label>
+  <AtlasLegend kind="viewer" />
   <div class="pair">
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
@@ -76,7 +78,6 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
       </div>
     ))}
   </div>
-  <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
   <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
 </div>
 <h3 id="unliganded">Unliganded receptor explorer</h3>
@@ -168,7 +169,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     .core :is(td,th) { padding:.5rem .14rem; }
   }
   .position { margin:.35rem 0 1rem; }
-  .marker { font-weight:600; font-size:.85rem; }
+  .marker { font-weight:600; font-size:.9rem; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
   .peptide { display:block; margin-block:.65rem; font-size:.87rem; }
   .occupancy { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.7rem; background:var(--accent-soft); border-radius:.6rem; }
   .occupancy strong { margin-right:auto; }
@@ -197,9 +198,5 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   summary { cursor:pointer; font-weight:600; }
   .model ol { max-height:17rem; overflow:auto; padding:.2rem; margin:0; list-style:none; }
   .model :global(li button) { font-size:.8rem; font-variant-numeric:tabular-nums; }
-  .key { text-align:center; }
-  .key b { color:var(--accent-strong); }
-  .key b:nth-child(2) { color:#ce652a; }
-  .key b:nth-child(3) { color:#9271db; }
   .method { border-block:1px solid var(--border); padding:.8rem 0; }
 </style>

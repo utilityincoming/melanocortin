@@ -5,14 +5,16 @@
 // only standardizes the caption + provenance styling beneath them.
 interface Props {
   id?: string;
+  label?: string;
   caption?: string;
   source?: string;
   sourceCount?: number;
 }
-const { id, caption, source, sourceCount } = Astro.props;
+const { id, label, caption, source, sourceCount } = Astro.props;
 ---
 
-<figure id={id} class="cited-figure not-prose">
+<figure id={id} class="cited-figure not-prose" data-labeled={label ? 'true' : undefined}>
+  {label && <div class="fig-label">{label}</div>}
   <div class="fig-body"><slot /></div>
   {(caption || source) && (
     <figcaption>
@@ -29,6 +31,22 @@ const { id, caption, source, sourceCount } = Astro.props;
   }
   :global(.pillar-visual) .cited-figure {
     margin-block: 0;
+  }
+  .fig-label {
+    display:flex;
+    gap:.8rem;
+    align-items:center;
+    margin-bottom:.65rem;
+    font:600 .8rem/1.5 var(--font-mono);
+    letter-spacing:.045em;
+    color:var(--accent-strong);
+  }
+  .fig-label::after { content:''; flex:1; border-top:1px solid var(--border); }
+  [data-labeled] figcaption { text-align:left; max-width:none; }
+  [data-labeled] .fig-cap { font-size:1.05rem; font-style:normal; color:var(--text); }
+  [data-labeled] .fig-source { font:400 .86rem/1.55 var(--font-sans); }
+  @media (max-width:30rem) {
+    [data-labeled] .fig-body { margin-inline:-.65rem; }
   }
   .fig-body {
     display: block;
