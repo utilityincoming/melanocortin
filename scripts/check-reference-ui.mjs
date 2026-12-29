@@ -131,6 +131,27 @@ try {
   assert.ok(await guide.locator('[role=region]').evaluate(el => el.scrollWidth <= el.clientWidth));
   await guide.getByRole('checkbox').press('Space');
   assert.equal(await columns.count(), 5);
+  for (const [slug, pair, left, right, label, records] of [
+    ['alpha-msh','mc1r,mc5r','7F4D','8INR','HIS 260',2],
+    ['acth','mc2r,mc1r','8GY7','7F4D','HIS 238',1],
+    ['gamma-msh','mc3r,mc4r','8IOC','7PIU','HIS 261',1],
+    ['setmelanotide','mc4r,mc3r','7PIU','8IOC','HIS 264',1],
+  ]) {
+    await open('/' + slug + '#binding-pocket');
+    const card = page.locator('#binding-pocket');
+    assert.equal(await card.locator('.record').count(), records);
+    assert.ok(await card.locator('a[href="https://www.rcsb.org/structure/' + left + '"]').isVisible());
+    assert.equal(await card.locator('.links a').last().getAttribute('href'), '/receptors?pair=' + pair + '#receptor-guide');
+    await card.locator('.links a').first().click();
+    const views = page.locator('[data-module="structures"] .model');
+    await views.first().locator('small').filter({ hasText: left }).waitFor();
+    await views.last().locator('small').filter({ hasText: right }).waitFor();
+    assert.ok((await views.first().locator('.marker').innerText()).startsWith(label));
+    assert.equal(await views.last().locator('.actions button').first().getAttribute('aria-pressed'), 'true');
+  }
+  await open('/structures?pair=mc2r,unknown&site=his264#structure-explorer');
+  await page.locator('.model small').filter({ hasText: '7F4D' }).waitFor();
+  assert.equal(await page.locator('[data-module="structures"] .position').inputValue(), '');
   await open('/structures#structure-explorer');
   const models = page.locator('[data-module="structures"] .model');
   const model = models.first();

@@ -9,19 +9,19 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
 <noscript>Use the five PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
 <div data-module="structures" data-fit={JSON.stringify(fit.view)} hidden>
-  <p>Start with α-MSH in MC1R and MC5R. Switch either receptor to compare another pair.
+  <p>Switch either receptor to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
   <label>Mark a conserved position by MC4R numbering
     <select class="position">
       <option value="">No marker</option>
-      {fit.rows.map((row,i) => <option value={i}>{row[reference].label} · {row.filter(p=>p.partner).length} of 5 contacts</option>)}
+      {fit.rows.map((row,i) => <option value={i} data-site={row[reference].label.replace(/ /g, '').toLowerCase()}>{row[reference].label} · {row.filter(p=>p.partner).length} of 5 contacts</option>)}
     </select>
   </label>
   <div class="pair">
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
         <select aria-label={i ? 'Second complex' : 'First complex'}>
-          {entries.map(r => <option value={r.pdb} selected={r.id === initial}>{r.id} · {r.ligand}</option>)}
+          {entries.map(r => <option data-slug={r.slug} value={r.pdb} selected={r.id === initial}>{r.id} · {r.ligand}</option>)}
         </select>
         <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
         <div class="actions">

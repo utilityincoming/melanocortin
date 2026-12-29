@@ -9,6 +9,18 @@ type Fit = {
 const fit: Fit = JSON.parse(root.dataset.fit!);
 const position = root.querySelector<HTMLSelectElement>('.position')!;
 let yaw = 0, pitch = 0, pocket = false;
+// Resolve only known atlas entries. Invalid pairs keep both default models.
+const params = new URLSearchParams(location.search);
+const requested = params.get('pair')?.split(',');
+const pickers = Array.from(root.querySelectorAll<HTMLSelectElement>('.model > select'));
+if (requested?.length === 2 && requested[0] !== requested[1]) {
+  const matches = pickers.map((picker,i) => Array.from(picker.options).find(o => o.dataset.slug === requested[i]));
+  if (matches.every(Boolean)) {
+    pickers.forEach((picker,i) => { picker.value = matches[i]!.value; });
+    const site = Array.from(position.options).find(o => o.dataset.site === params.get('site'));
+    if (site) { position.value = site.value; pocket = true; }
+  }
+}
 const panels: Array<(clear:boolean)=>void> = [];
 function refresh(clear = false) { panels.forEach(render=>render(clear)); }
 position.onchange = () => {

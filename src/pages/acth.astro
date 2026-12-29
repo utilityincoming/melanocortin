@@ -1,4 +1,5 @@
 ---
+import LigandStructure from '../components/LigandStructure.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
 import References from '../components/References.astro';
@@ -116,6 +117,8 @@ const faqs = [
     <p><strong>Negative feedback.</strong> Rising cortisol reduces CRH and ACTH
       release. When cortisol falls, that inhibition weakens.<Cite n={1} /><Cite n={2} /></p>
   </figure>
+
+  <LigandStructure pair={['MC2R', 'MC1R']} />
 
   <h2 id="adrenal-testing">How do the two ACTH tests differ?</h2>
   <p>Clinicians can measure a patient’s own ACTH in the blood before giving
