@@ -1,10 +1,25 @@
 ---
 import provenance from '../data/structure-provenance.json';
 import { evidence, explorerModels } from '../data/structure-evidence';
+import { paperCount, missingCount } from '../lib/structure-exports';
 const versions: Record<string, {version:string; revision:string}> = provenance.entries;
 const unique = (items:string[])=>[...new Set(items)];
 ---
 <div id="structure-evidence">
+  <section class="downloads" aria-labelledby="atlas-downloads">
+    <h3 id="atlas-downloads">Download the structural atlas</h3>
+    <p>All {evidence.length} structures · <a download="melanocortin-atlas.csv" href="/structures/atlas.csv">CSV</a> ·{' '}
+      <a download="melanocortin-atlas.json" href="/structures/atlas.json">JSON</a></p>
+    <p>BibTeX · <a download="melanocortin-atlas.bib" href="/structures/atlas.bib">{evidence.length} PDB records</a> ·{' '}
+      <a download="melanocortin-papers.bib" href="/structures/papers.bib">{paperCount} primary papers</a></p>
+    <details>
+      <summary>What’s in the files?</summary>
+      <p>CSV and JSON include resolution in ångströms, archive versions and dates, citation identifiers and links to available 3D traces.
+        The SHA-256 covers the derived snapshot, including any calcium and Gαs data.</p>
+      <p>PDB citations use the release year. The paper file includes each primary PMID once.
+        {missingCount} structures have no primary PMID listed. Their publication fields are blank in CSV and null in JSON.</p>
+    </details>
+  </section>
   <div class="tools" hidden>
     <label>Search structures
       <input type="search" placeholder="Ligand, PDB, author or PMID" autocomplete="off" />
@@ -39,6 +54,12 @@ const unique = (items:string[])=>[...new Set(items)];
       <button type="button">Clear filters</button>
     </div>
   </div>
+  <div class="selection" hidden>
+    <span></span>
+    <button type="button" data-format="csv">CSV</button>
+    <button type="button" data-format="json">JSON</button>
+    <span role="alert"></span>
+  </div>
   <details class="provenance">
     <summary>What do the version and date mean?</summary>
     <p>Each PDB ID lists the reviewed archive version and revision date. Twenty models have local coordinate traces in the comparison explorer.
@@ -47,7 +68,7 @@ const unique = (items:string[])=>[...new Set(items)];
   </details>
   <div class="complex-list">
     {evidence.map(r=>(
-      <div class="complex-row" data-search={r.search} data-receptor={r.id} data-method={r.method}
+      <div class="complex-row" data-pdb={r.pdb} data-search={r.search} data-receptor={r.id} data-method={r.method}
         data-category={r.category} data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
@@ -73,6 +94,12 @@ const unique = (items:string[])=>[...new Set(items)];
   </div>
 </div>
 <style>
+  .downloads { padding:1rem 0; border-block:1px solid var(--border); margin-bottom:1rem; }
+  .downloads h3 { margin:0 0 .5rem; font-size:1.05rem; }
+  .downloads p { margin:.35rem 0; }
+  .downloads a { display:inline-block; padding-block:.25rem; }
+  .downloads summary { cursor:pointer; font-size:.86rem; margin-top:.5rem; }
+  .selection:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; font-size:.86rem; }
   .provenance { margin:.85rem 0; font-size:.86rem; }
   .provenance summary { cursor:pointer; }
   .complex-row span.revision { font-size:.78rem; }

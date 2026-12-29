@@ -52,3 +52,13 @@ Of 32 atlas entries, 26 link to 12 distinct PubMed records. Six have no primary 
 | [9K3K](https://www.rcsb.org/structure/9K3K) | MC4R coupled to Gs without an agonist | [PMID 40157361](https://pubmed.ncbi.nlm.nih.gov/40157361/) |
 | [21LT](https://www.rcsb.org/structure/21LT) | Setmelanotide with MC4R–Gq. The review reports new structural data. | [Feng et al.](https://pubmed.ncbi.nlm.nih.gov/42592034/) |
 | [9ZJE](https://www.rcsb.org/structure/9ZJE) | CRN04894 with an engineered MC2R construct | [Vo et al., Figure 3](https://pubmed.ncbi.nlm.nih.gov/43069246/) |
+
+## Research downloads
+
+The static files under [/structures/](https://melanocortin.com/structures#atlas-downloads) rebuild with the atlas. Run `npm run build` to check the emitted CSV, JSON and both BibTeX files.
+
+- `atlas.json` is an array of records keyed by `pdb_id`. `atlas.csv` has the same columns in UTF-8 with CRLF line endings. Null values become empty fields. Treat PDB identifiers, PMIDs and archive versions as text.
+- `complex_label` preserves the atlas label, including unliganded and unspecified complexes. `citation_author` is the displayed surname. The DOI belongs to the paper in the local bibliography. Missing primary PMIDs leave publication year, DOI and paper URL null.
+- `local_3d` reports trace availability. `derived_snapshot_sha256` covers the monitor's combined derived snapshot, not the raw trace file. Release and revision dates belong to the archive.
+- `atlas.bib` cites each deposition by accession, release year and reviewed revision. `papers.bib` uses the literature exporter once per distinct primary PMID.
+- Current-result CSV and JSON follow the visible IDs and sorting at click time. The four static files remain complete regardless of filters.

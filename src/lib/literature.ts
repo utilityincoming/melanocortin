@@ -104,7 +104,7 @@ export interface ExportRow {
   unresolved?: string;
 }
 
-const bibEscape = (value: string) =>
+export const bibEscape = (value: string) =>
   value.replace(/[\\{}&%$#_^~]/g, (c) =>
     c === '\\' ? '\\textbackslash{}' : c === '^' ? '\\^{}' : c === '~' ? '\\~{}' : '\\' + c);
 
