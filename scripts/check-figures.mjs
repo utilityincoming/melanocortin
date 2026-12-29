@@ -41,7 +41,10 @@ async function checkLabels(svg) {
     const bounds = figure.getBoundingClientRect();
     const drawn = (element) => {
       for (let node = element; node && node !== figure; node = node.parentElement) {
-        if (getComputedStyle(node).opacity === '0') return false;
+        // SVG text in a display:none group can report a zero box at the
+        // document origin. Only measure it when the group is drawn.
+        const style = getComputedStyle(node);
+        if (style.display === 'none' || style.opacity === '0') return false;
       }
       return element.checkVisibility() && element.textContent.trim();
     };
@@ -68,6 +71,30 @@ async function checkLabels(svg) {
 
     return issues;
   });
+}
+
+async function checkCalciumLabels(page) {
+  const calcium = page.locator('.calcium');
+  const panel = calcium.locator('section:visible');
+  const issues = [];
+  const models = calcium.locator('input[name="calcium-model"]');
+  assert.equal(await models.count(), 5);
+  for (const model of await models.all()) {
+    await model.check();
+    const id = await model.inputValue();
+    assert.equal(await panel.getAttribute('data-site-id'), id);
+    for (const radius of [3, 4]) {
+      await calcium.locator('input[name="calcium-radius"][value="' + radius + '"]').check();
+      const svg = panel.locator('svg');
+      const context = id + ' at ' + radius + ' Å';
+      const rows = await panel.locator('tbody tr:visible th span').allTextContents();
+      const labels = await svg.locator('g:visible text:visible').allTextContents();
+      assert.ok(rows.length, context);
+      assert.deepEqual(labels, rows, context);
+      for (const issue of await checkLabels(svg)) issues.push(context + ': ' + issue);
+    }
+  }
+  return issues;
 }
 
 async function checkTissueControls(page) {
@@ -159,6 +186,9 @@ async function checkSiteLabels() {
     const response = await page.goto(new URL(route, baseURL).href);
     assert.ok(response?.ok(), `Could not load ${route}`);
     await page.evaluate(() => document.fonts.ready);
+    if (route === '/structures') {
+      for (const issue of await checkCalciumLabels(page)) failures.push(route + ' at 320px: ' + issue);
+    }
     for (const svg of await page.locator('svg:visible').all()) {
       for (const issue of await checkLabels(svg)) failures.push(`${route} at 320px: ${issue}`);
       if (await svg.evaluate((el) => [...el.classList].some((c) => c.endsWith('-narrow')))) {
