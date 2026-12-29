@@ -1,0 +1,127 @@
+---
+import sites from '../data/mc4r-calcium.json';
+import { structureModels } from '../data/structure-models';
+import { receptorFit } from '../lib/receptor-fit.mjs';
+
+const { view } = receptorFit(structureModels.map(m=>m.pdb));
+// Use the same orthographic view for every site. These angles keep the
+// numbered oxygen markers apart after centering on the calcium ion.
+const yaw = 8*Math.PI/180, pitch = 26*Math.PI/180;
+const models = structureModels.filter(m=>m.id==='MC4R');
+if (sites.length!==models.length || models.some(m=>!sites.some(s=>s.id===m.pdb)))
+  throw Error('Review calcium snapshot coverage');
+const panels = sites.map(site=>{
+  const model = models.find(m=>m.pdb===site.id)!;
+  const matrix: number[][] = view.byId[site.id].matrix;
+  const atoms = site.atoms.map(atom=>{
+    const delta = atom.xyz.map((v,i)=>v-site.center[i]);
+    const distance = Math.hypot(...delta);
+    if (!(distance>0 && distance<=4) || !atom.name.startsWith('O') ||
+        ![site.protein,site.peptide].includes(atom.chain)) throw Error('Review oxygen in '+site.id);
+    const [x,y,z] = matrix.map(row=>delta.reduce((sum,v,i)=>sum+row[i]*v,0));
+    const u = x*Math.cos(yaw)+z*Math.sin(yaw);
+    const v = y*Math.cos(pitch)-(z*Math.cos(yaw)-x*Math.sin(yaw))*Math.sin(pitch);
+    return { ...atom, distance, x:170+39*u, y:170-39*v, role:atom.chain===site.protein?'MC4R':'Peptide' };
+  }).sort((a,b)=>a.distance-b.distance);
+  for (const [i,a] of atoms.entries()) {
+    if (Math.hypot(a.x-170,a.y-170)<42 || atoms.slice(i+1).some(b=>Math.hypot(a.x-b.x,a.y-b.y)<30))
+      throw Error('Review projected calcium labels in '+site.id);
+  }
+  return {site,model,atoms};
+});
+---
+<h3 id="calcium-explorer">Calcium coordination explorer</h3>
+<p>Which oxygen atoms surround calcium in each MC4R model? Switch ligands, then
+  widen the radius to see which additional atoms fall within 4 Å of the ion.</p>
+<div class="calcium">
+  <fieldset>
+    <legend>Bound peptide</legend>
+    {panels.map(({model},i)=><label><input type="radio" name="calcium-model" value={model.pdb} checked={i===0} />{model.ligand}</label>)}
+  </fieldset>
+  <fieldset>
+    <legend>Distance from Ca²⁺</legend>
+    <label><input type="radio" name="calcium-radius" value="3" checked />Within 3 Å</label>
+    <label><input type="radio" name="calcium-radius" value="4" />Within 4 Å</label>
+  </fieldset>
+  {panels.map(({site,model,atoms})=>(
+    <section data-site-id={site.id} aria-label={model.ligand+' calcium site'}>
+      <div class="heading">
+        <strong>{model.ligand} · MC4R</strong>{' '}
+        <a href={model.record}>PDB {site.id}</a>
+      </div>
+      <div class="layout">
+        <svg viewBox="0 0 340 340" role="img" aria-label={'Calcium and numbered oxygen atoms for '+model.ligand+'. Distances in the adjacent table.'}>
+          {atoms.map((a,i)=>(
+            <g class:list={[a.role,{outer:a.distance>3}]}>
+              <line x1="170" y1="170" x2={a.x} y2={a.y} stroke="currentColor" stroke-dasharray="3 5" stroke-width="1.6"/>
+              <circle cx={a.x} cy={a.y} r="14" fill="currentColor"/>
+              <text x={a.x} y={a.y+5}>{i+1}</text>
+            </g>
+          ))}
+          <circle cx="170" cy="170" r="25" fill="#4e4079"/>
+          <text x="170" y="175" class="ion">Ca²⁺</text>
+        </svg>
+        <table>
+          <caption>Oxygen atoms near Ca²⁺ · <span class="near">{atoms.filter(a=>a.distance<=3).length}</span><span class="outer">{atoms.length}</span></caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">Source</th><th scope="col">Atom</th><th scope="col">Å</th></tr></thead>
+          <tbody>{atoms.map((a,i)=>(
+            <tr class:list={[{outer:a.distance>3}]}>
+              <th scope="row"><span class={a.role}>{i+1}</span></th>
+              <td>{a.role}</td><td>{a.residue} · {a.name}</td><td>{a.distance.toFixed(2)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p>Receptor chain {site.protein} · peptide chain {site.peptide} · {site.id==='6W25'?'X-ray':'cryo-EM'} resolution {model.resolution} Å</p>
+    </section>
+  ))}
+  <details>
+    <summary>How to read the distances</summary>
+    <p>Numbers pair each oxygen with its table row. Dashed lines are distance guides.
+      The projection uses a common orientation centered on calcium. The table uses three-dimensional
+      distances from the deposited coordinates, filtered before rounding.</p>
+    <p>Only oxygen atoms in modeled receptor and peptide residues are included.
+      Water, other molecules and terminal caps are omitted. O denotes backbone oxygen here,
+      OD and OE identify side-chain oxygens. Two atoms can belong to one residue.</p>
+    <p>The radii are viewing filters. Proximity alone cannot establish a coordination bond,
+      and differences in atom counts cannot rank ligand affinity. The displayed decimals
+      describe the coordinate calculation, not experimental precision.</p>
+  </details>
+</div>
+<style>
+  .calcium { border:1px solid var(--border); border-radius:.8rem; padding:clamp(.6rem,2vw,1.2rem); margin:1rem 0 2rem; }
+  fieldset { border:none; min-width:0; margin:0 0 .9rem; padding:0; }
+  legend,summary { font-weight:600; }
+  label { display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--border); border-radius:.4rem; margin:.25rem .25rem 0 0; padding:.45rem .5rem; font-size:.86rem; }
+  label,summary { cursor:pointer; }
+  label:has(:checked) { background:var(--accent-soft); border-color:var(--accent-strong); }
+  input { accent-color:var(--accent-strong); }
+  .calcium:has([value="4"]:checked) .near,
+  .calcium:has([value="3"]:checked) .outer,
+  .calcium:has([value="7F53"]:checked) section:not([data-site-id="7F53"]),
+  .calcium:has([value="7F54"]:checked) section:not([data-site-id="7F54"]),
+  .calcium:has([value="7F55"]:checked) section:not([data-site-id="7F55"]),
+  .calcium:has([value="7PIU"]:checked) section:not([data-site-id="7PIU"]),
+  .calcium:has([value="6W25"]:checked) section:not([data-site-id="6W25"]) { display:none; }
+  .heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem; padding:1rem 0 .3rem; border-top:1px solid var(--border); }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,1.1fr); align-items:center; gap:.6rem; }
+  svg { display:block; width:100%; max-width:21rem; margin:auto; }
+  .MC4R { color:#266575; }
+  .Peptide { color:#a04823; }
+  text { fill:white; text-anchor:middle; font:600 15px system-ui,sans-serif; }
+  .ion { fill:white; }
+  table { width:100%; font-variant-numeric:tabular-nums; font-size:.82rem; border-collapse:collapse; }
+  caption { font-size:.88rem; text-align:left; padding:.4rem 0; }
+  .calcium :is(th,td) { text-align:left; padding:.42rem .15rem; border-bottom:1px solid var(--border); }
+  .calcium :is(th,td):last-child { text-align:right; }
+  th span { display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%; }
+  th .MC4R { background:#266575; color:white; }
+  th .Peptide { background:#a04823; color:white; }
+  section p { font-size:.84rem; margin:.8rem 0; }
+  details { border-top:1px solid var(--border); padding-top:.8rem; font-size:.93rem; }
+  @media(max-width:720px) {
+    .layout { grid-template-columns:minmax(0,1fr); }
+    svg { max-width:16rem; }
+    .calcium table { font-size:.78rem; }
+  }
+</style>

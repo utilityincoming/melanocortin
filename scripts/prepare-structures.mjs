@@ -2,6 +2,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 
+const calciumPath = 'src/data/mc4r-calcium.json';
+const calcium = new Map();
 const dir = 'public/structures-data';
 await mkdir(dir, { recursive: true });
 for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L', '6W25':'B' })) {
@@ -45,6 +47,26 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   }
   const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
   const receptor = residues(chains[protein]), ligand = residues(chains[peptide]);
+  // Calcium is a HETATM with element CA, distinct from a backbone Cα.
+  if (['7F53','7F54','7F55','7PIU','6W25'].includes(id)) {
+    const ions = pdb.split('\n').filter(l => l.startsWith('HETATM') &&
+      l.slice(76,78).trim() === 'CA' && ' A'.includes(l[16]));
+    const sites = ions.map(line => {
+      const center = [30,38,46].map(i=>Number(line.slice(i,i+8)));
+      const atoms = [];
+      for (const [chain, group] of [[protein,receptor],[peptide,ligand]]) {
+        for (const r of group) for (const [name, xyz] of r.atoms) {
+          if (!name.startsWith('O')) continue;
+          const distance = Math.hypot(...xyz.map((v,i)=>v-center[i]));
+          if (distance <= 4) atoms.push({chain, residue:r.key, name, xyz});
+        }
+      }
+      return {id, protein, peptide, ion:line.slice(21,27).trim(), center, atoms};
+    }).filter(site=>site.atoms.some(a=>a.chain===protein));
+    if (sites.length !== 1 || !sites[0].atoms.some(a=>a.chain===peptide))
+      throw Error('Review calcium site in ' + id);
+    calcium.set(id, sites[0]);
+  }
   const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
   if (id === '7F53') {
     const tail = residues(chains.A).slice(-15).map(point);
@@ -63,4 +85,11 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   console.log('Trace', id, trace.length, ligand.length, count, ligand.map(l=>l.key).join(','));
   if (trace.length < 200 || ligand.length < 6 || !count) throw Error('Check chains for ' + id);
   await writeFile(dir + '/' + id + '.json', JSON.stringify({id, peptide, receptor:trace, ligand:ligand.map(point)}) + '\n');
+}
+
+if (calcium.size) {
+  const { readFile } = await import('node:fs/promises');
+  const previous = JSON.parse(await readFile(calciumPath,'utf8'));
+  const updated = previous.map(site => calcium.get(site.id) ?? site);
+  await writeFile(calciumPath, JSON.stringify(updated,null,2) + '\n');
 }
