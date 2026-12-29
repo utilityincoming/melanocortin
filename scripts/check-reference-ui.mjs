@@ -250,6 +250,22 @@ try {
   assert.ok(await mechanics.locator('.gs polyline').isVisible());
   assert.equal(await mechanics.locator('.off polyline').isVisible(), false);
   await open('/structures#structure-explorer');
+  const occupancy = page.locator('.occupancy a');
+  assert.equal(await occupancy.count(),5);
+  for (const [i,id] of ['9K3P','9K3L','9K3F','9K3K','9K3H'].entries()) {
+    await occupancy.nth(i).click();
+    const apo = page.locator('.model').first();
+    await apo.locator('small').filter({hasText:id+' · unliganded'}).waitFor();
+    assert.match(await apo.locator('.marker').innerText(),/HIS \d+ · unliganded · Cα separation/);
+    assert.ok(await apo.locator('.peptide select').isDisabled());
+    assert.ok(await page.locator('.motif').isDisabled());
+    assert.ok(await apo.locator('details').isHidden());
+    await page.locator('.model').last().locator('.marker').filter({hasText:'within 4 Å'}).waitFor();
+  }
+  await page.locator('.model').first().locator(':scope > select').selectOption('7F4D');
+  await page.locator('.model').first().locator('small').filter({hasText:'7F4D'}).waitFor();
+  assert.ok(await page.locator('.motif').isEnabled());
+  assert.ok(await page.locator('.model').first().locator('.peptide select').isEnabled());
   const presets = page.locator('[data-module="structures"] .presets a');
   assert.equal(await presets.count(),6);
   for (const [i,left,right] of [[0,'PHE 7','PHE 6'],[1,'PHE 6','PHE 6'],[3,'4J2 4','4J2 4'],[4,'4J2 4','4J2 4']]) {
@@ -1064,6 +1080,8 @@ try {
   assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 26);
   assert.equal(await plain.locator('#structure-evidence a[href^="https://pubmed.ncbi.nlm.nih.gov/"]:visible').count(), 26);
   await plain.goto(new URL('/structures#pharmacophore', base).href);
+  assert.equal(await plain.locator('.fits > div').count(),5);
+  assert.equal(await plain.locator('.fits a[href*="rcsb.org/structure/"]').count(),10);
   assert.equal(await plain.locator('.core tbody td').count(), 60);
   assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 3);
   await plain.goto(new URL('/structures#calcium-explorer', base).href);

@@ -1,8 +1,13 @@
 ---
 import { motifs, motifLabels } from '../data/peptide-motifs';
-import { receptorFit } from '../lib/receptor-fit.mjs';
-import { comparisonModels as entries } from '../data/structure-evidence';
-const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
+import { receptorFit, occupancyFit } from '../lib/receptor-fit.mjs';
+import { comparisonModels as entries, explorerModels, occupancyPairs } from '../data/structure-evidence';
+const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:{byId:Record<string,unknown>}} = receptorFit(entries.map(r=>r.pdb));
+const pairs = occupancyPairs.map(({apo,bound})=>{
+  const {count,rms,transform} = occupancyFit(fit.view,apo.pdb,bound.pdb);
+  fit.view.byId[apo.pdb] = transform;
+  return {apo,bound,count,rms,href:'/structures?pair='+apo.key+','+bound.key+'&site=his264#structure-explorer'};
+});
 const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
@@ -22,7 +27,12 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
       <a href="/structures?pair=7f4i,6w25&motif=2#structure-explorer">MC1R and MC4R</a>
     </div>
   </div>
-  <p>Each pair opens at the second position in the peptide core. Switch either complex to compare another pair.
+  <nav class="occupancy" aria-label="Compare unliganded and peptide-bound receptors">
+    <strong>Unliganded vs. peptide-bound</strong>
+    {pairs.map(({apo,href})=><a href={href}>{apo.id}</a>)}
+  </nav>
+  <p>Choose a receptor above to mark the same histidine in both views.{' '}
+  <a href="#unliganded">See the five fits</a>. Switch either complex to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
   <label>Compare the peptide core in both views
     <select class="motif">
@@ -43,7 +53,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
         <select aria-label={i ? 'Second complex' : 'First complex'}>
-          {entries.map(r => <option data-slug={r.key} data-active={r.active ? 'true' : undefined} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand} · {r.pdb}</option>)}
+          {explorerModels.map(r => <option data-slug={r.key} data-active={r.active ? 'true' : undefined} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand} · {r.pdb}</option>)}
         </select>
         <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
         <div class="actions">
@@ -67,6 +77,25 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   <p class="key"><b>━</b> Receptor · <b>━</b> Peptide · <b>●</b> Pocket residues</p>
   <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
 </div>
+<h3 id="unliganded">Unliganded receptor explorer</h3>
+<p>Each pair shows the same receptor with and without a bound peptide. The five{' '}
+  <a href="/literature/pmid-40157361">unliganded structures from Feng and colleagues</a> include Gs.
+  The viewer shows the receptor trace and omits Gs. Ligand absence alone cannot establish receptor inactivity.</p>
+<div class="fits">
+  {pairs.map(({apo,bound,count,rms,href})=>(
+    <div>
+      <strong>{apo.id}</strong>
+      <span>Unliganded <a href={apo.record}>{apo.pdb}</a></span>
+      <span>{bound.ligand} <a href={bound.record}>{bound.pdb}</a></span>
+      <span>{count} matched · {rms.toFixed(2)} Å RMSD</span>
+      <a href={href} aria-label={'Compare '+apo.id+' with and without '+bound.ligand+' in 3D'}>Compare in 3D</a>
+    </div>
+  ))}
+</div>
+<p>Each fit uses receptor alpha carbons with matching residue names and numbers.
+  Root mean square deviation (RMSD) summarizes the separation of those atoms after alignment.
+  Select a conserved position to see the separation at that site. Only the peptide-bound model has peptide contacts.
+  These are separate experiments. Differences can reflect the construct and modeling as well as ligand occupancy.</p>
 <h3 id="pharmacophore">Peptide pharmacophore explorer</h3>
 <p>The four positions line up even when the peptide numbering differs.
   His, Arg and Trp occupy the same positions in all 15 models.
@@ -162,6 +191,16 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   .matrix th span { font-size:.76rem; font-weight:400; }
   .matrix span { display:block; white-space:nowrap; }
   .matrix tbody tr:hover { background:var(--accent-soft); }
+  .occupancy { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.7rem; background:var(--accent-soft); border-radius:.6rem; }
+  .occupancy strong { margin-right:auto; }
+  .occupancy a { padding:.5rem; font-weight:600; }
+  .fits { font-size:.88rem; font-variant-numeric:tabular-nums; }
+  .fits > div { display:grid; grid-template-columns: .6fr 1.4fr 1.25fr 1.95fr 1.15fr; gap:.5rem; align-items:center; padding:.8rem 0; border-bottom:1px solid var(--border); }
+  @media(max-width:48rem) {
+    .fits > div { grid-template-columns:1fr 1fr; }
+    .fits strong { grid-column:1/-1; }
+    .occupancy strong { width:100%; }
+  }
   .presets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin:1rem 0; }
   .presets > div { border-top:1px solid var(--border); padding-top:.7rem; }
   .presets strong { display:block; margin-bottom:.3rem; }

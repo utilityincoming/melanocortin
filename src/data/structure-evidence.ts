@@ -78,3 +78,17 @@ export const comparisonModels = [
     return { ...model, key:pdb.toLowerCase(), active:undefined };
   }),
 ];
+
+// Each unliganded trace uses one same-receptor reference in the peptide frame.
+// Keep these models out of peptide motif and contact denominators.
+export const occupancyPairs = [
+  ['9K3P','7F4D'], ['9K3L','8GY7'], ['9K3F','8IOC'], ['9K3K','7F53'], ['9K3H','8INR'],
+].map(([pdb,partner])=>{
+  const apo = records.find(r=>r.pdb===pdb);
+  const bound = comparisonModels.find(r=>r.pdb===partner);
+  if (!apo || apo.category!=='Unliganded' || !bound || bound.id!==apo.id)
+    throw Error('Review occupancy pair '+pdb);
+  return { apo:{...apo, key:pdb.toLowerCase(), active:undefined}, bound };
+});
+
+export const explorerModels = [...comparisonModels,...occupancyPairs.map(pair=>pair.apo)];

@@ -115,7 +115,7 @@
       "method": "ELECTRON MICROSCOPY",
       "resolution": 2.98,
       "pmid": "40157361",
-      "hash": null
+      "hash": "5253fa878ec25e0bdb0ae8ad802b56b1f686cbd3378369e1941d99c628d88e02"
     },
     "9K3L": {
       "revision": "2025-08-06",
@@ -124,7 +124,7 @@
       "method": "ELECTRON MICROSCOPY",
       "resolution": 3.01,
       "pmid": "40157361",
-      "hash": null
+      "hash": "8949a68eb9fefdf4ffbec2ca2b09de90c2485986c6c55e64814ca03298fe9965"
     },
     "9ZJE": {
       "revision": "2026-12-02",
@@ -178,7 +178,7 @@
       "method": "ELECTRON MICROSCOPY",
       "resolution": 2.75,
       "pmid": "40157361",
-      "hash": null
+      "hash": "22c714477bceaa182083de414e4c9c7fb614e750e54d12acf371560883085ab6"
     },
     "21LT": {
       "revision": "2026-08-26",
@@ -268,7 +268,7 @@
       "method": "ELECTRON MICROSCOPY",
       "resolution": 3.12,
       "pmid": "40157361",
-      "hash": null
+      "hash": "9ce02e47dc82388b09347944c9ca6ba3633d440983f98bb36183a0c82ae7af54"
     },
     "8IOD": {
       "revision": "2024-11-06",
@@ -286,7 +286,7 @@
       "method": "ELECTRON MICROSCOPY",
       "resolution": 2.86,
       "pmid": "40157361",
-      "hash": null
+      "hash": "7a62529e19d1e88153c765de3600d10e73873db367249f5d1f7657f23f7cd778"
     }
   },
   "discovery": {

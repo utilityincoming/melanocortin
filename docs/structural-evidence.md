@@ -10,7 +10,7 @@ The **Structural evidence freshness** workflow runs Thursdays at 13:37 UTC on th
 
 ## Atlas expansion
 
-The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The 22 entries below are now searchable and linked to full RCSB models. A null hash marks an archive-only record. All 32 receive metadata monitoring. The 15 local models receive coordinate checks, alignment and contact analysis. A null PMID means the archive listed no primary PMID at review. The monitor flags newly assigned identifiers.
+The first scan on 2026-12-29 UTC returned 32 distinct accessions, including all ten atlas entries. The 22 entries below are now searchable and linked to full RCSB models. A null hash marks an archive-only record. All 32 receive metadata monitoring. All 20 local models receive coordinate checks. Only the 15 peptide-bound models enter the contact analysis. A null PMID means the archive listed no primary PMID at review. The monitor flags newly assigned identifiers.
 
 The five unliganded Gs structures are grouped by their deposited titles. 40BF remains a separate Gs complex because its title does not assign a ligand. The 7AUE primary paper identifies setmelanotide. 8QJ2 uses an engineered receptor and 9ZJE a BRAL fusion. Ligand classifications do not assign functional states.
 
@@ -27,6 +27,10 @@ The five unliganded Gs structures are grouped by their deposited titles. 40BF re
 8W8W, 8W8X and 8W8Y use MC3R chain R and peptide L. SHU9119 is U in 7F4I and L in 8KIG. Retain only receptor numbering in chain R and exclude the engineered insertion in 8KIG. Peptide indices are deposited residue labels, not offsets in a mature sequence.
 
 The 15-model fit has 67 shared Cα positions and six pocket rows. The 8KIG and 6W25 RMS deviations are pinned separately. The independent ten-model activation fit retains 69 positions. Check both when revising snapshots.
+
+## Unliganded receptor pairs
+
+The five 9K3 entries use receptor chain R, a null peptide chain and empty ligand arrays. Regenerate them using the same snapshot command as peptide complexes. Never impute peptide contacts. Pair 9K3P, 9K3L, 9K3F, 9K3K and 9K3H with 7F4D, 8GY7, 8IOC, 7F53 and 8INR respectively. Fit matching receptor Cα labels (residue name and author number) to the transformed bound receptor. Verify the aligned counts, RMS deviations and all six marker correspondences before changing the pins in the offline check. These are pairwise geometric comparisons, not a trajectory or a measure of activity.
 
 ## Review procedure
 

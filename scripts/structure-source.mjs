@@ -27,7 +27,6 @@ export async function coordinates(id) {
     } catch (error) { console.warn(url, error.message); }
   }
   if (!pdb) throw Error('No coordinates for ' + id);
-  console.log('MAP',id,JSON.stringify(pdb.split('\n').filter(l=>/^DBREF .{5}R /.test(l))));
   const protein = id === '6W25' ? 'A' : 'R';
   // The 6W25 receptor has a glycogen synthase insertion. Keep MC4R spans only.
   const spans = pdb.split('\n').filter(l => l.startsWith('DBREF ') && l.includes('P32245'))
