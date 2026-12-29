@@ -31,6 +31,7 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   if (id === '6W25' && JSON.stringify(spans) !== '[[16,222],[236,320]]')
     throw Error('Review 6W25 fusion boundaries');
   const chains = { [protein]: new Map(), [peptide]: new Map() };
+  if (id === '7F53') chains.A = new Map();
   for (const line of pdb.split('\n')) {
     if (line.startsWith('ENDMDL')) break;
     const chain = chains[line[21]];
@@ -45,6 +46,11 @@ for (const [id, peptide] of Object.entries({ '7F4D':'M', '8GY7':'M', '8IOC':'L',
   const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
   const receptor = residues(chains[protein]), ligand = residues(chains[peptide]);
   const point = r => [...r.atoms.get('CA').map(n => Math.round(n * 100) / 100), r.key];
+  if (id === '7F53') {
+    const tail = residues(chains.A).slice(-15).map(point);
+    if (tail[0][3] !== 'ARG 380' || tail.at(-1)[3] !== 'LEU 394') throw Error('Review Gαs tail');
+    await writeFile('src/data/7F53-Gs.json', JSON.stringify(tail) + '\n');
+  }
   const trace = receptor.map(r => {
     let min = Infinity, nearest;
     for (const l of ligand) for (const a of r.atoms.values()) for (const b of l.atoms.values()) {

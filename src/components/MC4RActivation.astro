@@ -1,0 +1,87 @@
+---
+import { readFileSync } from 'node:fs';
+import { activationView, receptorFit } from '../lib/receptor-fit.mjs';
+import { structureModels } from '../data/structure-models';
+import tail from '../data/7F53-Gs.json';
+
+const { view } = receptorFit(structureModels.map(r=>r.pdb));
+const model = (id:string) => JSON.parse(readFileSync('public/structures-data/'+id+'.json','utf8'));
+const { lines, separation }: { lines:number[][][]; separation:number } =
+  activationView(view.byId, model('6W25'), model('7F53'), tail);
+const traces = lines.map(line=>line.map(([x,y])=>[
+  +(160+x*7.5).toFixed(1), +(260-y*7.5).toFixed(1)
+]));
+const end = traces[1][0][0];
+---
+<h3 id="mc4r-activation">Where does Gs fit?</h3>
+<p>Follow helix 6 from the peptide pocket toward the cell interior.
+  At the intracellular end, the active receptor leaves room for the tip of the Gs alpha subunit (Gαs).</p>
+<fieldset class="activation">
+  <legend>Compare MC4R states</legend>
+  <div class="choices">
+    <label><input type="radio" name="mc4r-state" value="both" checked /> Overlay</label>
+    <label><input type="radio" name="mc4r-state" value="off" /> Inactive</label>
+    <label><input type="radio" name="mc4r-state" value="on" /> Active</label>
+  </div>
+  <svg viewBox="0 0 400 410" role="img" aria-labelledby="mechanics-title mechanics-desc">
+    <title id="mechanics-title">Helix 6 at the MC4R signaling interface</title>
+    <desc id="mechanics-desc">The traces are close at His264 and diverge at Ala244. The active structure shows the end of Gαs below the receptor.</desc>
+    <text x="206" y="22" text-anchor="middle">His264 · pocket side</text>
+    {traces.map((points,i)=>(
+      <g class={['off','on','gs'][i]}>
+        <polyline points={points.map(p=>p.join(',')).join(' ')} fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        {points.map(([cx,cy],j)=><circle cx={cx} cy={cy} r={j===0 && i!==2 ? 6 : 3.1} fill="currentColor"/>)}
+      </g>
+    ))}
+    <g class="off">
+      <path d="M150 260 H126" stroke="currentColor"/>
+      <text x="118" y="254" text-anchor="end">Inactive</text>
+      <text x="118" y="273" text-anchor="end">Ala244</text>
+    </g>
+    <g class="on">
+      <path d={`M${end+10} 260 H280`} stroke="currentColor"/>
+      <text x="288" y="254">Active</text>
+      <text x="288" y="273">Ala244</text>
+    </g>
+    <g class="measure">
+      <path d={`M160 269 V280 H${end} V269`} fill="none" stroke="currentColor" stroke-dasharray="3 2"/>
+      <text x="204" y="302" text-anchor="middle">{separation.toFixed(1)} Å</text>
+    </g>
+    <g class="gs">
+      <path d="M175 336 H218" stroke="currentColor"/>
+      <text x="227" y="341">Gαs terminus</text>
+    </g>
+    <text x="200" y="401" text-anchor="middle">Cell interior</text>
+  </svg>
+  <p><strong>{separation.toFixed(1)} Å</strong> separates the two Ala244 alpha carbons in the atlas alignment.
+    Switch between the SHU9119 crystal structure and the α-MSH–Gs complex to isolate each trace.</p>
+  <details>
+    <summary>Coordinates and measurement</summary>
+    <p>Both traces show MC4R residues 244–264. The active view also shows residues 380–394
+      from chain A of <a href="https://www.rcsb.org/structure/7F53">7F53</a>.
+      The inactive model, <a href="https://www.rcsb.org/structure/6W25">6W25</a>, contains no Gs.</p>
+    <p>The <a href="#structure-explorer">explorer</a> and this projection use the same rigid alignment.
+      The distance is measured in three dimensions and depends on the alignment and constructs.
+      These snapshots cannot show the path or timing of activation. Overlap in projection alone does not establish contact.</p>
+  </details>
+</fieldset>
+<style>
+  .activation { min-width:0; padding:1rem; margin:1.4rem 0; border:1px solid var(--border); border-radius:.8rem; }
+  legend, summary { font-weight:600; }
+  legend { padding:0 .45rem; }
+  .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; }
+  label { display:flex; align-items:center; gap:.4rem; padding:.55rem; font-size:.9rem; border:1px solid var(--border); border-radius:.4rem; }
+  label, summary { cursor:pointer; }
+  label:has(:checked) { background:var(--accent-soft); border-color:var(--accent-strong); }
+  input { accent-color:var(--accent-strong); }
+  svg { display:block; width:100%; max-width:28rem; margin:1rem auto; }
+  svg text { fill:var(--text); font:600 16px system-ui,sans-serif; }
+  .off { color:#c16b34; }
+  .on { color:var(--accent-strong); }
+  .gs { color:#9271db; }
+  .activation:has([value=off]:checked) :is(.on,.gs),
+  .activation:has([value=on]:checked) .off,
+  .activation:has([value=off]:checked) .measure,
+  .activation:has([value=on]:checked) .measure { display:none; }
+  .activation p { margin:.75rem 0; font-size:.93rem; }
+</style>

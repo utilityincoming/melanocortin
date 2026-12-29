@@ -96,3 +96,29 @@ export function receptorFit(ids) {
   }]));
   return { count:columns.length, rms, rows, view:{full,close,byId} };
 }
+
+// The two Ala244 positions define the horizontal axis. The orthogonal
+// component toward His264 defines up, without scaling either structure.
+export function activationView(byId, inactive, active, tail) {
+  const transform = (id, points) => points.map(p=>byId[id].matrix.map(([a,b,c,t])=>a*p[0]+b*p[1]+c*p[2]+t));
+  const helix = model => {
+    const start = model.receptor.findIndex(p=>p[3]==='ALA 244');
+    const segment = model.receptor.slice(start,start+21);
+    if (start<0 || segment[14]?.[3]!=='TRP 258' || segment[20]?.[3]!=='HIS 264')
+      throw Error('Review MC4R helix landmarks');
+    return transform(model.id,segment);
+  };
+  const off = helix(inactive), on = helix(active), gs = transform(active.id,tail);
+  const diff = (a,b)=>a.map((n,i)=>n-b[i]);
+  const dot = (a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
+  const unit = a=>a.map(n=>n/Math.hypot(...a));
+  const x = unit(diff(on[0],off[0]));
+  const axis = diff(on[20],on[0]);
+  const y = unit(diff(axis,x.map(n=>n*dot(axis,x))));
+  const project = p=>[dot(diff(p,off[0]),x),dot(diff(p,off[0]),y)];
+  const separation = Math.hypot(...diff(on[0],off[0]));
+  if (!Number.isFinite(separation) || Math.abs(separation-11.1)>.1 ||
+      tail.length!==15 || tail.some((p,i)=>Number(p[3].split(' ')[1])!==380+i))
+    throw Error('Review MC4R activation projection');
+  return { separation, lines:[off,on,gs].map(group=>group.map(project)) };
+}
