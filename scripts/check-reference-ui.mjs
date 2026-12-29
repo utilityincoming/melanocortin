@@ -135,6 +135,14 @@ try {
   const models = page.locator('[data-module="structures"] .model');
   const model = models.first();
   await models.last().locator('small').filter({ hasText: '8INR' }).waitFor();
+  await model.locator('small').filter({ hasText: '7F4D' }).waitFor();
+  const positions = page.locator('[data-module="structures"] .position');
+  await positions.selectOption({ label: 'PHE 51 · 4 of 5 contacts' });
+  assert.match(await model.locator('.marker').innerText(), /PHE 45 · within/);
+  assert.match(await models.last().locator('.marker').innerText(), /PHE 43 · outside/);
+  await model.getByText('Reset', { exact: true }).click();
+  const peer = models.last().locator('canvas');
+  const originalPeer = await peer.evaluate(el => el.toDataURL());
   for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR']) {
     await model.locator('select').selectOption(id);
     await model.locator('small').filter({ hasText: 'PDB ' + id }).waitFor();
@@ -142,6 +150,7 @@ try {
     const surface = model.locator('canvas');
     const beforeRotation = await surface.evaluate(el => el.toDataURL());
     await surface.press('ArrowRight');
+    assert.notEqual(await peer.evaluate(el => el.toDataURL()), originalPeer);
     assert.notEqual(await surface.evaluate(el => el.toDataURL()), beforeRotation);
     await model.locator('summary').click();
     await model.locator('li button').first().click();

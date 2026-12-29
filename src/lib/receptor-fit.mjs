@@ -1,0 +1,88 @@
+import { readFileSync } from 'node:fs';
+
+// Global alignment on modeled residue names, indexed by reference position.
+function match(ref, chain) {
+  const score = Array.from({length:ref.length+1}, () => new Int32Array(chain.length+1));
+  const same = (i,j) => ref[i-1][3].slice(0,3) === chain[j-1][3].slice(0,3) ? 3 : -1;
+  for (let i=0; i<=ref.length; i++) score[i][0] = -3*i;
+  for (let j=1; j<=chain.length; j++) score[0][j] = -3*j;
+  for (let i=1; i<=ref.length; i++) for (let j=1; j<=chain.length; j++)
+    score[i][j] = Math.max(score[i-1][j-1]+same(i,j), score[i-1][j]-3, score[i][j-1]-3);
+  const map = [];
+  let i=ref.length, j=chain.length;
+  while (i && j) {
+    if (score[i][j] === score[i-1][j-1]+same(i,j)) map[--i] = --j;
+    else if (score[i][j] === score[i-1][j]-3) i--;
+    else j--;
+  }
+  return map;
+}
+
+const axes = [0,1,2];
+const center = points => axes.map(i => points.reduce((sum,p) => sum+p[i],0)/points.length);
+const distance = (a,b) => Math.hypot(...axes.map(i=>a[i]-b[i]));
+
+// Horn's unit quaternion fit. Shift the symmetric matrix by a row-sum
+// bound so power iteration selects its largest algebraic eigenvalue.
+function fit(points, target) {
+  const from = center(points), to = center(target);
+  const [[a,b,c],[d,e,f],[g,h,i]] = axes.map(u => axes.map(v =>
+    points.reduce((sum,p,k) => sum+(p[u]-from[u])*(target[k][v]-to[v]),0)));
+  const matrix = [
+    [a+e+i,f-h,g-c,b-d],
+    [f-h,a-e-i,b+d,g+c],
+    [g-c,b+d,e-a-i,f+h],
+    [b-d,g+c,f+h,i-a-e]
+  ];
+  const shift = Math.max(...matrix.map(row => row.reduce((s,n)=>s+Math.abs(n),0)));
+  let q = [1,.1,.2,.3];
+  for (let step=0; step<160; step++) {
+    const next = matrix.map((row,r)=>row.reduce((sum,n,j)=>sum+n*q[j],shift*q[r]));
+    const norm = Math.hypot(...next);
+    q = next.map(n=>n/norm);
+  }
+  const [w,x,y,z] = q;
+  const rotation = [
+    [1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y)],
+    [2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x)],
+    [2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)]
+  ];
+  return rotation.map((row,r)=>[...row,row.reduce((s,n,j)=>s-n*from[j],to[r])]);
+}
+
+function align(models) {
+  const ref = models.find(m=>m.id==='7PIU').receptor;
+  const maps = models.map(m=>match(ref,m.receptor));
+  const columns = ref.map((p,i)=>models.map((m,k)=>{
+    const index = maps[k][i];
+    if (![-2,-1,0,1,2].every(offset => maps[k][i+offset] === index+offset &&
+      Number(m.receptor[index+offset][3].split(' ')[1]) === Number(m.receptor[index][3].split(' ')[1])+offset)) return null;
+    const point = m.receptor[index];
+    return point[3].slice(0,3) === p[3].slice(0,3) ? point : null;
+  })).filter(row=>row.every(Boolean));
+  const target = columns.map(row=>row[models.findIndex(m=>m.id==='7PIU')]);
+  const transforms = models.map((m,k)=>fit(columns.map(row=>row[k]),target));
+  const project = (p,k)=>transforms[k].map(([a,b,c,t])=>a*p[0]+b*p[1]+c*p[2]+t);
+  const errors = columns.map((row,i)=>row.map((p,k)=>distance(project(p,k),target[i])));
+  const rms = models.map((_,k)=>Math.sqrt(errors.reduce((s,row)=>s+row[k]**2,0)/columns.length));
+  const pocket = columns.filter((row,i)=>row.some(p=>p[4]) && errors[i].every(n=>n<=3));
+  return {columns, pocket, rms, transforms, project, errors};
+}
+
+export function receptorFit(ids) {
+  const models = ids.map(id=>JSON.parse(readFileSync('public/structures-data/'+id+'.json','utf8')));
+  const { columns, pocket, rms, transforms, project } = align(models);
+  if (columns.length < 50 || !rms.every(n=>n<2) || !pocket.length)
+    throw Error('Review receptor correspondence and fit before publication');
+  const frame = points => {
+    const origin = center(points);
+    return [...origin, Math.max(...points.map(p=>distance(p,origin)))];
+  };
+  const full = frame(models.flatMap((m,k)=>m.receptor.concat(m.ligand).map(p=>project(p,k))));
+  const close = frame(models.flatMap((m,k)=>m.receptor.filter(p=>p[4]).concat(m.ligand).map(p=>project(p,k))));
+  const rows = pocket.map(row=>row.map(p=>({label:p[3], contact:!!p[4]})));
+  const byId = Object.fromEntries(ids.map((id,k)=>[id,{
+    matrix:transforms[k], labels:rows.map(row=>row[k].label)
+  }]));
+  return { count:columns.length, rms, rows, view:{full,close,byId} };
+}
