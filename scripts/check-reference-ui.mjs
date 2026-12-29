@@ -988,6 +988,15 @@ try {
     assert.ok(await plain.locator('#' + id + '[open] p').first().isVisible());
   }
   assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await plain.goto(new URL('/asip', base).href);
+  assert.deepEqual(await plain.locator('#asip-odds tbody td').allTextContents(), ['2,121', '1.45', '2,163', '1.33']);
+  assert.equal(await plain.locator('#asip-evidence li').count(), 2);
+  assert.equal(await plain.locator('#asip-comparison tbody tr').count(), 2);
+  for (const id of ['asip-assay', 'asip-interpretation']) {
+    await plain.locator('#' + id + ' summary').click();
+    assert.ok(await plain.locator('#' + id + '[open] p').first().isVisible());
+  }
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.setViewportSize({ width: 1280, height: 720 });
   await plain.goto(new URL('/binding-matrix', base).href);
   assert.ok(await plain.locator('.matrix-hit').first().getAttribute('href'));

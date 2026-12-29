@@ -9,191 +9,166 @@ import KeyTakeaways from '../components/KeyTakeaways.astro';
 import Figure from '../components/Figure.astro';
 import BrakeInItsPlace from '../components/fig/BrakeInItsPlace.astro';
 
+import { lastmod } from '../lib/pagedates.mjs';
+
 const faqs = [
   {
     q: 'What is agouti signaling protein (ASIP)?',
-    a: 'ASIP is the body’s natural "off switch" for dark skin pigment. It is a small secreted protein made in the hair follicle and skin that blocks the MC1R receptor: by opposing α-MSH there, it shifts pigment production away from dark eumelanin toward red-yellow pheomelanin. It is the molecule behind the banded "agouti" coat pattern seen across many mammals.',
+    a: 'ASIP is a secreted protein that can block the response of pigment cells to α-MSH at MC1R. This can shift pigment production toward red-yellow pheomelanin.',
   },
   {
-    q: 'How does ASIP change coat and skin color?',
-    a: 'Pigment cells make two kinds of melanin: dark eumelanin when MC1R is active, and light pheomelanin when it is not. ASIP binds MC1R with high affinity, competes with α-MSH and lowers the receptor’s activity, tipping the balance toward pheomelanin. A pulse of ASIP while a hair grows produces the light sub-terminal band of the classic agouti hair.',
+    q: 'Why does a single mouse hair have a light band?',
+    a: 'A brief period of local agouti expression changes the pigment deposited as the hair grows. The lighter segment remains visible after the follicle resumes making darker pigment.',
   },
   {
     q: 'Is ASIP the same as AgRP?',
-    a: 'No — they are cousins. ASIP (agouti signaling protein) blocks MC1R in the skin to control pigment. AgRP (agouti-related peptide) blocks MC4R and MC3R in the brain to control appetite. They share the same unusual protein fold, the inhibitor cystine knot, and the same basic trick of blocking a melanocortin receptor, but act in different tissues on different jobs.',
+    a: 'They are related proteins. ASIP regulates pigmentation through MC1R. AgRP acts at MC3R and MC4R in brain circuits that regulate feeding.',
   },
   {
-    q: 'Can ASIP cause obesity?',
-    a: 'Yes, when it is made in the wrong place. In the lethal-yellow mouse a rearrangement expresses agouti in every tissue, and the animals are yellow, obese, overgrown and diabetic because the protein also blocks MC4R in the brain. In 2022 the same thing was found in people: a duplication that puts ASIP under a ubiquitous promoter causes severe childhood obesity with red hair, tall stature and high insulin.',
+    q: 'What connects ASIP to childhood obesity?',
+    a: 'Researchers identified a rare duplication that caused ASIP expression across multiple cell types in children with severe early-onset obesity. Common pigmentation variants near ASIP are a separate finding.',
   },
   {
-    q: 'Does ASIP affect human pigmentation and skin cancer risk?',
-    a: 'Yes. Common variants near ASIP are associated with red hair, freckling, skin that burns rather than tans, and dark hair and eyes in the case of one 3′-untranslated-region variant. The haplotype linked to fair, sun-sensitive skin also raises the risk of melanoma and basal cell carcinoma, independently of its effect on visible pigmentation.',
-  },
-  {
-    q: 'Is ASIP the only natural blocker of MC1R?',
-    a: 'No. In dogs the dominant black coat is caused by a β-defensin, a protein previously known only from innate immunity, which binds MC1R with high affinity and overrides the agouti system. Human β-defensin 3 does the same in cultured human melanocytes. ASIP is the classic brake, but not the only one.',
+    q: 'Can ASIP variants predict skin cancer?',
+    a: 'Studies in European populations associated a particular combination of variants near ASIP with higher odds of melanoma and basal cell carcinoma. These group comparisons cannot determine an individual’s probability of developing cancer.',
   },
 ];
 ---
 
 <PageLayout
   title="ASIP"
-  seoTitle="ASIP (agouti protein): the natural pigment off-switch"
-  kicker="Endogenous ligand · Pigmentation"
-  description="Agouti signaling protein (ASIP) is an endogenous MC1R antagonist that influences pigment production."
-  seoDescription="ASIP (agouti) is the body's own MC1R blocker: it tips melanin from dark to light, shapes hair color and skin-cancer risk — and, misplaced, causes obesity."
-  updated="2026"
+  seoTitle="ASIP (Agouti Signaling Protein) | MC1R and Pigmentation"
+  kicker="Endogenous protein · Pigmentation"
+  description="Agouti signaling protein (ASIP) changes which pigments a cell makes. A light band on a mouse hair records when that signal reached the growing follicle."
+  seoDescription="Explore ASIP at MC1R, the agouti hair band, human pigmentation studies and the rare ASIP duplication linked to severe childhood obesity."
+  updated={lastmod(Astro.url.pathname) ?? '2026'}
   about={[
-    { name: 'Agouti signaling peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-signaling_peptide'] },
+    { name: 'Agouti signaling protein', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-signaling_peptide'] },
     { name: 'Melanocortin 1 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_1_receptor'] },
     { name: 'Agouti-related peptide', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Agouti-related_peptide'] },
   ]}
 >
   <PeptideGuide slot="opening-figure" id="asip" />
-  <KeyTakeaways items={[
-    [3, 'Agouti signaling protein antagonizes MC1R.'],
-    [6, 'Its active domain has a cystine knot structure.'],
-    [9, 'Human genetic studies link variation near ASIP to pigmentation.'],
+  <KeyTakeaways heading="ASIP in skin and other tissues" items={[
+    [3, 'ASIP reduces the response to α-MSH at MC1R.'],
+    [10, 'Common variants near ASIP are associated with freckling, red hair and sun sensitivity.'],
+    [12, 'A rare duplication changed where cells produced ASIP in children with severe early-onset obesity.'],
   ]} />
+  <nav class="asip-guide" aria-label="ASIP topics">
+    <a href="#section-type-switching-the-pigment">Pigment switching</a>
+    <a href="#section-asip-in-human-hair-skin-and-cancer-risk">Human associations</a>
+    <a href="#section-the-same-disease-in-people">Rare duplication</a>
+  </nav>
 
-  <p>
-    Agouti signaling protein — ASIP — is the reason the melanocortin pigment system has
-    an off switch as well as an on switch. Where <a href="/alpha-msh">α-MSH</a> activates{' '}
-    <a href="/receptors/mc1r">MC1R</a> to make dark pigment, ASIP does the opposite: it
-    is the natural blocker that shifts color the other way. It is the original "agouti"
-    molecule, it gives its name to a whole family of melanocortin antagonists, and it
-    carries one of the most instructive lessons in the system — that a brake is only
-    harmless where it belongs.<Cite n={3} />
-  </p>
+  <h2 id="section-type-switching-the-pigment">How does ASIP change pigment production?</h2>
+  <p>When <a href="/alpha-msh">α-MSH</a> activates <a href="/receptors/mc1r">MC1R</a>{' '}
+    on a pigment cell, levels of the messenger cyclic AMP rise. This favors
+    dark brown or black <strong>eumelanin</strong>. ASIP opposes that signal,
+    favoring red or yellow <strong>pheomelanin</strong>.<Cite n={3} /><Cite n={7} /></p>
+  <p>In a growing agouti mouse hair, the follicle briefly produces agouti
+    protein. The pigment cells deposit lighter pigment during that interval.
+    Darker pigment on either side makes the band visible.<Cite n={1} /><Cite n={2} /></p>
+  <details id="asip-assay">
+    <summary>How did researchers test MC1R in human pigment cells?</summary>
+    <p>After exposure to ASIP, cultured human melanocytes stopped responding
+      to α-MSH under the study conditions. They could still respond to
+      forskolin, which activates the enzyme that makes cyclic AMP. This
+      suggested a change in receptor responsiveness.<Cite n={7} /></p>
+    <p>Compare the <a href="/receptors#map-mc1r">MC1R pigment pathway</a>{' '}
+      with the <a href="/selectivity/asip">ASIP binding measurements</a>.
+      Binding and changes in cell signaling require different tests.</p>
+  </details>
 
+  <h2 id="section-the-gene-behind-a-hundred-years-of-mouse-genetics">Why does the lethal-yellow mouse have a uniform coat?</h2>
+  <p>Researchers cloned the mouse agouti gene in the early 1990s.
+    In mice carrying the dominant lethal-yellow allele, a chromosome
+    rearrangement places agouti under the control of a widely active
+    promoter. These mice produce the protein in many tissues and develop
+    yellow coats and obesity.<Cite n={1} /><Cite n={2} /></p>
   <Figure
-    caption="A brake in its place, and a brake everywhere. Released locally in the hair follicle, ASIP blocks MC1R and writes a pale band into a dark hair. Expressed in every tissue — the lethal-yellow mouse, the human ASIP duplication — the same protein also reaches MC4R in the hypothalamus, and the result is a yellow or red coat plus obesity, overgrowth and high insulin."
+    caption="Mouse model of agouti expression. Local production changes pigment along a hair. Widespread production can also interfere with brain pathways involved in feeding."
     sourceCount={4}
-    source="Schematic, after Bultman et al. 1992, Lu et al. 1994, Fan et al. 1997 and Kempf et al. 2022."
+    source="Mouse genetics and receptor studies by Bultman, Miller, Lu, Fan and colleagues (references 1–4)."
   >
     <BrakeInItsPlace />
   </Figure>
 
-  <h2>The gene behind a hundred years of mouse genetics</h2>
-  <p>
-    The agouti locus was one of the first genes in mammalian genetics, mapped by its
-    effect on mouse coat color decades before anyone knew what it encoded. In 1992 and
-    1993 two groups cloned it and found a gene for a small secreted protein of 131 amino
-    acids, expressed in the hair follicle and epidermis exactly when yellow pigment is
-    being laid down.<Cite n={1} /><Cite n={2} /> The same work explained a mystery that
-    had puzzled geneticists since the 1920s. The dominant <em>lethal yellow</em> allele
-    makes mice uniformly yellow, obese, diabetic and tumor-prone; the cloning showed
-    that it is a chromosomal rearrangement that splices a ubiquitous promoter onto the
-    intact agouti coding sequence, so that a protein meant for the hair follicle is made
-    in nearly every tissue of the body.<Cite n={2} /> The pigment and the obesity, it
-    turned out, were the same molecule in two places.
-  </p>
+  <h2 id="section-what-the-protein-looks-like">How is ASIP structured?</h2>
+  <p>The cysteine-rich end of ASIP folds into an <strong>inhibitor cystine
+    knot</strong>. Bonds between cysteine residues stabilize the folded
+    protein. Researchers used nuclear magnetic resonance to study how this
+    region adopts different shapes.<Cite n={6} /></p>
+  <p>Another interaction helps explain how ASIP works in mice. Attractin,
+    a protein on the cell surface, binds agouti protein with low affinity.
+    Loss of attractin disrupted the coat and weight effects of the
+    lethal-yellow allele.<Cite n={5} /></p>
 
-  <h2>Type-switching the pigment</h2>
-  <p>
-    Pigment cells can make two kinds of melanin: dark, UV-shielding <strong>eumelanin</strong>{' '}
-    when MC1R is active, and light red-yellow <strong>pheomelanin</strong> when it is
-    not. In 1994 agouti protein was shown to be what its genetics predicted: a
-    high-affinity antagonist of the MSH receptor that blocks α-MSH from raising cyclic
-    AMP, the signal through which the receptor drives eumelanin
-    synthesis.<Cite n={3} /> In human melanocytes it does more than compete: pretreating
-    the cells with ASIP leaves them unable to respond to α-MSH at all, which looks like
-    receptor desensitization rather than simple blockade, and it lowers the receptor's
-    basal activity as an inverse agonist.<Cite n={7} /> The result is "pigment
-    type-switching": the same cell, the same receptor, a different output depending on
-    whether the accelerator (α-MSH) or the brake (ASIP) has the upper hand. A pulse of
-    ASIP while a hair is growing produces the pale sub-terminal band of the classic
-    agouti hair — a brief lift of the accelerator written into the fiber as it
-    forms.<Cite n={3} />{' '}
-    See the <a href="/receptors#map-mc1r">MC1R pigment pathway</a> and the{' '}
-    <a href="/selectivity/asip">ASIP binding measurements</a>.
-  </p>
+  <h2 id="section-cousin-to-the-hunger-peptide">How does ASIP differ from AgRP?</h2>
+  <table id="asip-comparison">
+    <caption>Where the two proteins normally act</caption>
+    <thead><tr><th scope="col">Protein</th><th scope="col">Receptor and response</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ASIP</th><td>In skin, ASIP opposes MC1R activation and changes pigment production.<Cite n={3} /><Cite n={7} /></td></tr>
+      <tr><th scope="row"><a href="/agrp">AgRP</a></th><td>In feeding circuits, AgRP opposes signaling at <a href="/receptors/mc3r">MC3R</a> and <a href="/receptors/mc4r">MC4R</a>.<Cite n={5} /><Cite n={6} /></td></tr>
+    </tbody>
+  </table>
+  <p>In a mouse feeding experiment, a synthetic melanocortin agonist
+    reduced food intake even in lethal-yellow mice. An antagonist blocked
+    that effect and increased feeding when given alone. These findings
+    helped connect the coat-color mutation to appetite regulation.<Cite n={4} />{' '}
+    Compare <a href="/agrp#agrp-timing">AgRP and the timing of feeding</a>.</p>
 
-  <h2>What the protein looks like</h2>
-  <p>
-    ASIP's business end is its cysteine-rich C-terminal domain, whose NMR structure was
-    solved in 2005. It folds as an <strong>inhibitor cystine knot</strong>, a tight,
-    disulfide-braced scaffold otherwise known from spider and cone-snail toxins; ASIP
-    and its cousin AgRP are the only mammalian proteins in the class.<Cite n={6} /> The
-    structure also held a surprise: the domain flips between two conformations around a
-    pair of prolines, and only the minor one, with two unusual <em>cis</em> peptide
-    bonds, is active at the melanocortin receptors.<Cite n={6} /> The N-terminal half of
-    the protein has a different job. It is needed for ASIP to interact with{' '}
-    <strong>attractin</strong>, a large membrane protein that acts as a low-affinity
-    co-receptor: mice lacking attractin are immune to the yellow coat and the obesity of
-    the lethal-yellow allele, because the agouti protein can no longer act on the cells
-    it reaches.<Cite n={5} /> AgRP, by contrast, does not need attractin — one of the
-    ways the two cousins have gone their separate ways.
-  </p>
+  <h2 id="section-asip-in-human-hair-skin-and-cancer-risk">Which human variants are associated with pigmentation?</h2>
+  <p>Different studies examined different DNA changes. In one study of
+    746 participants, the G allele of a variant in the untranslated region
+    of ASIP was associated with dark hair and brown eyes.<Cite n={9} />{' '}
+    A separate study in Iceland and the Netherlands linked variation near
+    ASIP to red hair, freckles and sun sensitivity.<Cite n={10} /></p>
+  <table id="asip-odds">
+    <caption>European case–control studies · Haplotype near ASIP</caption>
+    <thead><tr><th scope="col">Diagnosis</th><th scope="col">Cases</th><th scope="col">Odds ratio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cutaneous melanoma</th><td>2,121</td><td>1.45</td></tr>
+      <tr><th scope="row">Basal cell carcinoma</th><td>2,163</td><td>1.33</td></tr>
+    </tbody>
+  </table>
+  <p>Researchers compared cases with more than 40,000 controls. They
+    studied a haplotype, a group of DNA variants inherited together.
+    Both associations pointed to higher odds of disease.<Cite n={11} /></p>
+  <details id="asip-interpretation">
+    <summary>What does an odds ratio of 1.45 mean?</summary>
+    <p>The estimated odds of melanoma were 45% higher in the study
+      comparison. Calculating a person’s probability of developing melanoma
+      would require a baseline risk and other information.<Cite n={11} />{' '}
+      Explore the <a href="/genetics">pigmentation genetics guide</a>.</p>
+  </details>
 
-  <h2>Cousin to the hunger peptide</h2>
-  <p>
-    ASIP's trick — block a melanocortin receptor — was borrowed once more by the body,
-    in the brain. <a href="/agrp">AgRP</a> (agouti-related peptide) is its cousin: it
-    blocks <a href="/receptors/mc4r">MC4R</a> and <a href="/receptors/mc3r">MC3R</a> to
-    drive appetite, exactly as ASIP blocks MC1R to lighten pigment. Same fold, same
-    mechanism, different tissue, different job — a neat example of evolution reusing a
-    working idea. It also explains the lethal-yellow mouse. Agouti protein antagonizes
-    MC4R as well as MC1R,<Cite n={3} /> and when it is made throughout the body it
-    reaches the hypothalamus and does AgRP's job without AgRP's restraint. The 1997
-    experiment that nailed this down gave mice a synthetic melanocortin agonist and
-    antagonist into the brain: the agonist suppressed feeding even in lethal-yellow
-    mice, the antagonist blocked that and increased feeding on its own, showing that
-    melanocortin neurons tonically hold appetite down and that the agouti obesity
-    syndrome is what happens when that tone is chronically blocked.<Cite n={4} /> It was
-    the experiment that put MC4R at the center of body-weight biology, and ASIP was the
-    molecule that pointed to it.
-  </p>
+  <h2 id="section-the-same-disease-in-people">What did the rare ASIP duplication change?</h2>
+  <p>Kempf and colleagues studied a girl with severe early-onset obesity,
+    red hair, overgrowth and high insulin levels. A duplication placed ASIP
+    under the control of the ITCH gene’s widely active promoter, a DNA
+    region that regulates gene expression.<Cite n={12} /></p>
+  <ol id="asip-evidence">
+    <li><strong>Patient-derived cells.</strong> The team detected ASIP expression in
+      several cell types, including cells resembling hypothalamic neurons.</li>
+    <li><strong>Cohort screening.</strong> The team reexamined 1,745 patients
+      in the Leipzig Childhood Obesity cohort and found four additional
+      patients with the same duplication and similar features.</li>
+  </ol>
+  <p>The study supports a rare genetic cause of severe childhood obesity.
+    It leaves open how frequently this duplication occurs in the general
+    population.<Cite n={12} /></p>
 
-  <h2>The same disease in people</h2>
-  <p>
-    Researchers identified a duplication near ASIP in a girl with severe
-    early-onset obesity, overgrowth, red hair and high insulin levels.
-    The duplication placed ASIP under the control of a widely active promoter.
-    Cells derived from the patient expressed ASIP even when they developed
-    into cells resembling hypothalamic neurons.<Cite n={12} />
-  </p>
+  <h2 id="section-not-the-only-brake">What else can affect MC1R?</h2>
+  <p>A variant of a protein called β-defensin affects coat color in dogs
+    through MC1R.<Cite n={8} /> In cultured human melanocytes, human
+    β-defensin 3 also reduced the response to α-MSH.<Cite n={7} /></p>
 
-  <h2>ASIP in human hair, skin and cancer risk</h2>
-  <p>
-    Humans do not have banded hairs, but ASIP still shapes how we look. A common variant
-    in the gene's 3′-untranslated region is associated with dark hair and brown
-    eyes,<Cite n={9} /> and a haplotype near ASIP, tagged by two single-nucleotide
-    changes, is associated with red hair, freckling and skin that burns rather than tans
-    — a spectrum of effects strikingly similar to the red-hair variants of MC1R
-    itself.<Cite n={10} /> European case–control studies included
-    2,121 people with cutaneous melanoma, 2,163 with basal cell carcinoma and
-    more than 40,000 controls. The haplotype
-    was associated with higher odds of cutaneous melanoma (odds ratio 1.45) and
-    basal cell carcinoma (odds ratio 1.33). The associations persisted after adjustment
-    for pigmentation. These estimates do not tell us an individual’s probability of
-    developing either cancer.<Cite n={11} /> The <a href="/genetics">genetics</a> page puts these
-    variants alongside MC1R's own.
-  </p>
-
-  <h2>Not the only brake</h2>
-  <p>
-    ASIP is the classic MC1R antagonist but not the only natural one. Dog breeders had
-    long known a third coat-color locus that overrides agouti to give a dominant black
-    coat; in 2007 it was identified as a <strong>β-defensin</strong>, a protein family
-    previously known only from innate immunity, whose product binds MC1R with high
-    affinity and produces black fur in dogs and in transgenic mice.<Cite n={8} /> Human
-    β-defensin 3 antagonizes MC1R in cultured human melanocytes in the same way ASIP
-    does.<Cite n={7} /> The melanocortin receptors, it turns out, have more than one
-    family of ligands — and more than one way of being told to stop.
-  </p>
-
-  <h2>Bottom line: where does the evidence stand on ASIP?</h2>
-  <p>
-    In human melanocytes, ASIP can dampen signaling through{' '}
-    <a href="/receptors/mc1r">MC1R</a>.<Cite n={7} /> A rare duplication led
-    to widespread ASIP expression in a child with severe early-onset obesity.
-    Researchers identified four more children with the same duplication and
-    similar features.<Cite n={12} /> These cases leave open how often this
-    mechanism contributes to childhood obesity. Compare the role of{' '}
-    <a href="/agrp#agrp-timing">AgRP in mouse feeding studies</a>.
-  </p>
+  <h2 id="section-bottom-line-where-does-the-evidence-stand-on-asip">What can the human studies tell us?</h2>
+  <p>Common pigmentation variants and the rare duplication answer different
+    questions. The population studies link DNA variation to traits across
+    groups. The duplication study shows how a change in gene regulation
+    can cause cells in different tissues to produce ASIP.<Cite n={10} /><Cite n={12} /></p>
 
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">Education, not medical advice</p>
@@ -204,9 +179,25 @@ const faqs = [
     </p>
   </div>
 
-  <FAQ items={faqs} />
+  <FAQ heading="Frequently asked questions" items={faqs} />
 
   <References />
 
   <RelatedPages slug="asip" />
 </PageLayout>
+
+<style>
+  .asip-guide { display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin:1.4rem 0; font-size:.94rem; }
+  table { width:100%; table-layout:fixed; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; padding:.75rem; background:var(--accent-soft); font-weight:600; }
+  #asip-odds tr > :not(:first-child) { text-align:right; }
+  #asip-odds th:first-child { width:44%; }
+  #asip-comparison th:first-child { width:26%; vertical-align:top; }
+  #asip-evidence { border-left:2px solid var(--accent-strong); padding-left:1.8rem; }
+  #asip-evidence li { padding:.4rem 0; }
+  details { padding:.9rem 0; border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:35rem) {
+    th, td { padding:.6rem .2rem; font-size:.88rem; overflow-wrap:anywhere; }
+  }
+</style>
