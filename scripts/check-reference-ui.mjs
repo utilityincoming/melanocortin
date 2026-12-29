@@ -152,6 +152,15 @@ try {
     assert.ok((await views.first().locator('.marker').innerText()).startsWith(label));
     assert.equal(await views.last().locator('.actions button').first().getAttribute('aria-pressed'), 'true');
   }
+  await open('/genetics#mutation-atlas');
+  const mutations = page.locator('details:has(a[href*="&residue="])');
+  assert.equal(await mutations.count(), 12);
+  const r151 = mutations.filter({hasText:'R151C'});
+  await r151.locator('summary').click();
+  await r151.locator('a[href*="&residue="]').click();
+  await page.locator('.model .marker').filter({hasText:'ARG 151 · reference position'}).nth(1).waitFor();
+  await page.locator('.model').first().getByRole('button', {name:'Reset',exact:true}).click();
+  assert.deepEqual(await page.locator('.model .marker').allTextContents(),['','']);
   await open('/structures?pair=6w25,7f53&site=phe261#structure-explorer');
   await page.locator('.model small').filter({ hasText: '6W25 · inactive' }).waitFor();
   await page.locator('.model small').filter({ hasText: '7F53 · active' }).waitFor();

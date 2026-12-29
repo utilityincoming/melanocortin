@@ -138,6 +138,8 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
           ? ' · Cα separation ' + frame.gaps![Number(position.value)] + ' Å from ' + frame.partner : '');
       } else marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] + ' (' + selected[5]!.toFixed(1) + ' Å)' : ' · outside 4 Å');
     }
+    else if (selected && selected[3] === params.get('residue'))
+      marker.textContent = selected[3] + ' · reference position';
     update();
   });
   residue.onchange = () => {
@@ -199,6 +201,8 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         matrix.forEach(([a,b,c,t],i) => { point[i] = a*x+b*y+c*z+t; });
       }
       model = data;
+      if (request === 1 && !position.value && !motif.value)
+        selected = data.receptor.find(p=>p[3] === params.get('residue'));
       const contacts = data.receptor.filter(p => p[4]).sort((a,b) => a[5]! - b[5]!);
       for (const p of data.ligand) {
         const count = contacts.filter(q=>q[4] === p[3]).length;
