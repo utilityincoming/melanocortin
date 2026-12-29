@@ -85,6 +85,17 @@ function mtIICompetition(nM: number, error: number): Cell {
     note: `MT-II displacement of labeled NDP-α-MSH in HEK293 cells expressing human receptors (Table 2). IC₅₀: ${nM} ± ${error} nM.` };
 }
 
+// Yeo Table 1, human columns, ref. 199 and footnote c. Yuan & Tao Table 2
+// identifies the endpoint. Yang's abstract specifies the tracer, not the IC₅₀s.
+function agrpDisplacement(nM: number): Cell {
+  const p = 9 - Math.log10(nM);
+  return {
+    p, display: p.toFixed(2), param: 'pIC50', action: X, nM, competition: true,
+    pmid: 33684608, otherPmids: [36291616, 9892020], secondaryReport: true,
+    note: 'Displacement of labeled human AgRP(87–132). Yeo Table 1, footnote c, and Yuan and Tao Table 2 cite Yang. The unlabeled competitor is unresolved. The IC₅₀ comes from the reviews.',
+  };
+}
+
 export const bindingRows: BindingRow[] = [
   {
     id: 'a-msh', name: 'α-MSH', kind: 'endogenous', role: 'broad agonist', href: '/alpha-msh',
@@ -160,15 +171,11 @@ export const bindingRows: BindingRow[] = [
   {
     id: 'agrp', name: 'AgRP', kind: 'endogenous', role: 'blocks MC3R/MC4R', href: '/agrp',
     cells: {
-      MC3R: { p: 9 - Math.log10(11.2), display: '7.95', param: 'pIC50', action: X, pmid: 36291616,
-        nM: 11.2, otherPmids: [9892020], competition: true, secondaryReport: true,
-        note: 'Yuan and Tao, Table 2. Human MC3R binding IC₅₀. The table does not identify the AgRP construct or tracer for this value.' },
+      MC3R: agrpDisplacement(11.2),
       MC4R: { p: 9 - Math.log10(12), display: '7.92', param: 'pIC50', action: X, pmid: 33470098,
         nM: 12, competition: true, verifiedPrimary: true,
         note: 'Ericson et al., Table 1. Human AgRP(86–132) displaced labeled AgRP at human MC4R in HEK293 cells. IC₅₀ 12 ± 1 nM (SEM).' },
-      MC5R: { p: 9 - Math.log10(310), display: '6.51', param: 'pIC50', action: X, pmid: 31845801,
-        nM: 310, otherPmids: [9892020], competition: true, secondaryReport: true, species: 'uncertain',
-        note: 'Koerperich et al. report IC₅₀ of 310 nM against labeled NDP-MSH and 26 nM against labeled AgRP. Yang et al. tested AgRP(87–132) and a longer variant. The summary does not resolve the competitor for each value.' },
+      MC5R: agrpDisplacement(25.6),
     },
   },
   {

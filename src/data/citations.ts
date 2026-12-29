@@ -49,6 +49,7 @@ export const cited: Record<string, readonly Citation[]> = {
     {"key":"pmid-24093681","authors":"Krashes MJ, Shah BP, Koda S, Lowell BB.","title":"Rapid versus delayed stimulation of feeding by the endogenously released AgRP neuron mediators GABA, NPY, and AgRP.","source":"Cell Metab. 18(4):588–595.","year":"2013","url":"https://pubmed.ncbi.nlm.nih.gov/24093681/"},
     {"key":"pmid-12860205","authors":"Chai BX, Neubig RR, Millhauser GL, et al.","title":"Inverse agonist activity of agouti and agouti-related protein.","source":"Peptides. 24(4):603–609.","year":"2003","url":"https://pubmed.ncbi.nlm.nih.gov/12860205/"},
     {"key":"pmid-22572817","authors":"Swope VB, Jameson JA, McFarland KL, et al.","title":"Defining MC1R regulation in human melanocytes by its agonist α-melanocortin and antagonists agouti signaling protein and β-defensin 3.","source":"J Invest Dermatol. 132(9):2255–62.","year":"2012","url":"https://pubmed.ncbi.nlm.nih.gov/22572817/"},
+    {"key":"pmid-9892020","authors":"Yang YK, Thompson DA, Dickinson CJ, et al.","title":"Characterization of Agouti-related protein binding to melanocortin receptors.","source":"Mol Endocrinol. 13(1):148–55.","year":"1999","url":"https://pubmed.ncbi.nlm.nih.gov/9892020/"},
   ],
   "/alpha-msh": [
     {"key":"doi-s00109-010-0651-0-45d65a","authors":"D'Agostino G, Diano S.","title":"α-Melanocyte-stimulating hormone: production and degradation.","source":"J Mol Med (Berl).","year":"2010","url":"https://doi.org/10.1007/s00109-010-0651-0"},
