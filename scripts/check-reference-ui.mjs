@@ -213,6 +213,10 @@ try {
   await page.locator('[data-tissue=anterior]').click();
   await page.reload();
   assert.equal(await pathway.getAttribute('data-route'), 'b-msh');
+  await pathway.locator('.segment summary').click();
+  assert.equal(await pathway.locator('.segment code').innerText(), 'DEGPYRMEHFRWGSPPKD');
+  assert.ok(await pathway.locator('a[href="/beta-msh#beta-genetics"]').isVisible());
+  await pathway.locator('.segment summary').click();
   assert.ok(await pathway.locator('.limit').isVisible());
   await checkShare('/pomc', '?tissue=anterior&peptide=b-msh');
   await pathway.locator('a[href="#peptide-b-lph"]').press('Enter');
@@ -862,6 +866,18 @@ try {
   assert.equal(await plain.locator('#pomc-detail article:visible').count(), 11);
   assert.equal(await plain.locator('[data-context]:visible').count(), 2);
   assert.equal(await plain.locator('.pomc-node:visible').count(), 0);
+  assert.deepEqual(await plain.locator('#sequence-atlas .alignment code').allTextContents(), [
+    'YVMGHFRWDRF', 'SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF', 'SYSMEHFRWGKPV', 'DEGPYRMEHFRWGSPPKD',
+  ]);
+  const precursor = await plain.locator('#peptide-pomc .segment code').textContent();
+  assert.equal(precursor.length, 267);
+  const segments = await plain.locator('#pomc-detail .segment').evaluateAll(items => items.map(item => {
+    const bar = item.querySelector('rect:last-child');
+    return [Number(bar.getAttribute('x')), Number(bar.getAttribute('width')), item.querySelector('code').textContent];
+  }));
+  assert.equal(segments.length, 11);
+  for (const [start, length, letters] of segments) assert.equal(precursor.slice(start, start + length), letters);
+  assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.locator('#pomc-root a[href="#peptide-a-msh"]').click();
   assert.equal(await plain.locator(':target').getAttribute('id'), 'peptide-a-msh');
   await plain.goto(new URL('/#fig-pomc-cleavage', base).href);

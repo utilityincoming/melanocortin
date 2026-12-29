@@ -11,9 +11,11 @@ import CutTheMouseCannotMake from '../components/fig/CutTheMouseCannotMake.astro
 
 import { lastmod } from '../lib/pagedates.mjs';
 
+import { regions } from '../data/pomc-sequence';
+const beta = regions['b-msh'];
 // Kirwan et al., β-MSH(1–18). Tyr5 corresponds to Tyr221 in full-length POMC.
-const sequence = Array.from('DEGPYRMEHFRWGSPPKD', (letter, index) => ({
-  letter, position: index + 1, precursor: index + 217,
+const sequence = Array.from(beta.letters, (letter, index) => ({
+  letter, position: index + 1, precursor: index + beta.start,
 }));
 
 const faqs = [
@@ -67,7 +69,7 @@ const faqs = [
   </nav>
 
   <h2 id="section-where-it-comes-from-the-lipotropin-branch">How does POMC produce β-MSH?</h2>
-  <p>Cells use enzymes to cut <a href="/pomc">proopiomelanocortin (POMC)</a>{' '}
+  <p>Cells use enzymes to cut <a href="/pomc#peptide-b-msh">proopiomelanocortin (POMC)</a>{' '}
     into smaller peptides. One branch produces <a href="/acth">ACTH</a>,
     which contains the <a href="/alpha-msh#alpha-sequence">α-MSH sequence</a>.
     Another produces β-lipotropin. Further cuts release β-endorphin and

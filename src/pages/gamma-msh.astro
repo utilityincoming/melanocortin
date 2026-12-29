@@ -13,7 +13,7 @@ import { lastmod } from '../lib/pagedates.mjs';
 import { bindingRows } from '../data/binding';
 
 const assay = bindingRows.find(row => row.id === 'g-msh')!.cells.MC3R!;
-const gamma2 = 'YVMGHFRWDRFG';
+import { gamma2 } from '../data/pomc-sequence';
 const forms = [
   { name: 'γ1-MSH', sequence: gamma2.slice(0, 11), end: '11 amino acids · amidated end' },
   { name: 'γ2-MSH', sequence: gamma2, end: '12 amino acids · terminal glycine' },
@@ -74,7 +74,7 @@ const faqs = [
   </nav>
 
   <h2 id="section-three-peptides-from-the-quiet-end-of-pomc">Where does γ-MSH come from?</h2>
-  <p>Enzymes cut <a href="/pomc">proopiomelanocortin (POMC)</a> into smaller
+  <p>Enzymes cut <a href="/pomc#peptide-g-msh">proopiomelanocortin (POMC)</a> into smaller
     peptides. The beginning of POMC contains the γ-MSH sequence. Other regions
     give rise to <a href="/alpha-msh">α-MSH</a> through ACTH and{' '}
     <a href="/beta-msh">β-MSH</a> through β-lipotropin.<Cite n={3} /></p>
