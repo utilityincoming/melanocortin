@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { structureModels } from './structure-models';
+import { comparisonModels } from './structure-evidence';
 
 type Point = [number, number, number, string, string?, number?];
 
 // Match consecutive author-numbered residues, never a hard-coded offset
 // from the N terminus (some structures omit unresolved residues).
-export const motifs = structureModels.map(entry => {
+export const motifs = comparisonModels.map(entry => {
   const { ligand, receptor }: { ligand: Point[]; receptor: Point[] } =
     JSON.parse(readFileSync('public/structures-data/' + entry.pdb + '.json', 'utf8'));
   const starts = ligand.map((_,i)=>i).filter(i => {

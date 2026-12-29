@@ -1,14 +1,28 @@
 ---
 import { motifs, motifLabels } from '../data/peptide-motifs';
 import { receptorFit } from '../lib/receptor-fit.mjs';
-import { structureModels as entries } from '../data/structure-models';
+import { comparisonModels as entries } from '../data/structure-evidence';
 const fit: {count:number; rms:number[]; rows:{label:string; partner?:string; distance?:number}[][]; view:unknown} = receptorFit(entries.map(r=>r.pdb));
 const reference = entries.findIndex(r=>r.pdb==='7PIU');
 ---
 <h2 id="structure-explorer">Structural Biology Explorer</h2>
 <noscript>Use the PDB records and RCSB viewers above. The interactive comparison requires JavaScript.</noscript>
 <div data-module="structures" data-motifs={JSON.stringify(motifLabels)} data-fit={JSON.stringify(fit.view)} hidden>
-  <p>Switch either complex to compare another pair.
+  <div class="presets">
+    <div>
+      <strong>Compare hormones at MC3R</strong>
+      <a href="/structures?pair=8w8w,8w8x&motif=2#structure-explorer">α-MSH and β-MSH</a>
+      <a href="/structures?pair=8w8x,8w8y&motif=2#structure-explorer">β-MSH and γ-MSH</a>
+      <a href="/structures?pair=8w8w,8w8y&motif=2#structure-explorer">α-MSH and γ-MSH</a>
+    </div>
+    <div>
+      <strong>Compare SHU9119 across receptors</strong>
+      <a href="/structures?pair=7f4i,8kig&motif=2#structure-explorer">MC1R and MC3R</a>
+      <a href="/structures?pair=8kig,6w25&motif=2#structure-explorer">MC3R and MC4R</a>
+      <a href="/structures?pair=7f4i,6w25&motif=2#structure-explorer">MC1R and MC4R</a>
+    </div>
+  </div>
+  <p>Each pair opens at the second position in the peptide core. Switch either complex to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
   <label>Compare the peptide core in both views
     <select class="motif">
@@ -29,7 +43,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     {['MC1R','MC5R'].map((initial, i) => (
       <div class="model">
         <select aria-label={i ? 'Second complex' : 'First complex'}>
-          {entries.map(r => <option data-slug={r.key} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand}</option>)}
+          {entries.map(r => <option data-slug={r.key} data-active={['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53'].includes(r.pdb) ? 'true' : undefined} value={r.pdb} selected={r.key === initial.toLowerCase()}>{r.id} · {r.ligand} · {r.pdb}</option>)}
         </select>
         <canvas width="800" height="800" tabindex="0" aria-label="Rotate structure with the arrow keys"></canvas>
         <div class="actions">
@@ -55,7 +69,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
 </div>
 <h3 id="pharmacophore">Peptide pharmacophore explorer</h3>
 <p>The four positions line up even when the peptide numbering differs.
-  His, Arg and Trp occupy the same positions in all ten models.
+  His, Arg and Trp occupy the same positions in all 15 models.
   The second position contains phenylalanine (PHE),{' '}
   <a href="https://www.rcsb.org/ligand/DPN">D-phenylalanine (DPN)</a> or{' '}
   <a href="https://www.rcsb.org/ligand/4J2">D-2-naphthylalanine (4J2)</a>.</p>
@@ -66,7 +80,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
 <p>Each cell gives the deposited residue label and, below it, the number of receptor residues
   assigned to that peptide residue as their nearest partner within 4 Å.
   Counts depend on the model and do not measure binding strength.</p>
-<div class="core" role="region" aria-label="Peptide core across the ten structures" tabindex="0">
+<div class="core" role="region" aria-label="Peptide core across the 15 structures" tabindex="0">
   <table>
     <caption>Four positions in the bound peptide</caption>
     <thead><tr><th scope="col">Complex</th>{['His','Variant','Arg','Trp'].map((label,i)=>
@@ -78,12 +92,12 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   </table>
 </div>
 <h3 id="conserved-pocket">Conserved pocket positions</h3>
-<p>Each row shows the same amino acid at a corresponding position in all ten models.
+<p>Each row shows the same amino acid at a corresponding position in all 15 models.
   Read down each cell from the receptor residue to its nearest peptide partner and the shortest
   distance between their non-hydrogen atoms. A dash means no partner within 4 Å.</p>
 <p id="ligand-contacts">Compare α-MSH at MC1R and MC5R. At MC1R HIS 260 the nearest peptide residue is TRP 9.
   At the corresponding MC5R position, HIS 257, it is GLY 10.</p>
-{['Receptor representatives','Additional ligand complexes'].map((title,i) => (
+{['Receptor representatives','Additional ligand complexes','MC3R hormones and SHU9119 complexes'].map((title,i) => (
 <div class="matrix" role="region" tabindex="0" aria-label={title}>
   <table>
     <caption>{title}</caption>
@@ -104,12 +118,15 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     ({entries.map((r,i)=>r.pdb + ' ' + fit.rms[i].toFixed(2)).join(', ')}).
     The table includes positions within 3 Å of the reference alpha carbon in every fit
     and within the peptide contact cutoff in at least one model. This conservative filter
-    can miss sites near gaps. Conservation here refers only to these ten structures.</p>
+    can miss sites near gaps. Conservation here refers only to these 15 structures.</p>
   <p>6W25 is an engineered inactive MC4R crystal structure. Its larger whole-receptor deviation
     reflects a difference between models. The same 3 Å positional filter applies to its pocket.
     We keep only the MC4R portions of chain A (16–222 and 236–320), excluding the glycogen synthase
     insertion. SHU9119 is chain B. The label 4J2 is the PDB residue code at peptide position 4.</p>
-  <p>Each trace follows the alpha carbons of modeled residues. The nine cryo-EM structures use
+  <p>For 8KIG we exclude the engineered insertion between MC3R residues 214 and 236.
+    The larger deviations in 8KIG and 6W25 make comparisons away from the aligned pocket less precise.
+    The two γ-MSH models at MC3R are separate experiments. The hormone links use 8W8Y.</p>
+  <p>Each trace follows the alpha carbons of modeled residues. The 14 cryo-EM structures use
     receptor chain R and the indicated peptide chain.
     Missing stretches, terminal caps, ions, G proteins and accessory proteins such as MRAP1 are omitted.
     Use the RCSB viewers above for the complete complexes.</p>
@@ -145,6 +162,10 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   .matrix th span { font-size:.76rem; font-weight:400; }
   .matrix span { display:block; white-space:nowrap; }
   .matrix tbody tr:hover { background:var(--accent-soft); }
+  .presets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin:1rem 0; }
+  .presets > div { border-top:1px solid var(--border); padding-top:.7rem; }
+  .presets strong { display:block; margin-bottom:.3rem; }
+  .presets a { display:inline-block; font-size:.9rem; padding:.5rem .8rem .5rem 0; }
   .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; align-items:start; }
   .model { border:1px solid var(--border); border-radius:.75rem; padding:.8rem; min-width:0; background:var(--accent-soft); }
   canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:none; margin:.5rem 0; }

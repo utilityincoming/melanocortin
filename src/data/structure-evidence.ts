@@ -19,10 +19,10 @@ const references = structureModels.map(model => {
   const ligand = model.ligand.replace('α','alpha').replace('γ','gamma');
   const search = [model.id, model.ligand, ligand, model.pdb, model.resolution,
     method, paper.author, paper.year, paper.pmid, model.id==='MC2R'?'MRAP1':''].join(' ');
-  return { ...model, paper, method, search, category:'Peptide', note:model.pdb==='8GY7'?'MRAP1':'', local:true };
+  return { ...model, paper, method, search, category:'Peptide', note:model.pdb==='8GY7'?'MRAP1':'', local:true, internalPaper:true };
 });
 
-// Deposited complexes outside the aligned reference set. Keep publication
+// Additional deposited complexes. Keep publication
 // year separate from release year. Zero sorts undated records last.
 const additions = [
   ['7F4H', 'MC1R', 'Afamelanotide', 'Peptide', '', 'Ma', 2021],
@@ -61,9 +61,19 @@ const records = additions.map(([pdb,id,ligand,category,note,author,year])=>{
   const alias = ligand.replace('α','alpha').replace('β','beta').replace('γ','gamma');
   const search = [id,ligand,alias,pdb,resolution,method,author,year||'',paper.pmid,note==='NDP-α-MSH'?'NDP':note,
     category==='Unliganded'?'apo':''].join(' ');
-  return { id, slug:id.toLowerCase(), pdb, ligand, ligandPath:paths[ligand], category, note,
-    method, resolution, paper, search, local:false,
+  return { id, slug:id.toLowerCase(), key:pdb.toLowerCase(), pdb, ligand, ligandPath:paths[ligand], category, note,
+    method, resolution, paper, search, local:source.hash!==null, internalPaper:false,
     record:'https://www.rcsb.org/structure/'+pdb, viewer:'https://www.rcsb.org/3d-view/'+pdb };
 });
 
 export const evidence = [...references,...records];
+
+// Preserve the representative slugs and the order of the first two pocket tables.
+export const comparisonModels = [
+  ...references,
+  ...['8W8W','8W8X','8W8Y','7F4I','8KIG'].map(id=>{
+    const model = records.find(r=>r.pdb===id);
+    if (!model?.local || !model.ligandPath) throw Error('Missing comparison model '+id);
+    return model;
+  }),
+];

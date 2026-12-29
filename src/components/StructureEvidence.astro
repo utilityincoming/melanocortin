@@ -41,7 +41,7 @@ const unique = (items:string[])=>[...new Set(items)];
   </div>
   <details class="provenance">
     <summary>What do the version and date mean?</summary>
-    <p>Each PDB ID lists the reviewed archive version and revision date. Only the ten reference models have local coordinate traces.
+    <p>Each PDB ID lists the reviewed archive version and revision date. Fifteen models have local coordinate traces in the comparison explorer.
       Paper counts use distinct primary PMIDs. For entries without a PMID, the name is the first listed citation author. A revision may affect metadata alone.
       The atlas covers selected structures, and new entries require review.</p>
   </details>
@@ -52,7 +52,7 @@ const unique = (items:string[])=>[...new Set(items)];
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
           <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
-          <span class="revision">{r.category===r.ligand?'':r.category}{r.local && ' · Reference model'}</span>
+          <span class="revision">{r.category===r.ligand?'':r.category}{r.local && ' · Local 3D'}</span>
         </div>
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
@@ -62,7 +62,7 @@ const unique = (items:string[])=>[...new Set(items)];
         </div>
         <div>
           {r.paper.pmid ? <>
-            <a href={r.local ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
+            <a href={r.internalPaper ? '/literature/pmid-'+r.paper.pmid : 'https://pubmed.ncbi.nlm.nih.gov/'+r.paper.pmid+'/'}>
               {r.paper.author} et al. ({r.paper.year})
             </a>
             <span>PMID {r.paper.pmid}</span>
