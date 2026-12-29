@@ -128,3 +128,25 @@ export function activationView(byId, inactive, active, tail) {
     throw Error('Review MC4R activation projection');
   return { separation, lines:[off,on,gs].map(group=>group.map(project)) };
 }
+
+// Place an unliganded receptor in the existing viewer frame without
+// recalculating the peptide alignment or using the peptide to fit the pair.
+export function occupancyFit(view, id, partner) {
+  const read = code => JSON.parse(readFileSync('public/structures-data/'+code+'.json','utf8'));
+  const apo = read(id), bound = read(partner);
+  const reference = view.byId[partner];
+  const project = (p,matrix) => matrix.map(([a,b,c,t])=>a*p[0]+b*p[1]+c*p[2]+t);
+  const targets = new Map(bound.receptor.map(p=>[p[3],project(p,reference.matrix)]));
+  const shared = apo.receptor.filter(p=>targets.has(p[3]));
+  const labels = reference.labels;
+  if (shared.length<200 || new Set(shared.map(p=>p[3])).size!==shared.length ||
+      targets.size!==bound.receptor.length || !labels.every(label=>shared.some(p=>p[3]===label)))
+    throw Error('Review matched receptor positions for '+id);
+  const matrix = fit(shared,shared.map(p=>targets.get(p[3])));
+  const gaps = new Map(shared.map(p=>[p[3],distance(project(p,matrix),targets.get(p[3]))]));
+  const rms = Math.sqrt([...gaps.values()].reduce((s,d)=>s+d*d,0)/shared.length);
+  if (!Number.isFinite(rms) || rms>2 || apo.receptor.some(p=>distance(project(p,matrix),view.full)>view.full[3]))
+    throw Error('Review unliganded fit for '+id);
+  return { count:shared.length, rms, transform:{matrix,labels,partner,
+    gaps:labels.map(label=>gaps.get(label).toFixed(1))} };
+}

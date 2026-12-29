@@ -1,10 +1,10 @@
 export {};
 type Point = [number, number, number, string, string?, number?];
-type Model = { id: string; peptide: string; receptor: Point[]; ligand: Point[] };
+type Model = { id: string; peptide: string|null; receptor: Point[]; ligand: Point[] };
 const root = document.querySelector<HTMLElement>('[data-module="structures"]')!;
 type Fit = {
   full: number[]; close: number[];
-  byId: Record<string, { matrix: number[][]; labels: string[] }>;
+  byId: Record<string, { matrix: number[][]; labels: string[]; partner?:string; gaps?:string[] }>;
 };
 const fit: Fit = JSON.parse(root.dataset.fit!);
 const position = root.querySelector<HTMLSelectElement>('.position')!;
@@ -27,6 +27,13 @@ if (requested?.length === 2 && requested[0] !== requested[1]) {
     }
   }
 }
+function syncMotif() {
+  motif.disabled = pickers.some(picker=>!cores[picker.value]);
+  if (motif.disabled && motif.value) {
+    motif.value = '';
+    refresh(true);
+  }
+}
 const panels: Array<(clear:boolean)=>void> = [];
 function refresh(clear = false) { panels.forEach(render=>render(clear)); }
 motif.onchange = () => {
@@ -39,6 +46,7 @@ position.onchange = () => {
   if (position.value) pocket = true;
   refresh(true);
 };
+syncMotif();
 root.hidden = false;
 for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   const select = panel.querySelector('select')!;
@@ -81,7 +89,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         if (prev && Math.hypot(p[0]-prev[0],p[1]-prev[1],p[2]-prev[2]) < 4.5) {
           const b = project(prev);
           marks.push({ z:(a.depth+b.depth)/2, paint() {
-            ctx.globalAlpha = peptide ? 1 : pocket ? .18 : .57 + .35*a.depth/radius;
+            ctx.globalAlpha = peptide ? 1 : pocket ? (ligand.length ? .18 : .6) : .57 + .35*a.depth/radius;
             ctx.strokeStyle = color;
             ctx.lineWidth = peptide ? 12 : 6;
             ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(a.x,a.y); ctx.stroke();
@@ -111,9 +119,9 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   }
   panels.push(clear => {
     if (clear) { selected = undefined; residue.value = ''; }
-    details.hidden = !model;
+    details.hidden = !model?.peptide;
     marker.textContent = '';
-    if (model && motif.value) residue.value = cores[model.id][Number(motif.value)-1];
+    if (model?.peptide && motif.value) residue.value = cores[model.id][Number(motif.value)-1];
     if (model && residue.value) {
       const hits = model.receptor.filter(p=>p[4] === residue.value);
       marker.textContent = residue.value + (hits.length
@@ -123,7 +131,12 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     } else if (model && position.value) {
       const label = fit.byId[model.id].labels[Number(position.value)];
       selected = model.receptor.find(p=>p[3] === label);
-      marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] + ' (' + selected[5]!.toFixed(1) + ' Å)' : ' · outside 4 Å');
+      const frame = fit.byId[model.id];
+      if (!model.peptide) {
+        const paired = pickers.some(picker=>picker.value===frame.partner);
+        marker.textContent = label + ' · unliganded' + (paired
+          ? ' · Cα separation ' + frame.gaps![Number(position.value)] + ' Å from ' + frame.partner : '');
+      } else marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] + ' (' + selected[5]!.toFixed(1) + ' Å)' : ' · outside 4 Å');
     }
     update();
   });
@@ -173,7 +186,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     details.open = false; details.hidden = true;
     list.replaceChildren();
     residue.disabled = true;
-    residue.replaceChildren(new Option('All residues',''));
+    residue.replaceChildren(new Option(cores[id] ? 'All residues' : 'No bound peptide',''));
     status.textContent = 'Loading coordinates…';
     try {
       const response = await fetch('/structures-data/' + id + '.json');
@@ -191,7 +204,7 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         const count = contacts.filter(q=>q[4] === p[3]).length;
         residue.add(new Option(p[3] + ' · ' + count, p[3]));
       }
-      residue.disabled = false;
+      residue.disabled = !data.peptide;
       for (const point of contacts) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -210,16 +223,17 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
         item.append(button); list.append(item);
       }
       canvas.setAttribute('aria-label',select.selectedOptions[0].text + '. Rotate with arrow keys.');
-      status.textContent = 'PDB ' + id + (id === '6W25' ? ' · inactive · X-ray' :
+      status.textContent = !data.peptide
+        ? 'PDB ' + id + ' · unliganded · cryo-EM · ' + data.receptor.length + ' modeled receptor residues'
+        : 'PDB ' + id + (id === '6W25' ? ' · inactive · X-ray' :
         select.selectedOptions[0].dataset.active ? ' · active · cryo-EM' : ' · cryo-EM') + ' · peptide chain ' + data.peptide + ' · ' +
         data.ligand.length + ' modeled peptide residues · ' + contacts.length + ' receptor residues within 4 Å';
-      details.hidden = false;
       refresh();
     } catch {
       if (request === revision) status.textContent = 'Coordinates unavailable. Use the RCSB link above for ' + id + '.';
     }
   }
-  select.onchange = load;
+  select.onchange = () => { syncMotif(); void load(); refresh(); };
   void load();
 }
 

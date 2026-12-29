@@ -1,12 +1,13 @@
 import { gunzipSync } from 'node:zlib';
 
 export const chainsById = { '7F4D':'M', '8GY7':'M', '8IOC':'L', '7PIU':'P', '8INR':'L', '7F4F':'F', '7F54':'L', '7F55':'L', '7F53':'L', '6W25':'B',
-  '8W8W':'L', '8W8X':'L', '8W8Y':'L', '7F4I':'U', '8KIG':'L' };
+  '8W8W':'L', '8W8X':'L', '8W8Y':'L', '7F4I':'U', '8KIG':'L',
+  '9K3P':null, '9K3L':null, '9K3F':null, '9K3K':null, '9K3H':null };
 
 // Shared by the read-only monitor and explicit local snapshot refresh.
 export async function coordinates(id) {
   const peptide = chainsById[id];
-  if (!peptide) throw Error('Unmapped PDB entry');
+  if (!Object.hasOwn(chainsById,id)) throw Error('Unmapped PDB entry');
   let calcium, tail;
   let pdb;
   for (const url of [
@@ -32,7 +33,8 @@ export async function coordinates(id) {
     .map(l => [Number(l.slice(14,18)), Number(l.slice(20,24))]);
   if (id === '6W25' && JSON.stringify(spans) !== '[[16,222],[236,320]]')
     throw Error('Review 6W25 fusion boundaries');
-  const chains = { [protein]: new Map(), [peptide]: new Map() };
+  const chains = { [protein]: new Map() };
+  if (peptide) chains[peptide] = new Map();
   if (id === '7F53') chains.A = new Map();
   for (const line of pdb.split('\n')) {
     if (line.startsWith('ENDMDL')) break;
@@ -52,7 +54,7 @@ export async function coordinates(id) {
     chain.get(key).atoms.set(line.slice(12,16).trim(), [30,38,46].map(i => Number(line.slice(i,i+8))));
   }
   const residues = chain => [...chain.values()].filter(r => ['CA','C','N'].every(a => r.atoms.has(a)));
-  const receptor = residues(chains[protein]), ligand = residues(chains[peptide]);
+  const receptor = residues(chains[protein]), ligand = peptide ? residues(chains[peptide]) : [];
   // Calcium is a HETATM with element CA, distinct from a backbone Cα.
   if (['7F53','7F54','7F55','7PIU','6W25'].includes(id)) {
     const ions = pdb.split('\n').filter(l => l.startsWith('HETATM') &&
@@ -86,6 +88,6 @@ export async function coordinates(id) {
     }
     return min <= 4 ? [...point(r), nearest, Number(min.toFixed(2))] : point(r);
   });
-  if (trace.length < 200 || ligand.length < 6 || !trace.some(p=>p.length===6)) throw Error('Check chains for ' + id);
+  if (trace.length < 200 || (peptide && (ligand.length < 6 || !trace.some(p=>p.length===6)))) throw Error('Check chains for ' + id);
   return { snapshot:{id, peptide, receptor:trace, ligand:ligand.map(point)}, calcium, tail };
 }

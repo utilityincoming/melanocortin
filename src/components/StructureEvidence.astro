@@ -1,6 +1,6 @@
 ---
 import provenance from '../data/structure-provenance.json';
-import { evidence, comparisonModels } from '../data/structure-evidence';
+import { evidence, explorerModels } from '../data/structure-evidence';
 const versions: Record<string, {version:string; revision:string}> = provenance.entries;
 const unique = (items:string[])=>[...new Set(items)];
 ---
@@ -41,7 +41,7 @@ const unique = (items:string[])=>[...new Set(items)];
   </div>
   <details class="provenance">
     <summary>What do the version and date mean?</summary>
-    <p>Each PDB ID lists the reviewed archive version and revision date. Fifteen models have local coordinate traces in the comparison explorer.
+    <p>Each PDB ID lists the reviewed archive version and revision date. Twenty models have local coordinate traces in the comparison explorer.
       Paper counts use distinct primary PMIDs. For entries without a PMID, the name is the first listed citation author. A revision may affect metadata alone.
       The atlas covers selected structures, and new entries require review.</p>
   </details>
@@ -52,7 +52,7 @@ const unique = (items:string[])=>[...new Set(items)];
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
           <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
-          <span class="revision">{r.category===r.ligand?'':r.category}{comparisonModels.some(m=>m.pdb===r.pdb) && ' · Local 3D'}</span>
+          <span class="revision">{r.category===r.ligand?'':r.category}{explorerModels.some(m=>m.pdb===r.pdb) && ' · Local 3D'}</span>
         </div>
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
