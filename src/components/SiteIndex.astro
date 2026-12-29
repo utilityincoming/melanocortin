@@ -1,4 +1,5 @@
 ---
+import { evidence } from '../data/structure-evidence';
 import { siteGroups } from '../data/siteindex';
 
 // Keep existing section fragments independent of the shorter display labels.
@@ -12,6 +13,7 @@ const labels: Record<string, string> = {
   'About': 'Editorial standards and site information',
 };
 const aliases: Record<string, string[]> = {
+  '/structures': ['structural atlas','PDB','cryo-EM','X-ray','pharmacophore','binding pocket', ...evidence.map(r=>r.pdb)],
   '/system': ['melanocortin'],
   '/pomc': ['proopiomelanocortin'],
   '/acth': ['adrenocorticotropic hormone', 'corticotropin'],
@@ -51,7 +53,7 @@ const groups = siteGroups();
         </summary>
         <ul class="entries" id={'section-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}>
           {pages.map(({ href, title: name, blurb }) => (
-            <li data-aliases={aliases[href]?.join('|')} data-terms={href.startsWith('/selectivity') ? aliases['/binding-matrix'].join(' ') : undefined}>
+            <li data-pdb={href==='/structures' ? evidence.map(r=>r.pdb).join(' ') : undefined} data-aliases={aliases[href]?.join('|')} data-terms={href.startsWith('/selectivity') ? aliases['/binding-matrix'].join(' ') : undefined}>
               <a href={href} class="py-3">
                 <span class="name font-medium">{name}</span>
                 <span class="subject text-xs text-[var(--accent-strong)]">{labels[title] ?? title}</span>

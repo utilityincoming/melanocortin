@@ -249,11 +249,28 @@ function filterEvidence() {
     ? total + (total===1?' structure':' structures') + ' · ' + papers.size + (papers.size===1?' paper':' papers')
     : 'No matches. Try a different term or clear filters.';
 }
-tools.oninput = filterEvidence;
+// Match incoming links against available options. Keep the 3D comparison
+// parameters and fragment intact when sharing a filtered dashboard.
+for (const field of [receptor, method, order]) {
+  const value = params.get(field.name);
+  if (value && Array.from(field.options).some(o=>o.value===value)) field.value = value;
+}
+search.value = params.get('q') ?? '';
+function updateEvidence() {
+  filterEvidence();
+  const url = new URL(location.href);
+  for (const field of [search, receptor, method, order]) {
+    const key = field.name || 'q';
+    if (!field.value || (field===order && field.value==='atlas')) url.searchParams.delete(key);
+    else url.searchParams.set(key,field.value);
+  }
+  if (url.href!==location.href) history.replaceState(history.state,'',url);
+}
+tools.oninput = updateEvidence;
 tools.querySelector('button')!.onclick = () => {
   search.value = receptor.value = method.value = '';
   order.value = 'atlas';
-  filterEvidence();
+  updateEvidence();
   search.focus();
 };
 filterEvidence();

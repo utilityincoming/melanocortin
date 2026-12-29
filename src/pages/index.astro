@@ -15,6 +15,7 @@ import ToolMiniExhibits from '../components/home/ToolMiniExhibits';
 import PomcSequenceMap from '../components/home/PomcSequenceMap';
 import PipelinePreviewStrip, { programs } from '../components/home/PipelinePreviewStrip';
 import { pipeline, stageLabel } from '../data/pipeline';
+import { evidence } from '../data/structure-evidence';
 import { siteGroups } from '../data/siteindex';
 
 const clinicalExamples = [
@@ -137,6 +138,12 @@ const indexCount = siteGroups().reduce((n, group) => n + group.pages.length, 0);
             </a>
           </li>
         ))}
+        <li>
+          <a class="grid items-baseline gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-5" href="/structures#receptor-structures">
+            <span class="font-serif text-xl leading-snug text-[var(--text)]">How do peptides fit into receptor pockets?</span>
+            <span class="text-sm">Structural atlas · {evidence.length} structures</span>
+          </a>
+        </li>
       </ul>
     </section>
 

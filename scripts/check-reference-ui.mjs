@@ -161,6 +161,25 @@ try {
   await open('/structures?pair=mc2r,unknown&site=his264#structure-explorer');
   await page.locator('.model small').filter({ hasText: '7F4D' }).waitFor();
   assert.equal(await page.locator('[data-module="structures"] .position').inputValue(), '');
+  await open('/');
+  assert.ok(await page.locator('.routes a[href="/structures#receptor-structures"]').isVisible());
+  await open('/directory?q=7f55#page-search');
+  await page.locator('ul[data-index-group="Results"] a[href="/structures?q=7F55#receptor-structures"]').click();
+  await page.locator('#structure-evidence input').waitFor();
+  assert.equal(await page.locator('.complex-row:visible').count(),1);
+  assert.match(await page.locator('.complex-row:visible').innerText(), /Bremelanotide/);
+  await open('/explorer?ligand=a-msh#ex-detail');
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),7);
+  await page.locator('#selection a[href^="/structures?q="]').click();
+  await page.locator('#structure-evidence input').waitFor();
+  assert.equal(await page.locator('.complex-row:visible').count(),3);
+  for (const [id,count] of [['MC1R',2],['MC2R',1],['MC3R',1],['MC4R',5],['MC5R',1]]) {
+    await open('/receptors/'+id.toLowerCase());
+    await page.locator('a[href="/structures?receptor='+id+'#receptor-structures"]').first().click();
+    await page.locator('#structure-evidence input').waitFor();
+    assert.equal(await page.locator('.complex-row:visible').count(),count);
+    assert.equal(await page.locator('#structure-evidence [name=receptor]').inputValue(),id);
+  }
   await open('/structures#receptor-structures');
   const atlas = page.locator('#structure-evidence');
   const queryAtlas = atlas.locator('input');
@@ -174,6 +193,10 @@ try {
   await atlas.locator('[name=method]').selectOption('X-ray');
   assert.equal(await matchesAtlas.count(), 0);
   await queryAtlas.fill('6w25');
+  await page.reload();
+  await queryAtlas.waitFor();
+  assert.equal(await queryAtlas.inputValue(), '6w25');
+  assert.equal(await atlas.locator('[name=method]').inputValue(), 'X-ray');
   assert.equal(await atlas.locator('[role=status]').innerText(), '1 structure · 1 paper');
   await atlas.locator('button').click();
   await queryAtlas.fill('34433901');

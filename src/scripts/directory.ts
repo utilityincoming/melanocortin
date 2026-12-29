@@ -51,7 +51,14 @@ function update() {
   clear.hidden = !input.value;
   examples.hidden = hits.length > 0;
   results.hidden = !hits.length;
-  results.replaceChildren(...hits.map(hit => hit.item.cloneNode(true)));
+  results.replaceChildren(...hits.map(hit => {
+    const item = hit.item.cloneNode(true) as HTMLElement;
+    const code = raw.toUpperCase().replace(/^PDB\s+/, '');
+    if (item.dataset.pdb?.split(' ').includes(code)) {
+      item.querySelector('a')!.href = '/structures?q=' + code + '#receptor-structures';
+    }
+    return item;
+  }));
   status.textContent = !raw ? '' : !hits.length ? 'No matching pages. Try a shorter term or clear the search.'
     : hits.length === 1 ? '1 matching page' : hits.length + ' matching pages';
   const url = new URL(location.href);

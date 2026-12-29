@@ -3,7 +3,7 @@ import { setToolQuery } from '../lib/tool-url';
 
 import type { Action } from '../data/ligands';
 interface Ligand {
-  id: string; name: string; kind: string; note: string; href?: string;
+  id: string; name: string; kind: string; note: string; href?: string; structured?: boolean;
   actions: Record<string, Action>;
 }
 interface RecLite { id: string; fn: string; tag: string; }
@@ -59,7 +59,8 @@ if (el) {
     detail.innerHTML = (peer ? '' : `<p class="mb-3">${esc(l.note)}</p>`) +
       `<table class="w-full table-fixed text-center"><caption class="sr-only">Activity by receptor</caption>
         <thead><tr><th scope="col" class="w-16">Target</th>${selected.map(entry => `<th scope="col">${profile(entry)}</th>`).join('')}</tr></thead>
-        <tbody>${rows.join('')}</tbody></table>`;
+        <tbody>${rows.join('')}</tbody></table>` +
+      selected.filter(l=>l.structured).map(l=>`<a class="quiet mt-2 block" href="/structures?q=${encodeURIComponent(l.name)}#receptor-structures">${esc(l.name)} structures</a>`).join('');
   }
 
   function selectReceptor(rid: string) {
