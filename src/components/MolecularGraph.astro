@@ -1,0 +1,151 @@
+---
+import { receptorIds } from '../data/ligands';
+import { bindingRows, sourceIds } from '../data/binding';
+import { evidence } from '../data/structure-evidence';
+import { variants } from '../data/variants';
+import { references } from '../data/references';
+
+const papers = new Map(references.filter(r => r.pmid).map(r => [r.pmid!, r]));
+const branches = receptorIds.map(id => {
+  const ligands = bindingRows.flatMap(row => {
+    const cell = row.cells[id];
+    return cell ? [{
+      label: row.name, href: '/binding-matrix#cell-' + row.id + '-' + id,
+      sources: sourceIds(cell).map(String),
+    }] : [];
+  });
+  const structures = evidence.filter(r => r.id === id).map(r => ({
+    label: r.pdb + ' · ' + r.ligand, href: r.record,
+    sources: r.paper.pmid ? [String(r.paper.pmid)] : [],
+  }));
+  const alleles = variants.filter(v => v.receptor === id).map(v => ({
+    label: v.variant, href: '/genetics#variant-' + v.id,
+    sources: v.sources.map(s => {
+      const pmid = /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/.exec(s.url)?.[1];
+      if (!pmid) throw Error('Review variant citation for ' + v.id);
+      return pmid;
+    }),
+  }));
+  return { id, groups: [
+    { name:'Ligand measurements', nodes:ligands },
+    { name:'PDB structures', nodes:structures },
+    { name:'Genetic variants', nodes:alleles },
+  ] };
+});
+const ids = [...new Set(branches.flatMap(b => b.groups.flatMap(g => g.nodes.flatMap(n => n.sources))))].sort();
+function citation(id:string) {
+  const paper = papers.get(id);
+  return paper ? paper.authors[0] + ' · ' + paper.year + ' · ' + id : 'PMID ' + id;
+}
+---
+<section id="knowledge-graph" aria-labelledby="graph-title">
+  <h2 id="graph-title">Molecular knowledge graph</h2>
+  <p>Follow a receptor to a measurement, structure or variant. Each record links to its sources. Choose a paper to trace its records across receptors.</p>
+  <div class="filters" hidden>
+    <label>Receptor
+      <select name="focus">
+        <option value="">All receptors</option>
+        {receptorIds.map(id => <option value={id}>{id}</option>)}
+      </select>
+    </label>
+    <label>Paper
+      <select name="paper">
+        <option value="">All records</option>
+        {ids.map(id => <option value={id}>{citation(id)}</option>)}
+      </select>
+    </label>
+    <button type="button">Reset</button>
+  </div>
+  <p class="count" role="status"></p>
+  {branches.map(({id, groups}) => (
+    <div class="tree" data-root={id}>
+      <h3><a href={'/receptors/' + id.toLowerCase()}>{id}</a></h3>
+      <div class="branches">
+        {groups.map(group => (
+          <div class="branch">
+            <h4>{group.name}</h4>
+            {!group.nodes.length && <p>No records in this collection.</p>}
+            {group.nodes.map(node => (
+              <div class="node" data-sources={node.sources.join(' ')}>
+                <a class="record" href={node.href}>{node.label}</a>
+                {node.sources.length === 0 && <small>No paper linked in the atlas</small>}
+                {node.sources.map(id => (
+                  <a class="source" title={papers.get(id)?.title}
+                    href={papers.has(id) ? '/literature/' + papers.get(id)!.key : 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/'}>
+                    {citation(id)}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+  <p class="note">Lines show how records are indexed. A shared paper can report different assays or species. Check the original measurements before comparing values.</p>
+</section>
+<script>
+  const graph = document.querySelector<HTMLElement>('#knowledge-graph')!;
+  const filters = graph.querySelector<HTMLElement>('.filters')!;
+  const [receptor, paper] = filters.querySelectorAll('select');
+  const url = new URL(location.href);
+  function restore(field: HTMLSelectElement, fallback: string) {
+    const value = url.searchParams.get(field.name);
+    field.value = Array.from(field.options).some(o => o.value === value) ? value! : fallback;
+  }
+  restore(paper, '');
+  restore(receptor, paper.value ? '' : 'MC4R');
+  function render(save = true) {
+    let total = 0;
+    for (const tree of graph.querySelectorAll<HTMLElement>('[data-root]')) {
+      let count = 0;
+      for (const branch of tree.querySelectorAll<HTMLElement>('.branch')) {
+        let matches = 0;
+        for (const node of branch.querySelectorAll<HTMLElement>('[data-sources]')) {
+          node.hidden = !!paper.value && !node.dataset.sources!.split(' ').includes(paper.value);
+          if (!node.hidden) matches++;
+        }
+        branch.hidden = !!paper.value && !matches;
+        count += matches;
+      }
+      tree.hidden = !count || (!!receptor.value && receptor.value !== tree.dataset.root);
+      if (!tree.hidden) total += count;
+    }
+    graph.querySelector('[role=status]')!.textContent = total
+      ? total + (total === 1 ? ' linked record' : ' linked records')
+      : 'No records for this selection. Choose all receptors or reset.';
+    if (save) {
+      url.searchParams.set('focus', receptor.value);
+      if (paper.value) url.searchParams.set('paper', paper.value);
+      else url.searchParams.delete('paper');
+      url.hash = graph.id;
+      history.replaceState(history.state, '', url);
+    }
+  }
+  receptor.onchange = () => render();
+  paper.onchange = () => { if (paper.value) receptor.value = ''; render(); };
+  filters.querySelector('button')!.onclick = () => { receptor.value = 'MC4R'; paper.value = ''; render(); };
+  render(false);
+  filters.hidden = false;
+</script>
+<style>
+  [hidden] { display:none !important; }
+  .filters { display:flex; flex-wrap:wrap; align-items:end; gap:.8rem; }
+  label { display:grid; gap:.35rem; flex:1 1 12rem; min-width:0; font-weight:600; }
+  select,button { min-width:0; max-width:100%; background:var(--surface); color:inherit; border:1px solid var(--ui-line); border-radius:.4rem; padding:.65rem; cursor:pointer; }
+  .tree { padding:1rem 0; }
+  h3 { margin:0 auto; width:max-content; background:var(--accent-soft); border:1px solid var(--accent-strong); border-radius:2rem; }
+  h3 a { display:block; padding:.5rem 1.4rem; }
+  .tree h3::after { content:''; display:block; position:absolute; left:50%; height:1.4rem; border-left:1px solid var(--accent-strong); }
+  .branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; margin-top:1.4rem; border-top:1px solid var(--accent-strong); }
+  .tree { position:relative; }
+  .branch { border-left:1px solid var(--border); padding-left:.9rem; min-width:0; }
+  h4 { margin:1rem 0; font-size:.95rem; color:var(--accent-strong); }
+  .node { position:relative; border:1px solid var(--border); border-radius:.5rem; padding:.55rem .7rem; margin-bottom:.65rem; overflow-wrap:anywhere; }
+  .node::before { content:''; position:absolute; width:.9rem; top:1.45rem; right:100%; border-top:1px solid var(--border); }
+  .node a,small { display:block; padding:.28rem 0; }
+  .record { font-weight:600; font-size:.94rem; }
+  .source,small,.note,.count { font-size:.84rem; }
+  .source { border-left:2px solid var(--border); padding-left:.55rem !important; }
+  .node:focus-within,.node:hover { border-color:var(--accent-strong); }
+</style>
