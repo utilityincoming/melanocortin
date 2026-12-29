@@ -16,6 +16,7 @@
   ],
   "headers": [
     {"source":"/structures/atlas.csv","headers":[{"key":"Content-Type","value":"text/csv; charset=utf-8"},{"key":"Content-Disposition","value":"attachment; filename=\"melanocortin-atlas.csv\""}]},
+    {"source":"/structures/contacts.csv","headers":[{"key":"Content-Type","value":"text/csv; charset=utf-8"},{"key":"Content-Disposition","value":"attachment; filename=\"melanocortin-contacts.csv\""}]},
     {"source":"/structures/atlas.json","headers":[{"key":"Content-Type","value":"application/json; charset=utf-8"},{"key":"Content-Disposition","value":"attachment; filename=\"melanocortin-atlas.json\""}]},
     {"source":"/structures/atlas.bib","headers":[{"key":"Content-Type","value":"application/x-bibtex; charset=utf-8"},{"key":"Content-Disposition","value":"attachment; filename=\"melanocortin-atlas.bib\""}]},
     {"source":"/structures/papers.bib","headers":[{"key":"Content-Type","value":"application/x-bibtex; charset=utf-8"},{"key":"Content-Disposition","value":"attachment; filename=\"melanocortin-papers.bib\""}]},

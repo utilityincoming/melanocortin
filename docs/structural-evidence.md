@@ -62,3 +62,11 @@ The static files under [/structures/](https://melanocortin.com/structures#atlas-
 - `local_3d` reports trace availability. `derived_snapshot_sha256` covers the monitor's combined derived snapshot, not the raw trace file. Release and revision dates belong to the archive.
 - `atlas.bib` cites each deposition by accession, release year and reviewed revision. `papers.bib` uses the literature exporter once per distinct primary PMID.
 - Current-result CSV and JSON follow the visible IDs and sorting at click time. The four static files remain complete regardless of filters.
+
+## Contact fingerprints
+
+[The heatmap](https://melanocortin.com/structures#contact-fingerprints) and [the CSV](https://melanocortin.com/structures/contacts.csv) share the 15-model fit. One row in the CSV is one PDB entry at one aligned MC4R position. The file always includes all receptors. Use `pdb_id` to join the atlas export and `mc4r_reference` to compare corresponding positions.
+
+The cutoff applies to unrounded non-hydrogen atom distances. The display bins use stored distances rounded to hundredths of an ångström. A false `within_4_angstrom` means no modeled partner within the cutoff. Both partner and distance are empty. These values do not estimate binding strength.
+
+Each cell links to the selected model and a second model of the same receptor. MC2R and MC5R use the unliganded companion. Only bound models enter the heatmap. Run `npm run build` to validate the 90 exported cells against the reviewed traces.

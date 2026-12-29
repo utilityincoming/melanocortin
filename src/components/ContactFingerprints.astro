@@ -1,0 +1,108 @@
+---
+import { fingerprints, positions } from '../data/contact-fingerprints';
+
+const receptors = [...new Set(fingerprints.map(r=>r.model.id))];
+const band = (distance?:number) => distance===undefined ? 'outside' :
+  distance<=3 ? 'near' : distance<=3.5 ? 'middle' : 'edge';
+const total = fingerprints.reduce((sum,row)=>sum+row.count,0);
+---
+<section id="conserved-pocket" aria-labelledby="contact-fingerprints">
+  <h3 id="contact-fingerprints">Receptor–ligand contact fingerprints</h3>
+  <p>Read across a row to see which pocket positions contact the peptide.
+    Column headings use MC4R numbering. Each cell shows the receptor’s own residue label,
+    the shortest distance in ångströms and the nearest peptide residue.</p>
+  <p id="ligand-contacts">Compare α-MSH at MC1R and MC5R. In the HIS 264 column,
+    MC1R HIS 260 is closest to TRP 9, while MC5R HIS 257 is closest to GLY 10.</p>
+  <div class="fingerprints">
+    <fieldset>
+      <legend>Show receptors</legend>
+      {['All',...receptors].map(id=>(
+        <label><input type="radio" name="fingerprint-receptor" value={id} checked={id==='All'} />{id}</label>
+      ))}
+    </fieldset>
+    <ul aria-label="Nearest distance in ångströms">
+      <li><i class="near"></i>≤3.00 Å</li>
+      <li><i class="middle"></i>3.01–3.50 Å</li>
+      <li><i class="edge"></i>3.51–4.00 Å</li>
+      <li>— Outside 4 Å</li>
+    </ul>
+    <p class="hint" id="fingerprint-help">Select a cell to mark that position in the 3D explorer.
+      The PDB links open the original records. Shorter distances alone cannot establish stronger binding.</p>
+    <a class="skip" href="#fingerprint-data">Skip contact table</a>
+    <div class="scroll" role="region" aria-label="Contact heatmap" aria-describedby="fingerprint-help" tabindex="0">
+      <table>
+        <caption>Nearest non-hydrogen atom distances in Å</caption>
+        <thead><tr>
+          <th scope="col">Complex</th>
+          {positions.map(label=><th scope="col">{label}</th>)}
+        </tr></thead>
+        <tbody>
+          {fingerprints.map(({model,peer,cells,count})=>(
+            <tr data-receptor={model.id} data-pdb={model.pdb}>
+              <th scope="row">
+                {model.id} · <a href={model.record}>{model.pdb}</a>
+                <span>{model.ligand}</span>
+                <small>{count}/{cells.length} contacts</small>
+              </th>
+              {cells.map(({label,partner,distance,href})=>{
+                const description = partner ? distance!.toFixed(2)+' Å to '+partner : 'outside 4 Å';
+                const detail = model.pdb+' '+label+', '+description+'. Compare with '+peer.pdb+' in 3D';
+                return (
+                  <td class={band(distance)}>
+                    <a href={href} aria-label={detail} title={detail}>
+                      <span>{label}</span>
+                      <b>{distance?.toFixed(2) ?? '—'}</b>
+                      {partner && <span>{partner}</span>}
+                    </a>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p id="fingerprint-data" tabindex="-1"><a href="/structures/contacts.csv" download="melanocortin-contacts.csv">Download all {fingerprints.length*positions.length} comparisons (CSV)</a>.
+    The full set includes {total} contacts within 4 Å. Outside the cutoff, distance and partner fields are blank.</p>
+</section>
+<style>
+  .fingerprints { font-size:.88rem; }
+  fieldset { display:flex; flex-wrap:wrap; gap:.4rem; border:0; min-width:0; padding:0; }
+  legend { font-weight:650; margin-bottom:.4rem; }
+  label { display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--ui-line); border-radius:.4rem; padding:.48rem .6rem; cursor:pointer; }
+  input { accent-color:var(--accent-strong); }
+  label:has(:checked) { border-color:var(--accent-strong); background:var(--accent-soft); font-weight:650; }
+  .fingerprints:has([value="MC1R"]:checked) tr[data-receptor]:not([data-receptor="MC1R"]),
+  .fingerprints:has([value="MC2R"]:checked) tr[data-receptor]:not([data-receptor="MC2R"]),
+  .fingerprints:has([value="MC3R"]:checked) tr[data-receptor]:not([data-receptor="MC3R"]),
+  .fingerprints:has([value="MC4R"]:checked) tr[data-receptor]:not([data-receptor="MC4R"]),
+  .fingerprints:has([value="MC5R"]:checked) tr[data-receptor]:not([data-receptor="MC5R"]) { display:none; }
+  ul { display:flex; flex-wrap:wrap; gap:.5rem 1rem; list-style:none; margin:1rem 0 .5rem; padding:0; font-variant-numeric:tabular-nums; }
+  li { display:flex; align-items:center; gap:.35rem; margin:0; }
+  i { width:1rem; height:1rem; border-radius:.2rem; }
+  .hint { font-size:.85rem; }
+  .skip:not(:focus),caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .scroll { overflow:auto; max-height: min(72vh,46rem); margin-block:1rem; scroll-padding:3rem 0 0 8.75rem; }
+  table { width:100%; border-collapse:separate; border-spacing:2px; font-size:.76rem; font-variant-numeric:tabular-nums; }
+  th { background:var(--surface); color:var(--text); font-weight:650; padding:.45rem .3rem; white-space:nowrap; }
+  thead th { position:sticky; top:0; z-index:2; text-align:center; }
+  tr th:first-child { position:sticky; left:0; z-index:1; text-align:left; }
+  thead tr th:first-child { z-index:3; }
+  th span,small { display:block; font-weight:400; }
+  small { font-size:.71rem; color:var(--text-muted); }
+  td { padding:0; min-width:4.45rem; text-align:center; border-radius:.25rem; color:var(--text); }
+  .near { background:light-dark(#185350,#a7e6da); color:light-dark(white,#102d2c); }
+  .middle { background:light-dark(#98d1c7,#34746d); color:light-dark(#123b39,white); }
+  .edge { background:light-dark(#daefeb,#234242); color:light-dark(#163f3a,#eefdfa); }
+  .outside { background:var(--accent-soft); }
+  td a { display:grid; grid-template-rows:1rem 1.35rem 1rem; align-items:center; padding:.35rem .15rem; color:inherit; text-decoration:none; line-height:1.1; }
+  td a:hover,td a:focus-visible { outline:2px solid currentColor; outline-offset:-3px; color:inherit; }
+  td b { font-size:.94rem; }
+  tr:focus-within th,tbody tr:hover th { box-shadow:inset 3px 0 var(--accent-strong); }
+  @media print {
+    fieldset,.skip,.hint { display:none; }
+    .scroll { overflow:visible; max-height:none; }
+    tr { break-inside:avoid; }
+  }
+</style>

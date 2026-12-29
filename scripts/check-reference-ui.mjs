@@ -293,6 +293,16 @@ try {
       assert.equal(await view.locator('.peptide select').inputValue(),label);
     }
   }
+  await open('/structures#contact-fingerprints');
+  const contacts = page.locator('.fingerprints');
+  for (const [id,total] of [['MC1R',3],['MC2R',1],['MC3R',5],['MC4R',5],['MC5R',1],['All',15]]) {
+    await contacts.getByLabel(id,{exact:true}).check();
+    assert.equal(await contacts.locator('tbody tr:visible').count(),total);
+  }
+  assert.ok(await contacts.evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await contacts.locator('[data-pdb="6W25"] a[href*="site=phe261"]').click();
+  await page.locator('.model').first().locator('.marker').filter({hasText:'PHE 261 · within 4 Å of 4J2 4'}).waitFor();
+  await page.locator('.model').last().locator('.marker').filter({hasText:'PHE 261 · outside'}).waitFor();
   await open('/structures?pair=7f55,6w25&motif=2#structure-explorer');
   const corePicker = page.locator('.motif');
   const peptideMarkers = page.locator('.model .marker');
@@ -313,8 +323,10 @@ try {
   assert.match(await model.locator('.marker').innerText(), /PHE 45 · within/);
   assert.match(await models.last().locator('.marker').innerText(), /PHE 43 · outside/);
   await model.getByText('Reset', { exact: true }).click();
-  assert.equal(await page.locator('.matrix tbody td strong').count(), 59);
-  assert.match(await page.locator('.matrix tbody tr').nth(2).locator('td').nth(3).innerText(), /DPN 5/);
+  const heatmap = page.locator('.fingerprints');
+  assert.equal(await heatmap.locator('tbody td').count(),90);
+  assert.equal(await heatmap.locator('tbody td:not(.outside)').count(),59);
+  assert.match(await heatmap.locator('[data-pdb="7PIU"] td').nth(2).innerText(), /DPN 5/);
   const peer = models.last().locator('canvas');
   const originalPeer = await peer.evaluate(el => el.toDataURL());
   for (const id of ['7F4D','8GY7','8IOC','7PIU','8INR','7F4F','7F54','7F55','7F53','6W25','8W8W','8W8X','8W8Y','7F4I','8KIG']) {
@@ -1098,6 +1110,10 @@ try {
   await plain.goto(new URL('/structures#pharmacophore', base).href);
   assert.equal(await plain.locator('.fits > div').count(),5);
   assert.equal(await plain.locator('.fits a[href*="rcsb.org/structure/"]').count(),10);
+  assert.equal(await plain.locator('.fingerprints tbody tr').count(),15);
+  assert.equal(await plain.locator('.fingerprints tbody th a[href*="rcsb.org/structure/"]').count(),15);
+  await plain.locator('.fingerprints input[value="MC3R"]').check();
+  assert.equal(await plain.locator('.fingerprints tbody tr:visible').count(),5);
   assert.equal(await plain.locator('.core tbody td').count(), 60);
   assert.equal(await plain.locator('.core tbody td').filter({hasText:'4J2 4'}).count(), 3);
   await plain.goto(new URL('/structures#calcium-explorer', base).href);
