@@ -1113,7 +1113,9 @@ try {
   await molecular.locator('.filters').waitFor();
   assert.equal(await molecular.locator('[data-root]:visible').getAttribute('data-root'), 'MC4R');
   await molecular.locator('[name=paper]').selectOption('34453129');
-  assert.equal(await molecular.locator('[data-root=MC1R] a[href*="rcsb.org"]:visible').count(), 2);
+  const graphPDBs = molecular.locator('[data-root=MC1R] a[href*="rcsb.org"]:visible');
+  assert.deepEqual(await graphPDBs.evaluateAll(links => links.map(a => a.href.split('/').pop()).sort()),
+    ['7F4D', '7F4F', '7F4H', '7F4I']);
   await page.reload();
   await molecular.locator('.filters').waitFor();
   assert.equal(await molecular.locator('[name=paper]').inputValue(), '34453129');
