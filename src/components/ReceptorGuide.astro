@@ -1,4 +1,5 @@
 ---
+import { evidence } from '../data/structure-evidence';
 import type { Receptor } from '../data/receptors';
 import ReceptorFamily from './ReceptorFamily.astro';
 import ReceptorFacts from './ReceptorFacts.astro';
@@ -32,6 +33,7 @@ const guides: Record<string, { peer: string; questions: [string, string][] }> = 
     ['What evidence links MC5R to metabolism?', '#section-fuel-at-the-periphery'],
   ] },
 };
+const structures = evidence.filter(model=>model.id===receptor.id);
 const { peer, questions } = guides[receptor.slug];
 ---
 <ReceptorFamily current={receptor.slug} />
@@ -47,6 +49,7 @@ const { peer, questions } = guides[receptor.slug];
   <a href={`/receptors#map-${receptor.slug}`}>{receptor.id} on the pathway map</a>
   <a href={`/selectivity/receptor/${receptor.slug}`}>Selectivity data</a>
   <a href={`/literature/view/${receptor.slug}#timeline`}>{receptor.id} research timeline</a>
+  {structures.length > 0 && <a href={`/structures?receptor=${receptor.id}#receptor-structures`}>{receptor.id} · {structures.length} {structures.length===1?'structure':'structures'}</a>}
   <a href="#sources">Sources</a>
 </div>
 <style>

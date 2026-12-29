@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WebAppLd from '../components/WebAppLd.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import Byline from '../components/Byline.astro';
+import { evidence } from '../data/structure-evidence';
 import { receptors } from '../data/receptors';
 import {
   ligands,
@@ -20,8 +21,9 @@ const receptorsLite = receptorIds.map((id) => {
   return { id, fn: r.function, tag: receptorTag[id] };
 });
 
+const bound = [...new Set(evidence.map(r=>r.ligand))];
 const data = {
-  ligands,
+  ligands: ligands.map(l => ({ ...l, structured: bound.includes(l.name) || undefined })),
   receptors: receptorsLite,
   actionLabel: ACTION_LABEL,
 };
@@ -146,6 +148,13 @@ const data = {
       </div>
     </div>
 
+    <nav class="my-6 border-y border-[var(--border)] py-4" aria-label="Structures by compound">
+      <h2 class="font-serif text-xl"><a class="quiet" href="/structures#receptor-structures">Receptor structures by compound</a></h2>
+      <p class="mt-2 text-sm">Choose a ligand to see its experimental structures and primary papers.</p>
+      <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+        {bound.map(name=><a class="quiet inline-block py-2" href={'/structures?q='+encodeURIComponent(name)+'#receptor-structures'}>{name}</a>)}
+      </div>
+    </nav>
     <details class="my-6">
       <summary>All compound and receptor notes</summary>
       <dl>
