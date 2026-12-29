@@ -169,7 +169,8 @@ try {
   assert.equal(await page.locator('.complex-row:visible').count(),1);
   assert.match(await page.locator('.complex-row:visible').innerText(), /Bremelanotide/);
   await open('/explorer?ligand=a-msh#ex-detail');
-  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),8);
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),9);
+  assert.equal(await page.locator('[aria-label="Structures by compound"] div a[href="/structures?q=CRN04894#receptor-structures"]').count(),1);
   await page.locator('#selection a[href^="/structures?q="]').click();
   await page.locator('#structure-evidence input').waitFor();
   assert.equal(await page.locator('.complex-row:visible').count(),4);
