@@ -221,3 +221,40 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   select.onchange = load;
   void load();
 }
+
+// Keep the complete server-rendered atlas available without scripting.
+const dashboard = document.querySelector<HTMLElement>('#structure-evidence')!;
+const tools = dashboard.querySelector<HTMLElement>('.tools')!;
+const search = tools.querySelector('input')!;
+const [receptor, method, order] = tools.querySelectorAll('select');
+const list = dashboard.querySelector('.complex-list')!;
+const records = Array.from(list.querySelectorAll<HTMLElement>('.complex-row'));
+const normalize = (value:string)=>value.toLowerCase().replace(/[-–]/g,' ').trim();
+function filterEvidence() {
+  const terms = normalize(search.value).split(/\s+/);
+  const papers = new Set<string>();
+  let total = 0;
+  const rows = records.slice();
+  if (order.value === 'resolution') rows.sort((a,b)=>Number(a.dataset.resolution)-Number(b.dataset.resolution));
+  if (order.value === 'year') rows.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
+  for (const row of rows) {
+    const data = row.dataset;
+    const text = normalize(data.search!);
+    row.hidden = !!((receptor.value && data.receptor !== receptor.value) ||
+      (method.value && data.method !== method.value) || !terms.every(term=>text.includes(term)));
+    if (!row.hidden) { total++; papers.add(data.pmid!); }
+  }
+  list.replaceChildren(...rows);
+  tools.querySelector('[role="status"]')!.textContent = total
+    ? total + (total===1?' structure':' structures') + ' · ' + papers.size + (papers.size===1?' paper':' papers')
+    : 'No matches. Try a different term or clear filters.';
+}
+tools.oninput = filterEvidence;
+tools.querySelector('button')!.onclick = () => {
+  search.value = receptor.value = method.value = '';
+  order.value = 'atlas';
+  filterEvidence();
+  search.focus();
+};
+filterEvidence();
+tools.hidden = false;
