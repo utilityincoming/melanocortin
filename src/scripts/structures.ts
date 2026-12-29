@@ -18,6 +18,7 @@ position.onchange = () => {
 root.hidden = false;
 for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
   const select = panel.querySelector('select')!;
+  const residue = panel.querySelector<HTMLSelectElement>('.peptide select')!;
   const canvas = panel.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const status = panel.querySelector('small')!;
@@ -50,7 +51,9 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       chain.forEach((p,i) => {
         const a = project(p), prev = chain[i-1];
         const color = peptide ? '#ce652a' : ink;
-        const chosen = p === selected || (peptide && p[3] === selected?.[4]);
+        const chosen = residue.value
+          ? (peptide ? p[3] : p[4]) === residue.value
+          : p === selected || (peptide && p[3] === selected?.[4]);
         if (prev && Math.hypot(p[0]-prev[0],p[1]-prev[1],p[2]-prev[2]) < 4.5) {
           const b = project(prev);
           marks.push({ z:(a.depth+b.depth)/2, paint() {
@@ -76,20 +79,41 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
 
   function update() {
     zoom.setAttribute('aria-pressed', String(pocket));
-    for (const button of list.querySelectorAll('button'))
+    for (const button of list.querySelectorAll('button')) {
+      button.closest('li')!.hidden = !!residue.value && button.dataset.partner !== residue.value;
       button.setAttribute('aria-pressed',String(button.dataset.key === selected?.[3]));
+    }
     draw();
   }
   panels.push(clear => {
-    if (clear) selected = undefined;
+    if (clear) { selected = undefined; residue.value = ''; }
+    details.hidden = !model;
     marker.textContent = '';
-    if (model && position.value) {
+    if (model && residue.value) {
+      const hits = model.receptor.filter(p=>p[4] === residue.value);
+      marker.textContent = residue.value + (hits.length
+        ? ' · ' + hits.map(p=>p[3]).join(', ')
+        : ' · No nearest-partner assignments within 4 Å');
+      details.hidden = !hits.length;
+    } else if (model && position.value) {
       const label = fit.byId[model.id].labels[Number(position.value)];
       selected = model.receptor.find(p=>p[3] === label);
-      marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] : ' · outside 4 Å');
+      marker.textContent = label + (selected?.[4] ? ' · within 4 Å of ' + selected[4] + ' (' + selected[5]!.toFixed(1) + ' Å)' : ' · outside 4 Å');
     }
     update();
   });
+  residue.onchange = () => {
+    if (position.value) {
+      const value = residue.value;
+      position.value = '';
+      refresh(true);
+      residue.value = value;
+    }
+    selected = undefined;
+    if (residue.value) pocket = true;
+    list.scrollTop = 0;
+    refresh();
+  };
   reset.onclick = () => {
     yaw = pitch = 0; pocket = false; position.value = ''; refresh(true);
   };
@@ -122,6 +146,8 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
     model = undefined; selected = undefined; marker.textContent = ''; draw();
     details.open = false; details.hidden = true;
     list.replaceChildren();
+    residue.disabled = true;
+    residue.replaceChildren(new Option('All residues',''));
     status.textContent = 'Loading coordinates…';
     try {
       const response = await fetch('/structures-data/' + id + '.json');
@@ -135,16 +161,23 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
       }
       model = data;
       const contacts = data.receptor.filter(p => p[4]).sort((a,b) => a[5]! - b[5]!);
+      for (const p of data.ligand) {
+        const count = contacts.filter(q=>q[4] === p[3]).length;
+        residue.add(new Option(p[3] + ' · ' + count, p[3]));
+      }
+      residue.disabled = false;
       for (const point of contacts) {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.key = point[3];
+        button.dataset.partner = point[4]!;
         button.textContent = point[3] + ' ↔ ' + point[4] + ' · ' + point[5]!.toFixed(1) + ' Å';
         button.onclick = () => {
           const next = selected === point ? undefined : point;
-          position.value = '';
-          pocket = true; refresh(true);
-          selected = next; update();
+          if (position.value) { position.value = ''; refresh(true); }
+          residue.value = '';
+          pocket = true;
+          selected = next; refresh();
         };
         const item = document.createElement('li');
         item.append(button); list.append(item);
