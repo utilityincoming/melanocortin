@@ -33,11 +33,11 @@ export async function entry(id) {
   assert.match(date,/^\d{4}-\d{2}-\d{2}$/);
   assert.ok(Number.isInteger(info.major_revision) && Number.isInteger(info.minor_revision));
   assert.ok(Number.isFinite(data.rcsb_entry_info.resolution_combined[0]));
-  assert.ok(data.rcsb_primary_citation.pdbx_database_id_PubMed);
+  const pmid = data.rcsb_primary_citation?.pdbx_database_id_PubMed;
   return { revision:date, version:info.major_revision+'.'+info.minor_revision,
     released:info.initial_release_date.slice(0,10), method:data.exptl[0].method,
     resolution:data.rcsb_entry_info.resolution_combined[0],
-    pmid:String(data.rcsb_primary_citation.pdbx_database_id_PubMed) };
+    pmid:pmid ? String(pmid) : null };
 }
 
 export async function discover(accession) {
@@ -68,6 +68,7 @@ export async function monitor(baseline, api) {
           changes.push(id+' '+key+' changed from '+expected[key]+' to '+current[key]);
       }
     });
+    if (expected.hash===null) continue;
     await check(id+' coordinates',async()=>{
       const hash = digest(await api.coordinates(id));
       if (hash!==expected.hash) changes.push(id+' derived coordinates changed. New SHA-256 '+hash);

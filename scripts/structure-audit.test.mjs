@@ -28,3 +28,13 @@ test('a service failure never becomes removal or suppresses other checks',async(
   assert.equal(result.changes.length,1);
   assert.match(result.changes[0],/coordinates/);
 });
+
+test('an archive-only entry can gain a PMID without a local trace',async()=>{
+  const expected = {...record,pmid:null,hash:null};
+  const archive = {entries:{EFGH:expected},discovery:{}};
+  const metadata = {entry:async()=>expected};
+  assert.deepEqual(await monitor(archive,metadata),{changes:[],errors:[]});
+  const result = await monitor(archive,{entry:api.entry});
+  assert.deepEqual(result.errors,[]);
+  assert.deepEqual(result.changes,['EFGH pmid changed from null to 12345']);
+});
