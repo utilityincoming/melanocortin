@@ -1189,6 +1189,10 @@ try {
   await plain.goto(new URL('/glossary#message-address', base).href);
   await plain.locator('#message-address .record').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#term-search input').isVisible(), false);
+  await plain.goto(new URL('/research', base).href);
+  assert.equal(await plain.locator('article tbody tr').count(), 5);
+  assert.equal(await plain.locator('article a[download]').count(), 7);
+  assert.equal(await plain.locator('article tbody a[href*="receptor=MC4R"]').count(), 2);
   await plain.goto(new URL('/directory#section-the-peptides', base).href);
   await plain.locator('#section-the-peptides a[href="/acth"]').waitFor({ state: 'visible' });
   assert.equal(await plain.locator('#page-search input').isVisible(), false);

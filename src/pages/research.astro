@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Byline from '../components/Byline.astro';
+import KeyTakeaways from '../components/KeyTakeaways.astro';
+import { receptorIds } from '../data/ligands';
+import { evidence, explorerModels } from '../data/structure-evidence';
+import { bindingRows } from '../data/binding';
+import { references } from '../data/references';
+
+const coverage = receptorIds.map(id => ({
+  id,
+  structures: evidence.filter(row => row.id === id).length,
+  ligands: bindingRows.filter(row => row.cells[id]).length,
+  records: references.filter(row => row.receptors?.includes(id)).length,
+}));
+const files = [
+  ['Structure metadata', '/structures/atlas.csv', 'CSV'],
+  ['Structure metadata', '/structures/atlas.json', 'JSON'],
+  ['PDB citations', '/structures/atlas.bib', 'BibTeX'],
+  ['Structure papers', '/structures/papers.bib', 'BibTeX'],
+  ['Receptor contacts', '/structures/contacts.csv', 'CSV'],
+  ['Literature records', '/literature/library.csv', 'CSV'],
+  ['Literature citations', '/literature/library.bib', 'BibTeX'],
+];
+const title = 'Scientific research dashboard';
+---
+<BaseLayout title={title} headline={title} pageType="article"
+  description="Browse melanocortin receptor structures, ligand binding data and literature by receptor. Download the atlas, contact fingerprints and citations.">
+  <article class="mx-auto max-w-4xl px-6 py-14">
+    <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">Research tools · MC1R–MC5R</p>
+    <h1 class="mt-3 font-serif text-4xl leading-tight font-semibold">{title}</h1>
+    <p class="page-lede">Choose a receptor to browse its structures, compare ligands or read the underlying studies.</p>
+    <Byline title={title} updated="2026" visualization />
+    <nav aria-label="Research sections">
+      <a href="#coverage">By receptor</a>
+      <a href="#questions">By question</a>
+      <a href="#downloads">Downloads</a>
+    </nav>
+    <h2 id="coverage">Evidence by receptor</h2>
+    <p>Each column counts a different kind of record. Ligands have at least one entry in the binding matrix for that receptor. A literature record can appear under several receptors.</p>
+    <table>
+      <caption class="sr-only">Open the records behind each count</caption>
+      <thead><tr><th scope="col">Receptor</th><th scope="col">PDB entries</th><th scope="col">Ligands</th><th scope="col">Literature</th></tr></thead>
+      <tbody>
+        {coverage.map(({ id, structures, ligands, records }) => (
+          <tr>
+            <th scope="row"><a href={'/receptors/' + id.toLowerCase()}>{id}</a></th>
+            <td><a href={'/structures?receptor=' + id + '#receptor-structures'}>{structures}<span class="sr-only"> {id} structures</span></a></td>
+            <td><a href={'/selectivity/receptor/' + id.toLowerCase()}>{ligands}<span class="sr-only"> {id} ligands</span></a></td>
+            <td><a href={'/literature?receptor=' + id + '#lit-results'}>{records}<span class="sr-only"> {id} literature records</span></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h2 id="questions">Research questions</h2>
+    <div class="topics">
+      <section>
+        <h3>What changes between structures?</h3>
+        <p>Browse <a href="/structures#receptor-structures">{evidence.length} PDB entries</a> or compare two of the {explorerModels.length} models in the <a href="/structures#structure-explorer">3D explorer</a>.</p>
+        <a href="/structures#contact-fingerprints">Inspect contact fingerprints</a>
+      </section>
+      <section>
+        <h3>Which assays can I compare?</h3>
+        <p>Check the species and assay in the <a href="/binding-matrix">binding matrix</a> before comparing <a href="/selectivity">selectivity</a>.</p>
+        <a href="/selectivity/structures">Compare binding and structural coverage</a>
+      </section>
+      <section>
+        <h3>What was measured for a variant?</h3>
+        <p>Read the cell studies and human associations for each allele. Check which findings apply to the variant of interest.</p>
+        <a href="/genetics">Explore receptor variants</a>
+      </section>
+      <section>
+        <h3>Where is the source?</h3>
+        <p>Search <a href="/literature">{references.length} literature records</a> by topic and year or follow the <a href="/literature/timeline">research timeline</a>.</p>
+        <a href="/literature/evidence-gaps">Review gaps in the literature</a>
+      </section>
+    </div>
+    <h2 id="downloads">Data and citations</h2>
+    <div class="files">
+      {files.map(([label, href, format]) => <a href={href} download>{label} <strong>{format}</strong></a>)}
+    </div>
+    <KeyTakeaways items={[
+      ['/structures#atlas-downloads', 'The atlas offers separate citations for PDB entries and their primary papers.'],
+      ['/selectivity', 'Use matched human Kᵢ panels for fold comparisons.'],
+      ['/genetics', 'A cell assay cannot tell you how often a trait appears in carriers.'],
+    ]} />
+  </article>
+</BaseLayout>
+<style>
+  nav { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; }
+  nav a, .files a { padding-block:.65rem; }
+  table { width:100%; table-layout:fixed; font-size:clamp(.8rem,3vw,1rem); font-variant-numeric:tabular-nums; }
+  th, td { text-align:center; padding:.3rem 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+  th:first-child { text-align:left; }
+  table a { display:block; padding:.65rem 0; }
+  .topics, .files { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:0 2rem; }
+  section, .files a { border-top:1px solid var(--border); }
+  section { padding-block:1.25rem; }
+  section h3 { margin-top:0; }
+  .files a { display:flex; justify-content:space-between; gap:1rem; }
+</style>
