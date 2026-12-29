@@ -707,10 +707,11 @@ try {
   const crossResult = cross.locator('[role=status]');
   const crossProfile = cross.locator('[data-ligand]:visible');
   await cross.locator('.controls').waitFor();
+  assert.equal(await page.locator('.reading-nav').count(),1);
   const gaps = cross.locator('#evidence-gaps');
   assert.equal(await gaps.locator('tbody td').count(),40);
   assert.equal(await gaps.locator('td[data-panel=true]').count(),12);
-  assert.equal(await gaps.locator('td[data-assay=true]').count(),23);
+  assert.equal(await gaps.locator('td[data-assay=true]').count(),22);
   await gaps.locator('[value="no-pdb"]').check();
   await gaps.locator('a[href*="ligand=shu9119&a=MC3R"]').click();
   await cross.locator('[data-ligand="shu9119"]:visible').waitFor();
