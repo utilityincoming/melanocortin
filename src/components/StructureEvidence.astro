@@ -1,5 +1,7 @@
 ---
+import provenance from '../data/structure-provenance.json';
 import { evidence } from '../data/structure-evidence';
+const versions: Record<string, {version:string; revision:string}> = provenance.entries;
 const unique = (items:string[])=>[...new Set(items)];
 ---
 <div id="structure-evidence">
@@ -31,6 +33,12 @@ const unique = (items:string[])=>[...new Set(items)];
       <button type="button">Clear filters</button>
     </div>
   </div>
+  <details class="provenance">
+    <summary>What do the version and date mean?</summary>
+    <p>Each PDB ID lists the archive version and revision date used to verify the local coordinates.
+      Publication years refer to journal issues. A revision may affect metadata alone.
+      The atlas covers selected structures, and new entries require review.</p>
+  </details>
   <div class="complex-list">
     {evidence.map(r=>(
       <div class="complex-row" data-search={r.search} data-receptor={r.id} data-method={r.method}
@@ -42,6 +50,7 @@ const unique = (items:string[])=>[...new Set(items)];
         <div>{r.method}<span>{r.resolution} Å</span></div>
         <div>
           <a href={r.record}>PDB {r.pdb}</a>
+          <span class="revision">v{versions[r.pdb].version} · {versions[r.pdb].revision}</span>
           <span><a href={r.viewer} aria-label={'View '+r.pdb+' in 3D at RCSB'}>View in 3D ↗</a></span>
         </div>
         <div>
@@ -53,6 +62,9 @@ const unique = (items:string[])=>[...new Set(items)];
   </div>
 </div>
 <style>
+  .provenance { margin:.85rem 0; font-size:.86rem; }
+  .provenance summary { cursor:pointer; }
+  .complex-row span.revision { font-size:.78rem; }
   #structure-evidence { margin:1.4rem 0; font-size:.92rem; font-variant-numeric:tabular-nums; }
   .tools:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; padding:.9rem; background:var(--accent-soft); border-radius:.65rem; }
   label { font-size:.84rem; font-weight:600; min-width:0; }

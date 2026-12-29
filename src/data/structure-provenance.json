@@ -1,0 +1,138 @@
+{
+  "entries": {
+    "7F4D": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-09-08",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3,
+      "pmid": "34453129",
+      "hash": "0a7bd4bc50d93475c535c99eb1dcfde89db9652d779fd00967b3b1acbebd700e"
+    },
+    "8GY7": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2023-01-11",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.3,
+      "pmid": "36588120",
+      "hash": "ce8510e932c879cb33f1eb7c4d66f63e1ab3e3ebeb838361265aa6db9957326c"
+    },
+    "8IOC": {
+      "revision": "2024-11-06",
+      "version": "1.1",
+      "released": "2023-09-20",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.86,
+      "pmid": "37524700",
+      "hash": "f68dd190f816e9d84c75f3dc15d3ec01268243bdf580e487642f67af88d7c032"
+    },
+    "7PIU": {
+      "revision": "2024-11-13",
+      "version": "1.1",
+      "released": "2021-11-17",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.58,
+      "pmid": "34561620",
+      "hash": "260c4e01d4509a6e7a4b8e59e177349158b3a48953348122566e3d5c3abef480"
+    },
+    "8INR": {
+      "revision": "2024-10-23",
+      "version": "1.1",
+      "released": "2023-09-20",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.73,
+      "pmid": "37524700",
+      "hash": "4e439901f9b2b92fd5127d49f5756d5f49264d361403cb6d002c93ff151491c5"
+    },
+    "7F4F": {
+      "revision": "2025-06-25",
+      "version": "1.3",
+      "released": "2021-09-08",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 2.9,
+      "pmid": "34453129",
+      "hash": "d8adcb81532b4a2ea8f9bc59e277edebc5395a19529d1bab9d1a02433932eeca"
+    },
+    "7F54": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-11-03",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3,
+      "pmid": "34433901",
+      "hash": "ea5af363a0ecb032c41a953aa60473aa1f69a77cdc22fa89cfe6a59baba158a6"
+    },
+    "7F55": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-11-03",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3.1,
+      "pmid": "34433901",
+      "hash": "180b8b697a48cd694f1f05da7b7a68d528ca63898b97602b979c523e08b47039"
+    },
+    "7F53": {
+      "revision": "2025-07-02",
+      "version": "1.3",
+      "released": "2021-11-03",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution": 3,
+      "pmid": "34433901",
+      "hash": "979ba3c1f511423a7ace8bee12a93dd8de0af04f330800fcde1c184768bb8300"
+    },
+    "6W25": {
+      "revision": "2023-11-15",
+      "version": "2.2",
+      "released": "2020-04-29",
+      "method": "X-RAY DIFFRACTION",
+      "resolution": 2.75,
+      "pmid": "32327598",
+      "hash": "418b181714a347320589bbe148fb1401d3e6e3c734278a98a1fed902bc9636cb"
+    }
+  },
+  "discovery": {
+    "MC1R": [
+      "7F4D",
+      "7F4F",
+      "7F4H",
+      "7F4I",
+      "9K3P"
+    ],
+    "MC2R": [
+      "8GY7",
+      "9K3L",
+      "9ZJE"
+    ],
+    "MC3R": [
+      "8IOC",
+      "8KIG",
+      "8W8W",
+      "8W8X",
+      "8W8Y",
+      "9K3F"
+    ],
+    "MC4R": [
+      "21LT",
+      "40BF",
+      "40BG",
+      "6W25",
+      "7AUE",
+      "7F53",
+      "7F54",
+      "7F55",
+      "7F58",
+      "7PIU",
+      "7PIV",
+      "8QJ2",
+      "8WKY",
+      "8WKZ",
+      "9K3K"
+    ],
+    "MC5R": [
+      "8INR",
+      "8IOD",
+      "9K3H"
+    ]
+  }
+}

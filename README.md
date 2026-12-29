@@ -26,3 +26,7 @@ No dosing charts, cycle guides, vendor comparisons, reconstitution instructions,
 ## Editorial standards
 
 Every substantive claim is cited to primary literature or regulatory sources. Uncertainty is stated plainly. Pipeline status is dated and includes discontinued programs. Diagrams are original schematics drawn in code. Content is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code is MIT. See the [About page](https://melanocortin.com/about) for full standards.
+
+## Structural evidence
+
+See the [review procedure and initial discovery list](docs/structural-evidence.md) for offline snapshot checks, weekly RCSB monitoring and handling revisions.
