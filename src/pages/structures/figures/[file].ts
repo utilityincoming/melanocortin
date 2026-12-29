@@ -26,8 +26,8 @@ function caption(figure: Figure) {
     ].join('\n');
   });
   return [
-    'Melanocortin.com · Structural atlas · Figure ' + figure.label,
-    'https://melanocortin.com/structures#' + figure.id,
+    'Melanocortin.com · Figure ' + figure.label,
+    'https://melanocortin.com' + figure.page + '#' + figure.id,
     figure.caption,
     figure.source,
     'References',
@@ -45,9 +45,9 @@ function artwork(figure: Figure, credit: string) {
   // These components each contain a static wide SVG and a separate phone layout.
   // Fail closed if the printable drawing starts depending on template expressions.
   const source = readFileSync('src/components/fig/' + figure.component + '.astro', 'utf8');
-  const svg = source.match(/<svg\b[^>]*-wide"[^>]*viewBox="0 0 720 (\d+)"[^>]*>([\s\S]*?)<\/svg>/);
+  const svg = source.match(/<svg\b[^>]*-wide"[^>]*viewBox="0 0 (720|640) (\d+)"[^>]*>([\s\S]*?)<\/svg>/);
   const rules = source.match(/<style>([\s\S]*?)\/\* Phone layout/);
-  if (!svg || !rules || /[{}]|<script|<image|<foreignObject|\bhref=/i.test(svg[2]))
+  if (!svg || !rules || /[{}]|<script|<image|<foreignObject|\bhref=/i.test(svg[3]))
     throw Error('Review static export for ' + figure.component);
   const styles = rules[1].replace(/var\(--([\w-]+)\)/g, (_, key:string) => {
     if (!colors[key]) throw Error('Missing print color: ' + key);
@@ -55,10 +55,12 @@ function artwork(figure: Figure, credit: string) {
   });
   const labels = svg[0].match(/aria-labelledby="([\w -]+)"/)?.[1];
   if (!labels) throw Error('Missing accessible SVG title or description');
-  const height = Number(svg[1]);
+  const width = Number(svg[1]);
+  const height = Number(svg[2]);
+  const sheet = width + 48;
   const byline = 'Melanocortin.com · Figure ' + figure.label + ' · Schematic';
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 768 ${height+48}" width="1536" height="${2*(height+48)}" role="img" aria-labelledby="${labels}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 ${sheet} ${height+48}" width="${2*sheet}" height="${2*(height+48)}" role="img" aria-labelledby="${labels}">
   <metadata>${escapeXml(credit)}</metadata>
   <style>
     text { font-family:Arial,Helvetica,sans-serif; fill:#152b33; }
@@ -66,9 +68,9 @@ function artwork(figure: Figure, credit: string) {
     .figure-diagram-connector, .figure-diagram-arrowhead { fill:none; stroke:#124452; stroke-width:1.6; }
     ${styles}
   </style>
-  <rect x="-12" width="768" height="${height+48}" fill="white"/>
-  ${svg[2]}
-  <path d="M20 ${height}H724" stroke="#829598"/>
+  <rect x="-12" width="${sheet}" height="${height+48}" fill="white"/>
+  ${svg[3]}
+  <path d="M20 ${height}H${width+4}" stroke="#829598"/>
   <text x="20" y="${height+20}" font-size="11" font-weight="bold">${escapeXml(byline)}</text>
   <text x="20" y="${height+36}" font-size="10">PMID · ${figure.pmids.join(' · ')}</text>
 </svg>\n`;

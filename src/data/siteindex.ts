@@ -103,7 +103,7 @@ export const SITE_INDEX: IndexSection[] = [
   },
   {
     title: 'Data & tools',
-    pages: pick('research', 'compare', 'binding-matrix', 'selectivity', 'selectivity/structures', 'explorer', 'literature', 'literature/trials', 'literature/timeline', 'literature/evidence-gaps', 'literature/negative-trials', 'dose-curve', 'glossary'),
+    pages: pick('research', 'illustrations', 'compare', 'binding-matrix', 'selectivity', 'selectivity/structures', 'explorer', 'literature', 'literature/trials', 'literature/timeline', 'literature/evidence-gaps', 'literature/negative-trials', 'dose-curve', 'glossary'),
   },
   {
     title: 'About',

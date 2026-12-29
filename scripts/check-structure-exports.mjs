@@ -67,17 +67,23 @@ assert.equal(seen.size,90);
 assert.equal(hits,59);
 console.log('Verified 59 contacts and 31 outside-cutoff comparisons.');
 
-const page = read('index.html');
-for (const [slug, count] of [['receptor-fold',3], ['calcium-binding',5], ['activation-switch',2]]) {
+const library = readFileSync(root + '/illustrations/index.html','utf8');
+for (const [slug, count, route = 'structures'] of [
+  ['receptor-fold',3], ['calcium-binding',5], ['activation-switch',2],
+  ['agouti-expression',4,'asip'], ['salt-response',4,'gamma-msh'],
+]) {
+  const page = readFileSync(root + '/' + route + '/index.html','utf8');
+  for (const ext of ['svg','txt']) assert.ok(library.includes('/structures/figures/' + slug + '.' + ext));
   const svg = read('figures/' + slug + '.svg');
   const text = read('figures/' + slug + '.txt');
   assert.ok(page.includes('id="figure-' + slug + '"'));
   for (const ext of ['svg','txt']) assert.ok(page.includes('/structures/figures/' + slug + '.' + ext));
-  assert.ok(text.includes('https://melanocortin.com/structures#figure-' + slug));
+  assert.ok(text.includes('https://melanocortin.com/' + route + '#figure-' + slug));
   const pmids = [...text.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\//g)].map(m=>m[1]);
   assert.equal(new Set(pmids).size, count);
   for (const pmid of pmids) {
-    assert.ok(rows.some(row=>row.pmid===pmid));
+    if (route === 'structures') assert.ok(rows.some(row=>row.pmid===pmid));
+    else assert.ok(page.includes('pmid-' + pmid), 'Missing source ' + pmid);
     assert.ok(svg.includes(pmid));
   }
   assert.equal((svg.match(/<svg\b/g) || []).length, 1);
@@ -85,7 +91,7 @@ for (const [slug, count] of [['receptor-fold',3], ['calcium-binding',5], ['activ
   assert.match(svg, /<desc\b/);
   assert.doesNotMatch(svg, /var\(|@import|<script|<image|<foreignObject|\bhref=|-narrow/);
   const png = await sharp(Buffer.from(svg)).png().toBuffer({resolveWithObject:true});
-  assert.equal(png.info.width, 1536);
-  assert.ok(png.info.height > 900);
+  assert.equal(png.info.width, route === 'structures' ? 1536 : 1376);
+  assert.ok(png.info.height > (route === 'structures' ? 900 : 680));
 }
-console.log('Verified three standalone vector figures and their reference files.');
+console.log('Verified five standalone vector figures and their reference files.');

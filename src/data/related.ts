@@ -383,6 +383,11 @@ export const PAGES: Record<string, PageMeta> = {
     title: 'Cross-receptor selectivity explorer',
     blurb: 'Compare peptide contacts with binding measurements and see which receptors share a matched assay.',
   },
+  illustrations: {
+    href: '/illustrations',
+    title: 'Scientific illustration library',
+    blurb: 'Find diagrams by receptor, topic or paper and download vector artwork with cited captions.',
+  },
   research: {
     href: '/research',
     title: 'Scientific research dashboard',
@@ -424,7 +429,8 @@ export const RELATED: Record<string, string[]> = {
   'fearfully-and-wonderfully-made': ['why-melanocortins', 'receptors/mc1r', 'genetics', 'system', 'alpha-msh', 'effects'],
   receptors: ['system', 'alpha-msh', 'therapeutics', 'genetics', 'binding-matrix', 'structures', 'receptor-antibodies'],
   'binding-matrix': ['selectivity', 'explorer', 'receptors', 'alpha-msh', 'melanocortin-agonists', 'mc1r-selectivity', 'receptor-antibodies', 'receptors/mc5r'],
-  research: ['structures', 'selectivity', 'binding-matrix', 'genetics', 'literature'],
+  illustrations: ['research', 'structures', 'asip', 'gamma-msh'],
+  research: ['illustrations', 'structures', 'selectivity', 'binding-matrix', 'genetics', 'literature'],
   selectivity: ['research', 'binding-matrix', 'selectivity/structures', 'mc1r-selectivity', 'explorer', 'bremelanotide', 'receptors', 'melanocortin-agonists', 'receptor-antibodies'],
   'mc1r-selectivity': ['selectivity', 'melanocortin-agonists', 'binding-matrix', 'receptors/mc1r', 'melanotan', 'afamelanotide', 'receptor-antibodies'],
   'receptor-antibodies': ['mc1r-selectivity', 'binding-matrix', 'receptors', 'structures', 'selectivity', 'about'],

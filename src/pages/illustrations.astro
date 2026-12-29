@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Byline from '../components/Byline.astro';
+import KeyTakeaways from '../components/KeyTakeaways.astro';
+import { atlasFigures } from '../data/atlas-figures';
+import { referenceByKey } from '../data/references';
+
+const title = 'Scientific illustration library';
+const topics = {
+  ReceptorFold: ['Receptor structure','MC1R MC2R MC3R MC4R MC5R GPCR TM6'],
+  CalciumPocket: ['Receptor structure','MC1R MC4R Ca2+ HFRW α-MSH'],
+  ActivationSwitch: ['Receptor structure','MC4R TM6 Gs cAMP'],
+  BrakeInItsPlace: ['Rodent models','MC1R MC4R ASIP pigmentation feeding mouse'],
+  SaltLoop: ['Rodent models','MC3R γ-MSH salt blood pressure rat mouse'],
+};
+const figures = Object.entries(atlasFigures).map(([key, figure]) => {
+  const [topic, tags] = topics[key as keyof typeof topics];
+  const papers = figure.pmids.map(id => referenceByKey.get('pmid-' + id)!);
+  const terms = papers.map(p => [p.authors.join(' '), p.pmid, p.year, p.title].join(' ')).join(' ');
+  const file = '/structures/figures/' + figure.downloadSlug;
+  return { ...figure, file, topic, terms: tags + ' ' + terms, name: figure.label.split(' · ')[1] };
+});
+---
+<BaseLayout title={title} headline={title} pageType="article"
+  description="Browse melanocortin receptor diagrams and rodent models. Find figures by topic, receptor or PMID and download scalable SVG artwork with references.">
+  <article class="mx-auto max-w-5xl px-6 py-14">
+    <a href="/research" class="eyebrow">Research dashboard</a>
+    <h1 class="mt-3 font-serif text-4xl leading-tight font-semibold">{title}</h1>
+    <p class="page-lede">Explore receptor structure and animal studies. Each diagram comes with a scalable SVG and a text file containing the caption and references.</p>
+    <Byline title={title} updated="2026" visualization />
+    <div id="gallery">
+      <form hidden role="search" aria-label="Illustrations">
+        <label>Find a figure<input name="q" type="search" placeholder="Receptor, topic, author or PMID" /></label>
+        <label>Collection<select name="topic"><option value="">All collections</option>
+          {[...new Set(figures.map(f => f.topic))].map(topic => <option>{topic}</option>)}
+        </select></label>
+        <button type="reset">Reset</button>
+      </form>
+      <p role="status"></p>
+      <div class="cards">
+        {figures.map(f => (
+          <section data-topic={f.topic} data-terms={f.terms} aria-labelledby={f.id}>
+            <a class="preview" href={f.file + '.svg'} aria-label={'Enlarge ' + f.name}>
+              <img src={f.file + '.svg'} alt={f.name} width="720" height="476" />
+            </a>
+            <div class="copy">
+              <span class="eyebrow">{f.topic}</span>
+              <h2 id={f.id}><a href={f.page + '#' + f.id}>{f.name}</a></h2>
+              <p>{f.caption}</p>
+              <div class="actions">
+                <a download href={f.file + '.svg'} aria-label={'Download SVG · ' + f.name}>Download SVG</a>
+                <a download href={f.file + '.txt'} aria-label={'Caption and references · ' + f.name}>Caption and references</a>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+      <dialog aria-labelledby="preview-title">
+        <div class="viewer-bar"><strong id="preview-title"></strong><button type="button" aria-pressed="false">Zoom</button><button type="button">Close</button></div>
+        <div class="viewport" tabindex="0" role="region" aria-label="Scrollable illustration"><img alt="" /></div>
+      </dialog>
+    </div>
+    <KeyTakeaways items={[
+      ['/structures', 'Compare the receptor schematics with experimental structures in the atlas.'],
+      ['/asip', 'The ASIP diagram follows changes in hair pigment and feeding in mice.'],
+      ['/gamma-msh', 'The sodium balance diagram describes a proposed feedback loop in rodents.'],
+    ]} />
+  </article>
+</BaseLayout>
+<script>
+  const gallery = document.querySelector<HTMLElement>('#gallery')!;
+  const form = gallery.querySelector('form')!;
+  const query = form.querySelector('input')!;
+  const topic = form.querySelector('select')!;
+  const cards = [...gallery.querySelectorAll<HTMLElement>('[data-topic]')];
+  const normalize = (s:string) => s.toLowerCase().replaceAll('γ','gamma').replaceAll('α','alpha').replace(/[^a-z0-9]+/g,' ').trim();
+  const index = cards.map(card => normalize(card.dataset.terms + ' ' + card.textContent));
+  const params = new URLSearchParams(location.search);
+  query.value = params.get('q') || '';
+  topic.value = params.get('topic') || '';
+  if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+  function filter(save = true) {
+    const words = normalize(query.value).split(' ');
+    let count = 0;
+    cards.forEach((card,i) => {
+      card.hidden = (!!topic.value && topic.value !== card.dataset.topic) || !words.every(w => index[i].includes(w));
+      if (!card.hidden) count++;
+    });
+    gallery.querySelector('[role=status]')!.textContent = count ? count + ' of ' + cards.length + ' figures' : 'No matching figures. Try another term or reset the filters.';
+    if (save) {
+      const url = new URL(location.href);
+      for (const field of [query,topic]) {
+        if (field.value) url.searchParams.set(field.name,field.value);
+        else url.searchParams.delete(field.name);
+      }
+      history.replaceState(history.state,'',url);
+    }
+  }
+  form.hidden = false;
+  form.onsubmit = event => event.preventDefault();
+  query.oninput = topic.onchange = () => filter();
+  form.onreset = event => { event.preventDefault(); query.value = topic.value = ''; filter(); query.focus(); };
+  filter(false);
+
+  const dialog = gallery.querySelector('dialog')!;
+  const image = dialog.querySelector('img')!;
+  const [zoom, dismiss] = dialog.querySelectorAll('button');
+  function resize(large:boolean) {
+    zoom.setAttribute('aria-pressed',String(large));
+    image.classList.toggle('large',large);
+    image.parentElement!.scrollTo(0,0);
+  }
+  zoom.onclick = () => resize(!image.classList.contains('large'));
+  dismiss.onclick = () => dialog.close();
+  for (const link of gallery.querySelectorAll<HTMLAnchorElement>('.preview')) {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img')!.alt;
+      dialog.querySelector('strong')!.textContent = image.alt;
+      dialog.showModal();
+      resize(false);
+    };
+  }
+</script>
+<style>
+  .eyebrow { color:var(--accent-strong); font:600 .78rem/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+  form:not([hidden]), .viewer-bar, .actions { display:flex; flex-wrap:wrap; gap:.7rem; align-items:end; }
+  form { margin-top:2rem; }
+  label { display:grid; gap:.35rem; flex:1 1 12rem; min-width:0; font-weight:600; }
+  label:first-child { flex:2 1 19rem; }
+  input,select,button,.actions a { padding:.6rem .8rem; min-width:0; min-height:2.75rem; border:1px solid var(--ui-line); background:var(--surface); color:var(--text); border-radius:.45rem; font:500 .93rem/1.5 var(--font-sans); }
+  button,.actions a { cursor:pointer; }
+  [aria-pressed=true],.actions a:first-child { background:var(--accent-strong); color:var(--bg-elevated); }
+  [role=status] { margin:1rem 0; font-size:.92rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:1.5rem; }
+  section:not([hidden]) { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:.8rem; }
+  .preview { display:block; background:white; border-radius:.8rem .8rem 0 0; cursor:zoom-in; border-bottom:1px solid var(--border); }
+  .preview img { width:100%; aspect-ratio:1.55; height:auto; object-fit:contain; }
+  .copy { flex:1; display:flex; flex-direction:column; padding:clamp(.9rem,2vw,1.4rem); }
+  h2 { margin:.45rem 0; font:600 1.55rem/1.2 var(--font-serif); }
+  .copy p { margin:.3rem 0 1.25rem; }
+  .actions { margin-top:auto; }
+  dialog { position:fixed; margin:auto; width:min(96vw,78rem); max-height:94dvh; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:.7rem; padding:0; }
+  dialog::backdrop { background:#07151bd9; }
+  .viewer-bar { padding:.75rem; align-items:center; }
+  .viewer-bar strong { margin-right:auto; }
+  .viewport { overflow:auto; max-height:66dvh; background:white; }
+  .viewport img { width:100%; max-height:65dvh; object-fit:contain; }
+  .viewport .large { width: max(68rem,150%); max-width:none; max-height:none; }
+</style>
