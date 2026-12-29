@@ -14,6 +14,10 @@ import MC4RActivation from '../components/MC4RActivation.astro';
 import ActivationSwitch from '../components/fig/ActivationSwitch.astro';
 
 import StructureEvidence from '../components/StructureEvidence.astro';
+import { evidence, comparisonModels, explorerModels, occupancyPairs } from '../data/structure-evidence';
+
+const cryoCount = evidence.filter(model => model.method === 'Cryo-EM').length;
+const xrayCount = evidence.filter(model => model.method === 'X-ray').length;
 
 const faqs = [
   {
@@ -96,16 +100,16 @@ const faqs = [
     shows where a peptide sits. An assay measures how tightly it binds.
   </p>
 
-  <h2 id="receptor-structures">32 structures across five human receptors</h2>
-  <p>Explore 29 cryo-EM and three X-ray structures. Each record opens the full complex in the RCSB 3D viewer.
-    The <a href="#structure-explorer">3D explorer</a> includes 15 peptide-bound models and five{' '}
+  <h2 id="receptor-structures">{evidence.length} structures across five human receptors</h2>
+  <p>Explore {cryoCount} cryo-EM and {xrayCount} X-ray structures. Each record opens the full complex in the RCSB 3D viewer.
+    The <a href="#structure-explorer">3D explorer</a> includes {comparisonModels.length} peptide-bound models and {occupancyPairs.length}{' '}
     <a href="#unliganded">unliganded receptors</a>. The peptide set includes inactive MC4R with SHU9119 (6W25).<Cite n={1} />{' '}
     Resolution describes the individual experiment.<Cite n={3} /><Cite n={4} /><Cite n={5} /><Cite n={6} /><Cite n={7} /></p>
   <p>Start with <a href="/structures?receptor=MC3R&q=MSH#receptor-structures">α-, β- and γ-MSH at MC3R</a>,{' '}
     <a href="/structures?q=SHU9119#receptor-structures">SHU9119 across three receptors</a> or{' '}
     <a href="/structures?category=Unliganded#receptor-structures">unliganded complexes for all five receptors</a>.
     Unliganded describes ligand occupancy. It does not establish an inactive state.</p>
-  <p><a href="#contact-fingerprints">Jump to contact fingerprints</a> for the 15 peptide-bound models.</p>
+  <p><a href="#contact-fingerprints">Jump to contact fingerprints</a> for the {comparisonModels.length} peptide-bound models.</p>
   <StructureEvidence />
   <p>MC1R and MC5R both appear here with α-MSH. Compare their{' '}
     <a href="/receptors?pair=mc1r,mc5r#receptor-guide">signaling, assay records and evidence</a>{' '}
@@ -133,7 +137,7 @@ const faqs = [
   <p><a href="#calcium-explorer">Inspect the calcium site</a> across five MC4R complexes.</p>
 
   <p>Explore the <a href="#contact-fingerprints">receptor–ligand contact heatmap</a> or{' '}
-    <a href="#pharmacophore">compare the four peptide positions</a> across the 15 peptide-bound structures.</p>
+    <a href="#pharmacophore">compare the four peptide positions</a> across the {comparisonModels.length} peptide-bound structures.</p>
 
   <StructureExplorer />
 
@@ -292,10 +296,9 @@ const faqs = [
   <div class="aside-note not-prose">
     <p class="font-medium text-[var(--text)]">How we know this</p>
     <p class="mt-2 text-[var(--text)]">
-      The structures on this page come from cryo-electron microscopy and X-ray
-      crystallography, published in the peer-reviewed literature and deposited in
-      public structure databases. The atlas lists 32 complexes.
-      The local comparison tool uses ten of those models. The fold and switch cartoons are schematic. The interactive traces,
+      The atlas lists {evidence.length} complexes deposited in the Protein Data Bank.
+      When a record lists a primary PMID, the atlas links to the paper and its PubMed entry.
+      The local comparison tool uses {explorerModels.length} of those models. The fold and switch cartoons are schematic. The interactive traces,
       calcium projections and helix 6 overlay use deposited coordinates. See the <a href="/about">editorial standards</a>.
     </p>
   </div>

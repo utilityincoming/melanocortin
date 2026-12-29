@@ -139,6 +139,7 @@ for await (const { path, nodes } of pages('dist')) {
     if (attr(el, 'data-cited-by') !== undefined) citedLines.push({ path, el });
   }
 }
+const atlas = JSON.parse(readFileSync('dist/structures/atlas.json', 'utf8'));
 const snippets = new Set();
 for (const r of references) {
   const nodes = recordPages.get(r.key);
@@ -156,6 +157,16 @@ for (const r of references) {
     const id = r.url.match(/NCT\d{8}/)?.[0];
     if (!id || !description?.includes(id) || !work?.identifier?.some(i => i.value === id))
       fail(r.key + ': trial identifier missing from snippet or schema');
+  }
+  // The atlas export and the paper page must agree on every deposited structure.
+  const expectedLinks = atlas.filter(row => row.pmid && row.pmid === r.pmid).map(row => row.pdb_url);
+  const section = nodes.find(el => attr(el, 'aria-labelledby') === 'paper-structures');
+  if (Boolean(section) !== Boolean(expectedLinks.length)) fail(r.key + ': unexpected or missing structure list');
+  if (section) {
+    const links = descendants(section).filter(el => el.tagName === 'a').map(el => attr(el, 'href'));
+    expectedLinks.push('/structures?q=' + r.pmid + '#receptor-structures');
+    if (JSON.stringify(links.sort()) !== JSON.stringify(expectedLinks.sort()))
+      fail(r.key + ': structure links differ from the atlas');
   }
   const guide = sourceGuides.get(r.key);
   if (guide) {

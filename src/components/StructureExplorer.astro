@@ -34,7 +34,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     {pairs.map(({apo,href})=><a href={href}>{apo.id}</a>)}
   </nav>
   <p>Choose a receptor above to mark the same histidine in both views.{' '}
-  <a href="#unliganded">See the five fits</a>. Switch either complex to compare another pair.
+  <a href="#unliganded">See the {pairs.length} fits</a>. Switch either complex to compare another pair.
   Both views share the same orientation, center and scale. Rotate or zoom either one to move both.</p>
   <label>Compare the peptide core in both views
     <select class="motif">
@@ -80,7 +80,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   <p>Drag or use the arrow keys to rotate. Choose a peptide residue to see which receptor residues have it as their nearest partner within 4 Å. Open Nearest contacts to inspect individual pairs.</p>
 </div>
 <h3 id="unliganded">Unliganded receptor explorer</h3>
-<p>Each pair shows the same receptor with and without a bound peptide. The five{' '}
+<p>Each pair shows the same receptor with and without a bound peptide. The {pairs.length}{' '}
   <a href="/literature/pmid-40157361">unliganded structures from Feng and colleagues</a> include Gs.
   The viewer shows the receptor trace and omits Gs. Ligand absence alone cannot establish receptor inactivity.</p>
 <div class="fits">
@@ -100,7 +100,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   These are separate experiments. Differences can reflect the construct and modeling as well as ligand occupancy.</p>
 <h3 id="pharmacophore">Peptide pharmacophore explorer</h3>
 <p>The four positions line up even when the peptide numbering differs.
-  His, Arg and Trp occupy the same positions in all 15 peptide-bound models.
+  His, Arg and Trp occupy the same positions in all {entries.length} peptide-bound models.
   The second position contains phenylalanine (PHE),{' '}
   <a href="https://www.rcsb.org/ligand/DPN">D-phenylalanine (DPN)</a> or{' '}
   <a href="https://www.rcsb.org/ligand/4J2">D-2-naphthylalanine (4J2)</a>.</p>
@@ -111,7 +111,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
 <p>Each cell gives the deposited residue label and, below it, the number of receptor residues
   assigned to that peptide residue as their nearest partner within 4 Å.
   Counts depend on the model and do not measure binding strength.</p>
-<div class="core" role="region" aria-label="Peptide core across the 15 structures" tabindex="0">
+<div class="core" role="region" aria-label={`Peptide core across the ${entries.length} structures`} tabindex="0">
   <table>
     <caption>Four positions in the bound peptide</caption>
     <thead><tr><th scope="col">Complex</th>{['His','Variant','Arg','Trp'].map((label,i)=>
@@ -134,7 +134,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
     ({entries.map((r,i)=>r.pdb + ' ' + fit.rms[i].toFixed(2)).join(', ')}).
     The table includes positions within 3 Å of the reference alpha carbon in every fit
     and within the peptide contact cutoff in at least one model. This conservative filter
-    can miss sites near gaps. Conservation here refers only to these 15 structures.</p>
+    can miss sites near gaps. Conservation here refers only to these {entries.length} structures.</p>
   <p>6W25 is an engineered inactive MC4R crystal structure. Its larger whole-receptor deviation
     reflects a difference between models. The same 3 Å positional filter applies to its pocket.
     We keep only the MC4R portions of chain A (16–222 and 236–320), excluding the glycogen synthase
