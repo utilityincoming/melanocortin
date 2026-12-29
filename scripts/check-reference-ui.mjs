@@ -161,6 +161,22 @@ try {
   await open('/structures?pair=mc2r,unknown&site=his264#structure-explorer');
   await page.locator('.model small').filter({ hasText: '7F4D' }).waitFor();
   assert.equal(await page.locator('[data-module="structures"] .position').inputValue(), '');
+  await open('/structures#calcium-explorer');
+  const calcium = page.locator('.calcium');
+  const sitePanel = calcium.locator('section:visible');
+  assert.equal(await sitePanel.getAttribute('data-site-id'), '7F53');
+  await calcium.locator('[value="7F53"]').press('ArrowRight');
+  assert.equal(await sitePanel.getAttribute('data-site-id'), '7F54');
+  for (const [code,near,wide] of [['7F53',6,8],['7F54',6,6],['7F55',6,8],['7PIU',2,6],['6W25',6,7]]) {
+    await calcium.locator('[value="' + code + '"]').check();
+    assert.equal(await sitePanel.getAttribute('data-site-id'), code);
+    for (const [radius,count] of [[3,near],[4,wide]]) {
+      await calcium.locator('[value="' + radius + '"]').check();
+      assert.equal(await sitePanel.locator('tbody tr:visible').count(), count);
+      assert.equal(await sitePanel.locator('svg g:visible').count(), count);
+      assert.ok(await calcium.evaluate(el=>el.scrollWidth<=el.clientWidth));
+    }
+  }
   await open('/structures#mc4r-activation');
   const mechanics = page.locator('.activation');
   assert.ok(await mechanics.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -937,6 +953,10 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
+  await plain.goto(new URL('/structures#calcium-explorer', base).href);
+  await plain.locator('.calcium [value="7PIU"]').check();
+  await plain.locator('.calcium [value="4"]').check();
+  assert.equal(await plain.locator('.calcium section:visible tbody tr:visible').count(), 6);
   await plain.goto(new URL('/structures#mc4r-activation', base).href);
   await plain.locator('.activation [value=off]').check();
   assert.equal(await plain.locator('.activation .gs polyline').isVisible(), false);
