@@ -244,8 +244,11 @@ for (const panel of root.querySelectorAll<HTMLElement>('.model')) {
 // Keep the complete server-rendered atlas available without scripting.
 const dashboard = document.querySelector<HTMLElement>('#structure-evidence')!;
 const tools = dashboard.querySelector<HTMLElement>('.tools')!;
-const search = tools.querySelector('input')!;
-const [receptor, method, category, order] = tools.querySelectorAll('select');
+const search = tools.querySelector<HTMLInputElement>('[type=search]')!;
+const [all, ...choices] = tools.querySelectorAll<HTMLInputElement>('[name=receptor]');
+const current = () => choices.find(input => input.checked) ?? all;
+const filters = tools.querySelectorAll('select');
+const [method, category, order] = filters;
 const list = dashboard.querySelector('.complex-list')!;
 const records = Array.from(list.querySelectorAll<HTMLElement>('.complex-row'));
 const normalize = (value:string)=>value.toLowerCase().replace(/[-–]/g,' ').trim();
@@ -281,20 +284,32 @@ for (const button of selection.querySelectorAll('button')) {
 function filterEvidence() {
   const terms = normalize(search.value).split(/\s+/);
   const papers = new Set<string>();
-  let total = 0;
+  // Count matches before filtering by receptor, so other choices remain comparable.
+  const counts: Record<string, number> = {};
+  const receptor = current().value;
   const rows = records.slice();
-  if (order.value === 'resolution') rows.sort((a,b)=>Number(a.dataset.resolution)-Number(b.dataset.resolution));
-  if (order.value === 'year') rows.sort((a,b)=>Number(b.dataset.year)-Number(a.dataset.year));
+  visibleIds = [];
+  const key = order.value;
+  if (key !== 'atlas') {
+    const direction = key === 'year' ? -1 : 1;
+    rows.sort((a,b) => direction * (Number(a.dataset[key]) - Number(b.dataset[key])));
+  }
   for (const row of rows) {
     const data = row.dataset;
+    const id = data.receptor!;
     const text = normalize(data.search!);
-    row.hidden = !!((receptor.value && data.receptor !== receptor.value) ||
-      (category.value && data.category !== category.value) ||
-      (method.value && data.method !== method.value) || !terms.every(term=>text.includes(term)));
-    if (!row.hidden) { total++; if (data.pmid) papers.add(data.pmid); }
+    const match = (!category.value || category.value === data.category) &&
+      (!method.value || method.value === data.method) && terms.every(term => text.includes(term));
+    if (match) counts[id] = (counts[id] || 0) + 1;
+    row.hidden = !match || (receptor !== '' && receptor !== id);
+    if (!row.hidden) {
+      visibleIds.push(data.pdb!);
+      if (data.pmid) papers.add(data.pmid);
+    }
   }
+  for (const input of choices) input.nextElementSibling!.textContent = String(counts[input.value] || 0);
   list.replaceChildren(...rows);
-  visibleIds = rows.filter(row=>!row.hidden).map(row=>row.dataset.pdb!);
+  const total = visibleIds.length;
   selection.hidden = !total || (total===records.length && order.value==='atlas');
   selectionLabel.textContent = 'Download current results ('+total+')';
   error.textContent = '';
@@ -304,7 +319,8 @@ function filterEvidence() {
 }
 // Match incoming links against available options. Keep the 3D comparison
 // parameters and fragment intact when sharing a filtered dashboard.
-for (const field of [receptor, method, category, order]) {
+(choices.find(input => input.value === params.get('receptor')) ?? all).checked = true;
+for (const field of filters) {
   const value = params.get(field.name);
   if (value && Array.from(field.options).some(o=>o.value===value)) field.value = value;
 }
@@ -312,7 +328,7 @@ search.value = params.get('q') ?? '';
 function updateEvidence() {
   filterEvidence();
   const url = new URL(location.href);
-  for (const field of [search, receptor, method, category, order]) {
+  for (const field of [search, current(), ...filters]) {
     const key = field.name || 'q';
     if (!field.value || (field===order && field.value==='atlas')) url.searchParams.delete(key);
     else url.searchParams.set(key,field.value);
@@ -321,7 +337,8 @@ function updateEvidence() {
 }
 tools.oninput = updateEvidence;
 tools.querySelector('button')!.onclick = () => {
-  search.value = receptor.value = method.value = category.value = '';
+  all.checked = true;
+  search.value = method.value = category.value = '';
   order.value = 'atlas';
   updateEvidence();
   search.focus();

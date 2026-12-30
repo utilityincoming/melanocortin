@@ -1,4 +1,6 @@
 ---
+import ReceptorEngraving from './ReceptorEngraving.astro';
+import { receptorIds } from '../data/ligands';
 import { bindingLinks } from '../data/structure-selectivity';
 const assays = new Map(bindingLinks.flatMap(link=>link.records.map(r=>[r.pdb,link] as const)));
 import provenance from '../data/structure-provenance.json';
@@ -8,29 +10,27 @@ const versions: Record<string, {version:string; revision:string}> = provenance.e
 const unique = (items:string[])=>[...new Set(items)];
 ---
 <div id="structure-evidence">
-  <section class="downloads" aria-labelledby="atlas-downloads">
-    <h3 id="atlas-downloads">Download the structural atlas</h3>
-    <p>All {evidence.length} structures · <a download="melanocortin-atlas.csv" href="/structures/atlas.csv">CSV</a> ·{' '}
-      <a download="melanocortin-atlas.json" href="/structures/atlas.json">JSON</a></p>
-    <p>BibTeX · <a download="melanocortin-atlas.bib" href="/structures/atlas.bib">{evidence.length} PDB records</a> ·{' '}
-      <a download="melanocortin-papers.bib" href="/structures/papers.bib">{paperCount} primary papers</a></p>
-    <details>
-      <summary>What’s in the files?</summary>
-      <p>CSV and JSON include resolution in ångströms, archive versions and dates, citation identifiers and links to available 3D traces.
-        The SHA-256 covers the derived snapshot, including any calcium and Gαs data.</p>
-      <p>PDB citations use the release year. The paper file includes each primary PMID once.
-        {missingCount} structures have no primary PMID listed. Their publication fields are blank in CSV and null in JSON.</p>
-    </details>
-  </section>
   <div class="tools" hidden>
-    <label>Search structures
+    <fieldset>
+      <legend class="sr-only">Filter structures by receptor</legend>
+      <div class="scope">
+        <span>Matching structures</span>
+        <label><input type="radio" name="receptor" value="" checked />All receptors</label>
+      </div>
+      <div class="choices">
+        {receptorIds.map(id => (
+          <label>
+            <ReceptorEngraving receptor={id} />
+            <strong>{id}</strong>
+            <span class="sr-only"> matching structures </span>
+            <input type="radio" name="receptor" value={id} />
+            <span class="count"></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <label class="query">Search structures
       <input type="search" placeholder="Ligand, PDB, author or PMID" autocomplete="off" />
-    </label>
-    <label>Receptor
-      <select name="receptor">
-        <option value="">All receptors</option>
-        {unique(evidence.map(r=>r.id)).map(id=><option>{id}</option>)}
-      </select>
     </label>
     <label>Method
       <select name="method">
@@ -62,6 +62,7 @@ const unique = (items:string[])=>[...new Set(items)];
     <button type="button" data-format="json">JSON</button>
     <span role="alert"></span>
   </div>
+  <a class="download-link" href="#atlas-downloads">Download the full atlas ↓</a>
   <details class="provenance">
     <summary>What do the version and date mean?</summary>
     <p>Each PDB ID lists the reviewed archive version and revision date. The comparison explorer has local coordinate traces for {explorerModels.length} models.
@@ -102,9 +103,25 @@ const unique = (items:string[])=>[...new Set(items)];
       </div>
     )})}
   </div>
+  <section class="downloads" aria-labelledby="atlas-downloads">
+    <h3 id="atlas-downloads">Download the structural atlas</h3>
+    <p>All {evidence.length} structures · <a download="melanocortin-atlas.csv" href="/structures/atlas.csv">CSV</a> ·{' '}
+      <a download="melanocortin-atlas.json" href="/structures/atlas.json">JSON</a></p>
+    <p>BibTeX · <a download="melanocortin-atlas.bib" href="/structures/atlas.bib">{evidence.length} PDB records</a> ·{' '}
+      <a download="melanocortin-papers.bib" href="/structures/papers.bib">{paperCount} primary papers</a></p>
+    <details>
+      <summary>What’s in the files?</summary>
+      <p>CSV and JSON include resolution in ångströms, archive versions and dates, citation identifiers and links to available 3D traces.
+        The SHA-256 covers the derived snapshot, including any calcium and Gαs data.</p>
+      <p>PDB citations use the release year. The paper file includes each primary PMID once.
+        {missingCount} structures have no primary PMID listed. Their publication fields are blank in CSV and null in JSON.</p>
+    </details>
+    <a href="#receptor-structures">↑ Back to structures</a>
+  </section>
 </div>
 <style>
-  .downloads { padding:1rem 0; border-block:1px solid var(--border); margin-bottom:1rem; }
+  .downloads { padding:1rem 0; border-bottom:1px solid var(--border); margin-bottom:1rem; }
+  .download-link { display:inline-block; margin-top:.6rem; font-size:.86rem; min-height:1.6rem; }
   .downloads h3 { margin:0 0 .5rem; font-size:1.05rem; }
   .downloads p { margin:.35rem 0; }
   .downloads a { display:inline-block; padding-block:.25rem; }
@@ -114,20 +131,43 @@ const unique = (items:string[])=>[...new Set(items)];
   .provenance summary { cursor:pointer; }
   .complex-row span.revision { font-size:.78rem; }
   #structure-evidence { margin:1.4rem 0; font-size:.92rem; font-variant-numeric:tabular-nums; }
-  .tools:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; padding:.9rem; background:var(--accent-soft); border-radius:.65rem; }
+  .tools:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+  fieldset { grid-column:1/-1; min-width:0; margin:0 0 .3rem; border-block:1px solid var(--border); }
+  .scope { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem; }
+  .scope > span { font:600 .76rem/1.4 var(--font-mono); letter-spacing:.07em; text-transform:uppercase; color:var(--accent-strong); }
+  .scope label { display:flex; align-items:center; gap:.45rem; min-height:2.75rem; }
+  .scope input { accent-color:var(--accent-strong); width:1rem; height:1rem; }
+  fieldset label, [type=radio] { cursor:pointer; }
+  .choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(.15rem,1vw,.7rem); }
+  .choices label {
+    position:relative; display:grid; justify-items:center; gap:.25rem; padding:.35rem 0 .6rem;
+    border-bottom:3px solid transparent;
+  }
+  .choices input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; }
+  .choices :global(svg) { width:min(88%,5.75rem); margin-bottom:.25rem; }
+  .choices strong { font:600 clamp(.8rem,3vw,1.05rem)/1.4 var(--font-mono); }
+  .count { font-size:.85rem; color:var(--text-muted); }
+  .choices label:hover, .choices label:has(:checked) { background:linear-gradient(transparent,var(--accent-soft)); }
+  .choices label:has(:checked) { border-color:var(--accent-strong); color:var(--accent-strong); }
+  .choices label:has(:focus-visible) { outline:2px solid var(--accent-strong); outline-offset:2px; }
   label { font-size:.84rem; font-weight:600; min-width:0; }
-  label:first-child,.summary { grid-column:1/-1; }
-  input,select { display:block; margin-top:.25rem; color:inherit; background:transparent; font:inherit; font-weight:400; width:100%; min-width:0; border:1px solid var(--border); border-radius:.35rem; padding:.55rem; }
+  .query,.summary { grid-column:1/-1; }
+  input[type=search],select { display:block; margin-top:.25rem; color:inherit; background:transparent; font:inherit; font-weight:400; width:100%; min-width:0; border:1px solid var(--ui-line); border-radius:.35rem; padding:.55rem; }
   option { color:CanvasText; background:Canvas; }
-  .summary { display:flex; justify-content:space-between; gap:.6rem; align-items:center; font-size:.86rem; }
+  .summary { border-block:1px solid var(--border); display:flex; justify-content:space-between; gap:.6rem; align-items:center; font-size:.86rem; }
   button { cursor:pointer; text-decoration:underline; color:var(--accent-strong); padding:.4rem 0; flex-shrink:0; }
   .complex-row:not([hidden]) { display:grid; grid-template-columns:1.3fr .85fr 1fr 1.25fr; gap:.6rem; padding:.9rem .15rem; border-bottom:1px solid var(--border); }
   .complex-row a { display:inline-block; min-height:24px; }
   .complex-row span { display:block; font-size:.86rem; margin-top:.15rem; }
   .complex-row:hover { background:var(--accent-soft); }
   @media(max-width:42rem) {
-    .complex-row:not([hidden]),.tools:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere; }
+    .complex-row:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere; }
     .complex-row > :nth-child(even) { text-align:right; }
     .summary { flex-wrap:wrap; }
+    .tools:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tools > label:last-of-type { grid-column:1/-1; }
+    .scope > span { font-size:.7rem; letter-spacing:.03em; }
+    .scope label { font-size:.8rem; }
+    .choices :global(svg) { width:min(92%,5rem); }
   }
 </style>
