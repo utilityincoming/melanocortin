@@ -117,9 +117,23 @@ try {
   await page.waitForURL(url => url.searchParams.get('q') === 'agrp', { timeout: 3000 });
   await page.reload();
   assert.ok(await page.locator('a[href="/selectivity/agrp"]:visible').count());
-  await open('/receptors/mc3r');
   const family = page.getByRole('navigation', { name: 'Receptor profiles' });
-  assert.equal(await family.locator('[aria-current=page]').innerText(), 'MC3R');
+  for (const [i, pdb] of ['7F4D','8GY7','8IOC','7PIU','8INR'].entries()) {
+    const slug = 'mc' + (i + 1) + 'r';
+    await open('/receptors/' + slug);
+    assert.equal(await family.locator('[aria-current=page]').innerText(), slug.toUpperCase());
+    assert.equal(await family.locator('a.profile svg.mini').count(), 5);
+    const identity = page.locator('.pillar-visual .identity');
+    assert.equal(await identity.locator('svg.signature .helices circle').count(), 7);
+    assert.ok(await identity.locator('a[href="https://www.rcsb.org/structure/' + pdb + '"]').isVisible());
+    assert.ok(await identity.locator('a[href="https://www.rcsb.org/3d-view/' + pdb + '"]').isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await identity.getByRole('link', { name: /in the atlas/ }).click();
+    await page.waitForURL(url => url.hash === '#receptor-atlas' && url.searchParams.get('receptor') === slug);
+    await page.locator('#lesson-' + slug).waitFor({ state: 'visible' });
+    assert.ok(await page.locator('#receptor-atlas input[value="' + slug + '"]').isChecked());
+  }
+  await open('/receptors/mc3r');
   await press('#profile summary');
   assert.ok(await page.locator('#profile dl').isVisible());
   await page.getByRole('link', { name: 'Compare with MC4R' }).click();
@@ -144,6 +158,8 @@ try {
   await emblems.first().check();
   await emblems.first().press('ArrowRight');
   assert.ok(await emblems.nth(1).isChecked());
+  assert.equal(new URL(page.url()).searchParams.get('receptor'), 'mc2r');
+  assert.equal(new URL(page.url()).searchParams.get('pair'), 'all');
   assert.equal(await receptorAtlas.locator('#lesson-mc2r dd').first().innerText(), 'ACTH');
   for (const [i, pdb] of ['7F4D','8GY7','8IOC','7PIU','8INR'].entries()) {
     const slug = 'mc' + (i + 1) + 'r';
