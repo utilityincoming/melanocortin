@@ -2,8 +2,8 @@
 import type { ReceptorId } from '../data/receptors';
 import { helixRing } from '../lib/figure';
 
-interface Props { receptor: ReceptorId; size?: 'atlas' | 'mini' | 'signature' }
-const { receptor, size = 'atlas' } = Astro.props;
+interface Props { receptor: ReceptorId; size?: 'atlas' | 'mini' | 'signature'; context?: string }
+const { receptor, size = 'atlas', context } = Astro.props;
 const core = helixRing(0, 0, 13);
 
 // Only the seven central marks describe shared topology. The surrounding
@@ -11,8 +11,8 @@ const core = helixRing(0, 0, 13);
 const repeats: Record<ReceptorId, number> = {
   MC1R: 12, MC2R: 1, MC3R: 1, MC4R: 8, MC5R: 6,
 };
-// Profiles show the same receptor twice. Keep SVG fragment IDs unique.
-const mark = 'engraving-' + receptor + (size === 'atlas' ? '' : '-' + size);
+// More than one peptide can point to the same receptor on a single page.
+const mark = 'engraving-' + receptor + (size === 'atlas' ? '' : '-' + size) + (context ? '-' + context : '');
 ---
 <svg class={size} viewBox="-90 -90 180 180" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
   <defs>

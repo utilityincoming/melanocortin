@@ -526,9 +526,25 @@ try {
   await page.locator('#pair-g-msh-MC3R:target').waitFor({ state: 'visible' });
   await open('/pomc#tissue-controls');
   const pathway = page.locator('#pomc-detail article:visible');
-  await page.locator('[data-node=b-msh]').click();
+  for (const [peptide, receptors] of [
+    ['a-msh', ['MC1R', 'MC4R']], ['acth', ['MC2R']], ['g-msh', ['MC3R']], ['b-msh', ['MC4R']],
+  ]) {
+    await page.locator(`[data-node="${peptide}"]`).click();
+    assert.equal(await pathway.getAttribute('data-route'), peptide);
+    assert.equal(await pathway.locator('.signal').count(), receptors.length);
+    for (const receptor of receptors) {
+      const signal = pathway.locator('.signal').filter({ hasText: receptor });
+      assert.equal(await signal.locator('.helices circle').count(), 7);
+      assert.equal(await signal.locator('.activity').getAttribute('href'), `/explorer#pair-${peptide}-${receptor}`);
+      if (peptide === 'b-msh') {
+        // The system's MC4R example uses α-MSH. Keep β-MSH with its own human study.
+        assert.equal(await signal.locator('a[href^="/system"]').count(), 0);
+      } else {
+        assert.equal(await signal.locator('.outcome').getAttribute('href'), '/system#path-' + receptor.toLowerCase());
+      }
+    }
+  }
   assert.deepEqual(await pathway.locator('.steps a').allTextContents(), ['POMC','β-lipotropin','γ-lipotropin','β-MSH']);
-  assert.equal(await pathway.locator('.signal a').first().getAttribute('href'), '/explorer#pair-b-msh-MC4R');
   assert.equal(await page.locator('[data-traced]').count(), 4);
   await page.locator('[data-tissue=anterior]').click();
   await page.reload();
@@ -557,6 +573,7 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('data-node'), 'npp');
   await page.emulateMedia({media:'print'});
   assert.equal(await page.locator('#pomc-detail article:visible').count(), 11);
+  assert.equal(await page.locator('#pomc-detail .activity svg:visible').count(), 5);
   await page.emulateMedia({media:'screen'});
   await open('/pipeline?utm_source=test&receptor=MC2R#register');
   const filters = page.locator('#pipeline-filters');
@@ -1349,6 +1366,10 @@ try {
   await plain.waitForURL(url => url.pathname === '/alpha-msh');
   await plain.goto(new URL('/pomc', base).href);
   assert.equal(await plain.locator('#pomc-detail article:visible').count(), 11);
+  const marks = await plain.locator('#pomc-detail .signal svg:visible defs g[id]').evaluateAll(items => items.map(n => n.id));
+  assert.equal(marks.length, 5);
+  assert.equal(new Set(marks).size, marks.length);
+  assert.equal(await plain.locator('#pomc-detail .outcome:visible').count(), 4);
   assert.equal(await plain.locator('[data-context]:visible').count(), 2);
   assert.equal(await plain.locator('.pomc-node:visible').count(), 0);
   assert.deepEqual(await plain.locator('#sequence-atlas .alignment code').allTextContents(), [
