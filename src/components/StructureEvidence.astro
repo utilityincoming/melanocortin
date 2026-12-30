@@ -4,8 +4,14 @@ import { receptorIds } from '../data/ligands';
 import { bindingLinks } from '../data/structure-selectivity';
 const assays = new Map(bindingLinks.flatMap(link=>link.records.map(r=>[r.pdb,link] as const)));
 import provenance from '../data/structure-provenance.json';
-import { evidence, explorerModels } from '../data/structure-evidence';
+import { fingerprints } from '../data/contact-fingerprints';
+import { evidence, explorerModels, occupancyPairs } from '../data/structure-evidence';
 import { paperCount, missingCount } from '../lib/structure-exports';
+// Reuse the companions from the contact and occupancy tables in viewer order.
+const comparisons = [
+  ...fingerprints.map(({model,peer})=>({model,peer})),
+  ...occupancyPairs.map(({apo,bound})=>({model:apo,peer:bound})),
+];
 const versions: Record<string, {version:string; revision:string}> = provenance.entries;
 const unique = (items:string[])=>[...new Set(items)];
 ---
@@ -74,19 +80,26 @@ const unique = (items:string[])=>[...new Set(items)];
   <div class="complex-list">
     {evidence.map(r=>{
       const assay = assays.get(r.pdb);
+      const comparison = comparisons.find(({model})=>model.pdb===r.pdb);
       return (
       <div class="complex-row" data-pdb={r.pdb} data-search={r.search} data-receptor={r.id} data-method={r.method}
         data-category={r.category} data-year={r.paper.year} data-resolution={r.resolution} data-pmid={r.paper.pmid}>
         <div>
           <a href={'/receptors/'+r.slug}><strong>{r.id}</strong></a>
           <span>{r.ligandPath ? <a href={r.ligandPath}>{r.ligand}</a> : r.ligand}{r.note && ' · '+r.note}</span>
-          <span class="revision">{r.category===r.ligand?'':r.category}{explorerModels.some(m=>m.pdb===r.pdb) && ' · Local 3D'}</span>
+          {r.category!==r.ligand && <span class="revision">{r.category}</span>}
           {assay && <span class="assay">
             <a href={assay.href}>Binding · {assay.value}</a>
             <span>{assay.species}{r.pdb==='8GY7' && ' in assay · Human MC2R in structure'}</span>
           </span>}
         </div>
-        <div>{r.method}<span>{r.resolution} Å</span></div>
+        <div>{r.method}<span>{r.resolution} Å</span>
+          {comparison && <span class="comparison">
+            <a href={`/structures?pair=${comparison.model.key},${comparison.peer.key}#structure-explorer`}
+              aria-label={`Compare in 3D: ${r.id} ${r.pdb} with ${comparison.peer.ligand} (${comparison.peer.pdb})`}>Compare in 3D →</a>
+            <span class="revision">with {comparison.peer.ligand} · {comparison.peer.pdb}</span>
+          </span>}
+        </div>
         <div>
           <a href={r.record}>PDB {r.pdb}</a>
           <span class="revision">v{versions[r.pdb].version} · {versions[r.pdb].revision}</span>
@@ -159,6 +172,9 @@ const unique = (items:string[])=>[...new Set(items)];
   .complex-row:not([hidden]) { display:grid; grid-template-columns:1.3fr .85fr 1fr 1.25fr; gap:.6rem; padding:.9rem .15rem; border-bottom:1px solid var(--border); }
   .complex-row a { display:inline-block; min-height:24px; }
   .complex-row span { display:block; font-size:.86rem; margin-top:.15rem; }
+  .complex-row .comparison { margin-top:.45rem; }
+  .tools[hidden] ~ .complex-list .comparison { display:none; }
+  @media print { .complex-row .comparison { display:none; } }
   .complex-row:hover { background:var(--accent-soft); }
   @media(max-width:42rem) {
     .complex-row:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere; }
