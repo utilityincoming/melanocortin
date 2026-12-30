@@ -1,4 +1,5 @@
 ---
+import ReceptorAtlas from '../../components/ReceptorAtlas.astro';
 import ReceptorOverview from '../../components/fig/ReceptorOverview.astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Cite from '../../components/Cite.astro';
@@ -41,13 +42,15 @@ const faqs = [
     { name: 'Melanocortin receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_receptor'] },
   ]}
 >
-  <div slot="opening-figure" id="receptor-map">
+  <div slot="opening-figure"><ReceptorAtlas /></div>
+  <div id="receptor-map">
+    <h2>From agonist to tissue response</h2>
     <ReceptorOverview />
     <p class="mt-3 text-center text-sm">
       <a class="quiet" href="/asip">ASIP</a> opposes MC1R in skin.{' '}
       <a class="quiet" href="/agrp">AgRP</a> opposes MC3R and MC4R in the brain.
     </p>
-    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-guide">Compare two receptors</a> · <a class="quiet" href="/structures#receptor-structures">All five structures</a> · <a class="quiet" href="/structures#structure-explorer">Compare binding pockets</a></p>
+    <p class="mt-4 text-center text-sm"><a class="quiet" href="#receptor-atlas">Illustrated atlas</a> · <a class="quiet" href="#receptor-guide">Compare two receptors</a> · <a class="quiet" href="/structures#receptor-structures">All five structures</a> · <a class="quiet" href="/structures#structure-explorer">Compare binding pockets</a></p>
   </div>
   <KeyTakeaways items={[
     [1, 'The family comprises five G protein-coupled receptors, MC1R through MC5R.'],
@@ -115,6 +118,7 @@ const faqs = [
 </PageLayout>
 
 <style>
+  #receptor-map, #receptor-map :global(.branch) { scroll-margin-top: 8rem; }
   .atlas-links { display:grid; gap:.55rem; margin:1.5rem 0; }
   .atlas-links a { border-left:2px solid var(--accent-strong); background:var(--accent-soft); padding:.65rem .9rem; font-size:.93rem; }
   .atlas-reading { border-block:1px solid var(--border); padding:1rem 0; margin-block:1.5rem; }

@@ -1,0 +1,81 @@
+---
+import type { ReceptorId } from '../data/receptors';
+import { helixRing } from '../lib/figure';
+
+interface Props { receptor: ReceptorId }
+const { receptor } = Astro.props;
+const core = helixRing(0, 0, 13);
+
+// Only the seven central marks describe shared topology. The surrounding
+// copper patterns are mnemonic illustrations, never molecular coordinates.
+const repeats: Record<ReceptorId, number> = {
+  MC1R: 12, MC2R: 1, MC3R: 1, MC4R: 8, MC5R: 6,
+};
+const mark = 'engraving-' + receptor;
+---
+<svg viewBox="-90 -90 180 180" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+  <defs>
+    <g id={mark}>
+      {receptor === 'MC1R' && (
+        <g>
+          <!-- Granules along the rays of a pigment cell. -->
+          <path d="M0 -23 Q-12 -44 0 -70 M3 -28 Q-4 -48 5 -60" />
+          <circle cx="1" cy="-73" r="3.2" fill="currentColor" />
+          <circle cx="8" cy="-63" r="2" fill="currentColor" />
+          <circle cx="-12" cy="-56" r="2.8" />
+          <circle cx="9" cy="-44" r="1.7" />
+        </g>
+      )}
+      {receptor === 'MC2R' && (
+        <g>
+          <!-- Layered contours of the adrenal cortex. -->
+          {Array.from({ length: 14 }, (_, i) => (
+            <path transform={`scale(${1 - i * .042})`} vector-effect="non-scaling-stroke" stroke-width=".8"
+              d="M-71 24C-63 -14 -26 -76 4 -77S53 -32 70 14C87 62 54 75 12 64S-85 82 -71 24Z" />
+          ))}
+        </g>
+      )}
+      {receptor === 'MC3R' && (
+        <g>
+          <!-- Eccentric growth rings. -->
+          {Array.from({ length: 15 }, (_, i) => (
+            <ellipse rx={26 + i * 3.5} ry={24 + i * 3.8} cx={3 * Math.sin(i * .35)}
+              transform={`rotate(${i * 11})`} stroke-width={i % 4 === 2 ? 2.4 : 1} />
+          ))}
+          <path d="M-50 50 50 -50" stroke-dasharray="2 5" stroke-width="3" />
+        </g>
+      )}
+      {receptor === 'MC4R' && (
+        <g stroke-linecap="round">
+          <!-- A branching neural circuit. -->
+          <path d="M0 -22 Q-14 -41 4 -58L0 -75 M-6 -39 -17 -47 -21 -62 M-17 -47 -24 -49
+            M-1 -52 13 -55 20 -67 M4 -58 11 -71 M-21 -62 -10 -69" />
+          <circle cy="-75" r="2.2" fill="currentColor" />
+          <circle cx="-21" cy="-62" r="3.4" />
+          <circle cx="13" cy="-55" r="2.1" fill="currentColor" />
+        </g>
+      )}
+      {receptor === 'MC5R' && (
+        <g>
+          <!-- Lobules opening into a common duct. -->
+          <path d="M0 -22V-58 M0 -31Q-29 -37 -29 -55C-29 -71 -3 -59 0 -38
+            M0 -31Q29 -37 29 -55C29 -71 3 -59 0 -38 M0 -49C-36 -87 36 -87 0 -49Z" />
+          <path d="M0 -36C-40 -61 -13 -64 0 -36C40 -61 13 -64 0 -36Z M0 -55C-18 -81 18 -81 0 -55Z" />
+        </g>
+      )}
+    </g>
+  </defs>
+  <circle r="83" stroke-width=".9" opacity=".6" />
+  <circle r="86" stroke-dasharray="1 5" />
+  {Array.from({ length: repeats[receptor] }, (_, i) => (
+    <use href={'#' + mark} transform={`rotate(${360 * i / repeats[receptor]})`} />
+  ))}
+  <circle r="22" fill="var(--bg)" />
+  <g stroke-width="2" class="helices">
+    {core.map(({ cx, cy }) => <circle cx={cx} cy={cy} r="4" />)}
+  </g>
+</svg>
+<style>
+  svg { display: block; width: min(100%, 8rem); height: auto; margin: auto; color: var(--accent); }
+  .helices { color: var(--accent-strong); }
+</style>
