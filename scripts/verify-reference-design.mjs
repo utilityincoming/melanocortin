@@ -84,13 +84,14 @@ try {
   for (const path of explorerPages) assert.ok(literatureLinks.has(path), 'Not linked from /literature ' + path);
   const color = () => page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   const dark = await color();
-  await page.getByLabel('Appearance').selectOption('light');
+  const appearance = page.getByRole('group', { name: 'Appearance' });
+  await appearance.getByRole('radio', { name: 'Light' }).check();
   await page.waitForFunction(previous => getComputedStyle(document.body).backgroundColor !== previous, dark);
   const light = await color();
   assert.notEqual(dark,light);
   await page.reload();
   assert.equal(await color(),light);
-  await page.getByLabel('Appearance').selectOption('system');
+  await appearance.getByRole('radio', { name: 'System' }).check();
   await page.waitForFunction(previous => getComputedStyle(document.body).backgroundColor === previous, dark);
   await open(page,'/binding-matrix');
   const chart = page.locator('#fig-binding-affinity');

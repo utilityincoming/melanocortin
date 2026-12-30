@@ -10,6 +10,8 @@ try {
   await open('/acth');
   const nav = page.locator('.site-nav');
   const toggle = nav.locator('summary');
+  const reading = page.getByRole('navigation', { name: 'Further reading' });
+  assert.equal(await reading.getByRole('link', { name: /Addison’s disease/ }).getAttribute('href'), '/addisons-disease');
   const indexLink = page.locator('footer').getByRole('link', { name: 'Site index', exact: true });
   assert.equal(await nav.locator('form, input, a[href^="/directory"]').count(), 0);
   assert.equal((await toggle.innerText()).trim(), 'Menu');
@@ -37,12 +39,15 @@ try {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
   const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const dark = await paper();
-  const appearance = page.locator('.theme-picker select');
-  await appearance.selectOption('light');
+  const appearance = page.getByRole('group', { name: 'Appearance' });
+  await appearance.getByRole('radio', { name: 'Light' }).check();
   const light = await paper();
   assert.notEqual(light, dark);
   await open('/');
   assert.equal(await paper(), light);
+  assert.ok(await appearance.getByRole('radio', { name: 'Light' }).isChecked());
+  const pomcLink = reading.getByRole('link', { name: /Explore the POMC cleavage tree/ });
+  assert.equal(await pomcLink.getAttribute('href'), '/pomc');
   assert.equal(await page.locator('animateMotion, animate').count(), 0);
   assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
   const press = selector => page.locator(selector).first().press('Enter');
@@ -80,7 +85,7 @@ try {
     await range.press('End');
     assert.match(await range.getAttribute('aria-valuetext'), /^100%/);
   }
-  await appearance.selectOption('system');
+  await appearance.getByRole('radio', { name: 'System' }).check();
   assert.equal(await paper(), dark);
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await open('/directory#page-search');

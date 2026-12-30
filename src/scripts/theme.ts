@@ -1,11 +1,13 @@
-const picker = document.querySelector<HTMLLabelElement>('.theme-picker')!;
-const select = picker.querySelector('select')!;
-select.value = document.documentElement.dataset.theme || 'system';
+const picker = document.querySelector<HTMLFieldSetElement>('.theme-picker')!;
+const theme = document.documentElement.dataset.theme || 'system';
+for (const option of picker.querySelectorAll<HTMLInputElement>('input')) {
+  option.checked = option.value === theme;
+  option.addEventListener('change', () => {
+    if (option.value === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = option.value;
+    try { localStorage.setItem('reading-theme', option.value); } catch {}
+  });
+}
 picker.hidden = false;
-select.addEventListener('change', () => {
-  if (select.value === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = select.value;
-  try { localStorage.setItem('reading-theme', select.value); } catch {}
-});
 
 export {};
