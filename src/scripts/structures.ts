@@ -92,7 +92,7 @@ for (const panel of many<HTMLElement>(root, '.model')) {
         depth:v*cosPitch + (b-y)*sinPitch
       };
     };
-    const ink = getComputedStyle(panel).getPropertyValue('--accent-strong').trim();
+    const ink = getComputedStyle(canvas).color;
     const highlight = getComputedStyle(panel).color;
     const marks: { z:number; paint:()=>void }[] = [];
     ctx.lineCap = 'round';
