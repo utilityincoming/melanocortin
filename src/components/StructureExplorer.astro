@@ -187,7 +187,7 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   .presets a { display:inline-block; font-size:.9rem; padding:.5rem .8rem .5rem 0; }
   .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; align-items:start; }
   .model { border:1px solid var(--border); border-radius:.75rem; padding:.8rem; min-width:0; background:var(--accent-soft); }
-  canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:none; margin:.5rem 0; }
+  canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:pinch-zoom; margin:.5rem 0; }
   canvas:active { cursor:grabbing; }
   .actions { display:flex; gap:.5rem; }
   .model :global(button), select { font:inherit; font-size:.9rem; color:inherit; border:1px solid var(--border); border-radius:.4rem; padding:.45rem; cursor:pointer; background:transparent; width:100%; }
@@ -198,5 +198,11 @@ const reference = entries.findIndex(r=>r.pdb==='7PIU');
   summary { cursor:pointer; font-weight:600; }
   .model ol { max-height:17rem; overflow:auto; padding:.2rem; margin:0; list-style:none; }
   .model :global(li button) { font-size:.8rem; font-variant-numeric:tabular-nums; }
+  @media (max-width: 48rem) {
+    .model :global(button), select, .model summary { min-height: 44px; }
+    .model summary { padding-block: .5rem; }
+    select { font-size: 1rem; min-width: 0; }
+    .model ol { overscroll-behavior: contain; }
+  }
   .method { border-block:1px solid var(--border); padding:.8rem 0; }
 </style>

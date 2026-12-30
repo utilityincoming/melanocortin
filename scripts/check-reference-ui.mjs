@@ -279,7 +279,15 @@ try {
   await queryAtlas.waitFor();
   assert.equal(await matchesAtlas.count(), 5);
   await atlas.locator('.summary button').click();
+  const changes = await atlas.evaluateHandle(el => {
+    let count = 0;
+    const observer = new MutationObserver(records => { count += records.length; });
+    observer.observe(el.querySelector('.complex-list'), { childList: true });
+    return () => { observer.disconnect(); return count; };
+  });
   await queryAtlas.fill('atumelnant');
+  assert.equal(await changes.evaluate(finish => finish()), 0);
+  await changes.dispose();
   assert.equal(await matchesAtlas.count(), 1);
   assert.equal(await matchesAtlas.locator('a[href^="/literature/"]').getAttribute('href'), '/literature/pmid-43069246');
   await queryAtlas.fill('beta msh');
@@ -443,7 +451,17 @@ try {
     }
     const surface = model.locator('canvas');
     const beforeRotation = await surface.evaluate(el => el.toDataURL());
+    const contactChanges = await page.evaluateHandle(() => {
+      let count = 0;
+      const observer = new MutationObserver(records => { count += records.length; });
+      for (const list of document.querySelectorAll('.model ol')) {
+        observer.observe(list, { subtree: true, attributes: true, childList: true });
+      }
+      return () => { observer.disconnect(); return count; };
+    });
     await surface.press('ArrowRight');
+    assert.equal(await contactChanges.evaluate(finish => finish()), 0);
+    await contactChanges.dispose();
     assert.notEqual(await peer.evaluate(el => el.toDataURL()), originalPeer);
     assert.notEqual(await surface.evaluate(el => el.toDataURL()), beforeRotation);
     await model.locator('summary').click();
