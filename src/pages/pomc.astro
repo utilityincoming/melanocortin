@@ -151,7 +151,7 @@ const faqs = [
                       <span>{receptor}</span>
                     </a>
                     <div>
-                      <div class="effect">{effect}<Cite n={ref} /></div>
+                      <p class="effect" data-citation-text={`${receptor} · ${effect}`}>{effect}<Cite n={ref} /></p>
                       {pathway && <a class="outcome" href={`/system#${pathway.id}`}
                         aria-label={`Pathway evidence for ${node.name} at ${receptor}`}>Pathway evidence →</a>}
                     </div>
@@ -290,7 +290,7 @@ const faqs = [
     font:600 .85rem/1.4 var(--font-mono); text-decoration:underline; text-underline-offset:.2em;
   }
   .activity:is(:hover,:focus-visible) { background:var(--accent-soft); }
-  .effect { font:600 1.15rem/1.3 var(--font-serif); }
+  .signal .effect { margin:0; font:600 1.15rem/1.3 var(--font-serif); }
   .outcome { display:inline-flex; align-items:center; min-height:2rem; }
   .outcome:hover { text-decoration-thickness:2px; }
   .limit { display:none; }
