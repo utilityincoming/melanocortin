@@ -136,6 +136,28 @@ try {
   assert.ok(await guide.locator('[role=region]').evaluate(el => el.scrollWidth <= el.clientWidth));
   await guide.getByRole('checkbox').press('Space');
   assert.equal(await columns.count(), 5);
+
+  // The illustrated index and the pair comparison are independent controls.
+  const receptorAtlas = page.locator('#receptor-atlas');
+  const emblems = receptorAtlas.getByRole('radio');
+  assert.equal(await emblems.count(), 5);
+  await emblems.first().check();
+  await emblems.first().press('ArrowRight');
+  assert.ok(await emblems.nth(1).isChecked());
+  assert.equal(await receptorAtlas.locator('#lesson-mc2r dd').first().innerText(), 'ACTH');
+  for (const [i, pdb] of ['7F4D','8GY7','8IOC','7PIU','8INR'].entries()) {
+    const slug = 'mc' + (i + 1) + 'r';
+    await emblems.nth(i).check();
+    assert.equal(await receptorAtlas.locator('label').nth(i).locator('.helices circle').count(), 7);
+    const lesson = receptorAtlas.locator('.lesson:visible');
+    assert.equal(await lesson.getAttribute('id'), 'lesson-' + slug);
+    for (const target of ['/receptors/' + slug, '#map-' + slug, 'https://www.rcsb.org/3d-view/' + pdb]) {
+      assert.ok(await lesson.locator('a[href="' + target + '"]').isVisible(), target);
+    }
+  }
+  assert.ok(await receptorAtlas.getByText('Mouse knockout', { exact: true }).isVisible());
+  assert.equal(await columns.count(), 5);
+
   for (const [slug, pair, left, right, label, records] of [
     ['alpha-msh','mc1r,mc5r','7F4D','8INR','HIS 260',3],
     ['afamelanotide','mc1r,mc4r','7F4F','7F54','HIS 260',2],
@@ -1230,6 +1252,9 @@ try {
   await plain.waitForURL(new URL(relatedDestination, base).href);
   assert.ok(await research.isVisible());
   await plain.goto(new URL('/receptors#receptor-guide', base).href);
+  await plain.locator('#receptor-atlas input[value=mc3r]').check();
+  assert.ok(await plain.locator('#lesson-mc3r').isVisible());
+  assert.equal(await plain.locator('#receptor-atlas .lesson:visible').count(), 1);
   assert.equal(await plain.locator('#receptor-guide th[scope=col]').count(), 5);
   assert.equal(await plain.locator('#receptor-guide select:visible').count(), 0);
   const complexes = ['7F4D', '8GY7', '8IOC', '7PIU', '8INR'];

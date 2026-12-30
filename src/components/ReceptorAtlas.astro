@@ -1,0 +1,139 @@
+---
+import { atlasEntry } from '../data/receptor-atlas';
+import { receptors, type ReceptorId } from '../data/receptors';
+import { ligands } from '../data/ligands';
+import ReceptorEngraving from './ReceptorEngraving.astro';
+
+const lessons = {
+  MC1R: {
+    label: 'Pigment',
+    title: 'How does a cell choose its pigment?',
+    text: 'The dots suggest pigment granules. In skin and hair melanocytes, MC1R activation raises cyclic AMP and favors brown-black eumelanin over red-yellow pheomelanin.',
+  },
+  MC2R: {
+    label: 'Cortisol',
+    title: 'Why does the adrenal cortex need ACTH?',
+    text: 'The layers echo the adrenal cortex. Here MC2R needs its partner MRAP1 to respond to ACTH. The resulting rise in cyclic AMP stimulates cortisol production.',
+  },
+  MC3R: {
+    label: 'Growth',
+    title: 'How does nutrition relate to growth?',
+    text: 'Growth rings evoke the link between nutrition and development. The hypothalamus is one site of MC3R signaling. In humans, variants that reduce MC3R function are associated with later puberty.',
+  },
+  MC4R: {
+    label: 'Appetite',
+    title: 'How does the brain signal fullness?',
+    text: 'The branches suggest a neural circuit. In the hypothalamus, α-MSH activates MC4R to help limit food intake. AgRP can reduce this signal.',
+  },
+  MC5R: {
+    label: 'Secretion',
+    title: 'What can a mouse’s coat tell us?',
+    text: 'The lobules suggest a sebaceous gland. Mice lacking MC5R produce less skin oil and have less water-repellent fur. The extent of this role in humans remains uncertain.',
+  },
+} satisfies Record<ReceptorId, { label: string; title: string; text: string }>;
+
+const entries = receptors.map(({ id, slug }) => ({
+  id, slug, lesson: lessons[id], atlas: atlasEntry(id),
+  agonists: ligands.filter(l => l.kind === 'endogenous' && (l.actions[id] === 'agonist' || l.actions[id] === 'weaker')),
+}));
+---
+<div id="receptor-atlas" class="mc-art">
+  <fieldset>
+    <legend>Explore a receptor</legend>
+    <div class="choices">
+      {entries.map(({ id, slug, lesson, agonists, atlas }, i) => (
+        <Fragment>
+          <label>
+            <input type="radio" name="atlas-receptor" value={slug} checked={i === 0} aria-controls={'lesson-' + slug} />
+            <ReceptorEngraving receptor={id} />
+            <strong>{id}</strong>
+            <span>{lesson.label}</span>
+          </label>
+          <div class="lesson" id={'lesson-' + slug} role="region" aria-label={id + ' lesson'}>
+            <p class="question">{lesson.title}</p>
+            <p>{lesson.text}</p>
+            <dl>
+              <div>
+                <dt>{agonists.length === 1 ? 'Natural agonist' : 'Natural agonists'}</dt>
+                <dd>{agonists.map((l, j) => <Fragment>{j > 0 && ', '}<a href={l.href}>{l.name}</a>{l.actions[id] === 'weaker' && ' (weaker)'}</Fragment>)}</dd>
+              </div>
+              <div>
+                <dt>{atlas.evidence}</dt>
+                <dd><a href={atlas.destination}>{atlas.question}</a></dd>
+              </div>
+              <div>
+                <dt>Human structure</dt>
+                <dd>
+                  {atlas.ligand}{id === 'MC2R' && ' + MRAP1'}{' · '}
+                  <a href={atlas.record}>PDB {atlas.pdb}</a>{' · '}
+                  <a href={atlas.viewer} aria-label={`View in 3D ↗ · ${id} at RCSB`}>View in 3D ↗</a>
+                </dd>
+              </div>
+            </dl>
+            <div class="links">
+              <a href={`/receptors/${slug}`}>Read the {id} profile →</a>
+              <a href={'#map-' + slug}>{id === 'MC3R' ? 'Salt balance in mice' : 'Trace the pathway'}</a>
+            </div>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  </fieldset>
+  <p class="key">The seven central circles represent the helices that cross the cell membrane.
+    The outer patterns illustrate function. All five receptors can signal through Gs to raise cyclic AMP.</p>
+</div>
+
+<style>
+  #receptor-atlas { scroll-margin-top: 8rem; container-type: inline-size; font: .95rem/1.5 var(--font-sans); }
+  fieldset { min-width: 0; }
+  legend {
+    margin-bottom: .8rem; font: 600 .73rem/1.5 var(--font-mono);
+    letter-spacing: .12em; text-transform: uppercase; color: var(--accent-strong);
+  }
+  .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+  label {
+    position: relative; text-align: center; cursor: pointer; padding: .3rem 0 .6rem;
+    border-bottom: 2px solid transparent;
+  }
+  input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label strong { display: block; margin-top: .45rem; font: 600 1.1rem/1.25 var(--font-serif); }
+  label span { font-size: .82rem; color: var(--text-muted); }
+  label:hover, label:has(:checked) { color: var(--accent-strong); }
+  label:has(:checked) { border-color: currentColor; background: linear-gradient(transparent, var(--accent-soft)); }
+  label:has(:focus-visible) { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  @supports not selector(label:has(input)) {
+    .choices { display: block; }
+    label { display: block; max-width: 8rem; }
+    input { display: none; }
+  }
+  .lesson { grid-column: 1 / -1; padding: .7rem 0 1rem; border-bottom: 1px solid var(--border); }
+  @media screen {
+    label:has(input:not(:checked)) + .lesson { display: none; }
+    label { grid-row: 1; }
+    .lesson { grid-row: 2; }
+  }
+  .question { font: 400 clamp(1.28rem, 4.4cqi, 1.62rem)/1.2 var(--font-serif); margin: 0 0 .55rem; text-wrap: balance; }
+  dl { margin: .9rem 0; font-size: .875rem; }
+  dl div { display: grid; grid-template-columns: 9rem 1fr; gap: .35rem; padding-block: .23rem; }
+  dt { color: var(--text-muted); font-weight: 500; }
+  a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  .links { display: flex; gap: .4rem 1.5rem; flex-wrap: wrap; font-size: .9rem; font-weight: 600; }
+  .links a { display: inline-flex; align-items: center; min-height: 2rem; }
+  .key { color: var(--text-muted); font-size: .8rem; margin: .75rem 0 0; }
+  @container (width < 26rem) {
+    .choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    label { grid-column: span 2; }
+    label:nth-of-type(4) { grid-column: 2 / span 2; }
+    label:nth-of-type(n+4) { grid-row: 2; }
+    .lesson { grid-row: 3; }
+    label :global(svg) { max-width: 5rem; }
+    dl div { display: block; padding-block: .35rem; }
+  }
+  @media print {
+    .choices { display: block; }
+    label { display: flex; align-items: center; gap: 1rem; break-after: avoid; }
+    label :global(svg) { width: 4rem; margin: 0; }
+    .lesson { break-inside: avoid; }
+  }
+</style>
