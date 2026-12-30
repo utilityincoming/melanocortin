@@ -250,6 +250,23 @@ try {
   assert.equal(await atlas.locator('[role=status]').innerText(), '32 structures · 12 indexed papers');
   const localCount = await page.locator('[data-module="structures"] .model').first().locator(':scope > select option').count();
   assert.ok(localCount > 0);
+  const modelPickers = page.locator('[data-module="structures"] .model > select');
+  const localModels = await modelPickers.first().locator('option').evaluateAll(options =>
+    Object.fromEntries(options.map(o => [o.dataset.slug, o.value])));
+  const atlasPairs = await atlas.locator('.complex-row').evaluateAll(rows => rows.map(row => ({
+    pdb:row.dataset.pdb, receptor:row.dataset.receptor, href:row.querySelector('.comparison a')?.href
+  })));
+  assert.equal(await atlas.locator('.comparison a:visible').count(), localCount);
+  for (const row of atlasPairs) {
+    assert.equal(Boolean(row.href), Object.values(localModels).includes(row.pdb), row.pdb);
+    if (!row.href) continue;
+    const url = new URL(row.href);
+    assert.equal(url.pathname + url.hash, '/structures#structure-explorer');
+    const [source, peer] = url.searchParams.get('pair').split(',').map(key => localModels[key]);
+    assert.equal(source, row.pdb);
+    assert.notEqual(source, peer);
+    assert.equal(atlasPairs.find(r => r.pdb === peer)?.receptor, row.receptor);
+  }
   assert.ok((await page.locator('body').textContent()).includes(`The local comparison tool uses ${localCount} of those models.`));
   assert.equal(await atlas.locator('.downloads a[download]').count(),4);
   const receptorCounts = () => atlas.locator('.choices .count').evaluateAll(items => items.map(el => Number(el.textContent)));
@@ -328,6 +345,11 @@ try {
   await atlas.locator('[name=order]').selectOption('year');
   assert.equal(await matchesAtlas.first().getAttribute('data-year'), '2026');
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await queryAtlas.fill('9K3K');
+  await matchesAtlas.locator('.comparison a').click();
+  await page.waitForSelector('[data-module="structures"] .model > select');
+  await page.waitForFunction(() => document.querySelector('[data-module="structures"] .model > select')?.value === '9K3K');
+  assert.deepEqual(await modelPickers.evaluateAll(inputs => inputs.map(el=>el.value)), ['9K3K','7F53']);
   await open('/structures#calcium-explorer');
   const calcium = page.locator('.calcium');
   assert.equal(await page.locator('figure[data-labeled] .fig-label').count(), 3);
@@ -1382,6 +1404,7 @@ try {
     assert.ok(await plain.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.equal(await plain.locator('#structure-evidence .tools:visible').count(), 0);
+  assert.equal(await plain.locator('#structure-evidence .comparison a:visible').count(), 0);
   assert.equal(await plain.locator('#atlas-downloads + p a[download]:visible').count(),2);
   assert.equal(await plain.locator('#structure-evidence .downloads a[download]:visible').count(),4);
   assert.equal(await plain.locator('#structure-evidence a[href^="/literature/pmid-"]:visible').count(), 26);
