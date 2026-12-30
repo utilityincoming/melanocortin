@@ -1,6 +1,7 @@
 ---
 import { pathwayCollections } from '../data/pathway-collections';
 import { pathways } from '../data/system-pathways';
+import SignalTracer from '../components/SignalTracer.astro';
 import SystemOverview from '../components/fig/SystemOverview.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cite from '../components/Cite.astro';
@@ -53,11 +54,13 @@ const ordered = [...pathways].sort((a,b) => a.receptor.localeCompare(b.receptor)
 
   <h2 id="section-what-the-system-does">What the system does</h2>
   <p>
-    Each pathway shows a peptide that can activate the receptor. A study of receptor loss
-    can establish a role for the receptor while leaving the contribution of each peptide unresolved.<Cite n={10} />
+    Choose a peptide, then select a receptor to read the evidence. The examples show only
+    some of the possible pathways. Studies of receptor loss can reveal what a receptor does without
+    identifying which peptide drives the response.<Cite n={10} />
   </p>
 
   <div class="pathways">
+    <SignalTracer />
     {ordered.map(({id,slug,ligand,receptor,label}) => (
       <section class="system-path" id={id} tabindex="-1" aria-labelledby={id + '-title'}>
         <div class="path-head">

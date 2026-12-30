@@ -489,6 +489,21 @@ try {
   await open('/system?utm_source=test');
   const systemMap = page.locator('#system-map');
   assert.equal(await systemMap.locator('.branch').count(), 5);
+  const tracer = page.locator('#signal-tracer');
+  const visibleRoutes = tracer.locator('.route:visible');
+  for (const [peptide, slugs] of [
+    ['a-msh', ['mc1r', 'mc4r', 'mc5r']], ['acth', ['mc2r']], ['g-msh', ['mc3r']],
+  ]) {
+    const selected = tracer.locator('input:checked');
+    assert.equal(await selected.inputValue(), peptide);
+    assert.deepEqual(await visibleRoutes.evaluateAll(links => links.map(a => a.hash)), slugs.map(s => '#path-' + s));
+    assert.equal(await visibleRoutes.locator('.helices circle').count(), slugs.length * 7);
+    assert.ok(await tracer.locator(`a[href="/pomc#peptide-${peptide}"]`).isVisible());
+    if (peptide !== 'g-msh') await selected.press('ArrowRight');
+  }
+  await visibleRoutes.click();
+  await page.locator('#path-mc3r:target').waitFor({ state: 'visible' });
+  await open('/system?utm_source=test');
   // Each path links its ligand's own page (since #229), not the POMC diagram.
   const ligandPage = { 'a-msh': '/alpha-msh', acth: '/acth', 'g-msh': '/gamma-msh' };
   for (const [receptor, peptide, refs] of [
@@ -1325,6 +1340,9 @@ try {
   assert.equal(await plain.locator('.variant-record:visible').count(), 16);
   await plain.goto(new URL('/system', base).href);
   assert.equal(await plain.locator('.system-path:visible').count(), 5);
+  await plain.locator('#signal-tracer input[value="acth"]').check();
+  await plain.locator('#signal-tracer a[href="#path-mc2r"]').click();
+  await plain.locator('#path-mc2r:target').waitFor({ state: 'visible' });
   await plain.locator('#system-map a[href="#path-mc5r"]').click();
   await plain.locator('#path-mc5r:target').waitFor({ state: 'visible' });
   await plain.locator('#path-mc5r .steps a[href="/alpha-msh"]').click();
