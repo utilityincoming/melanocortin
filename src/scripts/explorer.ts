@@ -21,6 +21,8 @@ if (el) {
   const reset = document.getElementById('reset')!;
   const jump = document.getElementById('jump')!;
   const note = document.getElementById('pair-note')!;
+  const marks = document.querySelectorAll<HTMLElement>('#ex-detail [data-atlas]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('.pair-links a');
   const initialDetail = detail.innerHTML;
   const esc = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -107,12 +109,22 @@ if (el) {
     const pair = target?.querySelector<HTMLAnchorElement>(':scope > .record-dot');
     const entry = data.ligands.find(l => l.id === target?.closest('tr')?.dataset.row);
     const rid = target?.dataset.receptor;
+    const focus = pair ? rid : (ligand ? undefined : receptor?.id);
+    matrix.querySelector('.pair-head')?.classList.remove('pair-head');
+    if (pair) matrix.querySelector(`.ex-head[data-receptor="${rid}"]`)?.classList.add('pair-head');
+    for (const mark of marks) mark.hidden = mark.dataset.atlas !== focus;
+    for (const link of links) {
+      link.hidden = !pair || (link.dataset.origin
+        ? link.dataset.origin !== entry?.id
+        : link.dataset.pair !== target?.id);
+    }
     note.replaceChildren();
     if (pair && entry && rid) {
       announcement = pair.getAttribute('aria-label')!;
       if (!ligand && !receptor) detail.replaceChildren();
       note.innerHTML = `<p class="font-medium">${profile(entry)} · ${receptorLink(rid)}</p>
-        <p class="mt-1">${esc(pair.dataset.action!)}</p>`;
+        <p class="actions mt-2 flex items-center gap-2">${esc(pair.dataset.action!)}</p>`;
+      note.lastElementChild!.prepend(pair.querySelector('.dot')!.cloneNode(true));
     }
     jump.hidden = reset.hidden = !announcement;
     jump.textContent = announcement + ' ↓';

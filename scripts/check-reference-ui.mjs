@@ -786,7 +786,12 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'Page overflow at ' + width);
   }
   assert.equal(await page.locator('.ex-head[aria-pressed=true]').getAttribute('data-receptor'), 'MC4R');
+  const atlasMark = page.locator('#ex-detail .atlas-mark:visible');
+  const pairLinks = page.locator('.pair-links a:visible');
+  assert.equal(await page.locator('.ex-head svg:visible').count(), 5);
+  assert.equal(await atlasMark.getAttribute('href'), '/receptors?receptor=mc4r#receptor-atlas');
   await page.locator('.ex-lig[data-ligand=agrp]').press('Enter');
+  assert.equal(await atlasMark.count(), 0);
   await page.locator('#pair-agrp-MC3R a').press('ArrowRight');
   assert.equal(await page.locator(':focus').getAttribute('href'), '#pair-agrp-MC4R');
   await page.keyboard.press('Enter');
@@ -797,6 +802,8 @@ try {
     assert.match(await page.locator('#pair-' + pair + ' a').getAttribute('data-action'), /action unclassified/);
   }
   assert.equal(await page.locator('#pair-setmelanotide-MC1R a').getAttribute('data-action'), 'Weaker agonist');
+  assert.equal(await page.locator('#pair-note .dot.inverse').count(), 1);
+  assert.equal(await pairLinks.count(), 0);
   await checkShare('/explorer', '?ligand=agrp#pair-agrp-MC4R');
   await open('/explorer#pair-agrp-MC3R');
   await page.locator('#pair-agrp-MC4R a').press('Enter');
@@ -804,6 +811,30 @@ try {
   await page.goBack();
   await page.locator('#pair-agrp-MC3R a[tabindex="0"]').waitFor();
   assert.equal(await page.locator('.record-dot[tabindex="0"]').count(), 1);
+  await open('/explorer#pair-a-msh-MC4R');
+  await page.locator('#pair-note .dot.agonist').waitFor();
+  assert.equal(await page.locator('.pair-head').getAttribute('data-receptor'), 'MC4R');
+  assert.deepEqual(await pairLinks.evaluateAll(links => links.map(a => a.getAttribute('href'))), [
+    '/pomc#peptide-a-msh', '/system#path-mc4r', '/structures?receptor=MC4R&q=%CE%B1-MSH#receptor-structures',
+  ]);
+  // Same receptor, different peptide. Neither the α-MSH pathway nor the β-MSH structure at MC3R applies.
+  await page.locator('#pair-b-msh-MC4R a').press('Enter');
+  await page.locator('.pair-links a[href="/pomc#peptide-b-msh"]:visible').waitFor();
+  assert.equal(await pairLinks.count(), 1);
+  await page.locator('#pair-acth-MC2R a').press('Enter');
+  await page.locator('.pair-links a[href="/system#path-mc2r"]:visible').waitFor();
+  assert.equal(await atlasMark.getAttribute('data-atlas'), 'MC2R');
+  await page.locator('#reset').click();
+  assert.equal(await pairLinks.count(), 0);
+  assert.equal(await atlasMark.count(), 0);
+  assert.equal(await page.locator('.pair-head').count(), 0);
+  await open('/explorer#pair-setmelanotide-MC4R');
+  await page.locator('.pair-links a[href^="/structures"]:visible').click();
+  await page.locator('#structure-evidence input').waitFor();
+  const matched = page.locator('.complex-row:visible');
+  assert.ok(await matched.count() > 0);
+  assert.ok(await matched.evaluateAll(rows => rows.every(row =>
+    row.dataset.receptor === 'MC4R' && row.dataset.search.includes('Setmelanotide'))));
   await open('/selectivity/structures');
   const cross = page.locator('[data-module="cross-receptor"]');
   const crossResult = cross.locator('.controls [role=status]');
@@ -1556,6 +1587,7 @@ try {
   assert.equal(await plain.locator('.finder form').isVisible(), false);
   await plain.goto(new URL('/explorer#pair-agrp-MC4R', base).href);
   assert.ok(await plain.locator('.ex-head').first().isDisabled());
+  assert.equal(await plain.locator('.ex-head svg:visible').count(), 5);
   assert.match(await plain.locator('td:target a').getAttribute('aria-label'), /Inverse agonist/);
   await plain.goto(new URL('/selectivity/structures',base).href);
   assert.equal(await plain.locator('[data-ligand]:visible .line').count(),40);
