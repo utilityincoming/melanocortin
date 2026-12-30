@@ -217,21 +217,21 @@ try {
   assert.ok(await page.locator('.routes a[href="/structures#receptor-structures"]').isVisible());
   await open('/directory?q=7f55#page-search');
   await page.locator('ul[data-index-group="Results"] a[href="/structures?q=7F55#receptor-structures"]').click();
-  await page.locator('#structure-evidence input').waitFor();
+  await page.locator('#structure-evidence input[type=search]').waitFor();
   assert.equal(await page.locator('.complex-row:visible').count(),1);
   assert.match(await page.locator('.complex-row:visible').innerText(), /Bremelanotide/);
   await open('/explorer?ligand=a-msh#ex-detail');
   assert.equal(await page.locator('[aria-label="Structures by compound"] div a').count(),9);
   assert.equal(await page.locator('[aria-label="Structures by compound"] div a[href="/structures?q=CRN04894#receptor-structures"]').count(),1);
   await page.locator('#selection a[href^="/structures?q="]').click();
-  await page.locator('#structure-evidence input').waitFor();
+  await page.locator('#structure-evidence input[type=search]').waitFor();
   assert.equal(await page.locator('.complex-row:visible').count(),4);
   for (const [id,count] of [['MC1R',5],['MC2R',3],['MC3R',6],['MC4R',15],['MC5R',3]]) {
     await open('/receptors/'+id.toLowerCase());
     await page.locator('a[href="/structures?receptor='+id+'#receptor-structures"]').first().click();
-    await page.locator('#structure-evidence input').waitFor();
+    await page.locator('#structure-evidence input[type=search]').waitFor();
     assert.equal(await page.locator('.complex-row:visible').count(),count);
-    assert.equal(await page.locator('#structure-evidence [name=receptor]').inputValue(),id);
+    assert.equal(await page.locator('#structure-evidence [name=receptor]:checked').inputValue(),id);
   }
   await open('/literature/pmid-37524700');
   const deposits = page.locator('.lit-structures a');
@@ -239,12 +239,12 @@ try {
     ['8INR', '8IOC', '8IOD'].map(id => 'https://www.rcsb.org/structure/' + id));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator('a[href="/structures?q=37524700#receptor-structures"]').click();
-  await page.locator('#structure-evidence input').waitFor();
+  await page.locator('#structure-evidence input[type=search]').waitFor();
   assert.deepEqual(await page.locator('.complex-row:visible').evaluateAll(rows => rows.map(r => r.dataset.pdb).sort()),
     ['8INR', '8IOC', '8IOD']);
   await open('/structures#receptor-structures');
   const atlas = page.locator('#structure-evidence');
-  const queryAtlas = atlas.locator('input');
+  const queryAtlas = atlas.locator('input[type=search]');
   const matchesAtlas = atlas.locator('.complex-row:visible');
   await queryAtlas.waitFor();
   assert.equal(await atlas.locator('[role=status]').innerText(), '32 structures · 12 indexed papers');
@@ -252,7 +252,19 @@ try {
   assert.ok(localCount > 0);
   assert.ok((await page.locator('body').textContent()).includes(`The local comparison tool uses ${localCount} of those models.`));
   assert.equal(await atlas.locator('.downloads a[download]').count(),4);
+  const receptorCounts = () => atlas.locator('.choices .count').evaluateAll(items => items.map(el => Number(el.textContent)));
+  const allReceptors = atlas.locator('[name=receptor][value=""]');
+  assert.equal(await atlas.locator('.choices svg:visible').count(), 5);
+  assert.deepEqual(await receptorCounts(), [5,3,6,15,3]);
+  await allReceptors.press('ArrowRight');
+  assert.equal(await matchesAtlas.count(), 5);
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await matchesAtlas.count(), 3);
+  assert.equal(new URL(page.url()).searchParams.get('receptor'), 'MC2R');
+  await allReceptors.check();
+  assert.equal(await matchesAtlas.count(), 32);
   await atlas.locator('[name=category]').selectOption('Unliganded');
+  assert.deepEqual(await receptorCounts(), [1,1,1,1,1]);
   const exportSelection = async format=>{
     const [file] = await Promise.all([page.waitForEvent('download'),
       atlas.locator('[data-format="'+format+'"]').click()]);
@@ -276,11 +288,16 @@ try {
   assert.match(await matchesAtlas.innerText(), /No PMID listed/);
   await queryAtlas.fill('alpha msh');
   assert.equal(await matchesAtlas.count(), 4);
-  await atlas.locator('[name=receptor]').selectOption('MC4R');
+  assert.deepEqual(await receptorCounts(), [1,0,1,1,1]);
+  await atlas.locator('[name=receptor][value=MC4R]').check();
+  assert.deepEqual(await receptorCounts(), [1,0,1,1,1]);
   assert.equal(await matchesAtlas.first().getAttribute('data-pmid'), '34433901');
   await atlas.locator('[name=method]').selectOption('X-ray');
   assert.equal(await matchesAtlas.count(), 0);
   assert.ok(await atlas.locator('.selection').isHidden());
+  assert.deepEqual(await receptorCounts(), [0,0,0,0,0]);
+  await queryAtlas.fill('');
+  assert.deepEqual(await receptorCounts(), [0,0,0,3,0]);
   await queryAtlas.fill('6w25');
   await page.reload();
   await queryAtlas.waitFor();
@@ -288,6 +305,8 @@ try {
   assert.equal(await atlas.locator('[name=method]').inputValue(), 'X-ray');
   assert.equal(await atlas.locator('[role=status]').innerText(), '1 structure · 1 indexed paper');
   await atlas.locator('.summary button').click();
+  assert.ok(await allReceptors.isChecked());
+  assert.deepEqual(await receptorCounts(), [5,3,6,15,3]);
   await queryAtlas.fill('34433901');
   assert.equal(await matchesAtlas.count(), 4);
   await queryAtlas.fill('Luo');
@@ -830,7 +849,7 @@ try {
   assert.equal(await page.locator('.pair-head').count(), 0);
   await open('/explorer#pair-setmelanotide-MC4R');
   await page.locator('.pair-links a[href^="/structures"]:visible').click();
-  await page.locator('#structure-evidence input').waitFor();
+  await page.locator('#structure-evidence input[type=search]').waitFor();
   const matched = page.locator('.complex-row:visible');
   assert.ok(await matched.count() > 0);
   assert.ok(await matched.evaluateAll(rows => rows.every(row =>
@@ -924,7 +943,7 @@ try {
   await acthStructure.locator('summary').click();
   assert.match(await acthStructure.innerText(),/Human MC2R with MRAP1.*mouse MC2R/);
   await acthStructure.locator('a[href*="q=8GY7"]').click();
-  await page.locator('#structure-evidence input').waitFor();
+  await page.locator('#structure-evidence input[type=search]').waitFor();
   const visibleAssay = page.locator('.complex-row:visible .assay');
   assert.match(await visibleAssay.innerText(),/Mouse receptor in assay · Human MC2R in structure/);
   assert.deepEqual(await page.locator('.complex-row .assay a').evaluateAll(links=>
