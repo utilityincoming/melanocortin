@@ -1,42 +1,63 @@
 ---
 import { evidence } from '../data/structure-evidence';
-import type { Receptor } from '../data/receptors';
+import { atlasEntry } from '../data/receptor-atlas';
+import ReceptorEngraving from './ReceptorEngraving.astro';
+import type { Receptor, ReceptorId } from '../data/receptors';
 import ReceptorFamily from './ReceptorFamily.astro';
 import ReceptorFacts from './ReceptorFacts.astro';
 
 interface Props { receptor: Receptor }
 const { receptor } = Astro.props;
-const guides: Record<string, { peer: string; questions: [string, string][] }> = {
-  mc1r: { peer: 'mc5r', questions: [
+const guides: Record<ReceptorId, { motif: string; peer: string; questions: [string, string][] }> = {
+  MC1R: { motif: 'Pigment granules', peer: 'mc5r', questions: [
     ['How does MC1R control pigmentation?', '#pigmentation'],
     ['Which variants affect red hair?', '#section-which-mc1r-variants-cause-red-hair'],
     ['Why is selective targeting difficult?', '/mc1r-selectivity'],
   ] },
-  mc2r: { peer: 'mc4r', questions: [
+  MC2R: { motif: 'Adrenal layers', peer: 'mc4r', questions: [
     ['Why does MC2R respond only to ACTH?', '#section-why-only-acth'],
     ['What does MRAP contribute?', '#section-why-does-mc2r-need-the-chaperone-mrap'],
     ['Why block the ACTH receptor?', '#section-why-would-a-drug-block-the-acth-receptor'],
   ] },
-  mc3r: { peer: 'mc4r', questions: [
+  MC3R: { motif: 'Growth rings', peer: 'mc4r', questions: [
     ['How is energy partitioned?', '#section-how-does-mc3r-shape-energy-partitioning'],
     ['What links nutrition and puberty?', '#section-how-does-mc3r-time-growth-and-puberty'],
     ['What does meal timing reveal?', '#section-keeping-time-with-meals'],
   ] },
-  mc4r: { peer: 'mc3r', questions: [
+  MC4R: { motif: 'Neural branches', peer: 'mc3r', questions: [
     ['See the full appetite circuit', '#appetite-circuit'],
     ['How does setmelanotide act?', '#section-how-does-setmelanotide-restore-mc4r-signaling'],
     ['Where does Kir7.1 enter the pathway?', '#section-under-the-hood-structure-calcium-and-a-second-wire'],
   ] },
-  mc5r: { peer: 'mc1r', questions: [
+  MC5R: { motif: 'Glandular lobules', peer: 'mc1r', questions: [
     ['What do mouse knockouts show?', '#section-what-does-mc5r-do-in-sebaceous-glands'],
     ['When do human sebocytes express MC5R?', '#section-a-marker-of-the-maturing-sebocyte'],
     ['What evidence links MC5R to metabolism?', '#section-fuel-at-the-periphery'],
   ] },
 };
 const structures = evidence.filter(model=>model.id===receptor.id);
-const { peer, questions } = guides[receptor.slug];
+const { motif, peer, questions } = guides[receptor.id];
+const atlas = atlasEntry(receptor.id);
 ---
 <ReceptorFamily current={receptor.slug} />
+<div class="identity">
+  <figure>
+    <ReceptorEngraving receptor={receptor.id} size="signature" />
+    <figcaption>
+      <span class="eyebrow">Conceptual engraving</span>
+      <strong>{motif}</strong>
+      <p>The seven central circles represent the helices that cross the cell membrane.</p>
+      <a href={`/receptors?receptor=${receptor.slug}#receptor-atlas`}>{receptor.id} in the atlas →</a>
+    </figcaption>
+  </figure>
+  <div class="structure">
+    <div>
+      <strong>Human {receptor.id} with {atlas.ligand}{receptor.id === 'MC2R' && ' and MRAP1'}</strong>
+      <div>Cryo-EM · {atlas.resolution} Å · <a href={atlas.record}>PDB {atlas.pdb}</a></div>
+    </div>
+    <a href={atlas.viewer} aria-label={`View in 3D ↗ · ${receptor.id} at RCSB`}>View in 3D ↗</a>
+  </div>
+</div>
 <nav class="my-4" aria-label={`Explore ${receptor.id}`}>
   {questions.map(([question, href]) => <a class="question" href={href}>{question}</a>)}
 </nav>
@@ -53,6 +74,27 @@ const { peer, questions } = guides[receptor.slug];
   <a href="#sources">Sources</a>
 </div>
 <style>
+  .identity { container-type: inline-size; color: var(--text-muted); font: .9rem/1.5 var(--font-sans); }
+  figure {
+    display: grid; grid-template-columns: 31% 1fr; align-items: center; gap: 5%;
+    margin: 0; padding: 1.25rem 0;
+  }
+  .eyebrow { font: 600 .7rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+  figcaption strong { display: block; margin-block: .25rem; color: var(--text); font: 400 clamp(1.45rem, 5cqi, 1.85rem)/1.12 var(--font-serif); }
+  figcaption p { margin: .45rem 0; }
+  .identity a { display: inline-flex; align-items: center; min-height: 1.85rem; font-weight: 600; }
+  .structure {
+    display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; justify-content: space-between;
+    border-block: 1px solid var(--border); padding: .7rem 0; font-size: .86rem;
+  }
+  .structure strong { color: var(--text); font-weight: 600; }
+  .structure div a { text-decoration: underline; text-underline-offset: .18em; }
+  @container (width < 24rem) {
+    figure { grid-template-columns: 32% 1fr; gap: .8rem; }
+    .eyebrow { font-size: .65rem; letter-spacing: .06em; }
+    figcaption strong { font-size: 1.25rem; }
+    figcaption p { font-size: .83rem; }
+  }
   a, summary { color: var(--accent-strong); }
   a { min-height: 1.6rem; }
   a:hover, a:focus-visible, summary:hover { text-decoration: underline; text-underline-offset: .2em; }

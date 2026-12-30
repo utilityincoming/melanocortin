@@ -1,3 +1,16 @@
+// A profile can open its own lesson without changing the comparison below.
+const atlas = document.getElementById('receptor-atlas')!;
+const requested = new URLSearchParams(location.search).get('receptor');
+for (const option of atlas.querySelectorAll<HTMLInputElement>('input[name="atlas-receptor"]')) {
+  if (option.value === requested) option.checked = true;
+  option.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('receptor', option.value);
+    url.hash = atlas.id;
+    history.replaceState(history.state, '', url);
+  });
+}
+
 const comparison = document.getElementById('receptor-guide')!;
 const controls = comparison.querySelector<HTMLElement>('.pickers')!;
 const all = controls.querySelector('input')!;
