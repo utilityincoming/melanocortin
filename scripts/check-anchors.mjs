@@ -1,7 +1,7 @@
 // Deep-link landing gate over the BUILT pages in dist/ (Playwright).
 //
 //   npm run check:anchors   (after a build; CI runs it, postbuild does not)
-//   node scripts/check-anchors.mjs [--report]
+//   node scripts/check-anchors.mjs [--report] [--width 390|1280]
 //
 // Opens sampled fragment targets (#ref-N, #cite-*, #stage-*, #fig-*, #figure-*, #src-*,
 // .aff-row and .variant-record ids) in a fresh page at 390px and 1280px wide
@@ -27,7 +27,14 @@ const PAGES = [
 ];
 const PATTERNS = [/^ref-/, /^cite-/, /^stage-/, /^fig-/, /^figure-/, /^src-/];
 const CLASSES = ['aff-row', 'variant-record'];
-const WIDTHS = [[390, 844], [1280, 800]];
+const ALL_WIDTHS = [[390, 844], [1280, 800]];
+// CI runs each width as its own job; without --width both are checked.
+const onlyWidth = process.argv.includes('--width') ? process.argv[process.argv.indexOf('--width') + 1] : null;
+const WIDTHS = ALL_WIDTHS.filter(([w]) => !onlyWidth || String(w) === onlyWidth);
+if (!WIDTHS.length) {
+  console.error(`check-anchors: unknown --width ${onlyWidth}; use ${ALL_WIDTHS.map(([w]) => w).join(' or ')}.`);
+  process.exit(2);
+}
 const TOLERANCE = 200;
 const report = process.argv.includes('--report');
 // Diagnostic: render everything (no content-visibility) to tell placeholder
