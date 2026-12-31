@@ -4,6 +4,9 @@ name: CI
 # inline link, or dead internal link is caught here instead of at the Vercel
 # deploy. `npm run build` runs the postbuild guards
 # (check-link-whitespace + check-internal-links) on its own.
+#
+# The browser checks then run in parallel against that one build. Each is its
+# own job, so one failure does not hide the others.
 
 on:
   push:
@@ -13,8 +16,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR replaces its running check. Every commit on main gets its
+# own group and runs to the end: merges land faster than a run finishes, and
+# cancelling left most of main unchecked.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -48,48 +54,81 @@ jobs:
         run: npx astro check
       - name: Build + link guards
         run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 3
+
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - name: External reference links (report only)
         # HEAD-then-GET every cited URL. Prints new 404s as warnings against the
         # baseline in scripts/external-links-baseline.json; never fails the job.
         continue-on-error: true
         timeout-minutes: 10
         run: npm run check:links-external
-      - name: Deep-link landings (fragment targets land under the header)
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
-        run: npm run check:anchors
-      - name: Mobile performance budget (LCP and CLS on slow 4G)
-        # Lighthouse on four sample pages, devtools throttling. Linked
-        # stylesheets once pushed LCP past the 1500 ms budget unnoticed,
-        # because this check ran only by hand.
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm run check:performance
-      - name: Accessibility (axe-core + keyboard checks, every page, light and dark)
-        # Uses the runner's preinstalled Chrome; no browser download.
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
-        run: npm run check:a11y
-      - name: Check chart contrast and evidence badge focus
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm run check:contrast
-      - name: Interactive UI (search, shared views, matrix keys, dose readout, no-JS fallbacks)
-        # Ran only by hand until now, and four assertions had gone stale
-        # unnoticed: it stopped at the first and never reached the rest.
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm run check:ui
-      - name: Figures (phone layouts, label floor, overlap and bounds at 320px)
-        # Guards the 27 phone layouts: same words as the desktop drawing, no
-        # text crossing shapes, labels at least 10.5px, nothing past the edge,
-        # and no phone drawing visible on desktop. Ran only by hand until now.
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm run check:figures
-      - name: Reference design (no sideways scroll, axe on key pages, search and breadcrumb coverage, theme, print, fragments)
-        # Ran only by hand and had drifted: it opened trailing-slash URLs, which
-        # are 404s, and screenshotted the error pages into docs/evidence.
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm run check:design
+
+  browser:
+    needs: build
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Fragment targets land under the header.
+          - name: Deep links (390px)
+            run: npm run check:anchors -- --width 390
+          - name: Deep links (1280px)
+            run: npm run check:anchors -- --width 1280
+          # LCP and CLS on slow 4G: Lighthouse on four sample pages, devtools
+          # throttling. Keep it alone in its job; other work skews the timings.
+          - name: Mobile performance budget
+            run: npm run check:performance
+          # axe-core + keyboard checks on every page.
+          - name: Accessibility (light)
+            run: npm run check:a11y -- --theme light
+          - name: Accessibility (dark)
+            run: npm run check:a11y -- --theme dark
+          # Search, shared views, matrix keys, dose readout, no-JS fallbacks.
+          - name: Interactive UI
+            run: npm run check:ui
+          # Contrast: chart palette and evidence badge focus.
+          # Figures: phone layouts say the same words as the desktop drawing, no
+          # text crosses shapes, labels are at least 10.5px, nothing passes the
+          # edge at 320px, and no phone drawing shows on desktop.
+          # Design: no sideways scroll, axe on key pages, search and breadcrumb
+          # coverage, theme, print, fragments.
+          - name: Contrast, figures and design
+            run: |
+              status=0
+              npm run check:contrast || status=1
+              npm run check:figures || status=1
+              npm run check:design || status=1
+              exit $status
+    env:
+      # The runner's preinstalled Chrome; no browser download.
+      CHROME_PATH: /usr/bin/google-chrome
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - run: ${{ matrix.run }}

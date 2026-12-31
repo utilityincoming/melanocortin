@@ -2,7 +2,7 @@
 // JSON-LD structure, heading hierarchy, and (with --axe) axe-core on sample
 // pages. Prints a summary and writes JSON to reports/ (git-ignored).
 //
-//   npm run build && node scripts/audit-site.mjs [--axe] [--json out.json]
+//   npm run build && node scripts/audit-site.mjs [--axe] [--theme light|dark] [--json out.json]
 //
 // Exit code is non-zero when any hard check fails, so it can gate CI.
 // Rich-result checks mirror Google's documented required properties for
@@ -26,6 +26,13 @@ const wantAxe = args.includes('--axe');
 const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
 // axe covers every built page by default; --pages /a,/b narrows it.
 const onlyPages = args.includes('--pages') ? args[args.indexOf('--pages') + 1].split(',') : null;
+// CI runs each theme as its own job; without --theme both are checked.
+const onlyTheme = args.includes('--theme') ? args[args.indexOf('--theme') + 1] : null;
+const THEMES = ['light', 'dark'].filter((t) => !onlyTheme || t === onlyTheme);
+if (!THEMES.length) {
+  console.error(`✗ Unknown --theme ${onlyTheme}; use light or dark.`);
+  process.exit(2);
+}
 const CONCURRENCY = 4;
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
@@ -306,7 +313,7 @@ if (wantAxe) {
     .catch(() => chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }));
   const axePages = onlyPages ?? pages.map((p) => p.route).sort();
   const axeSrc = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
-  for (const theme of ['light', 'dark']) {
+  for (const theme of THEMES) {
     const ctx = await browser.newContext({ colorScheme: theme });
     // Record CSP violations from the first byte. Init scripts and evaluate()
     // run over the devtools protocol, which the page's CSP does not govern.
