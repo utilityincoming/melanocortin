@@ -50,7 +50,9 @@ try {
   assert.equal(await pomcLink.getAttribute('href'), '/pomc');
   assert.equal(await page.locator('animateMotion, animate').count(), 0);
   assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
-  const press = selector => page.locator(selector).first().press('Enter');
+  // Preview buttons are disabled until their script loads. Pressing one earlier
+  // sends Enter to the focused summary, which closes the collection.
+  const press = selector => page.locator(selector).first().and(page.locator(':not(:disabled)')).press('Enter');
   const collections = page.locator('details.collection');
   assert.equal(await page.locator('.scientific-figure:visible').count(), 0);
   // Wide screens start with the first collection open.
