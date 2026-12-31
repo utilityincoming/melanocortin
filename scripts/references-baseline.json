@@ -5418,6 +5418,134 @@
    "key": "src-pmc10113127"
   }
  ],
+ "/the-last-sunburn": [
+  {
+   "n": 1,
+   "authors": "Cone RD.",
+   "title": "Studies on the physiological functions of the melanocortin system.",
+   "source": "Endocr Rev. 27(7):736–49.",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17077189/",
+   "key": "pmid-17077189"
+  },
+  {
+   "n": 2,
+   "authors": "Barnetson RS, Ooi TK, Zhuang L, et al.",
+   "title": "[Nle4-D-Phe7]-α-melanocyte-stimulating hormone significantly increased pigmentation and decreased UV damage in fair-skinned Caucasian volunteers.",
+   "source": "J Invest Dermatol. 126(8):1869–78.",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16763547/",
+   "key": "pmid-16763547"
+  },
+  {
+   "n": 3,
+   "authors": "D'Orazio JA, Nobuhisa T, Cui R, et al.",
+   "title": "Topical drug rescue strategy and skin protection based on the role of Mc1r in UV-induced tanning.",
+   "source": "Nature. 443(7109):340–4.",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16988713/",
+   "key": "pmid-16988713"
+  },
+  {
+   "n": 4,
+   "authors": "Mujahid N, Liang Y, Murakami R, et al.",
+   "title": "A UV-independent topical small-molecule approach for melanin production in human skin.",
+   "source": "Cell Rep. 19(11):2177–2184.",
+   "year": "2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5549921/",
+   "key": "src-pmc5549921"
+  },
+  {
+   "n": 5,
+   "authors": "Langendonk JG, Balwani M, Anderson KE, et al.",
+   "title": "Afamelanotide for erythropoietic protoporphyria.",
+   "source": "N Engl J Med. 373(1):48–59 — the pivotal trials of increased pain-free light exposure.",
+   "year": "2015",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26132941/",
+   "key": "pmid-26132941"
+  },
+  {
+   "n": 6,
+   "authors": "Dermatology Times.",
+   "title": "Dersimelagon NDA accepted by FDA with priority review for EPP, XLP.",
+   "source": "News report on the 2026 NDA acceptance and review timeline.",
+   "year": "2026",
+   "url": "https://www.dermatologytimes.com/view/dersimelagon-nda-accepted-fda-priority-review-epp-xlp",
+   "key": "src-dersimelagon-nda-accepted-by-fda-priority-2026"
+  },
+  {
+   "n": 7,
+   "authors": "US FDA.",
+   "title": "SCENESSE (afamelanotide) implant, for subcutaneous use — prescribing information.",
+   "source": "FDA label (NDA 210797) — mechanism and indication.",
+   "year": "2019",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+   "key": "src-scenesse-afamelanotide-implant-prescribing-information-2019"
+  },
+  {
+   "n": 8,
+   "authors": "Rhythm Pharmaceuticals.",
+   "title": "Imcivree (setmelanotide) injection prescribing information.",
+   "source": "DailyMed, version 15.",
+   "year": "2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+   "key": "src-imcivree-setmelanotide-prescribing-information-2026"
+  },
+  {
+   "n": 9,
+   "authors": "Zhu X, Callahan MF, Gruber KA, et al.",
+   "title": "Melanocortin-4 receptor antagonist TCMCB07 ameliorates cancer- and chronic kidney disease-associated cachexia.",
+   "source": "J Clin Invest. 130(9):4921–4934.",
+   "year": "2020",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32544087/",
+   "key": "pmid-32544087"
+  },
+  {
+   "n": 10,
+   "authors": "ClinicalTrials.gov.",
+   "title": "A Study to Evaluate Atumelnant in Adults With Congenital Adrenal Hyperplasia.",
+   "source": "Trial registry · NCT07144163.",
+   "year": "2026",
+   "url": "https://clinicaltrials.gov/study/NCT07144163",
+   "key": "src-nct07144163"
+  },
+  {
+   "n": 11,
+   "authors": "Seiler JL, Impastato AC, Zhang EX, et al.",
+   "title": "Dual activation of MC3R and MC4R drives weight loss and reduces food intake in male primates with obesity.",
+   "source": "Nat Commun. 17:4808.",
+   "year": "2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42215442/",
+   "key": "pmid-42215442"
+  },
+  {
+   "n": 12,
+   "authors": "Eisinger M, Li WH, Anthonavage M, et al.",
+   "title": "A melanocortin receptor 1 and 5 antagonist inhibits sebaceous gland differentiation and the production of sebum-specific lipids.",
+   "source": "J Dermatol Sci. 63(1):23–32.",
+   "year": "2011",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21602033/",
+   "key": "pmid-21602033"
+  },
+  {
+   "n": 13,
+   "authors": "Bornstein SR, Allolio B, Arlt W, et al.",
+   "title": "Diagnosis and treatment of primary adrenal insufficiency: an Endocrine Society clinical practice guideline.",
+   "source": "J Clin Endocrinol Metab. 101(2):364–89.",
+   "year": "2016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26760044/",
+   "key": "pmid-26760044"
+  },
+  {
+   "n": 14,
+   "authors": "Greenfield JR, Miller JW, Keogh JM, et al.",
+   "title": "Modulation of blood pressure by central melanocortinergic pathways.",
+   "source": "N Engl J Med. 360(1):44–52.",
+   "year": "2009",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19092146/",
+   "key": "pmid-19092146"
+  }
+ ],
  "/topical-tanning": [
   {
    "n": 1,

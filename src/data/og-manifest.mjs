@@ -103,6 +103,7 @@ export const ogPages = [
   { slug: 'cushings-disease', eyebrow: 'THE CONDITION', title: "Cushing's disease & the ACTH signal" },
   { slug: 'rheumatoid-arthritis', eyebrow: 'THE CONDITION', title: 'Rheumatoid arthritis & resolution' },
   { slug: 'conditions', eyebrow: 'THE CONDITIONS MAP', title: 'What melanocortins treat — by evidence' },
+  { slug: 'the-last-sunburn', eyebrow: 'A FUTURE HISTORY', title: 'The last sunburn' },
   { slug: 'why-melanocortins', eyebrow: 'WHY THIS SITE EXISTS', title: 'Why melanocortins' },
   { slug: 'glp1-and-melanocortin', eyebrow: 'METABOLIC CIRCUITRY', title: 'From GLP-1 to Melanocortin' },
   { slug: 'biased-agonism', eyebrow: 'DRUG DESIGN', title: 'Biased Agonism & Tissue Delivery' },

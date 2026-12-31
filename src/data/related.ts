@@ -23,6 +23,11 @@ export const PAGES: Record<string, PageMeta> = {
     title: 'The conditions map',
     blurb: 'Every condition a melanocortin drug treats or is being tested in, sorted by how strong the evidence is.',
   },
+  'the-last-sunburn': {
+    href: '/the-last-sunburn',
+    title: 'The last sunburn',
+    blurb: 'A future history told from 2066: how the world stopped burning, and the real science the story starts from.',
+  },
   'why-melanocortins': {
     href: '/why-melanocortins',
     title: 'Why melanocortins',
@@ -423,7 +428,8 @@ export const RELATED: Record<string, string[]> = {
   'cushings-disease': ['atumelnant', 'congenital-adrenal-hyperplasia', 'familial-glucocorticoid-deficiency', 'addisons-disease', 'acth', 'receptors/mc2r', 'melanocortin-antagonists', 'conditions'],
   atumelnant: ['congenital-adrenal-hyperplasia', 'cushings-disease', 'receptors/mc2r', 'acth', 'melanocortin-antagonists', 'addisons-disease', 'pipeline'],
   conditions: ['pipeline', 'therapeutics', 'melanocortin-agonists', 'melanocortin-antagonists', 'inflammation', 'receptors', 'why-melanocortins'],
-  'why-melanocortins': ['system', 'receptors', 'therapeutics', 'conditions', 'fearfully-and-wonderfully-made', 'glossary'],
+  'the-last-sunburn': ['fearfully-and-wonderfully-made', 'receptors/mc1r', 'why-melanocortins', 'glp1-and-melanocortin', 'pipeline', 'literature/evidence-gaps'],
+  'why-melanocortins': ['system', 'receptors', 'therapeutics', 'conditions', 'fearfully-and-wonderfully-made', 'the-last-sunburn', 'glossary'],
   system: ['pomc', 'receptors', 'alpha-msh', 'therapeutics', 'genetics', 'inflammation', 'why-melanocortins', 'glossary'],
   pomc: ['system', 'alpha-msh', 'acth', 'beta-msh', 'gamma-msh', 'receptors'],
   'fearfully-and-wonderfully-made': ['why-melanocortins', 'receptors/mc1r', 'genetics', 'system', 'alpha-msh', 'effects'],

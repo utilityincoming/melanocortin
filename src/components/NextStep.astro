@@ -1,0 +1,60 @@
+---
+// The receptor ledger on /the-last-sunburn. Each row sets one line of story
+// beside the nearest real evidence. `step` marks how far that evidence has
+// gone. The last step is always ahead, so no row may reach it.
+import Cite from './Cite.astro';
+
+const steps = ['Lab or animals', 'Human trials', 'Approved, narrow use', 'Everyday medicine'];
+
+interface Row {
+  receptor: string;
+  href: string;
+  story: string;
+  step: 0 | 1 | 2;
+  /** Real findings, each with its own source. */
+  here: { text: string; ref: number }[];
+  next: string;
+  nextRef?: number;
+}
+interface Props {
+  rows: Row[];
+}
+const { rows } = Astro.props;
+---
+
+<div class="next-step not-prose my-8">
+  {rows.map((row) => (
+    <section class="step-row" aria-labelledby={`next-${row.receptor.toLowerCase()}`}>
+      <h3 id={`next-${row.receptor.toLowerCase()}`}><a href={row.href}>{row.receptor}</a></h3>
+      <p class="story"><span class="tag">Story</span> {row.story}</p>
+      <ol class="track" aria-label={`Furthest evidence so far: ${steps[row.step]}`}>
+        {steps.map((label, i) => (
+          <li class:list={[{ reached: i <= row.step, here: i === row.step }]}>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ol>
+      <dl>
+        <div><dt>Already here</dt><dd>{row.here.map(({ text, ref }, i) => <>{i > 0 && ' '}{text}<Cite n={ref} /></>)}</dd></div>
+        <div><dt>Next step</dt><dd>{row.next}{row.nextRef && <Cite n={row.nextRef} />}</dd></div>
+      </dl>
+    </section>
+  ))}
+</div>
+
+<style>
+  .next-step { border-block: 1px solid var(--border); }
+  .step-row { padding: 1.5rem 0; break-inside: avoid; }
+  .step-row + .step-row { border-top: 1px solid var(--border); }
+  h3 { margin-top: 0; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; }
+  .story { margin-top: 0.35rem; font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; line-height: 1.5; }
+  .tag { margin-right: 0.35rem; font-family: var(--font-mono); font-size: 0.8125rem; font-style: normal; font-weight: 600; color: var(--accent-strong); }
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 1rem; padding: 0; list-style: none; }
+  .track li { position: relative; margin: 0; padding: 1.1rem 0.5rem 0 0; font-size: 0.8125rem; line-height: 1.3; color: var(--text-muted); }
+  .track li::before { content: ''; position: absolute; top: 0.3rem; left: 0; right: 0; border-top: 2px dashed var(--text-muted); }
+  .track li.reached::before { top: 0.2rem; border-top: 5px solid var(--accent); }
+  .track li.here { font-weight: 600; color: var(--text); }
+  dl { display: grid; gap: 1rem; margin-top: 1rem; font-size: 0.9375rem; line-height: 1.6; }
+  dt { font-weight: 600; }
+  @media (min-width: 40rem) { dl { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+</style>
