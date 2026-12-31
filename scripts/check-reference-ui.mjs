@@ -659,10 +659,15 @@ try {
   assert.equal(await citations.count(), await programs.locator('[data-study-source]').count());
   assert.ok(await citations.evaluateAll(items => items.every(item =>
     item.querySelector('.evidence-grade')?.getAttribute('href') === '/methodology#' + item.getAttribute('data-source-type'))));
+  // Read the expected count from the unfiltered badges, so adding a registry
+  // source to a program does not break this check.
+  const registryPrograms = await programs.locator('.evidence-grade[href="/methodology#registry"]').evaluateAll(badges =>
+    new Set(badges.map(badge => badge.closest('.program').id)).size);
+  assert.ok(registryPrograms > 1 && registryPrograms < 22);
   await sourceType.selectOption('registry');
   await page.reload();
-  assert.equal(await programs.count(), 5);
-  assert.equal(await programs.locator('[data-match]').count(), 5);
+  assert.equal(await programs.count(), registryPrograms);
+  assert.equal(await programs.locator('[data-match]').count(), registryPrograms);
   await filters.locator('[data-view-param=receptor]').selectOption('MC2R');
   assert.equal(await programs.count(), 1);
   assert.ok(await programs.locator('[data-source-type=abstract]').isVisible());
