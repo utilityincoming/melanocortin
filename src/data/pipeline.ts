@@ -181,9 +181,10 @@ export const pipeline: PipelineEntry[] = [
     target: 'Dual MC3R/MC4R agonist',
     indication: 'Obesity',
     sponsor: 'Kalohexis',
-    stage: 0,
+    stage: 1,
     status: 'active',
-    note: 'Oral dual agonist cut body weight 11.7% in obese primates at 13 weeks, mostly as fat mass (Nat Commun 2026); IND-stage',
+    milestone: 'dual-mc3r-mc4r-710go-phase-1-dosing',
+    note: 'A placebo-controlled first-in-human trial is under way in Australia, with no human results reported. In obese primates, the oral dual agonist cut body weight 11.7% at 13 weeks.',
     href: '/pipeline#dual-mc3r-mc4r',
   },
   {

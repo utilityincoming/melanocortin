@@ -19,7 +19,7 @@ const sources: Record<string, Source[]> = {
   'stage-mifomelatide-tcmcb07': [['Review', 'https://pubmed.ncbi.nlm.nih.gov/42057680/']],
   'stage-resomelagon-ap1189': [['Sponsor update', 'https://www.synactpharma.com/en/synact-pharma-publishes-q2-2026-interim-results/']],
   'stage-dersimelagon-immunology': [['Registry · NCT04440592', 'https://clinicaltrials.gov/study/NCT04440592']],
-  'stage-dual-mc3r-mc4r-agonists-710go': [['Primate study', 'https://pubmed.ncbi.nlm.nih.gov/42215442/']],
+  'stage-dual-mc3r-mc4r-agonists-710go': [['WHO registry copy · ACTRN12626000541303', 'https://trialsearch.who.int/Trial2.aspx?TrialID=ACTRN12626000541303'], ['Primate study', 'https://pubmed.ncbi.nlm.nih.gov/42215442/']],
   'stage-biased-next-gen-mc4r-agonists': [['Review', 'https://pubmed.ncbi.nlm.nih.gov/42508632/']],
   'stage-atumelnant-crn04894': [['Phase 2 abstract', 'https://academic.oup.com/jes/article/9/Supplement_1/bvaf149.272/8298490']],
   'stage-atumelnant-crn04894-cushings': [['Sponsor findings', 'https://www.biospace.com/crinetics-announces-positive-initial-findings-at-endo-2024-for-atumelnant-in-two-ongoing-open-label-studies-for-the-treatment-of-congenital-adrenal-hyperplasia-cah-and-acth-dependent-cushing-s-syndrome-adcs']],
