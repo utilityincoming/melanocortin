@@ -420,6 +420,9 @@ export function assessment(path: string): [string, string] {
     case 'setmelanotide': case 'afamelanotide': case 'bremelanotide': case 'sexual-function':
       return ['Controlled comparisons support conclusions about the measured outcomes in the enrolled population.',
         'Average trial results cannot predict individual benefit or outcomes beyond follow-up.'];
+    case 'the-last-sunburn':
+      return ['The cited facts are as firm as their sources. Everything dated 2030 or later is story.',
+        'Whether raising pigment with a medicine would safely reduce sunburn in the general public.'];
     default:
       return ['The evidence is strongest for the observations in the cited population or model. Broader interpretations are less certain.',
         'How far these findings extend beyond the settings studied remains uncertain.'];

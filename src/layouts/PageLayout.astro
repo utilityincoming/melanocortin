@@ -30,6 +30,8 @@ interface Props {
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
   /** robots "noindex, follow": crawlable for links, kept out of the index and sitemaps. */
   noindex?: boolean;
+  /** Part fiction: typed as a plain WebPage with a speculative genre, never MedicalWebPage. */
+  speculative?: boolean;
   citation?: string;
   bibtex?: string;
   citeLabel?: string;
@@ -39,7 +41,7 @@ interface Props {
   articleAuthors?: Array<{ '@type': 'Person' | 'Organization'; name: string }>;
 }
 
-const { title, seoTitle, description, seoDescription, kicker, status, author, updated, thread, about, noindex, citation, bibtex, citeLabel, permalink, recordTitle, articleAuthors } =
+const { title, seoTitle, description, seoDescription, kicker, status, author, updated, thread, about, noindex, speculative, citation, bibtex, citeLabel, permalink, recordTitle, articleAuthors } =
   Astro.props;
 const trail = breadcrumbs(Astro.url.pathname, seoTitle ?? title);
 const hasOpeningFigure = Astro.slots.has('opening-figure');
@@ -53,6 +55,7 @@ const hasOpeningFigure = Astro.slots.has('opening-figure');
   author={author}
   about={about}
   noindex={noindex}
+  speculative={speculative}
   articleAuthors={articleAuthors}
 >
   <article class:list={["mx-auto px-6 py-16", hasOpeningFigure ? "max-w-6xl" : "max-w-3xl"]}>

@@ -1,0 +1,39 @@
+---
+// One chapter of the future history on /the-last-sunburn. The visible year and
+// "Story" label travel with every chapter, so an excerpt still reads as fiction.
+// The rule beside the year grows longer and warmer toward 2066. It is decorative.
+interface Props {
+  year: number;
+  place: string;
+  title: string;
+}
+const { year, place, title } = Astro.props;
+const FIRST = 2031;
+const LAST = 2066;
+if (year < FIRST || year > LAST) throw new Error(`FutureYear: ${year} is outside ${FIRST}–${LAST}`);
+const share = Math.round(15 + (85 * (year - FIRST)) / (LAST - FIRST));
+---
+
+<section class="future-year" aria-labelledby={`story-${year}`}>
+  <header>
+    <p class="when"><span class="year">{year}</span><span class="rule" aria-hidden="true" style={`--share: ${share}%`}></span></p>
+    <h3 id={`story-${year}`}>{title}</h3>
+    <p class="where"><span class="tag">Story</span> · {place}</p>
+  </header>
+  <div class="scene"><slot /></div>
+</section>
+
+<style>
+  .future-year { margin-top: 2.5rem; break-inside: avoid; }
+  .when { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin: 0; }
+  .year { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; }
+  .rule {
+    width: var(--share);
+    /* Neutral to copper at similar lightness, so it never reads as a scale of shades. */
+    border-top: 3px solid color-mix(in oklab, var(--accent) var(--share), var(--text-muted));
+  }
+  h3 { margin-top: 0.35rem; }
+  .where { margin-top: 0.15rem; font-size: 0.875rem; color: var(--text-muted); }
+  .tag { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--accent-strong); }
+  .scene { margin-top: 0.6rem; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.65; }
+</style>

@@ -32,6 +32,8 @@ interface Props {
   about?: Array<{ name: string; type?: string; sameAs?: string[] }>;
   /** Missing pages should not be indexed. */
   noindex?: boolean;
+  /** Part fiction: never typed MedicalWebPage or offered to voice assistants as speakable. */
+  speculative?: boolean;
   /** Article authors when they differ from the page byline, as on literature records. */
   articleAuthors?: Array<{ '@type': 'Person' | 'Organization'; name: string }>;
 }
@@ -44,6 +46,7 @@ const {
   headline = title,
   about = [],
   noindex = false,
+  speculative = false,
   articleAuthors,
 } = Astro.props;
 
@@ -123,7 +126,7 @@ const graph: Record<string, unknown>[] = [
     inLanguage: 'en-US',
   },
   {
-    '@type': isArticle || isHome ? 'MedicalWebPage' : 'WebPage',
+    '@type': !speculative && (isArticle || isHome) ? 'MedicalWebPage' : 'WebPage',
     '@id': webpageId,
     url: canonical.href,
     name: title,
@@ -149,10 +152,10 @@ const graph: Record<string, unknown>[] = [
       dateModified: preciseModified,
       about: medicalTopics,
       ...reviewed,
-      speakable: {
+      ...(speculative ? {} : { speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['.page-lede', '.key-takeaways'],
-      },
+      } }),
     } : {}),
   },
 ];
@@ -164,6 +167,7 @@ if (isArticle) {
     ...(citation.length ? { citation } : {}),
     '@id': articleId,
     headline,
+    ...(speculative ? { genre: 'Speculative essay' } : {}),
     description,
     url: canonical.href,
     mainEntityOfPage: { '@id': webpageId },

@@ -1,0 +1,223 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Cite from '../components/Cite.astro';
+import FAQ from '../components/FAQ.astro';
+import FutureYear from '../components/FutureYear.astro';
+import KeyTakeaways from '../components/KeyTakeaways.astro';
+import NextStep from '../components/NextStep.astro';
+import References from '../components/References.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+
+// The date is the label. Anything dated 2030 or later is story and names no
+// real drug, company, trial or regulator. Anything dated 2026 or earlier is
+// fact and carries a source. Nothing here is dated between the two.
+const rows = [
+  {
+    receptor: 'MC1R', href: '/receptors/mc1r', step: 2 as const,
+    story: 'Light stops hurting.',
+    here: [{ text: 'Afamelanotide is approved for adults with a history of painful light reactions from EPP.', ref: 7 }],
+    next: 'Trials in the wider public that count sunburns.',
+  },
+  {
+    receptor: 'MC2R', href: '/receptors/mc2r', step: 1 as const,
+    story: 'Stress hormones keep a steady rhythm.',
+    here: [{ text: 'Atumelnant, which blocks MC2R, is in a Phase 3 trial for congenital adrenal hyperplasia.', ref: 10 }],
+    next: 'Quieting the receptor while keeping cortisol in a safe range.', nextRef: 13,
+  },
+  {
+    receptor: 'MC3R', href: '/receptors/mc3r', step: 0 as const,
+    story: 'Bodies lose fat and keep their strength.',
+    here: [{ text: 'Male primates with obesity ate less and lost weight on a drug that activates MC3R and MC4R.', ref: 11 }],
+    next: 'Published results from trials in people.',
+  },
+  {
+    receptor: 'MC4R', href: '/receptors/mc4r', step: 2 as const,
+    story: 'Hunger turns down for one person and up for another.',
+    here: [
+      { text: 'Setmelanotide is approved for specific forms of obesity.', ref: 8 },
+      { text: 'In rats with cachexia, a drug that blocks MC4R increased eating.', ref: 9 },
+    ],
+    next: 'Reaching more people while keeping blood pressure steady. An earlier drug raised it in a short study.', nextRef: 14,
+  },
+  {
+    receptor: 'MC5R', href: '/receptors/mc5r', step: 0 as const,
+    story: 'Skin makes the oil it needs and no more.',
+    here: [{ text: 'A compound that blocks MC1R and MC5R reduced sebum lipids in human skin grafted onto mice.', ref: 12 }],
+    next: 'A compound that reaches MC5R alone.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Can a melanocortin drug prevent sunburn today?',
+    a: 'No. No melanocortin drug is approved to prevent sunburn. Shade, clothing and sunscreen are the protection we have now.',
+  },
+  {
+    q: 'Which parts of this page are real?',
+    a: 'Everything dated 2026 or earlier is real and sourced. Everything dated 2030 or later is story.',
+  },
+  {
+    q: 'Does more pigment mean more beautiful skin?',
+    a: 'No. In this story, beauty means healthy skin in its own shade.',
+  },
+];
+---
+
+<PageLayout
+  title="The last sunburn"
+  seoTitle="The last sunburn: a melanocortin future history"
+  kicker="A future history"
+  description="How the world stopped burning, told from 2066, and the real science the story starts from."
+  seoDescription="A future history told from 2066: how skin became beautiful by being unhurt, how sunburn ended, and the real melanocortin science the story starts from."
+  updated="2026"
+  speculative
+  about={[
+    { name: 'Melanocortin', type: 'Thing', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin'] },
+    { name: 'Sunburn', type: 'Thing', sameAs: ['https://en.wikipedia.org/wiki/Sunburn'] },
+  ]}
+>
+  <div class="aside-note not-prose">
+    <p class="font-medium text-[var(--text)]">How to read this page</p>
+    <p class="mt-2 text-[var(--text)]">
+      This is a story told from 2066. Everything dated 2030 or later is story.
+      Everything dated 2026 or earlier is real and sourced.
+    </p>
+  </div>
+
+  <KeyTakeaways heading="What is real today" items={[
+    [2, 'In a study of fair-skinned volunteers, afamelanotide increased pigment and reduced markers of UV damage.'],
+    [5, 'In two trials, people with the rare disease EPP spent more time in sunlight without pain on afamelanotide than on placebo.'],
+    [4, 'A small molecule applied to human skin samples switched on pigment without UV light.'],
+    [7, 'No melanocortin drug is approved to prevent sunburn. Afamelanotide is approved for EPP alone, and its label tells patients to keep protecting themselves from the sun. Shade, clothing and sunscreen are the protection we have now.'],
+  ]} />
+
+  <p>
+    In 2066, a seven-year-old in Tromsø found the word <em>sunburn</em> in an old
+    book and asked her grandmother what it meant.
+  </p>
+  <p>
+    This is the history behind that question. It is about a family of five
+    receptors, a new idea of beauty, and a world that decided light should not
+    hurt.
+  </p>
+
+  <h2>The ground it stands on</h2>
+  <p>The story starts with things that have already happened.</p>
+  <p>
+    In 2024, about 35% of US adults{' '}
+    <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7519a2.htm">told a CDC survey</a>{' '}
+    that they had been sunburned in the past year. Better is possible. Melanoma
+    has been{' '}
+    <a href="https://www.mja.com.au/journal/2024/221/5/what-behind-declining-incidence-melanoma-younger-australians">declining among younger Australians</a>{' '}
+    after decades of public sun-protection campaigns, though researchers still
+    debate how much each cause contributed.
+  </p>
+  <p>
+    The body also has a shield of its own. When MC1R is switched on, pigment
+    cells make more eumelanin, the brown-black pigment that absorbs ultraviolet
+    light. In 2006, scientists switched on that pathway in fair-skinned mice
+    without any sun, and the new pigment protected them.<Cite n={3} /> The same
+    year, afamelanotide raised pigment and lowered markers of UV damage in
+    fair-skinned volunteers.<Cite n={2} /> In 2015, two trials found
+    that people with the rare disease EPP spent more time in sunlight without
+    pain on afamelanotide than on placebo.<Cite n={5} /> In 2017, a different
+    compound switched on pigment in human skin samples.<Cite n={4} /> By 2026, an
+    oral MC1R drug was under FDA review for two rare diseases of light
+    sensitivity.<Cite n={6} />
+  </p>
+  <p>
+    GLP-1 drugs showed how fast one receptor can change daily life. Melanocortins
+    have five.<Cite n={1} />
+  </p>
+
+  <h2>How the world stopped burning</h2>
+
+  <FutureYear year={2031} place="Everywhere" title="The shade years">
+    <p>
+      Cities planted for noon. Bus stops, schoolyards and job sites were built
+      around shade, and the UV forecast sat beside the temperature on every
+      phone. Burns fell before any new medicine arrived. People noticed how good
+      it felt to be outside.
+    </p>
+  </FutureYear>
+  <FutureYear year={2036} place="Nairobi" title="The shield">
+    <p>
+      The first everyday medicine to wake the skin’s own pigment arrived after
+      long trials that counted one simple thing: burns. It was never sold as a
+      tan. It was sold as an ordinary afternoon.
+    </p>
+  </FutureYear>
+  <FutureYear year={2041} place="Brisbane" title="The clean summer">
+    <p>
+      A road crew finished January without a single burn on the safety log. The
+      foreman checked it twice. Then he handed out the hats for February, because
+      a good shield deserves a good roof.
+    </p>
+  </FutureYear>
+  <FutureYear year={2046} place="Seoul" title="The new beautiful">
+    <p>
+      The last shade chart came off the last cosmetics counter. Nobody banned it.
+      It had stopped making sense. Beauty had come to mean skin that was rested,
+      unhurt and entirely its owner’s, in every color people come in.
+    </p>
+  </FutureYear>
+  <FutureYear year={2052} place="Lagos" title="The second helping">
+    <p>
+      The same science reached the dinner table. One medicine quieted a hunger
+      that would not stop. Another woke a hunger that would not come. On the
+      cancer ward, a man asked for more rice, and the whole room heard it.
+    </p>
+  </FutureYear>
+  <FutureYear year={2058} place="São Paulo" title="The easy mirror">
+    <p>
+      Teenagers learned about acne the way their parents had learned about
+      smallpox, as something that used to happen. They still spent too long at
+      the mirror. Now they were mostly doing their hair.
+    </p>
+  </FutureYear>
+  <FutureYear year={2066} place="Tromsø" title="The last sunburn">
+    <p>
+      The clinic had not recorded a sunburn in a year, and then in two. That was
+      how everyone learned that the last one had already happened, on some
+      unremarkable afternoon, to someone who never knew.
+    </p>
+    <p>
+      “It was what the sun used to do,” the grandmother said. Then she went to
+      find their hats.
+    </p>
+  </FutureYear>
+
+  <h2>The next step for each receptor</h2>
+  <p>
+    Every part of the story has a real starting point. The solid line shows how
+    far the evidence has come. The dashed line is the road ahead.
+  </p>
+
+  <NextStep rows={rows} />
+
+  <h2>Beautiful, in every shade</h2>
+  <p>
+    The best part of this future needs no medicine. It is the decision that{' '}
+    <a href="/fearfully-and-wonderfully-made">no one’s skin is a defect</a>, and
+    that caring for skin is a way of honoring it. That part can start today.
+  </p>
+  <p>
+    So can the hats. Until the rest arrives, shade, clothing and sunscreen are
+    how the story begins.
+  </p>
+
+  <div class="aside-note not-prose">
+    <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
+    <p class="mt-2 text-[var(--text)]">
+      This page is a story built on cited science. It is not medical advice or a
+      reason to use any drug outside its approved purpose. See the{' '}
+      <a href="/about">editorial standards</a>.
+    </p>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <References />
+
+  <RelatedPages slug="the-last-sunburn" />
+</PageLayout>
