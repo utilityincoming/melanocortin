@@ -51,6 +51,18 @@ export const pipelineChangelog = [
     sourceUrl: 'https://clinicaltrials.gov/study/NCT06046443?tab=results',
   },
   {
+    id: 'dual-mc3r-mc4r-710go-phase-1-dosing',
+    kind: 'update',
+    date: '2026-05-28',
+    drug: '710GO',
+    href: '/pipeline#dual-mc3r-mc4r',
+    indication: 'Obesity',
+    milestone: 'First Phase 1 dosing announced',
+    summary: 'Kalohexis announced that the first participants had been dosed in a randomized, placebo-controlled trial of the oral MC3R/MC4R agonist in Australia. The announcement gives no dosing date and reports no human results.',
+    source: 'Kalohexis · Press release',
+    sourceUrl: 'https://www.biospace.com/press-releases/kalohexis-announces-first-patients-dosed-in-first-in-human-phase-1-clinical-trial-of-710go-for-general-obesity',
+  },
+  {
     id: 'rm-718-part-c-update',
     kind: 'update',
     date: '2026-05-05',

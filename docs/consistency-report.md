@@ -98,7 +98,7 @@ The [published analysis](https://melanocortin.com/setmelanotide#ref-7) reports 1
 
 ### mifomelatide · receptors mentioned in target context
 
-- **MC3R, MC4R** · [/pipeline#ref-7](https://melanocortin.com/pipeline#ref-7) — MC3R — newly in play. No selective MC3R agent is in the clinic, but dual MC3R/MC4R agonism is preclinical with primate data, and MC3R antagonism is half of what mifomelatide does. Mechanism
+- **MC3R, MC4R** · [/pipeline#ref-22](https://melanocortin.com/pipeline#ref-22), [/pipeline#ref-7](https://melanocortin.com/pipeline#ref-7) — MC3R — newly in play. No selective MC3R agent is in the clinic, but the dual MC3R/MC4R agonist 710GO is in Phase 1. Release Its published weight data come from primates. Mechanism MC3R antagonism is half of what mifomelatide does.
 - **MC4R** · [/shu9119#ref-2](https://melanocortin.com/shu9119#ref-2) — It is worth being blunt about what SHU9119 is: a research reagent. Blocking MC4R chronically does not treat anything - it causes the problem, driving overeating, weight gain, and metabolic disturbance in animals, a deliberate model of obesity rather than a cure for it. Mechanism …
 - **MC4R** · [/tcmcb07](https://melanocortin.com/tcmcb07) — Mifomelatide is an investigational peptide antagonist of MC4R being studied for appetite loss in cancer cachexia.
 
