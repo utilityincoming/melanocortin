@@ -56,8 +56,12 @@ jobs:
         run: npm run build
       - uses: actions/upload-artifact@v7
         with:
-          name: dist
-          path: dist
+          name: site
+          # The site audit reads the 404 route from Vercel's config.json.
+          path: |
+            dist
+            .vercel/output/config.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 3
 
@@ -129,6 +133,6 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v8
         with:
-          name: dist
-          path: dist
+          name: site
+          path: .
       - run: ${{ matrix.run }}
