@@ -661,8 +661,8 @@ try {
     item.querySelector('.evidence-grade')?.getAttribute('href') === '/methodology#' + item.getAttribute('data-source-type'))));
   await sourceType.selectOption('registry');
   await page.reload();
-  assert.equal(await programs.count(), 4);
-  assert.equal(await programs.locator('[data-match]').count(), 4);
+  assert.equal(await programs.count(), 5);
+  assert.equal(await programs.locator('[data-match]').count(), 5);
   await filters.locator('[data-view-param=receptor]').selectOption('MC2R');
   assert.equal(await programs.count(), 1);
   assert.ok(await programs.locator('[data-source-type=abstract]').isVisible());
