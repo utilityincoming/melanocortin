@@ -98,7 +98,7 @@ const idsByRoute = new Map(pages.map((p) => [p.route, p.ids]));
 // Vercel routing config: redirects and the 404 fallback.
 const redirects = new Map();
 let notFound = null;
-const cfgPath = join(dirname(DIR), 'config.json');
+const cfgPath = '.vercel/output/config.json';
 if (existsSync(cfgPath)) {
   for (const r of JSON.parse(readFileSync(cfgPath, 'utf8')).routes ?? []) {
     const exact = /^\^(\/[\w/.-]+)\$$/.exec(r.src ?? '')?.[1];
