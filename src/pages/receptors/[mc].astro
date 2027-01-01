@@ -17,11 +17,16 @@ export function getStaticPaths() {
 const { receptor } = Astro.props;
 ---
 
+<!-- A stub carries a bare receptor name as its description, so keep it out of
+     the index until the full page lands. The route emits nothing while every
+     receptor is `detailed`; this is here so adding a sixth cannot silently
+     ship thin content. See docs/seo-audit.md, finding 5. -->
 <PageLayout
   title={receptor.id}
   kicker="Receptor"
   description={receptor.name}
   status="Stub — full page in development"
+  noindex
 >
   <ReceptorFacts receptor={receptor} />
 

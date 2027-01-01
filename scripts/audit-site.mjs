@@ -211,6 +211,23 @@ const titleSeen = new Map();
 for (const p of content) titleSeen.set(p.title, [...(titleSeen.get(p.title) ?? []), p.route]);
 for (const [, rs] of titleSeen) if (rs.length > 1) for (const r of rs) flag(r, 'title', `duplicate with ${rs.filter((x) => x !== r).join(', ')}`);
 
+// SERP budget. Reported, never flagged: Google truncates near 60 chars of title
+// and 160 of description, but going over is an editorial call, not a defect.
+// /literature/* records are excluded — their titles are generated and capped at
+// 76 by literature-metadata.ts, so an editorial budget does not apply to them.
+// docs/seo-audit.md quotes these numbers; keep them derivable from a build.
+const editorial = content.filter((p) => !p.route.startsWith('/literature'));
+const overBudget = (key, limit) =>
+  editorial
+    .filter((p) => (p[key]?.length ?? 0) > limit)
+    .sort((a, b) => b[key].length - a[key].length)
+    .map((p) => `${p.route} (${p[key].length})`);
+const serp = {
+  editorialPages: editorial.length,
+  titlesOver60: overBudget('title', 60),
+  descriptionsOver160: overBudget('description', 160),
+};
+
 // Figure captions count up from 1 in document order.
 for (const p of content) {
   const numbers = [...p.html.matchAll(/<strong>Figure (\S+?)\.<\/strong>/g)].map((m) => m[1]);
@@ -441,6 +458,7 @@ const summary = {
   links: linkStats,
   orphans,
   jsonLdTypes: typeCounts,
+  serp,
   problemsByCheck: byCheck,
 };
 console.log(JSON.stringify(summary, null, 2));
