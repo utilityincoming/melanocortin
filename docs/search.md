@@ -1,6 +1,6 @@
 # Search
 
-_Written 2027-01-01. Iterations 1 and 3 shipped; 2 and 4 are proposals._
+_Written 2027-01-01. Iterations 1, 3 and 4 shipped; 2 is a proposal._
 
 ## What already exists
 
@@ -138,11 +138,42 @@ Known limits:
   answers under a "Common questions" heading is not searchable. The alternative
   was results labelled "Common questions", which tells a reader nothing.
 
-## Iteration 4 — an entry point from the header, only if free
+## Iteration 4 — an entry point from the header (shipped, as a link)
 
-A plain `<form method="get" action="/directory#page-search">` in the nav needs no
-JavaScript and keeps the nav script-free. That is the only version worth having;
-a keyboard-driven overlay would tax all 480 pages and is not affordable.
+The nav now carries a sixth item, **Search**, pointing at
+`/directory#page-search`. `directory.ts` already focuses the field when the
+fragment names it, so the link lands ready to type. No JavaScript, so the nav
+stays script-free and the CSP's inline script hashes in `vercel.json` are
+untouched.
+
+**The form this iteration proposed does not fit, and the reason is worth
+recording.** A GET form does work: Chromium keeps the fragment from `action`,
+producing `/directory?q=weight+regain#page-search`, which the directory reads on
+load; and `form-action 'self'` permits it. What defeats it is page weight.
+
+Every page inlines one ~50 KB `<style>` block — there is no linked stylesheet —
+so a component's CSS is paid on all 480 pages, alongside its markup and the
+`data-astro-cid-…` attribute Astro adds to each of its elements. A search form
+came to roughly 1.3 KB a page. `check-references.mjs` caps a literature record at
+90 KB, and the longest records sit just under it, so the form pushed four of them
+over; one instance instead of two still left two over, by 454 and 857 bytes.
+Recovering that would have meant dropping the icon, the wrapper and the label
+element — most of what made it a form worth having.
+
+The proposal made this conditional on being free. It is not free, so the link
+ships instead. The cost of a link is about 60 bytes of markup and no CSS, since
+it reuses the nav's own link styles.
+
+Two notes for whoever revisits this:
+
+- **`pmid-33137293` now has 92 bytes of headroom** under the 90 KB cap. The next
+  nav item, or a slightly longer record, will break the build. That guard is
+  doing real work and is worth respecting rather than raising.
+- `current()` in `Nav.astro` compares on the path alone now, so a link carrying a
+  fragment still marks itself `aria-current="page"`.
+
+A keyboard-driven overlay remains out of reach: it would tax all 480 pages with
+script, which the budget has no room for.
 
 ## Open questions
 
