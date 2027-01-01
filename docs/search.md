@@ -1,6 +1,6 @@
 # Search
 
-_Written 2027-01-01. Iterations 1, 3 and 4 shipped; 2 is a proposal._
+_Written 2027-01-01. All four iterations shipped._
 
 ## What already exists
 
@@ -87,12 +87,39 @@ above; it fixed question-shaped navigation — `rebound` and `cardiovascular`
 returned nothing before and now land on the right section of `/710go` — and put
 the index file and its plumbing in place. Iteration 3 closed the rest.
 
-## Iteration 2 — rank the existing tiers against prose hits
+## Iteration 2 — ordering and honesty about it (shipped)
 
-Section hits are currently a separate group below the page results. Once prose
-is indexed the two will compete, and the tuned priority ladder in `rank()`
-(exact key, title prefix, key contains, body contains) should stay tier 1 so
-exact-name queries are never buried under prose matches.
+This was written off as polish, on the reasoning that prose hits sit in their
+own group and so never compete with page results. Looking at real output found
+three defects instead, two of them user-visible and wrong rather than merely
+unpolished.
+
+**The count was a lie.** `render()` returned the number of results it had room
+to draw, so `placebo` — which matches 55 sections — reported "12 matching
+sections". A reader had no way to know the list was capped. The status line now
+reads "55 matching sections, showing the first 12".
+
+**Ordering was alphabetical, which made the cap actively misleading.** Section
+hits sorted by page title, so the twelve shown for `placebo` were every page
+from A to B: 710GO, afamelanotide, atumelnant, Bardet–Biedl, biased agonism,
+bivamelagon. It read as though placebo were discussed only on early-alphabet
+pages. Results now follow the directory's own editorial ordering, which is what
+`rank()` already falls back to for pages, so the list is a sample of the corpus
+rather than of the alphabet.
+
+**Headings showed raw entities** — "Pharmacokinetic &amp;amp; tissue-restricted
+delivery". The extraction stripped tags but never decoded entities. It decodes
+them now, undoing `&amp;amp;` last so `&amp;amp;lt;` does not collapse to `<`.
+
+One signal was added rather than inherited: a prose hit whose **heading** also
+names the query sorts above one that merely mentions it in the body.
+
+**What this is not.** Editorial order is not relevance. When no heading names
+the query, every hit ties and page order decides, so `placebo` leads with a
+general page that mentions it over the 710GO section that reports
+placebo-controlled rebound data. Ranking by term frequency would need counts in
+the postings, which the index does not carry. That is the next move if section
+results ever justify it.
 
 ## Iteration 3 — prose in the index (shipped)
 
@@ -189,7 +216,7 @@ script, which the budget has no room for.
 
 | | before | after |
 | --- | ---: | ---: |
-| `/directory` JavaScript | 13,213 | 15,179 |
+| `/directory` JavaScript | 13,213 | 15,428 |
 | largest page on the site | 18,969 | 18,969 |
 
 Every page other than `/directory` is untouched.
