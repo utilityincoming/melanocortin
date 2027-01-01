@@ -1,6 +1,21 @@
 // Renders per-page social/OG cards (1200×630) in the brand identity.
 // Run locally (`node scripts/make-og.mjs`) and commit public/og/*.png —
 // rasterising locally avoids depending on fonts in the CI build environment.
+//
+// The committed cards are set in Georgia (headline) and Consolas (eyebrow and
+// footer), so they can only be regenerated on a machine that has both —
+// a Mac or Windows box, never CI or a Linux container. Run this without them
+// and every existing card is rewritten in fallback typefaces, which is the
+// signal to stop rather than commit. Georgia alone is recoverable: it is in
+// Debian's ttf-mscorefonts-installer manifest, and with it the headline is
+// pixel-identical. Consolas is not redistributable and has no metric-compatible
+// clone — the nearest fallback, DejaVu Sans Mono, runs ~0.61em against its
+// ~0.55em, about 8% wide on the two monospace lines.
+//
+// To make this reproducible anywhere, set the text in @fontsource/source-serif-4
+// (already a dependency) plus a bundled monospace face and hand sharp the font
+// files. That re-renders all 95 cards, so it is an editorial decision, not a
+// cleanup — see docs/optimization-backlog.md on the deliberate re-encoding.
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { hubIllustrations, hubMotif } from '../src/data/hub-illustrations.mjs';
