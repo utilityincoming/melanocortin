@@ -26,6 +26,7 @@ const profiles: Record<string, Profile> = {
   'pl-8177': { name: 'PL-8177', alias: 'PL8177', peer: 'pl-9643', programs: ['PL-8177'] },
   tcmcb07: { name: 'Mifomelatide', alias: 'TCMCB07', peer: 'pf-07258669', programs: ['Mifomelatide (TCMCB07)'] },
   'pf-07258669': { name: 'PF-07258669', alias: '', peer: 'tcmcb07', programs: ['PF-07258669'] },
+  '710go': { name: '710GO', alias: 'EBMC-710GO', peer: 'setmelanotide', programs: ['Dual MC3R/MC4R agonists (710GO)'] },
   shu9119: { name: 'SHU9119', alias: '', peer: 'tcmcb07', programs: [], context: 'Research ligand', target: 'MC3R and MC4R antagonist · MC1R agonist' },
   melanotan: { name: 'Melanotan II', alias: 'MT-II', peer: 'bremelanotide', programs: [], context: 'Unapproved peptide', target: 'Non-selective melanocortin agonist' },
 };

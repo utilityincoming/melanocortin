@@ -52,9 +52,14 @@ agent is only mentioned in passing. Each of these is a real, citeable page.
 - **`/rm-718`** and **`/pl-7737`** — currently folded into `/bivamelagon` and
   `/glp1-appetite` respectively. Promote to their own pages only if/when each has
   enough distinct, citeable trial data to carry one; until then the current
-  grouping is the honest call.
-- **`/710go` (dual MC3R/MC4R agonists)** — folded into `/receptors/mc3r`.
-  Worth a page if dual-agonism becomes a distinct story rather than a sub-section.
+  grouping is the honest call. The same test promoted `/710go`: a
+  peer-reviewed study plus a registered trial of its own.
+- **`/710go` (dual MC3R/MC4R agonists)** — *(Shipped.)* The condition this item
+  set has been met: first-in-human dosing (May 2026) and a peer-reviewed primate
+  study make dual agonism a distinct story rather than a sub-section of
+  `/receptors/mc3r`. The page reports the published 15-week figure, records where
+  it differs from the sponsor's 13-week framing, and states that no human results
+  exist.
 
 ---
 
@@ -92,7 +97,7 @@ without new patterns.
   and `/atumelnant` cross-link as a neighbourhood.
 - **Pipeline → page coverage check.** *(Noted in `pipeline.ts`.)* Shared `href`s
   are listed there as the standing watchlist: PL-7737, the tirzepatide combination,
-  RM-718, and the 710GO dual agonists.
+  and RM-718. The 710GO row now points at its own page.
 - **"Antagonists" as a first-class theme.** *(Shipped as `/melanocortin-antagonists`.)*
   Hub covering AgRP/ASIP, SHU9119, TCMCB07, PF-07258669, and Atumelnant, with
   cross-links from the agonists hub, therapeutics, and the antagonist drug pages.

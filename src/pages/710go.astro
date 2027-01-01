@@ -1,0 +1,263 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Cite from '../components/Cite.astro';
+import References from '../components/References.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import FAQ from '../components/FAQ.astro';
+import CompoundGuide from '../components/CompoundGuide.astro';
+import KeyTakeaways from '../components/KeyTakeaways.astro';
+
+const faqs = [
+  {
+    q: 'What is 710GO?',
+    a: '710GO (EBMC-710GO) is an investigational oral peptide that activates two melanocortin receptors at once, MC3R and MC4R. Kalohexis, a company spun out of Endevica Bio in March 2026, is testing it as a treatment for general obesity. It is in a first-in-human Phase 1 trial and is not approved anywhere.',
+  },
+  {
+    q: 'Why target MC3R and MC4R together?',
+    a: 'MC4R agonists reduce weight but have repeatedly struggled in general obesity. MC3R sits in the same hypothalamic circuitry and appears to govern how the body partitions energy rather than only how much it eats. In male macaques, activating both receptors removed about twice as much fat mass as activating MC4R alone, at the same cost in lean mass, which the authors read as non-redundant and cooperative roles.',
+  },
+  {
+    q: 'How much weight did 710GO cause animals to lose?',
+    a: 'In the published 15-week primate study, oral 710GO produced 11.76% weight loss relative to vehicle, in 10 treated animals against 4 controls that gained 4.6%. The sponsor’s press release describes the same program as 11.7% at 13 weeks. No human weight results have been reported.',
+  },
+  {
+    q: 'Does 710GO avoid the problems of GLP-1 drugs?',
+    a: 'That is the claim being tested, not an established finding. In animals, the weight lost was about 90% fat mass, no vomiting or diarrhoea was observed, and 6 weeks after dosing stopped the animals had regained about a third of the weight. The regain rate was not statistically different from placebo animals, and all of this is preclinical.',
+  },
+  {
+    q: 'Is 710GO a tanning drug?',
+    a: 'No, and it is not sold or prescribed for anything. Like most melanocortin compounds it has some MC1R activity, which is the pigment receptor, and the Phase 1 trial measures changes in skin tone as a pharmacodynamic marker. Any pigment effect in people is unmeasured.',
+  },
+];
+---
+
+<PageLayout
+  title="710GO"
+  seoTitle="710GO: an oral dual MC3R/MC4R agonist in Phase 1"
+  kicker="EBMC-710GO"
+  description="710GO is an investigational oral peptide that activates MC3R and MC4R together, now in a first-in-human Phase 1 trial for general obesity."
+  seoDescription="What the primate studies and the Phase 1 registry record report about 710GO, the first oral dual MC3R/MC4R agonist to reach human testing."
+  updated="2027"
+  about={[
+    { name: '710GO', type: 'Drug' },
+    { name: 'Melanocortin 3 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_3_receptor'] },
+    { name: 'Melanocortin 4 receptor', type: 'MedicalEntity', sameAs: ['https://en.wikipedia.org/wiki/Melanocortin_4_receptor'] },
+    { name: 'Obesity', type: 'MedicalCondition', sameAs: ['https://en.wikipedia.org/wiki/Obesity'] },
+  ]}
+>
+  <CompoundGuide slot="opening-figure" questions={[
+    ['Why activate two receptors instead of one?', '#section-why-two-receptors-instead-of-one'],
+    ['What is the Phase 1 trial measuring?', '#section-what-the-phase-1-trial-measures'],
+  ]} />
+  <KeyTakeaways items={[
+    [1, '710GO is an oral peptide that fully activates both MC3R and MC4R.'],
+    [1, 'In male macaques, dual activation removed roughly twice the fat mass of MC4R activation alone.'],
+    [2, 'A first-in-human Phase 1 trial began enrolling in Australia in April 2026, with a target of 120 adults.'],
+    [2, 'No human results have been reported, and the trial’s primary outcome is safety, not weight.'],
+  ]} />
+
+  <p>
+    710GO is an investigational oral peptide that switches on two melanocortin
+    receptors at the same time: <a href="/receptors/mc3r">MC3R</a> and{' '}
+    <a href="/receptors/mc4r">MC4R</a>. It is the first dual agonist of the pair to
+    reach human testing, and the bet behind it is that the second receptor is the
+    part the field has been leaving out.<Cite n={1} /> A randomized, placebo-controlled
+    Phase 1 trial began enrolling adults in Australia in April 2026.<Cite n={2} /> No
+    human results have been reported.
+  </p>
+
+  <h2>Why two receptors instead of one</h2>
+  <p>
+    Every melanocortin drug aimed at appetite so far has been built for MC4R, and
+    selectivity for MC4R over MC3R was treated as a design goal.<Cite n={1} /> In
+    the rare genetic and hypothalamic forms of obesity that{' '}
+    <a href="/setmelanotide">setmelanotide</a> treats, that worked. In general
+    obesity it has not, which is the starting point of a 2026 review of the
+    field’s clinical failures.<Cite n={4} />
+  </p>
+  <p>
+    MC3R is not a second copy of MC4R. Its loss-of-function variants in people
+    track with childhood growth and the timing of puberty rather than with frank
+    overeating.<Cite n={5} /> In rodents it is required for the normal fasting
+    response and for anticipating a meal, which casts it as a regulator of how the
+    body partitions energy rather than of appetite alone.<Cite n={6} /><Cite n={7} />{' '}
+    The physiology is set out on <a href="/mc3r-physiology">MC3R physiology</a>.
+  </p>
+  <p>
+    The 2026 primate work put that difference on a scale. Using purpose-built
+    peptides in male macaques, selective MC3R agonism cut fat mass by 3.65% but
+    added 6.85% lean mass, so the animals’ body weight went <em>up</em>. Co-agonism
+    and MC4R agonism alone cost the same lean mass, but co-agonism removed close to
+    twice the fat.<Cite n={1} />
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <caption>Body composition after selective versus dual agonism in male macaques<Cite n={1} /></caption>
+      <thead>
+        <tr>
+          <th scope="col">What was activated</th>
+          <th scope="col">Change in fat mass</th>
+          <th scope="col">Change in lean mass</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">MC3R and MC4R together</th><td>−16.58% (± 7.23)</td><td>−2.83% (± 3.96)</td></tr>
+        <tr><th scope="row">MC4R alone</th><td>about half as much fat loss</td><td>−2.76% (± 1.63)</td></tr>
+        <tr><th scope="row">MC3R alone</th><td>−3.65% (± 3.50)</td><td>+6.85% (± 1.11)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These are group means from small cohorts with wide spread, measured by DEXA in
+    male animals only. The authors describe the receptors’ roles as non-redundant
+    and cooperative on this evidence; they do not establish that the same split
+    holds in people.<Cite n={1} />
+  </p>
+
+  <h2>What the primate studies showed</h2>
+  <p>
+    710GO itself is the oral compound that came out of that programme. Macaques
+    with diet-induced obesity received 10 mg/kg by oral gavage or saline for 15
+    weeks. Weight loss was significant by day 21 and reached{' '}
+    <strong>11.76% (± 2.09) relative to vehicle</strong> — 10 treated animals
+    against 4 controls, which gained 4.6% over the same period.<Cite n={1} />
+  </p>
+  <p>
+    <strong>Why two durations appear for the same result.</strong> The sponsor’s
+    announcement describes the preclinical finding as 11.7% body weight lost{' '}
+    <em>at 13 weeks</em>; the peer-reviewed paper reports 11.76% <em>in 15 weeks</em>,
+    measured against vehicle.<Cite n={3} /><Cite n={1} /> The figures are close
+    enough to describe the same experiment. This page follows the published
+    report. The difference is recorded in the{' '}
+    <a href="/corrections#duration-710go">corrections log</a>.
+  </p>
+  <p>
+    In a separate 35-day study, the weight 710GO removed was overwhelmingly fat:
+    518 g of fat mass on average, 90.1% of the total mass lost, with lean mass
+    making up 9.93%. No vomiting or diarrhoea was observed.<Cite n={1} /> That
+    pairing — fat removed, lean mass and gut largely spared — is the comparison the
+    sponsor draws with incretin therapy.<Cite n={3} />
+  </p>
+
+  <h2>Rebound and the GLP-1 comparison</h2>
+  <p>
+    After the 15-week study ended the animals stayed on a high-fat diet for six
+    more weeks. Two weeks after the last dose they had lost a further 0.39% of
+    their starting weight, and by six weeks they had regained 34.2% of what they
+    lost. <strong>That rate of regain was not significantly different from the
+    placebo animals.</strong><Cite n={1} /> The sponsor describes the same result as
+    “only modest weight regain.”<Cite n={3} /> Both statements are about the same
+    data; only the published one carries the comparison that failed to separate.
+  </p>
+  <p>
+    A 19-day study tested 710GO alongside semaglutide. The combination reduced body
+    weight by 7.6% against 4.1% for semaglutide alone, without vomiting or GI
+    distress.<Cite n={1} /> The arms were vehicle (8 animals), semaglutide (3) and
+    the combination (4), and there was no 710GO-only arm, so the experiment shows
+    the combination beating semaglutide and cannot show it beating 710GO. The
+    press release’s phrasing, “greater weight loss than either agent alone,” goes
+    past what that study measured.<Cite n={3} /> How melanocortin and incretin
+    signalling meet is covered on{' '}
+    <a href="/glp1-and-melanocortin">GLP-1 and melanocortin</a>.
+  </p>
+
+  <h2>The cardiovascular question</h2>
+  <p>
+    Blood pressure is the standing objection to melanocortin agonists in general
+    obesity: central MC4R activation raises it, and that has shaped the field since
+    the 2009 human work.<Cite n={8} /> Macaques carrying telemetry implants received
+    oral 710GO at doses up to 60 mg/kg, six times the efficacious dose, and showed
+    no change in systolic or diastolic pressure, heart rate or corrected QT over 24
+    hours. Setmelanotide at a matched multiple of its own efficacious dose raised
+    night-time pressures and lowered body temperature in the same comparison, and
+    710GO did not inhibit hERG.<Cite n={1} /> The authors read this as a wider
+    therapeutic window. It is a preclinical telemetry study, not a cardiovascular
+    outcome, and the Phase 1 trial is where human safety is first measured.
+  </p>
+
+  <h2>What the Phase 1 trial measures</h2>
+  <p>
+    The registry record is the most specific public description of the programme.
+    The trial is a first-in-human, randomized, double-blind, placebo-controlled
+    study of single and multiple ascending doses in healthy adults aged 18 to 55
+    who are overweight or have obesity, run in Australia with Kalohexis as sponsor
+    and Avance Clinical as the contract research organisation.<Cite n={2} />
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <caption>Registered design, ACTRN12626000541303<Cite n={2} /></caption>
+      <thead>
+        <tr>
+          <th scope="col">Part</th>
+          <th scope="col">Dosing</th>
+          <th scope="col">Allocation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">A · single ascending dose</th>
+          <td>1.25, 2.5, 5, 10 and 20 mg/kg, one dose</td>
+          <td>5 cohorts of up to 8, opening with two sentinel participants reviewed at 48 hours</td>
+        </tr>
+        <tr>
+          <th scope="row">B · multiple ascending dose</th>
+          <td>2.5 or 5 mg/kg once daily for 28 days</td>
+          <td>Two cohorts of up to 24: 18 on drug, 6 on placebo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The primary outcomes are safety and tolerability. Body weight, BMI and waist
+    and hip measurements are secondary, as is <strong>change in skin tone</strong>,
+    recorded as a pharmacodynamic marker — the trial excludes people with
+    clinically significant disorders of skin and hair pigmentation. Most
+    melanocortin compounds, these included, retain some activity at{' '}
+    <a href="/receptors/mc1r">MC1R</a> and MC5R.<Cite n={1} /><Cite n={2} /> Why
+    selectivity is hard to earn is set out in the{' '}
+    <a href="/selectivity/receptor/mc3r">MC3R selectivity table</a>.
+  </p>
+  <p>
+    Two details are worth recording plainly. The registry gives a target of 120
+    participants where the announcement says approximately 100.<Cite n={2} /><Cite n={3} />{' '}
+    And the record is marked as not prospectively registered: first enrolment is
+    dated 21 April 2026 and registration 30 April 2026.<Cite n={2} /> Recruitment
+    was still open at the registry’s last refresh in July 2026.
+  </p>
+
+  <h2>What is not known</h2>
+  <p>
+    No human efficacy or safety data exist. Every weight, body composition and
+    cardiovascular figure on this page comes from male rodents and male macaques,
+    in cohorts of 3 to 10 animals with large individual variation, and the authors
+    note that MC3R in particular has sex-dependent and region-dependent
+    effects.<Cite n={1} /> In the rodent studies body weight tracked food intake
+    closely; in the primates the two measures sometimes diverged.<Cite n={1} />
+  </p>
+  <p>
+    The sources are also close to the sponsor. Every author of the primate paper is
+    an employee, officer or stockholder of Endevica Bio, Kalohexis or both, and the
+    2026 review making the general case for dual agonism shares three of those
+    authors.<Cite n={1} /><Cite n={4} /> That does not make the measurements wrong.
+    It does mean the only independent check available so far is the Phase 1 trial
+    itself. Kalohexis also holds <a href="/tcmcb07">mifomelatide</a>, a dual
+    MC3R/MC4R <em>antagonist</em> for <a href="/cachexia">cancer cachexia</a> —
+    the same two receptors, pushed the other way.<Cite n={3} />
+  </p>
+
+  <div class="aside-note not-prose">
+    <p class="font-medium text-[var(--text)]">Education, not a protocol</p>
+    <p class="mt-2 text-[var(--text)]">
+      This page explains an investigational drug and its trial status. It does not provide dosing
+      or usage instructions and is not medical advice. 710GO is not approved; it has not been
+      tested for efficacy in people, and its safety in people is not established. See the{' '}
+      <a href="/about">editorial standards</a>.
+    </p>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <References />
+
+  <RelatedPages slug="710go" />
+</PageLayout>
