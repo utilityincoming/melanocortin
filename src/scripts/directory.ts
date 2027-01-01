@@ -67,19 +67,34 @@ function loadSections() {
 
 const titles = new Map(records.map(record => [new URL(record.item.querySelector('a')!.href).pathname, record.title]));
 
-// Sections are a supplement to the page results, not a reordering of them:
-// only pages the query did not already name appear here, so the list answers
-// "where is this discussed?" rather than repeating what is above it.
-function showSections(query: string, already: Set<string>) {
-  const hits: { href: string; heading: string; page: string; lead: boolean }[] = [];
-  for (const [path, list] of sections ?? []) {
-    if (already.has(path)) continue;
-    for (const [slug, heading] of list) {
-      const text = normalize(heading);
-      if (!query.split(' ').every(term => text.includes(term))) continue;
-      hits.push({ href: path + '#section-' + slug, heading, page: titles.get(path) ?? path, lead: text.startsWith(query) });
-    }
-  }
+// Prose: an inverted index of the body text, fetched only when a query matches
+// no page and no heading. That is the case it exists to answer, so a reader who
+// is already being served never pays for it.
+type Prose = { s: [string, string, string][]; t: Record<string, string> };
+let prose: Prose | null = null;
+let fetchingProse = false;
+function loadProse() {
+  if (prose || fetchingProse) return;
+  fetchingProse = true;
+  fetch('/search-prose.json')
+    .then(response => (response.ok ? response.json() : null))
+    .then((data: Prose | null) => {
+      prose = data;
+      if (data) update();
+    })
+    .catch(() => {})
+    .finally(() => { fetchingProse = false; });
+}
+
+/** Base-36 gaps back to ascending ids. */
+function decode(packed: string) {
+  let id = 0;
+  return packed.split('.').map(gap => (id += parseInt(gap, 36)));
+}
+
+type Hit = { href: string; heading: string; page: string; lead: boolean };
+
+function render(hits: Hit[]) {
   hits.sort((a, b) => Number(b.lead) - Number(a.lead) || a.page.localeCompare(b.page));
   const shown = hits.slice(0, 12);
   sectionBlock.hidden = !shown.length;
@@ -101,6 +116,37 @@ function showSections(query: string, already: Set<string>) {
   return shown.length;
 }
 
+// Sections are a supplement to the page results, not a reordering of them:
+// only pages the query did not already name appear here, so the list answers
+// "where is this discussed?" rather than repeating what is above it.
+function showSections(query: string, already: Set<string>) {
+  const hits: Hit[] = [];
+  for (const [path, list] of sections ?? []) {
+    if (already.has(path)) continue;
+    for (const [slug, heading] of list) {
+      const text = normalize(heading);
+      if (!query.split(' ').every(term => text.includes(term))) continue;
+      hits.push({ href: path + '#section-' + slug, heading, page: titles.get(path) ?? path, lead: text.startsWith(query) });
+    }
+  }
+  return render(hits);
+}
+
+// Every query term must appear in the section, matching how rank() treats the
+// page index. Terms are whole words here: the index stores one entry per word,
+// so a prefix typed mid-word finds nothing until it is finished.
+function showProse(query: string) {
+  if (!prose) return 0;
+  const lists = query.split(' ').map(term => prose!.t[term]);
+  if (lists.some(packed => !packed)) return render([]);
+  const [first, ...rest] = lists.map(packed => new Set(decode(packed)));
+  const ids = [...first].filter(id => rest.every(other => other.has(id)));
+  return render(ids.map(id => {
+    const [path, slug, heading] = prose!.s[id];
+    return { href: path + '#section-' + slug, heading, page: titles.get(path) ?? path, lead: false };
+  }));
+}
+
 function update() {
   const raw = input.value.trim();
   const query = normalize(raw);
@@ -116,15 +162,26 @@ function update() {
     }
     return item;
   }));
-  const found = query
+  let found = query
     ? showSections(query, new Set(hits.map(hit => new URL(hit.item.querySelector('a')!.href).pathname)))
     : ((sectionBlock.hidden = true), 0);
+  // No heading asks this, and no page really names it: reach for the body text.
+  // priority 1 is rank()'s weakest tier, a word found somewhere in a record,
+  // and the abbreviated fallback carries no priority at all. Either can return
+  // a page that merely happens to contain the word, which should not stand in
+  // for the sections that discuss it.
+  const named = Math.max(0, ...hits.map(hit => (hit as { priority?: number }).priority ?? 0));
+  if (query && !found && named <= 1) {
+    loadProse();
+    found = showProse(query);
+  }
   examples.hidden = hits.length + found > 0;
   const pages = !hits.length ? '' : hits.length === 1 ? '1 matching page' : hits.length + ' matching pages';
   const parts = [pages, found ? `${found} matching section${found === 1 ? '' : 's'}` : ''].filter(Boolean);
   status.textContent = !raw ? ''
     : parts.length ? parts.join(', ')
-    : sections ? 'No matching pages or sections. Try a shorter term or clear the search.'
+    : sections && prose ? 'Nothing matches that. Try a shorter term or clear the search.'
+    : sections ? 'No matching pages or headings. Try a shorter term or clear the search.'
     : 'No matching pages. Try a shorter term or clear the search.';
   const url = new URL(location.href);
   if (raw) url.searchParams.set('q', raw);
