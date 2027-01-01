@@ -43,6 +43,12 @@ const groups = siteGroups();
     </div>
   </div>
   <ul data-index-group="Results" hidden class="entries"></ul>
+  <section data-sections hidden class="mt-8">
+    <h2 class="mb-3 font-mono text-xs font-semibold tracking-[.14em] text-[var(--accent-strong)] uppercase">
+      Mentioned in these sections
+    </h2>
+    <ul class="entries"></ul>
+  </section>
   <div data-subjects data-module="directory">
     <h2 class="mb-3 font-mono text-xs font-semibold tracking-[.14em] text-[var(--accent-strong)] uppercase">Browse by subject</h2>
     {groups.map(({ title, pages }) => (

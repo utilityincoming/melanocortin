@@ -10,6 +10,7 @@ import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
 import toolPreload from './src/integrations/tool-preload.mjs';
 import styleVersion from './src/integrations/style-version.mjs';
 import feed from './src/integrations/feed.mjs';
+import sectionIndex from './src/integrations/section-index.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://melanocortin.com';
@@ -186,6 +187,7 @@ export default defineConfig({
     toolPreload(),
     styleVersion(),
     feed(),
+    sectionIndex(),
   ],
   vite: {
     environments: { client: { build: { modulePreload: false } } },
