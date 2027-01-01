@@ -65,6 +65,7 @@ export const SITE_INDEX: IndexSection[] = [
       'shu9119',
       'pf-07258669',
       'atumelnant',
+      '710go',
       'pipeline',
     ),
   },
@@ -116,7 +117,7 @@ export const SITE_INDEX: IndexSection[] = [
 const questionGroups: Record<string, [string, string[]]> = {
   'The drugs': ['Which compounds are under investigation?', [
     'dersimelagon', 'bivamelagon', 'resomelagon', 'pl-8177', 'pl-9643',
-    'tcmcb07', 'pf-07258669', 'atumelnant', 'pipeline',
+    'tcmcb07', 'pf-07258669', 'atumelnant', '710go', 'pipeline',
   ]],
   'Conditions & questions': ['How do appetite and adrenal signals change?', [
     'hypothalamic-obesity', 'pomc-deficiency', 'bardet-biedl', 'cachexia',

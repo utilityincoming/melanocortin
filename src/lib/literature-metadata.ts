@@ -20,6 +20,7 @@ const trialSubjects: Record<string, string> = {
   NCT04440592: 'MT-7117 in systemic sclerosis',
   NCT04402489: 'MT-7117 in EPP and XLP',
   NCT05201170: 'PL9643 dry eye trial',
+  ACTRN12626000541303: '710GO first-in-human trial',
 };
 
 // Put the study or medicine before generic conference and announcement wording.
@@ -47,7 +48,7 @@ export function literatureMetadata(r: ReferenceRecord) {
   const chapter = r.key.startsWith('src-nbk');
   const type = chapter ? 'Chapter' : types[r.kind];
   const journal = type === 'ScholarlyArticle';
-  const nct = r.kind === 'registry' ? r.url.match(/NCT\d{8}/)?.[0] : undefined;
+  const nct = r.kind === 'registry' ? r.url.match(/NCT\d{8}|ACTRN\d{14}/)?.[0] : undefined;
   const genre = chapter ? 'Book chapter' : r.kind === 'paper' ? evidence[r.grade][1] : KIND_LABEL[r.kind];
   const label = r.kind === 'label' ? (r.source.includes('NDA 213793') ? 'FDA approval letter' :
     r.title.includes('EPAR') ? 'EMA assessment' : 'Prescribing information') : genre;
@@ -58,11 +59,11 @@ export function literatureMetadata(r: ReferenceRecord) {
   const title = shorten((nct && trialSubjects[nct]) || subjects[r.key] || subject, 76 - suffix.length) + suffix;
 
   const origin = chapter ? 'NCBI Bookshelf' : journal ? r.source.split('. ')[0] :
-    nct ? 'ClinicalTrials.gov' : r.authors[0].split(', et al.')[0];
+    nct ? (nct.startsWith('ACTRN') ? 'ANZCTR' : 'ClinicalTrials.gov') : r.authors[0].split(', et al.')[0];
   const prefix = `${label} · ${shorten(origin, 36)} · ${r.year} — `;
   const id = nct ?? (r.pmid ? 'PMID ' + r.pmid : r.doi ? 'DOI ' + r.doi : '');
   const tail = id && id.length <= 34 ? ' · ' + id : '';
   const summary = subjects[r.key] ?? subject;
-  const description = prefix + shorten(summary.replace(/\s*\(NCT\d{8}\)/, ''), 160 - prefix.length - tail.length) + tail;
+  const description = prefix + shorten(summary.replace(/\s*\((?:NCT\d{8}|ACTRN\d{14})\)/, ''), 160 - prefix.length - tail.length) + tail;
   return { type, genre, journal, nct, title, description };
 }

@@ -221,8 +221,8 @@ export const terms: Term[] = [
   },
   {
     term: 'Dual MC3R/MC4R agonist',
-    def: 'A drug designed to activate both central appetite receptors at once. In 2026 an oral dual agonist cut body weight in obese primates more than MC4R agonism alone. One such drug, 710GO, has entered Phase 1; no human results have been reported.',
-    href: '/receptors/mc3r',
+    def: 'A drug designed to activate both central appetite receptors at once. In 2026 an oral dual agonist removed about twice the fat mass of MC4R agonism alone in obese primates. One such drug, 710GO, has entered Phase 1; no human results have been reported.',
+    href: '/710go',
   },
   {
     term: 'Affinity (Ki)',

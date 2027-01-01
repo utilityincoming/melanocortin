@@ -55,7 +55,7 @@ export const pipelineChangelog = [
     kind: 'update',
     date: '2026-05-28',
     drug: '710GO',
-    href: '/pipeline#dual-mc3r-mc4r',
+    href: '/710go',
     indication: 'Obesity',
     milestone: 'First Phase 1 dosing announced',
     summary: 'Kalohexis announced that the first participants had been dosed in a randomized, placebo-controlled trial of the oral MC3R/MC4R agonist in Australia. The announcement gives no dosing date and reports no human results.',

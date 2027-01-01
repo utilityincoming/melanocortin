@@ -184,8 +184,8 @@ export const pipeline: PipelineEntry[] = [
     stage: 1,
     status: 'active',
     milestone: 'dual-mc3r-mc4r-710go-phase-1-dosing',
-    note: 'A placebo-controlled first-in-human trial is under way in Australia, with no human results reported. In obese primates, the oral dual agonist cut body weight 11.7% at 13 weeks.',
-    href: '/pipeline#dual-mc3r-mc4r',
+    note: 'A placebo-controlled first-in-human trial is under way in Australia, with no human results reported. In obese primates, the published study reports 11.76% body weight lost relative to vehicle over 15 weeks.',
+    href: '/710go',
   },
   {
     name: 'Biased / next-gen MC4R agonists',

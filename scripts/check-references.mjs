@@ -154,7 +154,7 @@ for (const r of references) {
   if (!work?.genre || (work['@type'] === 'ScholarlyArticle') !== journal || Boolean(work.isPartOf) !== journal)
     fail(r.key + ': incorrect scholarly metadata');
   if (r.kind === 'registry') {
-    const id = r.url.match(/NCT\d{8}/)?.[0];
+    const id = r.url.match(/NCT\d{8}|ACTRN\d{14}/)?.[0];
     if (!id || !description?.includes(id) || !work?.identifier?.some(i => i.value === id))
       fail(r.key + ': trial identifier missing from snippet or schema');
   }

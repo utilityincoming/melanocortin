@@ -11,7 +11,7 @@ const record: Record<string, string> = {
   SHU9119: '/shu9119', 'Melanotan II': '/melanotan',
   Afamelanotide: '/afamelanotide', Bremelanotide: '/bremelanotide', Setmelanotide: '/setmelanotide',
   Atumelnant: '/atumelnant', 'PF-07258669': '/pf-07258669', 'PL-8177': '/pl-8177',
-  'PL-9643': '/pl-9643', TCMCB07: '/tcmcb07',
+  'PL-9643': '/pl-9643', TCMCB07: '/tcmcb07', '710GO': '/710go',
 };
 
 export function topicIdentity(name: string, site: URL, identifiers?: string[]) {

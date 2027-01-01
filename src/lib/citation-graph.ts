@@ -23,6 +23,7 @@ function idsInUrl(url: string) {
     DOI: find(/\/(10\.\d{4,9}\/[^?#]+?)(?:\/full)?\/?$/),
     PMCID: find(/\/(PMC\d+)\/?$/),
     'ClinicalTrials.gov': find(/^https:\/\/clinicaltrials\.gov\/study\/(NCT\d{8})/),
+    ANZCTR: find(/^https:\/\/trialsearch\.who\.int\/Trial2\.aspx\?TrialID=(ACTRN\d{14})/),
     UniProt: find(/^https:\/\/www\.uniprot\.org\/uniprotkb\/(\w+)/),
     'NCBI Bookshelf': find(/^https:\/\/www\.ncbi\.nlm\.nih\.gov\/books\/(NBK\d+)/),
     'DailyMed SET ID': find(/^https:\/\/dailymed\.nlm\.nih\.gov\/.*[?&]setid=([\w-]+)/),
