@@ -7,9 +7,16 @@ const links = [
   { href: '/conditions', label: 'Indications', task: 'Review clinical evidence' },
   { href: '/compare', label: 'Programs', task: 'Compare drug programs' },
   { href: '/literature', label: 'Literature', task: 'Search cited sources' },
+  // Lands on the directory with its field focused, which costs a link rather
+  // than a form. See docs/search.md on why a header form does not fit.
+  { href: '/directory#page-search', label: 'Search', task: 'Search every page' },
 ];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const current = (href: string) => path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined;
+// Compare on the path alone, so a link carrying a fragment still marks itself.
+const current = (href: string) => {
+  const base = href.split('#')[0];
+  return path === base ? 'page' : path.startsWith(base + '/') ? 'location' : undefined;
+};
 
 // Follow the editorial ordering, skipping destinations already in the menu.
 const related = (RELATED[path.slice(1)] ?? []).map(key => PAGES[key])
