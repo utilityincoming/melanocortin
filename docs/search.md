@@ -1,6 +1,6 @@
 # Search
 
-_Written 2027-01-01. Iteration 1 shipped; iterations 2–4 are proposals._
+_Written 2027-01-01. Iterations 1 and 3 shipped; 2 and 4 are proposals._
 
 ## What already exists
 
@@ -21,20 +21,21 @@ one-line blurb, slug, plus hand-curated aliases on nine pages and `data-terms`
 on the `/selectivity/*` pages. Topics the site covers at length were therefore
 unfindable from its own search unless a curator had added the word.
 
-Measured against the real index before iteration 1 — eight of twelve sampled
-topics the site covers could not be found:
+Measured against the real index before this work — eight of twelve sampled
+topics the site covers could not be found. **All eight now resolve**, verified in
+a browser; the rightmost column gives where each lands:
 
-| Query | Written about on | Findable |
-| --- | ---: | --- |
-| placebo | 30 pages | no |
-| cyclic AMP | 20 pages | no |
-| hyperpigmentation | 6 pages | no |
-| weight regain | 3 pages | no |
-| constitutive activity | 3 pages | no |
-| bioavailability | 2 pages | no |
-| priapism | 2 pages | no |
-| injection site | 1 page | no |
-| appetite, pigmentation, red hair, blood pressure | 17–75 pages | yes |
+| Query | Written about on | Was | Now lands on |
+| --- | ---: | --- | --- |
+| placebo | 30 pages | no | `/710go#section-rebound-and-the-glp-1-comparison` |
+| cyclic AMP | 20 pages | no | `/acth#section-the-only-ligand-for-mc2r` |
+| hyperpigmentation | 6 pages | no | `/addisons-disease#section-a-rescue-signal-overheard-by-the-skin` |
+| weight regain | 3 pages | no | `/710go#section-rebound-and-the-glp-1-comparison` |
+| constitutive activity | 3 pages | no | `/melanocortin-antagonists#section-what-antagonist-means-here` |
+| bioavailability | 2 pages | no | `/oral-peptides#section-why-swallowing-a-peptide-mostly-wastes-it` |
+| priapism | 2 pages | no | `/melanotan#section-the-risks-that-matter` |
+| injection site | 1 page | no | `/bremelanotide#section-what-side-effects-does-bremelanotide-cause` |
+| appetite, pigmentation, red hair, blood pressure | 17–75 pages | yes | unchanged |
 
 The four findable ones are findable only because those words happen to appear in
 a title or blurb.
@@ -81,11 +82,10 @@ Two deliberate choices:
   515 were verified to resolve; they cannot dangle by construction, since each
   slug is read from the page it points into.
 
-**Honest limit: this does not close the table above.** Heading text is not prose,
-so `weight regain`, `hyperpigmentation` and `priapism` are still unfindable. What
-it does fix is question-shaped navigation — `rebound` and `cardiovascular`
-returned nothing before and now land on the right section of `/710go` — and it
-puts the index file and its plumbing in place, which is most of iteration 3.
+Heading text is not prose, so on its own this iteration did not close the table
+above; it fixed question-shaped navigation — `rebound` and `cardiovascular`
+returned nothing before and now land on the right section of `/710go` — and put
+the index file and its plumbing in place. Iteration 3 closed the rest.
 
 ## Iteration 2 — rank the existing tiers against prose hits
 
@@ -94,12 +94,49 @@ is indexed the two will compete, and the tuned priority ladder in `rank()`
 (exact key, title prefix, key contains, body contains) should stay tier 1 so
 exact-name queries are never buried under prose matches.
 
-## Iteration 3 — prose in the index
+## Iteration 3 — prose in the index (shipped)
 
-Add a trimmed text field to each section entry. The file grows; it is still
-fetched once, on demand, by the one page that needs it. The decisions are how
-much text per section, whether to stem, and what the gzipped ceiling should be
-before the fetch becomes rude on a phone.
+`search-prose.json` is an **inverted index**: a section list, then one entry per
+content word mapping to the sections containing it, as ascending ids written as
+base-36 gaps. 515 sections, 5,520 terms, **205 KB raw and 74.8 KB gzipped**.
+
+Four strategies were measured before choosing. Per-section text, in any form,
+repeats common words hundreds of times and does not compress away:
+
+| Strategy | gzipped |
+| --- | ---: |
+| full prose per section | 231 KB |
+| unique tokens per section, >3 chars | 128 KB |
+| unique tokens per section, >4 chars | 110 KB |
+| first 200 characters per section | 38 KB, poor recall |
+| **inverted, base-36 gap postings** | **75 KB** |
+
+The >4-character variant was rejected outright despite being smaller: it drops
+`cAMP`, `hERG`, `QTc` and `MC4R`, which in this domain is most of the point.
+
+**The fetch is tiered, which is what makes 75 KB affordable.** The prose index is
+requested only when a query matches no heading and no page really names it, so a
+reader who is already being served never pays for it. Verified in a browser:
+`MC4R`, `setmelanotide`, `red hair` and `rebound` fetch headings only; the eight
+queries in the table above fetch prose.
+
+"Really names it" is `rank()`'s own scoring. Gating on "no page hits at all" was
+not enough — `placebo` drew a single weak match on `/receptor-antibodies`, which
+suppressed the 69 sections that genuinely discuss it. The gate is now the best
+match's priority: tier 1 is a word found loose in a record, and the abbreviated
+fallback carries no priority at all, so either is treated as "not named" and the
+body text is consulted.
+
+Known limits:
+
+- **Whole words only.** One entry per word means a prefix typed mid-word matches
+  nothing until it is finished. Acceptable because the page and heading tiers
+  answer while typing; it would need a prefix trie to fix.
+- **Terms, not phrases.** Every query word must appear in the section, but not
+  adjacently — the same rule `rank()` already applies to pages.
+- **Boilerplate sections are excluded from both indexes**, so prose inside FAQ
+  answers under a "Common questions" heading is not searchable. The alternative
+  was results labelled "Common questions", which tells a reader nothing.
 
 ## Iteration 4 — an entry point from the header, only if free
 
@@ -109,7 +146,19 @@ a keyboard-driven overlay would tax all 480 pages and is not affordable.
 
 ## Open questions
 
-- How much weight is acceptable for a fetched index?
-- Should prose hits form a third results group, or merge with sections?
+- Is 75 KB, fetched only on a query the fast tiers cannot answer, the right
+  ceiling? It is the number to revisit first if the corpus grows.
+- Should prose hits be labelled differently from heading hits? They share the
+  "Mentioned in these sections" list today.
 - Do section-level results complicate the indexable-subsets story that the
   `/literature` letter pages were built to serve?
+- Should the FAQ prose be reachable, given its sections are excluded?
+
+## Measured cost
+
+| | before | after |
+| --- | ---: | ---: |
+| `/directory` JavaScript | 13,213 | 15,179 |
+| largest page on the site | 18,969 | 18,969 |
+
+Every page other than `/directory` is untouched.
