@@ -21,7 +21,7 @@ jobs:
           package-manager-cache: false
       - name: Test notice classification
         run: node --test scripts/verify-notices.test.mjs
-      - name: Check Europe PMC
+      - name: Check Europe PMC and Crossref
         id: check
         run: |
           status=0

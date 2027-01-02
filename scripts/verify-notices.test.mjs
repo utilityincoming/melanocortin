@@ -46,3 +46,38 @@ test('a later outage preserves earlier scientific alerts', async () => {
   assert.match(summary, /Scientific alert/);
   assert.match(summary, /Technical failure/);
 });
+
+const abstract = { key: 'abstract', doi: '10.1/ABC' };
+const work = { DOI: '10.1/abc', title: ['A study'] };
+const viaCrossref = (answer, baseline = [], library = [abstract]) => screen(library, baseline, async () => [], async () => answer);
+
+test('a DOI record missing from Europe PMC is screened through Crossref', async () => {
+  const clean = await viaCrossref(work);
+  assert.equal(report(clean, 2).code, 0);
+  assert.equal(clean.viaCrossref, 1);
+  assert.match(report(clean, 2).summary, /Screened 1 of 1 .*1 others have no identifier/);
+});
+
+test('Crossref notices require review until they are in the baseline', async () => {
+  const retracted = { ...work, 'updated-by': [{ type: 'retraction', DOI: '10.1/R' }] };
+  assert.equal(report(await viaCrossref(retracted), 1).code, 10);
+  assert.equal(report(await viaCrossref({ ...work, title: ['RETRACTED: A study'] }), 1).code, 10);
+  const reviewed = [{ key: 'abstract', doi: '10.1/r', citation: 'Notice' }];
+  assert.equal(report(await viaCrossref(retracted, reviewed), 1).code, 0);
+  assert.equal(report(await viaCrossref(work, reviewed), 1).code, 10);
+});
+
+test('a failed or wrong Crossref answer is a technical failure, not a pass', async () => {
+  for (const answer of [undefined, { ...work, DOI: '10.1/other' }, { ...work, 'updated-by': [{}] }]) {
+    const result = await viaCrossref(answer);
+    assert.equal(report(result, 1).code, 20);
+    assert.equal(result.screened, 0);
+  }
+  const down = await screen([abstract], [], async () => [], async () => { throw Error('timeout'); });
+  assert.equal(report(down, 1).code, 20);
+});
+
+test('a record with a PMID never falls back', async () => {
+  const result = await viaCrossref(work, [], [{ ...abstract, pmid: '123' }]);
+  assert.equal(report(result, 1).code, 20);
+});
