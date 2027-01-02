@@ -1,4 +1,7 @@
 // Read-only. New, changed and missing notices all require editorial review.
+// Europe PMC answers first. It does not index every conference abstract or
+// older paper, so a record known only by DOI falls back to Crossref, whose
+// updated-by field lists publisher notices and Retraction Watch entries.
 import { appendFileSync } from 'node:fs';
 import { references } from '../src/data/references.ts';
 import { corrections } from '../src/data/publication-notices.mjs';
@@ -22,10 +25,35 @@ async function query(batch) {
   }
 }
 
-export async function screen(library, baseline, lookup = query) {
+async function crossref(doi) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi),
+        { signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw new Error('Crossref HTTP ' + response.status);
+      return (await response.json()).message;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1500 * attempt));
+    }
+  }
+}
+
+/** Notices on a Crossref work. Throws when the answer is not about this DOI. */
+function crossrefNotices(work, doi) {
+  const updates = work?.['updated-by'] ?? [];
+  if (work?.DOI?.toLowerCase() !== doi.toLowerCase() || !Array.isArray(work.title) || !Array.isArray(updates)
+    || updates.some(u => !u?.type)) throw new Error('malformed Crossref record');
+  const notices = updates.map(u => ({ type: u.type, doi: u.DOI ?? '' }));
+  if (!notices.length && /^\W*(retracted|withdrawn|removed)\b/i.test(work.title[0] ?? ''))
+    notices.push({ type: 'title marked ' + work.title[0].match(/\w+/)[0], doi: '' });
+  return notices;
+}
+
+export async function screen(library, baseline, lookup = query, fallback = crossref) {
   const records = library.filter(r => r.pmid || r.pmcid || r.doi);
   const scientific = [], technical = [];
-  let screened = 0;
+  let screened = 0, viaCrossref = 0;
   for (let i = 0; i < records.length; i += 20) {
     const batch = records.slice(i, i + 20);
     let hits;
@@ -38,7 +66,21 @@ export async function screen(library, baseline, lookup = query) {
     for (const r of batch) {
       const matches = hits.filter(h => r.pmid ? h.source === 'MED' && h.id === r.pmid
         : r.pmcid ? h.pmcid === r.pmcid : h.doi?.toLowerCase() === r.doi.toLowerCase());
-      if (r.key === 'doi-s0168-3659-96-01586-6-0ef91d' && !matches.length) continue;
+      if (!matches.length && !r.pmid && !r.pmcid) {
+        try {
+          const notices = crossrefNotices(await fallback(r.doi), r.doi);
+          const reviewed = baseline.filter(c => c.key === r.key);
+          const same = (c, n) => !!n.doi && c.doi?.toLowerCase() === n.doi.toLowerCase();
+          for (const n of notices) if (!reviewed.some(c => same(c, n))) scientific.push([r.key, n.type, n.doi].join(' ').trim());
+          for (const c of reviewed) if (!notices.some(n => same(c, n)))
+            scientific.push('Recheck previously indexed correction for ' + c.key + ' ' + c.citation);
+          screened++;
+          viaCrossref++;
+        } catch (error) {
+          technical.push(r.key + ' — not in Europe PMC, and Crossref failed: ' + error.message);
+        }
+        continue;
+      }
       if (matches.length !== 1) {
         technical.push(r.key + ' — expected one match, got ' + matches.length);
         continue;
@@ -67,11 +109,12 @@ export async function screen(library, baseline, lookup = query) {
       for (const c of pending) scientific.push('Recheck previously indexed correction for ' + c.key + ' ' + c.citation);
     }
   }
-  return { screened, scientific, technical };
+  return { screened, viaCrossref, eligible: records.length, scientific, technical };
 }
 
-export function report({ screened, scientific, technical }, total) {
-  const lines = ['Europe PMC screened ' + screened + ' of ' + total + ' records.'];
+export function report({ screened, viaCrossref, eligible, scientific, technical }, total) {
+  const lines = [`Screened ${screened} of ${eligible} records with a PMID, PMCID or DOI (${viaCrossref} through Crossref). `
+    + `${total - eligible} others have no identifier to screen.`];
   for (const [heading, issues] of [
     ['Scientific alert — review the publication and affected claims', scientific],
     ['Technical failure — rerun the check and investigate persistent lookup errors', technical],
