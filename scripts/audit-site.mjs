@@ -111,6 +111,27 @@ if (existsSync(cfgPath)) {
 const problems = [];
 const flag = (route, check, msg) => problems.push({ route, check, msg });
 
+// Utilities global.css drops from Tailwind's output. Tailwind reads every file
+// as plain text and generates a utility for any token shaped like one, so a CSS
+// property, an SVG attribute or a word in prose can mint a class nothing asked
+// for. Dropping those saves real bytes, but it also means markup asking for one
+// would get a class with no rule behind it and fail silently. The list is read
+// from global.css rather than repeated here, so the two cannot drift apart;
+// brace patterns like pl-{7737,...} are skipped, being codes rather than
+// classes anyone writes.
+const excluded = [...readFileSync('src/styles/global.css', 'utf8')
+  .matchAll(/@source not inline\('([^']+)'\)/g)]
+  .flatMap((m) => m[1].split(/\s+/))
+  .filter((c) => /^[a-z][a-z-]*$/.test(c));
+for (const p of pages) {
+  const used = new Set();
+  for (const m of p.html.matchAll(/\sclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
+  for (const c of excluded) {
+    if (used.has(c)) flag(p.route, 'excluded-utility',
+      `uses class "${c}", which global.css excludes from Tailwind's output, so it has no rule behind it`);
+  }
+}
+
 // Links
 const linkStats = { internal: 0, broken: 0, viaRedirect: 0 };
 const inbound = new Map([...routes].map((r) => [r, 0]));
