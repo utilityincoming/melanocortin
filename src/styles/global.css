@@ -12,6 +12,20 @@
 @source not '../integrations';
 /* Compound codes in prose and links read as padding utilities. */
 @source not inline('pl-{7737,8177,9643}');
+/* Bare utilities nothing asks for, generated because the scanner reads every
+ * file as text: "transition" and "filter" from CSS properties and Array.filter,
+ * "transform" from an SVG attribute in ToolMiniExhibits, "blur" and "grayscale"
+ * from the word in prose on /about and from filter: grayscale(1) below. They
+ * cost 1260 bytes on every page, which a literature record cannot spare. The
+ * modifier forms (transition-opacity, blur-sm) are unaffected and still
+ * generated; if you ever want one of the bare five, drop it from this list. */
+@source not inline('transition filter transform blur grayscale');
+/* Prose about the site is not markup for it. docs/ and scripts/ are scanned by
+ * default, so writing "blur-sm" in a note minted .blur-sm, and this very
+ * comment would mint more. The only class either directory emits is
+ * reference-list, which is hand-written below rather than generated. */
+@source not '../../docs';
+@source not '../../scripts';
 @import './critical.css';
 @import './scientific-figures.css';
 

@@ -197,7 +197,9 @@ Two notes for whoever revisits this:
   change, which meant the next nav item would have broken the build. Switching
   `scopedStyleStrategy` to `'class'` returned 1.6 KB to every page, and
   `src/integrations/prune-css.mjs` now drops the CSS rules each page cannot use,
-  about 14 KB more. The cap is still worth respecting rather than raising.
+  about 14 KB more, and utilities Tailwind generated from prose and property
+  names no longer ship at all, about 2.4 KB more again. The margin is now around
+  18 KB. The cap is still worth respecting rather than raising.
 - `current()` in `Nav.astro` compares on the path alone now, so a link carrying a
   fragment still marks itself `aria-current="page"`.
 
