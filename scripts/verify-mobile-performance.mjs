@@ -5,8 +5,16 @@ import {writeFile} from 'node:fs/promises';
 const out=new URL('../docs/evidence/lighthouse-mobile.json', import.meta.url);
 const results=[];
 const base = process.env.FIGURE_CHECK_URL || await localBuild();
+const launch=()=>puppeteer.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+// A runner's first Chrome start reads the browser from a cold disk, and that
+// time counted against whichever page came first. Load one page unmeasured, in
+// its own browser, so that every route below starts equal and uncached.
+{
+ const browser=await launch();
+ try{await (await browser.newPage()).goto(new URL('/about/',base).href)}finally{await browser.close()}
+}
 for(const [route,selector] of [['/','.site-nav summary'],['/glp1-and-melanocortin/','.reading-nav summary'],['/binding-matrix/','.bind-narrow .matrix-hit'],['/pipeline/','a[href="#stage-setmelanotide"]']]){
- const browser=await puppeteer.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const browser=await launch();
  try {
  const page=await browser.newPage();
  const flow=await startFlow(page,{config:{extends:'lighthouse:default',settings:{onlyCategories:['performance'],throttlingMethod:'devtools',formFactor:'mobile',maxWaitForLoad:25000}}});
