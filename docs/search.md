@@ -193,10 +193,11 @@ it reuses the nav's own link styles.
 
 Two notes for whoever revisits this:
 
-- **The headroom problem is since resolved.** `pmid-33137293` was left with 92
-  bytes under the 90 KB cap. `src/integrations/prune-css.mjs` now drops the CSS
-  rules each page cannot use, which took that record to about 78 KB. The cap
-  itself is unchanged and still worth respecting rather than raising.
+- **`pmid-33137293` had 92 bytes of headroom** under the 90 KB cap after this
+  change, which meant the next nav item would have broken the build. Switching
+  `scopedStyleStrategy` to `'class'` returned 1.6 KB to every page, and
+  `src/integrations/prune-css.mjs` now drops the CSS rules each page cannot use,
+  about 14 KB more. The cap is still worth respecting rather than raising.
 - `current()` in `Nav.astro` compares on the path alone now, so a link carrying a
   fragment still marks itself `aria-current="page"`.
 

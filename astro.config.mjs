@@ -166,6 +166,14 @@ export default defineConfig({
   // 790-1000 ms. The cost is 8-11 KB (brotli) per later page that a cached
   // sheet would have saved. pruneCss() then drops the rules a page cannot use.
   build: { inlineStylesheets: 'always' },
+  // Scope component styles with a class, not Astro's default
+  // data-astro-cid-<hash> attribute. Both are one class worth of specificity,
+  // so the cascade is unchanged, but the class rides along inside an existing
+  // class attribute instead of adding one of its own: 1.6 KB off a literature
+  // record, 0.9 MB off the site. Inlined CSS (above) is most of a record page
+  // and is fixed by the LCP budget, so this is where the room comes from.
+  // Renders are pixel-identical; re-check with a screenshot diff if changed.
+  scopedStyleStrategy: 'class',
   adapter: vercel(),
   integrations: [
     mdx(),
