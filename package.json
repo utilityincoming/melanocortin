@@ -22,7 +22,7 @@
     "gsc:check": "node scripts/gsc-report.mjs --check",
     "astro": "astro",
     "pagedates": "node --import ./scripts/ts-resolve.mjs scripts/pagedates.mjs",
-    "check:dates": "node --import ./scripts/ts-resolve.mjs scripts/pagedates.mjs --check",
+    "check:dates": "node --test scripts/pagedates.test.mjs && node --import ./scripts/ts-resolve.mjs scripts/pagedates.mjs --check",
     "indexnow": "node scripts/indexnow.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:figures": "node scripts/check-figures.mjs",

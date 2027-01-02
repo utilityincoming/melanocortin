@@ -84,14 +84,11 @@ const files = [];
 const dates = {};
 const firsts = {};
 const exempt = new Set();
-const changed = since
-  ? new Set(
-      execSync(`git diff --name-only ${JSON.stringify(since)} HEAD -- src/pages`, { cwd: ROOT })
-        .toString()
-        .split('\n')
-        .filter(Boolean),
-    )
-  : new Set();
+const exemptFirsts = new Set();
+const diffSince = (...flags) =>
+  new Set(since ? execFileSync('git', ['diff', '--name-only', ...flags, since, 'HEAD', '--', 'src/pages'], { cwd: ROOT }).toString().split('\n').filter(Boolean) : []);
+const changed = diffSince();
+const added = diffSince('--no-renames', '--diff-filter=A');
 for (const abs of files) {
   const rel = relative(ROOT, abs).split(sep).join('/');
   let route = relative(PAGES, abs).split(sep).join('/').replace(/\.(astro|mdx?)$/, '');
@@ -99,6 +96,7 @@ for (const abs of files) {
   route = route.replace(/(^|\/)index$/, '');
   const key = route ? `/${route}` : '/';
   if (changed.has(rel)) for (const k of [key, ...expandDynamic(key)]) exempt.add(k);
+  if (added.has(rel)) for (const k of [key, ...expandDynamic(key)]) exemptFirsts.add(k);
   const first = gitAddedDate(rel, { trustRoot: true });
   if (first) for (const k of [key, ...expandDynamic(key)]) firsts[k] = first;
   const date = gitDate(rel, { trustRoot: true });
@@ -165,10 +163,11 @@ if (check) {
   const committed = prev ? JSON.parse(prev) : {};
   const keys = [...new Set([...Object.keys(committed), ...Object.keys(sorted)])].sort();
   const wrong = keys.filter((k) => !exempt.has(k) && committed[k] !== sorted[k]);
-  // First-published dates never change once a page exists, so no exemption.
+  // First-published dates never change once a page exists, so only pages added
+  // since <ref> are exempt: theirs is the squash-merge date too.
   const committedFirsts = prevFirsts ? JSON.parse(prevFirsts) : {};
   const firstKeys = [...new Set([...Object.keys(committedFirsts), ...Object.keys(sortedFirsts)])].sort();
-  for (const k of firstKeys.filter((k) => committedFirsts[k] !== sortedFirsts[k])) {
+  for (const k of firstKeys.filter((k) => !exemptFirsts.has(k) && committedFirsts[k] !== sortedFirsts[k])) {
     console.error(`  ${k}: published manifest ${committedFirsts[k] ?? '(missing)'}, history ${sortedFirsts[k] ?? '(no page)'}`);
     wrong.push(k);
   }

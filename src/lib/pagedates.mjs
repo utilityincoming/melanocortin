@@ -110,6 +110,14 @@ export function readIgnoreRevs() {
   return ignoreRevs;
 }
 
+// Days are counted in US Central, where merges are made. Git's %cI keeps each
+// committer's own offset, so work committed in a UTC container in the evening
+// read as the next day, and its squash merge as the day before: the manifest
+// written in a pull request stopped matching history once merged.
+const centralDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** YYYY-MM-DD for a git %ct timestamp (Unix seconds), the same on every machine. */
+export const commitDay = (seconds) => centralDay.format(Number(seconds) * 1000);
+
 /**
  * Latest commit touching each file under src/pages, from ONE `git log` pass.
  * Spawning `git log -1 -- <file>` per lookup cost about 300 processes and
@@ -124,15 +132,15 @@ function readHistory() {
   const fallback = new Map();
   const ignore = readIgnoreRevs();
   try {
-    const out = execSync('git log "--format=%x01%H %cI %P" --name-only -- src/pages', {
+    const out = execSync('git log "--format=%x01%H %ct %P" --name-only -- src/pages', {
       cwd: ROOT,
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: 64 * 1024 * 1024,
     }).toString();
     for (const entry of out.split('\x01').slice(1)) {
       const [header, ...names] = entry.split('\n');
-      const [hash, date, ...parents] = header.trim().split(' ');
-      const commit = { hash, date: date.slice(0, 10), hasParent: parents.some(Boolean) };
+      const [hash, time, ...parents] = header.trim().split(' ');
+      const commit = { hash, date: commitDay(time), hasParent: parents.some(Boolean) };
       for (const name of names) {
         if (!name) continue;
         if (ignore.has(hash)) fallback.set(name, commit); // oldest wins: the creating commit
@@ -157,16 +165,16 @@ function readAdditions() {
   if (additions) return additions;
   additions = new Map();
   try {
-    const out = execSync('git log --no-renames --diff-filter=A "--format=%x01%cI %P" --name-only -- src/pages', {
+    const out = execSync('git log --no-renames --diff-filter=A "--format=%x01%ct %P" --name-only -- src/pages', {
       cwd: ROOT,
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: 64 * 1024 * 1024,
     }).toString();
     for (const entry of out.split('\x01').slice(1)) {
       const [header, ...names] = entry.split('\n');
-      const [date, ...parents] = header.trim().split(' ');
+      const [time, ...parents] = header.trim().split(' ');
       // Newest first, so the last write is the earliest addition.
-      for (const name of names) if (name) additions.set(name, { date: date.slice(0, 10), hasParent: parents.some(Boolean) });
+      for (const name of names) if (name) additions.set(name, { date: commitDay(time), hasParent: parents.some(Boolean) });
     }
   } catch {
     /* no git: the published manifest answers */
