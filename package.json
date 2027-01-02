@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "npm run check:structures && node scripts/check-structure-exports.mjs && node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/audit-site.mjs",
+    "postbuild": "node --test scripts/prune-css.test.mjs && npm run check:structures && node scripts/check-structure-exports.mjs && node scripts/check-link-whitespace.mjs && node scripts/check-internal-links.mjs && node scripts/check-related-graph.mjs && node scripts/check-citations.mjs && node scripts/check-consistency.mjs && node --import ./scripts/ts-resolve.mjs scripts/check-references.mjs && node scripts/check-script-budget.mjs && node scripts/check-head.mjs && node scripts/audit-site.mjs",
     "check:structures": "node --import ./scripts/ts-resolve.mjs scripts/check-structures.mjs && node --test scripts/structure-audit.test.mjs",
     "monitor:structures": "node --import ./scripts/ts-resolve.mjs scripts/check-structures.mjs --live",
     "check:head": "node scripts/check-head.mjs",
@@ -48,6 +48,7 @@
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.5.7",
     "parse5": "^8.1.1",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"

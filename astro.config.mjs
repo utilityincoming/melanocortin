@@ -9,6 +9,7 @@ import { recordedLastmod } from './src/lib/pagedates.mjs';
 import literatureExcerpts from './src/integrations/literature-excerpts.mjs';
 import toolPreload from './src/integrations/tool-preload.mjs';
 import styleVersion from './src/integrations/style-version.mjs';
+import pruneCss from './src/integrations/prune-css.mjs';
 import feed from './src/integrations/feed.mjs';
 import sectionIndex from './src/integrations/section-index.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -163,7 +164,7 @@ export default defineConfig({
   // cold visit: on check:performance's slow-4G profile three sheets put LCP at
   // 1597-1920 ms against a 1500 ms budget; inline, the same pages measured
   // 790-1000 ms. The cost is 8-11 KB (brotli) per later page that a cached
-  // sheet would have saved.
+  // sheet would have saved. pruneCss() then drops the rules a page cannot use.
   build: { inlineStylesheets: 'always' },
   adapter: vercel(),
   integrations: [
@@ -186,6 +187,7 @@ export default defineConfig({
     literatureExcerpts(),
     toolPreload(),
     styleVersion(),
+    pruneCss(),
     feed(),
     sectionIndex(),
   ],

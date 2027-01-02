@@ -193,9 +193,10 @@ it reuses the nav's own link styles.
 
 Two notes for whoever revisits this:
 
-- **`pmid-33137293` now has 92 bytes of headroom** under the 90 KB cap. The next
-  nav item, or a slightly longer record, will break the build. That guard is
-  doing real work and is worth respecting rather than raising.
+- **The headroom problem is since resolved.** `pmid-33137293` was left with 92
+  bytes under the 90 KB cap. `src/integrations/prune-css.mjs` now drops the CSS
+  rules each page cannot use, which took that record to about 78 KB. The cap
+  itself is unchanged and still worth respecting rather than raising.
 - `current()` in `Nav.astro` compares on the path alone now, so a link carrying a
   fragment still marks itself `aria-current="page"`.
 
