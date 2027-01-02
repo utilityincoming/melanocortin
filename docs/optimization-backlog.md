@@ -51,3 +51,44 @@ on query data.
   `/research` and `/selectivity/structures`. Worth a card each if any starts
   drawing impressions. `/710go` is deliberate for now — see the note in
   `make-og.mjs` about the proprietary fonts it renders with.
+
+## Page weight — literature records (2027-01-02)
+
+The longest literature record was 92 bytes under the 90 KB cap that
+`check-references.mjs` enforces, so the next component added to the nav would
+have broken the build. Setting `scopedStyleStrategy: 'class'` in
+`astro.config.mjs` returned **1.6 KB to every page, 0.9 MB across the site**:
+
+| | attribute (Astro default) | class |
+| --- | ---: | ---: |
+| `literature/pmid-33137293` | 92,068 (92 spare) | 90,470 (1,690 spare) |
+| `literature/pmid-17077189` | 91,665 (495 spare) | 90,116 (2,044 spare) |
+| all 479 pages | 43.70 MB | 42.84 MB |
+
+Astro's default marks every element of a component that has scoped styles with
+`data-astro-cid-<hash>` — 5,424 bytes on a record page, and the same hash again
+in each CSS selector. A class costs less because it joins an existing `class`
+attribute rather than adding an attribute of its own, and `.astro-<hash>` is
+shorter than `[data-astro-cid-<hash>]` in the stylesheet too. Both forms are one
+class worth of specificity, so the cascade does not move: 10 routes at two
+viewports were pixel-identical before and after, and nothing in `src/` or
+`scripts/` reads the attribute form.
+
+**What was ruled out, and why, so nobody re-treads it:**
+
+- **Linking the stylesheet instead of inlining it.** CSS is 54% of a record
+  page, so this is the obvious move and it is already settled: the comment on
+  `build.inlineStylesheets` records that three linked sheets put LCP at
+  1597–1920 ms on `check:performance`'s slow-4G profile against a 1500 ms
+  budget, versus 790–1000 ms inline. Reversing it trades a build failure for a
+  performance failure.
+- **Splitting CSS per route.** Already happens — eight sampled pages produced
+  seven distinct payloads. What remains is a shared core that a record page
+  genuinely draws on; Chromium reports 69% of it used, and the unused third is
+  mostly `:hover`, focus and other-viewport rules.
+- **Tailwind scanning.** `global.css` already carries `@source not` exclusions
+  for the literature sources, so literature-only utilities are never generated.
+- **Compressing the HTML.** Already on: a record page holds 10 bytes of
+  inter-tag whitespace.
+- **Trimming the footer or JSON-LD.** 6.5 KB and 5.4 KB respectively, both real
+  content rather than waste.

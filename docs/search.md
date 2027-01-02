@@ -193,9 +193,12 @@ it reuses the nav's own link styles.
 
 Two notes for whoever revisits this:
 
-- **`pmid-33137293` now has 92 bytes of headroom** under the 90 KB cap. The next
-  nav item, or a slightly longer record, will break the build. That guard is
-  doing real work and is worth respecting rather than raising.
+- **`pmid-33137293` had 92 bytes of headroom** under the 90 KB cap after this
+  change, which meant the next nav item would have broken the build. Switching
+  `scopedStyleStrategy` to `'class'` in `astro.config.mjs` returned 1.6 KB to
+  every page; the margin is now about 1.7 KB. Still worth watching: a component
+  added to every page costs roughly a kilobyte, so two more would spend it.
+  That guard is doing real work and is worth respecting rather than raising.
 - `current()` in `Nav.astro` compares on the path alone now, so a link carrying a
   fragment still marks itself `aria-current="page"`.
 
