@@ -38,6 +38,19 @@ const STOP = new Set(
    first second new like well even still much many`.split(/\s+/),
 );
 
+// Heading text is shown to a reader, so entities have to come back as
+// characters; &amp; is undone last so "&amp;lt;" does not become "<".
+const decode = (value) =>
+  value
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+    .replaceAll('&nbsp;', ' ')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&apos;', "'")
+    .replaceAll('&amp;', '&');
+
 const text = (html) =>
   html
     .replace(/<nav[\s\S]*?<\/nav>/g, '')
@@ -86,8 +99,9 @@ export default function sectionIndex() {
           // the piece that follows it, up to the next <h2>.
           for (const piece of main.split(/<h2[^>]*\bid="section-/).slice(1)) {
             const slug = piece.slice(0, piece.indexOf('"'));
-            const heading = (piece.match(/>([\s\S]*?)<\/h2>/)?.[1] ?? '')
-              .replace(/<[^>]+>/g, '')
+            const heading = decode(
+              (piece.match(/>([\s\S]*?)<\/h2>/)?.[1] ?? '').replace(/<[^>]+>/g, ''),
+            )
               .replace(/\s+/g, ' ')
               .trim();
             if (!heading || BOILERPLATE.test(heading)) continue;

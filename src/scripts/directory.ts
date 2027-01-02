@@ -66,6 +66,10 @@ function loadSections() {
 }
 
 const titles = new Map(records.map(record => [new URL(record.item.querySelector('a')!.href).pathname, record.title]));
+// Where each page sits in the directory's own editorial ordering. rank() falls
+// back to it for pages, and section results follow the same order rather than
+// the alphabet, which would otherwise decide what a capped list shows.
+const order = new Map(records.map((record, index) => [new URL(record.item.querySelector('a')!.href).pathname, index]));
 
 // Prose: an inverted index of the body text, fetched only when a query matches
 // no page and no heading. That is the case it exists to answer, so a reader who
@@ -92,11 +96,16 @@ function decode(packed: string) {
   return packed.split('.').map(gap => (id += parseInt(gap, 36)));
 }
 
-type Hit = { href: string; heading: string; page: string; lead: boolean };
+type Hit = { href: string; path: string; heading: string; page: string; lead: boolean };
+
+const LIMIT = 12;
 
 function render(hits: Hit[]) {
-  hits.sort((a, b) => Number(b.lead) - Number(a.lead) || a.page.localeCompare(b.page));
-  const shown = hits.slice(0, 12);
+  hits.sort((a, b) =>
+    Number(b.lead) - Number(a.lead) ||
+    (order.get(a.path) ?? Infinity) - (order.get(b.path) ?? Infinity) ||
+    a.page.localeCompare(b.page));
+  const shown = hits.slice(0, LIMIT);
   sectionBlock.hidden = !shown.length;
   sectionList.replaceChildren(...shown.map(hit => {
     const li = document.createElement('li');
@@ -113,7 +122,7 @@ function render(hits: Hit[]) {
     li.append(link);
     return li;
   }));
-  return shown.length;
+  return hits.length;
 }
 
 // Sections are a supplement to the page results, not a reordering of them:
@@ -126,7 +135,7 @@ function showSections(query: string, already: Set<string>) {
     for (const [slug, heading] of list) {
       const text = normalize(heading);
       if (!query.split(' ').every(term => text.includes(term))) continue;
-      hits.push({ href: path + '#section-' + slug, heading, page: titles.get(path) ?? path, lead: text.startsWith(query) });
+      hits.push({ href: path + '#section-' + slug, path, heading, page: titles.get(path) ?? path, lead: text.startsWith(query) });
     }
   }
   return render(hits);
@@ -141,9 +150,13 @@ function showProse(query: string) {
   if (lists.some(packed => !packed)) return render([]);
   const [first, ...rest] = lists.map(packed => new Set(decode(packed)));
   const ids = [...first].filter(id => rest.every(other => other.has(id)));
+  const terms = query.split(' ');
   return render(ids.map(id => {
     const [path, slug, heading] = prose!.s[id];
-    return { href: path + '#section-' + slug, heading, page: titles.get(path) ?? path, lead: false };
+    const text = normalize(heading);
+    // A section whose heading also names the query is about it, rather than
+    // merely mentioning it somewhere in the body.
+    return { href: path + '#section-' + slug, path, heading, page: titles.get(path) ?? path, lead: terms.every(term => text.includes(term)) };
   }));
 }
 
@@ -177,7 +190,10 @@ function update() {
   }
   examples.hidden = hits.length + found > 0;
   const pages = !hits.length ? '' : hits.length === 1 ? '1 matching page' : hits.length + ' matching pages';
-  const parts = [pages, found ? `${found} matching section${found === 1 ? '' : 's'}` : ''].filter(Boolean);
+  const sections = !found ? ''
+    : found > LIMIT ? `${found} matching sections, showing the first ${LIMIT}`
+    : `${found} matching section${found === 1 ? '' : 's'}`;
+  const parts = [pages, sections].filter(Boolean);
   status.textContent = !raw ? ''
     : parts.length ? parts.join(', ')
     : sections && prose ? 'Nothing matches that. Try a shorter term or clear the search.'
